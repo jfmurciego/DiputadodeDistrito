@@ -23,10 +23,15 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-CAND = "motor/configuracion/candidaturas_congreso_2026.csv"
-CAND_JSON = "motor/configuracion/candidaturas_congreso_2026.json"
+CAND = "configuracion/candidaturas_congreso_2026.csv"
+CAND_JSON = "configuracion/candidaturas_congreso_2026.json"
 REGLAS = "datos/homologacion_siglas/reglas_candidaturas_2026.json"
 SALIDA = "datos/homologacion_siglas/homologacion_candidaturas_2026.csv"
 COLUMNAS = ["eleccion", "codigo", "provincia", "sigla_boe", "denominacion_boe", "proclamada", "partido_homologado",
@@ -53,7 +58,7 @@ GENERALES = "datos/homologacion_siglas/reglas_generales.json"
 def candidaturas_boe(root: Path = ROOT) -> dict[str, set[str]]:
     """código de provincia → siglas de las candidaturas BOE 2026."""
     out: dict[str, set[str]] = {}
-    with (root / CAND).open(encoding="utf-8", newline="") as fh:
+    with (raiz_motor(root) / CAND).open(encoding="utf-8", newline="") as fh:
         for c in csv.DictReader(fh):
             out.setdefault(c["codigo"], set()).add(c["siglas"])
     return out
@@ -94,8 +99,8 @@ def exigir_siglas_zip(siglas, codigo: str, eleccion: str = ELECCION, root: Path 
 
 def filas(root: Path = ROOT) -> list[dict]:
     reglas = json.loads((root / REGLAS).read_text(encoding="utf-8"))
-    meta = json.loads((root / CAND_JSON).read_text(encoding="utf-8"))
-    with (root / CAND).open(encoding="utf-8", newline="") as fh:
+    meta = json.loads((raiz_motor(root) / CAND_JSON).read_text(encoding="utf-8"))
+    with (raiz_motor(root) / CAND).open(encoding="utf-8", newline="") as fh:
         cand = list(csv.DictReader(fh))
     out = []
     for c in cand:
@@ -116,8 +121,8 @@ def validar(root: Path = ROOT) -> list[str]:
             if s in vistas:
                 err.append(f"sigla {s!r} en dos reglas: {vistas[s]} y {r['id']}")
             vistas[s] = r["id"]
-    meta = json.loads((root / CAND_JSON).read_text(encoding="utf-8"))
-    if meta["sha256_csv"] != sha256(root / CAND):
+    meta = json.loads((raiz_motor(root) / CAND_JSON).read_text(encoding="utf-8"))
+    if meta["sha256_csv"] != sha256(raiz_motor(root) / CAND):
         err.append("sha256 de candidaturas_congreso_2026.csv distinto al declarado")
     return err
 

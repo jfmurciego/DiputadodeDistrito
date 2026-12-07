@@ -125,7 +125,7 @@ class Arbol:
 
 def _modulo_a_ruta(arbol: Arbol, modulo: str) -> str | None:
     base = modulo.replace(".", "/")
-    for cand in (f"{base}.py", f"{base}/__init__.py"):
+    for cand in (f"{base}.py", f"{base}/__init__.py", f"motor/{base}.py", f"motor/{base}/__init__.py"):
         if cand in arbol.blobs:
             return cand
     return None
@@ -428,16 +428,16 @@ def nota_autoria(arbol: Arbol, autor: str, fecha: str) -> bytes:
 
 README = """# Paquete para el Registro de la Propiedad Intelectual de Deslinde
 
-Generado por `motor/herramientas/preparar_paquete_pi.py` {gen} desde el commit `{sha}` ({fecha} UTC).
+Generado por `herramientas/preparar_paquete_pi.py` {gen} desde el commit `{sha}` ({fecha} UTC).
 Deslinde {version} (definición formal {vdef}). {n} ficheros ({bytes} bytes) en `{zip}`.
 
-- `{zip}`: `motor/paquetes/deslinde/`, `{doc}` y los estudios que cita ({estudios}).
+- `{zip}`: `paquetes/deslinde/`, `{doc}` y los estudios que cita ({estudios}).
 - `{pdf}`: portada, descripción, índice con sha256 y código fuente ({paginas} páginas; {omitidas}).
 - `{nota}`: lo que definió y decidió el autor (declaración de autoría humana).
 - `MANIFIESTO.txt` y `SHA256SUMS`: huellas; `MANIFEST.json`: tamaño y sha256 de cada fichero del ZIP.
 
 Verificar: `sha256sum -c SHA256SUMS`. Reproducir (mismos bytes):
-`python motor/herramientas/preparar_paquete_pi.py --commit {sha} --autor "<autor>" --fecha {fecha_portada}{ext}{excl}`
+`python herramientas/preparar_paquete_pi.py --commit {sha} --autor "<autor>" --fecha {fecha_portada}{ext}{excl}`
 """
 
 
@@ -460,7 +460,7 @@ def generar(raiz: Path, commit: str, salida: Path, excluir: list[str], con_zip: 
            ((NOMBRE_ZIP, datos_zip), (NOMBRE_PDF, datos_pdf), (NOMBRE_NOTA, datos_nota))}
     manifiesto = {
         "esquema": "ddd.paquete_pi.v2",
-        "generador": {"herramienta": "motor/herramientas/preparar_paquete_pi.py", "version": VERSION},
+        "generador": {"herramienta": "herramientas/preparar_paquete_pi.py", "version": VERSION},
         "commit": arbol.sha,
         "fecha_utc": arbol.fecha_utc(),
         "fecha_portada": fecha,
@@ -490,7 +490,7 @@ def generar(raiz: Path, commit: str, salida: Path, excluir: list[str], con_zip: 
         "MANIFIESTO · Deslinde 1.0 · Registro de la Propiedad Intelectual\n\n"
         f"Autor: {autor}\nFecha: {fecha}\nVersión del código: {version}\nCommit: {arbol.sha}\n"
         f"Fecha del commit (UTC): {arbol.fecha_utc()}\n"
-        f"Generador: motor/herramientas/preparar_paquete_pi.py {VERSION}\n\n"
+        f"Generador: herramientas/preparar_paquete_pi.py {VERSION}\n\n"
         "sha256 de cada entregable (formato sha256sum):\n"
         + "".join(f"{sha[n]}  {n}\n" for n in orden), encoding="utf-8")
     if con_zip:

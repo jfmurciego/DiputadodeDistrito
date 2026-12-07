@@ -85,6 +85,11 @@ import sys
 import time
 from datetime import datetime, timezone
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor") not in sys.path:
@@ -95,9 +100,9 @@ try:  # T-717: copiada sin el paquete `herramientas` (tests, runners) se usa el 
 except ImportError:
     import aws_r2  # noqa: E402
 
-REGISTRO = Path("motor/configuracion/registro_electoral.yaml")
-UNIVERSO_ENSAYO = Path("motor/configuracion/elecciones_generales_2026.yaml")
-CONTRATOS_ENSAYO = Path("motor/configuracion/contratos_minsait_provisionales.yaml")
+REGISTRO = Path("configuracion/registro_electoral.yaml")
+UNIVERSO_ENSAYO = Path("configuracion/elecciones_generales_2026.yaml")
+CONTRATOS_ENSAYO = Path("configuracion/contratos_minsait_provisionales.yaml")
 P90 = Path(".github/workflows/p90-automatico.yml")
 CATALOGO_CIERRE = "motor/configuracion/catalogo_preparacion.yaml"  # D-147: única ruta del cierre fuera de RUTAS_ROBOT
 
@@ -334,16 +339,16 @@ def _causa_territorio(codigo: str, el: dict, root: Path) -> tuple[str | None, di
     if not el["soportada"]:
         return "ELECCION_NO_SOPORTADA", {}
     if not el["ensayo"]:
-        fila = (_yaml(root / REGISTRO).get("territories") or {}).get(codigo)
+        fila = (_yaml(raiz_motor(root) / REGISTRO).get("territories") or {}).get(codigo)
         if not fila:
             return "SIN_ELECCION", {}
         return None, {"election_id": str(fila["election_id"]), "election_date": str(fila["election_date"])}
-    universo = _yaml(root / UNIVERSO_ENSAYO)
+    universo = _yaml(raiz_motor(root) / UNIVERSO_ENSAYO)
     filas = [r for r in universo.get("circunscripciones") or [] if str(r.get("territory_id")) == codigo]
     if not filas:
         return "SIN_ELECCION", {}
     eid = str(filas[0]["election_id"])
-    contrato = (_yaml(root / CONTRATOS_ENSAYO).get("contracts") or {}).get(eid)
+    contrato = (_yaml(raiz_motor(root) / CONTRATOS_ENSAYO).get("contracts") or {}).get(eid)
     if not isinstance(contrato, dict) or contrato.get("rehearsal") is not True:
         return "ENSAYO_SIN_CONTRATO", {"election_id": eid}
     return None, {"election_id": eid, "election_date": str(universo["election_date"])}

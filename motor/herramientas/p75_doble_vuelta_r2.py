@@ -80,16 +80,16 @@ from ddd_core import territorio_ids  # noqa: E402
 from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-PUBLICACIONES = Path("motor/orchestracion/publicaciones_visor.json")
-ARCHIVO = Path("motor/orchestracion/archivo_r2.json")
-ALIAS = Path("motor/configuracion/alias_partidos_generales.csv")
+PUBLICACIONES = Path("orchestracion/publicaciones_visor.json")
+ARCHIVO = Path("orchestracion/archivo_r2.json")
+ALIAS = Path("configuracion/alias_partidos_generales.csv")
 ELECCION_DEFECTO = "2023-07"
 CSV_M07 = "_m07_resultados_partido.csv"
-BLOQUES_AUT = Path("motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv")
-ALIAS_AUT = Path("motor/configuracion/alias_partidos_autonomicas.csv")
+BLOQUES_AUT = Path("configuracion/bloques_partidos_autonomicas_2026-11-25.csv")
+ALIAS_AUT = Path("configuracion/alias_partidos_autonomicas.csv")
 VOTOS_AUT = Path("datos/resultados/doble_vuelta_autonomicas")
-COMPOSICION_RUNS = Path("motor/datos/composicion/MANIFEST_RUNS.json")
-CALENDARIO = Path("motor/configuracion/calendario_autonomicas.csv")
+COMPOSICION_RUNS = Path("datos/composicion/MANIFEST_RUNS.json")
+CALENDARIO = Path("configuracion/calendario_autonomicas.csv")
 NO_APLICA = {"aut11": "fuera de la doble vuelta por decisión del propietario (D-183)"}
 APARTADAS = {"SIN_VOTOS_AUTONOMICOS", "VOTOS_DE_OTRO_MAPA", "CUADRE_NO_OK", "DISTRITOS_NO_CASAN", "COBERTURA_BAJA", "SIN_ELECCION_VIGENTE",
              "SIN_CSV_M07", "VARIOS_CSV_M07", "DATOS_ILEGIBLES", "SIN_BLOQUES"}  # T-682: el dato de ese territorio no vale; el resto sigue
@@ -260,7 +260,7 @@ def territorios_con_m08(root: Path, pedidos: str = "", eleccion: str = ELECCION_
     territorio con su id nuevo y con el legacy, y la clave de R2 (`<carpeta>/<run>/ddd-minimo-<run>-M08.zip`) la pone el archivista con el legacy: se
     encuentra por run en `archivo_r2.json`."""
     fecha = pr.fecha_eleccion(root, eleccion)
-    prods = json.loads((root / PUBLICACIONES).read_text(encoding="utf-8"))["products"]
+    prods = json.loads((raiz_motor(root) / PUBLICACIONES).read_text(encoding="utf-8"))["products"]
     vig: dict[str, str] = {}
     for t, p in rl.vigente_por_eleccion(prods, "canonical_m08", fecha, ambito="NAC").items():
         nuevo = territorio_ids.resolver_id(t)
@@ -300,7 +300,7 @@ def es_aut(pedidos: str) -> bool:
 
 def territorios_aut(root: Path, pedidos: str = "") -> list[tuple[str, str]]:
     """(aut, run) del canonical_m08 vigente (mapa de 2023-07) de TODOS los aut del registro (vacío o `aut`) o de los pedidos."""
-    prods = json.loads((root / PUBLICACIONES).read_text(encoding="utf-8"))["products"]
+    prods = json.loads((raiz_motor(root) / PUBLICACIONES).read_text(encoding="utf-8"))["products"]
     vig: dict[str, str] = {}
     for t, p in rl.vigente_por_eleccion(prods, "canonical_m08", pr.fecha_eleccion(root, ELECCION_DEFECTO), ambito="AUT").items():
         nuevo = territorio_ids.resolver_id(t)
@@ -320,7 +320,7 @@ def territorios_aut(root: Path, pedidos: str = "") -> list[tuple[str, str]]:
 
 def eleccion_vigente_aut(root: Path, aut: str) -> str | None:
     """AAAA-MM de la autonómica vigente del calendario (columna `vigente`), o None si la comunidad no tiene."""
-    with open(root / CALENDARIO, encoding="utf-8", newline="") as f:
+    with open(raiz_motor(root) / CALENDARIO, encoding="utf-8", newline="") as f:
         v = [r["mes"] for r in csv.DictReader(f) if r["comunidad"] == aut and r.get("vigente") == "si"]
     if len(v) > 1:
         raise ValueError(f"P75_CALENDARIO_AMBIGUO: {aut} con {len(v)} elecciones vigentes")
@@ -354,12 +354,12 @@ def votos_aut(root: Path, aut: str, run: str, eleccion: str) -> tuple[Path | Non
     if not csvp.is_file() or not manp.is_file():
         return None, None, "SIN_VOTOS_AUTONOMICOS"
     man = json.loads(manp.read_text(encoding="utf-8"))
-    fich = json.loads((root / COMPOSICION_RUNS).read_text(encoding="utf-8"))["ficheros"]
+    fich = json.loads((raiz_motor(root) / COMPOSICION_RUNS).read_text(encoding="utf-8"))["ficheros"]
     ruta = str(man.get("composicion_ruta") or "")
     if not ruta:  # formato de T-426 (ddd.doble-vuelta-votos-aut/1.0): sin ruta; la composición es la ÚNICA del run en MANIFEST_RUNS
         c = [k for k, v in fich.items() if v.get("territorio") == aut and str(v.get("run_id")) == run]
-        ruta = f"motor/datos/composicion/{c[0]}" if len(c) == 1 else ""
-    ent = fich.get(ruta.removeprefix("motor/datos/composicion/")) if ruta else None
+        ruta = f"datos/composicion/{c[0]}" if len(c) == 1 else ""
+    ent = fich.get(ruta.removeprefix("datos/composicion/")) if ruta else None
     sha_m = (man.get("fuentes") or {}).get("composicion") or man.get("composicion_sha256")
     if str(man.get("run_m08")) != run or not ent or str(ent.get("run_id")) != run or ent.get("territorio") != aut \
             or sha_m != ent.get("sha256_csv") or not (root / ruta).is_file() or dv.sha256(root / ruta) != sha_m:
@@ -383,7 +383,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     except (ValueError, KeyError, OSError) as exc:
         raise DatosIlegibles(f"{type(exc).__name__}: {str(exc)[:200]}") from exc
     if not ele:
-        fila.update(estado="SIN_ELECCION_VIGENTE", motivo="sin elección autonómica vigente en motor/configuracion/calendario_autonomicas.csv")
+        fila.update(estado="SIN_ELECCION_VIGENTE", motivo="sin elección autonómica vigente en configuracion/calendario_autonomicas.csv")
         return fila
     fila["eleccion"] = ele
     try:
@@ -398,7 +398,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     c_ = man.get("cuadre") or {}
     fila.update(aproximado_en_distrito=bool(c_.get("aproximado_en_distrito", man.get("aproximado_en_distrito"))),
                 nivel=c_.get("nivel", man.get("nivel")), sha256_votos=dv.sha256(csvp))
-    man_r2 = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
+    man_r2 = json.loads((raiz_motor(root) / ARCHIVO).read_text(encoding="utf-8"))
     hallado = rr.buscar(run, "M08", man_r2, aut)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
@@ -409,7 +409,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
         return fila
     fila["carpeta_r2"], fila["sha256_paquete_entrada"] = clave.rsplit("/", 2)[0], ent.get("sha256")
     estado_dir = trabajo / aut / "estado"
-    rc = rr.restaurar(run, estado_dir, ("M08",), root / ARCHIVO, cp, territorio=aut)
+    rc = rr.restaurar(run, estado_dir, ("M08",), raiz_motor(root) / ARCHIVO, cp, territorio=aut)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
@@ -438,7 +438,7 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
     if ids_votos != ids_mapa:
         fila.update(estado="DISTRITOS_NO_CASAN", motivo=f"distritos del M08 {len(ids_mapa)} y de los votos {len(ids_votos)} distintos")
         return fila
-    bl, al = root / BLOQUES_AUT, root / ALIAS_AUT
+    bl, al = raiz_motor(root) / BLOQUES_AUT, raiz_motor(root) / ALIAS_AUT
     for src in (bl, al):
         (salida / src.name).write_bytes(src.read_bytes())
     cwd = os.getcwd()
@@ -479,7 +479,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     """Un territorio. Devuelve su fila del informe; deja el ZIP en `trabajo/<territorio>/` si estado == OK."""
     fila = {"territorio": territorio, "run": run, "estado": "ERROR", "trae_m07": None, "sin_casar_pct": None, "sin_bloque_pct": None, "votos_total": None,
             "sha256_paquete_entrada": None, "sha256_salida": None, "carpeta_r2": None}
-    man = json.loads((root / ARCHIVO).read_text(encoding="utf-8"))
+    man = json.loads((raiz_motor(root) / ARCHIVO).read_text(encoding="utf-8"))
     hallado = rr.buscar(run, "M08", man, territorio)
     if not hallado:
         fila["estado"] = "SIN_PAQUETE_EN_R2"
@@ -491,7 +491,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
     fila["carpeta_r2"] = clave.rsplit("/", 2)[0]
     fila["sha256_paquete_entrada"] = ent.get("sha256")
     estado = trabajo / territorio / "estado"
-    rc = rr.restaurar(run, estado, ("M08",), root / ARCHIVO, cp, territorio=territorio)
+    rc = rr.restaurar(run, estado, ("M08",), raiz_motor(root) / ARCHIVO, cp, territorio=territorio)
     if rc != 0:
         fila["estado"] = "SHA_DISTINTO" if rc == 53 else "SIN_PAQUETE_EN_R2"
         return fila
@@ -505,7 +505,7 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
         return fila
     salida = trabajo / territorio / "salida"
     salida.mkdir(parents=True, exist_ok=True)
-    bl, al = bloques_vigente(root), root / ALIAS
+    bl, al = bloques_vigente(root), raiz_motor(root) / ALIAS
     for src in (csvs[0], bl, al):  # rutas relativas y estables en los manifiestos
         (salida / (src.name if src is not csvs[0] else "m07_resultados_partido.csv")).write_bytes(src.read_bytes())
     cwd = os.getcwd()
@@ -573,10 +573,10 @@ def ejecutar(root: Path, pedidos: str, eleccion: str, trabajo: Path, cp=fuente_r
         f["clase"] = clasificar(f)
         filas.append(f)
         print(f"[p75] {t} run {run}: {f['estado']}" + (f" (sin casar {f['sin_casar_pct']} %)" if f["sin_casar_pct"] is not None else ""), flush=True)
-    bl, al = (root / BLOQUES_AUT, root / ALIAS_AUT) if aut else (bloques_vigente(root), root / ALIAS)
+    bl, al = (raiz_motor(root) / BLOQUES_AUT, raiz_motor(root) / ALIAS_AUT) if aut else (bloques_vigente(root), raiz_motor(root) / ALIAS)
     informe = {"schema": "ddd.p75-informe/1.0", "eleccion": eleccion, "run_p75": run_p75,
-               "entradas": {"bloques": {"ruta": str(bl.relative_to(root)), "sha256": dv.sha256(bl)},
-                            "alias": {"ruta": str(al.relative_to(root)), "sha256": dv.sha256(al)}},
+               "entradas": {"bloques": {"ruta": str(bl.relative_to(raiz_motor(root))), "sha256": dv.sha256(bl)},
+                            "alias": {"ruta": str(al.relative_to(raiz_motor(root))), "sha256": dv.sha256(al)}},
                "territorios": filas, "ok": sum(f["estado"] == "OK" for f in filas), "total": len(filas)}
     contar_clases(informe)
     if aut:

@@ -75,8 +75,8 @@ def tablero(fichas: list[tuple[Path, dict[str, str]]]) -> str:
     fs = sorted((f for _, f in fichas), key=lambda f: _clave_orden(f.get("id", "")))
     cuenta = Counter(f.get("estado", "?") for f in fs)
     out = ["# Tablero de tareas", "",
-           "Generado por `motor/herramientas/generar_tablero.py` desde `docs/tareas/` (T-514). No se edita a mano: cambia la ficha y "
-           "ejecuta `python motor/herramientas/generar_tablero.py --escribir`.", "",
+           "Generado por `herramientas/generar_tablero.py` desde `docs/tareas/` (T-514). No se edita a mano: cambia la ficha y "
+           "ejecuta `python herramientas/generar_tablero.py --escribir`.", "",
            "Resumen: " + " · ".join(f"{e} {cuenta[e]}" for e in ESTADOS if cuenta[e]) + f" · total {len(fs)}", "",
            "## Abiertas", "", "| Tarea | Estado | Responsable | Criterio | Refs |", "|---|---|---|---|---|"]
     for f in fs:

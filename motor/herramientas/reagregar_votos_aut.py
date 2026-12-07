@@ -31,15 +31,20 @@ import shutil
 import subprocess
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 SALIDA = "datos/resultados/doble_vuelta_autonomicas"
-FUENTES = "motor/orchestracion/fuentes_r2.json"
+FUENTES = "orchestracion/fuentes_r2.json"
 INDICE_OBSERVATORIO = "datos/fuentes/observatorio_autonomicas/index.json"
-CALENDARIO = "motor/configuracion/calendario_autonomicas.csv"
-OFICIALES = {"aut12": "motor/herramientas/reagregacion_autonomicas_oficial.py"}  # vías oficiales con adaptador propio aquí
-OBSERVATORIO = "motor/herramientas/reagregacion_autonomicas.py"
+CALENDARIO = "configuracion/calendario_autonomicas.csv"
+OFICIALES = {"aut12": "herramientas/reagregacion_autonomicas_oficial.py"}  # vías oficiales con adaptador propio aquí
+OBSERVATORIO = "herramientas/reagregacion_autonomicas.py"
 PREFIJO_OBS_R2 = "fuentes/nazioenbehatokia/data/autonomikoak/"  # copia fijada del Observatorio en R2: prefijo `copia_r2_prefijo` de motor/orchestracion/fuente_nazioenbehatokia.json + ruta del sitio
 
 
@@ -57,7 +62,7 @@ def _años(aut: str, raiz: Path) -> list[int]:
     """Años de seccionado histórico de la elección vigente de `aut` (como los calcula reagregacion_autonomicas)."""
     import csv
     indice = json.loads((raiz / INDICE_OBSERVATORIO).read_text(encoding="utf-8"))["sekzioak"]
-    with open(raiz / CALENDARIO, encoding="utf-8", newline="") as f:
+    with open(raiz_motor(raiz) / CALENDARIO, encoding="utf-8", newline="") as f:
         filas = [r for r in csv.DictReader(f) if r["en_alcance"] == "si" and r["comunidad"] == aut and r.get("vigente") == "si"]
     años = sorted({y for r in filas if (y := indice.get(f"{r['cod_ine']}-{r['mes'].replace('-', '')}"))})
     if not años:
@@ -85,7 +90,7 @@ def _huellas_observatorio(aut: str, raiz: Path) -> dict[str, str]:
 
 
 BASE_OBS = "https://nazioenbehatokia.eus/data/autonomikoak/"
-ACEPTADOS = "motor/configuracion/observatorio_aceptado.json"  # decisiones registradas del Planificador sobre informes con distritos sensibles
+ACEPTADOS = "configuracion/observatorio_aceptado.json"  # decisiones registradas del Planificador sobre informes con distritos sensibles
 RC_AUSENTE_R2 = 4  # `bajar_obs`: el objeto no existe en R2 (primera vez: se permite fijar la versión actual); cualquier otro rc ≠ 0 es fallo (no se fija nada)
 
 
@@ -199,7 +204,7 @@ def _reunir_observatorio(aut: str, tr: Path, raiz: Path, bajar_obs, vivo_obs) ->
 def _aceptado(aut: str, eleccion: str, sha_informe: str, raiz: Path) -> str | None:
     """Decisión registrada (en el repositorio) que acepta un informe con distritos sensibles: `motor/configuracion/observatorio_aceptado.json`
     {"aceptados": [{"aut", "eleccion", "informe_sha256", "decision"}]}. Devuelve el texto de la decisión o None."""
-    f = raiz / ACEPTADOS
+    f = raiz_motor(raiz) / ACEPTADOS
     if not f.is_file():
         return None
     for x in (json.loads(f.read_text(encoding="utf-8")).get("aceptados") or []):
@@ -296,7 +301,7 @@ def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_
     salida = tr / "salida"
     shutil.rmtree(salida, ignore_errors=True)
     salida.mkdir(parents=True)
-    cmd = [sys.executable, str(raiz / herramienta), "--comunidad", aut, "--trabajo", str(tr), "--seccionado", str(tr / "seccionado_2025.zip"),
+    cmd = [sys.executable, str(raiz_motor(raiz) / herramienta), "--comunidad", aut, "--trabajo", str(tr), "--seccionado", str(tr / "seccionado_2025.zip"),
            "--padron", str(tr / "65034.csv.zip"), "--salida", str(salida)]
     if aut not in OFICIALES:
         cmd.append("--mapa-vigente")

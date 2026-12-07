@@ -65,6 +65,11 @@ import sys
 import tempfile
 import zipfile
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -84,9 +89,9 @@ try:  # T-717: aws con timeouts; copiada sin el paquete (tests, runners), el mó
 except ImportError:
     import aws_r2  # noqa: E402
 
-COMPOSICION = Path("motor/datos/composicion")
+COMPOSICION = Path("datos/composicion")
 RESULTADOS = Path("datos/resultados")
-EXCEPCIONES = Path("motor/configuracion/excepciones_archivo_origen.json")
+EXCEPCIONES = Path("configuracion/excepciones_archivo_origen.json")
 
 
 def _json(ruta: Path, defecto: dict) -> dict:
@@ -244,14 +249,14 @@ def escribir_composicion(estado: Path, territorio: str, run_id: str, root: Path)
                 errores.append(str(exc))
                 continue
             cuerpo = cm.csv_bytes(filas)
-            ruta = root / COMPOSICION / "runs" / f"{territorio}_{run_id}.csv"
+            ruta = raiz_motor(root) / COMPOSICION / "runs" / f"{territorio}_{run_id}.csv"
             ruta.parent.mkdir(parents=True, exist_ok=True)
             if not ruta.is_file() or ruta.read_bytes() != cuerpo:
                 ruta.write_bytes(cuerpo)
-            ruta_man = root / COMPOSICION / "MANIFEST.json"
+            ruta_man = raiz_motor(root) / COMPOSICION / "MANIFEST.json"
             man = _json(ruta_man, {"schema": "ddd.composicion-m06/1.0", "territorios": {}})
             entrada = {"territorio": territorio, "run_id": str(run_id), "secciones": len(filas),
-                       "sha256_csv": cm.sha256(cuerpo), "ruta": ruta.relative_to(root).as_posix()}
+                       "sha256_csv": cm.sha256(cuerpo), "ruta": ruta.relative_to(raiz_motor(root)).as_posix()}
             man.setdefault("runs", {})[f"{territorio}/{run_id}"] = entrada
             man["runs"] = dict(sorted(man["runs"].items()))
             _escribir(ruta_man, man)
@@ -269,7 +274,7 @@ def promover_canonica(territorio: str, run_id: str, root: Path) -> bool:
     vig = cm.m06_vigentes(registro).get(territorio) if registro.is_file() else None
     if not vig or str(vig["run_id"]) != str(run_id):
         return False
-    ruta_man = root / COMPOSICION / "MANIFEST.json"
+    ruta_man = raiz_motor(root) / COMPOSICION / "MANIFEST.json"
     man = _json(ruta_man, {"schema": "ddd.composicion-m06/1.0", "territorios": {}})
     e = man.get("runs", {}).get(f"{territorio}/{run_id}")
     if not e:
@@ -278,9 +283,9 @@ def promover_canonica(territorio: str, run_id: str, root: Path) -> bool:
     if cm.sha256(cuerpo) != e["sha256_csv"]:
         raise ValueError(f"{territorio}/{run_id}: el CSV archivado no coincide con su sha256")
     actual = man.setdefault("territorios", {}).get(territorio)
-    if actual and str(actual.get("run_id")) == str(run_id) and (root / COMPOSICION / f"{territorio}.csv").is_file():
+    if actual and str(actual.get("run_id")) == str(run_id) and (raiz_motor(root) / COMPOSICION / f"{territorio}.csv").is_file():
         return False
-    (root / COMPOSICION / f"{territorio}.csv").write_bytes(cuerpo)
+    (raiz_motor(root) / COMPOSICION / f"{territorio}.csv").write_bytes(cuerpo)
     man["territorios"][territorio] = {"run_id": str(run_id), "blob_sha": vig["blob_sha"], "sha256_m06": vig["sha256"],
                                       "secciones": e["secciones"], "sha256_csv": e["sha256_csv"]}
     man["territorios"] = dict(sorted(man["territorios"].items()))
@@ -323,7 +328,7 @@ def escribir_partidos(estado: Path, territorio: str, run_id: str, run_territoria
     """Votos por partido del run M08; None si no aplica (sin contrato 2023 o sin composición del run territorial)."""
     import resultados_partidos as rp
     ctr = rp.contratos(contratos_yaml or rp.CONTRATOS).get(territorio)
-    man_c = _json(root / COMPOSICION / "MANIFEST.json", {}).get("runs", {})
+    man_c = _json(raiz_motor(root) / COMPOSICION / "MANIFEST.json", {}).get("runs", {})
     comp = man_c.get(f"{territorio}/{run_territorial}")
     if not ctr or not comp:
         return None
@@ -390,10 +395,10 @@ def comprobar(root: Path) -> dict:
             r2.add((e.get("territorio"), str(e.get("run_id"))))
             if e.get("incluye_m06_run"):
                 r2.add((e.get("territorio"), str(e["incluye_m06_run"])))
-    man = _json(root / COMPOSICION / "MANIFEST.json", {})
-    git = {(t, str(e.get("run_id"))) for t, e in man.get("territorios", {}).items() if fichero_por_id(root / COMPOSICION, "{}.csv", t).is_file()}
+    man = _json(raiz_motor(root) / COMPOSICION / "MANIFEST.json", {})
+    git = {(t, str(e.get("run_id"))) for t, e in man.get("territorios", {}).items() if fichero_por_id(raiz_motor(root) / COMPOSICION, "{}.csv", t).is_file()}
     git |= {(e["territorio"], str(e["run_id"])) for e in man.get("runs", {}).values() if (root / e["ruta"]).is_file()}
-    exc = set(_json(root / EXCEPCIONES, {}).get("territorios", []))
+    exc = set(_json(raiz_motor(root) / EXCEPCIONES, {}).get("territorios", []))
     sin = sorted(t for t, p in vig.items() if (ar._slug(t), str(p["run_id"])) not in r2 and (t, str(p["run_id"])) not in git)
     return {"faltan": [t for t in sin if t not in exc], "sobran_excepciones": sorted(exc - set(sin))}
 

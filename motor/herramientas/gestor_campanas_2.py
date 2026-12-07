@@ -37,6 +37,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
@@ -62,7 +67,7 @@ INICIOS = {"reutilizar progreso": "auto", "aprovechar fuentes": "aprovechar_fuen
 SI_NO = ["no", "sí"]
 ENSEMBLES = ["ninguno", "10", "25"]
 MAPAS = ["407", "350"]
-CATALOG = Path("motor/configuracion/catalogo_territorios_espana_2025.yaml")
+CATALOG = Path("configuracion/catalogo_territorios_espana_2025.yaml")
 
 
 class NoDisponible(lv.GestorError):
@@ -77,7 +82,7 @@ def _choice(name: str, value: str, options) -> str:
 
 
 def _communities(root: Path) -> list[dict]:
-    return (yaml.safe_load((root / CATALOG).read_text(encoding="utf-8")) or {}).get("territories") or []
+    return (yaml.safe_load((raiz_motor(root) / CATALOG).read_text(encoding="utf-8")) or {}).get("territories") or []
 
 
 def _is_community(c: dict, token: str) -> bool:

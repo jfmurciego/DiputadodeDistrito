@@ -36,6 +36,11 @@ import json
 import re
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor") not in sys.path:
@@ -181,7 +186,7 @@ def comparar_territorio(territorio: str, estado: Path, publicado: Path | None = 
                         pedidos: list[str] = list(POR_DEFECTO)) -> dict:
     if publicado is None:
         from ddd_motor2.vigente import vigente_publicado  # noqa: PLC0415
-        v = vigente_publicado(territorio, ROOT)
+        v = vigente_publicado(territorio, raiz_motor(ROOT))
         if v.ruta is None:
             raise ErrorComparacion(f"{territorio}: {v.motivo}")
         publicado, run_pub = v.ruta, v.run
@@ -200,8 +205,8 @@ def comparar_territorio(territorio: str, estado: Path, publicado: Path | None = 
                       "ganador": c["id"] == comp.get("ganador"), "desvio_max": c.get("desvio_max"),
                       "fuera_tolerancia": c.get("fuera_tolerancia"), **r,
                       "poblacion": [sum((pob or pob_pub).values()), sum(pob_pub.values())] if (pob or pob_pub) else None})
-    return {"territorio": territorio, "publicado": {"ruta": str(Path(publicado).resolve().relative_to(ROOT))
-                                                    if Path(publicado).resolve().is_relative_to(ROOT) else str(publicado),
+    return {"territorio": territorio, "publicado": {"ruta": str(Path(publicado).resolve().relative_to(raiz_motor(ROOT)))
+                                                    if Path(publicado).resolve().is_relative_to(raiz_motor(ROOT)) else str(publicado),
                                                     "run": run_pub, "sha256": _sha(publicado)},
             "competicion": {"ganador": comp.get("ganador"), "huella_resultado": comp.get("huella_resultado")},
             "candidatos": filas}
@@ -226,7 +231,7 @@ def producto_m06(territorio: str, run: str, root: Path = ROOT) -> tuple[str, str
     """(nombre, sha256) del estado M06 del run, de su evidencia versionada (`motor/territorios/<t>/evidencia/generaciones_m06/<run>.json`)."""
     if not re.fullmatch(r"(aut|nac)\d{2}", territorio) or not re.fullmatch(r"\d+", str(run)):
         raise ErrorComparacion(f"territorio o run no válidos: {territorio!r} {run!r}")
-    ev = Path(root) / "motor/territorios" / territorio / "evidencia" / "generaciones_m06" / f"{run}.json"
+    ev = raiz_motor(Path(root)) / "territorios" / territorio / "evidencia" / "generaciones_m06" / f"{run}.json"
     if not ev.is_file():
         raise ErrorComparacion(f"sin evidencia de la generación M06: {ev.relative_to(root)}")
     m06 = (json.loads(ev.read_text(encoding="utf-8")).get("artifacts") or {}).get("m06") or {}

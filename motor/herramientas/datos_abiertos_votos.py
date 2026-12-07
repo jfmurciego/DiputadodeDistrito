@@ -27,6 +27,11 @@ import json
 import sys
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor"))
@@ -61,7 +66,8 @@ MOTIVO_MAPA = ("histórico sobre un mapa de distritos anterior al vigente: los v
 
 
 def rel(p) -> str:
-    return str(Path(p).resolve().relative_to(ROOT))
+    q, m = Path(p).resolve(), raiz_motor(ROOT)  # T-754: lo del motor, relativo a motor/ (como en main); el resto, a la raíz
+    return str(q.relative_to(m if q.is_relative_to(m) else ROOT))
 
 
 def sha(p) -> str:
@@ -100,7 +106,7 @@ def vigentes() -> dict[str, dict]:
         e = runs[f"{nac}/{idx[nac]['run_id']}"]
         c = f"runs/{nac}_{e['run_id']}.csv"  # MANIFEST_RUNS va por el run M08 (mismo sha256 que el del run territorial)
         out[nac] = {"run_id": e["run_id"], "run_territorial": e["run_territorial"], "votos": e["ruta"],
-                    "sha256_votos": e["sha256_csv"], "composicion": "motor/datos/composicion/" + c,
+                    "sha256_votos": e["sha256_csv"], "composicion": "datos/composicion/" + c,
                     "sha256_composicion": comp[c]["sha256_csv"]}
         assert comp[c]["sha256_csv"] == e["sha256_composicion"], f"{nac}: composición ≠ la del run de resultados"
     return out

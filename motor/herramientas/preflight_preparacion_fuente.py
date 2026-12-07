@@ -38,7 +38,7 @@ try:
 except ModuleNotFoundError:  # ejecución directa como script
     from catalogo_territorios import normalize_territory_input
 
-CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
+CATALOG = Path("configuracion/catalogo_preparacion.yaml")
 SHA256_RE = re.compile(r"^[0-9a-fA-F]{64}$")
 
 
@@ -59,7 +59,7 @@ def _load_yaml(path: Path) -> dict:
 
 
 def _state(root: Path, territory: str, edition: str) -> tuple[str, str, dict]:
-    catalog_path = root / CATALOG
+    catalog_path = raiz_motor(root) / CATALOG
     if not catalog_path.is_file():
         raise ValueError(f"Catálogo inexistente: {catalog_path}")
     catalog = _load_yaml(catalog_path)
@@ -210,7 +210,7 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
             section_year=section_year,
             source_year=population_year if population_year == section_year else None,
             receipt_path=(state.get("preparation_evidence") or {}).get("receipt_path"),
-            evidence_path="motor/configuracion/catalogo_preparacion.yaml#preparation_evidence",
+            evidence_path="configuracion/catalogo_preparacion.yaml#preparation_evidence",
         )
         return common
 

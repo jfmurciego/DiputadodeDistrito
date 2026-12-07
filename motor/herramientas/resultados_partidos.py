@@ -71,6 +71,11 @@ import sys
 import tempfile
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
@@ -246,7 +251,7 @@ def aplicar_mayoria(por_seccion: dict, extra09: dict, comp: dict[str, int], tabl
         for k, n in d.items():
             meta[alias.get(s, s)][k] += n
     informe = {"decision": "D-65; regla de M07 7.4.0 (partida entera al distrito de mayor población)",
-               "tabla": EQUIVALENCIA_MAYORIA.relative_to(ROOT).as_posix(), "asignaciones": filas,
+               "tabla": EQUIVALENCIA_MAYORIA.relative_to(raiz_motor(ROOT)).as_posix(), "asignaciones": filas,
                "votos_por_mayoria_entre_distritos": sum(f["votos"] for f in filas if f["entre_distritos"])}
     return votos, dict(meta), informe
 

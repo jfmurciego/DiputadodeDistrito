@@ -29,7 +29,7 @@ except ModuleNotFoundError:  # ejecución directa como script
 
 CATALOG=Path("motor/configuracion/catalogo_preparacion.yaml")
 CATALOG_HISTORICO=Path("motor/configuracion/catalogo_preparacion_historico.yaml")  # T-599: filas `nacNN_hAAAA_MM`, generadas; fuera del universo del catálogo vivo
-MASTER=Path("motor/configuracion/catalogo_territorios_espana_2025.yaml")
+MASTER=Path("configuracion/catalogo_territorios_espana_2025.yaml")
 REQUIRED=(
  "territory_declared","preparation_status","contract_path","territorial_source_declaration",
  "electoral_source_declaration","territorial_sources_prepared","territorial_contract_complete",
@@ -80,10 +80,10 @@ def _errores_historico(root:Path,tid:str,edition:str,hist:dict,base_tid:str)->li
     if str(edition)!=str(eleccion) or str(hist.get("eleccion"))!=str(eleccion):
         errs.append(f"{tid}/{edition}: la elección de la fila, la de su id y la de `historico_epoca` no coinciden")
     rel=str(hist.get("contrato") or "")
-    if rel!=f"motor/configuracion/historico_epoca/contrato_{str(eleccion).replace('-','_')}.json":
+    if rel!=f"configuracion/historico_epoca/contrato_{str(eleccion).replace('-','_')}.json":
         errs.append(f"{tid}/{edition}: `historico_epoca.contrato` no es el contrato de la elección: {rel!r}")
         return errs
-    f=root/rel
+    f=raiz_motor(root)/rel
     if not f.is_file():
         errs.append(f"{tid}/{edition}: contrato por elección inexistente: {rel}"); return errs
     if _sha256(f)!=str(hist.get("contrato_sha256")):
@@ -111,7 +111,7 @@ def _filas(path:Path,historico:bool)->list[dict]:
 def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
     root=root_dir.resolve(); path_abs=path if path.is_absolute() else root/path; data=load_catalog(path_abs)
     data={**data,"territories":_filas(path_abs,True)}  # catálogo vivo + fichero lateral del histórico (T-599)
-    master=_yaml(root/MASTER)
+    master=_yaml(raiz_motor(root) / MASTER)
     errors=[]
     master_rows={}
     # Los pilotos pueden ampliarse, pero nunca ocultar duplicados de identidad.

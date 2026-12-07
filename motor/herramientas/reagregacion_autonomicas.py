@@ -61,11 +61,11 @@ SCHEMA = "ddd.reagregacion-autonomicas/1.0"
 BASE = "https://nazioenbehatokia.eus/data/autonomikoak/"
 INE = "https://www.ine.es/prodyser/cartografia/seccionado_{}.zip"
 TOPE_D17 = 0.005
-CALENDARIO = "motor/configuracion/calendario_autonomicas.csv"
+CALENDARIO = "configuracion/calendario_autonomicas.csv"
 HOMOLOGACION = "datos/homologacion_siglas/homologacion_siglas_autonomicas.csv"
 INDICE = "datos/fuentes/observatorio_autonomicas/index.json"
-COMPOSICION_RUNS = "motor/datos/composicion/MANIFEST_RUNS.json"
-PUBLICACIONES = "motor/orchestracion/publicaciones_visor.json"
+COMPOSICION_RUNS = "datos/composicion/MANIFEST_RUNS.json"
+PUBLICACIONES = "orchestracion/publicaciones_visor.json"
 SALIDA_VIGENTE = "datos/resultados/doble_vuelta_autonomicas"
 
 
@@ -120,7 +120,7 @@ def comunidades_oficiales(comunidades: list[str], salida: Path) -> list[str]:
 def leer_calendario(raiz: Path = ROOT) -> dict[str, list[dict]]:
     """{comunidad: [filas en alcance, ordenadas]}."""
     out: dict[str, list[dict]] = {}
-    with open(raiz / CALENDARIO, encoding="utf-8", newline="") as f:
+    with open(raiz_motor(raiz) / CALENDARIO, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             if r["en_alcance"] == "si":
                 out.setdefault(r["comunidad"], []).append(r)
@@ -138,12 +138,12 @@ def composicion_vigente(aut: str, raiz: Path = ROOT) -> tuple[Path, str]:
     composición de ese run en MANIFEST_RUNS.json o si su sha256 no cuadra (nunca se cae al mapa anterior)."""
     import resultados_ligeros as rl
     from ddd_core import territorio_ids as ti
-    prods = json.loads((raiz / PUBLICACIONES).read_text(encoding="utf-8"))["products"]
+    prods = json.loads((raiz_motor(raiz) / PUBLICACIONES).read_text(encoding="utf-8"))["products"]
     vig = {ti.resolver_id(t): str(p["run_id"]) for t, p in rl.vigente_por_eleccion(prods, "canonical_m08", ambito="AUT").items()}
     run = vig.get(aut)
     if not run:
         raise SystemExit(f"SIN_M08_VIGENTE {aut}")
-    fich = json.loads((raiz / COMPOSICION_RUNS).read_text(encoding="utf-8"))["ficheros"]
+    fich = json.loads((raiz_motor(raiz) / COMPOSICION_RUNS).read_text(encoding="utf-8"))["ficheros"]
     c = [k for k, v in fich.items() if v["territorio"] == aut and str(v["run_id"]) == run]
     if len(c) != 1:
         raise SystemExit(f"SIN_COMPOSICION_DEL_RUN {aut} run {run}: {c}")
@@ -313,7 +313,7 @@ def procesar(com: str, filas: list[dict], a, indice: dict, vig_all: dict, pob: d
                         "asignacion_por_geometria": {
                             "secciones": len(geom_asignadas), "habitantes": sum(pob.get(s, 0) for s, _ in geom_asignadas),
                             "metodo": "sección vigente ausente de la composición M06 → distrito de la unión de secciones conocidas más próxima; empate: mayor contacto"},
-                        "calendario": eqs.sha256(ROOT / CALENDARIO),
+                        "calendario": eqs.sha256(raiz_motor(ROOT) / CALENDARIO),
                         "historicos": {str(y): eqs.sha256(a.trabajo / "historicos" / f"seccionado_{y}.zip") for y in todos}},
             "cuadre": c}, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         ganadores[ele] = {d: ganador_h(r["votos"], hom, com, ele, sin) for d, r in red.items()}

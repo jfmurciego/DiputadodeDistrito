@@ -30,6 +30,11 @@ import io
 import json
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
@@ -90,7 +95,7 @@ def main(argv=None) -> int:
     tot = sum(p["poblacion_2025"] for p in provincias.values())
     afe = sum(p["poblacion_afectada_partidas"] for p in provincias.values())
     meta = {"schema": SCHEMA, "decision": "D-65 y D-80; peso D-13; preparación (sin consumidor hasta el ZIP de Interior)",
-            "csv": {"ruta": salida.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(cuerpo).hexdigest()},
+            "csv": {"ruta": salida.relative_to(raiz_motor(ROOT)).as_posix(), "sha256": hashlib.sha256(cuerpo).hexdigest()},
             "fuentes": {"seccionado_2026": {"url": f"{es.URL_INE}{a.s2026.name}", "sha256": es.sha256(a.s2026)},
                         "seccionado_2025": {"url": f"{es.URL_INE}{a.s2025.name}", "sha256": es.sha256(a.s2025)},
                         "padron_65034": {"url": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv",

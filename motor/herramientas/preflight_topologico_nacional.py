@@ -185,8 +185,8 @@ def run(parts_dir, output, root=ROOT, *, resume=False):
     frame, contract, evidence = load_inputs(parts_dir, root)
     versions = {"python": platform.python_version(), "shapely": shapely.__version__, "geos": shapely.geos_version_string,
                 "geopandas": gpd.__version__, "pyogrio": pyogrio.__version__, "numpy": np.__version__}
-    code_hashes = {name: bytes_hash((root / name).read_bytes()) for name in
-                   ("motor/ddd_core/congreso_topology.py", "motor/herramientas/preflight_topologico_nacional.py")}
+    code_hashes = {name: bytes_hash((raiz_motor(root) / name).read_bytes()) for name in
+                   ("ddd_core/congreso_topology.py", "herramientas/preflight_topologico_nacional.py")}
     run_binding = digest({"sources": evidence, "software": versions, "implementation": code_hashes})
     output.mkdir(parents=True, exist_ok=True)
     ledger = read_checkpoint(output, run_binding) if resume else {

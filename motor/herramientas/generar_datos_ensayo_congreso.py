@@ -21,6 +21,11 @@ import json
 import sys
 import tempfile
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
@@ -31,7 +36,7 @@ from herramientas import fuente_infoelectoral_mesas as fim  # noqa: E402
 ENSAYO_DATE = "2026-11-29"
 MARCA = "ENSAYO_2026-11-29_NO_OFICIAL"
 RELEASE_TAG = "fuente-ensayo-congreso-2026-11-29"
-MANIFEST = Path("motor/configuracion/ensayo_congreso_2026-11-29_MANIFEST.json")
+MANIFEST = Path("configuracion/ensayo_congreso_2026-11-29_MANIFEST.json")
 # territorio de ensayo → id de la elección 2023 del contrato Infoelectoral (el id del ensayo se deriva de él)
 TERRITORIOS = {
     "nac22": "congreso_huesca_2023-07-23",
@@ -39,7 +44,7 @@ TERRITORIOS = {
     "nac52": "congreso_melilla_2023-07-23",
 }
 FIELDS = fim.OUTPUT_FIELDS + ("ensayo",)
-EQUIVALENCIA = Path("motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
+EQUIVALENCIA = Path("configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
 EQUIVALENCIA_SHA256 = "d57d5fcfd80372b4842edc914bd43f89a655c91f996d4bd8bbceb5fd6fbfb35e"
 
 
@@ -116,7 +121,7 @@ def repartir_claves_2026(csv_in: Path, csv_out: Path, tabla: dict[str, list[tupl
 def generar(zip_path: Path, out_dir: Path, root_dir: Path = Path(".")) -> dict:
     out_dir.mkdir(parents=True, exist_ok=True)
     infoelectoral = yaml.safe_load((root_dir / fim.DEFAULT_PATH).read_text(encoding="utf-8"))["contracts"]
-    tabla = cargar_tabla(root_dir / EQUIVALENCIA)
+    tabla = cargar_tabla(raiz_motor(root_dir) / EQUIVALENCIA)
     files = {}
     zip_sha = None
     for tid, election_2023 in TERRITORIOS.items():
@@ -163,7 +168,7 @@ def main() -> None:
     ap.add_argument("--manifest", type=Path, help="Dónde escribir el MANIFEST (por defecto, el del repo)")
     ns = ap.parse_args()
     manifest = generar(ns.zip, ns.out_dir, ns.root_dir)
-    target = ns.manifest or (ns.root_dir / MANIFEST)
+    target = ns.manifest or (raiz_motor(ns.root_dir) / MANIFEST)
     target.write_text(json.dumps(manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(json.dumps({t: {"file": f["file"], "sha256": f["sha256"]} for t, f in manifest["files"].items()}, indent=2))
 

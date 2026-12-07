@@ -26,11 +26,16 @@ import json
 import re
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 INDICE = "motor/orchestracion/fuentes_r2.json"
 TABLA = "datos/fuentes/observatorio_autonomicas/iturriak.html"
-CONTRATOS = "motor/configuracion/contratos_infoelectoral.yaml"
+CONTRATOS = "configuracion/contratos_infoelectoral.yaml"
 SIN_ACREDITAR = "sin acreditar"
 ACREDITADA = "acreditada"
 
@@ -75,7 +80,7 @@ def evidencias(raiz: Path) -> list[str]:
     """Reglas cuya frase de acreditación ya no consta en su fichero."""
     fallos = []
     for _, _, fuente, frases in REGLAS:
-        ruta = raiz / fuente
+        ruta = (raiz_motor(raiz) if fuente == CONTRATOS else raiz) / fuente  # T-754: CONTRATOS vive en motor/
         texto = ruta.read_text(encoding="utf-8") if ruta.exists() else ""
         for f in frases:
             if f not in texto:

@@ -36,6 +36,11 @@ import time
 import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 try:  # dentro del repositorio; el guion lo ejecuta fuera con --fuera-del-repositorio y los trae con su sha256
     from herramientas import espejo_ine_ogc as esp
@@ -364,7 +369,7 @@ def procesar_tag(env, tag: str, piezas: "list[Pieza]", trabajo: Path, solo_bajar
             fila["estado"] = "bajada_ok"
         return
     if nuevas:
-        rel_id = rel.id or env.crear_release(tag, f"Espejo de fuentes oficiales ({tag}); huellas en los índices de motor/orchestracion/ (T-711).")
+        rel_id = rel.id or env.crear_release(tag, f"Espejo de fuentes oficiales ({tag}); huellas en los índices de orchestracion/ (T-711).")
         for p, fila in nuevas:
             env.subir(rel_id, carpeta / p.asset, p.asset, "application/gzip" if p.asset.endswith(".gz") else "application/zip" if p.asset.endswith(".zip") else "application/geo+json")
             fila["estado"] = "subida"
@@ -399,7 +404,7 @@ def preparar_fuera(env, raiz: Path) -> None:
         destino = raiz / ruta
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(env.gh_bytes([f"repos/{REPOSITORIO}/contents/{ruta}?ref=main"]))
-    sys.path.insert(0, str(raiz))
+    sys.path.insert(0, str(raiz_motor(raiz)))
     from herramientas import espejo_ine_ogc as e, subir_fuentes_r2 as s  # noqa: E402
     esp, S = e, s
 

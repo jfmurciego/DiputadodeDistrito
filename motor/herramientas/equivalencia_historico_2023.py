@@ -30,6 +30,11 @@ import io
 import json
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
@@ -108,7 +113,7 @@ def main(argv=None) -> int:
         afe = sum(p["poblacion_afectada_partidas"] for p in provincias.values())
         meta = {"schema": SCHEMA, "decision": "D-105; regla M07 7.4.0 (sección entera al distrito de más población); peso D-13",
                 "eleccion": TABLA_FUENTES[an][0],
-                "csv": {"ruta": salida.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(cuerpo).hexdigest()},
+                "csv": {"ruta": salida.relative_to(raiz_motor(ROOT)).as_posix(), "sha256": hashlib.sha256(cuerpo).hexdigest()},
                 "fuentes": {f"seccionado_{an}": {"url": f"{es.URL_INE}seccionado_{an}.zip", "sha256": TABLA_FUENTES[an][1]},
                             "seccionado_2023": {"url": f"{es.URL_INE}seccionado_2023.zip", "sha256": SHA_2023},
                             "padron_65034": {"url": "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv",

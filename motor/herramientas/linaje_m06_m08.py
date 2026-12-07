@@ -32,7 +32,7 @@ from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  
 
 def m06_run_acreditado(m08_run: object, territorio: str, root: Path = ROOT) -> str | None:
     """Run del M06 que consumió la 04 del run `m08_run`, según su manifiesto; None si no lo acredita."""
-    ruta = raiz_motor(root) / "territorios" / carpeta_de(root, territorio) / "evidencia" / "ejecuciones_completas" / f"{m08_run}.json"
+    ruta = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territorio) / "evidencia" / "ejecuciones_completas" / f"{m08_run}.json"
     try:
         man = json.loads(ruta.read_text(encoding="utf-8"))
     except (OSError, ValueError):

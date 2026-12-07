@@ -56,7 +56,7 @@ _ESTADO = re.compile(r"^[a-z0-9_]+/\d+/ddd-state-\d+-(M0\d[A-Z]?)\.zip$")
 _P10 = re.compile(r"^arc-e/paquetes-p10/([0-9a-f]{64})\.zip$")
 _ETAPAS_BATERIA = {"M01", "M02", "M03", "M03U"}
 PROTEGIDAS = ("fuentes/", "interno/", "mapas/")  # árbol nuevo (D-188): nunca se poda con esta herramienta
-CATALOGO = "motor/configuracion/catalogo_preparacion.yaml"
+CATALOGO = "configuracion/catalogo_preparacion.yaml"
 
 
 def sha256_fichero(ruta: Path) -> str:
@@ -86,14 +86,14 @@ def paquetes_citados(root: Path = ROOT) -> list[dict]:
     Falla cerrado (ValueError P10_CITADOS_INCOMPLETOS): catálogo sin ediciones, una edición sin package_sha256 en contrato ni catálogo, o un
     recuento distinto del de ediciones del catálogo (hoy 120)."""
     import yaml
-    cat = yaml.safe_load((root / CATALOGO).read_text(encoding="utf-8")) or {}
+    cat = yaml.safe_load((raiz_motor(root) / CATALOGO).read_text(encoding="utf-8")) or {}
     out, vistos, sin_sha, ediciones = [], set(), [], 0
     for t in cat.get("territories") or []:
         tid = t.get("territory_id")
         for ed, e in sorted((t.get("editions") or {}).items()):
             ediciones += 1
             # el del contrato (`generation_state`), que es el que archiva `bateria_motor archivar-p10`; sin él, el de la evidencia del catálogo
-            contrato = root / str((e or {}).get("contract_path") or "")
+            contrato = raiz_motor(root) / str((e or {}).get("contract_path") or "")
             h = None
             if (e or {}).get("contract_path") and contrato.is_file():
                 h = ((yaml.safe_load(contrato.read_text(encoding="utf-8")) or {}).get("generation_state") or {}).get("package_sha256")
@@ -232,7 +232,7 @@ def claves_paquete_p10(territorio: str, root: Path = ROOT) -> list[str]:
     nueva = None
     try:
         import yaml
-        ed = str((yaml.safe_load((root / CATALOGO).read_text(encoding="utf-8")) or {}).get("default_edition") or "")
+        ed = str((yaml.safe_load((raiz_motor(root) / CATALOGO).read_text(encoding="utf-8")) or {}).get("default_edition") or "")
         nueva = rutas_r2.ruta_paquete_p10(territorio, ed)
     except (OSError, rutas_r2.RutaInvalida, KeyError, ValueError):
         nueva = None
@@ -247,7 +247,7 @@ def clave_paquete_p10(territorio: str, root: Path = ROOT) -> Optional[str]:
         sys.path.insert(0, str(ROOT / "motor"))
     from ddd_core.territorio_ids import carpeta_de, resolver_id
     nuevo = resolver_id(territorio)
-    ruta = raiz_motor(root) / "territorios" / carpeta_de(root, nuevo) / "config" / f"{nuevo}_2025.yaml"
+    ruta = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), nuevo) / "config" / f"{nuevo}_2025.yaml"
     if not ruta.is_file():
         return None
     h = ((yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}).get("generation_state") or {}).get("package_sha256")

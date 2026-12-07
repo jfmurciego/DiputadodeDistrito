@@ -60,6 +60,11 @@ import urllib.request
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 from typing import Callable, Optional
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -70,9 +75,9 @@ try:  # T-717
     from herramientas import aws_r2  # noqa: E402
 except ImportError:
     import aws_r2  # noqa: E402
-CATALOGO = "motor/orchestracion/estado_operativo.json"
-VISOR = "motor/orchestracion/publicaciones_visor.json"
-MANIFIESTO = "motor/orchestracion/archivo_r2.json"
+CATALOGO = "orchestracion/estado_operativo.json"
+VISOR = "orchestracion/publicaciones_visor.json"
+MANIFIESTO = "orchestracion/archivo_r2.json"
 SCHEMA = "ddd.archivo-r2/1.0"
 
 _NOMBRE = re.compile(r"^ddd-(state|audit|source-package)-")
@@ -115,10 +120,10 @@ def referencias(root: Path) -> tuple[dict[str, str], dict[str, str]]:
             for v in x:
                 visitar(v, territorio)
 
-    cat = root / CATALOGO
+    cat = raiz_motor(root) / CATALOGO
     if cat.is_file():
         visitar(json.loads(cat.read_text(encoding="utf-8")))
-    vis = root / VISOR
+    vis = raiz_motor(root) / VISOR
     if vis.is_file():
         for p in json.loads(vis.read_text(encoding="utf-8")).get("products", []):
             run = str(p.get("run_id") or "")
@@ -201,7 +206,7 @@ _KIND = {"canonical_m06": "m06", "canonical_m08": "m08"}
 
 def publicados(root: Path) -> dict[tuple[str, str], str]:
     """(territorio id nuevo, "m06" | "m08") → run publicado de ese tipo (el mayor en motor/orchestracion/publicaciones_visor.json)."""
-    vis = root / VISOR
+    vis = raiz_motor(root) / VISOR
     out: dict[tuple[str, str], str] = {}
     if not vis.is_file():
         return out
@@ -618,7 +623,7 @@ def main(argv=None) -> int:
         return 1
     nombres, runs = referencias(root)
     vivos = listar_artefactos_gh(repo, token)
-    man = cargar_manifiesto(root / MANIFIESTO)
+    man = cargar_manifiesto(raiz_motor(root) / MANIFIESTO)
     if a.simular:
         for x in seleccionar(vivos, nombres, runs):
             print(f"{x.get('expires_at')}  {clave(x)}  {x.get('size_in_bytes')}")
@@ -631,7 +636,7 @@ def main(argv=None) -> int:
     res = archivar(vivos, nombres, runs, man, descargar_gh(repo, token), sha, subir, bucket,
                    caduca_antes=a.caduca_antes, maximo=a.max, empaquetar=empaquetar_minimo(),
                    publicado=publicados(root), r2_cab=r2_cabecera(bucket, cuenta))
-    cambio = guardar_manifiesto(root / MANIFIESTO, man)
+    cambio = guardar_manifiesto(raiz_motor(root) / MANIFIESTO, man)
     print(json.dumps({k: (len(v) if k != "errores" else v) for k, v in res.items()}, ensure_ascii=False))
     for p in res["perdidos"]:
         print(f"::warning::Artefacto referenciado ya caducado y sin archivar: {p}")

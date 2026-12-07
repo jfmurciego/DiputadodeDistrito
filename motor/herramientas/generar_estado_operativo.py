@@ -83,10 +83,10 @@ def load_yaml(path: Path) -> dict:
 
 def _load_receipt(root: Path, state: dict, territory_id: str, edition: str, key: str) -> dict:
     rel = str((state.get("evidence") or {}).get(key) or "")
-    prefix = f"motor/territorios/{territory_id}/evidencia/catalogo/"
+    prefix = f"territorios/{territory_id}/evidencia/catalogo/"
     if not rel.startswith(prefix):
         return {}
-    path = root / rel
+    path = raiz_motor(root) / rel
     if not path.is_file():
         return {}
     try:
@@ -415,7 +415,7 @@ def _build_source_readiness(root: Path, master: dict) -> dict:
 
 def _latest_run(root: Path, tid: str, edition: str) -> dict:
     """Última ejecución completa registrada: dónde se paró y por qué, sin leer logs."""
-    folder = raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas"
+    folder = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), tid) / "evidencia" / "ejecuciones_completas"
     runs = sorted((int(p.stem), p) for p in folder.glob("*.json") if p.stem.isdigit()) if folder.is_dir() else []
     if not runs:
         return {}
@@ -432,7 +432,7 @@ def _latest_run(root: Path, tid: str, edition: str) -> dict:
     stopped = failed[0] if failed else None
     reason = None
     if stopped and stopped.startswith("02"):
-        preflight = raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "catalogo" / f"generation_preflight_{edition}.json"
+        preflight = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), tid) / "evidencia" / "catalogo" / f"generation_preflight_{edition}.json"
         try:
             gate = (json.loads(preflight.read_text(encoding="utf-8")).get("effective_gate") or {})
         except (OSError, json.JSONDecodeError):
@@ -481,7 +481,7 @@ def _clear_publication_only_stop(last_run: dict, complete: bool, published: bool
 
 def _m08_consumed_current_m06(root: Path, tid: str, electoral_run: object, territorial_run: object) -> bool:
     """El manifiesto del run M08 acredita que su 04 terminó consumiendo el M06 vigente."""
-    path = raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas" / f"{electoral_run}.json"
+    path = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), tid) / "evidencia" / "ejecuciones_completas" / f"{electoral_run}.json"
     try:
         manifest = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError):
@@ -653,7 +653,7 @@ def build(root: Path, edition: str) -> dict:
         "country_name": COUNTRY_NAME,
         "country_display_name": format_country_label(),
         "generated_at": datetime.now(timezone.utc).isoformat(),
-        "source_of_truth": "motor/configuracion/catalogo_territorios_espana_2025.yaml + motor/configuracion/catalogo_preparacion.yaml + motor/configuracion/preparacion_legislatura_vigente.yaml + motor/configuracion/registro_electoral.yaml + motor/territorios/*/evidencia/catalogo/*.json",
+        "source_of_truth": "configuracion/catalogo_territorios_espana_2025.yaml + configuracion/catalogo_preparacion.yaml + configuracion/preparacion_legislatura_vigente.yaml + configuracion/registro_electoral.yaml + territorios/*/evidencia/catalogo/*.json",
         "source_readiness": source_readiness,
         "pipeline": [
             "01 · Preparación de Datos Territoriales", "Puerta de validación · 01 → 02",

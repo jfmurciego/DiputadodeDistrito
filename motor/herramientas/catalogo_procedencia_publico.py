@@ -47,7 +47,7 @@ RE_ID = re.compile(r"[A-Za-z0-9_]{1,40}")
 RE_NOMBRE_LARGO = re.compile(r"[^/\\:<>\n]{1,120}")
 RE_VERSION = re.compile(r"[0-9A-Za-z][0-9A-Za-z.+\-]{0,30}")
 RE_NOMBRE = re.compile(r"[A-Za-zÁÉÍÓÚáéíóúñÑ0-9 ._\-]{1,60}")
-PROHIBIDO = re.compile(r"\b\d{10,}\b|motor/territorios/|receipt|r2://|actions/runs", re.I)
+PROHIBIDO = re.compile(r"\b\d{10,}\b|territorios/|receipt|r2://|actions/runs", re.I)
 
 
 class ErrorCatalogo(Exception):

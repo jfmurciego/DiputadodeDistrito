@@ -66,6 +66,11 @@ import tempfile
 import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fuente_r2  # noqa: E402
@@ -74,7 +79,7 @@ from numeracion_publica import numero_publico  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[2]
 FIJADO = Path("motor/configuracion/doble_vuelta_publicada.json")
-PUBLICACIONES = Path("motor/orchestracion/publicaciones_visor.json")
+PUBLICACIONES = Path("orchestracion/publicaciones_visor.json")
 ESCENARIOS = ("dv_base", "dv_A", "dv_B")
 COLUMNAS = ["district_id", "escenario", "vuelta_decisiva", "candidatura_ganadora", "bloque_ganador", "votos_1v", "cuota_1v",
             "finalista_a", "finalista_b", "votos_a_2v", "votos_b_2v", "cuota_ganador_2v", "votos_abstencion", "empate"]
@@ -327,7 +332,7 @@ def procesar_geometria(t: str, geojson: bytes, ids_datos: set[int]) -> bytes:
 def nombres(root: Path) -> dict[str, tuple[str, str]]:
     """id → (nombre, etiqueta) del registro del visor (territory_label; el nombre sin el prefijo «Congreso »)."""
     out = {}
-    for p in json.loads((root / PUBLICACIONES).read_text(encoding="utf-8"))["products"]:
+    for p in json.loads((raiz_motor(root) / PUBLICACIONES).read_text(encoding="utf-8"))["products"]:
         if p.get("kind") == "canonical_m08" and p.get("territory_label"):
             e = str(p["territory_label"])
             out[p["territory_id"]] = (e[len(PREFIJO_ETIQUETA):] if e.startswith(PREFIJO_ETIQUETA) else e, e)

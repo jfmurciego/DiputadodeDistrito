@@ -15,6 +15,11 @@ ANTERIOR: legacy/herramientas/registrar_ejecucion_v1.1.0.py
 from __future__ import annotations
 import argparse,datetime as dt,hashlib,json,os,platform,subprocess,sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 ROOT=Path(__file__).resolve().parents[2]
 def sha256(p:Path):
     h=hashlib.sha256()
@@ -35,7 +40,7 @@ def main():
     data.update({'run_id':a.run_id,'git_commit':os.getenv('GITHUB_SHA') or git(['rev-parse','HEAD']),'python':sys.version,'platform':platform.platform(),'configuracion':a.params})
     if params.exists():data['configuracion_sha256']=sha256(params)
     if a.phase=='start':
-        data['started_at_utc']=now;data['inputs']={str(x.relative_to(ROOT)):meta(x) for x in sorted((ROOT/'motor/inputs').glob('*')) if x.is_file() and x.name!='README.md'};data['modulos']={str(x.relative_to(ROOT)):meta(x) for x in sorted((ROOT/'motor/modulos').glob('*.py'))}
+        data['started_at_utc']=now;data['inputs']={str(x.relative_to(raiz_motor(ROOT))):meta(x) for x in sorted((ROOT/'motor/inputs').glob('*')) if x.is_file() and x.name!='README.md'};data['modulos']={str(x.relative_to(raiz_motor(ROOT))):meta(x) for x in sorted((ROOT/'motor/modulos').glob('*.py'))}
     else:
         data['finished_at_utc']=now;data['outputs']={str(x.relative_to(run)):meta(x) for x in sorted(run.rglob('*')) if x.is_file() and x.name!='MANIFIESTO_EJECUCION.json'}
     p.write_text(json.dumps(data,ensure_ascii=False,indent=2),encoding='utf-8')

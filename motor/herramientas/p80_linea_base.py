@@ -92,7 +92,7 @@ def preparar(salida: Path, b=None) -> int:
     import argparse
     if b is None:
         import herramientas.bateria_motor as b
-    b.contrato = lambda t: b.ROOT / "motor/territorios" / b.carpeta_de(b.ROOT, t) / "config" / f"{t}_2026.yaml"  # como entradas2026.py (T-666)
+    b.contrato = lambda t: b.ROOT / "motor/territorios" / b.carpeta_de(raiz_motor(b.ROOT), t) / "config" / f"{t}_2026.yaml"  # como entradas2026.py (T-666)
     b.nacionales(argparse.Namespace())
     nac = json.loads((b.NACIONAL / "NACIONALES.json").read_text(encoding="utf-8"))["ficheros"]
     rc = 0
@@ -113,7 +113,7 @@ def formar(salida: Path, raiz: Path = RAIZ, territorios=TERRITORIOS) -> int:
     destino.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "PYTHONHASHSEED": "0"}
     for t in territorios:
-        carpeta = raiz_motor(raiz) / "territorios" / carpeta_de(raiz, t)
+        carpeta = raiz_motor(raiz) / "territorios" / carpeta_de(raiz_motor(raiz), t)
         params = carpeta / "config" / f"{t}_2026.yaml"
         cache = carpeta / ".cache" / "ddd" / "preparacion" / f"{t}_2026"
         r4 = r5 = "NA"

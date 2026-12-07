@@ -32,11 +32,16 @@ import re
 import sys
 from datetime import date
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
-REGISTRY = Path("motor/configuracion/registro_electoral.yaml")
-MASTER = Path("motor/configuracion/catalogo_territorios_espana_2025.yaml")
+REGISTRY = Path("configuracion/registro_electoral.yaml")
+MASTER = Path("configuracion/catalogo_territorios_espana_2025.yaml")
 
 
 # Workflow, input del territorio y entradas fijas de cada fase.
@@ -80,8 +85,8 @@ def _load(path: Path) -> dict:
 
 def load_units(root: Path = Path(".")) -> list[dict]:
     """Una unidad por territorio del registro electoral, con su clave canónica y alias."""
-    registry = _load(root / REGISTRY)
-    master = _load(root / MASTER) if (root / MASTER).is_file() else {}
+    registry = _load(raiz_motor(root) / REGISTRY)
+    master = _load(raiz_motor(root) / MASTER) if (raiz_motor(root) / MASTER).is_file() else {}
     plates = {str(p.get("territory_id")): str(p.get("plate_code") or "")
               for p in master.get("pilot_territories") or []}
     edition = str(registry.get("edition") or "")

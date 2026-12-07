@@ -240,9 +240,9 @@ def _protected_zip(parts_dir: Path, name: str, target: Path) -> dict:
     actual = _hash_path(target)
     if actual != expected:
         raise ValueError(f"PROTECTED_SOURCE_SHA_MISMATCH:{name}:{actual}")
-    return {"path": f"motor/inputs/partes/{name}.partXX", "bytes": target.stat().st_size,
+    return {"path": f"inputs/partes/{name}.partXX", "bytes": target.stat().st_size,
             "sha256": actual, "part_sha256": actual_parts,
-            "manifest_path": "motor/inputs/partes/MANIFEST_PARTES.sha256"}
+            "manifest_path": "inputs/partes/MANIFEST_PARTES.sha256"}
 
 
 def _shapefile_frame(source: Path) -> tuple[gpd.GeoDataFrame, dict]:
@@ -398,7 +398,7 @@ def materialize(parts_dir: Path, crosswalk_path: Path, output: Path) -> dict:
                 "format": "CSV joined to N07 attributes by exact CUSEC",
                 "geometry_coordinates_duplicated": False,
                 "geometry_join_key": "CUSEC",
-                "geometry_source": "protected official 2025 sectioning ZIP; reassembled from motor/inputs/partes/",
+                "geometry_source": "protected official 2025 sectioning ZIP; reassembled from inputs/partes/",
                 "consumer_note": "Join this CSV to the official geometry by CUSEC; the manifest records its protected ZIP hash and EPSG:25830. No geometry reassignment or coordinate transformation is performed.",
             },
             "geometry": geometry_audit,
@@ -408,7 +408,7 @@ def materialize(parts_dir: Path, crosswalk_path: Path, output: Path) -> dict:
                          "attributes_equal_to_n07": True, "losses": 0, "extras": 0,
                          "duplicates": 0, "invalid_values": 0},
             "reproduction": {
-                "command": "python motor/herramientas/materializar_fuentes_nacionales_ine.py --parts-dir motor/inputs/partes --crosswalk docs/ESTUDIOS/N07_20261011/result/crosswalk.csv --output <new-directory>",
+                "command": "python herramientas/materializar_fuentes_nacionales_ine.py --parts-dir inputs/partes --crosswalk docs/ESTUDIOS/N07_20261011/result/crosswalk.csv --output <new-directory>",
                 "official_downloads": 0,
                 "network": "not used",
                 "n07_geometry_replay": "crosswalk protected input; member and identity hashes compared",

@@ -25,6 +25,11 @@ import re
 import shutil
 import zipfile
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 from pyproj import Transformer
@@ -372,7 +377,7 @@ def add_registered_ensemble(entry: dict, materialized_root: Path, site: Path, re
 
 
 def _decorate_and_sort(results: list[dict], repository_root: Path) -> list[dict]:
-    catalog = master_index(repository_root / "motor/configuracion/catalogo_territorios_espana_2025.yaml")
+    catalog = master_index(raiz_motor(repository_root) / "configuracion/catalogo_territorios_espana_2025.yaml")
     priority = {"canonical_m08": 0, "canonical_m06": 1, "scenario_m08": 2, "scenario_m06": 3, "ensemble_candidate": 4, "static": 5,
                 "historico_m08": 6, "historico_m06": 7}
     for item in results:

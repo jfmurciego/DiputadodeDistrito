@@ -82,20 +82,20 @@ for _p in (ROOT, ROOT / "motor/herramientas"):
 
 VERSION = "1.6.0"
 SCHEMA = "ddd.contrato-historico-epoca/1.0"
-DIR_CONTRATOS = "motor/configuracion/historico_epoca"
-FUENTES_R2 = "motor/orchestracion/fuentes_r2.json"
-ESPEJO = "motor/orchestracion/fuente_nazioenbehatokia.json"
+DIR_CONTRATOS = "configuracion/historico_epoca"
+FUENTES_R2 = "orchestracion/fuentes_r2.json"
+ESPEJO = "orchestracion/fuente_nazioenbehatokia.json"
 SUMAS_T357 = "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"
 CARTOGRAFIA_CENSO_2011 = "cartografia_censo2011_nacional.zip"  # secciones del Censo 2011 (T-357, sha256 acreditado): donante de 2011
 SUMAS_T364 = "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"
-LEGISLATURA = "motor/configuracion/legislatura_vigente.yaml"
+LEGISLATURA = "configuracion/legislatura_vigente.yaml"
 # elección → clave del espejo, fecha (reagregacion_historico.FECHAS), CSV BOE (historico_campana.OFICIAL_BOE) y año de referencia
 # de la población (D-126, poblacion_seccion_historica.ELECCIONES). Se comprueban contra esos módulos en `_eleccion`.
 ELECCIONES = {"2011-11": "201111", "2015-12": "201512", "2016-06": "201606", "2019-04": "201904", "2019-11": "201911"}
 VOTOS_FUERA_CSV = "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv"  # votos del Observatorio en secciones fuera del seccionado (2011-11), D-158
 APARTADAS_POR_VOTOS = ("2011-11",)  # elecciones con provincias apartadas por votos sin asignar > 0,1 % (D-158)
 UMBRAL_RELLENO_PCT = 1  # D-126: > 1 % de población rellenada → la provincia no se publica sin decisión del propietario
-EXENCIONES_RELLENO = "motor/configuracion/historico_epoca/exenciones_relleno_epoca.json"  # D-197: provincias de un diputado exentas del 1 %
+EXENCIONES_RELLENO = "configuracion/historico_epoca/exenciones_relleno_epoca.json"  # D-197: provincias de un diputado exentas del 1 %
 
 
 class ErrorContrato(SystemExit):
@@ -430,10 +430,10 @@ def _eleccion(eleccion: str, root: Path = ROOT) -> dict:
     import historico_campana as hc
     from reagregacion_historico import FECHAS
     clave = ELECCIONES[eleccion]
-    anio_secc = {e["clave"]: e["seccionado"] for e in _json(ESPEJO, root)["elecciones"]}[clave]
+    anio_secc = {e["clave"]: e["seccionado"] for e in _json(ESPEJO, raiz_motor(root))["elecciones"]}[clave]
     tipo, anio_pob = psh.ELECCIONES[eleccion]
     return {"eleccion": eleccion, "clave_espejo": clave, "fecha": FECHAS[clave], "seccionado": int(anio_secc),
-            "poblacion_anio": int(anio_pob), "poblacion_fuente": tipo, "csv_boe": f"motor/configuracion/resultados_oficiales_congreso_{hc.OFICIAL_BOE[clave]}.csv"}
+            "poblacion_anio": int(anio_pob), "poblacion_fuente": tipo, "csv_boe": f"configuracion/resultados_oficiales_congreso_{hc.OFICIAL_BOE[clave]}.csv"}
 
 
 def _sumas_t357(root: Path) -> dict:
@@ -494,7 +494,7 @@ def escanos_boe(ruta: Path) -> dict[str, dict]:
 
 def _territorios(root: Path) -> dict[str, str]:
     import yaml
-    cfg = yaml.safe_load((root / LEGISLATURA).read_text(encoding="utf-8"))
+    cfg = yaml.safe_load((raiz_motor(root) / LEGISLATURA).read_text(encoding="utf-8"))
     return {str(r["codigo"]): str(r["territory_id"]) for r in cfg["territorios"]
             if str(r.get("territory_id") or "").startswith("nac")}
 
@@ -507,13 +507,13 @@ def pct(parte: int, total: int) -> str:
     return f"{n // 10000}.{n % 10000:04d}"
 
 
-TOTAL_MUNICIPAL_2011 = "motor/configuracion/historico_epoca/total_municipal_censo_2011.json"
+TOTAL_MUNICIPAL_2011 = "configuracion/historico_epoca/total_municipal_censo_2011.json"
 
 
 def leer_total_municipal(path: Path, root: Path = ROOT) -> tuple[dict[str, int], dict]:
     """D-185: total municipal del Censo 2011 (INE 1mun00, «Ambos sexos» / «Total», 1-nov-2011) → ({municipio de 5 cifras: población}, declaración).
     Falla cerrado si el sha256 no es el acreditado en `total_municipal_censo_2011.json`."""
-    decl = _json(TOTAL_MUNICIPAL_2011, root)
+    decl = _json(TOTAL_MUNICIPAL_2011, raiz_motor(root))
     if sha256(path) != decl["fuente"]["sha256"]:
         raise ErrorContrato(f"TOTAL_MUNICIPAL_HUELLA_DISTINTA {path.name}")
     out: dict[str, int] = {}
@@ -530,7 +530,7 @@ def aplicar_exenciones_relleno(c: dict, root: Path = ROOT) -> dict:
     """D-197 (propietario, 23-11): una provincia de UN diputado declarada en `exenciones_relleno_epoca.json` queda exenta del tope del 1 %
     de población estimada (un único distrito: el reparto interno no cambia el mapa). Pasa de BLOQUEADA_RELLENO a LISTA con
     `exencion_relleno`. Falla cerrado si la declaración es de otro seccionado, si K ≠ 1 o si la estimada medida no coincide."""
-    ruta = root / EXENCIONES_RELLENO
+    ruta = raiz_motor(root) / EXENCIONES_RELLENO
     if not ruta.exists():
         return c
     e = (json.loads(ruta.read_text(encoding="utf-8")).get("elecciones") or {}).get(c.get("eleccion")) or {}
@@ -567,7 +567,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
     tm_decl = None
     if total_municipal_fuente is not None:
         total_municipal, tm_decl = leer_total_municipal(total_municipal_fuente, root)
-    fr2 = _json(FUENTES_R2, root)["fuentes"]
+    fr2 = _json(FUENTES_R2, raiz_motor(root))["fuentes"]
     nombre_secc = f"seccionado_{e['seccionado']}.zip"
     s = fr2.get(nombre_secc) or {}
     sumas = _sumas_t357(root)
@@ -580,7 +580,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
     if sha256(csv_boe) != meta_boe["sha256_csv"]:
         raise ErrorContrato(f"CSV_BOE_HUELLA_DISTINTA {e['csv_boe']}")
     boe = escanos_boe(csv_boe)
-    espejo = _json(ESPEJO, root)
+    espejo = _json(ESPEJO, raiz_motor(root))
     pob = leer_tabla(tabla, eleccion)
     if seccionado is None or sha256(seccionado) != s["sha256"]:
         raise ErrorContrato(f"SECCIONADO_REQUERIDO {nombre_secc} con sha256 {s['sha256']}")
@@ -663,7 +663,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
             # sin «/» ni extensión: ddd_core.config.load_params_yaml lo tomaría por ruta en el contrato de provincia
             "k_rationale": f"D-125: K = escaños oficiales de {t} en la elección {eleccion} según {meta_boe.get('boe')} "
                            f"(CSV de T-330, sha256 {meta_boe['sha256_csv'][:12]})",
-            "contrato_base": {"ruta": base.relative_to(root).as_posix(), "sha256": sha256(base)},
+            "contrato_base": {"ruta": base.relative_to(raiz_motor(root)).as_posix(), "sha256": sha256(base)},
             "votos": {"ruta": ruta, "sha256": fv["sha256"], "bytes": fv.get("bytes"), "r2_clave": rv.get("clave")},
             "poblacion": {"secciones": len(filas), "total": total, "secciones_no_dato": len(rell),
                           "poblacion_no_dato": prell, "pct_no_dato": pct(prell, total), "secciones_sin_dato": sin_dato,
@@ -688,7 +688,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
     return aplicar_exenciones_relleno({
         "schema": SCHEMA, "version": version, "anterior": anterior,
         "motivo": "D-125 (opción A: distritos con los datos de cada época), D-126/D-128 (población), T-199 (elección en el registro)",
-        "generado_con": f"motor/herramientas/contrato_historico_epoca.py {VERSION}",
+        "generado_con": f"herramientas/contrato_historico_epoca.py {VERSION}",
         "eleccion": eleccion, "fecha": e["fecha"], "clave_espejo": e["clave_espejo"],
         "seccionado": {"anio": e["seccionado"], "fichero": nombre_secc, "sha256": s["sha256"], "origen_url": s.get("origen_url"),
                        "r2_clave": s["clave"], "campo_seccion": "CUSEC",
@@ -710,7 +710,7 @@ def construir_contrato(eleccion: str, tabla: Path, tabla_origen: str, version: s
                       "fuentes": {k: sumas.get(k) for k in ("30832.csv", "indicadores_seccion_censal_csv.zip")}},
         "escanos": {"csv": e["csv_boe"], "sha256": meta_boe["sha256_csv"], "boe": meta_boe.get("boe"),
                     "regla": "K de la provincia = escanos_circunscripcion del BOE de la elección (D-125)"},
-        "votos": {"fuente": "nazioenbehatokia", "manifiesto": ESPEJO, "manifiesto_sha256": sha256(root / ESPEJO)},
+        "votos": {"fuente": "nazioenbehatokia", "manifiesto": ESPEJO, "manifiesto_sha256": sha256(raiz_motor(root) / ESPEJO)},
         "puerta": {"m07": "PASS o PASS_WITH_DECLARED_EXCEPTIONS con votos sin asignar ≤ 0,1 % (2011: D-70)",
                    "contraste_boe": "historico_campana.contraste_boe (por partido, cobertura total, TOLERANCIA de cuadre_historico_espana)",
                    "escanos": "K del contrato = escaños BOE = distritos del M08"},
@@ -725,7 +725,7 @@ def escribir_json(path: Path, data: dict) -> str:
 
 
 def ruta_contrato(eleccion: str, root: Path = ROOT) -> Path:
-    return root / DIR_CONTRATOS / f"contrato_{eleccion.replace('-', '_')}.json"
+    return raiz_motor(root) / DIR_CONTRATOS / f"contrato_{eleccion.replace('-', '_')}.json"
 
 
 def run_name(territorio: str, eleccion: str) -> str:
@@ -901,7 +901,7 @@ def contrato_provincia(base: dict, c: dict, cpro: str, eleccion: str, secc_rel: 
 def _topologia_declarada(root: Path, c: dict, eleccion: str, cpro: str, secc: Path) -> list[dict]:
     """T-405: acreditaciones de municipios no conexos de la época (topologia_administrativa.json), comprobadas contra el seccionado:
     sha256 de la fuente, secciones existentes y todas del municipio declarado. Sin declaración: lista vacía (el motor decide)."""
-    ruta = root / DIR_CONTRATOS / "topologia_administrativa.json"
+    ruta = raiz_motor(root) / DIR_CONTRATOS / "topologia_administrativa.json"
     if not ruta.exists():
         return []
     e = (json.loads(ruta.read_text(encoding="utf-8")).get("elecciones") or {}).get(eleccion)
@@ -927,7 +927,7 @@ def _puentes_de_epoca(root: Path, c: dict, eleccion: str, cpro: str, base: dict,
     """T-400: puentes del contrato base con un extremo ausente del seccionado de la época. Si hay declaración atada al sha256 del
     seccionado (`puentes_epoca.json`), el puente se omite: la sección declarada (debe existir y ser del mismo municipio) ya
     contiene el extremo y lo une por geometría; sin declaración, FALLA cerrado. Los puentes sin extremo ausente pasan tal cual."""
-    ruta = root / DIR_CONTRATOS / "puentes_epoca.json"
+    ruta = raiz_motor(root) / DIR_CONTRATOS / "puentes_epoca.json"
     e = {}
     if ruta.exists():
         e = (json.loads(ruta.read_text(encoding="utf-8")).get("elecciones") or {}).get(eleccion) or {}
@@ -952,7 +952,7 @@ def _puentes_de_epoca(root: Path, c: dict, eleccion: str, cpro: str, base: dict,
 
 def _exenciones_declaradas(root: Path, eleccion: str | None, cpro: str | None, c: dict | None) -> list[dict]:
     """D-185: exenciones de suelo de partición declaradas para (elección, provincia) en `exenciones_suelo_epoca.json`, atadas al sha256 del seccionado."""
-    ruta = root / DIR_CONTRATOS / "exenciones_suelo_epoca.json"
+    ruta = raiz_motor(root) / DIR_CONTRATOS / "exenciones_suelo_epoca.json"
     if not (ruta.exists() and eleccion and cpro and c):
         return []
     e = (json.loads(ruta.read_text(encoding="utf-8")).get("elecciones") or {}).get(eleccion) or {}
@@ -1035,13 +1035,13 @@ def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROO
         w.writerow(["Periodo", "Secciones", "Total", "origen"])
         for s in sorted(pob):
             w.writerow([c["poblacion"]["anio_referencia"], s, pob[s]["poblacion"], pob[s]["origen"]])
-    rel = lambda q: q.relative_to(root).as_posix()  # noqa: E731
+    rel = lambda q: q.relative_to(raiz_motor(root)).as_posix()  # noqa: E731
     huellas = {"seccionado": geometria["normalizado_sha256"], "poblacion": sha256(pob_local), "tabla": c["poblacion"]["sha256"],
                "contrato_base": p["contrato_base"]["sha256"], "votos": p["votos"]["sha256"], "escanos": c["escanos"]["sha256"]}
     topologia = _topologia_declarada(root, c, eleccion, cpro, secc)
     cfg = contrato_provincia(base, c, cpro, eleccion, rel(secc_local), rel(pob_local), huellas, sha256(cpath), geometria, topologia, puentes, _reparto_particiones(root, base, territorio, p["K"], pob, eleccion, cpro, c))
     out = raiz_motor(root) / f"territorios/{territorio}/config/{rn}.yaml"
-    out.write_text("# Generado por motor/herramientas/contrato_historico_epoca.py (T-365, D-125); no versionado: se regenera desde "
+    out.write_text("# Generado por herramientas/contrato_historico_epoca.py (T-365, D-125); no versionado: se regenera desde "
                    f"{rel(cpath)}.\n" + yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False), encoding="utf-8")
     return out
 
@@ -1131,7 +1131,7 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     con = paq / "contrato.json"
     ce = json.loads(con.read_text(encoding="utf-8"))
     ce["title"] = f"Congreso de los Diputados {c['fecha'][:4]} — histórico por época (D-125, T-365)"
-    ce["historico_epoca"] = {"contrato": cpath.relative_to(root).as_posix(), "contrato_sha256": sha256(cpath)}
+    ce["historico_epoca"] = {"contrato": cpath.relative_to(raiz_motor(root)).as_posix(), "contrato_sha256": sha256(cpath)}
     con.write_text(json.dumps(ce, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pm = _m07_params(territorio, trabajo, m06, con)
     hm.ejecutar("07_agregar_resultados_electorales.py", pm)
@@ -1158,8 +1158,8 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     m08 = trabajo / "m08_distritos_resultados.geojson.zip"
     man = {"schema": "ddd.historico-epoca-manifiesto/1.0", "territorio": territorio, "eleccion": eleccion,
            "election_date": c["fecha"], "election_id": f"{territorio}_{c['fecha']}", "kind": "historico_epoca",
-           "contrato": {"ruta": cpath.relative_to(root).as_posix(), "sha256": sha256(cpath)},
-           "contrato_provincia": {"ruta": params.relative_to(root).as_posix(), "sha256": sha256(params)},
+           "contrato": {"ruta": cpath.relative_to(raiz_motor(root)).as_posix(), "sha256": sha256(cpath)},
+           "contrato_provincia": {"ruta": params.relative_to(raiz_motor(root)).as_posix(), "sha256": sha256(params)},
            "m06": {"composicion_sha256": sha256(Path(m06["out_composition_csv"])),
                    "distritos_sha256": sha256(Path(m06["out_district_geojson"]))},
            "m08": {"sha256": sha256(m08)}, "votos_sha256": p["votos"]["sha256"], "secciones_votos_sin_distrito": fuera,

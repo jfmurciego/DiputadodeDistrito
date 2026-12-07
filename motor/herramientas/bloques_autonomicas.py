@@ -30,15 +30,20 @@ import hashlib
 import sys
 from collections import Counter
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import homologacion_siglas_autonomicas as ha  # noqa: E402
 
-APROBADA = "motor/configuracion/bloques_partidos_2026-11-25.csv"
+APROBADA = "configuracion/bloques_partidos_2026-11-25.csv"
 HOMOLOG = "datos/homologacion_siglas/homologacion_siglas_autonomicas.csv"
-SAL_BLOQUES = "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv"
-SAL_ALIAS = "motor/configuracion/alias_partidos_autonomicas.csv"
+SAL_BLOQUES = "configuracion/bloques_partidos_autonomicas_2026-11-25.csv"
+SAL_ALIAS = "configuracion/alias_partidos_autonomicas.csv"
 HIST = "datos/resultados/historico/autonomicas"
 
 # territorio → (carpeta de resultados, elección AAAAMM[, ruta propia del CSV]). Extremadura (aut11, D-183) no tiene votos por partido de su
@@ -90,7 +95,7 @@ def sha(p: Path) -> str:
 
 def aprobada() -> dict[str, str]:
     out: dict[str, str] = {}
-    for f in csv.DictReader((ROOT / APROBADA).open(encoding="utf-8", newline="")):
+    for f in csv.DictReader((raiz_motor(ROOT) / APROBADA).open(encoding="utf-8", newline="")):
         out[f["siglas"]] = out.get(f["siglas"]) or f["bloque_propuesto"]
     return out
 
@@ -120,7 +125,7 @@ def construir(max_dudosos: int = 15):
             r = REGLAS.get(s)
             if r:
                 if r[0]:
-                    h, origen, fuente = r[0], "PROPUESTA", "motor/herramientas/bloques_autonomicas.py"
+                    h, origen, fuente = r[0], "PROPUESTA", "herramientas/bloques_autonomicas.py"
                 else:  # sin socio aprobado: el id sigue siendo la sigla (la tabla se decide por ella, no por la homologación general)
                     h, origen, fuente = s, "IDENTIDAD", ""
                 bloque, motivo = r[1], r[2]
@@ -149,7 +154,7 @@ def construir(max_dudosos: int = 15):
 
 
 def escribir(ruta: str, filas: list[dict], campos: list[str]) -> None:
-    with (ROOT / ruta).open("w", encoding="utf-8", newline="") as fh:
+    with (raiz_motor(ROOT) / ruta).open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, campos, lineterminator="\n")
         w.writeheader()
         w.writerows(filas)

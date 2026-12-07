@@ -36,10 +36,10 @@ def main():
     cat=yaml.safe_load(Path(a.catalog).read_text(encoding="utf-8"))
     matches=[x for x in cat["territories"] if mismo_territorio(str(x["territory_id"] or ""), str(a.territory))]
     if len(matches)!=1: raise SystemExit(f"Territorio no único/no encontrado: {a.territory}")
-    t=matches[0];tid=t["territory_id"];edition=int(a.edition);population_year=int(a.population_year);section_year=int(a.section_year);run=f"{tid}_{edition}";base=f"motor/territorios/{tid}/.cache/ddd/preparacion/{{run_name}}"
+    t=matches[0];tid=t["territory_id"];edition=int(a.edition);population_year=int(a.population_year);section_year=int(a.section_year);run=f"{tid}_{edition}";base=f"territorios/{tid}/.cache/ddd/preparacion/{{run_name}}"
     cfg={
       "meta":{"procedure_name":"Diputado de Distrito","territory_id":tid,"territory":t["name"],"run_name":run,"year":edition,"source_population_year":population_year,"source_section_year":section_year,"scope":"provincial","schema_version":"bootstrap-1.1.0","status":"observation_m01_m03"},
-      "io":{"project_root":{"path":"../../.."},"input":{"seccionado":{"path":f"motor/inputs/seccionado_{section_year}.zip","layer":"","section_key_col":"CUSEC"},"population_cip":{"paths":["motor/inputs/65034.csv.zip"],"sep":"auto","section_key_col":"Secciones","pop_col":"Total","filters":{"year_col":"Periodo","sexo_col":"Sexo","edad_col":"Edad","sexo_total_values":["Total"],"edad_total_values":["Todas las edades"],"year_value":population_year}}},"cache":{"dir":base}},
+      "io":{"project_root":{"path":"../../.."},"input":{"seccionado":{"path":f"inputs/seccionado_{section_year}.zip","layer":"","section_key_col":"CUSEC"},"population_cip":{"paths":["inputs/65034.csv.zip"],"sep":"auto","section_key_col":"Secciones","pop_col":"Total","filters":{"year_col":"Periodo","sexo_col":"Sexo","edad_col":"Edad","sexo_total_values":["Total"],"edad_total_values":["Todas las edades"],"year_value":population_year}}},"cache":{"dir":base}},
       "territory_contract":{"unit_id_role":"census_section","admin_level_1_role":"province","admin_level_2_role":"municipality","province_codes":t["province_codes"],"status":"bootstrap_observation","topology_mode":"archipelago" if t["batch"]=="insular" else "land"},
       "modulos":{
         "modulo_01_preparar_base_territorial":{"province_codes":t["province_codes"],"drop_missing_population":False,"out_geojson":base+f"/{run}_m01_secciones_poblacion.geojson.zip","out_report":base+f"/{run}_m01_informe.json"},

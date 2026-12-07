@@ -21,7 +21,10 @@ import re
 from pathlib import Path
 
 import yaml
-from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+try:
+    from herramientas.rutas_logicas import raiz_motor  # T-754: rutas del motor contra motor/
+except ModuleNotFoundError:  # ejecutada por ruta sin PYTHONPATH: su carpeta está en sys.path
+    from rutas_logicas import raiz_motor
 def _territorio_ids_t220():
     """T-220: resolutor sin tocar sys.path (la herramienta se ejecuta también por ruta y en árboles mínimos)."""
     import importlib.util
@@ -29,7 +32,7 @@ def _territorio_ids_t220():
     from pathlib import Path
     if "ddd_core.territorio_ids" in sys.modules:
         return sys.modules["ddd_core.territorio_ids"]
-    ruta = Path(__file__).resolve().parents[2] / "motor/ddd_core" / "territorio_ids.py"
+    ruta = Path(__file__).resolve().parents[1] / "ddd_core" / "territorio_ids.py"
     if not ruta.is_file():
         return None
     spec = importlib.util.spec_from_file_location("_t220_territorio_ids", ruta)
@@ -64,8 +67,8 @@ except ModuleNotFoundError:  # ejecución directa: python motor/herramientas/...
     from identidad_fuentes_legislatura import electoral_identity
     from manifest_generacion_territorial import manifest_sha256
 
-CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
-ELECTION_REGISTRY = Path("motor/configuracion/registro_electoral.yaml")
+CATALOG = Path("configuracion/catalogo_preparacion.yaml")
+ELECTION_REGISTRY = Path("configuracion/registro_electoral.yaml")
 
 def _load_yaml(path: Path) -> dict:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
@@ -90,7 +93,7 @@ def _state(catalog: dict, territory_id: str, edition: str) -> tuple[dict, str]:
 
 
 def _receipt_path(root: Path, territory_id: str, kind: str, edition: str) -> Path:
-    return raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "evidencia" / "catalogo" / f"{kind}_{edition}.json"
+    return raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territory_id) / "evidencia" / "catalogo" / f"{kind}_{edition}.json"
 
 
 def _write_receipt(path: Path, payload: dict) -> str:
@@ -100,7 +103,7 @@ def _write_receipt(path: Path, payload: dict) -> str:
 
 
 def _registered_election(root: Path, territory_id: str, election_id: str | None) -> dict | None:
-    path=root/ELECTION_REGISTRY
+    path=raiz_motor(root) / ELECTION_REGISTRY
     if not path.is_file() or not election_id:
         return None
     registry=_load_yaml(path)
@@ -116,7 +119,7 @@ def promote(
     decision: str | None = None, election_id: str | None = None, source_commit: str | None = None,
     producer_manifest_path: str | None = None,
 ) -> dict:
-    root = root_dir.resolve(); catalog_path = root / CATALOG; catalog = _load_yaml(catalog_path)
+    root = root_dir.resolve(); catalog_path = raiz_motor(root) / CATALOG; catalog = _load_yaml(catalog_path)
     state, territory_name = _state(catalog, territory_id, edition); evidence = state.setdefault("evidence", {})
     digest = artifact_sha256.removeprefix("sha256:")
     common = {"schema":"ddd.catalog-evidence/1.0","kind":kind,"territory_id":territory_id,"territory_name":territory_name,"edition":str(edition),"run_id":int(run_id),"artifact_name":artifact_name,"artifact_sha256":digest}
@@ -126,7 +129,7 @@ def promote(
         if decision not in {"PASS", "PASS_WITH_EXCEPTIONS"}: raise ValueError(f"Producto territorial no promovible: decision={decision!r}")
         producer_ref = None
         if producer_manifest_path:
-            manifest_file = (root / producer_manifest_path).resolve()
+            manifest_file = (raiz_motor(root) / producer_manifest_path).resolve()
             if not manifest_file.is_relative_to(root):
                 raise ValueError("Manifiesto M06 fuera del repositorio")
             if not manifest_file.is_file():
@@ -167,7 +170,7 @@ def promote(
         receipt_payload = {**common, "election_id": election_id}
         election_date = ""
         if declaration:
-            declaration_path = root / declaration
+            declaration_path = raiz_motor(root) / declaration
             if not declaration_path.is_file(): raise ValueError(f"Declaración electoral inexistente: {declaration}")
             declared = _load_yaml(declaration_path)
             if not mismo_territorio(str(declared.get("territory_id") or ""), str(territory_id)):
@@ -191,7 +194,7 @@ def promote(
                 m07 = (params.get("modulos") or {}).get("modulo_07_agregar_resultados_electorales") or {}
                 election_contract_raw = m07.get("election_contract")
             if election_contract_raw:
-                election_contract_path = root / str(election_contract_raw)
+                election_contract_path = raiz_motor(root) / str(election_contract_raw)
                 if not election_contract_path.is_file():
                     raise ValueError(f"Contrato electoral inexistente: {election_contract_raw}")
                 election_contract = json.loads(election_contract_path.read_text(encoding="utf-8"))
@@ -238,7 +241,7 @@ def promote(
         receipt_payload["election_date"] = election_date
         receipt_payload["electoral_identity_sha256"] = identity["electoral_identity_sha256"]
         receipt = (
-            raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "evidencia" / "fuentes_electorales"
+            raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territory_id) / "evidencia" / "fuentes_electorales"
             / str(edition) / identity["electoral_identity_sha256"] / str(run_id) / "receipt.json"
         )
         rendered = json.dumps(receipt_payload, ensure_ascii=False, indent=2) + "\n"
@@ -306,14 +309,15 @@ def persist_promotion(
             )
 
     evidence_dir = {
-        "electoral_source": f"motor/territorios/{territory_id}/evidencia/fuentes_electorales",
-        "territorial_product": f"motor/territorios/{territory_id}/evidencia/catalogo",
-        "electoral_product": f"motor/territorios/{territory_id}/evidencia/catalogo",
+        "electoral_source": f"territorios/{territory_id}/evidencia/fuentes_electorales",
+        "territorial_product": f"territorios/{territory_id}/evidencia/catalogo",
+        "electoral_product": f"territorios/{territory_id}/evidencia/catalogo",
     }[kind]
+    evidence_dir = (raiz_motor(root) / evidence_dir).relative_to(root).as_posix()  # T-754: git, relativo a la raíz del repo
     persisted = persist_rederived_tree(
         root_dir=root,
         target_branch=target_branch,
-        paths=(CATALOG.as_posix(), evidence_dir),
+        paths=((raiz_motor(root) / CATALOG).relative_to(root).as_posix(), evidence_dir),
         commit_message=f"chore: registrar {kind} de {territory_id}",
         apply=apply,
         validate=validate,

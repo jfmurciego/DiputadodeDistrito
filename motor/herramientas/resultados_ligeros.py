@@ -168,7 +168,7 @@ def generar(salida: Path = SALIDA, registro: Path = REGISTRO_VISOR, cache: Path 
             csv_ruta.write_bytes(cuerpo)
         terr[t] = {"run_id": p["run_id"], "blob_sha": p["blob_sha"], "sha256_origen": p["sha256"],
                    "distritos": cuerpo.count(b"\n") - 1, "sha256_csv": sha256(cuerpo)}
-    man = {"schema": "ddd.resultados-ligeros/1.0", "origen": f"motor/orchestracion/publicaciones_visor.json ({kind})",
+    man = {"schema": "ddd.resultados-ligeros/1.0", "origen": f"orchestracion/publicaciones_visor.json ({kind})",
            "territorios": dict(sorted(terr.items()))}
     man.update(ajenas)  # «partidos», «partidos_runs»…: las escriben otras herramientas
     texto = json.dumps(man, ensure_ascii=False, indent=1) + "\n"

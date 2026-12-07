@@ -65,7 +65,7 @@ SOPORTADAS = ("201111", "201512", "201606", "201904", "201911")
 CLAVES = {"histórico: generales 2019-11": "201911", "histórico: generales 2019-04": "201904",
           "histórico: generales 2016": "201606", "histórico: generales 2015": "201512",
           "histórico: generales 2011": "201111"}
-ESPEJO = "motor/orchestracion/fuente_nazioenbehatokia.json"
+ESPEJO = "orchestracion/fuente_nazioenbehatokia.json"
 INDEX = "datos/abiertos/INDEX.json"
 INE = "https://www.ine.es/prodyser/cartografia/seccionado_{}.zip"
 # Huellas de los seccionados INE históricos usados en T-85/T-83 (datos/resultados/historico/MANIFEST.json).
@@ -136,12 +136,12 @@ def _tolerancia() -> float:
 
 
 AVISO_COALICIONES = "los resultados por coalición NO son comparables entre elecciones (las siglas de coalición cambian en cada convocatoria)"
-ALIAS_CSV = "motor/configuracion/alias_siglas_boe_espejo.csv"
+ALIAS_CSV = "configuracion/alias_siglas_boe_espejo.csv"
 
 
 def _alias_acreditados(root: Path) -> dict:
     """{(elección, provincia, sigla BOE): fila} de la tabla acreditada (T-343); sin fichero, vacío (fallo cerrado)."""
-    ruta = root / ALIAS_CSV
+    ruta = raiz_motor(root) / ALIAS_CSV
     if not ruta.is_file():
         return {}
     with ruta.open(encoding="utf-8", newline="") as fh:
@@ -298,7 +298,7 @@ def requisitos(territorio: str, provincia: str, clave: str, root: Path = ROOT) -
         falta.append("sin M06 publicado (datos/abiertos/INDEX.json)")
     if not fichero_por_id(raiz_motor(root) / "datos/composicion", "{}.csv", territorio).is_file():
         falta.append("sin composición (motor/datos/composicion/)")
-    if f"data/{clave}/sekzioa/{provincia}.json" not in _json(root, ESPEJO)["ficheros"]:
+    if f"data/{clave}/sekzioa/{provincia}.json" not in _json(raiz_motor(root), ESPEJO)["ficheros"]:
         falta.append(f"sin fichero del espejo T-89 para {clave}")
     return falta
 
@@ -385,7 +385,7 @@ def ejecutar(territorio: str, provincia: str, clave: str, trabajo: Path, salida:
         raise SystemExit(f"NO_SOPORTADO {territorio} {clave}: {'; '.join(falta) or 'elección no soportada'}")
     subprocess.run(["bash", str(ROOT / "motor/inputs/partes/reconstruir_fuentes.sh")], check=True)
     seccionado, padron = ROOT / "motor/inputs/seccionado_2025.zip", ROOT / "motor/inputs/65034.csv.zip"
-    espejo = _json(ROOT, ESPEJO)
+    espejo = _json(raiz_motor(ROOT), ESPEJO)
     ruta = f"data/{clave}/sekzioa/{provincia}.json"
     _bajar(espejo["url"] + ruta, trabajo / "espejo" / ruta, espejo["ficheros"][ruta]["sha256"])
     hist = trabajo / "historicos"

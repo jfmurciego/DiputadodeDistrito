@@ -66,9 +66,9 @@ except ModuleNotFoundError:  # ejecución directa: python motor/herramientas/...
     from resolver_fuentes_territorio import build_declaration
     from resolver_adquisicion_electoral_especial import resolve as resolve_special_electoral_acquisition
 
-MATRIX = Path("motor/configuracion/preparacion_legislatura_vigente.yaml")
-CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
-REGISTRY = Path("motor/configuracion/registro_electoral.yaml")
+MATRIX = Path("configuracion/preparacion_legislatura_vigente.yaml")
+CATALOG = Path("configuracion/catalogo_preparacion.yaml")
+REGISTRY = Path("configuracion/registro_electoral.yaml")
 OFFICIAL_SOURCES = Path("datos/fuentes/catalogo_oficial.yaml")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 GIT_SHA = re.compile(r"^[0-9a-f]{40}$")
@@ -102,7 +102,7 @@ def _digest(value: object) -> str | None:
 
 
 def _catalog_state(root: Path, territory_id: str, edition: str) -> tuple[dict, dict]:
-    data = _yaml(root / CATALOG)
+    data = _yaml(raiz_motor(root) / CATALOG)
     rows = [r for r in data.get("territories") or [] if mismo_territorio(str(r.get("territory_id") or ""), str(territory_id))]
     if len(rows) != 1:
         raise ValueError(f"Territorio ausente/duplicado en catálogo: {territory_id}")
@@ -180,7 +180,7 @@ def _resolved_source_plan(
     """Plan físico previo a adquisición: intención sin fingir bytes observados."""
     declaration_rel = str(
         state.get("territorial_source_declaration")
-        or f"motor/territorios/{territory_id}/config/fuentes_oficiales.yaml"
+        or f"territorios/{territory_id}/config/fuentes_oficiales.yaml"
     )
     declaration = build_declaration(
         territory_id,
@@ -506,7 +506,7 @@ def _electoral_candidate(root: Path, territory_id: str, state: dict, election_id
         elif registry_rel:
             if registry_rel != REGISTRY.as_posix():
                 return {"reusable": False, "reason": "ELECTORAL_PROVENANCE_MISMATCH"}
-            registry = _yaml(root / REGISTRY)
+            registry = _yaml(raiz_motor(root) / REGISTRY)
             registered = (registry.get("territories") or {}).get(territory_id) or {}
             if str(registered.get("election_id") or "") != election_id:
                 return {"reusable": False, "reason": "ELECTORAL_PROVENANCE_MISMATCH"}
@@ -788,8 +788,8 @@ def _owner_approved_reference_decisions(root: Path, matrix: dict) -> dict[str, d
 
 
 def validate_matrix(root: Path) -> list[dict]:
-    matrix = _yaml(root / MATRIX)
-    registry = _yaml(root / REGISTRY)
+    matrix = _yaml(raiz_motor(root) / MATRIX)
+    registry = _yaml(raiz_motor(root) / REGISTRY)
     evidence = _temporal_evidence(root, matrix)
     decisions = _owner_approved_reference_decisions(root, matrix)
     rows = matrix.get("territories") or []
@@ -875,7 +875,7 @@ def validate_matrix(root: Path) -> list[dict]:
 
 def resolve(root: Path, territory: str = "Todos") -> dict:
     root = root.resolve()
-    matrix = _yaml(root / MATRIX)
+    matrix = _yaml(raiz_motor(root) / MATRIX)
     temporal = _temporal_evidence(root, matrix)
     rows = validate_matrix(root)
     edition = str(matrix.get("project_edition") or "2025")

@@ -36,6 +36,11 @@ import sys
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 from shapely.strtree import STRtree
 
@@ -44,7 +49,7 @@ SCHEMA = "ddd.equivalencia-seccionados/1.0"
 UMBRAL = 0.95
 ASTILLA = 0.01
 DESPLAZAMIENTO_MIN = 20.0
-MANIFIESTO_ESPEJO = "motor/orchestracion/fuente_nazioenbehatokia.json"
+MANIFIESTO_ESPEJO = "orchestracion/fuente_nazioenbehatokia.json"
 URL_INE = "https://www.ine.es/prodyser/cartografia/"
 
 
@@ -211,7 +216,7 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
     sys.path.insert(0, str(Path(__file__).parent))
     from fuente_nazioenbehatokia import leer_provincia
-    espejo = json.loads((ROOT / MANIFIESTO_ESPEJO).read_text(encoding="utf-8"))
+    espejo = json.loads((raiz_motor(ROOT) / MANIFIESTO_ESPEJO).read_text(encoding="utf-8"))
     for e in espejo["elecciones"]:
         for ruta, f in espejo["ficheros"].items():
             if ruta.startswith(f"data/{e['clave']}/") and sha256(a.espejo / ruta) != f["sha256"]:
@@ -264,7 +269,7 @@ def main(argv=None) -> int:
               "fuentes": {"seccionado_2025": {"fichero": a.seccionado.name, "sha256": sha256(a.seccionado)},
                           "padron_65034": {"fichero": a.padron.name, "sha256": sha256(a.padron), "periodo": "2025"},
                           "historicos": historicos,
-                          "espejo": {"manifiesto": MANIFIESTO_ESPEJO, "sha256": sha256(ROOT / MANIFIESTO_ESPEJO)}},
+                          "espejo": {"manifiesto": MANIFIESTO_ESPEJO, "sha256": sha256(raiz_motor(ROOT) / MANIFIESTO_ESPEJO)}},
               "provincias": res}
     a.salida.parent.mkdir(parents=True, exist_ok=True)
     a.salida.write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

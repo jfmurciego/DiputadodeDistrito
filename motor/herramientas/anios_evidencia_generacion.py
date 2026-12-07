@@ -53,8 +53,8 @@ def desajuste(root: Path, territory_id: str, edition: str) -> dict[str, Any] | N
         return None
     state = ((rows[0].get("editions") or {}).get(str(edition)) or {})
     evidencia = _anios(state.get("preparation_evidence") or {})
-    rel = state.get("territorial_source_declaration") or f"motor/territorios/{territory_id}/config/fuentes_oficiales.yaml"
-    path = root / rel
+    rel = state.get("territorial_source_declaration") or f"territorios/{territory_id}/config/fuentes_oficiales.yaml"
+    path = raiz_motor(root) / rel
     if not path.is_file():
         return None
     territory = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territory") or {}

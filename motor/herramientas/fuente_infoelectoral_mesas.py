@@ -51,6 +51,11 @@ import os
 import zipfile
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
@@ -83,13 +88,13 @@ class DatosOficialesPendientes(RuntimeError):
     """La elección está registrada con los datos oficiales pendientes (T-594): no hay nada que cargar todavía."""
 
 
-REGISTRO = Path("motor/configuracion/registro_electoral.yaml")
+REGISTRO = Path("configuracion/registro_electoral.yaml")
 
 
 def eleccion_pendiente(root_dir: Path, election_id: str) -> bool:
     """True si alguna fila del registro electoral común con ese election_id lleva `datos_oficiales: PENDIENTES`.
     Falla cerrado: sin registro legible no se puede saber, y la carga se para (DatosOficialesPendientes)."""
-    path = root_dir / REGISTRO
+    path = raiz_motor(root_dir) / REGISTRO
     try:
         filas = (yaml.safe_load(path.read_text(encoding="utf-8")) or {}).get("territories")
     except (OSError, yaml.YAMLError) as exc:

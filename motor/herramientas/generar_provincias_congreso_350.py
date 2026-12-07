@@ -40,7 +40,7 @@ import yaml
 from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-SEATS = Path("motor/configuracion/resultados_oficiales_congreso_2023.csv")
+SEATS = Path("configuracion/resultados_oficiales_congreso_2023.csv")
 BOE = "BOE-A-2023-18907"
 TOTAL_SEATS = 350
 INSULAR = {"07", "35", "38"}
@@ -57,7 +57,7 @@ def _sha(path: Path) -> str:
 def seats_2023(root: Path = ROOT) -> dict[str, int]:
     """Escaños por circunscripción (CPRO → K) del CSV oficial; exige 52 provincias y 350 escaños."""
     seats: dict[str, int] = {}
-    with (root / SEATS).open(encoding="utf-8") as fh:
+    with (raiz_motor(root) / SEATS).open(encoding="utf-8") as fh:
         for row in csv.DictReader(fh):
             code, k = row["codigo"].zfill(2), int(row["escanos_circunscripcion"])
             if seats.setdefault(code, k) != k:
@@ -185,7 +185,7 @@ def declared(root: Path) -> set[str]:
 
 
 def generate(root: Path = ROOT, only: list[str] | None = None) -> list[str]:
-    csv_sha = _sha(root / SEATS)
+    csv_sha = _sha(raiz_motor(root) / SEATS)
     existing = declared(root)
     todo = [p for p in provinces(root) if p["territory_id"] not in existing
             and (not only or p["territory_id"] in only or p["code"] in only)]
@@ -212,8 +212,8 @@ def generate(root: Path = ROOT, only: list[str] | None = None) -> list[str]:
     '2025':
       territory_declared: true
       preparation_status: READY_INITIAL
-      contract_path: motor/territorios/{tid}/config/{tid}_2025.yaml
-      territorial_source_declaration: motor/territorios/{tid}/config/fuentes_oficiales.yaml
+      contract_path: territorios/{tid}/config/{tid}_2025.yaml
+      territorial_source_declaration: territorios/{tid}/config/fuentes_oficiales.yaml
       electoral_source_declaration: null
       territorial_sources_prepared: false
       territorial_contract_complete: false

@@ -32,9 +32,9 @@ def construir(raiz: Path = ROOT) -> dict:
     contratos = yaml.safe_load((raiz_motor(raiz) / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))["contracts"]
     info = {c["province"]: c for c in contratos.values() if c["election_date"] == "2023-07-23"}
     prov = sorted({k.rsplit("/", 1)[1][:2] for k in ficheros if "/sekzioa/" in k})
-    oficiales = {"202307": "motor/configuracion/resultados_oficiales_congreso_2023.csv",
-                 "201911": "motor/configuracion/resultados_oficiales_congreso_2019_11.csv"}
-    out = {"schema": "ddd.inventario-fuentes-historico/1.0", "generado_por": "motor/herramientas/inventario_fuentes_historico.py",
+    oficiales = {"202307": "configuracion/resultados_oficiales_congreso_2023.csv",
+                 "201911": "configuracion/resultados_oficiales_congreso_2019_11.csv"}
+    out = {"schema": "ddd.inventario-fuentes-historico/1.0", "generado_por": "herramientas/inventario_fuentes_historico.py",
            "elecciones": {}}
     for e in man["elecciones"]:
         k, sec = e["clave"], e["seccionado"]

@@ -25,6 +25,11 @@ import re
 import sys
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor/herramientas") not in sys.path:
@@ -266,11 +271,11 @@ def generar(salida) -> None:
             fuentes.update(dict(r["fuentes"]))
             desajustes += r["desajustes"]
         for ruta in (_fichero_oficial(e), CONF / "alias_siglas_boe_espejo.csv", CONF / "alias_partidos_generales.csv"):
-            fuentes[str(ruta.relative_to(ROOT))] = dv.sha256(ruta)
-    for ruta in ("motor/configuracion/bloques_partidos_2026-11-25.csv", "motor/configuracion/poblacion_oficial_provincias_2022-01-01.csv",
-                 "motor/configuracion/poblacion_oficial_provincias_2025-01-01.csv", "datos/abiertos/INDEX.json",
+            fuentes[str(ruta.relative_to(raiz_motor(ROOT)))] = dv.sha256(ruta)
+    for ruta in ("configuracion/bloques_partidos_2026-11-25.csv", "configuracion/poblacion_oficial_provincias_2022-01-01.csv",
+                 "configuracion/poblacion_oficial_provincias_2025-01-01.csv", "datos/abiertos/INDEX.json",
                  "datos/resultados/MANIFEST.json", "datos/resultados/historico/MANIFEST.json"):
-        fuentes[ruta] = dv.sha256(ROOT / ruta)
+        fuentes[ruta] = dv.sha256((raiz_motor(ROOT) if ruta.startswith("configuracion/") else ROOT) / ruta)  # T-754
     _csv(salida / "indicadores.csv", todo["filas"])
     _csv(salida / "reparto_por_candidatura.csv", todo["partidos"])
     _csv(salida / "desigualdad_territorial.csv", todo["territorial"])

@@ -58,6 +58,11 @@ import urllib.request
 from collections import defaultdict
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA = "ddd.metricas-proceso/1"
@@ -215,7 +220,7 @@ def runs_por_ventanas(api, desde, hasta, horas=6, params=None):
 def cargar_evidencia(raiz):
     """run_id -> territory_id y nombre -> id, desde las evidencias de ejecución completa."""
     por_run, por_nombre = {}, {}
-    for f in glob.glob(str(Path(raiz) / "motor/territorios/*/evidencia/ejecuciones_completas/*.json")):
+    for f in glob.glob(str(raiz_motor(Path(raiz)) / "territorios/*/evidencia/ejecuciones_completas/*.json")):
         try:
             d = json.loads(Path(f).read_text(encoding="utf-8"))
         except (OSError, ValueError):

@@ -37,6 +37,11 @@ import sys
 import zipfile
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ddd_core import territorio_ids  # noqa: E402  (T-220)
@@ -45,13 +50,13 @@ VERSION = "1.2.0"
 RAIZ = Path(__file__).resolve().parents[2]
 SALIDA = "datos/distritos"
 POBLACION = "datos/distritos/municipios_ine_2025.csv"  # código, nombre INE y población 2025 por municipio
-PARTIDOS = "motor/configuracion/partidos_judiciales.csv"
-CAPITALES = "motor/configuracion/capitales_partidos_judiciales.csv"
+PARTIDOS = "configuracion/partidos_judiciales.csv"
+CAPITALES = "configuracion/capitales_partidos_judiciales.csv"
 TOPONIMOS = "datos/distritos/toponimos_es.csv"
-REGISTRO = "motor/orchestracion/publicaciones_visor.json"
+REGISTRO = "orchestracion/publicaciones_visor.json"
 REPO = "jfmurciego/DiputadodeDistrito"
 # Fuentes de comarcas disponibles en el repo (no se infieren comarcas ni partidos judiciales).
-FUENTES_COMARCAS = [("motor/inputs/COMARCAS.csv", "Aragón: 33 comarcas")]
+FUENTES_COMARCAS = [("inputs/COMARCAS.csv", "Aragón: 33 comarcas")]
 PROHIBIDOS = {"party", "partido", "vote", "voto", "votos", "ganador", "escanos", "seats"}
 
 PROVINCIAS_ES = {
@@ -141,7 +146,7 @@ def cargar_comarcas(fuentes, raiz=RAIZ):
     """Devuelve {cod_municipio: nombre_comarca_es}, {cod_provincia} cubiertas y fuente por provincia."""
     comarca, cubiertas = {}, {}
     for relativa, etiqueta in fuentes:
-        ruta = Path(raiz) / relativa
+        ruta = raiz_motor(Path(raiz)) / relativa
         if not ruta.exists():
             continue
         with ruta.open(encoding="utf-8-sig", newline="") as f:
@@ -153,7 +158,7 @@ def cargar_comarcas(fuentes, raiz=RAIZ):
 
 def cargar_partidos(ruta=None):
     """{cod_municipio: id de partido judicial} desde motor/configuracion/partidos_judiciales.csv (Ley 38/1988)."""
-    ruta = Path(ruta) if ruta else RAIZ / PARTIDOS
+    ruta = Path(ruta) if ruta else raiz_motor(RAIZ) / PARTIDOS
     if not ruta.exists():
         return {}
     with ruta.open(encoding="utf-8", newline="") as f:
@@ -202,7 +207,7 @@ def _posicion(d):
 
 def cargar_capitales(ruta=None):
     """→ (códigos INE de capital de partido, provincias cubiertas)."""
-    ruta = Path(ruta or RAIZ / CAPITALES)
+    ruta = Path(ruta or raiz_motor(RAIZ) / CAPITALES)
     with ruta.open(encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(l for l in f if not l.startswith("#")))
     return {r["codigo_ine"] for r in filas}, {r["provincia"] for r in filas}
@@ -339,19 +344,19 @@ def informe(territorio, filas, metrica, fuente, pendientes, m_part=None):
     for f in filas:
         reglas[f["regla"]] += 1
     out = [f"# Nombres y comunidades de interés — {territorio}", "",
-           f"Generado por `motor/herramientas/generar_nombres_comunidades_nacional.py` {VERSION}. Sin datos electorales.", "",
+           f"Generado por `herramientas/generar_nombres_comunidades_nacional.py` {VERSION}. Sin datos electorales.", "",
            f"- Distritos: {len(filas)} (nombres únicos: {len({f['nombre_distrito'] for f in filas})})",
            "- Reglas: " + ", ".join(f"{k} {v}" for k, v in sorted(reglas.items())),
            f"- Municipios divididos entre distritos (suma por distrito): {sum(f['municipios_divididos'] for f in filas)}",
            ""]
     if m_part is not None:
         out += ["## C13 partidos judiciales partidos", "",
-                "Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `motor/configuracion/partidos_judiciales.csv`.",
+                "Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `configuracion/partidos_judiciales.csv`.",
                 f"- Partidos tocados por la provincia: {m_part['comarcas_tocadas']}",
                 f"- Partidos partidos entre distritos: {m_part['comarcas_partidas']}",
                 f"- Cobertura: {m_part['cobertura_municipios']:.1%} de los municipios, "
                 f"{m_part['cobertura_poblacion']:.1%} de la población (sin partido: {len(m_part['municipios_sin_partido'])}, "
-                "listados en `motor/configuracion/partidos_judiciales_no_conciliados.csv`).", ""]
+                "listados en `configuracion/partidos_judiciales_no_conciliados.csv`).", ""]
         if m_part["detalle_partidas"]:
             out += ["| Partido partido | Distritos |", "|---|---|"]
             out += [f"| {n} | {', '.join(map(str, ds))} |" for n, ds in sorted(m_part["detalle_partidas"].items())]
@@ -380,7 +385,7 @@ def informe(territorio, filas, metrica, fuente, pendientes, m_part=None):
 def descargar(destino):
     destino = Path(destino)
     destino.mkdir(parents=True, exist_ok=True)
-    registro = json.loads((RAIZ / REGISTRO).read_text(encoding="utf-8"))
+    registro = json.loads((raiz_motor(RAIZ) / REGISTRO).read_text(encoding="utf-8"))
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import resultados_ligeros as rl
     mejores = rl.vigente_por_eleccion(registro["products"], "canonical_m06", ambito="NAC")
@@ -430,9 +435,9 @@ def main(argv=None):
         "schema": "ddd.nombres-comunidades/1.2", "version": VERSION,
         "entradas": {"poblacion": {"path": POBLACION, "sha256": sha256(RAIZ / POBLACION)},
                      "toponimos": {"path": TOPONIMOS, "sha256": sha256(RAIZ / TOPONIMOS)},
-                     "comarcas": [{"path": p, "sha256": sha256(RAIZ / p)} for p, _ in FUENTES_COMARCAS],
-                     "partidos_judiciales": {"path": PARTIDOS, "sha256": sha256(RAIZ / PARTIDOS)},
-                     "capitales_partidos": {"path": CAPITALES, "sha256": sha256(RAIZ / CAPITALES)}},
+                     "comarcas": [{"path": p, "sha256": sha256(raiz_motor(RAIZ) / p)} for p, _ in FUENTES_COMARCAS],
+                     "partidos_judiciales": {"path": PARTIDOS, "sha256": sha256(raiz_motor(RAIZ) / PARTIDOS)},
+                     "capitales_partidos": {"path": CAPITALES, "sha256": sha256(raiz_motor(RAIZ) / CAPITALES)}},
         "territorios": resumen,
     }
     (salida / "MANIFEST.json").write_text(json.dumps(manifiesto, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

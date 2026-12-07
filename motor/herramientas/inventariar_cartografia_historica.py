@@ -70,7 +70,7 @@ def sectioning_reference(path, expected_hash):
             keys.add(key);provinces[code]+=1
         crs=CRS.from_wkt(archive.read(prj).decode())
     return {"metadata":metadata(),"path":path.name,"file_sha256":digest,
-            "edition":2025,"edition_evidence":"exact bytes match protected motor/inputs/MANIFEST.sha256 baseline INE 2025; not inferred solely from filename",
+            "edition":2025,"edition_evidence":"exact bytes match protected inputs/MANIFEST.sha256 baseline INE 2025; not inferred solely from filename",
             "unit_kind":"census_sections","unit_id_field":"CUSEC","unit_count":count,
             "unique_ids":len(keys),"province_counts":dict(sorted(provinces.items())),"fields":[f[0] for f in fields],
             "crs":crs.to_string(),"geometry_validity":"NOT_TESTED_ATTRIBUTE_INVENTORY_ONLY",
@@ -97,7 +97,7 @@ def incorporate(search_report, output, section_zip=None, section_hash=None):
     for path in paths:
         raw=path.read_bytes();digest=hashlib.sha256(raw).hexdigest()
         if digest not in stored:
-            relative=f"motor/inputs/{digest[:12]}_{path.name}.gz"
+            relative=f"inputs/{digest[:12]}_{path.name}.gz"
             (output/relative).write_bytes(gzip.compress(raw,mtime=0));stored[digest]=relative
         try:relative_origin=path.resolve().relative_to(search_root)
         except ValueError:relative_origin=Path("external-source")/(digest[:12]+"_"+path.name)

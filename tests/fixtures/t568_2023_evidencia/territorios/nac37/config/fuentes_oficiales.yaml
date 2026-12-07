@@ -14,10 +14,10 @@ required_sources:
 - secciones_censales
 source_bindings:
   poblacion_por_sexo_y_edad:
-    materialized_path: motor/inputs/65034.csv.zip
+    materialized_path: inputs/65034.csv.zip
     archive_member: 65034.csv
   secciones_censales:
-    materialized_path: motor/inputs/seccionado_2025.zip
+    materialized_path: inputs/seccionado_2025.zip
 population_validation:
   required_columns:
   - Periodo

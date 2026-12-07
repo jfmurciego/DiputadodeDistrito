@@ -250,7 +250,7 @@ def main():
     cols = ["id_partido", "provincia", "partido_judicial", "capital_ley", "codigo_ine", "nombre_ine", "nueva_creacion", "fuente", "boe", "sha256_boe"]
     with open(SALIDA, "w", encoding="utf-8", newline="") as f:
         f.write("# fuente: leyes autonómicas de capitalidad de partidos judiciales (Ley 38/1988 art. 4.4), texto BOE en "
-                "motor/configuracion/fuentes/capitalidad_partidos; no cubre Aragón, Baleares, Canarias, Cataluña, Galicia, Ceuta ni Melilla\n")
+                "configuracion/fuentes/capitalidad_partidos; no cubre Aragón, Baleares, Canarias, Cataluña, Galicia, Ceuta ni Melilla\n")
         w = csv.DictWriter(f, cols, lineterminator="\n")
         w.writeheader()
         w.writerows(filas)

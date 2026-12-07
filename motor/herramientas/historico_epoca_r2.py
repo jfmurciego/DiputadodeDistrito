@@ -158,7 +158,7 @@ def empaquetar(eleccion: str, territorio: str, run_id: str, *, m06: Path, m08: P
         "puerta": {"estado": pu["estado"], "m07": (pu.get("m07") or {}).get("estado") if isinstance(pu.get("m07"), dict) else pu.get("m07"),
                    "sha256": sha256(fich[f"PUERTA_{territorio}_{eleccion.replace('-', '_')}.json"])},
         "linaje": {"m06_sha256": sha256(z06)},
-        "contrato": {"ruta": contrato_ruta.relative_to(root).as_posix(), "sha256": sha256(contrato_ruta)},
+        "contrato": {"ruta": contrato_ruta.relative_to(raiz_motor(root)).as_posix(), "sha256": sha256(contrato_ruta)},
         "ficheros": {n_: {"sha256": sha256(p), "bytes": p.stat().st_size} for n_, p in sorted(fich.items())},
         "identidad": identidad(fich),
         "medidas": {"segundos": None if segundos is None else round(float(segundos), 1), "distritos": n, "desvio_max_pct": desvio},

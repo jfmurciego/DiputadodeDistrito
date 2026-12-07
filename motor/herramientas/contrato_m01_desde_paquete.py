@@ -29,6 +29,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 from typing import Any
 
 import yaml
@@ -77,7 +82,7 @@ def rutas_m01_faltantes(root: Path, params: Path) -> list[str]:
     io_in = ((_yaml(params).get("io") or {}).get("input") or {})
     paths = [(io_in.get("seccionado") or {}).get("path")]
     paths.extend((io_in.get("population_cip") or {}).get("paths") or [])
-    return [p for p in paths if p and not (root / p).is_file()]
+    return [p for p in paths if p and not (raiz_motor(root) / p).is_file()]
 
 
 def alinear(root: Path, params: Path, package: Path) -> dict[str, Any]:

@@ -53,7 +53,7 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
-CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
+CATALOG = Path("configuracion/catalogo_preparacion.yaml")
 
 
 HEX40 = re.compile(r"^[0-9a-f]{40}$")
@@ -146,12 +146,12 @@ def build_evidence(
 ) -> dict:
     root = root_dir.resolve()
     code_commit, campaign_state_base = _source_identity(root, source_commit)
-    contract_file = root / contract_path
+    contract_file = raiz_motor(root) / contract_path
     contract = _yaml(contract_file)
     if not mismo_territorio(str((contract.get("meta") or {}).get("territory_id") or ""), str(territory_id)):
         raise ValueError("CONTRACT_IDENTITY_MISMATCH")
 
-    row = lookup(territory_id, str(edition), root / CATALOG)
+    row = lookup(territory_id, str(edition), raiz_motor(root) / CATALOG)
     prep = preparation_evidence or row.get("preparation_evidence") or {}
     for key in (
         "artifact_name",
@@ -328,7 +328,7 @@ def build_generation_evaluation(
         raise ValueError(f"GENERATION_EVALUATION_STATUS_INVALID: {status!r}")
     root = root_dir.resolve()
     code_commit, campaign_state_base = _source_identity(root, source_commit)
-    row = lookup(territory_id, str(edition), root / CATALOG)
+    row = lookup(territory_id, str(edition), raiz_motor(root) / CATALOG)
     prep = preparation_evidence or row.get("preparation_evidence") or {}
     for key in (
         "run_id",
@@ -435,7 +435,7 @@ def register_evidence_path(
     *, root_dir: Path, territory_id: str, edition: str, evidence_path: str,
     contract_path: str, evidence: dict
 ) -> None:
-    catalog = root_dir / CATALOG
+    catalog = raiz_motor(root_dir) / CATALOG
     lines = catalog.read_text(encoding="utf-8").splitlines()
     start, end = _catalog_state_bounds(lines, territory_id, str(edition))
     state_indent = _catalog_state_indent(lines, start, end)
@@ -545,7 +545,7 @@ def main() -> int:
     out.write_text(json.dumps(evidence, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     if args.persist:
-        rel = out.relative_to(root).as_posix()
+        rel = out.relative_to(raiz_motor(root)).as_posix()
         register_evidence_path(
             root_dir=root,
             territory_id=args.territory_id,

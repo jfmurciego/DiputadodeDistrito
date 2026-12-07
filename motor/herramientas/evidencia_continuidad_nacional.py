@@ -20,7 +20,7 @@ from shapely.validation import explain_validity
 def diagnose(output):
     folder=ROOT/'docs/ESTUDIOS/cartografia_nacional_20261008'
     descriptor=json.loads((folder/'descriptor_historico_map.json').read_text())
-    path=folder/'motor/inputs/a2c8f630bd84_map.geojson.gz'
+    path=folder/'inputs/a2c8f630bd84_map.geojson.gz'
     raw=gzip.decompress(path.read_bytes())
     if hashlib.sha256(raw).hexdigest()!=descriptor['file_sha256']:
         raise ValueError('HISTORICAL_HASH_MISMATCH')

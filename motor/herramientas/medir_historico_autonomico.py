@@ -27,7 +27,7 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
 from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id viejo o nuevo)
 
 ROOT = Path(__file__).resolve().parents[2]
-CAL = "motor/configuracion/calendario_autonomicas.csv"
+CAL = "configuracion/calendario_autonomicas.csv"
 INDICE = "datos/fuentes/observatorio_autonomicas/index.json"
 DATOS = "datos/resultados/historico/autonomicas"
 TOPE = 0.005
@@ -40,7 +40,7 @@ def medir(raiz: Path = ROOT) -> list[dict]:
     idx = json.loads((raiz / INDICE).read_text(encoding="utf-8"))
     secc = set(idx["sekzioak"])
     filas = []
-    with open(raiz / CAL, encoding="utf-8", newline="") as f:
+    with open(raiz_motor(raiz) / CAL, encoding="utf-8", newline="") as f:
         cal = [r for r in csv.DictReader(f) if r["en_alcance"] == "si"]
     mans: dict = {}
     for r in cal:

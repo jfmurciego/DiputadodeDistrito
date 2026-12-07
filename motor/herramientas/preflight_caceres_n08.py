@@ -232,7 +232,7 @@ def _synthetic_m06_contract(contract, source_binding, *, province, quota, popula
     return {'status': result['status'], 'diagnostic_only': True, 'policy_approved': False,
             'rows': len(out), 'districts': len(result['district_populations']),
             'fields': ['CUSEC', 'district_id', 'POB_2025', 'CPRO'],
-            'consumer': 'motor/modulos/06_consolidar_distritos.py:joined_unique',
+            'consumer': 'modulos/06_consolidar_distritos.py:joined_unique',
             '_fixture_nodes': nodes, '_fixture_edges': edges}
 
 
@@ -466,7 +466,7 @@ def run(parts_dir: Path, output: Path, province: str = PROVINCE, product_dir: Pa
         'next_action': ('Request separate express authorization for a controlled pilot; this preflight never activates production.'
                         if report_gate_ready(pending, hard_limit_blocker, synthetic_m05, synthetic_m06, blockers) else
                         'Resolve listed owner decisions and national contract blockers; rerun this preflight before separately authorizing a controlled pilot.'),
-        'future_command_after_approval': f'python motor/herramientas/preflight_caceres_n08.py --province {code} --parts-dir motor/inputs/partes --output docs/ESTUDIOS/N08_{code}_preflight'
+        'future_command_after_approval': f'python herramientas/preflight_caceres_n08.py --province {code} --parts-dir inputs/partes --output docs/ESTUDIOS/N08_{code}_preflight'
     }
     out_data = (json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2, allow_nan=False) + '\n').encode()
     output.mkdir(parents=True, exist_ok=True)

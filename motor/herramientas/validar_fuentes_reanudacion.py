@@ -14,7 +14,6 @@ import json
 from pathlib import Path
 
 import yaml
-from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 def _territorio_ids_t220():
     """T-220: resolutor sin tocar sys.path (la herramienta se ejecuta también por ruta y en árboles mínimos)."""
     import importlib.util
@@ -22,7 +21,7 @@ def _territorio_ids_t220():
     from pathlib import Path
     if "ddd_core.territorio_ids" in sys.modules:
         return sys.modules["ddd_core.territorio_ids"]
-    ruta = Path(__file__).resolve().parents[2] / "motor/ddd_core" / "territorio_ids.py"
+    ruta = Path(__file__).resolve().parents[1] / "ddd_core" / "territorio_ids.py"
     if not ruta.is_file():
         return None
     spec = importlib.util.spec_from_file_location("_t220_territorio_ids", ruta)
@@ -48,10 +47,12 @@ def carpeta_de(root, x):  # noqa: E302
 
 try:
     from herramientas.politica_reutilizacion_fuentes import paquete_territory_mismatch, resolve_source_action
+    from herramientas.rutas_logicas import raiz_motor  # T-754: rutas del motor contra motor/
 except ModuleNotFoundError:
     # Permite ejecutar este fichero directamente desde motor/herramientas/ en fixtures
     # y lanzadores locales sin relajar la política ni añadir rutas de adquisición.
     from politica_reutilizacion_fuentes import paquete_territory_mismatch, resolve_source_action
+    from rutas_logicas import raiz_motor  # T-754
 
 
 def _read_yaml(path: Path) -> dict:
@@ -69,7 +70,7 @@ def validate_resume_sources(*, params: Path, package: Path, root_dir: Path = Pat
     if not territory_id:
         raise RuntimeError("Fuentes BLOQUEADAS: el contrato no declara meta.territory_id")
 
-    declaration = raiz_motor(root_dir) / "territorios" / carpeta_de(root_dir, territory_id) / "config" / "fuentes_oficiales.yaml"
+    declaration = raiz_motor(root_dir) / "territorios" / carpeta_de(raiz_motor(root_dir), territory_id) / "config" / "fuentes_oficiales.yaml"
     if not declaration.is_file():
         raise RuntimeError(f"Fuentes BLOQUEADAS: no existe declaración de fuentes: {declaration}")
     source_cfg = _read_yaml(declaration)

@@ -17,6 +17,11 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 import subprocess
 import sys
 from typing import Any, Mapping
@@ -43,15 +48,15 @@ PREFLIGHT_RUNNER_CONTRACTS = {
     PREFLIGHT_TOOL_SHA256: {"report_version": "1.2.0"},
 }
 CODE_DEPENDENCIES = (
-    "motor/modulos/01_preparar_base_territorial.py",
-    "motor/modulos/02_construir_adyacencias.py",
-    "motor/modulos/03_construir_grafo.py",
-    "motor/modulos/06_consolidar_distritos.py",
-    "motor/herramientas/preflight_topologico_nacional.py",
-    "motor/ddd_core/congreso_preflight_adapter.py",
-    "motor/ddd_core/m04_seed_engine.py",
-    "motor/ddd_core/m05_population_repair.py",
-    "motor/ddd_core/config.py",
+    "modulos/01_preparar_base_territorial.py",
+    "modulos/02_construir_adyacencias.py",
+    "modulos/03_construir_grafo.py",
+    "modulos/06_consolidar_distritos.py",
+    "herramientas/preflight_topologico_nacional.py",
+    "ddd_core/congreso_preflight_adapter.py",
+    "ddd_core/m04_seed_engine.py",
+    "ddd_core/m05_population_repair.py",
+    "ddd_core/config.py",
 )
 M01_M03 = {"PASS"}
 M04 = {"PASS_NECESSARY_ONLY", "BLOCKED"}
@@ -198,7 +203,7 @@ def _root_context(*, root: Path = ROOT, contract_path: Path = CONTRACT,
         "runner_report_version": runner_contract["report_version"],
         "campaign_tool_sha256": _sha(Path(__file__).read_bytes()),
         "consumer_code_sha256": {
-            relative: _sha((root / relative).read_bytes()) for relative in CODE_DEPENDENCIES
+            relative: _sha((raiz_motor(root) / relative).read_bytes()) for relative in CODE_DEPENDENCIES
         },
         "generation_authorized": False,
     }

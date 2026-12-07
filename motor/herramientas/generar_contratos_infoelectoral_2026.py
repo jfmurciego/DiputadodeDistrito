@@ -36,6 +36,11 @@ import tempfile
 import zipfile
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
@@ -48,8 +53,8 @@ import homologacion_candidaturas_2026 as hc  # noqa: E402
 
 FECHA = "2026-11-29"
 PREFIJO = "02202611"
-UNIVERSO = Path("motor/configuracion/elecciones_generales_2026.yaml")
-CONTRATOS = Path("motor/configuracion/contratos_infoelectoral.yaml")
+UNIVERSO = Path("configuracion/elecciones_generales_2026.yaml")
+CONTRATOS = Path("configuracion/contratos_infoelectoral.yaml")
 PLANTILLA = "congreso_huesca_2023-07-23"
 CERA = "999"
 OFICIAL = ("Ministerio del Interior — Infoelectoral, ZIP por mesa del 29-11-2026 "
@@ -69,7 +74,7 @@ def ficheros(prefijo: str) -> dict[str, str]:
 
 
 def circunscripciones(root: Path = ROOT) -> list[dict]:
-    uni = yaml.safe_load((root / UNIVERSO).read_text(encoding="utf-8"))
+    uni = yaml.safe_load((raiz_motor(root) / UNIVERSO).read_text(encoding="utf-8"))
     if uni["election_date"] != FECHA or len(uni["circunscripciones"]) != 52:
         raise ValueError(f"{UNIVERSO}: se esperan 52 circunscripciones del {FECHA}")
     return uni["circunscripciones"]
@@ -139,7 +144,7 @@ def contratos(zip_path: Path, *, source_url: str, prefijo: str = PREFIJO, releas
         raise ValueError("--source-url: se espera la URL https oficial del ZIP (la da el propietario)")
     if source_url.rsplit("/", 1)[-1] != zip_path.name:
         raise ValueError(f"el nombre del ZIP ({zip_path.name}) debe ser el último tramo de la URL ({source_url})")
-    plantilla = yaml.safe_load((root / CONTRATOS).read_text(encoding="utf-8"))["contracts"][PLANTILLA]
+    plantilla = yaml.safe_load((raiz_motor(root) / CONTRATOS).read_text(encoding="utf-8"))["contracts"][PLANTILLA]
     tot = totales(zip_path, prefijo)
     sha = hashlib.sha256(zip_path.read_bytes()).hexdigest()
     out: dict[str, dict] = {}
@@ -229,7 +234,7 @@ def sugerencias(siglas: list[str], codigo: str, root: Path = ROOT) -> dict[str, 
 
 def escribir(cs: dict[str, dict], root: Path = ROOT, hoy: str = FECHA) -> Path:
     """Añade los bloques al YAML con VERSIÓN nueva y copia del anterior en legacy/. No pisa: falla si ya hay 2026."""
-    ruta = root / CONTRATOS
+    ruta = raiz_motor(root) / CONTRATOS
     texto = ruta.read_text(encoding="utf-8")
     ya = [k for k in cs if re.search(rf"(?m)^  {re.escape(k)}:", texto)]
     if ya:

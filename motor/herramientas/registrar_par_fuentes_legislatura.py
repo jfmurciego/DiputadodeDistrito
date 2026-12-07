@@ -571,7 +571,7 @@ def register_pair(
     if verify_only:
         if existing is None:
             raise PreparedSourcePairBlock("PAIR_BLOCK: par durable efectivo ausente o contradictorio")
-        return {**existing, "receipt_path": pair_path.relative_to(root).as_posix()}
+        return {**existing, "receipt_path": pair_path.relative_to(raiz_motor(root)).as_posix()}
 
     pair_path.parent.mkdir(parents=True, exist_ok=True)
     if pair_path.exists() and existing is None:
@@ -579,7 +579,7 @@ def register_pair(
     if not pair_path.exists():
         pair_path.write_text(rendered, encoding="utf-8")
         existing = pair
-    pair_rel = pair_path.relative_to(root).as_posix()
+    pair_rel = pair_path.relative_to(raiz_motor(root)).as_posix()
     _set_pair_pointer(
         raiz_motor(root) / "configuracion/catalogo_preparacion.yaml",
         territory_id=pair["territory_id"],

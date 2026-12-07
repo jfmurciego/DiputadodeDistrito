@@ -323,18 +323,18 @@ def _manifest(
     root: Path, territory_id: str, edition: str, run_id: int,
     *, receipt: dict | None = None, contract_path: str | None = None,
 ) -> dict:
-    rel = Path("motor/territorios") / territory_id / "evidencia" / "ejecuciones_completas" / f"{run_id}.json"
+    rel = Path("territorios") / territory_id / "evidencia" / "ejecuciones_completas" / f"{run_id}.json"
     path = ruta_existente(raiz_motor(root), rel)
     standalone = False
     if not path.is_file():
         explicit = str((receipt or {}).get("producer_manifest_path") or "")
         if explicit:
-            candidate = (root / explicit).resolve()
+            candidate = (raiz_motor(root) / explicit).resolve()
             if not candidate.is_relative_to(root.resolve()):
                 _block("DURABLE_LINEAGE_UNPROVEN", f"run {run_id}: ruta de manifiesto fuera del repositorio")
             path = candidate
         else:
-            path = raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "evidencia" / "generaciones_m06" / f"{run_id}.json"
+            path = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territory_id) / "evidencia" / "generaciones_m06" / f"{run_id}.json"
         standalone = True
     if not path.is_file():
         _block("DURABLE_LINEAGE_UNPROVEN", f"run {run_id}: manifiesto durable ausente")

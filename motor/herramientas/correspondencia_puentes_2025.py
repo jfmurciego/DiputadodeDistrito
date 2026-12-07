@@ -247,7 +247,7 @@ def evidencia_parte(root: Path, codigo: str) -> dict | None:
             if str(sc.get("section")) == codigo and "matched_part_area_km2_epsg3035" in sc:
                 c = sc["matched_part_centroid_wgs84"]
                 return {"area_km2": float(sc["matched_part_area_km2_epsg3035"]), "lon": float(c["longitude"]),
-                        "lat": float(c["latitude"]), "contrato": ruta.relative_to(root).as_posix()}
+                        "lat": float(c["latitude"]), "contrato": ruta.relative_to(raiz_motor(root)).as_posix()}
     return None
 
 
@@ -287,7 +287,7 @@ def informe_md(filas: list[dict], fuentes: dict, n_contratos: int) -> str:
            "Fuentes (cada una con su sha256):", "",
            f"- Espejo INE OGC, edición {fuentes['espejo']['edicion']}, release `{fuentes['espejo']['release']}`; "
            f"{fuentes['espejo']['n_piezas']} piezas, cada una verificada con su sha256 del manifiesto "
-           f"`motor/orchestracion/espejo_ine_ogc_secciones.json` (sha256 del manifiesto al generar: `{fuentes['espejo']['manifiesto_sha256_al_generar']}`; "
+           f"`orchestracion/espejo_ine_ogc_secciones.json` (sha256 del manifiesto al generar: `{fuentes['espejo']['manifiesto_sha256_al_generar']}`; "
            f"los sha256 de las piezas están en TABLA.json), {fuentes['espejo']['n_secciones']} secciones.",
            f"- Tabla de equivalencia INE 2023→2026: `{fuentes['tabla']['csv']}` sha256 `{fuentes['tabla']['sha256']}`; "
            f"umbral de peso de área {fuentes['tabla']['umbral']} (declarado en su JSON).", "",
@@ -334,7 +334,7 @@ def main(argv: list[str] | None = None) -> int:
     fuentes = {"espejo": {"edicion": EDICION, "release": release, "n_piezas": len(piezas),
                           "n_secciones": len(secciones), "piezas": {p["cpro"]: p["sha256"] for p in piezas},
                           "manifiesto_sha256_al_generar": sha256_fichero(MANIFIESTO_ESPEJO)},
-               "tabla": {"csv": TABLA_CSV.relative_to(ROOT).as_posix(), "sha256": meta["csv"]["sha256"], "umbral": umbral}}
+               "tabla": {"csv": TABLA_CSV.relative_to(raiz_motor(ROOT)).as_posix(), "sha256": meta["csv"]["sha256"], "umbral": umbral}}
     acred = [f for f in filas if f["tipo"].startswith("administrative_components")]
     puentes = [f for f in filas if f not in acred]
     resumen = {e: sum(f["estado"] == e for f in puentes) for e in ("casa", "corregido", "sin_correspondencia")}

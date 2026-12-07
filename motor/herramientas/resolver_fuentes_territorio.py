@@ -87,12 +87,12 @@ def build_declaration(
         source = sources[source_id]
         if source.get("kind") == "static_csv":
             bindings[source_id] = {
-                "materialized_path": f"motor/inputs/{source.get('output_name','source.csv')}.zip",
+                "materialized_path": f"inputs/{source.get('output_name','source.csv')}.zip",
                 "archive_member": source.get("output_name", "source.csv"),
             }
         elif source.get("kind") == "ogc_features":
             bindings[source_id] = {
-                "materialized_path": f"motor/inputs/seccionado_{section_year}.zip",
+                "materialized_path": f"inputs/seccionado_{section_year}.zip",
             }
         else:
             raise ValueError(f"Tipo de fuente no soportado por el test: {source.get('kind')}")

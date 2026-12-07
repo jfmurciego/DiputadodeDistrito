@@ -25,15 +25,20 @@ import re
 import shutil
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
-UNIVERSO = Path("motor/configuracion/elecciones_generales_2026.yaml")
-REGISTRO = Path("motor/configuracion/registro_electoral.yaml")
-PREPARACION = Path("motor/configuracion/preparacion_legislatura_vigente.yaml")
-CONTRATOS = Path("motor/configuracion/contratos_infoelectoral.yaml")
-VIGENTE = Path("motor/configuracion/legislatura_vigente.yaml")
+UNIVERSO = Path("configuracion/elecciones_generales_2026.yaml")
+REGISTRO = Path("configuracion/registro_electoral.yaml")
+PREPARACION = Path("configuracion/preparacion_legislatura_vigente.yaml")
+CONTRATOS = Path("configuracion/contratos_infoelectoral.yaml")
+VIGENTE = Path("configuracion/legislatura_vigente.yaml")
 FECHA = "2026-11-29"
 FUENTE = "'Ministerio del Interior — Infoelectoral, resultados por mesa, Congreso 29-11-2026'"
 NAC = re.compile(r"^nac\d{2}$")
@@ -44,7 +49,7 @@ class VigenteError(ValueError):
 
 
 def universo(root: Path = ROOT) -> dict[str, dict]:
-    data = yaml.safe_load((root / UNIVERSO).read_text(encoding="utf-8")) or {}
+    data = yaml.safe_load((raiz_motor(root) / UNIVERSO).read_text(encoding="utf-8")) or {}
     filas = {str(c["territory_id"]): {"election_id": str(c["election_id"]), "election_date": str(data["election_date"])}
              for c in data.get("circunscripciones") or [] if NAC.match(str(c.get("territory_id")))}
     if len(filas) != 52:
@@ -97,7 +102,7 @@ def transformar_preparacion(texto: str, filas: dict[str, dict]) -> tuple[str, in
 
 
 def contratos_ausentes(root: Path, filas: dict[str, dict]) -> list[str]:
-    ruta = root / CONTRATOS
+    ruta = raiz_motor(root) / CONTRATOS
     texto = ruta.read_text(encoding="utf-8") if ruta.is_file() else ""
     return sorted(f["election_id"] for f in filas.values()
                   if not re.search(rf"^  {re.escape(f['election_id'])}:", texto, re.M))
@@ -125,8 +130,8 @@ def _cabecera_preparacion(texto: str, legacy_rel: str, solo_filas: bool = False)
 
 def aplicar(root: Path = ROOT, *, escribir: bool = False, solo_filas: bool = False) -> dict:
     filas = universo(root)
-    reg, n_reg = transformar_registro((root / REGISTRO).read_text(encoding="utf-8"), filas, pendiente=not escribir)
-    prep_txt = (root / PREPARACION).read_text(encoding="utf-8")
+    reg, n_reg = transformar_registro((raiz_motor(root) / REGISTRO).read_text(encoding="utf-8"), filas, pendiente=not escribir)
+    prep_txt = (raiz_motor(root) / PREPARACION).read_text(encoding="utf-8")
     prep, n_prep = transformar_preparacion(prep_txt, filas)
     faltan = contratos_ausentes(root, filas)
     res = {"registro": n_reg, "preparacion": n_prep, "contratos_ausentes": len(faltan), "escrito": False}
@@ -138,14 +143,14 @@ def aplicar(root: Path = ROOT, *, escribir: bool = False, solo_filas: bool = Fal
     legacy_rel = f"legacy/configuracion/preparacion_legislatura_vigente_v{m.group(1) if m else 'x'}_{FECHA.replace('-', '')}.yaml"
     if n_prep:
         (root / legacy_rel).parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(root / PREPARACION, root / legacy_rel)
+        shutil.copyfile(raiz_motor(root) / PREPARACION, root / legacy_rel)
         prep = _cabecera_preparacion(prep, legacy_rel, solo_filas)
-    (root / REGISTRO).write_text(reg, encoding="utf-8")
-    (root / PREPARACION).write_text(prep, encoding="utf-8")
+    (raiz_motor(root) / REGISTRO).write_text(reg, encoding="utf-8")
+    (raiz_motor(root) / PREPARACION).write_text(prep, encoding="utf-8")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import legislatura_vigente as lv  # noqa: E402
 
-    (root / VIGENTE).write_text(lv.dump_config(lv.build_config(root)), encoding="utf-8")
+    (raiz_motor(root) / VIGENTE).write_text(lv.dump_config(lv.build_config(root)), encoding="utf-8")
     res["escrito"] = True
     return res
 

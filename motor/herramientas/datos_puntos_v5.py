@@ -25,6 +25,11 @@ import json
 import re
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -90,7 +95,7 @@ def generar(xml: bytes, csv_bytes: bytes, meta: dict) -> dict:
     if sum(p["escanos"] for p in provincias.values()) != 350:
         raise ValueError("los escaños no suman 350")
     return {"fuente": "BOE-A-2023-18907 (cuadros II y III)", "sha256_xml": meta["sha256_xml"],
-            "csv": CSV.relative_to(ROOT).as_posix(), "sha256_csv": meta["sha256_csv"],
+            "csv": CSV.relative_to(raiz_motor(ROOT)).as_posix(), "sha256_csv": meta["sha256_csv"],
             "votos_candidaturas_estatal": estatal, "denominador": DENOMINADOR, "provincias": provincias}
 
 

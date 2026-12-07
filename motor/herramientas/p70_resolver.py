@@ -27,9 +27,9 @@ from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas d
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor"))
 
-CATALOGO = "motor/orchestracion/catalogo_procedencia.json"
-REGISTRO = "motor/configuracion/registro_electoral.yaml"
-VISOR = "motor/orchestracion/publicaciones_visor.json"
+CATALOGO = "orchestracion/catalogo_procedencia.json"
+REGISTRO = "configuracion/registro_electoral.yaml"
+VISOR = "orchestracion/publicaciones_visor.json"
 LISTA_PODA = "docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
 SHA_PODA = "docs/ESTUDIOS/T145_PODA_R2/SHA256_APROBADO.txt"
 _MES = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
@@ -47,7 +47,7 @@ def run_p10(root: Path, territorio: str) -> str:
     """Run de P10 del paquete de fuentes vigente del territorio (catálogo de procedencia)."""
     from ddd_core.territorio_ids import id_legacy
     t = _territorio(territorio)
-    filas = json.loads((root / CATALOGO).read_text(encoding="utf-8")).get("territorios") or {}
+    filas = json.loads((raiz_motor(root) / CATALOGO).read_text(encoding="utf-8")).get("territorios") or {}
     for clave in dict.fromkeys((t, id_legacy(t))):
         run = str(((filas.get(clave) or {}).get("fuente_territorial") or {}).get("run_id") or "")
         if run.isdigit():
@@ -57,7 +57,7 @@ def run_p10(root: Path, territorio: str) -> str:
 
 def _edicion_catalogo(root: Path, t: str) -> str:
     from ddd_core.territorio_ids import carpeta_de
-    cat = raiz_motor(root) / "territorios" / carpeta_de(root, t) / "evidencia" / "catalogo"
+    cat = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), t) / "evidencia" / "catalogo"
     ed = sorted({m.group(1) for p in cat.glob("electoral_product_*.json") if (m := re.search(r"_(\d{4})\.json$", p.name))})
     if len(ed) != 1:
         raise ValueError(f"P70_EDICION_NO_UNICA: {t} tiene producto electoral en las ediciones {ed}")
@@ -70,7 +70,7 @@ def edicion(root: Path, territorio: str, eleccion: str) -> str:
     t = _territorio(territorio)
     if not _MES.match(eleccion or ""):
         raise ValueError(f"P70_ELECCION_INVALIDA: «{eleccion}» (AAAA-MM)")
-    reg = (yaml.safe_load((root / REGISTRO).read_text(encoding="utf-8")) or {}).get("territories") or {}
+    reg = (yaml.safe_load((raiz_motor(root) / REGISTRO).read_text(encoding="utf-8")) or {}).get("territories") or {}
     fila = reg.get(t) or reg.get(id_legacy(t)) or {}
     fecha = str(fila.get("election_date") or "")
     if fecha[:7] != eleccion:
@@ -83,7 +83,7 @@ def fecha_eleccion(root: Path, eleccion: str) -> str:
         raise ValueError(f"P70_ELECCION_INVALIDA: «{eleccion}» (AAAA-MM)")
     if eleccion == "2023-07":
         return "2023-07-23"
-    fechas = {str(p["election_date"]) for p in json.loads((root / VISOR).read_text(encoding="utf-8")).get("products", [])
+    fechas = {str(p["election_date"]) for p in json.loads((raiz_motor(root) / VISOR).read_text(encoding="utf-8")).get("products", [])
               if str(p.get("election_date") or "").startswith(eleccion)}
     if len(fechas) != 1:
         raise ValueError(f"P70_ELECCION_SIN_FECHA: {eleccion} da las fechas {sorted(fechas)} en el registro del visor")

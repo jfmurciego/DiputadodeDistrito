@@ -1,14 +1,14 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: legislatura_vigente.yaml (GENERADO, no editar a mano)
 # QUÉ ES: elección vigente de cada territorio (Congreso por provincia y autonómicas) para el Gestor de
-#   Campañas (T-86). Se regenera con `python motor/herramientas/legislatura_vigente.py generar`; la CI comprueba
+#   Campañas (T-86). Se regenera con `python herramientas/legislatura_vigente.py generar`; la CI comprueba
 #   que coincide con las fuentes (sha256 en `fuentes`).
 schema: ddd-legislatura-vigente/1.0
-generado_por: motor/herramientas/legislatura_vigente.py generar
+generado_por: herramientas/legislatura_vigente.py generar
 fuentes:
-  motor/configuracion/registro_electoral.yaml: bc48c0a6f6daaed33e00ae6795f89a1f210ca21ba2f5a64fa09edbef43166094
-  motor/configuracion/preparacion_legislatura_vigente.yaml: d67837d5af719275a1e30d220105f1c7f9a2b5efc79a3941b0b50992e1071a8e
-  motor/configuracion/resultados_oficiales_congreso_2023.json: f273a250d75f95bc53c3441045cd624f93304d024170f7771c3dcd9e7292bec5
+  configuracion/registro_electoral.yaml: bc48c0a6f6daaed33e00ae6795f89a1f210ca21ba2f5a64fa09edbef43166094
+  configuracion/preparacion_legislatura_vigente.yaml: d67837d5af719275a1e30d220105f1c7f9a2b5efc79a3941b0b50992e1071a8e
+  configuracion/resultados_oficiales_congreso_2023.json: f273a250d75f95bc53c3441045cd624f93304d024170f7771c3dcd9e7292bec5
 nacional:
   fechas:
   - '2023-07-23'
@@ -16,7 +16,7 @@ nacional:
   - ES-NAC-20230723
   escanos_oficiales:
     boe: BOE-A-2023-18907
-    fichero: motor/configuracion/resultados_oficiales_congreso_2023.csv
+    fichero: configuracion/resultados_oficiales_congreso_2023.csv
     sha256: c7a636f2d4f08944b3a84cc9a6cd855bd5665eafd619d53a944e910e93475d8b
 totales:
   nacional: 52

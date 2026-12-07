@@ -30,12 +30,17 @@ import re
 import subprocess
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor"))
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 
-VISOR = "motor/orchestracion/publicaciones_visor.json"
+VISOR = "orchestracion/publicaciones_visor.json"
 PREFIJO = "mapas-v"
 _TAG = re.compile(r"^mapas-v(\d+)\.(\d+)\.(\d+)$")
 _TERR = re.compile(r"^[a-z0-9_]+$")
@@ -54,7 +59,7 @@ def vigentes(root: Path) -> dict[str, dict]:
     """territorio (id nuevo) → producto canonical_m06 vigente del visor; sin variantes 350."""
     import resultados_ligeros as rl
     from ddd_core import territorio_ids as ids
-    prods = json.loads((root / VISOR).read_text(encoding="utf-8"))["products"]
+    prods = json.loads((raiz_motor(root) / VISOR).read_text(encoding="utf-8"))["products"]
     out: dict[str, dict] = {}
     for t, p in rl.vigente_por_eleccion(prods, "canonical_m06").items():
         try:

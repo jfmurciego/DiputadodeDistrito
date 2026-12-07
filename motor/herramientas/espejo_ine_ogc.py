@@ -168,7 +168,7 @@ def tabla_markdown(filas: list[dict]) -> str:
     resumen: dict[int, int] = {}
     for f in filas:
         resumen[f["edicion"]] = resumen.get(f["edicion"], 0) + 1
-    l = ["<!-- Generada por `python motor/herramientas/espejo_ine_ogc.py cobertura --escribir` desde motor/orchestracion/catalogo_procedencia.json (section_year) y motor/orchestracion/espejo_ine_ogc_secciones.json; no se edita a mano. -->",
+    l = ["<!-- Generada por `python herramientas/espejo_ine_ogc.py cobertura --escribir` desde orchestracion/catalogo_procedencia.json (section_year) y orchestracion/espejo_ine_ogc_secciones.json; no se edita a mano. -->",
          "# Espejo del INE: territorio → edición de seccionado (T-683c)", "",
          "Resumen (territorios canónicos por edición): " + ", ".join(f"{a}: {n}" for a, n in sorted(resumen.items())) + f"; total {len(filas)}.", "",
          "«Declarada» = el índice declara la pieza de cada provincia del territorio en el release de esa edición. Si falta alguna, la fila dice HUECO y el test falla.", "",
@@ -184,7 +184,7 @@ def generar_indice(edicion: int) -> dict:
     piezas.append({"cpro": "padron", "asset": ASSET_PADRON, "url": URL_PADRON, "compresion": "gzip", "sha256": None, "bytes": None, "contenido_sha256": None})
     return {
         "schema": "ddd-espejo-ine-ogc/1.3",
-        "normalizacion": "sha256_normalizado = motor/herramientas/espejo_ine_ogc.py huella_normalizada: JSON canonico (claves ordenadas, numeros como en el texto) sin la clave de primer nivel timeStamp; la usan las comparaciones con una descarga viva",
+        "normalizacion": "sha256_normalizado = herramientas/espejo_ine_ogc.py huella_normalizada: JSON canonico (claves ordenadas, numeros como en el texto) sin la clave de primer nivel timeStamp; la usan las comparaciones con una descarga viva",
         "nota": "T-683: fuentes del INE que cortan la conexión (respuestas OGC de secciones censales, una por provincia, y padrón 65034 vivo) en un release público del repositorio. sha256 null = pendiente de subir.",
         "repositorio": REPOSITORIO,
         "release_tag": f"fuente-ine-ogc-secciones-{edicion}",

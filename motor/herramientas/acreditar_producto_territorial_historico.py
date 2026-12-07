@@ -400,7 +400,7 @@ def derive_historical_territorial_producer(
 ) -> dict | None:
     root = root_dir.resolve()
     run_id = _run_id(asset.get("run_id"), label="territorial_product")
-    carpeta = carpeta_de(root, territory_id)  # carpeta viva (o la vieja en raíces históricas)
+    carpeta = carpeta_de(raiz_motor(root), territory_id)  # carpeta viva (o la vieja en raíces históricas)
     territory_id = _historico_y_carpeta(territory_id)[0]  # identidad sellada con el id de entonces
     path = (
         raiz_motor(root)
@@ -556,7 +556,7 @@ def derive_historical_territorial_producer(
         return {
             "phase": phase,
             "manifest": None,
-            "accreditation_path": str(path.relative_to(root)),
+            "accreditation_path": str(path.relative_to(raiz_motor(root))),
             "mode": mode,
             "original_artifact": original,
             "gate": gate,
@@ -629,7 +629,7 @@ def derive_historical_territorial_producer(
     return {
         "phase": phase,
         "manifest": manifest,
-        "accreditation_path": str(path.relative_to(root)),
+        "accreditation_path": str(path.relative_to(raiz_motor(root))),
         "mode": mode,
         "original_artifact": original,
         "gate": gate,

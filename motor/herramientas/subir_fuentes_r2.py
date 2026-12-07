@@ -47,6 +47,11 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 from typing import Callable
 
 SALIDA_FALLO = 1
@@ -315,12 +320,12 @@ def _asset(p: Pieza) -> str:
 
 
 RAIZ = Path(__file__).resolve().parents[2]
-PARTES_DIR = "motor/inputs/partes"  # T-747c: fuentes del repositorio en partes de <100 MB (`<nombre>.part00…`, con MANIFEST_PARTES.sha256)
+PARTES_DIR = "inputs/partes"  # T-747c: fuentes del repositorio en partes de <100 MB (`<nombre>.part00…`, con MANIFEST_PARTES.sha256)
 
 
 def partes_del_repo(nombre: str, raiz: Path = RAIZ) -> list[Path]:
     """Partes `<nombre>.partNN` de `motor/inputs/partes/` ordenadas; vacío si no hay."""
-    return sorted((raiz / PARTES_DIR).glob(f"{nombre}.part[0-9][0-9]"))
+    return sorted((raiz_motor(raiz) / PARTES_DIR).glob(f"{nombre}.part[0-9][0-9]"))
 
 
 def bajar_del_repo(p: "Pieza", destino: Path, raiz: Path = RAIZ) -> tuple[str, int] | None:
@@ -330,7 +335,7 @@ def bajar_del_repo(p: "Pieza", destino: Path, raiz: Path = RAIZ) -> tuple[str, i
     if not partes:
         return None
     lista = {}
-    manifiesto = raiz / PARTES_DIR / "MANIFEST_PARTES.sha256"
+    manifiesto = raiz_motor(raiz) / PARTES_DIR / "MANIFEST_PARTES.sha256"
     if manifiesto.is_file():
         for linea in manifiesto.read_text(encoding="utf-8").splitlines():
             if linea.strip():

@@ -185,7 +185,7 @@ def territorios() -> list[str]:
 
 
 def contrato(t: str) -> Path:
-    return ROOT / "motor/territorios" / carpeta_de(ROOT, t) / "config" / f"{t}_2025.yaml"
+    return ROOT / "motor/territorios" / carpeta_de(raiz_motor(ROOT), t) / "config" / f"{t}_2025.yaml"
 
 
 # --------------------------------------------------------------------------- nacionales
@@ -267,7 +267,7 @@ def nacionales(args, ediciones=EDICIONES) -> int:
     manifest = {
         "schema": "ddd.bateria-nacionales/1.0",
         "ficheros": {p.name: {"sha256": sha256(p), "bytes": p.stat().st_size} for p in sorted(NACIONAL.glob("*.zip"))},
-        "origen": {"indice": str(INDICE_FUENTES.relative_to(ROOT)), "seccionado": URL_SECCIONADO, "65034": URL_65034},
+        "origen": {"indice": str(INDICE_FUENTES.relative_to(raiz_motor(ROOT))), "seccionado": URL_SECCIONADO, "65034": URL_65034},
     }
     (NACIONAL / "NACIONALES.json").write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps(manifest["ficheros"], indent=1))
@@ -276,7 +276,7 @@ def nacionales(args, ediciones=EDICIONES) -> int:
 
 # --------------------------------------------------------------------------- entradas
 def _declaracion_temporal(t: str, nac: dict, seccionado: str) -> Path:
-    base = ROOT / "motor/territorios" / carpeta_de(ROOT, t) / "config"
+    base = ROOT / "motor/territorios" / carpeta_de(raiz_motor(ROOT), t) / "config"
     d = yaml.safe_load((base / "fuentes_oficiales.yaml").read_text(encoding="utf-8"))
     terr = d.setdefault("territory", {})
     if not terr.get("section_year") or not terr.get("population_year"):
@@ -296,15 +296,15 @@ def _declaracion_temporal(t: str, nac: dict, seccionado: str) -> Path:
     pob = "65034_totales.csv.zip"
     sec = f"seccionado_{ed_sec}.zip"
     b["poblacion_por_sexo_y_edad"]["snapshot"] = {
-        "path": f"motor/inputs/_nacional/{pob}", "expected_sha256": nac[pob]["sha256"],
+        "path": f"inputs/_nacional/{pob}", "expected_sha256": nac[pob]["sha256"],
         "official_origin_url": URL_65034, "edition": ed_pob, "acquired_at": "2026-02-16"}
     b["secciones_censales"]["snapshot"] = {
-        "path": f"motor/inputs/_nacional/{sec}", "expected_sha256": nac[sec]["sha256"],
+        "path": f"inputs/_nacional/{sec}", "expected_sha256": nac[sec]["sha256"],
         "official_origin_url": URL_SECCIONADO.format(ed_sec), "edition": ed_sec, "acquired_at": "2026-11-09"}
     if ed_pob != ed_sec:
         origen = f"seccionado_{ed_pob}.zip"
         b["secciones_censales"]["population_sectioning_snapshot"] = {
-            "path": f"motor/inputs/_nacional/{origen}", "expected_sha256": nac[origen]["sha256"],
+            "path": f"inputs/_nacional/{origen}", "expected_sha256": nac[origen]["sha256"],
             "official_origin_url": URL_SECCIONADO.format(ed_pob), "edition": ed_pob, "acquired_at": "2026-11-09"}
     pol = d.setdefault("environment_policy", {})
     for env in ("development", "test", "production"):
@@ -434,7 +434,7 @@ def entradas_uno(t: str, out: Path, nac: dict, seccionado: str = "shapefile", pa
         shutil.copy2(f, ROOT / "motor/inputs" / f.name)
         shutil.copy2(f, dest / f.name)
         h = sha256(f)
-        esperado = contrato_sha.get(f"motor/inputs/{f.name}", "")
+        esperado = contrato_sha.get(f"inputs/{f.name}", "")
         res["fuentes"][f.name] = {"sha256": h, "contrato_sha256": esperado, "igual_contrato": h == esperado}
     cache = _cache(t)
     shutil.rmtree(cache, ignore_errors=True)
@@ -458,7 +458,7 @@ def entradas_uno(t: str, out: Path, nac: dict, seccionado: str = "shapefile", pa
 def _identidad_contrato(t: str) -> dict:
     cfg = _cfg(t)
     gs = cfg.get("generation_state") or {}
-    return {"contrato": str(contrato(t).relative_to(ROOT)), "contrato_sha256": sha256(contrato(t)),
+    return {"contrato": str(contrato(t).relative_to(raiz_motor(ROOT))), "contrato_sha256": sha256(contrato(t)),
             "package_sha256": gs.get("package_sha256"), "compatibility_identity_sha256": gs.get("compatibility_identity_sha256")}
 
 
@@ -506,7 +506,7 @@ def claves_paquete_lectura(t: str, ident: dict) -> list[str]:
 
 
 def _anios_fuentes(t: str) -> tuple[str, str, str]:
-    d = yaml.safe_load((ROOT / "motor/territorios" / carpeta_de(ROOT, t) / "config" / "fuentes_oficiales.yaml").read_text(encoding="utf-8"))
+    d = yaml.safe_load((ROOT / "motor/territorios" / carpeta_de(raiz_motor(ROOT), t) / "config" / "fuentes_oficiales.yaml").read_text(encoding="utf-8"))
     terr = d.get("territory") or {}
     meta = _cfg(t).get("meta") or {}
     ed = terr.get("edition")
@@ -780,7 +780,7 @@ def _comparar_publicado(t: str, comp: Path) -> dict:
     pa = {frozenset(g["seccion"]) for _, g in a.groupby("distrito")}
     pb = {frozenset(g[sid]) for _, g in b.groupby("district_id")}
     sa, sb = set(a["seccion"]), set(b[sid])
-    return {"publicado": True, "run_publicado": run, "fichero": str(pub.relative_to(ROOT)), "igual": pa == pb,
+    return {"publicado": True, "run_publicado": run, "fichero": str(pub.relative_to(raiz_motor(ROOT))), "igual": pa == pb,
             "distritos_iguales": len(pa & pb), "distritos_publicados": len(pa),
             "secciones_solo_publicado": len(sa - sb), "secciones_solo_bateria": len(sb - sa)}
 
@@ -1125,7 +1125,7 @@ def indicadores_territorio(t: str, out: Path, *, cfg: dict | None = None, grafo:
             from ddd_motor2.vigente import vigente_publicado
             v = vigente_publicado(t, raiz_motor(ROOT))
             pub, run, motivo_sin = v.ruta, v.run, f"sin composición vigente publicada: {v.motivo}"
-        res.update(run_vigente=run, fichero_vigente=str(pub.relative_to(ROOT)) if pub and pub.is_relative_to(ROOT) else (str(pub) if pub else None))
+        res.update(run_vigente=run, fichero_vigente=str(pub.relative_to(raiz_motor(ROOT))) if pub and pub.is_relative_to(raiz_motor(ROOT)) else (str(pub) if pub else None))
         d = json.loads((carpeta / "COMPETICION.json").read_text(encoding="utf-8"))
         cands = {c["id"]: c for c in d["candidatos"]}
 

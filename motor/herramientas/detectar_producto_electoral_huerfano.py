@@ -57,12 +57,12 @@ def _receipt(root: Path, territory_id: str, edition: str, kind: str) -> dict:
     if kind == "electoral_source" and declared:
         # Fallar cerrado si la declaración apunta a un fichero ausente/corrupto:
         # nunca usar silenciosamente una versión antigua como sustituto.
-        return _json(root / declared)
+        return _json(raiz_motor(root) / declared)
 
     path = (
         raiz_motor(root)
         / "territorios"
-        / carpeta_de(root, territory_id)
+        / carpeta_de(raiz_motor(root), territory_id)
         / "evidencia"
         / "catalogo"
         / f"{kind}_{edition}.json"
@@ -71,7 +71,7 @@ def _receipt(root: Path, territory_id: str, edition: str, kind: str) -> dict:
     if data:
         return data
     # Compatibilidad de otras evidencias durables con ubicación declarada.
-    return _json(root / declared) if declared else {}
+    return _json(raiz_motor(root) / declared) if declared else {}
 
 
 def _catalog_evidence_path(root: Path, territory_id: str, edition: str, kind: str) -> str:
@@ -177,7 +177,7 @@ def _candidate_state(
     manifest_dir = (
         raiz_motor(root)
         / "territorios"
-        / carpeta_de(root, territory_id)
+        / carpeta_de(raiz_motor(root), territory_id)
         / "evidencia"
         / "ejecuciones_completas"
     )
@@ -229,7 +229,7 @@ def _candidate_state(
             {
                 "run_id": run_id,
                 "source_commit": source_sha,
-                "manifest_path": str(path.relative_to(root)),
+                "manifest_path": str(path.relative_to(raiz_motor(root))),
                 "territorial_run_id": territorial_run,
                 "territorial_artifact_name": territorial_artifact,
             }

@@ -30,8 +30,8 @@ except ModuleNotFoundError:  # ejecución directa como script
     from catalogo_territorios import normalize_territory_input
 
 DEFAULT = Path("motor/configuracion/elecciones_vigentes.yaml")
-PREPARATION_CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
-ELECTION_REGISTRY = Path("motor/configuracion/registro_electoral.yaml")
+PREPARATION_CATALOG = Path("configuracion/catalogo_preparacion.yaml")
+ELECTION_REGISTRY = Path("configuracion/registro_electoral.yaml")
 DECLARATION_SCHEMA = "ddd-election-official-source-declaration/1.0"
 
 
@@ -48,7 +48,7 @@ def _load_yaml(path: Path) -> dict:
 
 
 def _catalog_preparation_row(root_dir: Path, territory: str, edition: str | None):
-    path = root_dir / PREPARATION_CATALOG
+    path = raiz_motor(root_dir) / PREPARATION_CATALOG
     if not path.is_file(): return None
     data = _load_yaml(path); token = territory.strip()
     rows = [r for r in (data.get("territories") or []) if token in {str(r.get("territory_id") or ""), str(r.get("name") or "")}]
@@ -60,7 +60,7 @@ def _catalog_preparation_row(root_dir: Path, territory: str, edition: str | None
 def _declaration_candidates(root_dir, territory_id, state):
     result=[]; explicit=state.get("electoral_source_declaration")
     if explicit and (ruta_existente(raiz_motor(root_dir), str(explicit))).is_file(): result.append(ruta_existente(raiz_motor(root_dir), str(explicit)))
-    folder=raiz_motor(root_dir)/"territorios"/carpeta_de(root_dir, territory_id)/"config"/"elecciones"
+    folder=raiz_motor(root_dir)/"territorios"/carpeta_de(raiz_motor(root_dir), territory_id)/"config"/"elecciones"
     if folder.is_dir():
         for p in sorted(folder.glob("*.yaml")):
             if p not in result and _load_yaml(p).get("schema")==DECLARATION_SCHEMA: result.append(p)
@@ -84,7 +84,7 @@ def _row_from_declaration(*,territory_id,name,territorial_edition,declaration,ro
     for k in ("territory_id","election_id","election_date"):
         if data.get(k) in (None,""): raise SystemExit(f"Declaración electoral incompleta: {declaration}; falta {k}")
     if not mismo_territorio(str(data["territory_id"]), str(territory_id)): raise SystemExit(f"Declaración electoral de otro territorio: {declaration}")
-    return {"territory_id":territory_id,"name":name,"territorial_edition":territorial_edition,"election_id":str(data["election_id"]),"election_date":str(data["election_date"]),"declaration":declaration.relative_to(root_dir).as_posix(),"resolution_mode":"auto_discovered_declaration"}
+    return {"territory_id":territory_id,"name":name,"territorial_edition":territorial_edition,"election_id":str(data["election_id"]),"election_date":str(data["election_date"]),"declaration":declaration.relative_to(raiz_motor(root_dir)).as_posix(),"resolution_mode":"auto_discovered_declaration"}
 
 
 def resolve(territory:str,path:Path=DEFAULT,root_dir:Path=Path("."),edition:str|None=None)->dict:
@@ -105,7 +105,7 @@ def resolve(territory:str,path:Path=DEFAULT,root_dir:Path=Path("."),edition:str|
         row["resolution_mode"]="governed_override"; return row
     found=_catalog_preparation_row(root,token,edition)
     if found is None: raise SystemExit(f"Territorio o edición no declarados: territorio={territory!r}, edición={edition!r}")
-    tid,name,state=found; ed=str(edition or _load_yaml(root/PREPARATION_CATALOG).get("default_edition") or "")
+    tid,name,state=found; ed=str(edition or _load_yaml(raiz_motor(root) / PREPARATION_CATALOG).get("default_edition") or "")
     resolved=[_row_from_declaration(territory_id=tid,name=name,territorial_edition=ed,declaration=p,root_dir=root) for p in _declaration_candidates(root,tid,state)]
     if not resolved:
         materialized=_row_from_materialized_contract(territory_id=tid,name=name,territorial_edition=ed,state=state,root_dir=root)
@@ -144,7 +144,7 @@ def errores_ruta_03(filas, contratos) -> list[tuple[str, str, str]]:
 
 def resolve_for_preparation(territory:str,path:Path=DEFAULT,root_dir:Path=Path("."),edition:str|None=None)->dict:
     """Identidad electoral permite iniciar 03; no implica fuente adquirible ni paquete."""
-    root=root_dir.resolve(); registry=_load_yaml(root/ELECTION_REGISTRY); selected=str(edition or _load_yaml(root/PREPARATION_CATALOG).get("default_edition") or "")
+    root=root_dir.resolve(); registry=_load_yaml(raiz_motor(root) / ELECTION_REGISTRY); selected=str(edition or _load_yaml(raiz_motor(root) / PREPARATION_CATALOG).get("default_edition") or "")
     entries=registry.get("territories") or {}; token=normalize_territory_input(territory); reg_id=None; entry=None
     for tid,row in entries.items():
         if token in {str(tid),str((row or {}).get("name") or "")}:

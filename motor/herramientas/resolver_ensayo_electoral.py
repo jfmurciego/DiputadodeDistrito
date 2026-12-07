@@ -12,6 +12,11 @@ import argparse
 import json
 import sys
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 import yaml
 
@@ -19,19 +24,19 @@ if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402
 
-UNIVERSE = Path("motor/configuracion/elecciones_generales_2026.yaml")
-CONTRACTS = Path("motor/configuracion/contratos_minsait_provisionales.yaml")
+UNIVERSE = Path("configuracion/elecciones_generales_2026.yaml")
+CONTRACTS = Path("configuracion/contratos_minsait_provisionales.yaml")
 
 
 def resolve(territory_id: str, root_dir: Path = Path(".")) -> dict:
     root = Path(root_dir)
-    universe = yaml.safe_load((root / UNIVERSE).read_text(encoding="utf-8")) or {}
+    universe = yaml.safe_load((raiz_motor(root) / UNIVERSE).read_text(encoding="utf-8")) or {}
     rows = [r for r in universe.get("circunscripciones") or [] if mismo_territorio(str(r["territory_id"]), str(territory_id))]
     if len(rows) != 1:
         raise SystemExit(f"ENSAYO_TERRITORIO_NO_DECLARADO: {territory_id!r} no está en {UNIVERSE}")
     election_id = str(rows[0]["election_id"])
     election_date = str(universe["election_date"])
-    contracts = (yaml.safe_load((root / CONTRACTS).read_text(encoding="utf-8")) or {}).get("contracts") or {}
+    contracts = (yaml.safe_load((raiz_motor(root) / CONTRACTS).read_text(encoding="utf-8")) or {}).get("contracts") or {}
     contract = contracts.get(election_id)
     if not isinstance(contract, dict) or contract.get("rehearsal") is not True:
         raise SystemExit(f"ENSAYO_SIN_CONTRATO: no hay contrato de ensayo `rehearsal` para {election_id}")

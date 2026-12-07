@@ -865,7 +865,7 @@ def existing_or_bootstrap(
     edition: str,
     section_year: str | None = None,
 ) -> tuple[dict[str, Any], Path]:
-    path = raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "config" / f"{territory_id}_{edition}.yaml"
+    path = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territory_id) / "config" / f"{territory_id}_{edition}.yaml"
     if path.is_file():
         return yload(path), path
     run_name = f"{territory_id}_{edition}"
@@ -1125,7 +1125,7 @@ def materialize(
             "edition": edition,
             "population_year": population_year,
             "section_year": section_year,
-            "contract_path": str(contract_path.relative_to(root)),
+            "contract_path": str(contract_path.relative_to(raiz_motor(root))),
             "k": current_k, "partition_mode": "existing_contract",
             "partition_districts": (cfg.get("validation") or {}).get("province_districts") or {},
             "population_floor_exempt_partitions": (cfg.get("validation") or {}).get("population_floor_exempt_partitions") or [],
@@ -1325,7 +1325,7 @@ def materialize(
         "edition": edition,
         "population_year": population_year,
         "section_year": section_year,
-        "contract_path": str(contract_path.relative_to(root)),
+        "contract_path": str(contract_path.relative_to(raiz_motor(root))),
         "k": k, "partition_mode": partition_mode,
         "k_reference_scope": pentry.get("k_reference_scope", "institutional_or_contractual_reference"),
         "apportionment_source": pentry.get("apportionment_source", "ddd_design_policy"),

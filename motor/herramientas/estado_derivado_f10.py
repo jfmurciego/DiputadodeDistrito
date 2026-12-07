@@ -84,7 +84,7 @@ def _geometric_admissibility(
     rel = str(path_value or "")
     if not rel or Path(rel).is_absolute():
         return "BLOCKED", ["GEOMETRY_ASSESSMENT_PATH_INVALID"], rel or None
-    path = root / rel
+    path = raiz_motor(root) / rel
     if not path.is_file() or sha256(path) != str(digest_value or ""):
         return "BLOCKED", ["GEOMETRY_ASSESSMENT_HASH_MISMATCH"], rel
     try:
@@ -350,7 +350,7 @@ def derive_f10(root_dir: Path, *, activity_authorizations: dict[str, list[str]] 
             )
             if not territorial_path:
                 raise ValueError("receipt canónico no referenciado en catálogo")
-            receipt_path = root / str(territorial_path)
+            receipt_path = raiz_motor(root) / str(territorial_path)
             territorial_sha = sha256(receipt_path)
             check_territorial_evidence(
                 territorial_receipt, territory_id=territory_id,
@@ -379,7 +379,7 @@ def derive_f10(root_dir: Path, *, activity_authorizations: dict[str, list[str]] 
             electoral_reason.extend(errors_by_territory[territory_id])
         elif state.get("electoral_source_prepared") is True and electoral_receipt_path:
             try:
-                electoral_receipt = _json(root / electoral_receipt_path)
+                electoral_receipt = _json(raiz_motor(root) / electoral_receipt_path)
                 if electoral_receipt.get("schema") != "ddd.catalog-evidence/1.0" or electoral_receipt.get("kind") != "electoral_source":
                     raise ValueError("receipt electoral no satisface ddd.catalog-evidence/1.0")
                 if not mismo_territorio(str(electoral_receipt.get("territory_id") or ""), str(territory_id)) or electoral_receipt.get("edition") != "2025":
@@ -479,7 +479,7 @@ def derive_f10(root_dir: Path, *, activity_authorizations: dict[str, list[str]] 
         "schema": "ddd.f10-derived-doors/1.0",
         "source_head": _git_head(root),
         "inputs": {
-            path.relative_to(root).as_posix(): sha256(path)
+            path.relative_to(raiz_motor(root) if path.is_relative_to(raiz_motor(root)) else root).as_posix(): sha256(path)
             for path in (catalog_path, prep_path, matrix_path)
         } | plan_inputs,
         "counts": counts,
@@ -517,7 +517,7 @@ def _validate_activity_cards(root: Path, activities: list[dict[str, Any]]) -> li
             card_path = Path(relative)
             if not separator or card_path.is_absolute() or ".." in card_path.parts or not task_id:
                 raise ValueError("referencia de ficha inválida")
-            source = root / card_path
+            source = raiz_motor(root) / card_path
             if sha256(source) != activity.get("task_spec_sha256"):
                 raise ValueError("hash de ficha distinto")
             catalog = _json(source)
@@ -539,7 +539,7 @@ def _validate_activity_cards(root: Path, activities: list[dict[str, Any]]) -> li
                     or not set(activity.get("required_actions", [])) <= set(spec.get("allowed_actions", []))):
                 raise ValueError("ficha excede alcance local READ_ONLY")
             from herramientas.validar_f10_auto_task import validate as validate_card
-            validate_card(root, task_id, cards_path=card_path)
+            validate_card(root, task_id, cards_path=raiz_motor(root) / card_path)
         except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError) as exc:
             activity["task_spec_error"] = f"Ficha no verificable: {exc}"
         validated.append(activity)

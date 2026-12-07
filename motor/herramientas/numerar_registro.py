@@ -136,7 +136,7 @@ def numerar(raiz: Path, fecha: str | None = None, escribir: bool = True) -> list
             f"Fecha: {fecha}",
             f"Alcance: {tarea} — {titulo}",
             "Estado: vigente",
-            f"Cambios/motivo: entrada docs/{rel} numerada al fusionar en main (motor/herramientas/numerar_registro.py)",
+            f"Cambios/motivo: entrada docs/{rel} numerada al fusionar en main (herramientas/numerar_registro.py)",
             f"Anterior: {copia}",
             "-->",
         ])

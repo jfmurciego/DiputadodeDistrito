@@ -35,6 +35,11 @@ import sys
 import zipfile
 from collections import Counter, defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
@@ -202,7 +207,7 @@ def huella_tabla(contrato: Path) -> str | None:
 
 def entrada_manifiesto(indice: dict, comp_path: Path, seccionado: Path, mapa: str, inf_secc: dict, informe: dict) -> dict:
     return {"distritos_m06": {"sha256": indice["sha256_origen"], "run_id": indice["run_id"]},
-            "composicion": {"path": str(comp_path.relative_to(ROOT)), "sha256": sha256(comp_path)},
+            "composicion": {"path": str(comp_path.relative_to(raiz_motor(ROOT))), "sha256": sha256(comp_path)},
             "seccionado": sha256(seccionado), "mapa": mapa,
             "tabla": {k: v["tabla"] for k, v in informe.items()}, "secciones": inf_secc,
             "elecciones": {k: {c: x for c, x in v.items() if c != "tabla"} for k, v in informe.items()}}

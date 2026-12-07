@@ -269,7 +269,7 @@ def generar(salida: Path = SALIDA, registro: Path = REGISTRO, resultados: Path =
         raise ValueError(f"DATOS_ABIERTOS_REDUCCION: {len(perdidos)} territorio(s) del INDEX previo sin regenerar: "
                          + ", ".join(perdidos))
     idx = {"schema": ESQUEMA, "licencia": LICENCIA, "atribucion": ATRIBUCION, "eleccion": ELECCION,
-           "origen": "motor/orchestracion/publicaciones_visor.json (canonical_m08 vigente + canonical_m06 de su linaje)",
+           "origen": "orchestracion/publicaciones_visor.json (canonical_m08 vigente + canonical_m06 de su linaje)",
            "territorios": dict(sorted(terr.items()))}
     escribir(salida / "INDEX.json", (json.dumps(idx, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     escribir(salida / "README.md", readme(idx).encode("utf-8"))

@@ -24,8 +24,8 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
 
-CATALOG = Path("motor/configuracion/catalogo_preparacion.yaml")
-MASTER = Path("motor/configuracion/catalogo_territorios_espana_2025.yaml")
+CATALOG = Path("configuracion/catalogo_preparacion.yaml")
+MASTER = Path("configuracion/catalogo_territorios_espana_2025.yaml")
 
 REQUIRED_GENERATION_MODULES = (
     "modulo_01_preparar_base_territorial",
@@ -338,7 +338,7 @@ def promote(
     source_commit: str | None = None,
 ) -> dict:
     root = root_dir.resolve()
-    catalog = root / CATALOG
+    catalog = raiz_motor(root) / CATALOG
 
     catalog_data = _yaml(catalog)
     row = next((r for r in catalog_data.get("territories") or [] if mismo_territorio(str(r.get("territory_id") or ""), str(territory_id))), None)
@@ -402,7 +402,7 @@ def promote(
     version_root = (
         raiz_motor(root)
         / "territorios"
-        / carpeta_de(root, territory_id)
+        / carpeta_de(raiz_motor(root), territory_id)
         / "evidencia"
         / "fuentes_territoriales"
         / str(edition)
@@ -429,7 +429,7 @@ def promote(
         "artifact_sha256": artifact_sha256.removeprefix("sha256:"),
         "package_sha256": package_sha256,
         "source_commit": source_commit,
-        "source_declaration": versioned_declaration.relative_to(root).as_posix(),
+        "source_declaration": versioned_declaration.relative_to(raiz_motor(root)).as_posix(),
         "territorial_identity_sha256": identity_sha,
         "compatibility_report_member": REPORT_NAME,
         "compatibility_report_sha256": compatibility_report_sha256,
@@ -441,12 +441,12 @@ def promote(
     receipt_path.write_text(rendered_receipt, encoding="utf-8")
 
     src_raw = state.get("territorial_source_declaration")
-    durable_declaration = root / str(src_raw) if src_raw else raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "config" / "fuentes_oficiales.yaml"
+    durable_declaration = raiz_motor(root) / str(src_raw) if src_raw else raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territory_id) / "config" / "fuentes_oficiales.yaml"
     durable_declaration.parent.mkdir(parents=True, exist_ok=True)
     if source_declaration_abs.resolve() != durable_declaration.resolve():
         shutil.copy2(source_declaration_abs, durable_declaration)
-    source_rel = durable_declaration.relative_to(root).as_posix()
-    receipt_rel = receipt_path.relative_to(root).as_posix()
+    source_rel = durable_declaration.relative_to(raiz_motor(root)).as_posix()
+    receipt_rel = receipt_path.relative_to(raiz_motor(root)).as_posix()
 
     # Desde R046 la preparación territorial no deja un territorio a medias:
     # materializa automáticamente el contrato completo que consumirá 02 y lo
@@ -586,10 +586,12 @@ def persist_promotion(
         root_dir=root,
         target_branch=target_branch,
         paths=(
-            CATALOG.as_posix(),
-            MASTER.as_posix(),
-            f"motor/territorios/{territory_id}/config",
-            f"motor/territorios/{territory_id}/evidencia/fuentes_territoriales",
+            *((raiz_motor(root) / r).relative_to(root).as_posix() for r in (  # T-754: git, relativo a la raíz del repo
+                CATALOG.as_posix(),
+                MASTER.as_posix(),
+                f"territorios/{territory_id}/config",
+                f"territorios/{territory_id}/evidencia/fuentes_territoriales",
+            )),
         ),
         commit_message=f"chore: registrar preparación territorial de {territory_id}",
         apply=apply,

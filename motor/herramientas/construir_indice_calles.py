@@ -25,6 +25,11 @@ import json
 import sys
 import zipfile
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 RAIZ = Path(__file__).resolve().parents[2]
 ZIP_SHA256 = {  # huella oficial por época (medida el 29-11-2026 con el ZIP servido por www.ine.es)
@@ -58,13 +63,13 @@ def sha256_fichero(p: Path) -> str:
 
 def composicion_publicada(raiz: Path) -> tuple[dict[str, tuple[str, int]], dict]:
     """sección(10) → (nacNN, distrito público 1..K) de los mapas publicados; falla si la población por distrito no cuadra con INDEX.json."""
-    sys.path.insert(0, str(raiz))
+    sys.path.insert(0, str(raiz_motor(raiz)))
     from ddd_motor2.vigente import vigente_publicado  # noqa: E402
     idx = json.loads((raiz / "datos/abiertos" / "INDEX.json").read_text(encoding="utf-8"))["territorios"]
     secc: dict[str, tuple[str, int]] = {}
     huellas = {}
     for t, v in sorted(idx.items()):
-        vp = vigente_publicado(t, raiz)
+        vp = vigente_publicado(t, raiz_motor(raiz))
         if not vp.ruta:
             raise SystemExit(f"COMPOSICION_NO_VIGENTE {t}: {vp.motivo}")
         pob: dict[int, int] = collections.Counter()
@@ -79,7 +84,7 @@ def composicion_publicada(raiz: Path) -> tuple[dict[str, tuple[str, int]], dict]
         esperado = {x["distrito"]: x["poblacion"] for x in v["distritos"]}
         if dict(pob) != esperado:
             raise SystemExit(f"POBLACION_NO_CUADRA {t}: la composición {vp.ruta.name} no es la del mapa publicado")
-        huellas[t] = {"run_id": vp.run, "fichero": str(vp.ruta.relative_to(raiz)), "sha256": sha256_fichero(vp.ruta)}
+        huellas[t] = {"run_id": vp.run, "fichero": str(vp.ruta.relative_to(raiz_motor(raiz))), "sha256": sha256_fichero(vp.ruta)}
     return secc, huellas
 
 

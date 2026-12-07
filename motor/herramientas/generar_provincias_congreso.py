@@ -58,11 +58,11 @@ REPARTO = Path("docs/ESTUDIOS/N06_DECISION_K_20261012/resultados/reparto_ddd_52.
 ELECTION_DATE = "2023-07-23"
 ELECTION_PREFIX = "02202307"
 INSULAR = {"07", "35", "38"}
-PARTITIONS = Path("motor/configuracion/particiones_insulares_2025.json")
+PARTITIONS = Path("configuracion/particiones_insulares_2025.json")
 
 
 def _partition(root: Path, territory_id: str) -> dict:
-    data = json.loads((root / PARTITIONS).read_text(encoding="utf-8"))
+    data = json.loads((raiz_motor(root) / PARTITIONS).read_text(encoding="utf-8"))
     return (data.get("territories") or {}).get(territory_id) or {}
 TEMPLATE = "nac22"
 
@@ -175,7 +175,7 @@ def _bootstrap_contract(root: Path, p: dict) -> None:
             f"territories:\n  - {{territory_id: {p['territory_id']}, name: {p['label']}, province_codes: ['{p['code']}'], "
             "batch: piloto_congreso, status: bootstrap, contract_level: bootstrap_m01_m03}\n", encoding="utf-8")
         (work / "motor/inputs/MANIFEST.sha256").write_text(
-            "0" * 64 + "  motor/inputs/seccionado_2023.zip\n" + "1" * 64 + "  motor/inputs/65034.csv.zip\n", encoding="utf-8")
+            "0" * 64 + "  inputs/seccionado_2023.zip\n" + "1" * 64 + "  inputs/65034.csv.zip\n", encoding="utf-8")
         partition = _partition(root, p["territory_id"])
         if partition:
             # Una sección sintética por componente, con población proporcional a sus secciones acreditadas.
@@ -282,7 +282,7 @@ def regional_bridges(root: Path, code: str) -> list[dict]:
         cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         for bridge in ((cfg.get("modulos") or {}).get("modulo_02_construir_adyacencias") or {}).get("topology_bridges") or []:
             if _scope_province(str(bridge.get("admin_scope") or "")) == code:
-                found.append({**bridge, "source": f"{bridge.get('source')}; heredado de motor/territorios/{tid}/config/{tid}_2025.yaml"})
+                found.append({**bridge, "source": f"{bridge.get('source')}; heredado de territorios/{tid}/config/{tid}_2025.yaml"})
         accreditation = ((cfg.get("validation") or {}).get("topology_accreditation") or {})
         for item in accreditation.get("administrative_components") or []:
             scope = str(item.get("admin_scope") or "")
@@ -293,7 +293,7 @@ def regional_bridges(root: Path, code: str) -> list[dict]:
             u, v = (contact.get("u"), contact.get("v")) if contact else (comps[0][0], comps[1][0])
             found.append({"u": str(u), "v": str(v), "admin_scope": scope, "edge_type": "administrative_component",
                           "reason": item.get("reason"),
-                          "source": f"componente administrativa acreditada en motor/territorios/{tid}/config/{tid}_2025.yaml"})
+                          "source": f"componente administrativa acreditada en territorios/{tid}/config/{tid}_2025.yaml"})
     return found
 
 
@@ -352,7 +352,7 @@ def generate(root: Path, zip_path: Path) -> list[str]:
       target_tolerance_ratio: 0.15
       municipality_atomicity_limit_ratio: 1.15
       decided_at: "2026-10-31"
-      evidence: "motor/configuracion/politica_generacion_territorial_2025.yaml#territories.{TEMPLATE}.population_limits"
+      evidence: "configuracion/politica_generacion_territorial_2025.yaml#territories.{TEMPLATE}.population_limits"
       rationale: "Reglas del Congreso del propietario, iguales que el piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no se divide."
 """)
         _append(raiz_motor(root) / "configuracion/preparacion_legislatura_vigente.yaml", f"""  - territory_id: {tid}
@@ -372,8 +372,8 @@ def generate(root: Path, zip_path: Path) -> list[str]:
     '2025':
       territory_declared: true
       preparation_status: READY_INITIAL
-      contract_path: motor/territorios/{tid}/config/{tid}_2025.yaml
-      territorial_source_declaration: motor/territorios/{tid}/config/fuentes_oficiales.yaml
+      contract_path: territorios/{tid}/config/{tid}_2025.yaml
+      territorial_source_declaration: territorios/{tid}/config/fuentes_oficiales.yaml
       electoral_source_declaration: null
       territorial_sources_prepared: false
       territorial_contract_complete: false

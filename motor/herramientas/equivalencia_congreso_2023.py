@@ -34,6 +34,11 @@ import sys
 import tempfile
 from collections import defaultdict
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
@@ -99,7 +104,7 @@ def main(argv=None) -> int:
     cuerpo = s.getvalue().encode("utf-8")
     CSV_SALIDA.write_bytes(cuerpo)
     meta = {"schema": SCHEMA, "decision": "D-17 (tope 0,5 % de los votos de la provincia); peso D-13",
-            "csv": {"ruta": CSV_SALIDA.relative_to(ROOT).as_posix(), "sha256": hashlib.sha256(cuerpo).hexdigest()},
+            "csv": {"ruta": CSV_SALIDA.relative_to(raiz_motor(ROOT)).as_posix(), "sha256": hashlib.sha256(cuerpo).hexdigest()},
             "fuentes": {"zip_mesa_2023": {"release": "fuente-infoelectoral-02202307", "sha256": sha_zip},
                         "seccionado_m06": {"url": f"{es.URL_INE}{a.seccionado_m06.name}", "sha256": es.sha256(a.seccionado_m06)},
                         "geometria": [{"url": f"{es.URL_INE}{g.name}", "sha256": es.sha256(g)} for g in a.geometria]},

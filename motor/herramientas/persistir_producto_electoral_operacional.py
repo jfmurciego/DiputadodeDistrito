@@ -75,7 +75,7 @@ def electoral_product_fingerprint(identity: dict | None) -> str:
 
 def _receipt_path(territory_id: str, edition: str) -> Path:
     return (
-        Path("motor/territorios")
+        Path("territorios")
         / territory_id
         / "evidencia"
         / "catalogo"
@@ -90,7 +90,7 @@ def current_electoral_product_identity(
     edition: str,
 ) -> dict | None:
     root = root_dir.resolve()
-    return _normalise_identity(_read_json(root / _receipt_path(territory_id, edition)))
+    return _normalise_identity(_read_json(raiz_motor(root) / _receipt_path(territory_id, edition)))
 
 
 def current_electoral_product_fingerprint(
@@ -130,7 +130,7 @@ def recovery_context_fingerprint(
     edition: str,
 ) -> str:
     root = root_dir.resolve()
-    base = raiz_motor(root) / "territorios" / carpeta_de(root, territory_id) / "evidencia" / "catalogo"
+    base = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territory_id) / "evidencia" / "catalogo"
     payload = {
         "territorial_product": _read_json(base / f"territorial_product_{edition}.json"),
         "electoral_source": _read_json(base / f"electoral_source_{edition}.json"),
@@ -152,7 +152,7 @@ def electoral_product_registration_accreditation(
     source_commit: str,
 ) -> dict:
     root = root_dir.resolve()
-    receipt = root / _receipt_path(territory_id, edition)
+    receipt = raiz_motor(root) / _receipt_path(territory_id, edition)
     candidate = _candidate_identity(
         territory_id=territory_id,
         edition=edition,
@@ -314,7 +314,7 @@ def persist_electoral_product(
         raise ValueError("max_attempts debe ser >= 1")
 
     receipt_rel = _receipt_path(territory_id, edition)
-    receipt = root / receipt_rel
+    receipt = raiz_motor(root) / receipt_rel
     candidate = _candidate_identity(
         territory_id=territory_id,
         edition=edition,
@@ -406,7 +406,7 @@ def persist_electoral_product(
         )
         validate_repository(root_dir=root)
 
-        _git(root, "add", CATALOG.as_posix(), receipt_rel.as_posix())
+        _git(root, "add", CATALOG.as_posix(), receipt.relative_to(root).as_posix())
         if _git(root, "diff", "--cached", "--quiet", check=False).returncode != 0:
             # T-360: el catálogo de procedencia va en el MISMO commit que el registro.
             from herramientas.registrar_en_main import anadir_catalogo_procedencia

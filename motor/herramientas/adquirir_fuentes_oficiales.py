@@ -1098,7 +1098,7 @@ def _geometry_declared_use(
     return {
         "role": role,
         "consumer": "modulo_02_construir_adyacencias",
-        "contract_path": contract_path.relative_to(root_dir).as_posix(),
+        "contract_path": contract_path.relative_to(raiz_motor(root_dir)).as_posix(),
         "adjacency": adjacency,
     }
 
@@ -1549,7 +1549,7 @@ def resolve_runtime_bindings(
     contract_path = (
         raiz_motor(root_dir)
         / "territorios"
-        / carpeta_de(root_dir, territory_id)
+        / carpeta_de(raiz_motor(root_dir), territory_id)
         / "config"
         / f"{territory_id}_{edition}.yaml"
     )

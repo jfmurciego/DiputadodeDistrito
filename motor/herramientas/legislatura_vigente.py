@@ -82,10 +82,10 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
 from ddd_core.territorio_ids import mismo_territorio, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
 
 CONFIG = Path("motor/configuracion/legislatura_vigente.yaml")
-REGISTRY = Path("motor/configuracion/registro_electoral.yaml")
-PREPARATION = Path("motor/configuracion/preparacion_legislatura_vigente.yaml")
-SEATS_2023 = Path("motor/configuracion/resultados_oficiales_congreso_2023.json")
-VIEWER = Path("motor/orchestracion/publicaciones_visor.json")
+REGISTRY = Path("configuracion/registro_electoral.yaml")
+PREPARATION = Path("configuracion/preparacion_legislatura_vigente.yaml")
+SEATS_2023 = Path("configuracion/resultados_oficiales_congreso_2023.json")
+VIEWER = Path("orchestracion/publicaciones_visor.json")
 
 ARTIFACT_DAYS = 12  # margen bajo los 14 días de los artefactos M06/M08 de la 00
 AMBITOS = ["legislatura completa", "nacional", "autonómicas", "comunidad", "provincias", "congreso 350"]
@@ -115,10 +115,10 @@ def build_config(root: Path = Path(".")) -> dict:
     errors = ce.validate(units)
     if errors:
         raise GestorError("; ".join(errors))
-    prep = {str(t["territory_id"]): t for t in (yaml.safe_load((root / PREPARATION).read_text(encoding="utf-8"))
+    prep = {str(t["territory_id"]): t for t in (yaml.safe_load((raiz_motor(root) / PREPARATION).read_text(encoding="utf-8"))
                                                   or {}).get("territories") or []}
-    seats = json.loads((root / SEATS_2023).read_text(encoding="utf-8"))
-    registro = (yaml.safe_load((root / REGISTRY).read_text(encoding="utf-8")) or {}).get("territories") or {}
+    seats = json.loads((raiz_motor(root) / SEATS_2023).read_text(encoding="utf-8"))
+    registro = (yaml.safe_load((raiz_motor(root) / REGISTRY).read_text(encoding="utf-8")) or {}).get("territories") or {}
     territories = []
     for u in sorted(units, key=lambda u: (u["scope"] != "NAC", u["code"])):
         p = prep.get(u["territory_id"]) or {}
@@ -137,15 +137,15 @@ def build_config(root: Path = Path(".")) -> dict:
     nac_dates = sorted({t["fecha"] for t in territories if t["ambito"] == "nacional"})
     return {
         "schema": "ddd-legislatura-vigente/1.0",
-        "generado_por": "motor/herramientas/legislatura_vigente.py generar",
+        "generado_por": "herramientas/legislatura_vigente.py generar",
         "fuentes": {
-            str(REGISTRY): _sha(root / REGISTRY),
-            str(PREPARATION): _sha(root / PREPARATION),
-            str(SEATS_2023): _sha(root / SEATS_2023),
+            str(REGISTRY): _sha(raiz_motor(root) / REGISTRY),
+            str(PREPARATION): _sha(raiz_motor(root) / PREPARATION),
+            str(SEATS_2023): _sha(raiz_motor(root) / SEATS_2023),
         },
         "nacional": {
             "fechas": nac_dates, "claves": [f"ES-NAC-{d.replace('-', '')}" for d in nac_dates],
-            "escanos_oficiales": {"boe": seats.get("boe"), "fichero": "motor/configuracion/resultados_oficiales_congreso_2023.csv",
+            "escanos_oficiales": {"boe": seats.get("boe"), "fichero": "configuracion/resultados_oficiales_congreso_2023.csv",
                                   "sha256": seats.get("sha256_csv")},
         },
         "totales": {"nacional": sum(t["ambito"] == "nacional" for t in territories),
@@ -159,13 +159,13 @@ def build_config(root: Path = Path(".")) -> dict:
 def dump_config(cfg: dict) -> str:
     head = ("# PROYECTO: Diputado de Distrito\n# FICHERO: legislatura_vigente.yaml (GENERADO, no editar a mano)\n"
             "# QUÉ ES: elección vigente de cada territorio (Congreso por provincia y autonómicas) para el Gestor de\n"
-            "#   Campañas (T-86). Se regenera con `python motor/herramientas/legislatura_vigente.py generar`; la CI comprueba\n"
+            "#   Campañas (T-86). Se regenera con `python herramientas/legislatura_vigente.py generar`; la CI comprueba\n"
             "#   que coincide con las fuentes (sha256 en `fuentes`).\n")
     return head + yaml.safe_dump(cfg, allow_unicode=True, sort_keys=False, width=200)
 
 
 def load_config(root: Path = Path(".")) -> dict:
-    return yaml.safe_load((root / CONFIG).read_text(encoding="utf-8"))
+    return yaml.safe_load((raiz_motor(root) / "configuracion/legislatura_vigente.yaml").read_text(encoding="utf-8"))
 
 
 # --------------------------------------------------------------------------- selección y estado
@@ -218,7 +218,7 @@ def territory_state(root: Path, tid: str, viewer: dict, today, eleccion: str = r
     if m08:
         return {"estado": "PUBLICADO", "run_id": str(max(m08, key=lambda p: int(p.get("run_id") or 0)).get("run_id"))}
     manifests = []
-    for f in (raiz_motor(root) / "territorios" / carpeta_de(root, tid) / "evidencia" / "ejecuciones_completas").glob("*.json"):
+    for f in (raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), tid) / "evidencia" / "ejecuciones_completas").glob("*.json"):
         try:
             manifests.append(json.loads(f.read_text(encoding="utf-8")))
         except (OSError, ValueError):
@@ -247,7 +247,7 @@ def territory_state(root: Path, tid: str, viewer: dict, today, eleccion: str = r
 def build_plan(cfg: dict, ambito: str, tokens: list[str], forzar: bool, running: dict[str, str],
                root: Path = Path("."), today=None, inicio: str | dict = "auto", publicar: bool | None = None) -> dict:
     """`inicio`: uno de INICIOS, o un dict territory_id → inicio (relevo); `publicar=None` = por ámbito (D-18)."""
-    viewer = json.loads((root / VIEWER).read_text(encoding="utf-8")) if (root / VIEWER).is_file() else {}
+    viewer = json.loads((raiz_motor(root) / VIEWER).read_text(encoding="utf-8")) if (raiz_motor(root) / VIEWER).is_file() else {}
     rows = []
     for r in select(cfg, ambito, tokens):
         vigente = r["fecha"] if r["ambito"] == "nacional" else rl.ELECCION_POR_DEFECTO  # T-572

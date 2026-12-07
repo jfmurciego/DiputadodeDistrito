@@ -23,6 +23,11 @@ import tempfile
 from collections import Counter, defaultdict
 from datetime import date
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
 EVIDENCE = ROOT / "docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020"
@@ -113,7 +118,7 @@ def write_long(path: Path, votes: Counter, separator: str, key_field: str = "CUS
         for (section, party), value in sorted(votes.items()):
             if value:
                 writer.writerow([section, party, value])
-    return {"path": path.relative_to(ROOT).as_posix(), "bytes": path.stat().st_size, "sha256": sha256(path)}
+    return {"path": path.relative_to(raiz_motor(ROOT)).as_posix(), "bytes": path.stat().st_size, "sha256": sha256(path)}
 
 
 def process_aragon(out: Path) -> dict:
@@ -356,9 +361,9 @@ def prepare_candidate_contract(territory: str, source_rel: str, election_date: s
         "date":"2026-10-20","scope":"electoral source selection; crosswalk remains independently gated",
         "status":"candidate","changes":["preserve and verify newly acquired official source bytes"],
         "reason":"Exact source reconciliation is complete; the temporal crosswalk has unresolved identities.",
-        "predecessor":contract_path.relative_to(ROOT).as_posix()}
-    contract["sources"]=[{"path":Path(source_rel).relative_to(Path("motor/territorios")/territory).as_posix(),
-        "sha256":sha256(ROOT/source_rel),"publisher":publisher,"source_url":url,"retrieved_at":"2026-10-20",
+        "predecessor":contract_path.relative_to(raiz_motor(ROOT)).as_posix()}
+    contract["sources"]=[{"path":Path(source_rel).relative_to(Path("territorios")/territory).as_posix(),
+        "sha256":sha256(raiz_motor(ROOT)/source_rel),"publisher":publisher,"source_url":url,"retrieved_at":"2026-10-20",
         "adapter":{"kind":"long_csv","separator":separator,
             "section_field":"CUSEC_KEY" if territory=="aut02" else "section_id",
             "party_field":"party","votes_field":"votes"}}]
@@ -420,8 +425,8 @@ def write_provenance(out: Path, reports: list[dict]) -> dict:
                                 "sha256":sha256(path),"source_url":urls.get(path.name),
                                 "acquired_on":"2026-10-20"})
     payload={"schema":"ddd-f10-official-electoral-originals/1.0","acquired_on":"2026-10-20",
-             "originals":entries,"processors":{"aut02":"motor/herramientas/procesar_f10_resultados_aragon_cyl.py",
-             "aut07":"motor/herramientas/procesar_f10_resultados_aragon_cyl.py"},
+             "originals":entries,"processors":{"aut02":"herramientas/procesar_f10_resultados_aragon_cyl.py",
+             "aut07":"herramientas/procesar_f10_resultados_aragon_cyl.py"},
              "generated":{"aut02":reports[0],"aut07":reports[1]}}
     out.mkdir(parents=True,exist_ok=True)
     target=out/"manifest_procesamiento.json"

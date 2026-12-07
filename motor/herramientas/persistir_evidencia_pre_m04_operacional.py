@@ -33,6 +33,7 @@ from herramientas.handoff_evidencia_pre_m04 import (
     verify_handoff,
 )
 from herramientas.materializar_evidencia_pre_m04 import register_evidence_path
+from herramientas.rutas_logicas import raiz_motor
 from herramientas.persistir_estado_operativo_compartido import (
     SHARED_STATE_MAX_ATTEMPTS,
     PersistenceResult,
@@ -117,7 +118,7 @@ def _stable_fingerprint(value: object) -> str:
 
 def _evidence_rel(territory_id: str, edition: str) -> Path:
     return (
-        Path("motor/territorios")
+        Path("territorios")
         / territory_id
         / "evidencia"
         / "catalogo"
@@ -126,7 +127,7 @@ def _evidence_rel(territory_id: str, edition: str) -> Path:
 
 
 def _evidence_fingerprint(root: Path, territory_id: str, edition: str) -> str:
-    path = root / _evidence_rel(territory_id, edition)
+    path = raiz_motor(root) / _evidence_rel(territory_id, edition)
     if not path.is_file():
         return ABSENT_FINGERPRINT
     try:
@@ -162,7 +163,7 @@ def _catalog_state(root: Path, territory_id: str, edition: str) -> dict:
 def _master_row(root: Path, territory_id: str) -> dict:
     # Misma unión que el catálogo maestro general, sin imponer el contrato
     # CODAUTO=19 a los fixtures mínimos de persistencia.
-    master = _yaml(root / MASTER)
+    master = _yaml(raiz_motor(root) / MASTER)
     rows = list(master.get("territories") or []) + list(master.get("pilot_territories") or [])
     matches = [row for row in rows if mismo_territorio(str(row.get("territory_id") or ""), str(territory_id))]
     if len(matches) > 1:
@@ -180,7 +181,7 @@ def _master_row(root: Path, territory_id: str) -> dict:
 
 
 def _contract(root: Path, contract_path: str) -> dict:
-    path = root / contract_path
+    path = raiz_motor(root) / contract_path
     if not path.is_file():
         raise PreM04PersistenceConflict(
             "INCOMPATIBLE_CURRENT_STATE",
@@ -497,7 +498,7 @@ def persist_pre_m04_evidence(
             )
 
         protected_before = current_protected_snapshot
-        canonical = current_root / canonical_rel
+        canonical = raiz_motor(current_root) / canonical_rel
         canonical.parent.mkdir(parents=True, exist_ok=True)
         canonical.write_bytes(candidate_bytes)
         try:
@@ -555,9 +556,9 @@ def persist_pre_m04_evidence(
 
     paths = (
         CATALOG.as_posix(),
-        MASTER.as_posix(),
-        contract_path,
-        canonical_rel.as_posix(),
+        (raiz_motor(root) / MASTER).relative_to(root).as_posix(),
+        (raiz_motor(root) / contract_path).relative_to(root).as_posix(),
+        (raiz_motor(root) / canonical_rel).relative_to(root).as_posix(),
     )
     try:
         result: PersistenceResult = persist_rederived_tree(

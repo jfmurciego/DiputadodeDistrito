@@ -45,11 +45,11 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "motor"))
 
-CALENDARIO = "motor/configuracion/calendario_autonomicas.csv"
+CALENDARIO = "configuracion/calendario_autonomicas.csv"
 INDICE = "datos/fuentes/observatorio_autonomicas/index.json"
 
-PUBLICACIONES = "motor/orchestracion/publicaciones_visor.json"
-COMPOSICION_MANIFEST = "motor/datos/composicion/MANIFEST.json"
+PUBLICACIONES = "orchestracion/publicaciones_visor.json"
+COMPOSICION_MANIFEST = "datos/composicion/MANIFEST.json"
 B = "datos/resultados/historico/autonomicas"
 DESDE = "2011"
 PASS = {"PASS", "PASS_WITH_DECLARED_EXCEPTIONS"}
@@ -66,7 +66,7 @@ def _json(root: Path, rel: str) -> dict:
 def leer_calendario(raiz: Path = ROOT) -> dict[str, list[dict]]:
     """{comunidad: [filas en alcance]} (como `reagregacion_autonomicas.leer_calendario`, sin sus dependencias)."""
     out: dict[str, list[dict]] = {}
-    with open(raiz / CALENDARIO, encoding="utf-8", newline="") as f:
+    with open(raiz_motor(raiz) / CALENDARIO, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
             if r["en_alcance"] == "si":
                 out.setdefault(r["comunidad"], []).append(r)
@@ -91,12 +91,12 @@ def elecciones(comunidad: str, root: Path = ROOT) -> list[dict]:
 def requisitos(comunidad: str, root: Path = ROOT) -> list[str]:
     """Lo que falta para el paso A de una comunidad (vacío si se puede ejecutar)."""
     falta = []
-    comp = en_mapa(_json(root, COMPOSICION_MANIFEST)["territorios"], comunidad)
+    comp = en_mapa(_json(raiz_motor(root), COMPOSICION_MANIFEST)["territorios"], comunidad)
     if comp is None or not fichero_por_id(raiz_motor(root) / "datos/composicion", "{}.csv", comunidad).is_file():
         falta.append("sin composición (motor/datos/composicion/)")
     elif not any(p.get("kind") == "canonical_m06" and mismo_territorio(str(p.get("territory_id") or ""), str(comunidad))
                  and p.get("blob_sha") == comp["blob_sha"] and p.get("sha256") == comp["sha256_m06"]
-                 for p in _json(root, PUBLICACIONES)["products"]):
+                 for p in _json(raiz_motor(root), PUBLICACIONES)["products"]):
         falta.append("sin M06 publicado con la huella de la composición")
     cal = leer_calendario(root)
     if comunidad not in cal:
@@ -199,7 +199,7 @@ def _bajar_verificado(url: str, destino: Path, esperado: str | None, headers: di
 
 def _m06(comunidad: str, destino: Path) -> Path:
     import os
-    comp = _json(ROOT, COMPOSICION_MANIFEST)["territorios"][comunidad]
+    comp = _json(raiz_motor(ROOT), COMPOSICION_MANIFEST)["territorios"][comunidad]
     repo = os.environ.get("GITHUB_REPOSITORY", "jfmurciego/diputadodedistrito")
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
     h = {"Accept": "application/vnd.github.raw"}
@@ -257,7 +257,7 @@ def ejecutar(comunidad: str, trabajo: Path, salida: Path, solo: list[str] | None
             votos.update(v)
         sec = ra.rh.redondear({"distritos": ra.rh.reagregar_secciones(votos, eq)["distritos"]})
         escribir_paquete(paquete / ele / comunidad, comunidad, ele, e["fecha"], sec,
-                         {"observatorio": huellas, "calendario": eqs.sha256(ROOT / CALENDARIO)})
+                         {"observatorio": huellas, "calendario": eqs.sha256(raiz_motor(ROOT) / CALENDARIO)})
         pq = paquete / ele / comunidad
         tr = trabajo / "m07" / ele
         tr.mkdir(parents=True, exist_ok=True)

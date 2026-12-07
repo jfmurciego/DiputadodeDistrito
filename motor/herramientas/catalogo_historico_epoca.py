@@ -35,10 +35,10 @@ import yaml
 from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 ROOT = Path(__file__).resolve().parents[2]
-CATALOGO = "motor/configuracion/catalogo_preparacion_historico.yaml"
+CATALOGO = "configuracion/catalogo_preparacion_historico.yaml"
 CABECERA = "schema: ddd-preparation-catalog/1.1\ndefault_edition: '2025'\nterritories:\n"
-MAESTRO = "motor/configuracion/catalogo_territorios_espana_2025.yaml"
-DIR_CONTRATOS = "motor/configuracion/historico_epoca"
+MAESTRO = "configuracion/catalogo_territorios_espana_2025.yaml"
+DIR_CONTRATOS = "configuracion/historico_epoca"
 RE_CONTRATO = re.compile(r"^contrato_(\d{4})_(\d{2})\.json$")
 
 
@@ -47,7 +47,7 @@ def _sha256(p: Path) -> str:
 
 
 def _nombres_maestro(root: Path) -> dict[str, str]:
-    d = yaml.safe_load((root / MAESTRO).read_text(encoding="utf-8")) or {}
+    d = yaml.safe_load((raiz_motor(root) / MAESTRO).read_text(encoding="utf-8")) or {}
     out: dict[str, str] = {}
     for seccion in ("territories", "pilot_territories"):
         for r in d.get(seccion) or []:
@@ -73,7 +73,7 @@ def filas(root: Path = ROOT) -> list[dict]:
     """Filas del histórico, en orden de elección y de provincia, derivadas de los contratos de `root`."""
     nombres = _nombres_maestro(root)
     out = []
-    contratos = sorted(f for f in (root / DIR_CONTRATOS).iterdir() if RE_CONTRATO.match(f.name))
+    contratos = sorted(f for f in (raiz_motor(root) / DIR_CONTRATOS).iterdir() if RE_CONTRATO.match(f.name))
     for f in contratos:
         anio, mes = RE_CONTRATO.match(f.name).groups()
         eleccion = f"{anio}-{mes}"
@@ -95,7 +95,7 @@ def filas(root: Path = ROOT) -> list[dict]:
                 "editions": {eleccion: {
                     "territory_declared": ok,
                     "preparation_status": "READY_INITIAL" if ok else "PENDING_INCORPORATION",
-                    "contract_path": f"motor/territorios/{base}/config/{tid}.yaml",
+                    "contract_path": f"territorios/{base}/config/{tid}.yaml",
                     "territorial_source_declaration": rel if ok else None,
                     "electoral_source_declaration": None,
                     "territorial_sources_prepared": False,
@@ -125,7 +125,7 @@ def render(root: Path = ROOT) -> str:
 
 
 def generar(root: Path = ROOT) -> bool:
-    ruta = root / CATALOGO
+    ruta = raiz_motor(root) / CATALOGO
     antes = ruta.read_text(encoding="utf-8") if ruta.is_file() else ""
     despues = render(root)
     if despues != antes:
@@ -135,7 +135,7 @@ def generar(root: Path = ROOT) -> bool:
 
 def comprobar(root: Path = ROOT) -> list[str]:
     """Diferencias entre el fichero lateral y las filas que salen de los contratos (vacío = coinciden)."""
-    ruta = root / CATALOGO
+    ruta = raiz_motor(root) / CATALOGO
     if not ruta.is_file():
         return ["falta el fichero lateral del histórico"]
     antes = ruta.read_text(encoding="utf-8")

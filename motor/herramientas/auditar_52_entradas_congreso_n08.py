@@ -9,6 +9,11 @@ import argparse
 import json
 from collections import Counter
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 from ddd_core.congreso_contract import CONGRESS_CODES
 from ddd_core.congreso_readiness import provincial_preflight, national_readiness, execution_authorization
@@ -69,8 +74,8 @@ def collect():
     return {
         "schema": "ddd.n08.52-cpro-input-audit/1.0",
         "source": "N08 original INE 2025 hash-pinned input product",
-        "source_contract": str(CONTRACT.relative_to(ROOT)),
-        "original_n08_manifest": str((PRODUCT / "manifest.json").relative_to(ROOT)),
+        "source_contract": str(CONTRACT.relative_to(raiz_motor(ROOT))),
+        "original_n08_manifest": str((PRODUCT / "manifest.json").relative_to(raiz_motor(ROOT))),
         "checks": {
             "origin_units_checked": 52,
             "sections_2025": 36554,
