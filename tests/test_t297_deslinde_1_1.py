@@ -193,7 +193,7 @@ class InstalacionOrtools(unittest.TestCase):
             if f.endswith("p80-verificacion-motor.yml"):  # T-697: la instalación pasó a herramientas/p80_cadenas.sh (dentro de la imagen)
                 texto = (ROOT / "herramientas/p80_cadenas.sh").read_text()
             self.assertRegex(texto, r"pip install (--no-cache-dir )?--no-deps --require-hashes (--requirement|-r) "
-                                    r"(/app/)?(operacion/)?operacion/requirements-exacto\.lock", f)
+                                    r"(/app/)?(operacion/)?requirements-exacto\.lock", f)
 
     def test_sin_ortools_falla_con_error_claro(self):
         from unittest import mock

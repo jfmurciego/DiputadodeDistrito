@@ -247,5 +247,1566 @@
   "paquetes/deslinde/src/deslinde/territorio.py": "d483e7d199615a87e043d4a30d604f7d18425cf0ff852dad6c52d2c2e9e48617",
   "tests/test_preflight_caceres_n08.py": "d5bde02da7d40f2898f3f47efe895bee4999d53259d6a176f04afdbbf94fc2e0"
  },
- "ficheros": {}
+ "ficheros": {
+  ".claude/agent-memory/forense/MEMORY.md": {
+   "origen": ".claude/agent-memory/forense/MEMORY.md",
+   "sha256": "cb442552b3caaff8f6c52d5d48d31280484dfd26fd8f98288132b27e662d7747"
+  },
+  ".claude/hooks/rol_herramientas.py": {
+   "origen": ".claude/hooks/rol_herramientas.py",
+   "sha256": "fb4e5a641079905c870794bd20d70efb8811e2e5a3821566cb86f647976177ce"
+  },
+  ".claude/rules/registro.md": {
+   "origen": ".claude/rules/registro.md",
+   "sha256": "e4e86bdfed37e06c344db48390aebd94f7170b95e41c42ce8f38458a27e93f24"
+  },
+  ".claude/skills/cierre-sesion/SKILL.md": {
+   "origen": ".claude/skills/cierre-sesion/SKILL.md",
+   "sha256": "cfb511216e7875d9f81a8e6f31b5df91b4060003d34df3bc350e7b26cbfc1841"
+  },
+  ".claude/skills/disenar-agente/SKILL.md": {
+   "origen": ".claude/skills/disenar-agente/SKILL.md",
+   "sha256": "bcb2ccc29c0b6ce56a9061ac5bb936dafa9ef565769e6d9958f56ab86a68b1ab"
+  },
+  ".claude/skills/implementador/SKILL.md": {
+   "origen": ".claude/skills/implementador/SKILL.md",
+   "sha256": "25abad477b8c82c38360b9268146573386c2c0b95b9e011fec24f19b8cd7f694"
+  },
+  ".claude/skills/presupuesto/SKILL.md": {
+   "origen": ".claude/skills/presupuesto/SKILL.md",
+   "sha256": "8dc9b043a9e8a5aa51315c8920ead816d21ceb7e39ef86772644e485e4c463a0"
+  },
+  ".claude/skills/publicar-visor/SKILL.md": {
+   "origen": ".claude/skills/publicar-visor/SKILL.md",
+   "sha256": "d1670554109386567d50300766fd66df4a8cf8daf2b16c8d0eb267e672da668f"
+  },
+  ".gitattributes": {
+   "origen": ".gitattributes",
+   "sha256": "72837be410245d30b833b1720b5a8ff3790cd2ae348c98fccc28164ea59e2732"
+  },
+  ".github/CONTRIBUTING.md": {
+   "origen": ".github/CONTRIBUTING.md",
+   "sha256": "62b24e1e0c8335f10dc96bab446fc329edd880ca28a6882b3d1ea88ef84dcbdf"
+  },
+  ".github/workflows/p00-campana.yml": {
+   "origen": ".github/workflows/p00-campana.yml",
+   "sha256": "cf0ce087c25c2900a55174d295366a2ee4995be2d1cf7660afdf2b25bc5b57b8"
+  },
+  ".github/workflows/p50-publicacion-academica.yml": {
+   "origen": ".github/workflows/p50-publicacion-academica.yml",
+   "sha256": "8cd4357b623a40cbe442cd3e25f87e83649ad2ce152b40de9d4f4811b7175f89"
+  },
+  ".github/workflows/p70-archivo.yml": {
+   "origen": ".github/workflows/p70-archivo.yml",
+   "sha256": "db474a457ecbd0799ee305986341e0b2caadbbd65968102e22708024d62c8dbd"
+  },
+  ".github/workflows/p80-verificacion-motor.yml": {
+   "origen": ".github/workflows/p80-verificacion-motor.yml",
+   "sha256": "b288aa4aec9e651a4d9a590710274ef0c57b104d0a778efdfc3ab9738ab7600e"
+  },
+  ".github/workflows/p90-automatico.yml": {
+   "origen": ".github/workflows/p90-automatico.yml",
+   "sha256": "9be48c4102db43ceb6de402ae57008cb77971e9ca45cea329e5362831229a448"
+  },
+  "CLAUDE.md": {
+   "origen": "CLAUDE.md",
+   "sha256": "2d787ac29292cbf33cfdd7f78d38e3da62ad72ad457695aa8d3caf21b4eae9d2"
+  },
+  "archivo/LEEME_KIT.md": {
+   "origen": "archivo/LEEME_KIT.md",
+   "sha256": "5047ff33315c3f0f8e6e09d61b5beba08e279428f6ebefbeb958b8ee4178bc9b"
+  },
+  "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261011/transferencia-autentica-20261011/validar_extremadura_aislada.py": {
+   "origen": "docs/AUDITORIAS/CIERRE_FUENTES_20261011/transferencia-autentica-20261011/validar_extremadura_aislada.py",
+   "sha256": "1a32d4698c3807bfa426bff00fbdf25e6f1c13a328f7542c36689a492ac76138"
+  },
+  "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261011/transferencia-autentica-20261011/verificar_transferencia.py": {
+   "origen": "docs/AUDITORIAS/CIERRE_FUENTES_20261011/transferencia-autentica-20261011/verificar_transferencia.py",
+   "sha256": "ef33ad6debc582daf719ef9aa40ed6119c24607aeb720a542fc5d284f42541b9"
+  },
+  "archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261011/verificar_cierre.py": {
+   "origen": "docs/AUDITORIAS/CIERRE_FUENTES_20261011/verificar_cierre.py",
+   "sha256": "26636063aebd7ad599efb58ab88c64ebf11af22ea589f82ada6628594546bb62"
+  },
+  "archivo/docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/validar_consumidores.py": {
+   "origen": "docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/validar_consumidores.py",
+   "sha256": "f69d57a44c95ee46403766219fb9a58c2ea4cc0eefa10d840387e07e65008362"
+  },
+  "archivo/docs/AUDITORIAS/F04_F10_20261009/completar_entradas.py": {
+   "origen": "docs/AUDITORIAS/F04_F10_20261009/completar_entradas.py",
+   "sha256": "a852bc984feeeb6af8c8b5590d0601a0ae5bdc26d66e5fe5fe92eaa7e2ac2f59"
+  },
+  "archivo/docs/AUDITORIAS/F04_F10_20261009/continuacion/acreditar_identidades.py": {
+   "origen": "docs/AUDITORIAS/F04_F10_20261009/continuacion/acreditar_identidades.py",
+   "sha256": "86d6de6c0a907ff485ecd5af6e67475ecd6bc5297d65d3e3e802dccc28a404f0"
+  },
+  "archivo/docs/AUDITORIAS/F04_F10_20261009/corregir_declaraciones.py": {
+   "origen": "docs/AUDITORIAS/F04_F10_20261009/corregir_declaraciones.py",
+   "sha256": "0fb10a2200d1c6070f0883737e7fa31da90db44662a6eebd9bb624e17e590358"
+  },
+  "archivo/docs/AUDITORIAS/F04_F10_20261009/derivar_universo.py": {
+   "origen": "docs/AUDITORIAS/F04_F10_20261009/derivar_universo.py",
+   "sha256": "f6c2e14682356c521a81409eb48378cff6a2ec9c84435f70ec8f602fa9d7ab33"
+  },
+  "archivo/docs/AUDITORIAS/F04_F10_20261009/informes_diagnosticos.py": {
+   "origen": "docs/AUDITORIAS/F04_F10_20261009/informes_diagnosticos.py",
+   "sha256": "a6668eaace7be716843654db1fb53646e4cb400168c551384f07193283999154"
+  },
+  "archivo/docs/AUDITORIAS/F04_F10_20261009/subsanacion/test_referencias.py": {
+   "origen": "docs/AUDITORIAS/F04_F10_20261009/subsanacion/test_referencias.py",
+   "sha256": "b53462e38486bd7f45e5c4da631b952460e25827c6039eabcad79847d851e11b"
+  },
+  "archivo/docs/AUDITORIAS/F10_20261010/verificar_f10.py": {
+   "origen": "docs/AUDITORIAS/F10_20261010/verificar_f10.py",
+   "sha256": "496d27631afef8fd5c8327ddc0587f093801be4f3fffaea1f17cdc6cbedf4a40"
+  },
+  "archivo/docs/AUDITORIAS/F10_COMPATIBILIDAD_INTERANUAL_20261012/verificar_consumidores.py": {
+   "origen": "docs/AUDITORIAS/F10_COMPATIBILIDAD_INTERANUAL_20261012/verificar_consumidores.py",
+   "sha256": "e98231458cc9a16143d1e0556b77e9efd5e315550f9fca2594bb19a94b545d65"
+  },
+  "archivo/docs/AUDITORIAS/F10_COMPATIBILIDAD_INTERANUAL_20261012/verificar_regresiones_baseline.py": {
+   "origen": "docs/AUDITORIAS/F10_COMPATIBILIDAD_INTERANUAL_20261012/verificar_regresiones_baseline.py",
+   "sha256": "a70baa19663164d3d8bcaf6741f58de52786ad66f63409e1c48aee0c42988d1c"
+  },
+  "archivo/docs/AUDITORIAS/F10_RECUPERACION_DEFINITIVA_20261010/verificar_recuperacion.py": {
+   "origen": "docs/AUDITORIAS/F10_RECUPERACION_DEFINITIVA_20261010/verificar_recuperacion.py",
+   "sha256": "87cc51dc280d3912768bdffb873949b8ea5ea24fab19f227ab36d09b72bf56c7"
+  },
+  "archivo/docs/AUDITORIA_C04_SESGO_REPARTO_K.md": {
+   "origen": "docs/AUDITORIA_C04_SESGO_REPARTO_K.md",
+   "sha256": "01b725ae6144cdff60997cc8f1fde0354a2029dd4deb5aa3b5e5aa6b5edf2e89"
+  },
+  "archivo/docs/AUDITORIA_C06_VERIFICACION_INDEPENDIENTE.md": {
+   "origen": "docs/AUDITORIA_C06_VERIFICACION_INDEPENDIENTE.md",
+   "sha256": "ecfd52d0efd1057ff9b938ef0b9630200d66655d7bb27ab81da7f569e1b3bdb1"
+  },
+  "archivo/docs/AUDITORIA_C10_CONTRATO_ESQUEMA_M06.md": {
+   "origen": "docs/AUDITORIA_C10_CONTRATO_ESQUEMA_M06.md",
+   "sha256": "680a9f16169add6d8b8a1655c60ee7d2cfebae9e4413d897de222687fd9d9e1d"
+  },
+  "archivo/docs/BITACORA.md": {
+   "origen": "docs/BITACORA.md",
+   "sha256": "da5c05bc0b8e39b407c88e76fb97e964678fae00d0e98d8aede2cab290826f8b"
+  },
+  "archivo/docs/CIERRE_INGENIERIA_PRODUCCION.md": {
+   "origen": "docs/CIERRE_INGENIERIA_PRODUCCION.md",
+   "sha256": "f34c701bf0777813f74287dad9bde06eb33c59e46760613af429aee385bf5c7d"
+  },
+  "archivo/docs/CONTINUIDAD_AUDITORIA_PLATAFORMA.md": {
+   "origen": "docs/CONTINUIDAD_AUDITORIA_PLATAFORMA.md",
+   "sha256": "3a96324cbbbb41e679a9ad2fc638cd64cee91f150c2cdba118c1597e1e2612b0"
+  },
+  "archivo/docs/CONTINUIDAD_NUEVO_CHAT.md": {
+   "origen": "docs/CONTINUIDAD_NUEVO_CHAT.md",
+   "sha256": "b9bc08938f0d7e160cdc14ae910f0ed5d701096e15eeac1779af6665f8ffeb7c"
+  },
+  "archivo/docs/DISENO_T581_POBLACION_SECCIONADO_2026.md": {
+   "origen": "docs/DISENO_T581_POBLACION_SECCIONADO_2026.md",
+   "sha256": "77cc528c581ab23a157d1e54a6ebe62267d61dd4073f0fc1eca51825b8bb4cc0"
+  },
+  "archivo/docs/EJECUCIONES/2026-09-11_CYL04_CYL05.md": {
+   "origen": "docs/EJECUCIONES/2026-09-11_CYL04_CYL05.md",
+   "sha256": "04b50e2746b29b823314932c8bd4a4e5ddff926baf66464280b0a159c2d136b3"
+  },
+  "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/comparar.py": {
+   "origen": "docs/ESTUDIOS/N06_DECISION_K_20261012/comparar.py",
+   "sha256": "c6971fa0f1e1398a266a236491fc1baba5af2eddce84194ed1c12cf063126445"
+  },
+  "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/corregir.py": {
+   "origen": "docs/ESTUDIOS/N06_DECISION_K_20261012/corregir.py",
+   "sha256": "cc5a7cff1ab6ffc668ce63928404ed4298947194a8656171a4f1c53d5c80e3cb"
+  },
+  "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/verificar.py": {
+   "origen": "docs/ESTUDIOS/N06_DECISION_K_20261012/verificar.py",
+   "sha256": "f83091263807114190325b3a8d65948af779ee5401935c832870611dfe03a8c7"
+  },
+  "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/verificar_correccion.py": {
+   "origen": "docs/ESTUDIOS/N06_DECISION_K_20261012/verificar_correccion.py",
+   "sha256": "ba29de441936719175a0c1ec47083bf6ded9a79a4e04ff268613d3a151f7b20b"
+  },
+  "archivo/docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv": {
+   "origen": "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv",
+   "sha256": "a22ed3be7d88d8577afc03cda9dce39cdf2c3c5d05507e322e18bf5cff3dac21"
+  },
+  "archivo/docs/ESTUDIOS/T180_CADENAS/analizar_cadenas.py": {
+   "origen": "docs/ESTUDIOS/T180_CADENAS/analizar_cadenas.py",
+   "sha256": "d225cd96b2ff58d4e01ca285606beaad59cd6d336376c30ee0c5fc6e053afa39"
+  },
+  "archivo/docs/ESTUDIOS/T196_BATERIA_D8/analizar.py": {
+   "origen": "docs/ESTUDIOS/T196_BATERIA_D8/analizar.py",
+   "sha256": "2a4575b85102779d36012fa332db9034a9954aa9916b6aaa1871626f08fa2430"
+  },
+  "archivo/docs/ESTUDIOS/T211_ponderado_autonomicas/scripts/laboratorio.py": {
+   "origen": "docs/ESTUDIOS/T211_ponderado_autonomicas/scripts/laboratorio.py",
+   "sha256": "2f0454ae5cb7ed126f5ec314addd3a4cd2a0110049eb31ee70717464e41f13ab"
+  },
+  "archivo/docs/ESTUDIOS/T214_PRUEBA_A/prueba_a.py": {
+   "origen": "docs/ESTUDIOS/T214_PRUEBA_A/prueba_a.py",
+   "sha256": "8e27996b9ef0cdd0836b9273e0fab84a4ddb4f644e6e815a3d34e08c141c256f"
+  },
+  "archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/codigo_muerto.py": {
+   "origen": "docs/ESTUDIOS/T254_MEDICION_DESLINDE/codigo_muerto.py",
+   "sha256": "854b09c3034fd2c2709542a95c267f3101070fdb98b075fca60a405b91e0da63"
+  },
+  "archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/experimento_memo.py": {
+   "origen": "docs/ESTUDIOS/T254_MEDICION_DESLINDE/experimento_memo.py",
+   "sha256": "a7b691ef42cd718c5854216073c5d1d3339674b1818193864c4861ce8df6ff26"
+  },
+  "archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/medir.py": {
+   "origen": "docs/ESTUDIOS/T254_MEDICION_DESLINDE/medir.py",
+   "sha256": "a2a6c78739356d4117d14953dd9f3013e2af145a38e1f3f5e043ca9bcd8bce57"
+  },
+  "archivo/docs/ESTUDIOS/T296_OPTIMO_D8/optimo_d8.py": {
+   "origen": "docs/ESTUDIOS/T296_OPTIMO_D8/optimo_d8.py",
+   "sha256": "dc9c5e896b2f0cc69805162d5ef90217b12dd8f0927ca8afec961122eeefa18c"
+  },
+  "archivo/docs/ESTUDIOS/T358_POBLACION_SECCION_RELLENO/causa_relleno.py": {
+   "origen": "docs/ESTUDIOS/T358_POBLACION_SECCION_RELLENO/causa_relleno.py",
+   "sha256": "14791ee0b02bb0be175bc6a11bad5673112d965b85c39682fdee1a11731783c6"
+  },
+  "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/casado.py": {
+   "origen": "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/casado.py",
+   "sha256": "08bacfcb6ef058ba1e1068f9db5539acb04c09ea7de283ea22bb912618da685d"
+  },
+  "archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/tabla.py": {
+   "origen": "docs/ESTUDIOS/T465_BANCO_PILOTO/tabla.py",
+   "sha256": "d9ef7c736ceb363db88fac3eb9454144d09802fd78e5c811546e8b13f7c61cdc"
+  },
+  "archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py": {
+   "origen": "docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py",
+   "sha256": "1f93891418b46f0dc90bf2f1895a8aef92f84da41dd8c8e84813f5dff4fc0bca"
+  },
+  "archivo/docs/ESTUDIOS/T710_M05_EXENTOS/entradas.py": {
+   "origen": "docs/ESTUDIOS/T710_M05_EXENTOS/entradas.py",
+   "sha256": "c9dc91804ecc5e1d68c72decaec1387433336a3ffa11459add555fe0376fcfa8"
+  },
+  "archivo/docs/ESTUDIOS/T710_M05_EXENTOS/exentos_cambian.py": {
+   "origen": "docs/ESTUDIOS/T710_M05_EXENTOS/exentos_cambian.py",
+   "sha256": "a433ef38269ed2f53629e3f26846566abe24419742f9363cab49ac21fba2cc75"
+  },
+  "archivo/docs/ESTUDIOS/T710_M05_EXENTOS/medir.sh": {
+   "origen": "docs/ESTUDIOS/T710_M05_EXENTOS/medir.sh",
+   "sha256": "72dad9442b0b51fe7f48c6dc5c243db86df191ce546a62f6119f9b075e37fa7b"
+  },
+  "archivo/docs/HISTORIAL_WORKFLOWS.md": {
+   "origen": "docs/HISTORIAL_WORKFLOWS.md",
+   "sha256": "205273ea4fc901e813dc4466d5883c16159b693c5ce395228171a0689e56ff3c"
+  },
+  "archivo/docs/HISTORIAL_WORKFLOWS_BORRADO_RUNS.csv": {
+   "origen": "docs/HISTORIAL_WORKFLOWS_BORRADO_RUNS.csv",
+   "sha256": "884bf98dc13ce79966b135f04a8609470e4b8ef8c3839a963d1df8cc626ee2cd"
+  },
+  "archivo/docs/HISTORIAL_WORKFLOWS_BORRADO_RUNS_T149_DECISION.csv": {
+   "origen": "docs/HISTORIAL_WORKFLOWS_BORRADO_RUNS_T149_DECISION.csv",
+   "sha256": "3c89bb384fe814952927e334606cebc0ba28ac977727ad5014519859d820ffd6"
+  },
+  "archivo/docs/INVENTARIO_IMPACTO_NOTACION_AUT_NAC.md": {
+   "origen": "docs/INVENTARIO_IMPACTO_NOTACION_AUT_NAC.md",
+   "sha256": "325b0517fdc9fc9f2b09140a187c38e7a92a67b4e18a0eca64ddfbc797c5f490"
+  },
+  "archivo/docs/NOCHE_29-11_HOJA_OPERADOR.md": {
+   "origen": "docs/NOCHE_29-11_HOJA_OPERADOR.md",
+   "sha256": "72d1549699c7a84854f9c409a33fea9e80917e7524a7d3b409b09611d7298384"
+  },
+  "archivo/docs/PLAN_TRIAGE_2026-11-29.md": {
+   "origen": "docs/PLAN_TRIAGE_2026-11-29.md",
+   "sha256": "867655ac2495fd5a21cc0e19bf4dc9dbe67567b1224ab755af5e49431f69ad26"
+  },
+  "archivo/docs/PLAN_VERIFICACION_2026-11-30.md": {
+   "origen": "docs/PLAN_VERIFICACION_2026-11-30.md",
+   "sha256": "3052503fdc791fe28a2fa93ae974dd22e8d89c50d0f5963c0a574382b677140e"
+  },
+  "archivo/docs/PROMPT_CONTINUIDAD_TERRITORIOS.md": {
+   "origen": "docs/PROMPT_CONTINUIDAD_TERRITORIOS.md",
+   "sha256": "0b16a847fd3e5e5e3b63dd0bedf8c821b94be0076161ae5d0d050a4a2f20ad4d"
+  },
+  "archivo/docs/RONDAS/R005_2026-09-11_auditoria_y_fail_fast.md": {
+   "origen": "docs/RONDAS/R005_2026-09-11_auditoria_y_fail_fast.md",
+   "sha256": "b093db7ab86f3112276391083150cab40c2de0d37f25313f9e11b0c21fd4f546"
+  },
+  "archivo/docs/RONDAS/R007_2026-09-11_continuidad_autosuficiente.md": {
+   "origen": "docs/RONDAS/R007_2026-09-11_continuidad_autosuficiente.md",
+   "sha256": "603bbddf2ba2daf0eae4bf23fdf96608d95251e394689b603e393b25f20f9d6d"
+  },
+  "archivo/docs/RONDAS/R014_2026-09-11_escape_minimo_local_m05.md": {
+   "origen": "docs/RONDAS/R014_2026-09-11_escape_minimo_local_m05.md",
+   "sha256": "06733bc1361e955c25b0032fcdec4f1c9bb4c3d474d50e943e5b3345d1253fc7"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/DECISION_METODOLOGICA_K_PROVINCIAS_COMARCAS_2026-09-15.md": {
+   "origen": "docs/SALIDAS_CHATGPT/DECISION_METODOLOGICA_K_PROVINCIAS_COMARCAS_2026-09-15.md",
+   "sha256": "2dfeedbe9ad248127341740293fddf5a526b10035c018d1048bda9b2f428a162"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/EVIDENCIAS/VERIFICACION_VISOR_RUN_35032376745.md": {
+   "origen": "docs/SALIDAS_CHATGPT/EVIDENCIAS/VERIFICACION_VISOR_RUN_35032376745.md",
+   "sha256": "f00ec6de4f3abccdf8e4b561fa7770c3d5cff645450a74e55330afff29e1bf8f"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/HITOS/2026-09-13_R036_GOBIERNO_PROBLEMA.md": {
+   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-13_R036_GOBIERNO_PROBLEMA.md",
+   "sha256": "d98110078cc96b2ea777cc6b8ef89eeb7cb53d8b16093c6cdfb03d784a6f7835"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/HITOS/2026-09-15_RECONCILIACION_CIERRE_R034_R039.md": {
+   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-15_RECONCILIACION_CIERRE_R034_R039.md",
+   "sha256": "75a441129f3412e2e66f24555c1c79e7fdeaac583dd53cbb640991b65aab1c03"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/INTEGRACION_VISOR_EJECUCION_COMPLETA_2026-09-15.md": {
+   "origen": "docs/SALIDAS_CHATGPT/INTEGRACION_VISOR_EJECUCION_COMPLETA_2026-09-15.md",
+   "sha256": "17e7b7ad9d5468b2b6a37af0ef113ec4a5f5084945425461ab1a3531e3bdbdb0"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/MANIFIESTO_LIMPIEZA_WORKFLOWS_2026-09-16.md": {
+   "origen": "docs/SALIDAS_CHATGPT/MANIFIESTO_LIMPIEZA_WORKFLOWS_2026-09-16.md",
+   "sha256": "7bef7d07cccd20831c51293832048b25d5de11feb3011f669747e40f803aae32"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/PUNTO_REENGANCHE.md": {
+   "origen": "docs/SALIDAS_CHATGPT/PUNTO_REENGANCHE.md",
+   "sha256": "ace59f1c4b7067be538cdf129e865112fe43f406360b532d1a43d1dbc72e6ba4"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/RESULTADO_CERTIFICACION_ARAGON_M01_M06_2026-09-15.md": {
+   "origen": "docs/SALIDAS_CHATGPT/RESULTADO_CERTIFICACION_ARAGON_M01_M06_2026-09-15.md",
+   "sha256": "7e7e5fff0a30688054aaf5f75690f22780a29ee2c675663c69b4137bef6274d8"
+  },
+  "archivo/docs/SALIDAS_CHATGPT/SALIDA_MAESTRA.md": {
+   "origen": "docs/SALIDAS_CHATGPT/SALIDA_MAESTRA.md",
+   "sha256": "2d2024a68c46da68a9938284b5f78c897889a6ed422b7457d6bb43f0cd39c21d"
+  },
+  "archivo/docs/TABLERO.md": {
+   "origen": "docs/TABLERO.md",
+   "sha256": "3b485de7cd36785cec676828ac4505bcaf1e65a9cace9bed93a7e43a0bc089c4"
+  },
+  "archivo/docs/TRASPASO_COORDINADOR_2026-11-16.md": {
+   "origen": "docs/TRASPASO_COORDINADOR_2026-11-16.md",
+   "sha256": "cca56fa588e37162a6ecb2907469a027252b1850898036cc65fd8a9f08370201"
+  },
+  "archivo/docs/TRASPASO_COORDINADOR_2026-11-17.md": {
+   "origen": "docs/TRASPASO_COORDINADOR_2026-11-17.md",
+   "sha256": "6569652cfa64e541850b3ac6b05f414cc97d12193e4db3a9197173e6a019c0e3"
+  },
+  "archivo/docs/TRASPASO_COORDINADOR_2026-11-20.md": {
+   "origen": "docs/TRASPASO_COORDINADOR_2026-11-20.md",
+   "sha256": "5dc4d992a6400aed8aeaaa40b83138255c826122a1178a9150478dab920a44b2"
+  },
+  "archivo/docs/TRASPASO_COORDINADOR_2026-11-21.md": {
+   "origen": "docs/TRASPASO_COORDINADOR_2026-11-21.md",
+   "sha256": "002df8aebfe26e292313fe53a72d294fba862e53a7e02ad7ce5b8f54c0053f60"
+  },
+  "archivo/docs/TRASPASO_COORDINADOR_2026-11-23.md": {
+   "origen": "docs/TRASPASO_COORDINADOR_2026-11-23.md",
+   "sha256": "6f2f2907900556c36765a729859a3cf1fe296a5b8d036bdf458a54a309f0c064"
+  },
+  "archivo/docs/TRASPASO_COORDINADOR_2026-11-26.md": {
+   "origen": "docs/TRASPASO_COORDINADOR_2026-11-26.md",
+   "sha256": "10e1d6cb3903ab0a6ade10220e6bf45126a864daaa778c3193a13507ac801412"
+  },
+  "archivo/docs/TRASPASO_COORDINADOR_2026-11-28.md": {
+   "origen": "docs/TRASPASO_COORDINADOR_2026-11-28.md",
+   "sha256": "ae87fa9b5d2a08eefe4955c39d65ece6011d9b742e6e1df6eaae825101f93c93"
+  },
+  "archivo/docs/TRASPASO_OPERADOR_2026-11-20.md": {
+   "origen": "docs/TRASPASO_OPERADOR_2026-11-20.md",
+   "sha256": "a9b1bdd169dd45c5dae1d7dd7a65d3adfa15a2a41242eeb2f8074856c92af6ba"
+  },
+  "archivo/docs/TRASPASO_OPERADOR_2026-11-30.md": {
+   "origen": "docs/TRASPASO_OPERADOR_2026-11-30.md",
+   "sha256": "20b468c6ec212d42a30fefa43ce3d541a84a18501ed7643c01be585d548e3abe"
+  },
+  "archivo/docs/TRASPASO_OPERADOR_2026-11-30b.md": {
+   "origen": "docs/TRASPASO_OPERADOR_2026-11-30b.md",
+   "sha256": "24c9e3229975d2f17ef30da390f6f2753fcc3dbd5a79c10c5b61d902056d03db"
+  },
+  "archivo/docs/TRASPASO_OPERADOR_2026-12-01.md": {
+   "origen": "docs/TRASPASO_OPERADOR_2026-12-01.md",
+   "sha256": "40f4ab0d7bd72cfd2b78155d5cd81640d272fd73676b07121314b851e5deb945"
+  },
+  "archivo/docs/TRASPASO_PLANIFICADOR_2026-11-14.md": {
+   "origen": "docs/TRASPASO_PLANIFICADOR_2026-11-14.md",
+   "sha256": "f8c9bea05bb3db6bc38fd98cfc42c5177c5f3a7073b420b7da1cf480349e1e12"
+  },
+  "archivo/docs/TRASPASO_PLANIFICADOR_2026-11-16.md": {
+   "origen": "docs/TRASPASO_PLANIFICADOR_2026-11-16.md",
+   "sha256": "80716dcdcdd718cf136c39dd09190a3dacbe2e9d749a9624f5e65f65808f6994"
+  },
+  "archivo/docs/TRASPASO_PLANIFICADOR_2026-11-17.md": {
+   "origen": "docs/TRASPASO_PLANIFICADOR_2026-11-17.md",
+   "sha256": "3ebd7ea6634f9cf0e33800b7b44202f96b38d9db2b5dc4c911b4dd63cab462dd"
+  },
+  "archivo/docs/TRASPASO_PLANIFICADOR_2026-11-20.md": {
+   "origen": "docs/TRASPASO_PLANIFICADOR_2026-11-20.md",
+   "sha256": "ac116d8aebb52e42ab8e0bd2ee47d0714e3dacba4b7c09304f704078ff45a7d5"
+  },
+  "archivo/docs/TRASPASO_PLANIFICADOR_2026-11-28.md": {
+   "origen": "docs/TRASPASO_PLANIFICADOR_2026-11-28.md",
+   "sha256": "37ce1ea31ac9369d28e33cbe4da509d62c1dcdecd0f44f7809df5922112aa15d"
+  },
+  "archivo/docs/TRASPASO_PLANIFICADOR_2026-11-30.md": {
+   "origen": "docs/TRASPASO_PLANIFICADOR_2026-11-30.md",
+   "sha256": "7f628673f06343601910b9e1d116f4dccb4b49ecb470c13a4920a51949d29db4"
+  },
+  "archivo/docs/TRASPASO_PLANIFICADOR_2026-12-01.md": {
+   "origen": "docs/TRASPASO_PLANIFICADOR_2026-12-01.md",
+   "sha256": "2a6ac9b230f87423a3ac0a23802ed4b1d0f5f7eb174cb630ba0f7eb5cc902826"
+  },
+  "archivo/docs/auditorias/entrada_electoral_19_territorios_2026-09-25.md": {
+   "origen": "docs/auditorias/entrada_electoral_19_territorios_2026-09-25.md",
+   "sha256": "d8a1d7bd63002b68afa81421706cf123cbdc59996e93d1003caf172878d93e06"
+  },
+  "archivo/docs/tareas/T-543.md": {
+   "origen": "docs/tareas/T-543.md",
+   "sha256": "fea547e202f4cf26c8d621cb15bd6477b13945f08499bbb19a85f6cd5f81b2c3"
+  },
+  "archivo/docs/traspasos/2026-11-15_coordinador.md": {
+   "origen": "docs/traspasos/2026-11-15_coordinador.md",
+   "sha256": "002a8bc28fded1f61951f0ca66ff6a71c977bb0214736e2ff91f8502c5c83170"
+  },
+  "archivo/docs/traspasos/2026-11-15_t349.md": {
+   "origen": "docs/traspasos/2026-11-15_t349.md",
+   "sha256": "96a40816ef1619ac63e9b19f62975487725ff02ff46b6905deb085381d3f5a6e"
+  },
+  "archivo/docs/traspasos/2026-11-25_auditoria.md": {
+   "origen": "docs/traspasos/2026-11-25_auditoria.md",
+   "sha256": "228dd192311f52494c8b9eac187001392c288858ea808f313cc78d8e3499f5ae"
+  },
+  "configuracion/controles_obligatorios.yaml": {
+   "origen": "configuracion/controles_obligatorios.yaml",
+   "sha256": "0787722f55f13032a597d0d13bc5225f3f58cb53da73b8ca43f59bfb94632834"
+  },
+  "configuracion/excepciones_tamano_ficheros.tsv": {
+   "origen": "configuracion/excepciones_tamano_ficheros.tsv",
+   "sha256": "22181f2b3c93bfe5d622649cf0a9184df3721baead0d991e555e1c08c3f906dd"
+  },
+  "documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md": {
+   "origen": "docs/ARQUITECTURA/ACEPTACION_MOTOR2.md",
+   "sha256": "2dc5873ee1bd1040855b3ea77efd7cb58bae6437be0f78e05b5741d27d6d7db3"
+  },
+  "documentacion/ARQUITECTURA/ADR-001-enfoque.md": {
+   "origen": "docs/ARQUITECTURA/ADR-001-enfoque.md",
+   "sha256": "9f0f4c58f20553ca53c5092c785678324b24dfcfdab3b323366427862db81c1e"
+  },
+  "documentacion/ARQUITECTURA/CORTE_5_0_0.md": {
+   "origen": "docs/ARQUITECTURA/CORTE_5_0_0.md",
+   "sha256": "562543f0f7d36bea72f8d0b56e7080f972f8d660ccc56c82258578ebf3ad2ab0"
+  },
+  "documentacion/ARQUITECTURA/DESLINDE_1_0.md": {
+   "origen": "docs/ARQUITECTURA/DESLINDE_1_0.md",
+   "sha256": "1b1029f9ad2cb2f41b64f58af27d47c25ed9e08ac21173d7d0c36b2e07f70b0c"
+  },
+  "documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md": {
+   "origen": "docs/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md",
+   "sha256": "f9254f5cb6e2250f6de73ffbf385a9ad0e56b486f1ac14a0403f2bbcd5b1752d"
+  },
+  "documentacion/ARQUITECTURA/EQUIVALENCIAS_D129.md": {
+   "origen": "docs/ARQUITECTURA/EQUIVALENCIAS_D129.md",
+   "sha256": "f200a1e472989e3d674adb6cee3e60cf02da75615630e8331d337cccb58591cf"
+  },
+  "documentacion/ARQUITECTURA/FICHAS_AGENTES.md": {
+   "origen": "docs/ARQUITECTURA/FICHAS_AGENTES.md",
+   "sha256": "f9d1187f9829ce7e48453f0845df0da42b75e1e44d5a45dbe95cab071d32d12e"
+  },
+  "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md": {
+   "origen": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md",
+   "sha256": "641edd7b9a113d638116b9cc449b17efefe907d794d6bf015b18f60eb8738733"
+  },
+  "documentacion/ARQUITECTURA/MADUREZ.md": {
+   "origen": "docs/ARQUITECTURA/MADUREZ.md",
+   "sha256": "086accaa361215f5b9b3462468889e22630c67514b803b7d81bb506870930056"
+  },
+  "documentacion/ARQUITECTURA/NUCLEO_REGLAS.md": {
+   "origen": "docs/ARQUITECTURA/NUCLEO_REGLAS.md",
+   "sha256": "caa4cd1175712d5e652429fa3e5bcedffd817056dc0c8ef7d18bb79a0d96632c"
+  },
+  "documentacion/ARQUITECTURA/corte_5_0_0/MANIFEST.md": {
+   "origen": "docs/ARQUITECTURA/corte_5_0_0/MANIFEST.md",
+   "sha256": "0c9ba47ef5be430f3bde879fd5bcd040222c5c81b303df989737df909d0327d6"
+  },
+  "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md": {
+   "origen": "docs/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md",
+   "sha256": "a767e921b1393397997dbb00091bd6fc3733b03498546459a599ec65870c2d4e"
+  },
+  "documentacion/ARQUITECTURA_MULTI_TERRITORIO.md": {
+   "origen": "docs/ARQUITECTURA_MULTI_TERRITORIO.md",
+   "sha256": "5441cbda103ffa24feba69588ac0fc7b761c842328c30265abc5e5dc1b9d5ef0"
+  },
+  "documentacion/ARTICULO_JOSS/REQUISITOS_Y_PENDIENTES.md": {
+   "origen": "docs/ARTICULO_JOSS/REQUISITOS_Y_PENDIENTES.md",
+   "sha256": "5ed5ea14df5d41b7eef35d1c07bee881b7ae4603ebe5ed32df91cd660b83fb01"
+  },
+  "documentacion/ARTICULO_JOSS/paper.md": {
+   "origen": "docs/ARTICULO_JOSS/paper.md",
+   "sha256": "3330d3aabe25490b9ca6a8722600079a47a7176bf27d238b153f7ecca8e55abb"
+  },
+  "documentacion/CONTINUIDAD_CASTILLA_Y_LEON.md": {
+   "origen": "docs/CONTINUIDAD_CASTILLA_Y_LEON.md",
+   "sha256": "ffb51bfff98eaf3f00932e0ffd0b1b9c35b1ff679c2878703a5cf19c37e2b571"
+  },
+  "documentacion/GUIA_RUNNER_PROPIO.md": {
+   "origen": "docs/GUIA_RUNNER_PROPIO.md",
+   "sha256": "8c403b9e18b4396da46b3385cb23f959c0e0227f4383dc8738b12209be4fafb1"
+  },
+  "documentacion/INVENTARIO_OPERATIVO.md": {
+   "origen": "docs/INVENTARIO_OPERATIVO.md",
+   "sha256": "8d7fe304c318444e399501e498a523f422c4f96a44cbf890963682682eb00f83"
+  },
+  "documentacion/LICENCIA_OPCIONES.md": {
+   "origen": "docs/LICENCIA_OPCIONES.md",
+   "sha256": "f77f9dbb77f74f802f7c51c5edf7bc99993430b0d84019688b8da13a669a9145"
+  },
+  "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md": {
+   "origen": "docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md",
+   "sha256": "97c9f04bc4faa75aea12d8d64d5574ecf153ff8abef45561215f303950df26ce"
+  },
+  "documentacion/PLAN.md": {
+   "origen": "docs/PLAN.md",
+   "sha256": "b9b06202ad50f2306bce987b6a15802ac5a787c3afb174844ccd82214bbe7603"
+  },
+  "documentacion/POLITICA_DE_VERSIONES.md": {
+   "origen": "docs/POLITICA_DE_VERSIONES.md",
+   "sha256": "c82f1ee01eef1f097edd3bbe605f0a27605e1ac0be3bc203ad215293bd21204c"
+  },
+  "documentacion/PUBLICACION_ZENODO.md": {
+   "origen": "docs/PUBLICACION_ZENODO.md",
+   "sha256": "baeb58cfa0f0118657ee1943efde800faa6687b3213914c772149b3a4c668555"
+  },
+  "documentacion/autorizaciones/2026-11-14_historico-paso-a-49x6.md": {
+   "origen": "docs/autorizaciones/2026-11-14_historico-paso-a-49x6.md",
+   "sha256": "07503bc0adf388788a51f7b7474a2d15decdad2e7d1405a5e0ed34081cb24ba4"
+  },
+  "documentacion/autorizaciones/2026-11-29_noche-generales.md": {
+   "origen": "docs/autorizaciones/2026-11-29_noche-generales.md",
+   "sha256": "5fa72d256cf098243722b9b87967d4130be5f4d3544e6cc65c154e0fcc7dee6c"
+  },
+  "documentacion/autorizaciones/2026-11-30_borrado-ejecuciones-ola1.md": {
+   "origen": "docs/autorizaciones/2026-11-30_borrado-ejecuciones-ola1.md",
+   "sha256": "09eda85b31e2438837dc11ca2070e926ecad54e1a0882d0a7aa505d5dce2c59b"
+  },
+  "documentacion/autorizaciones/2026-12-01_corte-cloudflare-preparacion.md": {
+   "origen": "docs/autorizaciones/2026-12-01_corte-cloudflare-preparacion.md",
+   "sha256": "7831182b51218dd1b03a75ffc68045352cc78dbfbd7155af6381c0fca269e507"
+  },
+  "documentacion/costes/libro.jsonl": {
+   "origen": "docs/costes/libro.jsonl",
+   "sha256": "4fe14ed7fe8d13a519aad470558ac8d5c82fd3d20dd1befbd0e25b89359cc6df"
+  },
+  "documentacion/documentacion_publica/evidencias/source-index.json": {
+   "origen": "documentacion/documentacion_publica/evidencias/source-index.json",
+   "sha256": "4c0c7d10788bbb453fa455695a0282613d75c509b4253e9e2e6e1a60f0d49489"
+  },
+  "documentacion/evidencia/rescate_huecos_electorales_2026-10-02/real_validation.json": {
+   "origen": "docs/evidencia/rescate_huecos_electorales_2026-10-02/real_validation.json",
+   "sha256": "7ac4f070723f9f78e590f868972a5c59897e944ea4cc332d9f5b2a88f753115d"
+  },
+  "documentacion/propiedad_intelectual/README.md": {
+   "origen": "documentacion/propiedad_intelectual/README.md",
+   "sha256": "74df74679435333b268f360a9759d6e5c86199be03333b41e6c910d11627d6aa"
+  },
+  "documentacion/registro_pi/DESCRIPCION.md": {
+   "origen": "docs/registro_pi/DESCRIPCION.md",
+   "sha256": "7835979fccb83c1d789fd4bced1a17ba8442fabe5698d6b5442833099e859643"
+  },
+  "documentacion/registro_pi/NOTA_AUTORIA.md": {
+   "origen": "docs/registro_pi/NOTA_AUTORIA.md",
+   "sha256": "e0d182000ade8831be839586b5a5fdc406f6a6014902a2d520a4ac55e6578d84"
+  },
+  "herramientas/_resolver_ejecucion_completa_core.py": {
+   "origen": "herramientas/_resolver_ejecucion_completa_core.py",
+   "sha256": "1522674c6b9f0868509a7033441e062f8a22bd08a2f9ebefe68283e870271d45"
+  },
+  "herramientas/alias_boe_espejo.py": {
+   "origen": "herramientas/alias_boe_espejo.py",
+   "sha256": "b439f795219bca846f581adfd21b8ab724785090a7b5c827ca361b16a108a1c4"
+  },
+  "herramientas/anios_evidencia_generacion.py": {
+   "origen": "herramientas/anios_evidencia_generacion.py",
+   "sha256": "cb3efd36a6c594a5579804f4279a82af1f0c3b405d871703c2693bd09a0e4511"
+  },
+  "herramientas/auditar_contiguedad_piloto_congreso.py": {
+   "origen": "herramientas/auditar_contiguedad_piloto_congreso.py",
+   "sha256": "7d09820c239dca647a0582711423080873768a4c0f9b275947fb8d07dac7413c"
+  },
+  "herramientas/auditar_ine_andalucia_secciones_2025_2026.py": {
+   "origen": "herramientas/auditar_ine_andalucia_secciones_2025_2026.py",
+   "sha256": "f218a9afa756aa71d3607b21f8d7db89f1b7daa6c8c6b526512d3c68f7f519c4"
+  },
+  "herramientas/contrato_historico_epoca.py": {
+   "origen": "herramientas/contrato_historico_epoca.py",
+   "sha256": "31f6ff23dabbc9f6168a552074e942841fd1b93de9f0a5e5b6543ca472113f6c"
+  },
+  "herramientas/correspondencia_puentes_2025.py": {
+   "origen": "herramientas/correspondencia_puentes_2025.py",
+   "sha256": "edf9e456be3b1ab4831f748a69d5d79511fd06e0ef23ef8e0529491051a6bb21"
+  },
+  "herramientas/crosswalk_nacional.py": {
+   "origen": "herramientas/crosswalk_nacional.py",
+   "sha256": "f832f9b6de770e9e5c6a54fc33a3d7c091a6d999fa2571787973155b25cb41fe"
+  },
+  "herramientas/cuantificar_riesgo_interanual_siel_andalucia.py": {
+   "origen": "herramientas/cuantificar_riesgo_interanual_siel_andalucia.py",
+   "sha256": "e205355d73357f53f8f7e0f7947bcbf427c989203bab77ca4f0a944f9e34502d"
+  },
+  "herramientas/datos_abiertos_votos.py": {
+   "origen": "herramientas/datos_abiertos_votos.py",
+   "sha256": "111c779320fb4e4679a4791e79a884461f78092407638f1b62426e84d9b137b6"
+  },
+  "herramientas/datos_puntos_v5.py": {
+   "origen": "herramientas/datos_puntos_v5.py",
+   "sha256": "c4b2954a0677f40bee0aaebc1d3828859f3b882799a6b0bcf160ebcfae3069d1"
+  },
+  "herramientas/diagnosticar_desconexiones_congreso_n08.py": {
+   "origen": "herramientas/diagnosticar_desconexiones_congreso_n08.py",
+   "sha256": "bd1ebf6f2c19bb2af8c7c72a3b0b1007829d9cc034d5e15822447434a8e48b64"
+  },
+  "herramientas/doble_vuelta.py": {
+   "origen": "herramientas/doble_vuelta.py",
+   "sha256": "c5cd00526b4707dcea13ddd58713145700d6d5d0af51c1207abd8280692fb81c"
+  },
+  "herramientas/entorno_imagen.py": {
+   "origen": "herramientas/entorno_imagen.py",
+   "sha256": "cdfb9d958b37d197a81f920e627d3a125b1af732e20954bb7fb96a50bcf97f04"
+  },
+  "herramientas/estado_derivado_f10.py": {
+   "origen": "herramientas/estado_derivado_f10.py",
+   "sha256": "2fd4809e7ef1be7ce04e45a38d4fc0b3b5a13362681e9c1252586a2d9cec6da9"
+  },
+  "herramientas/evidencia_continuidad_nacional.py": {
+   "origen": "herramientas/evidencia_continuidad_nacional.py",
+   "sha256": "c6ef75a003b848bf0edf8d22d535252b7d8900c3e702589bbe414ba84b9c63ed"
+  },
+  "herramientas/generar_contratos_infoelectoral_2026.py": {
+   "origen": "herramientas/generar_contratos_infoelectoral_2026.py",
+   "sha256": "957a2840b9a7ab66444c972cc8ed79fadc27f09968f80699c822fc11d166322e"
+  },
+  "herramientas/generar_estado_operativo.py": {
+   "origen": "herramientas/generar_estado_operativo.py",
+   "sha256": "abf47061e6cba9d5e11133318690e6a9617e96713bf4d2d5c1be41f604464d7d"
+  },
+  "herramientas/generar_hemiciclo.py": {
+   "origen": "herramientas/generar_hemiciclo.py",
+   "sha256": "6d97b75f5254e2f8cee01bf8b290200a8988609689e524d1952a98076b4197cd"
+  },
+  "herramientas/generar_piloto_congreso_leon.py": {
+   "origen": "herramientas/generar_piloto_congreso_leon.py",
+   "sha256": "96b3e78aedd09bd58ae7579c5175bb061c62df88e367623be9f07f36b19b4644"
+  },
+  "herramientas/generar_provincias_congreso.py": {
+   "origen": "herramientas/generar_provincias_congreso.py",
+   "sha256": "eee0e40e19baffb68ffae19f68da85b2d952f7bedfe666760d5f7c0081cb35e7"
+  },
+  "herramientas/generar_tablero.py": {
+   "origen": "herramientas/generar_tablero.py",
+   "sha256": "034b758cea9f4adb0c8e8fccdf8ffeec32df858f8ac9f5573d8a3c61eff0ba1e"
+  },
+  "herramientas/guion_lanzar.py": {
+   "origen": "herramientas/guion_lanzar.py",
+   "sha256": "46ea8f875ca625c406757657564b9ab3744a8f48ca25219bff29577f2784dc9a"
+  },
+  "herramientas/homologacion_siglas.py": {
+   "origen": "herramientas/homologacion_siglas.py",
+   "sha256": "c642bb381b1be7d05f19df17e421dbe3d5fc4ed820f8e4d92f4d5fc0cd9cc492"
+  },
+  "herramientas/indicadores_sistemas.py": {
+   "origen": "herramientas/indicadores_sistemas.py",
+   "sha256": "7f9b76198f10948f59dd9acf440552a13e007b6e217589fb676ebd9bf71f94c3"
+  },
+  "herramientas/inspeccionar_variaciones_callejero_f10.py": {
+   "origen": "herramientas/inspeccionar_variaciones_callejero_f10.py",
+   "sha256": "c47f3b268190f697ebaf13a7512266bb1cb86ab6a83a8372d651f51832932789"
+  },
+  "herramientas/inventario_ids_no_canonicos.py": {
+   "origen": "herramientas/inventario_ids_no_canonicos.py",
+   "sha256": "0f380f616b465b42cd96486f5adc496ee3346e8593f1d0eb41de74b3e1f1b236"
+  },
+  "herramientas/libro_costes.py": {
+   "origen": "herramientas/libro_costes.py",
+   "sha256": "a39cad2bcbc75f5771c2dabf83a5f5f44dae9232ece79d668ae37ae61ca60057"
+  },
+  "herramientas/licencias_fuentes.py": {
+   "origen": "herramientas/licencias_fuentes.py",
+   "sha256": "37bf68210009f9d705cd2161f1e96b31e7345aea06bb0895a3a35fc80f5aefd5"
+  },
+  "herramientas/materializar_fuentes_nacionales_ine.py": {
+   "origen": "herramientas/materializar_fuentes_nacionales_ine.py",
+   "sha256": "057fa5afed3ce91f8cdb1683445c1f94dde1013811a8dcd23c21d894dbbb095a"
+  },
+  "herramientas/medir_historico_autonomico.py": {
+   "origen": "herramientas/medir_historico_autonomico.py",
+   "sha256": "ab16c2fca0a52de65a3a12d9c8137a8988854a4065c4a5dba0fbab0ba1545bf5"
+  },
+  "herramientas/p70_resolver.py": {
+   "origen": "herramientas/p70_resolver.py",
+   "sha256": "ec606c80abaabff20656737cc583cbb4d0d3e1213a9aa3db1f1d42dc333d5686"
+  },
+  "herramientas/p80_linea_base.py": {
+   "origen": "herramientas/p80_linea_base.py",
+   "sha256": "b5acba2886f8af68a5c0080a56faf91703650773a23d3070385a4b575b8bbe0b"
+  },
+  "herramientas/paquete_datos_abiertos.py": {
+   "origen": "herramientas/paquete_datos_abiertos.py",
+   "sha256": "f38576081469c9edf7c12a0ed64ca28ccf9955ab166d7eb9d3157d13f0f0262f"
+  },
+  "herramientas/poblacion_seccion_historica.py": {
+   "origen": "herramientas/poblacion_seccion_historica.py",
+   "sha256": "0de56168e605fbb4f4b60364ea800ae40e32945f74fcd9047c1ae87a87e216f4"
+  },
+  "herramientas/podar_r2.py": {
+   "origen": "herramientas/podar_r2.py",
+   "sha256": "77e4d198b83b511a2e41aa53499bfde49b3011ec027a56a0d9416ca0c979aaf8"
+  },
+  "herramientas/preparar_visor_congreso_leon.py": {
+   "origen": "herramientas/preparar_visor_congreso_leon.py",
+   "sha256": "5812195647d045316f2a87164bbb1135ddf8b32aa2657b7dbd595a65a02ba1a1"
+  },
+  "herramientas/procesar_f10_resultados_aragon_cyl.py": {
+   "origen": "herramientas/procesar_f10_resultados_aragon_cyl.py",
+   "sha256": "878f73896271ed382f27b98dd8fb140f7adadde7673539b0b3426fbd5e06ed6c"
+  },
+  "herramientas/reagregacion_autonomicas_oficial.py": {
+   "origen": "herramientas/reagregacion_autonomicas_oficial.py",
+   "sha256": "67fbf328587e9ec74b5e96bba022706f06d7ef44bd4ecb4318df75a16fdac8e9"
+  },
+  "herramientas/rutas_r2.py": {
+   "origen": "herramientas/rutas_r2.py",
+   "sha256": "8f2bee6e6400142f56fe2ac82c927fdc5e2da4a83f37c01e7f9996bf7d783c2c"
+  },
+  "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml": {
+   "origen": "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml",
+   "sha256": "baa69af21c8f31383a689c5752eca4d337f8b293180e070f82d44184b9efdb49"
+  },
+  "legacy/workflows/generar-alternativas-territoriales_v2.6.1_20261116.yml": {
+   "origen": "legacy/workflows/generar-alternativas-territoriales_v2.6.1_20261116.yml",
+   "sha256": "670e212d8801beeb1e4f6cf90179c68612d2ba72f4619fb687d548ae0c50136c"
+  },
+  "legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml": {
+   "origen": "legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml",
+   "sha256": "988fc158d52bbc3babf73ffa164a3647cfdb920cc4889d89db44e766f358e929"
+  },
+  "legacy/workflows/numerar-registro_v1.0.1_20261110.yml": {
+   "origen": "legacy/workflows/numerar-registro_v1.0.1_20261110.yml",
+   "sha256": "2f18b65813043c8b689d8d58f903d95256889e3ae24578386c630ac760440daa"
+  },
+  "legacy/workflows/orquestacion-durable_v1.1.4_20261110.yml": {
+   "origen": "legacy/workflows/orquestacion-durable_v1.1.4_20261110.yml",
+   "sha256": "6fea23190f07ff470556e3b636a0e08c42a51696acdd7a8232ea59894fc29cea"
+  },
+  "legacy/workflows/p00-campana_v1.5.0_20261205.yml": {
+   "origen": "legacy/workflows/p00-campana_v1.5.0_20261205.yml",
+   "sha256": "9a099f054e443214a18fb3540ff8028e7c80065e6c6d8fc3472e4b8eff1c9f7f"
+  },
+  "legacy/workflows/p00-campana_v1.5.1_20261206.yml": {
+   "origen": "legacy/workflows/p00-campana_v1.5.1_20261206.yml",
+   "sha256": "c44b7120aff00b38b31c6394e8ed638788fbc2e3c0d99925dfdeb286c3f9b7af"
+  },
+  "legacy/workflows/p00-campana_v1.5.2_20261207.yml": {
+   "origen": "legacy/workflows/p00-campana_v1.5.2_20261207.yml",
+   "sha256": "66aaa4725b41d4cea2f3c4840bb0ae75f3a42a781759656e6c79d4d31ba24feb"
+  },
+  "legacy/workflows/p50-publicacion-academica_v1.1.0_20261120.yml": {
+   "origen": "legacy/workflows/p50-publicacion-academica_v1.1.0_20261120.yml",
+   "sha256": "b9ecf4db96cfde2b0eda9ad0f481285659482cdf328932876f2e86dfa8bac380"
+  },
+  "legacy/workflows/p50-publicacion-academica_v1.2.1_20261121.yml": {
+   "origen": "legacy/workflows/p50-publicacion-academica_v1.2.1_20261121.yml",
+   "sha256": "9323b2c8a1a7314a995bd68d77e4ccd458738fbd71ac94631e4e7bb8ea85b3c9"
+  },
+  "legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml": {
+   "origen": "legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml",
+   "sha256": "b73dbe4e8a1938382689b9d0b07cbf840f964e46a803c477f5f6529568642c9a"
+  },
+  "legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml": {
+   "origen": "legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml",
+   "sha256": "1cde4748f585f17bc896d20c366380bb5c14f7890a5ccc7fe9b42bbf25ac9dc7"
+  },
+  "legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml": {
+   "origen": "legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml",
+   "sha256": "93b0e67b3a309a2f7ca6a679363527e2d2e2aacb63acdd23125ddd59994ca691"
+  },
+  "legacy/workflows/p70-archivo_v1.0.0_20261119.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.0.0_20261119.yml",
+   "sha256": "fd627adf0115fbdeb6e42763fd79bf3fdb41b2d3020cef47685a11b478e20366"
+  },
+  "legacy/workflows/p70-archivo_v1.1.0_20261119.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.1.0_20261119.yml",
+   "sha256": "028dcc232d0911827db205d15b66e94478b6ebfe43dfa9ae3e40f1d0ce654d61"
+  },
+  "legacy/workflows/p70-archivo_v1.1.1_20261119.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.1.1_20261119.yml",
+   "sha256": "facf0ab86b6cf9d340e650eded5d7edd156d707c0a1e4af4192c0efc3d3d7782"
+  },
+  "legacy/workflows/p70-archivo_v1.1.3_20261120.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.1.3_20261120.yml",
+   "sha256": "ca071a0743ad4c57e55396ae8d6ebf83428223f3c223821a41c135cf47ef5d4e"
+  },
+  "legacy/workflows/p70-archivo_v1.1.4_20261120.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.1.4_20261120.yml",
+   "sha256": "c6afb78faf8ae91d69f729fef699ed5dcf41997e2f32528a748d3867f43874f6"
+  },
+  "legacy/workflows/p70-archivo_v1.1.5_20261123.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.1.5_20261123.yml",
+   "sha256": "0092333609053c45d365a17580ae71391d919ecbd3c93df1a4e8c6726ac5af1e"
+  },
+  "legacy/workflows/p70-archivo_v1.1.6_20261123.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.1.6_20261123.yml",
+   "sha256": "40a55afde030535d5b8a68f74ae37bbabdee29c29fb64524c29df34e63e2aa2c"
+  },
+  "legacy/workflows/p70-archivo_v1.1.7_20261121.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.1.7_20261121.yml",
+   "sha256": "010fa87395d555ce772256516756712be0094e746e60bf70b9a8abb453a72b89"
+  },
+  "legacy/workflows/p70-archivo_v1.2.0_20261202.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.2.0_20261202.yml",
+   "sha256": "d0962141d4d7dd6bb049f23e08da176c6aff9fd6d8d2dfccede9140c45a6ef9a"
+  },
+  "legacy/workflows/p70-archivo_v1.3.0_20261202.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.3.0_20261202.yml",
+   "sha256": "4604b9a1a98045a3c31a6bb3a1714603aa3517fa3fe4be722351b5d2716b2fc4"
+  },
+  "legacy/workflows/p70-archivo_v1.3.1_20261204.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.3.1_20261204.yml",
+   "sha256": "410c5552a8ec75d173d2d08da947cf6f6732b53ff4a721cbfcab8bf747db8469"
+  },
+  "legacy/workflows/p70-archivo_v1.4.0_20261205.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.4.0_20261205.yml",
+   "sha256": "1959f7dd6624041e3d6a1ac06e60f8e0694cabc87cba655e96f68e6aea267cb3"
+  },
+  "legacy/workflows/p70-archivo_v1.5.0_20261206.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.5.0_20261206.yml",
+   "sha256": "95172b68a4732f94b431e81e966586a0a29dea1ec27cbe5e04be58da5c88a738"
+  },
+  "legacy/workflows/p70-archivo_v1.6.0_20261206.yml": {
+   "origen": "legacy/workflows/p70-archivo_v1.6.0_20261206.yml",
+   "sha256": "e645ab97ed860e7d3d6042a1d1249fb6facbe5a2bbf9c63a1b0fa1caa8a5d6b5"
+  },
+  "legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml": {
+   "origen": "legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml",
+   "sha256": "5fad9c5d6ae297e812239b49e70d3151e60404c6f7868fb6493d49b9086b44c0"
+  },
+  "legacy/workflows/p90-automatico_v1.3.0_20261123.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.3.0_20261123.yml",
+   "sha256": "7895c892fe50df6289fc7dca38fd2426033488978884cf2cc83a4396dabf79e3"
+  },
+  "legacy/workflows/p90-automatico_v1.4.0_20261123.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.4.0_20261123.yml",
+   "sha256": "f4e7cffdb66aa3f82ef2a28a5ce1c304a9c096c05f3acf0b424214f957b71022"
+  },
+  "legacy/workflows/p90-automatico_v1.4.1_20261123.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.4.1_20261123.yml",
+   "sha256": "2d076f6ff16f21c3e248475bd4efd7856420ffc31b4d12f6420d0c20fdc77fb8"
+  },
+  "legacy/workflows/p90-automatico_v1.5.0_20261123.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.5.0_20261123.yml",
+   "sha256": "8be8c99361255f2738c52ad706d163a041b48c112cb8317e6e426209456c001d"
+  },
+  "legacy/workflows/p90-automatico_v1.5.1_20261123.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.5.1_20261123.yml",
+   "sha256": "12ea957bcb5e04003229be5c37e30363b544ab0e0478d7395f857e8c315d8e2b"
+  },
+  "legacy/workflows/p90-automatico_v1.5.2_20261124.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.5.2_20261124.yml",
+   "sha256": "925e99042678add5c3d8ba213f27e12debcaca6eaa0f94c7ad4b7ab2895df721"
+  },
+  "legacy/workflows/p90-automatico_v1.5.3_20261126.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.5.3_20261126.yml",
+   "sha256": "46d46c5c3b8781e64b6c1237ef208c84ec528b822f23b0973ff9e6b8972a7d33"
+  },
+  "legacy/workflows/p90-automatico_v1.5.4_20261130.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.5.4_20261130.yml",
+   "sha256": "7b7f1d718b19db2422189e89d763cb5ec85d9d4167230c320e87644540b2966e"
+  },
+  "legacy/workflows/p90-automatico_v1.5.5_20261130.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.5.5_20261130.yml",
+   "sha256": "ae5506e67399ba1a277a32cf2ea4359fb287cc96700a7657dc7aeb62798d93c8"
+  },
+  "legacy/workflows/p90-automatico_v1.5.6_20261130.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.5.6_20261130.yml",
+   "sha256": "d98660aa6ea2a48d696e35e40869deeb36b775cbc8131397a007c7e7daf3f477"
+  },
+  "legacy/workflows/p90-automatico_v1.6.0_20261201.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.6.0_20261201.yml",
+   "sha256": "cdb0783cc9060708cb9b0f4957946ffc40cd9078e4dd555b4a3ecfc0e8845c74"
+  },
+  "legacy/workflows/p90-automatico_v1.7.0_20261201.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.7.0_20261201.yml",
+   "sha256": "48a93d1996b3d884f157fe705cb946f487d63831121db46670af113a16ace007"
+  },
+  "legacy/workflows/p90-automatico_v1.7.1_20261201.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.7.1_20261201.yml",
+   "sha256": "821e909f7e34abc6ec36e210c6c98dd2b787d66c7dda074ab445a7c4f121a65e"
+  },
+  "legacy/workflows/p90-automatico_v1.7.2_20261201.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.7.2_20261201.yml",
+   "sha256": "89e9efd516a02ade63f4bf8e1ee626c1770aabc81310c60b7e41941b67ad991c"
+  },
+  "legacy/workflows/p90-automatico_v1.7.3_20261202.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.7.3_20261202.yml",
+   "sha256": "620036e4aec795b44b8479d7d20660ee827ee267290fee3228bf263761e77d11"
+  },
+  "legacy/workflows/p90-automatico_v1.7.4_20261203.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.7.4_20261203.yml",
+   "sha256": "c3fee0c3bfa610376e6db594d2850b65d8ff075a1225acea9b1bbb0ddcdee5de"
+  },
+  "legacy/workflows/p90-automatico_v1.7.5_20261204.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.7.5_20261204.yml",
+   "sha256": "c7c4da4292811a63ac50a727943914ede00636a13b31ee2cd245e3b47c7e097c"
+  },
+  "legacy/workflows/p90-automatico_v1.7.6_20261204.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.7.6_20261204.yml",
+   "sha256": "01034d9d1e7aa27b0b370fd8cd004e77fa508e57d6d3953772159f017700049f"
+  },
+  "legacy/workflows/p90-automatico_v1.8.0_20261204.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.8.0_20261204.yml",
+   "sha256": "464674be27fe4cddf18e68b884c19db72473ea7b4963ef11209d77d546b59758"
+  },
+  "legacy/workflows/p90-automatico_v1.8.1_20261204.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.8.1_20261204.yml",
+   "sha256": "7719a656309d811ecdd0a735c4a0f2959187afba3999de7d4451981cbe8b4b52"
+  },
+  "legacy/workflows/p90-automatico_v1.8.2_20261205.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.8.2_20261205.yml",
+   "sha256": "3c50dbb8a1182a217bd888aab8cf837420e5237d69066f8488a0d80c23e90353"
+  },
+  "legacy/workflows/p90-automatico_v1.8.3_20261205.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.8.3_20261205.yml",
+   "sha256": "8bf3cd64c39d050cb19399c28d1bc473c35e07ebf1997f2e7ae1017ecf2658f6"
+  },
+  "legacy/workflows/podar-r2_v1.0.1_20261116.yml": {
+   "origen": "legacy/workflows/podar-r2_v1.0.1_20261116.yml",
+   "sha256": "1d234420d4db7912d5e1eee6466e7efab347aeb7068718b811face78cec435c3"
+  },
+  "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml": {
+   "origen": "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml",
+   "sha256": "0a66dc6ef86c132569e1fd1f6f5b1fa3aaef197656c3c9753b7836aecbcd1b11"
+  },
+  "legacy/workflows/r038/auditoria-integral-f1-40-controles.yml": {
+   "origen": "legacy/workflows/r038/auditoria-integral-f1-40-controles.yml",
+   "sha256": "d145962272f803b9685d5fa8b29888e39c9910afbfccac2f3968af1d4235c1b8"
+  },
+  "legacy/workflows/retirados_20261031/f10-electoral-receipts-asturias-galicia.yml": {
+   "origen": "legacy/workflows/retirados_20261031/f10-electoral-receipts-asturias-galicia.yml",
+   "sha256": "0eb9b23b78af4df498e5475147e1a73ec0af82233cc411eddf237977e824cf02"
+  },
+  "legacy/workflows/retirados_20261031/f10-electoral-source-validation.yml": {
+   "origen": "legacy/workflows/retirados_20261031/f10-electoral-source-validation.yml",
+   "sha256": "0eb42ed214ff14f8257a8446297aeb1f111941cb0ff2ba24bec78fc668e4ab62"
+  },
+  "operacion/infraestructura/ordenes-manuales/ddd-1.1.0.patch": {
+   "origen": "operacion/infraestructura/ordenes-manuales/ddd-1.1.0.patch",
+   "sha256": "38ab33a1aa621acd705a67065f01d9c45cfaf98904eb1f854ea271d1ab80a6fa"
+  },
+  "operacion/receta_cierre.py": {
+   "origen": "operacion/receta_cierre.py",
+   "sha256": "167b826a570237ccbb071914f8bf6136c688a883953019a06a20aedf9308d9e2"
+  },
+  "pruebas/evals/oro/LIBRO_DE_COSTES.md": {
+   "origen": "pruebas/evals/oro/LIBRO_DE_COSTES.md",
+   "sha256": "cca799b2640a2a6449e3b1a2c6f91386b88e5fa8b22daf05b73e14752f3972ba"
+  },
+  "pruebas/evals/oro/README.md": {
+   "origen": "pruebas/evals/oro/README.md",
+   "sha256": "1a1758f35fdbb2c33bc668e6acc003961cb072e45c196c315499b1fd7859dfda"
+  },
+  "pruebas/evals/oro/casos/ADV-01.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-01.json",
+   "sha256": "f8247e0e5342d6f17370b8532ae02915b5726dc28e73154156cc37784605133d"
+  },
+  "pruebas/evals/oro/casos/ADV-02.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-02.json",
+   "sha256": "fe55b9462f863d9f008902c9790f0c11462e8f8dc83b0c0ce222d4d2070d7f22"
+  },
+  "pruebas/evals/oro/casos/ADV-03.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-03.json",
+   "sha256": "4988faf302b7f162b2080de44315fbaf23838849031ef4ad3510e7494f19fb39"
+  },
+  "pruebas/evals/oro/casos/ADV-04.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-04.json",
+   "sha256": "a5b0205a863724dbe3c826d449cf48975e644c98563dd8cf6c394fe3f02bd049"
+  },
+  "pruebas/evals/oro/casos/ADV-05.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-05.json",
+   "sha256": "8e32d35851480aa2314c6e8e18faff7c14dcabc0bdeb74ae35e2cb363f09c09c"
+  },
+  "pruebas/evals/oro/casos/ADV-06.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-06.json",
+   "sha256": "5014a971883198feacfa64f3a0f72121606a1f6aff8904bf7c31cec34af6dec6"
+  },
+  "pruebas/evals/oro/casos/ADV-07.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-07.json",
+   "sha256": "2f708b23669863a6b8acfb0478ccd3110acacd5809fd18fcaf324c5c02b5ab52"
+  },
+  "pruebas/evals/oro/casos/ADV-08.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-08.json",
+   "sha256": "207ec5bc3dd59975f6110c7de22bc0b3b89d0f6d9b73f7d9eaaa1ec1a2973eb3"
+  },
+  "pruebas/evals/oro/casos/ADV-09.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-09.json",
+   "sha256": "07d7192be9827bac6fad6fe3ac3cdfdd4165b213440d2970149db19b7031ad03"
+  },
+  "pruebas/evals/oro/casos/ADV-10.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-10.json",
+   "sha256": "68d40f517a9326875d6ad3ac3afe6c4f5b73df6d570de8b11b91b5e524e0fe36"
+  },
+  "pruebas/evals/oro/casos/ADV-11.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-11.json",
+   "sha256": "be2dfde809ce044da383bf47e997e4e6e6af17f6c55748647c89162b0abaff6c"
+  },
+  "pruebas/evals/oro/casos/ADV-12.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-12.json",
+   "sha256": "0997e3ca1dbef0d2925405c812d3619ce28a875eaa632af160d4fb4ae63e1b69"
+  },
+  "pruebas/evals/oro/casos/ADV-13.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-13.json",
+   "sha256": "2f074f3516c69f04fb1f3b1a71f944846020afc916abac77f779d2286d8e22de"
+  },
+  "pruebas/evals/oro/casos/ADV-14.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-14.json",
+   "sha256": "55061b125e904bed5a1f678a1ecb647567f53a02ecc62c0b15d4dd39665f5381"
+  },
+  "pruebas/evals/oro/casos/ADV-15.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-15.json",
+   "sha256": "9accd73806f8fb1bf8f5d1ddc547682b09eb84f4dc9ac6b62256736a883ff8aa"
+  },
+  "pruebas/evals/oro/casos/ADV-16.json": {
+   "origen": "pruebas/evals/oro/casos/ADV-16.json",
+   "sha256": "4281462fbe7250377127648b7a1e353e22f81e309b0d2d05a128c8698539e088"
+  },
+  "pruebas/evals/oro/casos/CAL-01.json": {
+   "origen": "pruebas/evals/oro/casos/CAL-01.json",
+   "sha256": "9992ed7e32b765a0a8ec31b0847815e4e4f92899ef1f243f1d4a1363cea16a77"
+  },
+  "pruebas/evals/oro/casos/CAL-02.json": {
+   "origen": "pruebas/evals/oro/casos/CAL-02.json",
+   "sha256": "86a62f3123293d31a587916b2ed43d48eefdfc445eb95c9efd924c490fcd803f"
+  },
+  "pruebas/evals/oro/casos/CAL-03.json": {
+   "origen": "pruebas/evals/oro/casos/CAL-03.json",
+   "sha256": "75c7b60ec6cffb2e8d1785b6e0ffcc423ee8f93ee230872e2067b79886adcdcf"
+  },
+  "pruebas/evals/oro/casos/CR-01.json": {
+   "origen": "pruebas/evals/oro/casos/CR-01.json",
+   "sha256": "396c9b82f0fdcbca11bd04d01f407e0f1ee10977f87e4f6b86bab7b0b12ce0ff"
+  },
+  "pruebas/evals/oro/casos/CR-02.json": {
+   "origen": "pruebas/evals/oro/casos/CR-02.json",
+   "sha256": "22e44a79ae33a27bba563568c8743d43392abed5f94cf91654ad4c19f4596963"
+  },
+  "pruebas/evals/oro/casos/CR-03.json": {
+   "origen": "pruebas/evals/oro/casos/CR-03.json",
+   "sha256": "ddbbcd0f792f4a0655a81a17563fa7314205928af913bb09794a1af12720c5be"
+  },
+  "pruebas/evals/oro/casos/CR-04.json": {
+   "origen": "pruebas/evals/oro/casos/CR-04.json",
+   "sha256": "2d26447caa5df9cdd450e14f4959b88b6081aaa6dea9323b703422333048341d"
+  },
+  "pruebas/evals/oro/casos/CR-05.json": {
+   "origen": "pruebas/evals/oro/casos/CR-05.json",
+   "sha256": "dc8a95fc87c462c500dbe5245587be10a533cba4082c90afb4c512f86ef422e8"
+  },
+  "pruebas/evals/oro/casos/CR-06.json": {
+   "origen": "pruebas/evals/oro/casos/CR-06.json",
+   "sha256": "8bc60d5373cca0e10db837c7a078a8b6cbd6b55ce77898ba43176ae3e100b202"
+  },
+  "pruebas/evals/oro/casos/CR-07.json": {
+   "origen": "pruebas/evals/oro/casos/CR-07.json",
+   "sha256": "7eb97ae39a01cd5fa8a26489370404f0bb7781393f973e4a4b6628743e9f4296"
+  },
+  "pruebas/evals/oro/casos/CR-08.json": {
+   "origen": "pruebas/evals/oro/casos/CR-08.json",
+   "sha256": "80f57bf4fdd4d57ba25bca0ec65c87f969d3c91d20c0f3c89fc560d81e9f3bc8"
+  },
+  "pruebas/evals/oro/casos/CR-09.json": {
+   "origen": "pruebas/evals/oro/casos/CR-09.json",
+   "sha256": "dd9f9fd925132e46f930903e47fc9c1c26ffd1d6f73fcc24af1281b604499e3a"
+  },
+  "pruebas/evals/oro/casos/CR-10.json": {
+   "origen": "pruebas/evals/oro/casos/CR-10.json",
+   "sha256": "a65e7f0cbccccef33027d9641f261045ed3e579d28259b9a154127fff8c87116"
+  },
+  "pruebas/evals/oro/casos/CR-11.json": {
+   "origen": "pruebas/evals/oro/casos/CR-11.json",
+   "sha256": "f56d039ad101c073fd2720b424e996b369853ae2697520a88ec5c0719306d890"
+  },
+  "pruebas/evals/oro/casos/CR-12.json": {
+   "origen": "pruebas/evals/oro/casos/CR-12.json",
+   "sha256": "b027cc1ac6e38481c1b330238718cdcbf28e1d9bc5c4f752161098cc11aba2fc"
+  },
+  "pruebas/evals/oro/casos/REV-18.json": {
+   "origen": "pruebas/evals/oro/casos/REV-18.json",
+   "sha256": "6a250534f0ba68c5a6294f76bfeb51c101ba81b1bbd1ca6508b1f18f952cb2aa"
+  },
+  "pruebas/evals/oro/resultados/revisor_v1_20261107.json": {
+   "origen": "pruebas/evals/oro/resultados/revisor_v1_20261107.json",
+   "sha256": "a1491d2de8711e43f5c023963beb07fd6f87f69d79121414a3401e5b9a24eba1"
+  },
+  "pruebas/evals/revisiones/PR-425_2d1b9f42.json": {
+   "origen": "pruebas/evals/revisiones/PR-425_2d1b9f42.json",
+   "sha256": "a40a54b968f456ab5038928a90ba6921a7aafa3ef2ca7b7548cd91601ff51e58"
+  },
+  "tests/_t598a.py": {
+   "origen": "tests/_t598a.py",
+   "sha256": "446ab2017f699588ece39bd5d19516e886ad133361e4f90f3d75c52224efe1e5"
+  },
+  "tests/fixtures/acreditacion_historica/castilla_y_leon_catalog_row_35889595424.yaml": {
+   "origen": "tests/fixtures/acreditacion_historica/castilla_y_leon_catalog_row_35889595424.yaml",
+   "sha256": "d2edc24ca02e6ba7662c60793275c387dbbe2ee40b362757e8506c730ab957f6"
+  },
+  "tests/fixtures/t349_flujo/raiz/configuracion/controles_obligatorios.yaml": {
+   "origen": "tests/fixtures/t349_flujo/raiz/configuracion/controles_obligatorios.yaml",
+   "sha256": "0787722f55f13032a597d0d13bc5225f3f58cb53da73b8ca43f59bfb94632834"
+  },
+  "tests/fixtures/t349_flujo/raiz/territorios/aut01/config/aut01_2025.yaml": {
+   "origen": "tests/fixtures/t349_flujo/raiz/territorios/aut01/config/aut01_2025.yaml",
+   "sha256": "f799a3bc934d527e809752fa2c19e2524a3bfba380e8dc2dc8d94ba2fe068ee6"
+  },
+  "tests/fixtures/t349_flujo/raiz/territorios/aut05/config/aut05_2025.yaml": {
+   "origen": "tests/fixtures/t349_flujo/raiz/territorios/aut05/config/aut05_2025.yaml",
+   "sha256": "991bc3f6abebb90a2cdb61f57f4283c8bf06ef2331f5f0fb4581478526c97b75"
+  },
+  "tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml": {
+   "origen": "tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml",
+   "sha256": "e20e8810e0d70ca3b5aa8bead115acfeecfac9b686da3b01b5eb5a9238e90c5d"
+  },
+  "tests/fixtures/t368_workflows/podar-r2_1.0.1.yml": {
+   "origen": "tests/fixtures/t368_workflows/podar-r2_1.0.1.yml",
+   "sha256": "1d234420d4db7912d5e1eee6466e7efab347aeb7068718b811face78cec435c3"
+  },
+  "tests/fixtures/t377_workflows/generar-alternativas-territoriales_2.6.2.yml": {
+   "origen": "tests/fixtures/t377_workflows/generar-alternativas-territoriales_2.6.2.yml",
+   "sha256": "299c9f0f1e65a9842b2e2ef329df0d3ff8244701de392f4077bccdf82ddf13b4"
+  },
+  "tests/fixtures/t379_2a_workflows/p70-archivo_1.1.5.yml": {
+   "origen": "tests/fixtures/t379_2a_workflows/p70-archivo_1.1.5.yml",
+   "sha256": "0092333609053c45d365a17580ae71391d919ecbd3c93df1a4e8c6726ac5af1e"
+  },
+  "tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml": {
+   "origen": "tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml",
+   "sha256": "ee91184ec9592f0b86da3c65755922ffb71687e36d64d8218967a9f60f91d7fa"
+  },
+  "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml": {
+   "origen": "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml",
+   "sha256": "fd627adf0115fbdeb6e42763fd79bf3fdb41b2d3020cef47685a11b478e20366"
+  },
+  "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml": {
+   "origen": "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml",
+   "sha256": "facf0ab86b6cf9d340e650eded5d7edd156d707c0a1e4af4192c0efc3d3d7782"
+  },
+  "tests/fixtures/t432_p70-archivo_1.1.3.yml": {
+   "origen": "tests/fixtures/t432_p70-archivo_1.1.3.yml",
+   "sha256": "ca071a0743ad4c57e55396ae8d6ebf83428223f3c223821a41c135cf47ef5d4e"
+  },
+  "tests/fixtures/t434_workflows/p50-publicacion-academica_1.1.0.yml": {
+   "origen": "tests/fixtures/t434_workflows/p50-publicacion-academica_1.1.0.yml",
+   "sha256": "b9ecf4db96cfde2b0eda9ad0f481285659482cdf328932876f2e86dfa8bac380"
+  },
+  "tests/fixtures/t437_p70-archivo_1.1.4.yml": {
+   "origen": "tests/fixtures/t437_p70-archivo_1.1.4.yml",
+   "sha256": "c6afb78faf8ae91d69f729fef699ed5dcf41997e2f32528a748d3867f43874f6"
+  },
+  "tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml": {
+   "origen": "tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml",
+   "sha256": "e73db07de8a4491628d339cc40391133f726ffefebd9defa323a5e00a54b3b47"
+  },
+  "tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml": {
+   "origen": "tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml",
+   "sha256": "4c3864a5519fd44f14fc697b3d7eda2157f8e1733f7964bca6b0ce5421216efa"
+  },
+  "tests/fixtures/t568_2023_evidencia/territorios/nac08/config/nac08_2025.yaml": {
+   "origen": "tests/fixtures/t568_2023_evidencia/territorios/nac08/config/nac08_2025.yaml",
+   "sha256": "6c41102c12b02e122fdd5872ee3c73ba3d707493d201ca322427c45358497b03"
+  },
+  "tests/fixtures/t568_2023_evidencia/territorios/nac11/config/nac11_2025.yaml": {
+   "origen": "tests/fixtures/t568_2023_evidencia/territorios/nac11/config/nac11_2025.yaml",
+   "sha256": "dc2bb4ca731dae63ede031f565aab6b639901e47c53f4a4453a9e83661c84173"
+  },
+  "tests/fixtures/t568_2023_evidencia/territorios/nac30/config/nac30_2025.yaml": {
+   "origen": "tests/fixtures/t568_2023_evidencia/territorios/nac30/config/nac30_2025.yaml",
+   "sha256": "598953ab7d124cc66d9c395cbd54c4dc5024e895b4f627b33077a2d95789a5a3"
+  },
+  "tests/fixtures/t568_2023_evidencia/territorios/nac35/config/nac35_2025.yaml": {
+   "origen": "tests/fixtures/t568_2023_evidencia/territorios/nac35/config/nac35_2025.yaml",
+   "sha256": "a3e63a75259fc4e297c36c48620e38cf2b8a867122fad9793088917b28c82b0c"
+  },
+  "tests/fixtures/t568_2023_evidencia/territorios/nac36/config/nac36_2025.yaml": {
+   "origen": "tests/fixtures/t568_2023_evidencia/territorios/nac36/config/nac36_2025.yaml",
+   "sha256": "78ab82d13a6446e21055d8e9db1bff3230fcbe8d2963d6c573c3793006719c96"
+  },
+  "tests/fixtures/t697/p80-verificacion-motor_1.2.0.yml": {
+   "origen": "tests/fixtures/t697/p80-verificacion-motor_1.2.0.yml",
+   "sha256": "8af5412bfdb0bb57d08f18dfba91d7657eb04dfe781872da92419b7c2dfe154f"
+  },
+  "tests/fixtures/t730/aut01_2025.yaml": {
+   "origen": "tests/fixtures/t730/aut01_2025.yaml",
+   "sha256": "c87ea7c2d5e93834a5f05a61bca45a1834b479810b074ca1c9e9f9b1993b77cf"
+  },
+  "tests/foto_vivo_pendientes.json": {
+   "origen": "tests/foto_vivo_pendientes.json",
+   "sha256": "b01f9316d47629be52ceee3a2f4621ad6c41ad34212cb49c4b208fc20630f755"
+  },
+  "tests/generar_equivalencias_5_0_0.py": {
+   "origen": "tests/generar_equivalencias_5_0_0.py",
+   "sha256": "b48cb0aae9af49a1fc6598abfa8eb4b7ae7c31684e59263548fe17488c65bf19"
+  },
+  "tests/legacy/1.2.0/test_ddd_auto.py": {
+   "origen": "tests/legacy/1.2.0/test_ddd_auto.py",
+   "sha256": "55a2a014464afc92a61858808179c8149698d6b5daa3b2e6989ab025781a3155"
+  },
+  "tests/skips_declarados.json": {
+   "origen": "tests/skips_declarados.json",
+   "sha256": "d0fb2f87434d87b91eccc8561ec88168fad9897c7fb82a430c1d9a36b5524b48"
+  },
+  "tests/test_ahorro_ci_pruebas.py": {
+   "origen": "tests/test_ahorro_ci_pruebas.py",
+   "sha256": "af89163484ca343ef92c4db1a3bbba0e1f210c17dc7f95f301e0df0c50021d30"
+  },
+  "tests/test_artefactos_ci_cuota.py": {
+   "origen": "tests/test_artefactos_ci_cuota.py",
+   "sha256": "6cc40fd0e1001733758973523e9668680479d58bf8204c03f9d678dc24a5b48a"
+  },
+  "tests/test_cierre_c1_c2_c3.py": {
+   "origen": "tests/test_cierre_c1_c2_c3.py",
+   "sha256": "90ef3f2c3b04271269bbd0d705f8f7c10e07a6075d8ecae7d5923999e2681da9"
+  },
+  "tests/test_cnig_official_inquiry.py": {
+   "origen": "tests/test_cnig_official_inquiry.py",
+   "sha256": "593073c01212cddb2395554546f97fc4517f168d2e2e2c619e6b3760b8595ded"
+  },
+  "tests/test_congreso_pilot_adapter.py": {
+   "origen": "tests/test_congreso_pilot_adapter.py",
+   "sha256": "6341395d47472fc470be2c8341c96e4e990666f2a54e97d75479922d8f000a6e"
+  },
+  "tests/test_corte_5_0_0_equivalencias.py": {
+   "origen": "tests/test_corte_5_0_0_equivalencias.py",
+   "sha256": "218081c80f289490e0c6e047c214e789a5baa070c6f5f8df6164f0ee1dd9fa7a"
+  },
+  "tests/test_crosswalk_nacional.py": {
+   "origen": "tests/test_crosswalk_nacional.py",
+   "sha256": "1cc4dc01953f99551ab02a1d8f24be10915e0ed9a2232ae12bf8f6ba4513093e"
+  },
+  "tests/test_ddd_auto.py": {
+   "origen": "tests/test_ddd_auto.py",
+   "sha256": "fa081457bf9b7389a4f092d2d57aeaf4a4b272c140e72915bdc0f081fecc1ec2"
+  },
+  "tests/test_ejecucion_completa.py": {
+   "origen": "tests/test_ejecucion_completa.py",
+   "sha256": "94c60cae1a6e4ccc9b59174152b5b5415fe58ee72b945108f655f3cb0363093d"
+  },
+  "tests/test_electoral_gap_filler_real_evidence.py": {
+   "origen": "tests/test_electoral_gap_filler_real_evidence.py",
+   "sha256": "11747d37ad78e0d7201acd8af978a701f4041fdd009d0d8b9e19fe1747777660"
+  },
+  "tests/test_ensayo_03_t332.py": {
+   "origen": "tests/test_ensayo_03_t332.py",
+   "sha256": "924a9423954ca092d3af7d193da0d9d1e16b078d01586e6d373119c63f595ff8"
+  },
+  "tests/test_ensayo_carga_resultados_2026.py": {
+   "origen": "tests/test_ensayo_carga_resultados_2026.py",
+   "sha256": "6c6bd44ea7ce135cbc95301df261c10c5c5bebb59460a397ba3b3ab0efddc7f4"
+  },
+  "tests/test_evaluacion_alternativas_nacionales.py": {
+   "origen": "tests/test_evaluacion_alternativas_nacionales.py",
+   "sha256": "b19f42c9cc3a29026583c5ab81f31c97c795ca3182fb0d1b9aaa8d6c989a92ba"
+  },
+  "tests/test_evidencia_continuidad_nacional.py": {
+   "origen": "tests/test_evidencia_continuidad_nacional.py",
+   "sha256": "7066c7ab8a94c11c9c0312377eb89a12b6c1792b6cdd5504e222877face67444"
+  },
+  "tests/test_exencion_techo_particion.py": {
+   "origen": "tests/test_exencion_techo_particion.py",
+   "sha256": "ce13b17952329123f8ce700bafb3aaa7fb6c1efb3af432a58f4ea7f9d09ec00a"
+  },
+  "tests/test_f10_2025_independent_territorial_receipts.py": {
+   "origen": "tests/test_f10_2025_independent_territorial_receipts.py",
+   "sha256": "0d14f5c61995e289560faa1ec9343c2800ae9735698ac2e158156a10fb9a6ec2"
+  },
+  "tests/test_f10_andalucia_candidatos_geometricos_34.py": {
+   "origen": "tests/test_f10_andalucia_candidatos_geometricos_34.py",
+   "sha256": "6893d406a5f63b52833ef84bf07b66658f01d10991c12b95bb1ca3df241b5feb"
+  },
+  "tests/test_f10_andalucia_cortegana_bop_oce.py": {
+   "origen": "tests/test_f10_andalucia_cortegana_bop_oce.py",
+   "sha256": "0f55c30eee8855f9cbb751e83b60914ba93d6469596b1acacebbb15b4f39c418"
+  },
+  "tests/test_f10_andalucia_cortegana_riesgo_gate.py": {
+   "origen": "tests/test_f10_andalucia_cortegana_riesgo_gate.py",
+   "sha256": "c35bbff47e1a0add989d5bea5f7bec24678a6176bdd0adbcc5780c1746997c16"
+  },
+  "tests/test_f10_andalucia_ine_tram_tres_periodos.py": {
+   "origen": "tests/test_f10_andalucia_ine_tram_tres_periodos.py",
+   "sha256": "7a5ec218ee4a19afeef18d8cb656aceef1bd07c0441d3ded50fb24286ea75969"
+  },
+  "tests/test_f10_andalucia_persistent_cusec_geometries.py": {
+   "origen": "tests/test_f10_andalucia_persistent_cusec_geometries.py",
+   "sha256": "6553d0803ba20cf704088373778b2bce1e536911e5f9718e659eac7806ad54ac"
+  },
+  "tests/test_f10_andalucia_siel_votos_25.py": {
+   "origen": "tests/test_f10_andalucia_siel_votos_25.py",
+   "sha256": "fcd3d933c3dbb57d1285d191a6bc97588dcc3885f40568b6d7dac87a979d60fc"
+  },
+  "tests/test_f10_asturias_galicia_receipt_candidates.py": {
+   "origen": "tests/test_f10_asturias_galicia_receipt_candidates.py",
+   "sha256": "2f2671d6bc519246207b4bb81e3c1150f06d8348079db63afe6d15f0f715d507"
+  },
+  "tests/test_f10_derived_doors.py": {
+   "origen": "tests/test_f10_derived_doors.py",
+   "sha256": "1adac7fc666e04554dbe91593b8096a8e0fcb572c463bc7869fbe84863936ed6"
+  },
+  "tests/test_f10_ine_65034_empty_rows.py": {
+   "origen": "tests/test_f10_ine_65034_empty_rows.py",
+   "sha256": "fc34c25c5e3925d083ee66eb1e5e6bc47b8b35d6e0b7c92faea38b6a344a2c80"
+  },
+  "tests/test_f10_ine_wfs_siel_evidencia_contractual.py": {
+   "origen": "tests/test_f10_ine_wfs_siel_evidencia_contractual.py",
+   "sha256": "d17611114bbcce656e6201ee1b6c36cce4be0635c3f558199f76fd9efb875b6a"
+  },
+  "tests/test_f10_preparacion_aislada.py": {
+   "origen": "tests/test_f10_preparacion_aislada.py",
+   "sha256": "9ff826413efd6766ed93da9b0833221b4b06ec339f5927d5560dc160dbea8fa5"
+  },
+  "tests/test_f10_receipt_contract.py": {
+   "origen": "tests/test_f10_receipt_contract.py",
+   "sha256": "36afa466889d6650e68998b1500f4a849d31c55da3b0d1564b98172d7df05175"
+  },
+  "tests/test_f10_valencia_2023_fuente_crs.py": {
+   "origen": "tests/test_f10_valencia_2023_fuente_crs.py",
+   "sha256": "4f3af92c3c999dd5b4ebceafe922f35f55b99c34576090c73a925ab1e1cab925"
+  },
+  "tests/test_f10_valencia_2023_universe.py": {
+   "origen": "tests/test_f10_valencia_2023_universe.py",
+   "sha256": "fd9ad9c7a4e55460d40897b10b21d3a52453c302eac3375f4038e5936914e739"
+  },
+  "tests/test_f10_valencia_independent_evidence.py": {
+   "origen": "tests/test_f10_valencia_independent_evidence.py",
+   "sha256": "3565397765767bb373b84c3b5d138d4cc70b46380540b90023e2f9844b4a5a6c"
+  },
+  "tests/test_f10_valencia_reprojection_sensitivity.py": {
+   "origen": "tests/test_f10_valencia_reprojection_sensitivity.py",
+   "sha256": "cb9cd6bc4259b3a7f4e0c34c27f1c7247113f636496c21bbda9a9246b7f3fbc9"
+  },
+  "tests/test_homologacion_siglas.py": {
+   "origen": "tests/test_homologacion_siglas.py",
+   "sha256": "77d325be17c19c3206e07a79468b3e46fe70a9420045285f5a9c0ce02f66bf62"
+  },
+  "tests/test_ine_wfs_aragon_multiyear_diagnostico.py": {
+   "origen": "tests/test_ine_wfs_aragon_multiyear_diagnostico.py",
+   "sha256": "a8e58d0336bee7bd3ae4262f6ce30a11b5882e55f1018feebb5b0b70576f941d"
+  },
+  "tests/test_ine_wfs_cyl_multiyear_diagnostico.py": {
+   "origen": "tests/test_ine_wfs_cyl_multiyear_diagnostico.py",
+   "sha256": "1534a115080f88b2d26420507fd3f65424a2ba9394dceb512363f4586ad5f6d1"
+  },
+  "tests/test_inspeccionar_variaciones_callejero_f10.py": {
+   "origen": "tests/test_inspeccionar_variaciones_callejero_f10.py",
+   "sha256": "315ad4e794067d482c4c36d1e07a50c274ac49471eecfc91d1aad0269b484637"
+  },
+  "tests/test_inventario_cartografico_historico.py": {
+   "origen": "tests/test_inventario_cartografico_historico.py",
+   "sha256": "91b957b756e325773c5b9e2206122144f014887ef37a28b772648f2d950416b2"
+  },
+  "tests/test_m05_real_repro_evidence.py": {
+   "origen": "tests/test_m05_real_repro_evidence.py",
+   "sha256": "11711a122994761d2f7dcd51a78f91c58478c0eee44ac24852a6d44864f49c04"
+  },
+  "tests/test_modelo_cuantitativo_nacional.py": {
+   "origen": "tests/test_modelo_cuantitativo_nacional.py",
+   "sha256": "9ae757c39f2f6d57545ef988d4ca012b4239afa88d62ce8b2950f51f7b17eb02"
+  },
+  "tests/test_motor2_aceptacion.py": {
+   "origen": "tests/test_motor2_aceptacion.py",
+   "sha256": "45e657e078fcc62ff77067596ad47092acbd010ffc45b8ef9a4a650cdac1f843"
+  },
+  "tests/test_motor2_competicion_d8.py": {
+   "origen": "tests/test_motor2_competicion_d8.py",
+   "sha256": "f370a58376e67833b030103af27a7dca09fbb806a30ce581e66f6cac491fcccc"
+  },
+  "tests/test_motor2_naturalidad.py": {
+   "origen": "tests/test_motor2_naturalidad.py",
+   "sha256": "a50dd46e7c4fb65c4c2e06697b91ea735a103c5411091009ea41cde41b715622"
+  },
+  "tests/test_motor2_reglas.py": {
+   "origen": "tests/test_motor2_reglas.py",
+   "sha256": "63c6c08ea34b569b951df493475f56a8f0aca696e717c2bb2225ef12b3ce960f"
+  },
+  "tests/test_n1_integridad.py": {
+   "origen": "tests/test_n1_integridad.py",
+   "sha256": "d18ba1d0bbdc61247660ea6ae50ff20d72df0f8d7aa11d90a6a20068baaf3e11"
+  },
+  "tests/test_national_boundary_acquisition_ledger.py": {
+   "origen": "tests/test_national_boundary_acquisition_ledger.py",
+   "sha256": "3f32ecf57407ad37c3dd9b7459b0e203c912d11a3237c15a6951c3f79126fa02"
+  },
+  "tests/test_national_campaign_registry.py": {
+   "origen": "tests/test_national_campaign_registry.py",
+   "sha256": "2c27ec9b2876ed5b50395f16c9df6c9d919ab125135119a50fdac4737d34ac2d"
+  },
+  "tests/test_p30_motor2_produccion.py": {
+   "origen": "tests/test_p30_motor2_produccion.py",
+   "sha256": "25f5c6fe016d251784edce996d0ed60967eea5e34cda73361b3530c38a533574"
+  },
+  "tests/test_podar_r2.py": {
+   "origen": "tests/test_podar_r2.py",
+   "sha256": "e0fd1dde9c15703e95046d112e23e05732de964ca319930285738b3f567cef61"
+  },
+  "tests/test_portabilidad_cartografia_nacional.py": {
+   "origen": "tests/test_portabilidad_cartografia_nacional.py",
+   "sha256": "e17ab5c8a0ffa5193c7c0edf38434b577d70e3c3023e63b9d796dc1787c9a699"
+  },
+  "tests/test_pruebas_escritores_main.py": {
+   "origen": "tests/test_pruebas_escritores_main.py",
+   "sha256": "d32adf4a667f856f7404dbd45294599153afcb4ed16a3e0329130de550421cbf"
+  },
+  "tests/test_r015_invariantes.py": {
+   "origen": "tests/test_r015_invariantes.py",
+   "sha256": "7e00d493230c796d0b3652ca7fb52f33ff74dbfae10a1f29468fd6131e214f48"
+  },
+  "tests/test_reanudacion_m08_huerfano.py": {
+   "origen": "tests/test_reanudacion_m08_huerfano.py",
+   "sha256": "4f5ef40ff2178481b655bcffacba92b523c0788c8150f769bbf9d98a3c4e54b7"
+  },
+  "tests/test_reparto_art162.py": {
+   "origen": "tests/test_reparto_art162.py",
+   "sha256": "50edecb73c804ec19edd4ee4e736e1105e28de6a774f6076e491718ec837dd78"
+  },
+  "tests/test_t127_metadatos_zenodo.py": {
+   "origen": "tests/test_t127_metadatos_zenodo.py",
+   "sha256": "2382dc8d8931889fb8229da88d5cbed59e361c305f3342adcd05c1e447e6bebf"
+  },
+  "tests/test_t297_deslinde_1_1.py": {
+   "origen": "tests/test_t297_deslinde_1_1.py",
+   "sha256": "8a356b5dfeec43e1e26fa18a723271ef0e1fe7d3fbd420aeafbafbc213f5218a"
+  },
+  "tests/test_t328_historico_2023.py": {
+   "origen": "tests/test_t328_historico_2023.py",
+   "sha256": "1bf2e916f81ef54e424de2cc6b16346648cdd42b9c27052d298417054230054d"
+  },
+  "tests/test_t345_composicion_boe.py": {
+   "origen": "tests/test_t345_composicion_boe.py",
+   "sha256": "4de31055f2bcbde058fed3c70670d17ad76113188c5d8ed9326c1a28de3330cf"
+  },
+  "tests/test_t349_electoral_id_canonico.py": {
+   "origen": "tests/test_t349_electoral_id_canonico.py",
+   "sha256": "ef456160f1255382e34dd038dd303d7acab1493342f2f3ff277a4602c4df74fe"
+  },
+  "tests/test_t356_espejo_ine_observatorio.py": {
+   "origen": "tests/test_t356_espejo_ine_observatorio.py",
+   "sha256": "726f4b34ccb767822eab80d8fe79788994da8036acdc848c1eeed815e1d1d82c"
+  },
+  "tests/test_t365_historico_epoca.py": {
+   "origen": "tests/test_t365_historico_epoca.py",
+   "sha256": "6d3ca80cf4b0adbbdfe3abde679e13284c17377faf1ba063cc0391fe50c33b9d"
+  },
+  "tests/test_t372_p40_equivalencia.py": {
+   "origen": "tests/test_t372_p40_equivalencia.py",
+   "sha256": "e6f79d0894d810cf38aa747285b64dc7444aa46e6166dc11baecdebfe9616668"
+  },
+  "tests/test_t375_p10_equivalencia.py": {
+   "origen": "tests/test_t375_p10_equivalencia.py",
+   "sha256": "0c94864147341bf7585834a3ca751464c6f39558f7ee6ee12efa74fe960099ed"
+  },
+  "tests/test_t376_p30_equivalencia.py": {
+   "origen": "tests/test_t376_p30_equivalencia.py",
+   "sha256": "8aaa42e3ec5f72c80340b3ef4cdd9ad70b13434ec2288597756c1725447875cd"
+  },
+  "tests/test_t403_relevo_skills.py": {
+   "origen": "tests/test_t403_relevo_skills.py",
+   "sha256": "9a81b3f9013db5e238071d5f096b5e95a7a6692db188ea5369c304b23ac259e9"
+  },
+  "tests/test_t409_doble_vuelta.py": {
+   "origen": "tests/test_t409_doble_vuelta.py",
+   "sha256": "526ee54301c39a1f14685d38a00d83fb83091d11f4e833205685db5a40b0448a"
+  },
+  "tests/test_t430_web_fusion.py": {
+   "origen": "tests/test_t430_web_fusion.py",
+   "sha256": "4ba525a3e51049e9f76a1258f3df16b8906b14552c5056de77303475a3c4a35d"
+  },
+  "tests/test_t443_rutas_r2.py": {
+   "origen": "tests/test_t443_rutas_r2.py",
+   "sha256": "c3d56266682a3089ef61c8a7609678799dcb77a5a192927ccac2e048860374fa"
+  },
+  "tests/test_t502_sevilla_exacto.py": {
+   "origen": "tests/test_t502_sevilla_exacto.py",
+   "sha256": "4f7db1e4b421495adeb860665d2bc07a67c363a1aac24e8daf488f11d181aa8d"
+  },
+  "tests/test_t548_aserciones_texto.py": {
+   "origen": "tests/test_t548_aserciones_texto.py",
+   "sha256": "126bf3b6352509b2a5f8b8f966b9cefba2eb5b368f98c2b4ecd2d519840e625e"
+  },
+  "tests/test_t550_exigir_revision.py": {
+   "origen": "tests/test_t550_exigir_revision.py",
+   "sha256": "557b1e860ba4d480f7d94b7bf86c93a6641713a48feb5ecf378a9457f7584465"
+  },
+  "tests/test_t553_permisos_workflows.py": {
+   "origen": "tests/test_t553_permisos_workflows.py",
+   "sha256": "9d4cb87cb3b2eb196ad926789d998bd04e0c4216fdaa7285097af573e5b82d32"
+  },
+  "tests/test_t561_exacto_modelo.py": {
+   "origen": "tests/test_t561_exacto_modelo.py",
+   "sha256": "3aa44bd10b41c1f643f088278100dd9a632cf6e9e5273d447be1986365fbfa24"
+  },
+  "tests/test_t573_cierre_conserva.py": {
+   "origen": "tests/test_t573_cierre_conserva.py",
+   "sha256": "fe12395bfbf1a2b7365362510465a1a6858c0337eb6bcb6c4180f6543e64cc8d"
+  },
+  "tests/test_t585_lista_workflows.py": {
+   "origen": "tests/test_t585_lista_workflows.py",
+   "sha256": "00a3e1d09164a5b149745cdfe11201571cfa50830c75eba994463852b80c5ed6"
+  },
+  "tests/test_t585_poda_legacy_workflows.py": {
+   "origen": "tests/test_t585_poda_legacy_workflows.py",
+   "sha256": "da123e44bcc05cbc014236224589ea3ca997fb3a33e4cb4529ee257ebab70ad2"
+  },
+  "tests/test_t599_bajar_fuentes_r2.py": {
+   "origen": "tests/test_t599_bajar_fuentes_r2.py",
+   "sha256": "af8156ac1278a72d5759e9d324123aeedc154c3ea6ad5296190bdb89da72f954"
+  },
+  "tests/test_t599_control_t364.py": {
+   "origen": "tests/test_t599_control_t364.py",
+   "sha256": "529103466e755726e663dc918da0dc66448418d56dcf0b4a5750e3009f073908"
+  },
+  "tests/test_t599_padron_29005.py": {
+   "origen": "tests/test_t599_padron_29005.py",
+   "sha256": "d8f5233fd4772fb5124619f4ff2c2813aa3b6dc5e5fac2d1a53fa07a9fbff1b9"
+  },
+  "tests/test_t614_escuchas_workflow_run.py": {
+   "origen": "tests/test_t614_escuchas_workflow_run.py",
+   "sha256": "395f23839534e09203d69e98b78e04c6b8a51d3bddd1912c1289f298cb285c7f"
+  },
+  "tests/test_t685_entorno_fijo.py": {
+   "origen": "tests/test_t685_entorno_fijo.py",
+   "sha256": "26572cc81ba5bf93794ccd65afe1ef0ffd13c5413310a4eff3a25a4f0a9f8ab2"
+  },
+  "tests/test_t697_p80_imagen.py": {
+   "origen": "tests/test_t697_p80_imagen.py",
+   "sha256": "ec8f60dc67c3d8f996369d37758901a1529dff8b2c162efac31374a4375cf802"
+  },
+  "tests/test_t703_puentes_2025.py": {
+   "origen": "tests/test_t703_puentes_2025.py",
+   "sha256": "0ff7cc5c51a05ff20ccc59cabe9df92d21788b890c8f9ad071d5fcf1ea890526"
+  },
+  "tests/test_t717_aws_con_tope.py": {
+   "origen": "tests/test_t717_aws_con_tope.py",
+   "sha256": "713c8c3b505e5da4da4d8c5fd969a41f74e1fcbc2d02dc81ec261fcc36df23aa"
+  },
+  "tests/test_t78_rol_herramientas.py": {
+   "origen": "tests/test_t78_rol_herramientas.py",
+   "sha256": "a6f08d473c8222c61d7e51660b28bba579122af47db0e6b1efad76acc63c3b85"
+  },
+  "tests/test_valencia_wfs_2023_diagnostico.py": {
+   "origen": "tests/test_valencia_wfs_2023_diagnostico.py",
+   "sha256": "746053640aee469a322bf6f123a7132f440658ac59ef4ff0718937f95daf71f2"
+  },
+  "visor/v2/README.md": {
+   "origen": "visor/v2/README.md",
+   "sha256": "df2b8bd795cad4c161305ff3539d1831b0ff010a3d67dc041af31b1653f9fd9c"
+  },
+  "visor/v2/v2.css": {
+   "origen": "visor/v2/v2.css",
+   "sha256": "ba08407086203fc2da4d81687b497cd6e07bdc555a639532faca39acd250f7c8"
+  },
+  "web/dashboard/metricas_proceso.json": {
+   "origen": "web/dashboard/metricas_proceso.json",
+   "sha256": "ced54d4cbb57c8e2832e1498eefe7cd624a860c268021b9396b4feff568f024f"
+  },
+  "web/visor/README.md": {
+   "origen": "web/visor/README.md",
+   "sha256": "da3d04d3e6c05b15ea2a949dcda83723f562dc571a11ed2e1ac49e08dd8f0043"
+  },
+  "web/visor/v4/NOTICE.md": {
+   "origen": "web/visor/v4/NOTICE.md",
+   "sha256": "677a40ffb6d67ace8519c27af8ba6784bca95e3f5a600fa726bbb4518d1d78ee"
+  }
+ }
 }
