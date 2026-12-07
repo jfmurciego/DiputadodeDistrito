@@ -366,6 +366,8 @@ def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, m
     for ruta, info in sorted(datos["ficheros"].items()):
         f = raiz / ruta
         if not f.is_file():
+            if ruta.startswith("legacy/") and not (raiz / ".git").exists():
+                continue  # la imagen de CI no lleva `legacy/` (.dockerignore): se comprueba con el checkout completo
             fallos.append(f"{ruta}: no existe")
             continue
         if hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:

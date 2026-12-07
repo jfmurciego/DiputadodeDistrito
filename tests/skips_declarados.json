@@ -434,5 +434,9 @@
  "test_workflows_regresion_manual.py": {
   "motivo": "legacy excluido deliberadamente de la imagen CI",
   "n": 1
+ },
+ "test_mudanza.py": {
+  "motivo": "sin el binario git no se puede montar el repositorio temporal del control negativo contra el commit base",
+  "n": 1
  }
 }
