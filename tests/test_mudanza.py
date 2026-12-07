@@ -73,7 +73,7 @@ class Mudanza(unittest.TestCase):
         self.assertIn("resultados", mapa["nombres_no_en"])
         self.assertEqual(mudanza.ajuste_profundidad('R = Path(__file__).resolve().parents[3]\n', "docs/AUDITORIAS/X/s.py", "archivo/docs/AUDITORIAS/X/s.py"),
                          'R = Path(__file__).resolve().parents[4]\n')
-        orig = {"resultados": "datos/resultados"}
+        orig = {"resultados": "datos/resultados", "dashboard": "web/dashboard"}
         txt = "HERE / 'resultados' / 'a.json'\n"
         self.assertEqual(mudanza.reescribir(txt, "archivo/docs/ESTUDIOS/T1/s.py", mapa, orig)[0], txt)
 

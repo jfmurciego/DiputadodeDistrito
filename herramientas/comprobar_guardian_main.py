@@ -3,7 +3,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.4.0 · FECHA: 2026-12-07 · ESTADO: candidato
-CAMBIOS 1.4.0 (T-750b2): el registro vive en documentacion/REGISTRO_DE_CAMBIOS.md; al leer el predecesor «git:<sha>» se prueba también la ruta anterior docs/REGISTRO_DE_CAMBIOS.md (un commit previo a la mudanza lo tiene allí).
+CAMBIOS 1.4.0 (T-750b2): el registro vive en documentacion/REGISTRO_DE_CAMBIOS.md; al leer el predecesor «git:<sha>» se prueba también la ruta anterior (bajo docs/, sin el prefijo nuevo; un commit previo a la mudanza lo tiene allí).
 CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de legacy/; el commit debe existir (si falta, se pide a origin con fetch --depth=1; si no aparece, falla) y la Versión actual ser mayor que la del predecesor; sin git, falla. Solo rige para el registro. El registro ya no se copia a legacy/ (herramientas/numerar_registro.py 1.1.0).
 CAMBIOS 1.2.0 (T-505): comprobación `coautores`: ningún commit de la PR (base..head), y por tanto ningún cuerpo de squash que GitHub
   prevea a partir de ellos, lleva líneas «Co-authored-by:» ni «Claude-Session:» (orden del propietario, 24-11). Solo en PR; `todo` no la incluye.
@@ -36,7 +36,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRO = "documentacion/REGISTRO_DE_CAMBIOS.md"
-REGISTRO_ANTERIOR = "docs/REGISTRO_DE_CAMBIOS.md"  # ruta del registro en los commits previos a T-750b2
+REGISTRO_ANTERIOR = "docs/" + "REGISTRO_DE_CAMBIOS.md"  # ruta del registro en los commits previos a T-750b2
 
 
 def _registro_de(raiz, sha: str):

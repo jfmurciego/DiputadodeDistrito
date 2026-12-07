@@ -200,8 +200,11 @@
   "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/51.json.gz": "16fb951cf5bb3553e2ce38bfda95212006cd4e4daabfcd46e983beb880495120",
   "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/52.json.gz": "00940668086499d50c1ddc716cf9571bdb5dcb1dc0630e65f352bf6ce9e72178",
   "docs/ESTUDIOS/T64_comarcas_partidos/comarcas_agrarias.csv": "2f4123267a6390670efe9b60b4b6d5c3509a7ef15a122e983693cf294a6317e3",
+  "herramientas/construir_unidades_internas_m04.py": "f4d93367ca5020d6fd0376669b08148f4ed9fcbda11674233a587f996c0062e1",
   "herramientas/huella_checkpoint_m05.py": "5b96da5b262fce147e3caa87073952841728821c754a727c2fa4b5b04b97f609",
   "herramientas/huella_checkpoint_motor.py": "d82cb4f781687b05bee023a6cee209deb7e114a6930c447c688e03e294341ff0",
+  "herramientas/preparar_particiones_fisicas_m04.py": "67b5416e511004b431b3d00ef71e347ece43dea4e587441f84d5f1fffda21941",
+  "herramientas/preparar_unidades_internas.py": "6d275e4ba1ba6d10714e537e1010f6066677500b90371760b1d48bc975a69266",
   "herramientas/verificar_evidencia_n08_readonly.py": "67c0a8c262c75a0a3d58b4a5457a642dcb9b9d7a4912d99e2dd706cb640de88d",
   "modulos/01_preparar_base_territorial.py": "cd6474ec7150bc6980928ee5d790c2cd420eef6555c6a6fde61c78eb27b33308",
   "modulos/02_construir_adyacencias.py": "c92862ed71708b9320635da019b3a238f4d0ab3ca85f1c1bf0a1bbdded597257",
@@ -414,15 +417,15 @@
   },
   "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/corregir.py": {
    "origen": "docs/ESTUDIOS/N06_DECISION_K_20261012/corregir.py",
-   "sha256": "cc5a7cff1ab6ffc668ce63928404ed4298947194a8656171a4f1c53d5c80e3cb"
+   "sha256": "14dcdd4ae7e4a834da5254a3a95a589ccf37287e8d6b84c1d54cce823295e729"
   },
   "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/verificar.py": {
    "origen": "docs/ESTUDIOS/N06_DECISION_K_20261012/verificar.py",
-   "sha256": "f83091263807114190325b3a8d65948af779ee5401935c832870611dfe03a8c7"
+   "sha256": "ed6f15700fd487a85d9c9f1d8e9e3804a4678de182724d548779c108c7949611"
   },
   "archivo/docs/ESTUDIOS/N06_DECISION_K_20261012/verificar_correccion.py": {
    "origen": "docs/ESTUDIOS/N06_DECISION_K_20261012/verificar_correccion.py",
-   "sha256": "ba29de441936719175a0c1ec47083bf6ded9a79a4e04ff268613d3a151f7b20b"
+   "sha256": "836c81dbd0ae08b3e53ce85599e7a7fde179ee60ff07c94da1d96af479f3e07b"
   },
   "archivo/docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv": {
    "origen": "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv",
@@ -450,15 +453,15 @@
   },
   "archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/experimento_memo.py": {
    "origen": "docs/ESTUDIOS/T254_MEDICION_DESLINDE/experimento_memo.py",
-   "sha256": "a7b691ef42cd718c5854216073c5d1d3339674b1818193864c4861ce8df6ff26"
+   "sha256": "063a0d734cc00f2b78465db819bc7c895da807bc811dba8cfb9af889ce448326"
   },
   "archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/medir.py": {
    "origen": "docs/ESTUDIOS/T254_MEDICION_DESLINDE/medir.py",
-   "sha256": "a2a6c78739356d4117d14953dd9f3013e2af145a38e1f3f5e043ca9bcd8bce57"
+   "sha256": "725d5282e9ee07127901fd355ae3ee1595de206f40f95fad260c26176e71e659"
   },
   "archivo/docs/ESTUDIOS/T296_OPTIMO_D8/optimo_d8.py": {
    "origen": "docs/ESTUDIOS/T296_OPTIMO_D8/optimo_d8.py",
-   "sha256": "dc9c5e896b2f0cc69805162d5ef90217b12dd8f0927ca8afec961122eeefa18c"
+   "sha256": "96b997e7f464eafd567cfded7c05f90a8c8a8583594722759c5bce749b9e6d7b"
   },
   "archivo/docs/ESTUDIOS/T358_POBLACION_SECCION_RELLENO/causa_relleno.py": {
    "origen": "docs/ESTUDIOS/T358_POBLACION_SECCION_RELLENO/causa_relleno.py",
@@ -468,9 +471,13 @@
    "origen": "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/casado.py",
    "sha256": "08bacfcb6ef058ba1e1068f9db5539acb04c09ea7de283ea22bb912618da685d"
   },
+  "archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/gerrychain_puro.py": {
+   "origen": "docs/ESTUDIOS/T465_BANCO_PILOTO/gerrychain_puro.py",
+   "sha256": "62c26fca3b7b0cca9495c920c9820f4bd76ff14b6ef5792cb3f06027979dcdc1"
+  },
   "archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/tabla.py": {
    "origen": "docs/ESTUDIOS/T465_BANCO_PILOTO/tabla.py",
-   "sha256": "d9ef7c736ceb363db88fac3eb9454144d09802fd78e5c811546e8b13f7c61cdc"
+   "sha256": "58a7cded470392fd437b9ad121b32e02719686bc671b18cdc33e60f87b613e17"
   },
   "archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py": {
    "origen": "docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py",
@@ -1791,10 +1798,6 @@
   "visor/v2/v2.css": {
    "origen": "visor/v2/v2.css",
    "sha256": "ba08407086203fc2da4d81687b497cd6e07bdc555a639532faca39acd250f7c8"
-  },
-  "web/dashboard/metricas_proceso.json": {
-   "origen": "web/dashboard/metricas_proceso.json",
-   "sha256": "9ab514c979f3c1f64834ddd4c8db7713b047bbef7a1efee120729db69675a682"
   },
   "web/visor/README.md": {
    "origen": "web/visor/README.md",

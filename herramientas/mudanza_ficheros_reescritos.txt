@@ -53,6 +53,7 @@ archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/medir.py
 archivo/docs/ESTUDIOS/T296_OPTIMO_D8/optimo_d8.py
 archivo/docs/ESTUDIOS/T358_POBLACION_SECCION_RELLENO/causa_relleno.py
 archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/casado.py
+archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/gerrychain_puro.py
 archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/tabla.py
 archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/inventario_ola1.py
 archivo/docs/ESTUDIOS/T710_M05_EXENTOS/entradas.py
@@ -384,6 +385,5 @@ tests/test_t78_rol_herramientas.py
 tests/test_valencia_wfs_2023_diagnostico.py
 visor/v2/README.md
 visor/v2/v2.css
-web/dashboard/metricas_proceso.json
 web/visor/README.md
 web/visor/v4/NOTICE.md
