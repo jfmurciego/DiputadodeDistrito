@@ -4,15 +4,15 @@
   "territory_id": "nac26",
   "territory_name": "Congreso La Rioja",
   "edition": "2025",
-  "run_id": 46990000026,
+  "run_id": 47144745368,
   "source_commit": "e0c609600d3c000813bf23ae02abac3353280231",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000026,
-    "artifact_name": "ddd-source-package-nac26-2025-46990000026",
-    "artifact_sha256": "4761721f06adc7c3db40c8e36af0a91f1a1b7984a06946d0b1e6860ef80b073d",
+    "run_id": 47144745368,
+    "artifact_name": "ddd-source-package-nac26-2025-47144745368",
+    "artifact_sha256": "474db160cc9271a802cae268817bacdcfd903b4a982ccb06adbe81e9e03318c1",
     "package_sha256": "a44b2fa0d246e22c74f1e629d488bd591787bfa9bb6e0966f64045093dc6a982",
     "compatibility_identity_sha256": "8e51346ba0299607c8f2ed06be76ccba9c62707173390398628604c8cbdebd5d",
     "territorial_identity_sha256": "2d4fcec6c7c27898e04a9207b9810b7107ec1c0db673016e7a381dbb71a15f64",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "eba810e1bb247f235e89b480fedeb4538197efd2",
-  "artifact_name": "ddd-state-46990000026-M03U",
+  "artifact_name": "ddd-state-47144745368-M03U",
   "artifact_sha256": "00efda1b0c45140151935385324d9a49b3f2a1c3dac85feb70cc7f969717f333",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000026-M03",
+    "artifact_name": "ddd-state-47144745368-M03",
     "artifact_sha256": "90fa3201a86fc4d41373090e49ff2cb26187afc3c6ab1cd0c6e7804c9d79cb6e",
     "edges": 924,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac26/.cache/ddd/preparacion/{run_name}/nac26_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000026",
+    "job_artifact_name": "ddd-internal-units-47144745368",
     "job_artifact_sha256": "3783bd754c6b23cc524be9a8e61bbecb88ae62c84600f27b688776bd7926fca2",
     "resolved_output_geojson": "territorios/nac26/.cache/ddd/preparacion/nac26_2025/nac26_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

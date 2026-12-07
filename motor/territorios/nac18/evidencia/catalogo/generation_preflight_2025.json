@@ -4,15 +4,15 @@
   "territory_id": "nac18",
   "territory_name": "Congreso Granada",
   "edition": "2025",
-  "run_id": 46990000018,
+  "run_id": 47056274691,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000018,
-    "artifact_name": "ddd-source-package-nac18-2025-46990000018",
-    "artifact_sha256": "bcbaacac63f12d6bb2a82a0232869753ff57e492bd8a8c20aafce494b6ccd167",
+    "run_id": 47056274691,
+    "artifact_name": "ddd-source-package-nac18-2025-47056274691",
+    "artifact_sha256": "494b93146d1df07754b80e996f8bd71eba30f88688ac6a4e36d416848613ad01",
     "package_sha256": "2fe8a74833676e8be41b1233b8d0a91a9abf156516b04cd0f794065e56b8df1d",
     "compatibility_identity_sha256": "98ab1bb0ef88b24307c62316e8e5898816666682ec789856b028b891b22d9d84",
     "territorial_identity_sha256": "f738abdb3c7ebba1fceb4f3a1fc9e5efc68e55ed6b23ce565a39eef596488d11",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "5a02ffb11037dc54a3b18b628ccb93b9e451c77f",
-  "artifact_name": "ddd-state-46990000018-M03U",
+  "artifact_name": "ddd-state-47056274691-M03U",
   "artifact_sha256": "5a2f14782c98d3d204a7033a4bfe76dd23d6d167e5927e462a744bd5769220e8",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000018-M03",
+    "artifact_name": "ddd-state-47056274691-M03",
     "artifact_sha256": "78df9807de98027ed568aa70e9e84b56208a2a73c173e020ef51f5345e6c2b34",
     "edges": 1879,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac18/.cache/ddd/preparacion/{run_name}/nac18_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000018",
+    "job_artifact_name": "ddd-internal-units-47056274691",
     "job_artifact_sha256": "ef6264277517af32eaf66effba81a521572bc74521f548e22ffa6c40dbc62b7c",
     "resolved_output_geojson": "territorios/nac18/.cache/ddd/preparacion/nac18_2025/nac18_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

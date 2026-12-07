@@ -587,7 +587,7 @@ jobs:
             fi
           else
             args=(--territory-id "$TERRITORY_ID" --edition "$EDITION" --package-out .ddd-electoral-package --root-dir .)
-            [[ -n "$PARAMS" ]] && args+=(--params "$PARAMS"); [[ -n "$DECLARATION" ]] && args+=(--declaration "$DECLARATION")
+            [[ -n "$PARAMS" ]] && args+=(--params "motor/$PARAMS"); [[ -n "$DECLARATION" ]] && args+=(--declaration "motor/$DECLARATION")
             [[ -f .ddd-electoral-previous/manifest.json ]] && args+=(--previous-package .ddd-electoral-previous --previous-run-id "${{ steps.previous.outputs.run_id }}" --previous-artifact-name "${{ steps.previous.outputs.artifact_name }}")
             set +e
             python -m herramientas.preparar_fuente_electoral "${args[@]}"
@@ -620,7 +620,7 @@ jobs:
             validation=.ddd-electoral-package/evidence/validacion_preparacion.json
             python motor/herramientas/validar_paquete_electoral.py \
               --package .ddd-electoral-package \
-              --params "$PARAMS" \
+              --params "motor/$PARAMS" \
               --territory-id "$TERRITORY_ID" \
               --edition "$EDITION" \
               --root-dir . \

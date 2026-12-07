@@ -322,6 +322,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 46990000026
-  pre_m04_source_commit: '0000000000000000000000000000000000000000'
-  pre_m04_artifact_sha256: 98e3c1225789bcdd50091a4ebb029f14326862b8b98f4eb8bb0d8942a86f56cf
+  pre_m04_run_id: 47144745368
+  pre_m04_source_commit: e0c609600d3c000813bf23ae02abac3353280231
+  pre_m04_artifact_sha256: 00efda1b0c45140151935385324d9a49b3f2a1c3dac85feb70cc7f969717f333

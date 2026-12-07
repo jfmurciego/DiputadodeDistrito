@@ -137,7 +137,7 @@ def _evidence_fingerprint(root: Path, territory_id: str, edition: str) -> str:
 
 
 def _catalog_state(root: Path, territory_id: str, edition: str) -> dict:
-    catalog = _yaml(root / CATALOG)
+    catalog = _yaml(raiz_motor(root) / CATALOG.relative_to("motor"))
     row = next(
         (
             row
@@ -555,7 +555,7 @@ def persist_pre_m04_evidence(
                 ) from exc
 
     paths = (
-        CATALOG.as_posix(),
+        (raiz_motor(root) / CATALOG.relative_to("motor")).relative_to(root).as_posix(),
         (raiz_motor(root) / MASTER).relative_to(root).as_posix(),
         (raiz_motor(root) / contract_path).relative_to(root).as_posix(),
         (raiz_motor(root) / canonical_rel).relative_to(root).as_posix(),

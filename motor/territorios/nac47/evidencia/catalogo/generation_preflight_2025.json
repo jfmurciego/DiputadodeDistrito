@@ -4,15 +4,15 @@
   "territory_id": "nac47",
   "territory_name": "Congreso Valladolid",
   "edition": "2025",
-  "run_id": 46990000047,
+  "run_id": 47233763337,
   "source_commit": "46a44def40ea9a770885b334f1f10cff751fe213",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000047,
-    "artifact_name": "ddd-source-package-nac47-2025-46990000047",
-    "artifact_sha256": "b5079a997304c649aa61656225020b911a40df4bc54d191645ff11d8b219d4ed",
+    "run_id": 47233763337,
+    "artifact_name": "ddd-source-package-nac47-2025-47233763337",
+    "artifact_sha256": "d33e1e8988cab04492bebabdf187d42903bd47eb656e3278e5cf6cb2aac742b0",
     "package_sha256": "a50c9df87eb55872d900de2ad04ac7c24381486444d0ff371d8917d198509404",
     "compatibility_identity_sha256": "ba725716583d79e65d6fc8eba9a1d70adfb2c905562b1fe593c056003fb0b66c",
     "territorial_identity_sha256": "8231e2f2b8dfafef1f60eb8a9de78dfc9a5ba78a344a288f1e0a8cd6d13a0e52",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "57be953324db9c062a1a76898c53dcc610255ff5",
-  "artifact_name": "ddd-state-46990000047-M03U",
+  "artifact_name": "ddd-state-47233763337-M03U",
   "artifact_sha256": "24bca34051697125b9cbacf06ac75851efe7407d2779a5c78fadad1498a3d11e",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -56,7 +56,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000047-M03",
+    "artifact_name": "ddd-state-47233763337-M03",
     "artifact_sha256": "ce4d794b066808b30d0d94a945a1ef8420357b69e98d59101634ec16b0826291",
     "edges": 1556,
     "global_components": 1,
@@ -78,7 +78,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac47/.cache/ddd/preparacion/{run_name}/nac47_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000047",
+    "job_artifact_name": "ddd-internal-units-47233763337",
     "job_artifact_sha256": "cc6933433962b2f451f3c321cd5ac1a5d17835b19158e7b66687aed3a8006c7c",
     "resolved_output_geojson": "territorios/nac47/.cache/ddd/preparacion/nac47_2025/nac47_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

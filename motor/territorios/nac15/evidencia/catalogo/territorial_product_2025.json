@@ -4,11 +4,11 @@
   "territory_id": "nac15",
   "territory_name": "Congreso La Coruña",
   "edition": "2025",
-  "run_id": 46990000015,
-  "artifact_name": "ddd-state-46990000015-M06-campaign-46990000015-1--01--nac15",
+  "run_id": 46998529785,
+  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac15",
   "artifact_sha256": "4f1cfd9723f2fd4f7b57d4e802ca8b0fe7dbdbf1d9a000d271534c54b3af7175",
   "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac15/evidencia/generaciones_m06/46990000015.json"
+  "producer_manifest_path": "territorios/nac15/evidencia/generaciones_m06/46998529785.json"
 }

@@ -4,15 +4,15 @@
   "territory_id": "nac17",
   "territory_name": "Congreso Gerona",
   "edition": "2025",
-  "run_id": 46990000017,
+  "run_id": 47056274691,
   "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000017,
-    "artifact_name": "ddd-source-package-nac17-2025-46990000017",
-    "artifact_sha256": "f5d9d2462bfddd3fe1692e1869822eb91883d624540ed38f7505f2134cd9b9d7",
+    "run_id": 47056274691,
+    "artifact_name": "ddd-source-package-nac17-2025-47056274691",
+    "artifact_sha256": "14d3ec244598184e342e516226bbec99a313cb96413e7482266792835ec10f8d",
     "package_sha256": "ea917d33cdcb965a3b7ab56dbf7c5bd47d0092a07e289a02ae016a095631e742",
     "compatibility_identity_sha256": "9aec6c293eac52d701729d202d889911aa48cea3d45a21934b2d3c645ac7b9e5",
     "territorial_identity_sha256": "1b9ee93f24f1b6121c4cae889107973ea7a048a0dba229465ce1407a8687d1ce",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "7737fe15a51a6a0c85f13ff71876a1d2876f9da3",
-  "artifact_name": "ddd-state-46990000017-M03U",
+  "artifact_name": "ddd-state-47056274691-M03U",
   "artifact_sha256": "4fe98bd837e65a89562db1e6c5bc8c57b3de733006d00d08a54a11081465f119",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -50,7 +50,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000017-M03",
+    "artifact_name": "ddd-state-47056274691-M03",
     "artifact_sha256": "72725792768ee6186a35d5a39083b1cf49886c3b94a63db1c3e721302637f0e9",
     "edges": 1422,
     "global_components": 1,
@@ -72,7 +72,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac17/.cache/ddd/preparacion/{run_name}/nac17_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000017",
+    "job_artifact_name": "ddd-internal-units-47056274691",
     "job_artifact_sha256": "a8546229335f08417ee42f3b87b62faa92f8ff56c06bec11b02ff85ff681cf9f",
     "resolved_output_geojson": "territorios/nac17/.cache/ddd/preparacion/nac17_2025/nac17_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

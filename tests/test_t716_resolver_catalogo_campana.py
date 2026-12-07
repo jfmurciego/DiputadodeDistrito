@@ -35,6 +35,8 @@ from tests.test_t698_habilitacion_campana import (
     EscenarioLote, ROOT, contrato_de, contrato_fresco, fila_en_main, fila_fresca, _yaml,
 )
 
+from tests import _t754
+
 LEGACY = ROOT / "legacy/workflows/p20-distritos_v1.0.15_20261204.yml"
 PASO = "Resolver territorio, edición y recorrido necesario"
 PUERTA = "Validar puerta efectiva antes de Formación inicial"
@@ -85,7 +87,7 @@ class ReproduceElFalloReal(unittest.TestCase):
     TERRITORIOS = {"nac41": "pendiente", "nac42": "sin_preparar", "nac43": "habilitado_anterior"}
 
     def test_el_paso_anterior_cae_y_el_nuevo_llega_a_la_puerta(self):
-        anterior, nuevo = bloque(LEGACY), bloque(WF / "p20-distritos.yml")
+        anterior, nuevo = _t754.aplicar_texto(bloque(LEGACY)), bloque(WF / "p20-distritos.yml")  # T-754: el paso anterior, en el árbol con motor/
         self.assertNotIn("VISTA_CAMPANA", anterior)
         with tempfile.TemporaryDirectory() as td:
             e = EscenarioResolver(Path(td), self.TERRITORIOS)
@@ -106,7 +108,7 @@ class ReproduceElFalloReal(unittest.TestCase):
                     self.assertIn("No existe opción generation única", viejo.stderr, t)
                 self.assertEqual(nuevo_r.returncode, 0, f"{t} ({estado}): {nuevo_r.stdout[-1500:]}{nuevo_r.stderr[-2500:]}")
                 self.assertEqual(nuevo_r.salidas["territory_id"], t)
-                self.assertEqual(nuevo_r.salidas["params"], contrato_de(t))
+                self.assertEqual(nuevo_r.salidas["params"], "motor/" + contrato_de(t))  # T-754: ruta desde la raíz
                 self.assertEqual(nuevo_r.salidas["product"], "Distritos")
                 # …y de ahí a la puerta de T-698 (real), con la evidencia de «acreditar» de este run.
                 puerta = e.puerta(t, evidencias[t])
@@ -135,14 +137,14 @@ class LasCincuentaYDosProvincias(unittest.TestCase):
             for t, estado in territorios.items():
                 r = e.resolver(t, nuevo)
                 self.assertEqual(r.returncode, 0, f"{t} ({estado}): {r.stdout[-1000:]}{r.stderr[-2000:]}")
-                self.assertEqual((r.salidas["territory_id"], r.salidas["params"]), (t, contrato_de(t)), t)
+                self.assertEqual((r.salidas["territory_id"], r.salidas["params"]), (t, "motor/" + contrato_de(t)), t)  # T-754: ruta desde la raíz
 
 
 @unittest.skipUnless(HERRAMIENTAS, "git, bash y jq necesarios")
 class FueraDeCampanaNoCambia(unittest.TestCase):
     def test_sin_campana_el_paso_es_el_anterior(self):
         territorios = {"nac08": "al_dia", "nac41": "pendiente", "nac42": "sin_preparar", "nac43": "habilitado_anterior"}
-        anterior, nuevo = bloque(LEGACY), bloque(WF / "p20-distritos.yml")
+        anterior, nuevo = _t754.aplicar_texto(bloque(LEGACY)), bloque(WF / "p20-distritos.yml")  # T-754: el paso anterior, en el árbol con motor/
         with tempfile.TemporaryDirectory() as td:
             e = EscenarioResolver(Path(td), territorios)
             for t, estado in territorios.items():

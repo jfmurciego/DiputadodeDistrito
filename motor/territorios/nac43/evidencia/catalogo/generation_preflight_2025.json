@@ -4,15 +4,15 @@
   "territory_id": "nac43",
   "territory_name": "Congreso Tarragona",
   "edition": "2025",
-  "run_id": 46990000043,
+  "run_id": 47215912597,
   "source_commit": "35f67174826670b706a727fb02109651741db4c1",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000043,
-    "artifact_name": "ddd-source-package-nac43-2025-46990000043",
-    "artifact_sha256": "edce7735b47aaf107b29446b6cb07772f4d7b04b64441da3bb530a0ed879b1b4",
+    "run_id": 47215912597,
+    "artifact_name": "ddd-source-package-nac43-2025-47215912597",
+    "artifact_sha256": "81a5e3f37cb48a2c9a07cc5a2bd6b48b0d7f6455afccb360b8154f16bb9dcc81",
     "package_sha256": "5f329a150837faedecb8c60e6442f0415a93390ac8d2ac77f48d479f5997c82a",
     "compatibility_identity_sha256": "a72d2b3a0a28ade57a45f59afe60869441cb7ba23a3156114c7a08f42042721f",
     "territorial_identity_sha256": "9c388d02c0b2a8184dbae05c2d050a080efd6be7bad3874de742c6c99e66f325",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "e7cd4e59eba7ecec7f9dfc6c5e74e67f4fe4b6ae",
-  "artifact_name": "ddd-state-46990000043-M03U",
+  "artifact_name": "ddd-state-47215912597-M03U",
   "artifact_sha256": "fdc688473d0ebd85029ad60b55801e66d4f3b4287378d22e84db17bce920deca",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000043-M03",
+    "artifact_name": "ddd-state-47215912597-M03",
     "artifact_sha256": "b5c515baacd41de6f4e93db4a0c856a9bc60cc2ba2903af71b2860c3d46a9a75",
     "edges": 1532,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac43/.cache/ddd/preparacion/{run_name}/nac43_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000043",
+    "job_artifact_name": "ddd-internal-units-47215912597",
     "job_artifact_sha256": "faf2c0f7a0251b3a72a06f4deef4aec2d99b1089966820cfe55792136aa0205a",
     "resolved_output_geojson": "territorios/nac43/.cache/ddd/preparacion/nac43_2025/nac43_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

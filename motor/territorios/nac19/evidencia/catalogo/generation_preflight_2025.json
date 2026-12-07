@@ -4,15 +4,15 @@
   "territory_id": "nac19",
   "territory_name": "Congreso Guadalajara",
   "edition": "2025",
-  "run_id": 46990000019,
+  "run_id": 46998529785,
   "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000019,
-    "artifact_name": "ddd-source-package-nac19-2025-46990000019",
-    "artifact_sha256": "854c258a4993747796d5f57582f2dcd6e2bab61d6cf852b634619ae4fbb660ab",
+    "run_id": 46998529785,
+    "artifact_name": "ddd-source-package-nac19-2025-46998529785",
+    "artifact_sha256": "eff6e78a407f20049d48ecd736efd692b85c8d41297484288579d267eb805dd8",
     "package_sha256": "a2a3090e9c08469ab7157272d580dfd25fe0bd2748c790222b2d2cefe9dff267",
     "compatibility_identity_sha256": "32240ac4457804a07d95d4be03c1e4344da00a2997580e5a2a55a75203c902b3",
     "territorial_identity_sha256": "427b617f47981672e28e7e68d827cfdfbac279b51cbc1425e44f0321ebb6404b",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "b294e396885b2db0b4dda3fa388278eacee84b95",
-  "artifact_name": "ddd-state-46990000019-M03U",
+  "artifact_name": "ddd-state-46998529785-M03U",
   "artifact_sha256": "f69b80ee4bf924a74605b18b776a815a29fd04617afd2a5e5a09c25874940b39",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000019-M03",
+    "artifact_name": "ddd-state-46998529785-M03",
     "artifact_sha256": "ccae66b3834da04816a6e172f30c9ab09c9a40f1a9bd4682fd9440094d9c978e",
     "edges": 1110,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac19/.cache/ddd/preparacion/{run_name}/nac19_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000019",
+    "job_artifact_name": "ddd-internal-units-46998529785",
     "job_artifact_sha256": "70b5249ae022d3f2acf8715afce3e70891f67ecd6ddd29876702b9510e26ba7f",
     "resolved_output_geojson": "territorios/nac19/.cache/ddd/preparacion/nac19_2025/nac19_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

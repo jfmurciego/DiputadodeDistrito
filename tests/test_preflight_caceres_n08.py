@@ -13,9 +13,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-from herramientas.rutas_logicas import raiz_motor, ruta  # noqa: E402
-DOSSIER = ROOT / 'motor/docs/ESTUDIOS/N08_CACERES_20261012'
-SPEC = importlib.util.spec_from_file_location('caceres_preflight_tool', ROOT / 'motor/herramientas/preflight_caceres_n08.py')
+DOSSIER = ROOT / 'docs/ESTUDIOS/N08_CACERES_20261012'
+SPEC = importlib.util.spec_from_file_location('caceres_preflight_tool', ROOT / 'herramientas/preflight_caceres_n08.py')
 TOOL = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(TOOL)
 
@@ -74,7 +73,7 @@ class CaceresN08PreflightTests(unittest.TestCase):
         for role in ('geometry', 'population'):
             self.assertEqual(report['source_binding'][role]['edition'], 2025)
             self.assertEqual(report['source_binding'][role]['sha256'], contract['sources'][role]['sha256'])
-        artifact = ROOT / 'motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/10.json.gz'
+        artifact = ROOT / 'docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/10.json.gz'
         self.assertEqual(hashlib.sha256(artifact.read_bytes()).hexdigest(), report['topology_unit_sha256'])
 
     def test_pending_policies_never_open_technical_gate(self):
@@ -160,12 +159,12 @@ class CaceresN08PreflightTests(unittest.TestCase):
                 'legacy/modulo06/06_consolidar_distritos_v7.2.2.py',
         }
         for rel, record in manifest['files'].items():
-            data = ruta(raiz_motor(ROOT), original.get(rel, rel)).read_bytes()  # T-754: claves lógicas
+            data = (ROOT / original.get(rel, rel)).read_bytes()
             self.assertEqual((len(data), hashlib.sha256(data).hexdigest()), (record['bytes'], record['sha256']))
 
     def test_historical_product_transition_is_diagnostic_and_hash_bound(self):
-        transition = ROOT / 'motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/TRANSICION.json'
-        product = ROOT / 'motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
+        transition = ROOT / 'docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/TRANSICION.json'
+        product = ROOT / 'docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
         topology = json.loads((product / 'manifest.json').read_text())
         contrato_congelado()  # verifica el sha del fixture
         current_sha = CONTRATO_CONGELADO_SHA256
@@ -175,7 +174,7 @@ class CaceresN08PreflightTests(unittest.TestCase):
         self.assertFalse(evidence['generation_authorized'])
         self.assertEqual(evidence['current_contract_sha256'], current_sha)
 
-        altered = ROOT / 'motor/docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/TRANSICION.json'
+        altered = ROOT / 'docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013/TRANSICION.json'
         changed = json.loads(altered.read_text())
         changed['source_product']['product_manifest_sha256'] = '0' * 64
         # A modified transition is supplied from a temporary sibling tree so

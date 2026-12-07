@@ -1035,7 +1035,7 @@ def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROO
         w.writerow(["Periodo", "Secciones", "Total", "origen"])
         for s in sorted(pob):
             w.writerow([c["poblacion"]["anio_referencia"], s, pob[s]["poblacion"], pob[s]["origen"]])
-    rel = lambda q: q.relative_to(raiz_motor(root)).as_posix()  # noqa: E731
+    rel = lambda q: q.relative_to(raiz_motor(root) if q.is_relative_to(raiz_motor(root)) else root).as_posix()  # noqa: E731
     huellas = {"seccionado": geometria["normalizado_sha256"], "poblacion": sha256(pob_local), "tabla": c["poblacion"]["sha256"],
                "contrato_base": p["contrato_base"]["sha256"], "votos": p["votos"]["sha256"], "escanos": c["escanos"]["sha256"]}
     topologia = _topologia_declarada(root, c, eleccion, cpro, secc)

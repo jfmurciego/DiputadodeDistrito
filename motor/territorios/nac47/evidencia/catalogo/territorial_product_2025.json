@@ -4,11 +4,11 @@
   "territory_id": "nac47",
   "territory_name": "Congreso Valladolid",
   "edition": "2025",
-  "run_id": 46990000047,
-  "artifact_name": "ddd-state-46990000047-M06-campaign-46990000047-1--01--nac47",
+  "run_id": 47233763337,
+  "artifact_name": "ddd-state-47233763337-M06-campaign-47233763337-1--01--nac47",
   "artifact_sha256": "e81b6993af67c3433984c5e247f3439b39feb02985d9c7a9ee28d3845eb1ea3f",
   "source_commit": "46a44def40ea9a770885b334f1f10cff751fe213",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac47/evidencia/generaciones_m06/46990000047.json"
+  "producer_manifest_path": "territorios/nac47/evidencia/generaciones_m06/47233763337.json"
 }

@@ -4,15 +4,15 @@
   "territory_id": "nac52",
   "territory_name": "Congreso Melilla",
   "edition": "2025",
-  "run_id": 46990000052,
+  "run_id": 47096278205,
   "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000052,
-    "artifact_name": "ddd-source-package-nac52-2025-46990000052",
-    "artifact_sha256": "69df4bf6bfd3cbc284fb32c5c9045828aa78fc9c945f842016f1882452898d74",
+    "run_id": 47096278205,
+    "artifact_name": "ddd-source-package-nac52-2025-47096278205",
+    "artifact_sha256": "b62eaf9378bc91b15d50cdce192a9b5a92558d122a7cd8f5fffb63f91ca7ad6f",
     "package_sha256": "7a7ddae912792f37412948fe67fa19cff3e03c42fa3d95fee41a8a1f09cc6d0e",
     "compatibility_identity_sha256": "867bd611bdfb7b539c1cb9ef47f4ee6ab805a1921a00b02b57e1f014fa90f8aa",
     "territorial_identity_sha256": "27e727786bfa4f8b2d676cbc9cccc160c487be64bd664517e799c7d7f16c0e53",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "460e9050a9f9d9ffbe2076cf358ea18076a86e78",
-  "artifact_name": "ddd-state-46990000052-M03U",
+  "artifact_name": "ddd-state-47096278205-M03U",
   "artifact_sha256": "592a3d8fe05a1abfcb260484056f5e5bdf5856ac4410ea6e6edc755445701a71",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000052-M03",
+    "artifact_name": "ddd-state-47096278205-M03",
     "artifact_sha256": "5cdf1cb7c69237add8427f6bf9d1a43e091c899d3db86e1180e176d0a402e6d1",
     "edges": 105,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac52/.cache/ddd/preparacion/{run_name}/nac52_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000052",
+    "job_artifact_name": "ddd-internal-units-47096278205",
     "job_artifact_sha256": "8e4c5f5b900bced8c87790caca75097361c95b439f78a86e584cb8d745182f34",
     "resolved_output_geojson": "territorios/nac52/.cache/ddd/preparacion/nac52_2025/nac52_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

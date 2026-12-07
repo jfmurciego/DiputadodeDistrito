@@ -109,7 +109,7 @@ def current_electoral_product_fingerprint(
 
 
 def _catalog_state(root: Path, territory_id: str, edition: str) -> dict:
-    path = root / CATALOG
+    path = raiz_motor(root) / CATALOG.relative_to("motor")
     if not path.is_file():
         return {}
     try:
@@ -214,7 +214,7 @@ def _catalog_registration_matches(
     run_id: int,
     receipt: Path,
 ) -> bool:
-    catalog_path = root / CATALOG
+    catalog_path = raiz_motor(root) / CATALOG.relative_to("motor")
     if not catalog_path.is_file():
         return False
     try:
@@ -406,7 +406,7 @@ def persist_electoral_product(
         )
         validate_repository(root_dir=root)
 
-        _git(root, "add", CATALOG.as_posix(), receipt.relative_to(root).as_posix())
+        _git(root, "add", (raiz_motor(root) / CATALOG.relative_to("motor")).relative_to(root).as_posix(), receipt.relative_to(root).as_posix())
         if _git(root, "diff", "--cached", "--quiet", check=False).returncode != 0:
             # T-360: el catálogo de procedencia va en el MISMO commit que el registro.
             from herramientas.registrar_en_main import anadir_catalogo_procedencia

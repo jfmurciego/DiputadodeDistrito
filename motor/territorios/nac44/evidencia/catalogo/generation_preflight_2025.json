@@ -4,15 +4,15 @@
   "territory_id": "nac44",
   "territory_name": "Congreso Teruel",
   "edition": "2025",
-  "run_id": 46990000044,
+  "run_id": 47096278205,
   "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 46990000044,
-    "artifact_name": "ddd-source-package-nac44-2025-46990000044",
-    "artifact_sha256": "811e72312615d16baf14befc8997bcd7dc89dfa3b87574f6efe491d3795b374f",
+    "run_id": 47096278205,
+    "artifact_name": "ddd-source-package-nac44-2025-47096278205",
+    "artifact_sha256": "2d01ffaff0e32a02289aef8687ca783d7d4a1358901af51a91177511dfa51571",
     "package_sha256": "3e606f8081e099eed5876f73cde7365adafac370bd3887af74113ecfbb8dbca2",
     "compatibility_identity_sha256": "0162675b85027f46c071ba03eba6a50199ae39158bf232fdd915f4c6003be928",
     "territorial_identity_sha256": "65d5f8784887e0df02b6cf25d12280321b5a574a1a5d0384002c04f1fa862dc2",
@@ -24,7 +24,7 @@
     "route": "validated_pre_m04_topology"
   },
   "campaign_state_base": "8f25abf7014f2c88ba164443c685746cecbc324a",
-  "artifact_name": "ddd-state-46990000044-M03U",
+  "artifact_name": "ddd-state-47096278205-M03U",
   "artifact_sha256": "2191ce6db23076926026ab8f2c9a1f935535061c6b0b0cc22d359b3dc96e3f35",
   "implementation": {
     "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
@@ -43,7 +43,7 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-46990000044-M03",
+    "artifact_name": "ddd-state-47096278205-M03",
     "artifact_sha256": "d2e0386ba88b246f7561b39c7671c2c1d60936f2514eb38aaa127292fab23624",
     "edges": 715,
     "global_components": 1,
@@ -65,7 +65,7 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac44/.cache/ddd/preparacion/{run_name}/nac44_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-46990000044",
+    "job_artifact_name": "ddd-internal-units-47096278205",
     "job_artifact_sha256": "6c9208c0096bff0ef9ffd680dda9b53042c9b2769f1f17d73de008471df4fa18",
     "resolved_output_geojson": "territorios/nac44/.cache/ddd/preparacion/nac44_2025/nac44_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",

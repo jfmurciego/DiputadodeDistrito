@@ -225,7 +225,8 @@ class EscenarioLote(Escenario):
             self.subir_artefacto(nombre, ficheros, digest)
         co = self.checkout(f"pre_m04_evidence-{t}")
         temp = self.temp(f"p24-{t}")
-        job = dict(PARAMS=contrato_de(t), TERRITORY_ID=t, SOURCE_REF=self.source_ref, GITHUB_RUN_ID=RUN,
+        job = dict(PARAMS="motor/" + contrato_de(t), TERRITORY_ID=t,  # T-754: en P20, PARAMS es la ruta desde la raíz
+                   SOURCE_REF=self.source_ref, GITHUB_RUN_ID=RUN,
                    ARTIFACT_NAMESPACE=ns, SOURCE_EVIDENCE_RUN_ID="", SOURCE_EVIDENCE_ARTIFACT_NAME="",
                    SOURCE_EVIDENCE_ARTIFACT_SHA256="", SOURCE_EVIDENCE_PACKAGE_SHA256="", CAMPANA_TERRITORIO=t,
                    RUNNER_TEMP=str(temp))

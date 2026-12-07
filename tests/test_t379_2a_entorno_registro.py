@@ -91,6 +91,9 @@ class Huellas(Base):
             with self.subTest(workflow=n):
                 antes = cargar((FIX / f"{n}_{v}.yml").read_text(encoding="utf-8"))
                 texto = (WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8")  # T-596: retirado
+                if n == "auto-merge":  # T-754: la copia de legacy/ es de antes de la mudanza; la congelada está refijada con motor/
+                    from tests import _t754
+                    texto = _t754.a_motor_texto(texto, ".github/workflows/auto-merge.yml")
                 if n == "p30-resultados-electorales":  # T-460 (P30 1.0.5), posterior a la 2a: se deshace solo la tabla de bloques nacional
                     texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
                 if n == "p40-publicacion":  # T-709 (P40 1.12.0), posterior a T-695: respaldo de R2 de la descarga completa
