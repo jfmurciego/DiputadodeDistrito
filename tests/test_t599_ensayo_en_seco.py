@@ -124,5 +124,108 @@ class Evidencia(unittest.TestCase):
             self.assertIn("# VERSIÓN: 1.5.2", copia.read_text(encoding="utf-8"))
 
 
+class D(dict):
+    """Contexto de expresiones de Actions: atributo → valor; lo que falta es cadena vacía."""
+
+    def __getattr__(self, k):
+        v = self.get(k, "")
+        return D(v) if isinstance(v, dict) else v
+
+
+def evaluar(expr: str, **ctx):
+    """Evalúa una expresión `${{ ... }}` del subconjunto que usan los `if:` de P00 (==, !=, &&, ||, !, cancelled(), success(), always())."""
+    e = re.sub(r"^\$\{\{|\}\}$", "", expr.strip()).strip()
+    e = e.replace("&&", " and ").replace("||", " or ")
+    e = re.sub(r"!(?!=)", " not ", e)
+    base = {"env": D(), "inputs": D(), "github": D(), "needs": D(), "steps": D(), "cancelled": lambda: False, "success": lambda: True, "always": lambda: True}
+    base.update({k: D(v) for k, v in ctx.items()})
+    return eval(e, {"__builtins__": {}}, base)  # noqa: S307 (expresión del propio repositorio, probada con entradas literales)
+
+
+PASO_SUBIR = next(s for s in JOBS["historico_prueba"]["steps"] if "historico_epoca_r2.py subir" in s.get("run", ""))
+PASO_ISSUE = next(s for s in JOBS["comprobar"]["steps"] if s.get("id") == "issue")
+
+
+class EvaluacionReal(unittest.TestCase):
+    """Los `if:` y la expresión de MODO se EVALÚAN con entradas reales (no solo se buscan como texto)."""
+
+    def ctx(self, modo, evento="workflow_dispatch", epoca="true", eleccion="generales 2019-11"):
+        return dict(env={"EPOCA": epoca}, github={"event_name": evento}, inputs={"modo": modo, "eleccion": eleccion},
+                    steps={"semaforo": {"conclusion": "skipped"}})
+
+    def test_el_paso_de_subir_corre_en_el_lanzamiento_y_no_en_el_ensayo_en_seco_ni_en_la_prueba_de_humo(self):
+        f = lambda **k: evaluar(PASO_SUBIR["if"], **self.ctx(**k))
+        self.assertIs(f(modo="Comprobar y lanzar"), True)
+        self.assertIs(f(modo=SECO), False)
+        self.assertIs(f(modo="Comprobar y lanzar", evento="pull_request"), False)
+        self.assertIs(f(modo="Comprobar y lanzar", epoca=""), False)
+
+    def test_control_negativo_sin_la_clausula_el_ensayo_en_seco_SI_subiria(self):
+        mutada = PASO_SUBIR["if"].replace(" && inputs.modo != 'Ensayo en seco de la época'", "")
+        self.assertNotEqual(mutada, PASO_SUBIR["if"])
+        self.assertIs(evaluar(mutada, **self.ctx(modo=SECO)), True)  # el test detecta el defecto
+
+    def test_el_issue_no_se_abre_en_el_ensayo_en_seco_pero_si_en_el_lanzamiento_historico(self):
+        self.assertIs(evaluar(PASO_ISSUE["if"], **self.ctx(modo=SECO)), False)
+        self.assertIs(evaluar(PASO_ISSUE["if"], **self.ctx(modo="Comprobar y lanzar")), True)
+        mutada = PASO_ISSUE["if"].replace(" && inputs.modo != 'Ensayo en seco de la época'", "")
+        self.assertIs(evaluar(mutada, **self.ctx(modo=SECO)), True)
+
+    def test_lanzar_vale_false_en_el_ensayo_en_seco_y_todo_lo_que_cuenta_o_publica_se_salta(self):
+        semaforo = next(s for s in JOBS["comprobar"]["steps"] if s.get("id") == "semaforo")
+        modo = lambda m: evaluar(semaforo["env"]["MODO"], github={"event_name": "workflow_dispatch"}, inputs={"modo": m})
+        self.assertEqual(modo(SECO), "solo comprobar")
+        self.assertEqual(modo("Comprobar y lanzar"), "comprobar y lanzar")
+        # con `lanzar` vacío/false (semáforo saltado o «solo comprobar»), ni la cadena ni los cierres ni la recuperación corren
+        for lanzar in ("", "false"):
+            needs = {"comprobar": {"outputs": {"lanzar": lanzar, "publicar": "false"}}, "cierre_main": {"result": "skipped", "outputs": {"commit": ""}},
+                     "recuperacion": {"result": "skipped", "outputs": {"recover": ""}}}
+            ctx = dict(github={"event_name": "workflow_dispatch", "ref": "refs/heads/main"}, inputs={"inicio": "Regenerar desde la fuente acreditada", "modo": SECO},
+                       needs=needs)
+            for j in ("cadena", "recuperacion", "cierre_main", "cierre_rama", "publicar", "recuperar"):
+                self.assertIs(bool(evaluar(JOBS[j]["if"].replace("github.ref == 'refs/heads/main'", "github.ref == 'refs/heads/main'"), **ctx)), False, f"{j} con lanzar={lanzar!r}")
+        # control negativo: con lanzar=true la cadena sí correría (la evaluación distingue)
+        ctx = dict(github={"event_name": "workflow_dispatch", "ref": "refs/heads/main"}, inputs={"inicio": "Regenerar desde la fuente acreditada"},
+                   needs={"comprobar": {"outputs": {"lanzar": "true"}}})
+        self.assertIs(bool(evaluar(JOBS["cadena"]["if"], **ctx)), True)
+
+
+RESULTADO = next(s for s in JOBS["resultado"]["steps"] if s.get("name") == "Resultado de la campaña")["run"]
+
+
+class ResultadoNoDaFalsoVerde(unittest.TestCase):
+    """Se ejecuta con bash el bloque real de `resultado`: un verde con el ensayo en seco solo significa que el ensayo corrió."""
+
+    def correr(self, **env):
+        base = {"COMPROBAR": "success", "LANZAR": "false", "HISTORICO": "false", "MODO_BOTON": SECO, "H_PLAN": "skipped", "H_PRUEBA": "skipped",
+                "H_RESTO": "skipped", "H_RESTO2": "skipped", "PATH": "/usr/bin:/bin"}
+        base.update(env)
+        return subprocess.run(["bash", "-c", RESULTADO], cwd=ROOT, env=base, capture_output=True, text=True)
+
+    def test_sin_eleccion_historica_falla(self):
+        r = self.correr(HISTORICO="false")  # elección «legislatura vigente» con un id como nac22: nada habría corrido
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("El ensayo en seco de la época no corrió", r.stdout + r.stderr)
+        self.assertNotIn("pasó entero", r.stdout)
+
+    def test_con_historico_solo_es_verde_si_historico_prueba_termino_en_verde(self):
+        ok = self.correr(HISTORICO="true", H_PLAN="success", H_PRUEBA="success")
+        self.assertEqual(ok.returncode, 0, ok.stdout + ok.stderr)
+        self.assertIn("Ensayo en seco de la época terminado: pasó entero", ok.stdout)
+        for plan, prueba in (("success", "skipped"), ("success", "failure"), ("failure", "skipped"), ("skipped", "success")):
+            r = self.correr(HISTORICO="true", H_PLAN=plan, H_PRUEBA=prueba)
+            self.assertEqual(r.returncode, 1, f"plan={plan} prueba={prueba}: {r.stdout}{r.stderr}")
+            self.assertNotIn("pasó entero", r.stdout)
+
+    def test_la_frase_de_exito_solo_sale_en_ese_camino(self):
+        self.assertEqual(RESULTADO.count("pasó entero"), 1)
+        self.assertEqual(self.correr(HISTORICO="true", MODO_BOTON="Solo comprobar", H_PLAN="success").returncode, 0)
+        r = self.correr(HISTORICO="true", MODO_BOTON="Solo comprobar", H_PLAN="success")
+        self.assertNotIn("pasó entero", r.stdout)
+
+    def test_el_comprobar_previo_en_rojo_tambien_falla(self):
+        self.assertEqual(self.correr(COMPROBAR="failure", HISTORICO="true", H_PLAN="success", H_PRUEBA="success").returncode, 1)
+
+
 if __name__ == "__main__":
     unittest.main()
