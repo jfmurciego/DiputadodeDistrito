@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.983
+Versión: 1.0.984
 Fecha: 2026-12-07
-Alcance: T-750 — Mudanza de la raíz, fase 1 (D-293)
+Alcance: T-751 — README nuevo para el público y portada de la documentación
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_claude-mudanza-fase1.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:fb2bb4b31042e88eb84fa6a3325c6af7e972aab6
+Cambios/motivo: entrada docs/registro/2026-12-06_implementador-t751-readme.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3cec949a22bb0e19b60ff29417914401c1d61f8d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:fb2bb4b31042e88eb84fa6a3325c6af7e972aab6
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.984 · [2026-12-06 — T-751 — README nuevo para el público y portada de la documentación](registro/2026-12-06_implementador-t751-readme.md)
 - 1.0.983 · [2026-12-06 — T-750 — Mudanza de la raíz, fase 1 (D-293)](registro/2026-12-06_claude-mudanza-fase1.md)
 - 1.0.982 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.5: el control D-198 vuelca el diagnóstico de las tablas de población](registro/2026-12-07_t599-volcado-d198.md)
 - 1.0.981 · [2026-12-07 — T-750a — `pruebas_web_r2.py` acepta `web/visor/` y `visor/`](registro/2026-12-07_claude-t750a-pruebas-web-acepta-web-visor.md)
