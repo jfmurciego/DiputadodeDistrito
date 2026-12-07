@@ -11,8 +11,9 @@ para schemas); resultados a `datos/resultados`; documentacion_publica, propiedad
 CODE_OF_CONDUCT y CONTRIBUTING a `.github/`. Los workflows pasan `file: operacion/Dockerfile`/`-f operacion/Dockerfile`, el Dockerfile usa
 `/app/operacion/…` y dependabot (pip) apunta a `/operacion`. `tests/test_mudanza.py` falla si queda una ruta vieja.
 
-No se mueve (huellas M05/N08/motor2 y claves de R2; motivo por carpeta en `se_quedan` del mapa): modulos, ddd_core, ddd_motor2, ddd_ensemble (ni un byte;
-`gallery._VENDOR` sigue apuntando a `visor/v2` y los tests lo redirigen a `web/visor/v2`), paquetes, configuracion, datos/composicion y datos/movilidad,
+Huellas: ningún fichero que entre en las huellas M04, M05, motor2 o N08 cambia de contenido ni de ruta (el paquete `paquetes/deslinde/` queda exactamente como en `main`; los mensajes de error del motor citan aún `requirements-exacto.lock` hasta la fase 2). `herramientas/mudanza_base.json` fija el sha256 de cada uno desde el commit base (245 ficheros: `modulos`, `ddd_core`, `ddd_motor2`, `ddd_ensemble`, `paquetes/deslinde`, las entradas de configuración de las huellas, las herramientas de huella y el verificador N08, `docs/ESTUDIOS/N08_*`) y `tests/test_mudanza.py` falla si alguno cambia (control negativo incluido); `datos/composicion` y `datos/movilidad` no se reescriben. `@entorno` de la reanudación es el sha256 del CONTENIDO de `operacion/requirements.lock` (idéntico), no su ruta.
+
+No se mueve (huellas M05/N08/motor2 y claves de R2; motivo por carpeta en `se_quedan` del mapa): modulos, ddd_core, ddd_motor2, ddd_ensemble (ni un byte; `gallery._VENDOR` sigue apuntando a `visor/v2`, que por eso no se mueve), paquetes, configuracion, datos/composicion y datos/movilidad,
 `visor/v2/` (vendor, galería y datos que usan `ddd_ensemble/gallery.py` y P40; decisión del Planificador: se agrupa en `web/` en la fase 2), territorios, inputs, herramientas, tests, legacy, docs, orchestracion, fuentes y publicado (homónimos de claves R2). La raíz no llega aún a 7 carpetas:
 va a la fase 2 con el ejecutor único.
 

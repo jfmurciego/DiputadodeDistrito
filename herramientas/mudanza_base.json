@@ -1432,22 +1432,6 @@
    "origen": "orchestracion/mapa_almacenamiento.yaml",
    "sha256": "fde0dc584524b7afcd475db302017b9a613ec67fbc1c457c7967eecad9d8037d"
   },
-  "paquetes/deslinde/requirements-deslinde.lock": {
-   "origen": "paquetes/deslinde/requirements-deslinde.lock",
-   "sha256": "cdae01088ae0d30e1858bf74d2da455bfd7a133cdf9379f2ff72756904417709"
-  },
-  "paquetes/deslinde/src/deslinde/exacto.py": {
-   "origen": "paquetes/deslinde/src/deslinde/exacto.py",
-   "sha256": "675ce20c173b0348cf8dab454417d2cc6da0e5d55382266b40617034c1138b17"
-  },
-  "paquetes/deslinde/src/deslinde/formacion.py": {
-   "origen": "paquetes/deslinde/src/deslinde/formacion.py",
-   "sha256": "47f863d51be5c8d5454862d6dd308ff3e823a7dfd4104e3233044babf89b1ecb"
-  },
-  "paquetes/deslinde/src/deslinde/pulido.py": {
-   "origen": "paquetes/deslinde/src/deslinde/pulido.py",
-   "sha256": "8409ddaccb2f307381e1de98b1ddb9298d60b7f486f70a08651e81112b2842be"
-  },
   "pruebas/evals/oro/LIBRO_DE_COSTES.md": {
    "origen": "evals/oro/LIBRO_DE_COSTES.md",
    "sha256": "6a3235af21c7a94ae06ef88f989cf1681fe1e68521ddf5069bfd07829e118e95"
