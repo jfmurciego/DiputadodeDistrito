@@ -152,7 +152,7 @@ class IntegratedRunnerTests(unittest.TestCase):
             hard_constraint_violations(data, data.initial_assignment, contract),
         )
 
-    # foto: 2026-12-05 COMARCAS.csv es una fuente oficial con sha256 fijo en motor/inputs/MANIFEST.sha256, no cambia con un cierre
+    # foto: 2026-12-05 COMARCAS.csv es una fuente oficial con sha256 fijo en inputs/MANIFEST.sha256, no cambia con un cierre
     def test_aragon_config_and_comarca_source_are_pinned(self):
         source = ROOT / "motor/inputs/COMARCAS.csv"
         if source.is_file():
@@ -164,7 +164,7 @@ class IntegratedRunnerTests(unittest.TestCase):
             self.assertEqual(len({row["Comarca código"] for row in rows}), 33)
         else:
             manifest = (ROOT / "motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
-            self.assertIn(f"{EXPECTED_COMARCA_HASH}  motor/inputs/COMARCAS.csv", manifest)
+            self.assertIn(f"{EXPECTED_COMARCA_HASH}  inputs/COMARCAS.csv", manifest)
 
         # T-377 (D-141 d): motor/configuracion/ensemble/aut02.json se retiró a legacy/ con P28; queda la fuente comarcal.
         self.assertTrue(

@@ -9,7 +9,7 @@ ESTADO: candidato
 CAMBIOS: 1.1.0 (T-754, D-295, opción A del Planificador): `EXCLUIDOS_DESCUBRIMIENTO` (fichero → motivo) no entra en el
   descubrimiento directo: `tests/test_preflight_caceres_n08.py` (huella N08, idéntico a main) lee la disposición plana y lo
   ejecuta `tests/test_t754_caceres_montado.py` en un árbol plano montado. El descubrimiento va fichero a fichero (mismo
-  cargador, mismo orden); el resto, idéntico. 1.0.0: versión inicial.
+  cargador, mismo orden); sys.path lleva la raíz del repositorio (como en main) y motor/; el resto, idéntico. 1.0.0: versión inicial.
 MOTIVO: el job `pruebas` tardaba ~13-15 min porque la suite (2.168 tests, ~660 s) corría en un solo proceso.
 QUÉ HACE: descubre exactamente lo mismo que `python -m unittest discover -s tests -p 'test_*.py'` (mismo cargador,
   mismo directorio), toma cada fichero descubierto como unidad, lo pesa con `tests/tiempos_ci.json` (los que no
@@ -72,8 +72,9 @@ def _primer_id(suite) -> str | None:
 def unidades() -> dict[str, unittest.TestSuite]:
     """Un TestSuite por fichero descubierto, con nombre único (módulo del primer test)."""
     os.chdir(ROOT)
-    if str(ROOT / "motor") not in sys.path:
-        sys.path.insert(0, str(ROOT / "motor"))
+    for ruta in (str(ROOT), str(ROOT / "motor")):  # ROOT: `from tests import ...` (como en main); motor/: paquetes del motor
+        if ruta not in sys.path:
+            sys.path.insert(0, ruta)
     hijos = [h for f in ficheros_descubiertos() for h in unittest.defaultTestLoader.discover(start_dir="tests", pattern=f)]
     salida: dict[str, unittest.TestSuite] = {}
     for i, hijo in enumerate(hijos):
