@@ -3,18 +3,21 @@
 """Herramienta de mudanza del repositorio (T-750, D-293, fase 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Mudanza por mapa origen→destino
 FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y lo juzga la regla
-  normal (VERSIÓN + legacy: test_r015/t545), sin fallar `comprobar_lista`; esta solo falla si un fichero sigue registrado con su sha y no es reproducible, o si la lista y la base son
+CAMBIOS: 1.1.0 (T-750b): `solo_hijos` (carpetas homónimas de claves de R2: `fuentes/`, `publicado/` solo se reescriben si la ruta sigue con un hijo LOCAL), `lineas_sin_tocar`
+  (`prefijos_r2`, `s3://`), regla de RUTAS_ROBOT de P90, `generados`/`no_mecanicos`/`huellas` del mapa y `mudanza.py huellas`. Corrige el texto de 1.0.1: la guarda de un fichero listado que
+  cambia después SIN subir VERSIÓN no es de máquina (GovernanceHeaders solo mira unos ficheros fijos y t545 solo las citas a `legacy/`): la hace cumplir la revisión (`veredicto`).
+  1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y pasa a la regla
+  normal (VERSIÓN + legacy, que hace cumplir la revisión, no un test), sin fallar `comprobar_lista`; esta solo falla si un fichero sigue registrado con su sha y no es reproducible, o si la lista y la base son
   incoherentes. El control de huellas contra la base pasa a `mudanza.py huellas [--ref REF]` (compara el árbol con la rama destino; lo corren las PR de mudanza), porque el sha fijo
   bloquearía cualquier cambio legítimo posterior del motor (T-754, fase 2).
   1.0.0: fichero nuevo.
 MOTIVO: reorganizar la raíz en carpetas temáticas sin dejar rutas viejas y sin tocar lo que entra en las huellas
   M05/N08/motor2 ni las claves de R2 (`.claude/rules/huellas.md`).
-ANTERIOR: legacy/herramientas/mudanza_v1.0.0_20261206.py
+ANTERIOR: legacy/herramientas/mudanza_v1.0.1_20261207.py
 USO:
   python herramientas/mudanza.py seco [--informe FICHERO]   informe de lo que cambiaría; no escribe nada
   python herramientas/mudanza.py aplicar                     `git mv` + reescritura de referencias (un solo commit lo hace quien llama)
@@ -121,6 +124,7 @@ def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:
     return previo in raices  # una barra inicial (`"/visor/..."`) es URL absoluta del sitio, no ruta del repositorio
 
 
+_NO_V2 = r"""(?!\s*[/,]\s*["']v2["'])"""
 _RE_LITERAL_BARRA = re.compile(r"""(?<![\"'])(?<![\"']\s)(/\s*)(["'])(?P<n>{alt})\2(?!\s*[/,]\s*["']v2["'])""")
 _RE_LITERAL_PATH = re.compile(r"""\b(?P<f>Path|PurePath|joinpath|join|glob|rglob|exists|is_dir|is_file|mkdir|read_text)\(\s*(?:[^()\n]*?,\s*)?(["'])(?P<n>{alt})\2(?!\s*[/,]\s*["']v2["'])""")
 _RE_YAML_RUTA = re.compile(r"""(?m)^(?P<p>\s*(?:-\s+)?(?:working-directory|directory|context|file|path|cwd)\s*:\s*["']?)(?P<n>{alt})(?P<s>["']?\s*(?:#.*)?)$""")
@@ -138,7 +142,9 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
     cuenta: Counter = Counter()
     raices = mapa["raices_conocidas"]
     rx = _regex(orig)
-    alt = "|".join(re.escape(n) for n in sorted((n for n in orig if "." not in n), key=len, reverse=True))
+    solo = mapa.get("solo_hijos", {})
+    alt = "|".join(re.escape(n) for n in sorted((n for n in orig if "." not in n and n not in solo), key=len, reverse=True))
+    alt_hijos = {n: "|".join(re.escape(h) for h in hs) for n, hs in solo.items() if n in orig}
 
     def sub(m: re.Match) -> str:
         n = m.group("n")
@@ -147,11 +153,19 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             return m.group(0)  # nombre suelto de carpeta: prosa o identificador; solo los literales de código
         if not _predecesor_ok(texto, m.start("n"), raices):
             return m.group(0)
+        hijos = mapa.get("solo_hijos", {}).get(n)
+        if hijos is not None:  # carpeta homónima de una clave de R2 (`fuentes/`, `publicado/`): solo se reescribe si la ruta sigue con un hijo LOCAL
+            resto = texto[m.end("n") + 1:].replace("\\.", ".")  # también dentro de una regex (`catalogo_oficial\.yaml`)
+            if not con_barra or not any(resto.startswith(h) and not re.match(r"[\w-]", resto[len(h): len(h) + 1] or " ") for h in hijos):
+                return m.group(0)
         if con_barra and any(texto.startswith(q, m.start("n")) and not re.match(r"\w", texto[m.start("n") + len(q): m.start("n") + len(q) + 1] or " ")
                              for q in mapa.get("no_mover_prefijos", [])):
             return m.group(0)  # p. ej. `visor/v2`: se queda en la raíz hasta la fase 2
         ini_l = texto.rfind("\n", 0, m.start("n")) + 1
         fin_l = texto.find("\n", m.end("n"))
+        linea = texto[ini_l: fin_l if fin_l >= 0 else len(texto)]
+        if any(x in linea for x in mapa.get("lineas_sin_tocar", [])):
+            return m.group(0)  # prefijos y URLs de R2 (`prefijos_r2`, `s3://`): son claves, no rutas del repositorio
         if "mudanza:sitio" in texto[ini_l: fin_l if fin_l >= 0 else len(texto)]:
             return m.group(0)  # línea marcada: ruta del sitio publicado, no del repositorio
         cuenta[n] += 1
@@ -178,7 +192,15 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
 
         res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", alt), lit_barra, res)
         res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", alt), lit_path, res)
+        for nombre, hs in alt_hijos.items():  # `ROOT / "fuentes" / "catalogo_oficial.yaml"`: solo con un hijo local detrás
+            sig = r"""(?=\s*[/,]\s*["'](?:""" + hs + r""")["'/.])"""
+            res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_barra, res)
+            res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_path, res)
     if rel.startswith(".github/workflows/") or rel.startswith("tests/fixtures/"):
+        # RUTAS_ROBOT de P90: la carpeta local `publicado/` (no la clave de R2) pasa a `datos/publicado/`
+        res, k = re.subn(r"(\|)(?<!datos/)publicado/\.\+\\\.json", r"\1datos/publicado/.+\\.json", res)
+        if k:
+            cuenta["publicado (RUTAS_ROBOT)"] += k
         # `visor/v2/` se queda en la raíz y se publica: el filtro de productos públicos debe seguir viéndolo
         res, k = re.subn(r"(productos='\^\(web/visor/\|)(?!visor/v2/)", r"\1visor/v2/|", res)
         if k:
@@ -357,8 +379,8 @@ def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: di
 
 def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, mapa: dict | None = None) -> list[str]:
     """Fallos de la excepción de gobernanza R015: un fichero eximido debe ser EXACTAMENTE lo que la mudanza reproduce desde su versión base.
-    La excepción NO es un candado (T-750): un fichero cambiado (o borrado) después de la mudanza deja de estar exento y lo juzga la regla normal de
-    gobernanza; solo falla un fichero que sigue registrado con su sha256 y no es reproducible desde su versión base (con `.git` y el commit base), o
+    La excepción NO es un candado (T-750): un fichero cambiado (o borrado) después de la mudanza deja de estar exento y pasa a la regla normal de
+    gobernanza (VERSIÓN + legacy; la hace cumplir la revisión, ningún test lo comprueba fichero a fichero); solo falla un fichero que sigue registrado con su sha256 y no es reproducible desde su versión base (con `.git` y el commit base), o
     una lista incoherente con la base."""
     import hashlib
     mapa = mapa or cargar_mapa()

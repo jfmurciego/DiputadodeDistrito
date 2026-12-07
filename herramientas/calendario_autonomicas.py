@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ESTADO: candidato
-CAMBIOS 1.2.0 (T-676): Ceuta (aut18) y Melilla (aut19) entran con su elección vigente de 2023-05 (la Asamblea se elige el día de las locales: Estatutos, LO 1/1995 y LO 2/1995, arts. 7 y 8.3, texto del BOE en fuentes/estatutos_asambleas/); proveedor: Ministerio del Interior, fichero por mesa (fuentes/infoelectoral_asambleas_2023/). Sustituye a `SIN_PARLAMENTO`. Su `fuente_sha256` es la del texto del BOE ; la del ZIP de Interior.
+CAMBIOS 1.2.0 (T-676): Ceuta (aut18) y Melilla (aut19) entran con su elección vigente de 2023-05 (la Asamblea se elige el día de las locales: Estatutos, LO 1/1995 y LO 2/1995, arts. 7 y 8.3, texto del BOE en datos/fuentes/estatutos_asambleas/); proveedor: Ministerio del Interior, fichero por mesa (datos/fuentes/infoelectoral_asambleas_2023/). Sustituye a `SIN_PARLAMENTO`. Su `fuente_sha256` es la del texto del BOE ; la del ZIP de Interior.
 CAMBIOS 1.1.0 (T-449, decisión del propietario 24-11): `SUSTITUCIONES` fija, para una elección concreta, el proveedor y la URL de
   resultados cuando la que da el Observatorio ya no sirve: aut08 2023 (el xlsx de datosabiertos.castillalamancha.es da 301 a /system/404)
   → copia archivada en la Wayback del fichero oficial, declarada fuente NO oficial; su huella está en configuracion/espejos_fuentes_oficiales.json.
@@ -13,7 +13,7 @@ CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: orden del propietario (09-11): histórico autonómico desde 2011; cada comunidad tiene legislaturas de duración propia.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/herramientas/calendario_autonomicas_v1.1.0_20261124.py
-QUÉ HACE: lee dos instantáneas con sha256 del Observatorio Electoral de las Naciones (fuentes/observatorio_autonomicas/):
+QUÉ HACE: lee dos instantáneas con sha256 del Observatorio Electoral de las Naciones (datos/fuentes/observatorio_autonomicas/):
   index.json (calendario por comunidad, código INE 01-17, mes AAAAMM) e iturriak.html (proveedor, URL, granularidad,
   completitud y verificación oficial de cada elección). Escribe configuracion/calendario_autonomicas.csv.
   El día exacto NO sale de memoria: solo se rellena con configuracion/legislatura_vigente.yaml (elección vigente, con su
@@ -37,7 +37,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-FUENTE_DIR = "fuentes/observatorio_autonomicas"
+FUENTE_DIR = "datos/fuentes/observatorio_autonomicas"
 SALIDA = "configuracion/calendario_autonomicas.csv"
 URL_INDEX = "https://nazioenbehatokia.eus/data/autonomikoak/index.json"
 URL_ITURRIAK = "https://nazioenbehatokia.eus/iturriak.html"
@@ -55,8 +55,8 @@ COMUNIDADES = {
 # T-676: Asambleas de Ceuta y Melilla (elegidas con las locales). código → (territory_id, nombre, provincia, artículo del Estatuto en el BOE)
 ASAMBLEAS = {"18": ("aut18", "Ceuta", "BOE-A-1995-6358"), "19": ("aut19", "Melilla", "BOE-A-1995-6359")}
 ASAMBLEAS_ELECCION = "202305"
-ESTATUTOS_DIR = "fuentes/estatutos_asambleas"
-INTERIOR_DIR = "fuentes/infoelectoral_asambleas_2023"
+ESTATUTOS_DIR = "datos/fuentes/estatutos_asambleas"
+INTERIOR_DIR = "datos/fuentes/infoelectoral_asambleas_2023"
 URL_INTERIOR = "https://github.com/jfmurciego/DiputadodeDistrito/releases/tag/fuente-infoelectoral-municipales-202305"
 # (territorio, AAAAMM) → campos que sustituyen a los de la tabla de fuentes del Observatorio. Cada una con su decisión y su huella fuera.
 SUSTITUCIONES = {

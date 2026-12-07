@@ -27,7 +27,7 @@ from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id vie
 
 ROOT = Path(__file__).resolve().parents[1]
 CAL = "configuracion/calendario_autonomicas.csv"
-INDICE = "fuentes/observatorio_autonomicas/index.json"
+INDICE = "datos/fuentes/observatorio_autonomicas/index.json"
 DATOS = "datos/resultados/historico/autonomicas"
 TOPE = 0.005
 CAMPOS = ["comunidad", "eleccion", "fecha_mes", "granularidad_calendario", "seccion_en_observatorio", "composicion_m06",

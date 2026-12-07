@@ -28,7 +28,7 @@ SHA_TABLA = "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee"  
 # Rutas donde un id viejo es histórico o trazabilidad (se leen vía ddd_core.territorio_ids.resolver_id).
 EXENTOS = (
     "legacy/", "docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos/abiertos/",
-    "datos/resultados/", "publicado/", "pruebas/evals/", "diagnostico/", "fuentes/observatorio_autonomicas/",
+    "datos/resultados/", "publicado/", "pruebas/evals/", "diagnostico/", "datos/fuentes/observatorio_autonomicas/",
     "web/dashboard/", "operacion/infraestructura/ordenes-manuales/",  # generado (estado operativo) e histórico (órdenes manuales)
     "configuracion/notacion_territorial.csv", "configuracion/equivalencias_territorios.csv",
     "configuracion/equivalencia_secciones_congreso_2023.json",  # derivado de datos/ (equivalencia_congreso_2023.py)

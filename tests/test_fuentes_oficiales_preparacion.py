@@ -33,7 +33,7 @@ from herramientas.evaluar_preparacion_territorial import evaluate, readable_repo
 from ddd_core.territorio_ids import ruta_existente  # noqa: E402  (T-220)
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = yaml.safe_load((ROOT / "fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))
+CATALOG = yaml.safe_load((ROOT / "datos/fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))
 
 SYNTHETIC_EXPECTED_SECTIONS = {
     "aut02": 1463,

@@ -9,7 +9,7 @@ ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: aut14 no tenía votos por partido de su elección vigente (ficha T-421). El CREM (econet.carm.es, PU2077) publica
   «Principales resultados según distrito y sección» de mayo de 2023 (excel/sec54.xls, Abanilla a Mazarrón, y sec55.xls,
   Molina a Yecla): son datos por sección, no municipales, así que no hay que repartir nada.
-QUÉ HACE: lee los dos .xls (o su volcado CSV fiel, `fuentes/crem_murcia_2023/sec5X.csv`, que no necesita xlrd: la CI no lo instala; `xls_a_csv`
+QUÉ HACE: lee los dos .xls (o su volcado CSV fiel, `datos/fuentes/crem_murcia_2023/sec5X.csv`, que no necesita xlrd: la CI no lo instala; `xls_a_csv`
   lo genera), verifica su sha256, y escribe `secciones.csv` (section_id, party, votes; section_id = CUSEC de
   10 cifras: 30 + municipio INE + distrito + sección) y `MANIFEST.json` (huellas, cuadre contra la fila «Región de Murcia»).
   Solo las candidaturas de la tabla (PP, PSOE, VOX, Podemos+IU-Verdes+AV, MC Regional, Cs, Más Región-Verdes Equo);

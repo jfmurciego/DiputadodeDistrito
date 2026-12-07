@@ -30,13 +30,13 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-VOLCADO = "fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv"
+VOLCADO = "datos/fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv"
 VOLCADO_SHA256 = "6d44efc55d936c02e2d95379ce54516a3a844e28cf45c837ba149daebaa11967"  # hoja-1.csv del run 45283716584
 XLSX = {"url": "https://web.archive.org/web/20261023040608id_/https://datosabiertos.castillalamancha.es/sites/"
                "datosabiertos.castillalamancha.es/files/Resultados_CLM_2023.xlsx",
         "sha256": "7591997d17c65586bd5d8ac68776e9946e233997f86cbe1c22e08018c16347ca", "bytes": 322602,
         "tipo": "copia_archivada", "oficial": False, "captura": "20261023040608", "run_medida": "45283716584"}
-OBSERVATORIO = "fuentes/observatorio_autonomicas/hauteskundea_08-202305.json"
+OBSERVATORIO = "datos/fuentes/observatorio_autonomicas/hauteskundea_08-202305.json"
 OBSERVATORIO_SHA256 = "0443c79e983f2f8cacd0d992899ff47ecfad0a7317503fc94efe85bb10a63e95"
 OBSERVATORIO_URL = "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/08-202305.json"
 PROVINCIAS = ("02", "13", "16", "19", "45")  # Albacete, Ciudad Real, Cuenca, Guadalajara, Toledo

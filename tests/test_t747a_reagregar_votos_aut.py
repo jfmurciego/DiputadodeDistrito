@@ -32,8 +32,8 @@ class Base(unittest.TestCase):
         self.raiz = Path(self.tmp.name) / "raiz"
         (self.raiz / "configuracion").mkdir(parents=True)
         (self.raiz / "configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
-        (self.raiz / "fuentes/observatorio_autonomicas").mkdir(parents=True)
-        (self.raiz / "fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"02-202602": 2024, "07-202603": 2024, "09-202404": 2024}}), encoding="utf-8")
+        (self.raiz / "datos/fuentes/observatorio_autonomicas").mkdir(parents=True)
+        (self.raiz / "datos/fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"02-202602": 2024, "07-202603": 2024, "09-202404": 2024}}), encoding="utf-8")
         # copia FIJADA del Observatorio (D-198): bytes literales; el MANIFEST vigente lista su sha256 y R2 (simulado) los tiene
         self.obs = {"hauteskundea/02-202602.json": b"fijado-h", "sekzioa/02-202602/22.json": b"fijado-s22", "hauteskundea/07-202603.json": b"fijado-h7", "sekzioa/07-202603/05.json": b"fijado-s05"}
         sha = lambda b: hashlib.sha256(b).hexdigest()  # noqa: E731
@@ -296,7 +296,7 @@ class Regenerar(Base):
         d.mkdir(parents=True)
         (d / "MANIFEST.json").write_text(json.dumps({"procedencia": "oficial"}), encoding="utf-8")
         (self.raiz / "configuracion/calendario_autonomicas.csv").write_text(CAL + "aut12,12,2024-02,si,si\n", encoding="utf-8")
-        (self.raiz / "fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"12-202402": 2024}}), encoding="utf-8")
+        (self.raiz / "datos/fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"12-202402": 2024}}), encoding="utf-8")
 
         def correr(cmd):
             self.ordenes.append(cmd)

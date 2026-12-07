@@ -79,7 +79,7 @@ class SourceTestPackageTests(unittest.TestCase):
 
     def test_current_ine_sectioning_uses_accredited_identity_not_runner_clock(self):
         source = yaml.safe_load(
-            (ROOT / "fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8")
+            (ROOT / "datos/fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8")
         )["sources"]["secciones_censales"]
         declaration = build_declaration(
             "Andalucía",
@@ -124,7 +124,7 @@ class SourceTestPackageTests(unittest.TestCase):
 
     def test_current_ine_sectioning_fails_closed_when_evidence_does_not_bind_collection_to_year(self):
         source = yaml.safe_load(
-            (ROOT / "fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8")
+            (ROOT / "datos/fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8")
         )["sources"]["secciones_censales"]
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -166,7 +166,7 @@ class SourceTestPackageTests(unittest.TestCase):
 
     def test_ogc_remote_filter_is_only_province_and_sections_are_filtered_locally(self):
         d = build_declaration("La Rioja", 2025, source_year=2025)
-        source = yaml.safe_load((ROOT / "fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))["sources"]["secciones_censales"]
+        source = yaml.safe_load((ROOT / "datos/fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))["sources"]["secciones_censales"]
         urls = _source_urls(source, 2025, d["territory"]["territorial_codes"])
         self.assertEqual(len(urls), 1)
         self.assertIn("CPRO%3D%2726%27", urls[0])
@@ -186,7 +186,7 @@ class SourceTestPackageTests(unittest.TestCase):
 
     def test_ogc_probe_limits_each_province(self):
         d = build_declaration("Canarias", 2025, source_year=2025)
-        source = yaml.safe_load((ROOT / "fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))["sources"]["secciones_censales"]
+        source = yaml.safe_load((ROOT / "datos/fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8"))["sources"]["secciones_censales"]
         payload35 = json.dumps({"features": [{"properties": {"CPRO": "35", "CUSEC": "3500101001"}}]}).encode()
         payload38 = json.dumps({"features": [{"properties": {"CPRO": "38", "CUSEC": "3800101001"}}]}).encode()
         responses = [FakeResponse(payload35), FakeResponse(payload38)]

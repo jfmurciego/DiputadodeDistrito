@@ -133,7 +133,7 @@ def clases_fuera(c: dict) -> dict:
 
 
 CITA_EXCLUSION = "no constarán datos procedentes del C.E.R.A. ni de mesas de municipios de menos de 250 habitantes"  # FICHEROS.doc de Interior
-FICHEROS_DOC = "fuentes/infoelectoral_asambleas_2023/FICHEROS.doc"
+FICHEROS_DOC = "datos/fuentes/infoelectoral_asambleas_2023/FICHEROS.doc"
 
 
 def _fichero_con_sha(raiz: Path, ruta: str, sha: str) -> bytes | None:
@@ -158,7 +158,7 @@ def total_oficial_verificado(m: dict, raiz: Path) -> int | None:
     rec = ((m.get("fuentes") or {}).get("fuente") or {}).get("recortes") or {}
     for nombre, sha in rec.items():
         if nombre.startswith("08"):
-            return total if _fichero_con_sha(raiz, f"fuentes/infoelectoral_asambleas_2023/{nombre}", sha) is not None else None
+            return total if _fichero_con_sha(raiz, f"datos/fuentes/infoelectoral_asambleas_2023/{nombre}", sha) is not None else None
     return None
 
 

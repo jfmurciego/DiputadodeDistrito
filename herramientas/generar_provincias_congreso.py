@@ -232,7 +232,7 @@ def sort_by_province_code(root: Path) -> None:
     labels = {f"{p['label']}\n": p["code"] for p in rows}
     _sort_lines(root / "configuracion/catalogo_territorios_espana_2025.yaml",
                 lambda l: l.startswith("  - {territory_id: nac"), ids)
-    _sort_lines(root / "fuentes/territorios_espana.yaml", lambda l: l.startswith("  - {id: nac"), ids)
+    _sort_lines(root / "datos/fuentes/territorios_espana.yaml", lambda l: l.startswith("  - {id: nac"), ids)
     _sort_lines(root / "configuracion/registro_electoral.yaml", lambda l: l.startswith("  nac"), ids)
     _sort_blocks(root / "configuracion/preparacion_legislatura_vigente.yaml", "  - territory_id: nac", ids)
     _sort_blocks(root / "configuracion/catalogo_preparacion.yaml", "- territory_id: nac", ids)
@@ -364,7 +364,7 @@ def generate(root: Path, zip_path: Path) -> list[str]:
         _append(root / "configuracion/registro_electoral.yaml",
                 f"  {tid}: {{pilot_code: {p['pilot_code']}, name: {label}, election_id: {election_id}, "
                 f"election_date: '{ELECTION_DATE}', title: Congreso de los Diputados 2023 — {p['name']}}}")
-        _append(root / "fuentes/territorios_espana.yaml", f"  - {{id: {tid}, name: {label}, province_codes: ['{code}']}}")
+        _append(root / "datos/fuentes/territorios_espana.yaml", f"  - {{id: {tid}, name: {label}, province_codes: ['{code}']}}")
         _append(root / "configuracion/catalogo_preparacion.yaml", f"""- territory_id: {tid}
   name: {label}
   editions:

@@ -36,7 +36,7 @@ from herramientas import adaptador_minsait_csv as minsait  # noqa: E402
 from herramientas import construir_snapshot_eleccionesdb as constructor  # noqa: E402
 from herramientas import fuente_infoelectoral_mesas as fuente  # noqa: E402
 
-ORIGEN = ROOT / "fuentes" / "infoelectoral_asambleas_2023"
+ORIGEN = ROOT / "datos/fuentes" / "infoelectoral_asambleas_2023"
 ELECCIONES = {"aut18": ("ceuta_asamblea_local_2023", "18", "51"), "aut19": ("melilla_asamblea_local_2023", "19", "52")}
 # Literales del recorte oficial (fichero 07/08 de totales de comunidad y 09 de mesas; sha256 en ORIGEN.json), leídos aparte con el lector de abajo.
 TOTALES = {
@@ -182,8 +182,8 @@ class CeraDerivadoD274(unittest.TestCase):
         (tmp / "configuracion/registro_electoral.yaml").write_text(
             "territories:\n  aut18: {election_id: ceuta_asamblea_local_2023}\n", encoding="utf-8")
         if doc:
-            (tmp / "fuentes/infoelectoral_asambleas_2023").mkdir(parents=True)
-            shutil.copy(ORIGEN / "FICHEROS.doc", tmp / "fuentes/infoelectoral_asambleas_2023/FICHEROS.doc")
+            (tmp / "datos/fuentes/infoelectoral_asambleas_2023").mkdir(parents=True)
+            shutil.copy(ORIGEN / "FICHEROS.doc", tmp / "datos/fuentes/infoelectoral_asambleas_2023/FICHEROS.doc")
         return tmp
 
     def _resolver(self, raiz: Path):

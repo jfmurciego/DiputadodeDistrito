@@ -12,7 +12,7 @@ ANTERIOR: legacy/herramientas/licencias_fuentes_v1.0.0_20261201.py
 QUÉ HACE: asigna a cada entrada de `fuentes` el campo `licencia` = {estado, texto, fuente} (acreditada) o
   {estado: «sin acreditar», motivo}. Reglas por origen_url:
   - Ministerio del Interior (Infoelectoral): `license` de configuracion/contratos_infoelectoral.yaml.
-  - INE, cartografía de secciones (`seccionado_<año>.zip`): tabla de licencias de fuentes/observatorio_autonomicas/iturriak.html.
+  - INE, cartografía de secciones (`seccionado_<año>.zip`): tabla de licencias de datos/fuentes/observatorio_autonomicas/iturriak.html.
   - Xunta de Galicia (abertos.xunta.gal): fila «Comunidades autónomas» de esa misma tabla.
   - Todo lo demás (625 piezas del Observatorio, tablas estadísticas del INE): sin acreditar.
   No consulta la red: acredita lo que consta en el repositorio, no lo que diga hoy el proveedor (eso lo cubre el inventario).
@@ -29,7 +29,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 INDICE = "orchestracion/fuentes_r2.json"
-TABLA = "fuentes/observatorio_autonomicas/iturriak.html"
+TABLA = "datos/fuentes/observatorio_autonomicas/iturriak.html"
 CONTRATOS = "configuracion/contratos_infoelectoral.yaml"
 SIN_ACREDITAR = "sin acreditar"
 ACREDITADA = "acreditada"

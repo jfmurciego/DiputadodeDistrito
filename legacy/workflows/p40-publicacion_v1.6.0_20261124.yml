@@ -261,10 +261,10 @@ jobs:
           node --check web/visor/escenarios.js
           node --check web/visor/nacional/nacional.js
           node --check visor/v2/v2.js
-          test -f publicado/dashboard/index.html
-          test -f publicado/dashboard/app.js
-          test -f publicado/dashboard/styles.css
-          test -f publicado/dashboard/status.json
+          test -f datos/publicado/dashboard/index.html
+          test -f datos/publicado/dashboard/app.js
+          test -f datos/publicado/dashboard/styles.css
+          test -f datos/publicado/dashboard/status.json
           test -f web/dashboard/hemiciclo.html
           test -f datos/abiertos/INDEX.json
           python -c "import json,sys; json.load(open('web/dashboard/hemiciclo.json',encoding='utf-8'))"
@@ -515,7 +515,7 @@ jobs:
           set -euo pipefail
           rm -rf /tmp/site-candidate && mkdir -p /tmp/site-candidate/dashboard /tmp/site-candidate/nacional /tmp/site-candidate/docs /tmp/site-candidate/v2 /tmp/site-candidate/v3
           cp web/visor/index.html web/visor/app.js web/visor/escenarios.js web/visor/styles.css /tmp/site-candidate/
-          cp -R publicado/dashboard/. /tmp/site-candidate/dashboard/
+          cp -R datos/publicado/dashboard/. /tmp/site-candidate/dashboard/
           cp web/dashboard/hemiciclo.html web/dashboard/hemiciclo.json /tmp/site-candidate/dashboard/
           cp web/dashboard/metricas.html web/dashboard/metricas_proceso.json /tmp/site-candidate/dashboard/
           grep -q 'href="hemiciclo.html"' /tmp/site-candidate/dashboard/index.html || { echo "::error::El dashboard no enlaza el hemiciclo."; exit 1; }

@@ -2,15 +2,17 @@
 """Mudanza del repositorio (T-750, D-293): no queda ninguna ruta vieja y la herramienta es idempotente.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
 NOMBRE DE VERSIÓN: Prueba de la mudanza
 FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 1.0.1: la excepción R015 no es un candado (un fichero de la lista cambiado después deja de estar exento y lo juzga la regla normal) y el control de huellas contra
+CAMBIOS: 1.0.2 (T-750b): test ligero de huellas contra la rama destino (solo con `.git`, `origin/main` y un diff que toque el mapa o la base) y texto de la excepción sin prometer una
+  guarda de máquina que no existe.
+  1.0.1: la excepción R015 no es un candado (un fichero de la lista cambiado después deja de estar exento y lo juzga la regla normal) y el control de huellas contra
   un sha fijo pasa a `mudanza.py huellas --ref` (el test conserva su control negativo).
   1.0.0: fichero nuevo.
 MOTIVO: la mudanza de la raíz (herramientas/mudanza.py) debe fallar si algún fichero conserva una ruta vieja.
-ANTERIOR: legacy/tests/test_mudanza_v1.0.0_20261206.py
+ANTERIOR: legacy/tests/test_mudanza_v1.0.1_20261207.py
 """
 import importlib.util
 import json
@@ -67,7 +69,7 @@ class Mudanza(unittest.TestCase):
     def test_la_excepcion_de_gobernanza_solo_cubre_lo_mecanico(self):
         """R015 acotada (T-750): un fichero que sigue registrado con su sha256 es EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (con `.git`
         y el commit base se recalcula) y ninguno es un cambio no mecánico declarado. La excepción NO es un candado: un fichero cambiado o borrado después
-        deja de estar exento y lo juzga la regla normal (VERSIÓN + `legacy/`, test_r015 y t545). Los de `no_mecanicos` siguen esa regla normal."""
+        deja de estar exento y pasa a la regla normal (VERSIÓN + `legacy/`), que hace cumplir la revisión: ningún test la comprueba fichero a fichero. Los de `no_mecanicos` siguen esa regla normal."""
         mapa = mudanza.cargar_mapa()
         self.assertEqual(mudanza.comprobar_lista(), [])
         lista = (RAIZ / "herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
@@ -145,6 +147,21 @@ class Mudanza(unittest.TestCase):
         # El sha fijo NO se exige sobre el árbol vivo (bloquearía todo cambio legítimo posterior del motor, T-754/fase 2): la PR de mudanza ejecuta
         # `python herramientas/mudanza.py huellas --ref origin/main`, que compara el árbol con la rama destino.
 
+    def test_las_huellas_contra_la_rama_destino_si_la_pr_toca_el_mapa_o_la_base(self):
+        """Guarda automática para la mudanza (fase 1b, fase 2): si hay `.git`, existe `origin/main` y el diff de la PR toca el mapa o la base, ningún fichero
+        de huella cambia respecto a `origin/main` (con T-754 los patrones del mapa se adaptan a nombre lógico)."""
+        import shutil
+        import subprocess
+        if not (RAIZ / ".git").exists() or not shutil.which("git"):
+            return
+        ok = subprocess.run(["git", "rev-parse", "--verify", "-q", "origin/main"], cwd=RAIZ, capture_output=True)
+        if ok.returncode != 0:
+            return
+        diff = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD"], cwd=RAIZ, capture_output=True, text=True).stdout.split()
+        if not {"herramientas/mudanza_mapa.json", "herramientas/mudanza_base.json"} & set(diff):
+            return
+        self.assertEqual(mudanza.huellas_distintas("origin/main"), [])
+
     def test_control_negativo_de_las_huellas(self):
         import hashlib
         import tempfile
@@ -166,6 +183,21 @@ class Mudanza(unittest.TestCase):
         regex = re.search(r"productos='([^']+)'", p90).group(1)
         for ruta in ("visor/v2/index.html", "web/visor" + "/v4/app.js", "datos/resultados/finales/x.json"):
             self.assertRegex(ruta, regex)
+
+    def test_reescritura_de_carpetas_homonimas_de_r2_tambien_dentro_de_una_regex(self):
+        mapa = mudanza.cargar_mapa()
+        orig = {"fuentes": "datos/fuentes", "publicado": "datos/publicado"}
+        casos = {
+            "grep -E '^(fuentes/catalogo_oficial\\.yaml|x)'": "grep -E '^(datos/fuentes/catalogo_oficial\\.yaml|x)'",
+            "cp fuentes/catalogo_oficial.yaml /tmp/x": "cp datos/fuentes/catalogo_oficial.yaml /tmp/x",
+            "s3://b/fuentes/ine/2023/x.zip": "s3://b/fuentes/ine/2023/x.zip",  # clave de R2
+            "claves: fuentes/por-territorio/nacionales/x": "claves: fuentes/por-territorio/nacionales/x",
+            "prefijos_r2: [\"fuentes/observatorio_autonomicas/\"]": "prefijos_r2: [\"fuentes/observatorio_autonomicas/\"]",
+            "interno/estados/x/publicado/minimo-m06.zip": "interno/estados/x/publicado/minimo-m06.zip",
+            "cp -R publicado/dashboard/. /tmp/s/": "cp -R datos/publicado/dashboard/. /tmp/s/",
+        }
+        for entrada, esperado in casos.items():
+            self.assertEqual(mudanza.reescribir(entrada, "x.yml", mapa, orig)[0], esperado)
 
     def test_se_quedan_documentados(self):
         mapa = mudanza.cargar_mapa()

@@ -2062,7 +2062,7 @@ def acquire(*, catalog: dict, declaration: dict, evidence_dir: Path, environment
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--catalog", type=Path, default=Path("fuentes/catalogo_oficial.yaml"))
+    parser.add_argument("--catalog", type=Path, default=Path("datos/fuentes/catalogo_oficial.yaml"))
     parser.add_argument("--territory", type=Path, required=True)
     parser.add_argument("--evidence-dir", type=Path, required=True)
     parser.add_argument("--environment", choices=["development", "test", "production"], required=True)

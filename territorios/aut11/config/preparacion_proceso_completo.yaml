@@ -18,7 +18,7 @@ execution_forbidden_in_this_package: false
 business_steps:
   official_sources:
     ready: true
-    evidence: [territorios/aut11/config/fuentes_oficiales.yaml, fuentes/catalogo_oficial.yaml]
+    evidence: [territorios/aut11/config/fuentes_oficiales.yaml, datos/fuentes/catalogo_oficial.yaml]
     remaining_blocker: null
   territorial_base_and_population:
     ready: true

@@ -936,7 +936,7 @@ class P00NuevaTests(unittest.TestCase):
         self.assertIn("cierre_main", jobs["publicar"]["needs"])
         generator = (ROOT / "herramientas" / "generar_estado_operativo.py").read_text(encoding="utf-8")
         self.assertIn("orchestracion/estado_operativo.json", generator)
-        self.assertIn("publicado/dashboard/status.json", generator)
+        self.assertIn("datos/publicado/dashboard/status.json", generator)
         self.assertIn("README.md", generator)
 
     def test_manifest_is_uploaded_and_durable_on_main(self):

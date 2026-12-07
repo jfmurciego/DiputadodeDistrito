@@ -25,7 +25,7 @@ MOTIVO: la procedencia estaba repartida en cinco registros; este índice la junt
   a sus escritores.
 ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
 QUÉ HACE: lee (solo lectura) orchestracion/publicaciones_visor.json, orchestracion/archivo_r2.json,
-  datos/abiertos/INDEX.json, orchestracion/productos_publicos.json, fuentes/catalogo_oficial.yaml,
+  datos/abiertos/INDEX.json, orchestracion/productos_publicos.json, datos/fuentes/catalogo_oficial.yaml,
   configuracion/catalogo_preparacion.yaml, configuracion/publicaciones.yaml (DOI) y los MANIFEST de datos/composicion y
   datos/resultados, y escribe orchestracion/catalogo_procedencia.json: por territorio, la fuente (paquete territorial y
   recibo electoral) y cada producto (M06, M08, estático, ensemble, composición, resultados, datos abiertos) con sha256,
@@ -58,7 +58,7 @@ ENTRADAS = {
     "r2": "orchestracion/archivo_r2.json",
     "datos_abiertos": "datos/abiertos/INDEX.json",
     "productos_publicos": "orchestracion/productos_publicos.json",
-    "fuentes_oficiales": "fuentes/catalogo_oficial.yaml",
+    "fuentes_oficiales": "datos/fuentes/catalogo_oficial.yaml",
     "preparacion": "configuracion/catalogo_preparacion.yaml",
     "publicaciones": "configuracion/publicaciones.yaml",
     "composicion": "datos/composicion/MANIFEST.json",

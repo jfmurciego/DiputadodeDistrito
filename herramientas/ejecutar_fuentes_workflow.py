@@ -258,7 +258,7 @@ def main() -> int:
         if args.acquisition_evidence.exists():
             shutil.rmtree(args.acquisition_evidence)
         args.acquisition_evidence.mkdir(parents=True, exist_ok=True)
-        catalog = load_yaml(args.root_dir / "fuentes/catalogo_oficial.yaml")
+        catalog = load_yaml(args.root_dir / "datos/fuentes/catalogo_oficial.yaml")
         declaration = load_yaml(args.declaration)
         _, inventory, _, acquisition = acquire(
             catalog=catalog,

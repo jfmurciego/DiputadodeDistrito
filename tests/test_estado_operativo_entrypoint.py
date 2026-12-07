@@ -34,7 +34,7 @@ class SharedOperationalStateEntrypointTests(unittest.TestCase):
             (fixture / "territorios").symlink_to(ROOT / "territorios", target_is_directory=True)
             shutil.copy2(ROOT / "README.md", fixture / "README.md")
             (fixture / "orchestracion").mkdir()
-            (fixture / "publicado" / "dashboard").mkdir(parents=True)
+            (fixture / "datos/publicado" / "dashboard").mkdir(parents=True)
 
             fake_bin = tmp / "bin"
             fake_bin.mkdir()
@@ -76,7 +76,7 @@ class SharedOperationalStateEntrypointTests(unittest.TestCase):
             self.assertEqual(result.stdout.strip(), "workflow-fixture-head")
             self.assertNotIn("ModuleNotFoundError", result.stderr)
             self.assertTrue((fixture / "orchestracion" / "estado_operativo.json").is_file())
-            self.assertTrue((fixture / "publicado" / "dashboard" / "status.json").is_file())
+            self.assertTrue((fixture / "datos/publicado" / "dashboard" / "status.json").is_file())
 
 
 if __name__ == "__main__":

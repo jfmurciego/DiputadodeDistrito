@@ -219,7 +219,7 @@ class ClasificacionRobot(unittest.TestCase):
         self.assertEqual(r["robot"], "false")
 
     def test_ficheros_de_codigo_dentro_de_rutas_de_datos_son_suite_completa(self):
-        for f in ("datos/x.py", "orchestracion/a.js", "orchestracion/campanas/c.yaml", "publicado/dashboard/index.html",
+        for f in ("datos/x.py", "orchestracion/a.js", "orchestracion/campanas/c.yaml", "datos/publicado/dashboard/index.html",
                   "legacy/docs/a.py", "docs/registro/x.sh", "configuracion/catalogo_preparacion.yaml", "territorios/x/evidencia/run.py"):
             with self.subTest(fichero=f):
                 self.assertEqual(self.clasificar("push", "ddd-registro[bot]", [f])["robot"], "false")

@@ -1,6 +1,6 @@
 <#
-PROYECTO: Diputado de Distrito - T-711 - VERSION 1.0.3 - 2026-12-07 - ANTERIOR: legacy/espejo_unico_windows_t711_v1.0.2_20261207.ps1
-CAMBIOS 1.0.3 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.3, por el de subir_fuentes_r2.py 1.3.1). 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo. Version para Windows (PowerShell 5.1+) del guion unico de espejo_mac.sh: sustituye a los de T-683 y T-691. Baja SOLO lo que falte de las fuentes que declaran
+PROYECTO: Diputado de Distrito - T-711 - VERSION 1.0.4 - 2026-12-07 - ANTERIOR: legacy/espejo_unico_windows_t711_v1.0.3_20261207.ps1
+CAMBIOS 1.0.4 (T-750b): solo el sha256 de herramientas/espejo_unico.py (1.0.4, por el de espejo_ine_ogc.py: su ruta al catalogo pasa a datos/fuentes/). 1.0.3 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.3, por el de subir_fuentes_r2.py 1.3.1). 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo. Version para Windows (PowerShell 5.1+) del guion unico de espejo_mac.sh: sustituye a los de T-683 y T-691. Baja SOLO lo que falte de las fuentes que declaran
 orchestracion/espejo_ine_ogc_secciones.json y orchestracion/fuentes_r2.json. Todo lo hace herramientas/espejo_unico.py; este guion lo trae de main con gh, comprueba su sha256 (el de abajo) y lo ejecuta.
 MOTIVO: Interior, el INE y otros portales rechazan la nube.
 Necesita: gh con sesion (y permiso de escritura para subir), curl.exe (Windows 10 1803+) y Python 3.8+ (py -3 o python). No usa WSL.
@@ -20,7 +20,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $REPO = 'jfmurciego/DiputadodeDistrito'
-$UNICO_SHA256 = 'c5f9251e503b5df5a02b1d5d7a05db37216d21e5d7535f9fa22ba543e71dc4fe'
+$UNICO_SHA256 = 'b7d5077d7d9bb330bf7d24af99b4e86a904e7957678760c3eb9b03bf76fde245'
 
 function Fallo([string]$m) { Write-Host "ERROR: $m"; exit 1 }
 
