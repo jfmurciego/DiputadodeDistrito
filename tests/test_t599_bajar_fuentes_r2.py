@@ -22,6 +22,7 @@ def _sha(b: bytes) -> str:
 
 CONTENIDO = {"seccionado_2020.zip": b"seccionado", "30832.csv": b"atlas", "indicadores_seccion_censal_csv.zip": b"censo", "22.json": b"votos"}
 TABLA = b"tabla"
+VOTOS_R2 = "nazioenbehatokia/data/201911/sekzioa/22.json"
 
 STUB_R2 = """#!/usr/bin/env python3
 import os, shutil, sys
@@ -30,7 +31,7 @@ registro = Path(os.environ["STUB_LOG"])
 nombre, destino = sys.argv[2], sys.argv[3]
 with registro.open("a") as f:
     f.write("R2 " + nombre + "\\n")
-rc = os.environ.get("STUB_RC_" + nombre.replace(".", "_"))
+rc = os.environ.get("STUB_RC_" + nombre.replace(".", "_").replace("/", "_"))
 if rc:
     sys.exit(int(rc))
 shutil.copy(Path(os.environ["STUB_R2_DIR"]) / nombre, destino)
@@ -92,6 +93,8 @@ class BajarFuentes(unittest.TestCase):
         for n, b in CONTENIDO.items():
             (self.r2 / n).write_bytes(b)
             (self.web / n).write_bytes(b)
+        (self.r2 / VOTOS_R2).parent.mkdir(parents=True)  # 1.3.2: los votos van primero a R2 (clave nazioenbehatokia/<ruta>)
+        (self.r2 / VOTOS_R2).write_bytes(CONTENIDO["22.json"])
         self.log = Path(self._t.name) / "log.txt"
         self.log.write_text("", encoding="utf-8")
 
@@ -105,8 +108,8 @@ class BajarFuentes(unittest.TestCase):
     def test_con_r2_no_se_toca_el_ine(self):
         r, log = self.correr()
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual([l for l in log if l.startswith("R2 ")], ["R2 seccionado_2020.zip", "R2 30832.csv", "R2 indicadores_seccion_censal_csv.zip"])
-        self.assertEqual([l for l in log if l.startswith("CURL")], ["CURL https://nazioenbehatokia.eus/data/201911/sekzioa/22.json"])  # el Observatorio no es del INE
+        self.assertEqual([l for l in log if l.startswith("R2 ")], ["R2 seccionado_2020.zip", "R2 " + VOTOS_R2, "R2 30832.csv", "R2 indicadores_seccion_censal_csv.zip"])
+        self.assertEqual([l for l in log if l.startswith("CURL")], [])  # ni el INE ni el sitio vivo del Observatorio
         self.assertTrue((self.raiz / "fuentes/seccionado_2020.zip").is_file())
 
     def test_r2_sin_objeto_prueba_el_ine_con_la_misma_url(self):
@@ -127,6 +130,21 @@ class BajarFuentes(unittest.TestCase):
         self.assertNotEqual(r.returncode, 0)
         self.assertIn("ERROR sha256", r.stderr)
 
+    def test_votos_sin_objeto_en_r2_prueban_el_sitio_vivo_y_su_huella_distinta_para(self):
+        r, log = self.correr(STUB_RC_nazioenbehatokia_data_201911_sekzioa_22_json="3")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertIn("CURL https://nazioenbehatokia.eus/data/201911/sekzioa/22.json", log)
+        shutil.rmtree(self.raiz / "fuentes")
+        (self.web / "22.json").write_bytes(b"otro contenido del sitio vivo")  # el caso nac22 del ensayo 47720959235
+        r, _ = self.correr(STUB_RC_nazioenbehatokia_data_201911_sekzioa_22_json="3")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertIn("ERROR sha256", r.stderr)
+
+    def test_votos_con_huella_distinta_en_r2_fallan_cerrado_sin_probar_el_sitio_vivo(self):
+        r, log = self.correr(STUB_RC_nazioenbehatokia_data_201911_sekzioa_22_json="53")
+        self.assertNotEqual(r.returncode, 0)
+        self.assertEqual([l for l in log if l.startswith("CURL")], [])
+
     def test_nunca_se_desactiva_tls(self):
         texto = SCRIPT.read_text(encoding="utf-8")
         self.assertNotRegex(texto, r"curl[^\n]*\s(-k|--insecure)\b")
@@ -140,8 +158,8 @@ class BajarFuentes(unittest.TestCase):
         self.assertIn("['fuentes']['29005.csv']['sha256']", texto)
         self.assertRegex(texto, r'29005\.csv "\$D/29005\.csv" "\$SHA29005" 29005\.csv')
         self.assertIn("D-198: PARAR e informar", texto)
-        self.assertIn("VERSIÓN: 1.3.1", texto)
-        self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.0_20261206.sh", texto)
+        self.assertIn("VERSIÓN: 1.3.2", texto)
+        self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.1_20261207.sh", texto)
 
 
 if __name__ == "__main__":

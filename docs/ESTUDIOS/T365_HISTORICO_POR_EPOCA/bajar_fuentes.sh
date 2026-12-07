@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.1 · FECHA: 2026-12-06 · ESTADO: candidato
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.0_20261206.sh
+# VERSIÓN: 1.3.2 · FECHA: 2026-12-07 · ESTADO: candidato
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.1_20261207.sh
+# CAMBIOS: 1.3.2: T-599 (ensayo 47720959235, D-198): los votos del Observatorio (nazioenbehatokia/<ruta>) se toman PRIMERO de R2 con la huella del índice (patrón 1mun00/T-448); el sitio vivo sirvió otro contenido en nac22 (e3af4dab… != 0e144f90…) y solo queda como alternativa si R2 no tiene el objeto o faltan credenciales (rc 3), siempre con sha256 fail-closed.
 # CAMBIOS: 1.3.1: T-599 2e (D-198): 29005.csv (padrón municipal; el INE cambió la tabla: 82ec11d6…, 28.262.006 B) se toma de R2 como las demás, con el sha256 del ÍNDICE (orchestracion/fuentes_r2.json), no uno fijo aquí; hasta que P76 lo suba a R2 (rc 3) se prueba el INE y, sin su certificado, falla cerrado. Las sumas de T-364 fijan el 29005 antiguo: se pasa tras ellas una línea con la huella actual del índice (la herramienta 1.2.0 no cambia). Control de identidad ANTES de dejar nada en la carpeta destino: las tablas se generan en un directorio temporal y se comparan las CINCO con las de los contratos (= las de T-364, herramienta 1.2.0); si alguna cambia, se borra lo temporal y PARA (exit 1) con el aviso D-198 (decide el propietario), sin resultados parciales. Corre en la primera ejecución real del ensayo (el test con los insumos reales se salta en CI). 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
 #   fallaba con «unable to get local issuer certificate». Cada fuente que tiene entrada en orchestracion/fuentes_r2.json (el seccionado del año, los de los donantes,
 #   30832.csv y indicadores_seccion_censal_csv.zip) se toma PRIMERO de R2 (herramientas/fuente_r2.py, que verifica el sha256 del índice); solo si R2 no la tiene o no hay
@@ -46,7 +47,7 @@ bajar() {  # url destino sha256 [nombre en fuentes_r2.json: primero R2]
 bajar "$(leer "c['seccionado']['origen_url']")" "$D/$(leer "c['seccionado']['fichero']")" "$(leer "c['seccionado']['sha256']")" "$(leer "c['seccionado']['fichero']")"
 RUTA="$(leer "c['provincias']['$CPRO']['votos']['ruta']")"
 mkdir -p "$D/nazioenbehatokia/$(dirname "$RUTA")"
-bajar "https://nazioenbehatokia.eus/$RUTA" "$D/nazioenbehatokia/$RUTA" "$(leer "c['provincias']['$CPRO']['votos']['sha256']")"
+bajar "https://nazioenbehatokia.eus/$RUTA" "$D/nazioenbehatokia/$RUTA" "$(leer "c['provincias']['$CPRO']['votos']['sha256']")" "nazioenbehatokia/$RUTA"
 # Población por sección: la tabla del contrato se reconstruye desde las fuentes del INE con la herramienta declarada en
 # c['poblacion']['origen'] (hoy T-358; T-364 la sustituirá). Huellas de las fuentes en el propio contrato.
 bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv "$D/30832.csv" "$(leer "c['poblacion']['fuentes']['30832.csv']")" 30832.csv
