@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
 # VERSIÓN: 1.10.0
-# CAMBIOS: 1.10.0 (T-754, D-295): paso nuevo del guardián «Guardián de la mudanza del motor» (condición d: si la PR mueve ficheros a motor/ o toca el mapa, `mudanza.py huellas` y `blobs` contra la base); rutas de datos y PYTHONPATH con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# CAMBIOS: 1.10.0 (T-754, D-295): paso nuevo del guardián «Guardián de la mudanza del motor» (condición d: si la PR mueve ficheros a motor/ o toca el mapa, `mudanza.py huellas` y `blobs` contra la base); rutas de datos y PYTHONPATH con motor/; `revisor_comprobar` usa `exigir_revision.py` de main en motor/herramientas/ o, si main es anterior a la mudanza, en herramientas/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: legacy/workflows/p90-automatico_v1.9.0_20261207.yml
 # CAMBIOS 1.9.0: T-550 (D-287, propietario 05-12; excepción a T-293): la revisión independiente es obligatoria en toda PR que toque una ruta protegida,
 #   con o sin la etiqueta `revisar-ia`. `revisor_comprobar` decide con motor/herramientas/exigir_revision.py (código de `main`, sobre GET pulls/<n>/files; lista
@@ -1498,7 +1498,8 @@ jobs:
           # Lista completa de ficheros de la PR; si falla la API o llega al tope de 3.000, `exigir_revision.py` la trata como ilegible (obligatoria).
           if ! gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate | jq -s 'add' > ficheros.json; then echo null > ficheros.json; fi
           if [[ "$(jq 'if type == "array" then length else 0 end' ficheros.json)" -ge 3000 ]]; then echo null > ficheros.json; fi
-          decision="$(python3 motor/herramientas/exigir_revision.py --ficheros ficheros.json)"
+          E=motor/herramientas/exigir_revision.py; [[ -f "$E" ]] || E=herramientas/exigir_revision.py  # T-754: main anterior a la mudanza
+          decision="$(python3 "$E" --ficheros ficheros.json)"
           echo "$decision"
           obligatoria="$(jq -r 'if .revision_obligatoria == false then "false" else "true" end' <<<"$decision")"
           echo "obligatoria=$obligatoria" >> "$GITHUB_OUTPUT"
