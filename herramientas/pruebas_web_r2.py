@@ -52,7 +52,8 @@ def rama_a_carpeta(rama: str) -> str:
 
 
 def montar(destino: Path, raiz: Path = RAIZ, datos_actual: str = "") -> int:
-    """`raiz`: el repositorio cuya `visor/` se monta (en el job, la copia de la PR; el script viene de `main`)."""
+    """`raiz`: el repositorio cuya web se monta (en el job, la copia de la PR; el script viene de `main`). El visor se busca en `web/visor/`
+    y, si no existe, en `visor/`; `v2/` en `visor/v2/` y después en `web/visor/v2/`. Sin `v4` falla (FileNotFoundError), no monta nada."""
     visor = raiz / "web" / "visor" if (raiz / "web" / "visor").is_dir() else raiz / "visor"
     v4 = visor / "v4"
     v2 = raiz / "visor" / "v2" if (raiz / "visor" / "v2").is_dir() else visor / "v2"  # T-750: visor/v2 se queda en la raíz hasta la fase 2

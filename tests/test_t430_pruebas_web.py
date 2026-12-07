@@ -74,6 +74,28 @@ class PruebasWeb(unittest.TestCase):
             self.assertIn("NUEVO", html)
             self.assertNotIn("VIEJO", html)
 
+    def test_montar_sin_v4_falla_cerrado(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d) / "repo"
+            (raiz / "web" / "visor").mkdir(parents=True)
+            with self.assertRaises(FileNotFoundError):
+                p.montar(Path(d) / "m", raiz=raiz)
+            self.assertFalse((Path(d) / "m").exists())
+
+    def test_montar_v2_con_ambas_disposiciones_gana_visor_v2(self):
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d) / "repo"
+            v4 = raiz / "web/visor/v4"
+            v4.mkdir(parents=True)
+            (v4 / "index.html").write_text("<html><head></head></html>", encoding="utf-8")
+            (v4 / "NO_PUBLICAR.txt").write_text("", encoding="utf-8")
+            for base, marca in (("visor/v2", "RAIZ"), ("web/visor/v2", "WEB")):
+                for sub in ("vendor", "galeria"):
+                    (raiz / base / sub).mkdir(parents=True)
+                    (raiz / base / sub / "x.js").write_text(marca, encoding="utf-8")
+            p.montar(Path(d) / "m", raiz=raiz)
+            self.assertEqual((Path(d) / "m/v2/vendor/x.js").read_text(encoding="utf-8"), "RAIZ")
+
     def test_montar_v4_real_sin_buscadores_ni_paginas_internas(self):
         with tempfile.TemporaryDirectory() as d:
             dst = Path(d) / "m"
