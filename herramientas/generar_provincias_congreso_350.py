@@ -201,7 +201,7 @@ def generate(root: Path = ROOT, only: list[str] | None = None) -> list[str]:
         reg = root / "configuracion/registro_electoral.yaml"
         line = _rename(_line_of(reg, f"  {p['source_id']}: {{"), p)
         _append(reg, re.sub(r"pilot_code: \w+", f"pilot_code: {p['pilot_code']}", line))
-        _append(root / "fuentes/territorios_espana.yaml", _rename(_line_of(root / "fuentes/territorios_espana.yaml",
+        _append(root / "datos/fuentes/territorios_espana.yaml", _rename(_line_of(root / "datos/fuentes/territorios_espana.yaml",
                                                                              f"{{id: {p['source_id']},"), p))
         infoe = root / "configuracion/contratos_infoelectoral.yaml"
         _append(infoe, _rename(_block_of(infoe, f"  {p['source_id']}_2023-07-23:"), p))

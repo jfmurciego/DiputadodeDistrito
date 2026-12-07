@@ -32,7 +32,7 @@ class HemicicloEnElSitio(unittest.TestCase):
         self.assertIn("web/dashboard/hemiciclo.json", pre)
         build = paso("Construir sitio candidato completo")
         self.assertIn("cp web/dashboard/hemiciclo.html web/dashboard/hemiciclo.json /tmp/site-candidate/dashboard/", build)
-        self.assertLess(build.index("cp -R publicado/dashboard/."), build.index("cp web/dashboard/hemiciclo.html"))
+        self.assertLess(build.index("cp -R datos/publicado/dashboard/."), build.index("cp web/dashboard/hemiciclo.html"))
         self.assertLess(build.index("cp web/dashboard/hemiciclo.html"), build.index("preparar_visor_ejecucion.py"))
 
     def test_construccion_local_contiene_el_hemiciclo_y_el_enlace_resuelve(self):
@@ -58,7 +58,7 @@ class HemicicloEnElSitio(unittest.TestCase):
 
     def test_indices_fuente_y_publicado_iguales(self):
         a = (ROOT / "web/dashboard/index.html").read_text(encoding="utf-8")
-        self.assertEqual(a, (ROOT / "publicado/dashboard/index.html").read_text(encoding="utf-8"))
+        self.assertEqual(a, (ROOT / "datos/publicado/dashboard/index.html").read_text(encoding="utf-8"))
         self.assertIn('<a href="hemiciclo.html">Hemiciclo nacional</a>', a)
 
 

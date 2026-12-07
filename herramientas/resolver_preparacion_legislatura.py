@@ -68,7 +68,7 @@ except ModuleNotFoundError:  # ejecución directa: python herramientas/...
 MATRIX = Path("configuracion/preparacion_legislatura_vigente.yaml")
 CATALOG = Path("configuracion/catalogo_preparacion.yaml")
 REGISTRY = Path("configuracion/registro_electoral.yaml")
-OFFICIAL_SOURCES = Path("fuentes/catalogo_oficial.yaml")
+OFFICIAL_SOURCES = Path("datos/fuentes/catalogo_oficial.yaml")
 SHA256 = re.compile(r"^[0-9a-f]{64}$")
 GIT_SHA = re.compile(r"^[0-9a-f]{40}$")
 
@@ -186,7 +186,7 @@ def _resolved_source_plan(
         int(edition),
         population_year=int(population_year),
         section_year=int(section_year),
-        registry_path=root / "fuentes/territorios_espana.yaml",
+        registry_path=root / "datos/fuentes/territorios_espana.yaml",
         catalog_path=root / OFFICIAL_SOURCES,
     )
     catalog = _yaml(root / OFFICIAL_SOURCES)

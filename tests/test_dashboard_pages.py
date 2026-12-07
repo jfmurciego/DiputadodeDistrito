@@ -14,10 +14,10 @@ REUSABLE=ROOT/".github/workflows/p40-publicacion.yml"
 
 class DashboardPages(unittest.TestCase):
     def test_dashboard_fuente_y_snapshot_publicado_existen(self):
-        for base in (ROOT/"web/dashboard",ROOT/"publicado/dashboard"):
+        for base in (ROOT/"web/dashboard",ROOT/"datos/publicado/dashboard"):
             for name in ("index.html","app.js","styles.css"):
                 self.assertTrue((base/name).is_file())
-        self.assertTrue((ROOT/"publicado/dashboard/status.json").is_file())
+        self.assertTrue((ROOT/"datos/publicado/dashboard/status.json").is_file())
 
     # foto: 2026-12-05 compara el dashboard con el mismo catálogo vivo (coherencia, no cifra de cierre); «2025» es la clave de edición
     def test_dashboard_se_genera_desde_catalogo(self):
@@ -82,7 +82,7 @@ class DashboardPages(unittest.TestCase):
 
     def test_produccion_automatica_preserva_dashboard_promovido(self):
         reusable=REUSABLE.read_text(encoding="utf-8")
-        self.assertIn("cp -R publicado/dashboard/. /tmp/site-candidate/dashboard/",reusable)
+        self.assertIn("cp -R datos/publicado/dashboard/. /tmp/site-candidate/dashboard/",reusable)
         self.assertIn("path: /tmp/site-candidate",reusable)  # T-454: `with:` multilínea (nombre de artefacto por intento)
         self.assertNotIn("cp web/dashboard/index.html",reusable)
 
@@ -171,7 +171,7 @@ class DashboardPages(unittest.TestCase):
         for name in ("index.html","app.js","styles.css"):
             self.assertEqual(
                 (ROOT/"web/dashboard"/name).read_text(encoding="utf-8"),
-                (ROOT/"publicado/dashboard"/name).read_text(encoding="utf-8"),
+                (ROOT/"datos/publicado/dashboard"/name).read_text(encoding="utf-8"),
                 name,
             )
 

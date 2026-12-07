@@ -2,7 +2,7 @@
 
 Las regresiones que fijan recuentos, receipts y linajes exactos de territorios reales se evalúan
 sobre esta raíz. Código y fixtures se enlazan al repositorio vivo; las zonas de estado que
-reescribe cada ejecución completa (configuracion/, orchestracion/, publicado/dashboard/ y
+reescribe cada ejecución completa (configuracion/, orchestracion/, datos/publicado/dashboard/ y
 config/ y evidencia/ de cada territorio) contienen sólo los ficheros que existían en aee8215e:
 los idénticos se enlazan, los reescritos después se toman de
 tests/fixtures/raiz_congelada_aee8215e/overlay y los añadidos después no aparecen.
@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 from ddd_core import territorio_ids  # noqa: E402
 
 FIXTURE = ROOT / "tests/fixtures/raiz_congelada_aee8215e"
-FROZEN = re.compile(r"^(configuracion|orchestracion|publicado/dashboard|territorios/[^/]+/(config|evidencia))$")
+FROZEN = re.compile(r"^(configuracion|orchestracion|datos/publicado/dashboard|territorios/[^/]+/(config|evidencia))$")
 
 
 def _sha(path: Path) -> str:

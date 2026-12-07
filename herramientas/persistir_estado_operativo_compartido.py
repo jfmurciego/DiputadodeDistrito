@@ -16,9 +16,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 SHARED_PATHS = (
-    "README.md",
     "orchestracion/estado_operativo.json",
-    "publicado/dashboard/status.json",
+    "datos/publicado/dashboard/status.json",
 )
 
 
@@ -163,11 +162,12 @@ def _regenerate(root: Path, edition: str, *, sync_dashboard_assets: bool) -> Non
     write_state(
         state,
         root / "orchestracion/estado_operativo.json",
-        root / "publicado/dashboard/status.json",
+        root / "datos/publicado/dashboard/status.json",
     )
-    update_readme(root / "README.md", state)
+    if (root / "README.md").is_file():  # T-751: no-op si el README no lleva marcadores de estado
+        update_readme(root / "README.md", state)
     if sync_dashboard_assets:
-        target = root / "publicado/dashboard"
+        target = root / "datos/publicado/dashboard"
         target.mkdir(parents=True, exist_ok=True)
         for name in ("index.html", "app.js", "styles.css"):
             shutil.copy2(root / "web/dashboard" / name, target / name)
@@ -201,7 +201,7 @@ def persist_shared_state(
     """
     paths = list(SHARED_PATHS)
     if sync_dashboard_assets:
-        paths.append("publicado/dashboard")
+        paths.append("datos/publicado/dashboard")
 
     result = persist_rederived_tree(
         root_dir=root_dir,

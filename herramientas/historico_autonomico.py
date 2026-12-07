@@ -45,7 +45,7 @@ sys.path.insert(0, str(ROOT / "herramientas"))
 sys.path.insert(0, str(ROOT))
 
 CALENDARIO = "configuracion/calendario_autonomicas.csv"
-INDICE = "fuentes/observatorio_autonomicas/index.json"
+INDICE = "datos/fuentes/observatorio_autonomicas/index.json"
 
 PUBLICACIONES = "orchestracion/publicaciones_visor.json"
 COMPOSICION_MANIFEST = "datos/composicion/MANIFEST.json"

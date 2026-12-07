@@ -35,7 +35,7 @@ paths:
   del SHA y de la check_suite que dispara (`workflow_run.check_suite_id`); `--match-head-commit` (#457, #460). GitHub rechaza (run sin jobs, «push» fallido) un
   `workflow_run` que se nombra a sí mismo: no metas la fusión dentro de P90. Tampoco `labeled`/`ready_for_review` en el workflow que define `pruebas`:
   crean un check-run `pruebas` skipped (otra suite) sobre el HEAD que el ruleset da por cumplido; el revisor (`veredicto`) los necesita: en PAUT (T-596) la CI filtra la acción.
-- `web/dashboard/index.html` y `publicado/dashboard/index.html` deben ser idénticos; el publicador copia cada página enlazada (#459, #451).
+- `web/dashboard/index.html` y `datos/publicado/dashboard/index.html` deben ser idénticos; el publicador copia cada página enlazada (#459, #451).
 - El clasificador del arnés bloquea como «CI Bypass» / «Merge Without Review» / «Create Public Surface» las fusiones con `main`
   en rojo, los dispatch públicos (05/06) y las escrituras externas (comentar/cerrar PR): hace falta frase explícita del
   propietario por caso.
@@ -90,7 +90,7 @@ paths:
 - Lista de Actions: 24 ficheros (23 sin la Poda de R2); cuatro «Interno ·» aceptadas; fusión automática intacta hasta el corte; el forense por cada 00 pasó a IA de cierre por campaña (P90 1.1.0).
 - CLAUDE.md está en 100 líneas: regla nueva exige compactar otra. Parches de ESTUDIOS: `git apply --check`, luego sustituir el id de decisión con sed. PR sensible: borrador + etiqueta no-automerge por REST y salir de borrador con `pulls/<n>/ccr/ready_for_review`. Los MCP de GitHub se desconectan a ratos: `gh api` REST sigue.
 - Naturalidad/GerryChain: seccionado INE desde ine.es; pyogrio con `where` exige leer la columna filtrada; contigüidad con puentes en vértice (Madrid, Barcelona); GerryChain 1.0 usa ids internos (guardar id real); elegir por naturalidad sin tope propio lleva el desvío al borde de la tolerancia (≈15 %), de ahí D5/D8.
-- Histórico autonómico: medir en `fuentes/observatorio_autonomicas/index.json` (clave sekzioak) antes de descargar; `siglas_sin_homologar.json` se sobrescribe por pasada: fusionar a mano.
+- Histórico autonómico: medir en `datos/fuentes/observatorio_autonomicas/index.json` (clave sekzioak) antes de descargar; `siglas_sin_homologar.json` se sobrescribe por pasada: fusionar a mano.
 - Desde la nube solo `boe.es` e `ine.es`; zenodo.org, github.io y developers.cloudflare.com dan 403: DOI y aviso de Cloudflare los comprueba el propietario. Nombres de release `fuente-*` y URLs de descargas manuales son propuesta hasta confirmarlos.
 - Elección como dimensión (10-11): «vigente por run_id mayor» estaba en ~10 sitios (herramientas y un workflow): antes de cerrar una dimensión nueva, grep de `canonical_m0[68]` y `max(.*run_id` en `herramientas/` y `.github/`. Un helper único (`resultados_ligeros.vigente_por_eleccion`) y heredar vía `composicion_m06.m06_vigentes`. Test por consumidor con entrada 2026 simulada de run_id mayor. Fechas con `datetime.date.fromisoformat`, no solo regex. Sin pyproj/geopandas en la nube: `pip install pyproj` antes de los tests del registro.
 - Homologación 2026: reglas y candidaturas 2026 solo con `eleccion=202611`; otra elección, solo su tabla `interior`. Sigla sin regla = fallo cerrado. La tabla de equivalencia 2023 se llama `_2023`. El registro rechaza dos entradas con el mismo blob (simular con `blob_sha` y `sha256` ficticios); fixtures de sha con `[-40:]`.

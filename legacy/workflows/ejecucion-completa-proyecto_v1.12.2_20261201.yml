@@ -1445,7 +1445,7 @@ jobs:
           name: ddd-estado-operativo-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}
           path: |
             orchestracion/estado_operativo.json
-            publicado/dashboard/status.json
+            datos/publicado/dashboard/status.json
             README.md
           if-no-files-found: error
           retention-days: 90

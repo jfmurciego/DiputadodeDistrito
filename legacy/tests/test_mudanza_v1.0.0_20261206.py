@@ -1,0 +1,177 @@
+# -*- coding: utf-8 -*-
+"""Mudanza del repositorio (T-750, D-293): no queda ninguna ruta vieja y la herramienta es idempotente.
+
+PROYECTO: Diputado de Distrito
+VERSIÓN: 1.0.0
+NOMBRE DE VERSIÓN: Prueba de la mudanza
+FECHA: 2026-12-06
+ESTADO: candidato
+CAMBIOS: fichero nuevo.
+MOTIVO: la mudanza de la raíz (herramientas/mudanza.py) debe fallar si algún fichero conserva una ruta vieja.
+ANTERIOR: ninguna (fichero nuevo)
+"""
+import importlib.util
+import json
+import unittest
+from pathlib import Path
+
+RAIZ = Path(__file__).resolve().parents[1]
+_spec = importlib.util.spec_from_file_location("mudanza", RAIZ / "herramientas" / "mudanza.py")
+mudanza = importlib.util.module_from_spec(_spec)
+_spec.loader.exec_module(mudanza)
+
+
+class Mudanza(unittest.TestCase):
+    def test_origenes_ya_no_existen(self):
+        mapa = mudanza.cargar_mapa()
+        for e in mapa["mover"]:
+            if "*" in e["origen"]:
+                self.assertEqual([p.name for p in RAIZ.glob(e["origen"])], [], e["origen"])
+            else:
+                quedan = [p for p in (RAIZ / e["origen"]).rglob("*") if p.is_file() and not mudanza._coincide(p.relative_to(RAIZ).as_posix(), mapa.get("no_mover", []))] \
+                    if (RAIZ / e["origen"]).is_dir() else ([RAIZ / e["origen"]] if (RAIZ / e["origen"]).exists() else [])
+                self.assertEqual(quedan, [], f"sigue en la raíz: {e['origen']}")
+            self.assertTrue((RAIZ / e["destino"]).exists() or e["destino"].endswith("/"), e["destino"])
+
+    def test_no_queda_ruta_vieja(self):
+        self.assertEqual(mudanza.rutas_viejas(), [])
+
+    def test_reescritura(self):
+        mapa = mudanza.cargar_mapa()
+        orig = {"visor": "web/visor", "Dockerfile": "operacion/Dockerfile"}
+        casos = {
+            "python visor/x.py": "python web/visor/x.py",
+            "ROOT / \"visor\" / \"a\"": "ROOT / \"web/visor\" / \"a\"",
+            "docs/ESTUDIOS/visor/x": "docs/ESTUDIOS/visor/x",  # subcarpeta de otra: no se toca
+            "el visor muestra": "el visor muestra",  # prosa
+            "web/visor/x": "web/visor/x",  # idempotente
+            "docker build -f Dockerfile .": "docker build -f operacion/Dockerfile .",
+            'rel="dashboard/"': 'rel="dashboard/"',  # URL del sitio publicado (p40: se concatena a PAGE_URL)
+            '<a href="dashboard/">': '<a href="dashboard/">',
+            'fetch("/visor/x.json")': 'fetch("/visor/x.json")',  # URL absoluta del sitio
+            "https://x.invalid/visor/v4/": "https://x.invalid/visor/v4/",
+            "ruta marcada visor/" + "v4/app.js  # mudanza:sitio": "ruta marcada visor/" + "v4/app.js  # mudanza:sitio",
+        }
+        for entrada, esperado in casos.items():
+            self.assertEqual(mudanza.reescribir(entrada, "x.py", mapa, orig)[0], esperado)
+
+    def test_el_sitio_publicado_conserva_sus_urls(self):
+        p40 = (RAIZ / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
+        self.assertIn('rel="dashboard/"', p40)
+        self.assertNotIn('rel="web/', p40)
+        self.assertIn("/tmp/site-candidate/dashboard/", p40)
+        self.assertNotIn("/tmp/site-candidate/web/", p40)
+
+    def test_la_excepcion_de_gobernanza_solo_cubre_lo_mecanico(self):
+        """R015 acotada (T-750): cada fichero eximido es EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (con `.git` y el commit base,
+        se recalcula; en la imagen de CI, sin `.git`, solo se comprueba el sha256 registrado en este PR: un cambio posterior lo hace fallar, pero no
+        se recalcula la reescritura) y ninguno es un cambio no mecánico declarado. Los ficheros de `no_mecanicos` no se comprueban por máquina:
+        siguen la regla normal (VERSIÓN + `legacy/`) y los vigila la revisión."""
+        mapa = mudanza.cargar_mapa()
+        self.assertEqual(mudanza.comprobar_lista(), [])
+        lista = (RAIZ / "herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
+        self.assertEqual(lista, sorted(set(lista)))
+        self.assertEqual(sorted(set(lista) & set(mapa["no_mecanicos"])), [])
+        for f in ("operacion/Dockerfile", "operacion/procedimiento.sh", "operacion/ddd-local.sh", "tests/test_t297_deslinde_1_1.py"):
+            self.assertNotIn(f, lista)
+
+    def test_control_negativo_de_la_excepcion(self):
+        """Un eximido con un cambio no mecánico, o cambiado después, hace fallar; lo mecánico pasa."""
+        import hashlib
+        import tempfile
+        mapa = mudanza.cargar_mapa()
+        orig = {"visor": "web/visor"}
+        viejo = "python visor/" + "v4/x.py\n"
+        mecanico = mudanza.reproduce(viejo, "a.sh", "a.sh", mapa, orig)
+        self.assertEqual(mecanico, "python " + "web/visor" + "/v4/x.py\n")
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            (raiz / "a.sh").write_text(mecanico, encoding="utf-8")
+            base = raiz / "base.json"
+            lista = raiz / "lista.txt"
+            lista.write_text("a.sh\n", encoding="utf-8")
+            sha = hashlib.sha256(mecanico.encode()).hexdigest()
+            base.write_text(json.dumps({"commit_base": "0" * 40, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
+            (raiz / "a.sh").write_text(mecanico + "echo cambiado despues\n", encoding="utf-8")  # cambiado después de la mudanza
+            self.assertTrue(any("cambiado después" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+            (raiz / "a.sh").unlink()
+            self.assertTrue(any("no existe" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+            (raiz / "b.sh").write_text("nuevo\n", encoding="utf-8")  # fichero añadido a la lista sin registrar su base
+            lista.write_text("a.sh\nb.sh\n", encoding="utf-8")
+            self.assertTrue(any("no coinciden" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+
+    def test_control_negativo_recalculando_contra_el_commit_base(self):
+        """Rama «con .git y commit base»: un eximido cuyo cambio NO es solo de rutas falla aunque su sha256 esté registrado."""
+        import hashlib
+        import shutil
+        import subprocess
+        import tempfile
+        if not shutil.which("git"):
+            self.skipTest("sin git")  # skip declarado: sin el binario no se puede montar el repositorio de prueba
+        mapa = mudanza.cargar_mapa()
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            git = lambda *a: subprocess.check_output(["git", "-c", "user.email=t@t.invalid", "-c", "user.name=t", *a], cwd=raiz, text=True).strip()
+            git("init", "-q")
+            (raiz / "a.sh").write_text("python visor/" + "v4/x.py\n", encoding="utf-8")
+            git("add", "a.sh")
+            git("commit", "-qm", "base")
+            commit = git("rev-parse", "HEAD")
+            lista = raiz / "lista.txt"
+            base = raiz / "base.json"
+            lista.write_text("a.sh\n", encoding="utf-8")
+
+            def registrar():
+                sha = hashlib.sha256((raiz / "a.sh").read_bytes()).hexdigest()
+                base.write_text(json.dumps({"commit_base": commit, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
+
+            (raiz / "a.sh").write_text("python " + "web/visor" + "/v4/x.py\n", encoding="utf-8")  # solo rutas
+            registrar()
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
+            (raiz / "a.sh").write_text("python web/visor" + "/v4/x.py\necho no mecanico\n", encoding="utf-8")  # cambio real, sha registrado
+            registrar()
+            fallos = mudanza.comprobar_lista(raiz, lista, base, mapa)
+            self.assertTrue(any("no es solo reescritura" in f for f in fallos), fallos)
+
+    def test_las_huellas_m04_m05_motor2_y_n08_no_cambian(self):
+        """D-293 fase 1: nada de lo que entra en las huellas (M04, M05, motor2, N08) ni en `ddd_core`, `modulos`, `ddd_motor2`, `ddd_ensemble`
+        y el paquete Deslinde cambia respecto a la base (contenido y ruta); `mudanza.py base` se niega a generar la base si cambia."""
+        base = json.loads((RAIZ / "herramientas/mudanza_base.json").read_text(encoding="utf-8"))
+        for esperado in ("modulos/05_optimizar_distritos.py", "ddd_core/config.py", "paquetes/deslinde/src/deslinde/formacion.py",
+                         "configuracion/m04_engine.json", "herramientas/huella_checkpoint_motor.py"):
+            self.assertIn(esperado, base["huellas"])
+        self.assertEqual(mudanza.comprobar_huellas(), [])
+
+    def test_control_negativo_de_las_huellas(self):
+        import hashlib
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            (raiz / "ddd_core").mkdir()
+            (raiz / "ddd_core/m04_x.py").write_text("X = 1\n", encoding="utf-8")
+            base = raiz / "base.json"
+            base.write_text(json.dumps({"huellas": {"ddd_core/m04_x.py": hashlib.sha256(b"X = 1\n").hexdigest()}}), encoding="utf-8")
+            self.assertEqual(mudanza.comprobar_huellas(raiz, base), [])
+            (raiz / "ddd_core/m04_x.py").write_text("X = 2  # ruta reescrita\n", encoding="utf-8")  # contenido distinto: cambia la huella
+            self.assertTrue(any("cambia respecto a la base" in f for f in mudanza.comprobar_huellas(raiz, base)))
+            (raiz / "ddd_core/m04_x.py").unlink()  # movido: la ruta es parte de la huella
+            self.assertTrue(any("ya no existe" in f for f in mudanza.comprobar_huellas(raiz, base)))
+
+    def test_el_filtro_de_productos_publicos_ve_visor_v2(self):
+        import re
+        p90 = (RAIZ / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
+        regex = re.search(r"productos='([^']+)'", p90).group(1)
+        for ruta in ("visor/v2/index.html", "web/visor" + "/v4/app.js", "datos/resultados/finales/x.json"):
+            self.assertRegex(ruta, regex)
+
+    def test_se_quedan_documentados(self):
+        mapa = mudanza.cargar_mapa()
+        for carpeta in ("modulos", "ddd_core", "ddd_motor2", "paquetes", "configuracion", "territorios"):
+            self.assertIn(carpeta, mapa["se_quedan"])
+            self.assertTrue((RAIZ / carpeta).is_dir(), carpeta)
+        self.assertEqual(sorted(p.name for p in RAIZ.glob("*.md")), ["CLAUDE.md", "README.md"])
+
+
+if __name__ == "__main__":
+    unittest.main()

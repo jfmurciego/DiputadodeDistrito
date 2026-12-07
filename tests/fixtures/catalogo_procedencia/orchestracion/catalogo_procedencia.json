@@ -6,7 +6,7 @@
   "contratos_electorales": "configuracion/contratos_infoelectoral.yaml",
   "datos_abiertos": "datos/abiertos/INDEX.json",
   "fuente_secundaria": "orchestracion/fuente_nazioenbehatokia.json",
-  "fuentes_oficiales": "fuentes/catalogo_oficial.yaml",
+  "fuentes_oficiales": "datos/fuentes/catalogo_oficial.yaml",
   "motor": "paquetes/deslinde/pyproject.toml",
   "preparacion": "configuracion/catalogo_preparacion.yaml",
   "productos_publicos": "orchestracion/productos_publicos.json",

@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import adaptador_crem_murcia_2023 as a  # noqa: E402
 
-F = ROOT / "fuentes/crem_murcia_2023"
+F = ROOT / "datos/fuentes/crem_murcia_2023"
 
 
 class CremMurcia2023(unittest.TestCase):

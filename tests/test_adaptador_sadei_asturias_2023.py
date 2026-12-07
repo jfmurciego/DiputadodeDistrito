@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import adaptador_sadei_asturias_2023 as a  # noqa: E402
 
-F = ROOT / "fuentes/sadei_asturias_2023/190426_votos_2023.csv"
+F = ROOT / "datos/fuentes/sadei_asturias_2023/190426_votos_2023.csv"
 
 
 class SadeiAsturias2023(unittest.TestCase):

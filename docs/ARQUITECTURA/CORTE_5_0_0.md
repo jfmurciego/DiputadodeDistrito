@@ -273,7 +273,7 @@ uno completo sin lecturas por id viejo, medido por el contador del resolutor, T-
 - La historia conserva sus nombres: `legacy/`, `docs/REGISTRO_DE_CAMBIOS.md` y su numeración, `docs/registro/` ya
   fusionado, `docs/AUDITORIAS/`, `docs/ESTUDIOS/`, los runs de Actions y sus nombres, issues y PR (D-45).
 - Los 197 productos ya registrados y sus ids `m06-…`/`m08-…` (solo adición).
-- Las fuentes oficiales y sus sha256 (Interior `fuente-infoelectoral-02202307`, BOE-A-2023-18907, INE `fuentes/ine_codigos_territoriales_2026-11-10/`).
+- Las fuentes oficiales y sus sha256 (Interior `fuente-infoelectoral-02202307`, BOE-A-2023-18907, INE `datos/fuentes/ine_codigos_territoriales_2026-11-10/`).
 - Umbrales, K, suelo, techo y atomicidad (decisión aparte del propietario).
 - Ficheros `modulos/0X_*` (huellas, N08, tests R015/R016) y `pilot_code` (`C01`…`C52`, `Rnn`).
 - Nombres de «Pruebas de la Plataforma», «Revisor de PR», jobs `pruebas` y `veredicto`, entornos y secretos.

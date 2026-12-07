@@ -302,8 +302,8 @@ class ContratoInvalido(unittest.TestCase):
             (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
             (tmp / "configuracion/registro_electoral.yaml").write_text(f"territories:\n  {AUT}: {{election_id: {EID}}}\n", encoding="utf-8")
             shutil.copy(ROOT / "configuracion/equivalencia_secciones_congreso_2023.csv", tmp / "configuracion/equivalencia_secciones_congreso_2023.csv")
-            (tmp / "fuentes/larioja_parlamento_2023").mkdir(parents=True)
-            shutil.copy(ROOT / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
+            (tmp / "datos/fuentes/larioja_parlamento_2023").mkdir(parents=True)
+            shutil.copy(ROOT / "datos/fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "datos/fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
             return fuente.resolve(election_id=EID, territory_id=AUT, election_date="2023-05-28", root_dir=tmp)
 
     def test_control_positivo(self):
@@ -378,8 +378,8 @@ class EquivalenciaDeSeccion(unittest.TestCase):
             if cambio_tabla:
                 tabla = cambio_tabla(tabla)
             (tmp / self.TABLA).write_text(tabla, encoding="utf-8")
-            (tmp / "fuentes/larioja_parlamento_2023").mkdir(parents=True)
-            shutil.copy(ROOT / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
+            (tmp / "datos/fuentes/larioja_parlamento_2023").mkdir(parents=True)
+            shutil.copy(ROOT / "datos/fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt", tmp / "datos/fuentes/larioja_parlamento_2023/cusec_ordinarios_2023.txt")
             if cambio_contrato:
                 cambio_contrato(cfg["contracts"][EID])
             (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")

@@ -89,7 +89,7 @@ Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Verde cuando.** Todos los distritos publicados con nombre e imagen.
 
 ### 13. Autonómicas (19) · 🟡
-- **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
+- **Estado.** 14 de 19 en verde. El fichero de Castilla-La Mancha 2023 sí está en `main` (`datos/fuentes/castilla_la_mancha_autonomicas_2023/municipios_resultados.csv`, sha256 `6d44efc5…`); lo que desapareció es la fuente oficial del portal de la Junta.
 - **Acciones.** aut03 Asturias: el propietario aceptó el 05-12 el MANIFEST sin la evidencia del CERA (participación y documento de exclusión); queda dejar la excepción documentada en el MANIFEST, mostrar el aviso en la web y publicar. Ceuta y Melilla: mapas y votos sobre el run vigente, con cuadre y CERA derivado ≤ 2 %; falta publicarlas con la P40 de autonómicas. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
 
 ### 14. Licencia del proyecto · 🟢
