@@ -28,6 +28,7 @@ if not f.is_file():
 shutil.copy(f, sys.argv[3])
 """
 STUB_TABLAS = """#!/usr/bin/env python3
+import modulo_de_usuario  # 1.3.4: como shapely en el runner, solo está en el sitio del usuario (python3 -I no lo ve)
 import os, sys
 from pathlib import Path
 a = sys.argv
@@ -57,6 +58,10 @@ class Arbol(unittest.TestCase):
                   "configuracion/historico_epoca", "herramientas", "orchestracion"):
             (self.raiz / d).mkdir(parents=True)
         self.r2.mkdir()
+        sitio = subprocess.run(["python3", "-c", "import site;print(site.getusersitepackages())"], capture_output=True, text=True,
+                               env={**os.environ, "PYTHONUSERBASE": str(t / "usuario")}).stdout.strip()
+        Path(sitio).mkdir(parents=True)
+        (Path(sitio) / "modulo_de_usuario.py").write_text("", encoding="utf-8")
         self.tmp.mkdir()
         shutil.copy(SCRIPT, self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         (self.raiz / "herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
@@ -83,12 +88,15 @@ class Arbol(unittest.TestCase):
         (self.bin / "curl").chmod(0o755)
 
     def correr(self, altera=None):
-        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "STUB_R2_DIR": str(self.r2), "TMPDIR": str(self.tmp), "STUB_CURL_LOG": str(self.raiz / "curl.log")}
+        env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "STUB_R2_DIR": str(self.r2), "TMPDIR": str(self.tmp), "STUB_CURL_LOG": str(self.raiz / "curl.log"), "PYTHONUSERBASE": str(self.raiz.parent / "usuario")}
         if altera:
             env["STUB_ALTERA"] = altera
         destino = self.raiz / "fuentes"
+        destino.mkdir(exist_ok=True)
+        # 1.3.4: `-E` no es `-I`: un módulo plantado en la carpeta de datos (que además es el cwd) NO debe ejecutarse; solo el del sitio del usuario
+        (destino / "modulo_de_usuario.py").write_text("raise SystemExit(99)\n", encoding="utf-8")
         r = subprocess.run(["bash", str(self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(destino)],
-                           capture_output=True, text=True, env=env)
+                           capture_output=True, text=True, env=env, cwd=destino)
         return r, destino
 
 class ControlT364(Arbol):
