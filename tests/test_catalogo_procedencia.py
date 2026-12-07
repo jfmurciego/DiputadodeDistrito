@@ -56,7 +56,7 @@ def repo_sintetico(raiz: Path, sha_m08=H) -> None:
     escribir(raiz, "motor/configuracion/catalogo_preparacion.yaml", (
         "default_edition: '2025'\nterritories:\n- territory_id: t1\n  editions:\n    '2025':\n"
         "      preparation_evidence: {run_id: 5, package_sha256: " + "e" * 64 + "}\n"
-        "      evidence: {electoral_source: motor/territorios/t1/evidencia/fuentes_electorales/2025/" + H + "/7/receipt.json}\n"))
+        "      evidence: {electoral_source: territorios/t1/evidencia/fuentes_electorales/2025/" + H + "/7/receipt.json}\n"))
 
 
 class CatalogoSintetico(unittest.TestCase):

@@ -30,6 +30,7 @@ class SharedOperationalStateEntrypointTests(unittest.TestCase):
             tmp = Path(td)
             fixture = tmp / "checkout"
             fixture.mkdir()
+            (fixture / "motor").mkdir()
             (fixture / "motor/configuracion").symlink_to(ROOT / "motor/configuracion", target_is_directory=True)
             (fixture / "motor/territorios").symlink_to(ROOT / "motor/territorios", target_is_directory=True)
             shutil.copy2(ROOT / "README.md", fixture / "README.md")

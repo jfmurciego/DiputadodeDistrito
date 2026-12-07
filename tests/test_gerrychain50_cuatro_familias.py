@@ -136,7 +136,7 @@ class CanonicalSeedWiringTests(unittest.TestCase):
         self.assertIn('"${initial_args[@]}"', procedure)
         self.assertIn("ENSEMBLE_INFEASIBLE_AT_DECLARED_GRANULARITY", procedure)
         # La semilla canónica se revalida con el mismo contrato antes de muestrear.
-        self.assertLess(procedure.index('--initial "$canonical_seed" 2>&1'), procedure.index("/opt/ddd-gerrychain/bin/python ddd_core"))
+        self.assertLess(procedure.index('--initial "$canonical_seed" 2>&1'), procedure.index("/opt/ddd-gerrychain/bin/python motor/ddd_core"))
 
 
 if __name__ == "__main__":

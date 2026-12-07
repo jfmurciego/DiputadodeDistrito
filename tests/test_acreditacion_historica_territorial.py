@@ -21,6 +21,7 @@ from herramientas.acreditar_producto_territorial_historico import (
 )
 from herramientas.resolver_activos_durables import DurableAssetBlock, validate_durable_assets
 from herramientas.resolver_ejecucion_completa import build_plan
+from herramientas.rutas_logicas import raiz_motor
 
 ROOT = Path(__file__).resolve().parents[1]
 CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
@@ -81,9 +82,14 @@ def _planner_root(case_dir: Path, entry: dict, td: Path) -> Path:
     root = td / "raiz"
     root.mkdir()
     for item in ROOT.iterdir():
-        if item.name not in {".git", "configuracion", "territorios", "orchestracion"}:
+        if item.name not in {".git", "motor"}:
             (root / item.name).symlink_to(item)
-    shutil.copytree(case_dir / "raiz", root, dirs_exist_ok=True)
+    motor = root / "motor"
+    motor.mkdir()
+    for item in (ROOT / "motor").iterdir():
+        if item.name not in {"configuracion", "territorios", "orchestracion"}:
+            (motor / item.name).symlink_to(item)
+    shutil.copytree(case_dir / "raiz", motor, dirs_exist_ok=True)
     return root
 
 
@@ -104,11 +110,11 @@ def _receipt_rel(territory_id: str) -> str:
 def _receipt(territory_id: str, root: Path = ROOT) -> dict:
     if territory_id in FIXTURE_CASES and root == ROOT:
         return json.loads(FIXTURE_CASES[territory_id][1].read_text(encoding="utf-8"))
-    return json.loads((root / _receipt_rel(territory_id)).read_text(encoding="utf-8"))
+    return json.loads((raiz_motor(root) / _receipt_rel(territory_id)).read_text(encoding="utf-8"))
 
 
 def _accreditation_rel(territory_id: str, run_id: int) -> str:
-    return f"motor/territorios/{territory_id}/evidencia/acreditaciones_historicas/{run_id}.json"
+    return f"territorios/{territory_id}/evidencia/acreditaciones_historicas/{run_id}.json"
 
 
 def _copy_file(root: Path, rel: str) -> None:
@@ -175,7 +181,7 @@ def _copy_case(territory_id: str) -> tuple[Path, tempfile.TemporaryDirectory, st
     record = json.loads((root / acc_rel).read_text(encoding="utf-8"))
     for name in ("gate", "audit"):
         _copy_file(root, record["sealed_evidence"][name]["path"])
-    manifest_rel = f"motor/territorios/{territory_id}/evidencia/ejecuciones_completas/{run_id}.json"
+    manifest_rel = f"territorios/{territory_id}/evidencia/ejecuciones_completas/{run_id}.json"
     if (CONGELADO / manifest_rel).is_file():
         _copy_file(root, manifest_rel)
     # T-349 (D-102): la cadena solo reutiliza un M06 registrado con id canónico exacto. Estos tests ejercitan la acreditación
@@ -437,7 +443,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
     def test_materialization_verifies_actions_archive_identity_and_exact_member_bytes(self):
         source_bytes = (
             CONGELADO
-            / "motor/territorios/aut02/evidencia/acreditaciones_historicas/36321736287/originales/puerta.json"
+            / "territorios/aut02/evidencia/acreditaciones_historicas/36321736287/originales/puerta.json"
         ).read_bytes()
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
@@ -546,7 +552,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
 
         manifest_path = (
             root
-            / "motor/territorios/aut07/evidencia/ejecuciones_completas"
+            / "territorios/aut07/evidencia/ejecuciones_completas"
             / f"{run_id}.json"
         )
         manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -637,7 +643,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
         bad_state["electoral_product_available"] = False
         bad_state["evidence"] = {"territorial_product": receipt_rel}
         bad_state["last_valid_checkpoint"] = {"run_id": int(asset["run_id"]), "stage": "M06"}
-        catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
+        catalog = root / "configuracion/catalogo_preparacion.yaml"
         catalog.parent.mkdir(parents=True, exist_ok=True)
         catalog.write_text(
             yaml.safe_dump(

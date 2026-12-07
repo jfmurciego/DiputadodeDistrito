@@ -157,7 +157,7 @@ def prepare_root(
         rel = "territorios/demo/evidencia/catalogo/territorial_product_2025.json"
         evidence["territorial_product"] = rel
         write_json(
-            root / rel,
+            root / "motor" / rel,
             {
                 "schema": "ddd.catalog-evidence/1.0",
                 "kind": "territorial_product",
@@ -192,7 +192,7 @@ def prepare_root(
         rel = "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
         evidence["electoral_source"] = rel
         write_json(
-            root / rel,
+            root / "motor" / rel,
             {
                 "schema": "ddd.catalog-evidence/1.0",
                 "kind": "electoral_source",
@@ -213,7 +213,7 @@ def prepare_root(
         rel = "territorios/demo/evidencia/catalogo/electoral_product_2025.json"
         evidence["electoral_product"] = rel
         write_json(
-            root / rel,
+            root / "motor" / rel,
             {
                 "schema": "ddd.catalog-evidence/1.0",
                 "kind": "electoral_product",
@@ -242,8 +242,8 @@ def prepare_root(
     state = {
         "territory_declared": True,
         "preparation_status": "READY",
-        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+        "contract_path": "territorios/demo/config/demo_2025.yaml",
+        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
         "electoral_source_declaration": None,
         "territorial_sources_prepared": source,
         "territorial_contract_complete": True,
@@ -295,7 +295,7 @@ def plan(root: Path, **kwargs) -> dict:
 def m08_enlaza_m06_vigente(root, territory_id, territorial, electoral):
     """T-247: el M08 del catálogo pertenece al M06 vigente si el manifiesto de SU run tiene la fase 02 apuntando al run
     y al sha256 del M06 vigente (puede ser otro run: la 00 hija «Reutilizar» hace la 04 sobre el M06 de la 00 madre)."""
-    path = root / f"motor/territorios/{territory_id}/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
+    path = root / f"territorios/{territory_id}/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
     if not path.is_file():
         return False
     fases = json.loads(path.read_text(encoding="utf-8")).get("phases") or []
@@ -401,7 +401,7 @@ class ContinueFromLastValidTests(unittest.TestCase):
 
     def test_castilla_la_mancha_m08_reuse_follows_m06_lineage(self):
         root = raiz_previo_r3(canonico=True)  # T-322: estado congelado previo a r3
-        state = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text())
+        state = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text())
         state = next(r for r in state["territories"] if r["territory_id"] == "aut08")["editions"]["2025"]
         territorial = json.loads((root / state["evidence"]["territorial_product"]).read_text())
         electoral = json.loads((root / state["evidence"]["electoral_product"]).read_text())
@@ -409,7 +409,7 @@ class ContinueFromLastValidTests(unittest.TestCase):
             territory="Castilla-La Mancha",
             edition="2025",
             execution_mode="reuse",
-            catalog=root / "motor/configuracion/catalogo_preparacion.yaml",
+            catalog=root / "configuracion/catalogo_preparacion.yaml",
             root_dir=root,
             optimization_algorithm="Canónico",
             force_selected_algorithm=True,

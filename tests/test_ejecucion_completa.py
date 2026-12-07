@@ -283,7 +283,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
     def test_reuse_plan_reruns_generation_for_noncanonical_selected_algorithm(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            contract = root / "motor/territorios/demo/config/demo_2025.yaml"
+            contract = root / "territorios/demo/config/demo_2025.yaml"
             contract.parent.mkdir(parents=True)
             contract.write_text(yaml.safe_dump({
                 "meta": {
@@ -347,9 +347,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                                     "2025": {
                                         "territory_declared": True,
                                         "preparation_status": "READY",
-                                        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                                        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
-                                        "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
+                                        "contract_path": "territorios/demo/config/demo_2025.yaml",
+                                        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
+                                        "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
                                         "territorial_contract_complete": True,
                                         "production_authorization": "AUTHORIZED",
                                         "last_valid_checkpoint": {"run_id": 101, "stage": "M06"},
@@ -408,8 +408,8 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                     "editions": {"2025": {
                         "territory_declared": True,
                         "preparation_status": "READY",
-                        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                        "contract_path": "territorios/demo/config/demo_2025.yaml",
+                        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                         "electoral_source_declaration": None,
                         "territorial_sources_prepared": False,
                         "territorial_contract_complete": True,
@@ -437,7 +437,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                 "source_commit": "1" * 40,
                 "election_id": "demo_2024",
             }), encoding="utf-8")
-            registry = root / "motor/configuracion/registro_electoral.yaml"
+            registry = root / "configuracion/registro_electoral.yaml"
             registry.parent.mkdir(parents=True)
             registry.write_text(yaml.safe_dump({
                 "schema": "ddd-election-registry/1.0",
@@ -480,9 +480,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                     "editions": {"2025": {
                         "territory_declared": True,
                         "preparation_status": "READY",
-                        "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
-                        "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
+                        "contract_path": "territorios/demo/config/demo_2025.yaml",
+                        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
+                        "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
                         "territorial_sources_prepared": False,
                         "territorial_contract_complete": True,
                         "territorial_product_available": False,
@@ -512,7 +512,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
     def test_gerrychain_50_cannot_bypass_incomplete_contract_after_m02_change(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            contract = root / "motor/territorios/demo/config/demo_2025.yaml"
+            contract = root / "territorios/demo/config/demo_2025.yaml"
             contract.parent.mkdir(parents=True)
             contract.write_text(yaml.safe_dump({
                 "meta": {"territory_id": "demo", "status": "generation_ready"},
@@ -529,9 +529,9 @@ class FullProjectOrchestratorTests(unittest.TestCase):
                         "editions": {"2025": {
                             "territory_declared": True,
                             "preparation_status": "READY",
-                            "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
-                            "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
-                            "electoral_source_declaration": "motor/territorios/demo/config/elecciones/vigente.yaml",
+                            "contract_path": "territorios/demo/config/demo_2025.yaml",
+                            "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
+                            "electoral_source_declaration": "territorios/demo/config/elecciones/vigente.yaml",
                             "territorial_contract_complete": True,
                             "territorial_sources_prepared": True,
                             "territorial_product_available": True,
@@ -596,7 +596,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
             "invalid_digest": lambda state: state["preparation_evidence"].update(artifact_sha256="bad"),
             "missing_package_sha": lambda state: state["preparation_evidence"].pop("package_sha256", None),
             "wrong_provenance": lambda state: state.update(
-                territorial_source_declaration="motor/territorios/aut01/config/fuentes_oficiales.yaml"
+                territorial_source_declaration="territorios/aut01/config/fuentes_oficiales.yaml"
             ),
         }
         for name, mutate in mutations.items():
@@ -676,7 +676,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
 def m08_enlaza_m06_vigente(root, territory_id, territorial, electoral):
     """T-247: el M08 del catálogo pertenece al M06 vigente si el manifiesto de SU run tiene la fase 02 apuntando al run
     y al sha256 del M06 vigente (puede ser otro run: la 00 hija «Reutilizar» hace la 04 sobre el M06 de la 00 madre)."""
-    path = root / f"motor/territorios/{territory_id}/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
+    path = root / f"territorios/{territory_id}/evidencia/ejecuciones_completas/{electoral['run_id']}.json"
     if not path.is_file():
         return False
     fases = json.loads(path.read_text(encoding="utf-8")).get("phases") or []
@@ -687,7 +687,7 @@ def m08_enlaza_m06_vigente(root, territory_id, territorial, electoral):
 class CastillaLaManchaReuseCurrentDurableInputsTests(unittest.TestCase):
     def test_current_complete_product_is_durable_and_reusable(self):
         root = raiz_previo_r3(canonico=True)  # T-322: estado congelado previo a r3
-        data = load(root / "motor/configuracion/catalogo_preparacion.yaml")
+        data = load(root / "configuracion/catalogo_preparacion.yaml")
         row = next(
             r for r in data["territories"]
             if r["territory_id"] == "aut08"
@@ -715,7 +715,7 @@ class CastillaLaManchaReuseCurrentDurableInputsTests(unittest.TestCase):
             territory="Castilla-La Mancha",
             edition="2025",
             execution_mode="reuse",
-            catalog=root / "motor/configuracion/catalogo_preparacion.yaml",
+            catalog=root / "configuracion/catalogo_preparacion.yaml",
             root_dir=root,
         )
         self.assertEqual(plan["existing"]["territorial_product"]["run_id"], territorial["run_id"])

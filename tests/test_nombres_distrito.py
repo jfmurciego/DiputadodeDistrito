@@ -13,7 +13,7 @@ class NombresDistrito(unittest.TestCase):
             published=list(csv.DictReader(source))
         expected=[]
         for territory,relative in sorted(config["territories"].items()):
-            expected.extend(build_names(territory,ROOT/relative,config["dominant_municipality_threshold"]))
+            expected.extend(build_names(territory,ROOT/"motor"/relative,config["dominant_municipality_threshold"]))
         expected.sort(key=lambda row:(row["territory"],row["district_id"]))
         self.assertEqual(len(published),214); self.assertEqual(len(expected),214)
         self.assertEqual(len({row["district_name"] for row in published}),214)

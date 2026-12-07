@@ -69,7 +69,7 @@ class ResolverIndustrialTests(unittest.TestCase):
         self.assertEqual(row["resolution_mode"], "materialized_election_contract")
         self.assertEqual(
             row["election_contract"],
-            "motor/territorios/aut02/config/elecciones/aragon_cortes_2026.json",
+            "territorios/aut02/config/elecciones/aragon_cortes_2026.json",
         )
 
     def test_aragon_materialized_contract_is_pinned_for_reuse(self):
@@ -78,10 +78,10 @@ class ResolverIndustrialTests(unittest.TestCase):
         m07 = (cfg.get("modulos") or {}).get("modulo_07_agregar_resultados_electorales") or {}
         self.assertEqual(
             m07.get("election_contract"),
-            "motor/territorios/aut02/config/elecciones/aragon_cortes_2026.json",
+            "territorios/aut02/config/elecciones/aragon_cortes_2026.json",
         )
         self.assertFalse((cfg.get("meta") or {}).get("electoral_sources_declaration"))
-        contract_path = ROOT / m07["election_contract"]
+        contract_path = ROOT / "motor" / m07["election_contract"]
         contract = json.loads(contract_path.read_text(encoding="utf-8"))
         self.assertTrue(mismo_territorio(contract["territory_id"], "aut02"))  # T-220: el contrato conserva el id viejo
         self.assertEqual(contract["election_id"], "aragon_cortes_2026-02-08")

@@ -33,7 +33,7 @@ class ComunidadesInteresContract(unittest.TestCase):
     def test_source_enabled_coincide_con_yaml_territorial(self):
         contract=json.loads(CONTRACT.read_text(encoding="utf-8"))
         for territory_id, territory in contract["territories"].items():
-            cfg=yaml.safe_load((ROOT/territory["configuration"]).read_text(encoding="utf-8")) or {}
+            cfg=yaml.safe_load((ROOT/"motor"/territory["configuration"]).read_text(encoding="utf-8")) or {}
             comarcas=(((cfg.get("io") or {}).get("input") or {}).get("comarcas") or {})
             expected=bool(comarcas.get("enabled",False))
             self.assertIs(

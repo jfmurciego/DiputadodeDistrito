@@ -38,9 +38,9 @@ def territory_state(tid: str, name: str) -> dict:
             "2025": {
                 "territory_declared": True,
                 "preparation_status": "READY",
-                "contract_path": f"motor/territorios/{tid}/config/{tid}_2025.yaml",
-                "territorial_source_declaration": f"motor/territorios/{tid}/config/fuentes.yaml",
-                "electoral_source_declaration": f"motor/territorios/{tid}/config/elecciones/vigente.yaml",
+                "contract_path": f"territorios/{tid}/config/{tid}_2025.yaml",
+                "territorial_source_declaration": f"territorios/{tid}/config/fuentes.yaml",
+                "electoral_source_declaration": f"territorios/{tid}/config/elecciones/vigente.yaml",
                 "territorial_sources_prepared": True,
                 "territorial_contract_complete": True,
                 "territorial_product_available": True,
@@ -50,8 +50,8 @@ def territory_state(tid: str, name: str) -> dict:
                 "production_authorization": "AUTHORIZED",
                 "last_valid_checkpoint": {"run_id": 10, "stage": "M06"},
                 "evidence": {
-                    "territorial_product": f"motor/territorios/{tid}/evidencia/catalogo/territorial_product_2025.json",
-                    "electoral_source": f"motor/territorios/{tid}/evidencia/catalogo/electoral_source_2025.json",
+                    "territorial_product": f"territorios/{tid}/evidencia/catalogo/territorial_product_2025.json",
+                    "electoral_source": f"territorios/{tid}/evidencia/catalogo/electoral_source_2025.json",
                 },
             }
         },
@@ -127,7 +127,7 @@ def write_fixture(root: Path) -> None:
                     "artifact_name": f"ddd-electoral-package-{tid}-2025-20",
                     "artifact_sha256": "1" * 64,
                     "election_id": f"{tid}_2025",
-                    "declaration": f"motor/territorios/{tid}/config/elecciones/vigente.yaml",
+                    "declaration": f"territorios/{tid}/config/elecciones/vigente.yaml",
                 },
                 indent=2,
             )

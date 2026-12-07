@@ -271,7 +271,7 @@ class ElectoralSourceRecoveryPrecedenceTests(unittest.TestCase):
             catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog.parent.mkdir(parents=True)
             declared = (
-                "motor/territorios/demo/evidencia/fuentes_electorales/2025/"
+                "territorios/demo/evidencia/fuentes_electorales/2025/"
                 "actual/receipt.json"
             )
             catalog.write_text(
@@ -289,7 +289,7 @@ class ElectoralSourceRecoveryPrecedenceTests(unittest.TestCase):
                 root / "motor/territorios/demo/evidencia/catalogo/"
                 "electoral_source_2025.json"
             )
-            active = root / declared
+            active = root / "motor" / declared
             for p in (legacy, active):
                 p.parent.mkdir(parents=True, exist_ok=True)
             legacy.write_text(json.dumps({"run_id": 100}), encoding="utf-8")

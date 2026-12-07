@@ -10,8 +10,8 @@ ROOT = Path(__file__).resolve().parents[1]
 from tests._estado_congelado import raiz  # noqa: E402  (T-253: copia congelada, no el estado vivo)
 
 FIX = raiz()
-DECL = FIX / "motor/territorios/aut03/config/elecciones/asturias_jgpa_2023_vigente.yaml"
-CROSSWALK = FIX / "motor/territorios/aut03/config/elecciones/asturias_2023_oviedo_special_crosswalk.json"
+DECL = FIX / "territorios/aut03/config/elecciones/asturias_jgpa_2023_vigente.yaml"
+CROSSWALK = FIX / "territorios/aut03/config/elecciones/asturias_2023_oviedo_special_crosswalk.json"
 
 
 class AsturiasElectoralReconciliationTests(unittest.TestCase):

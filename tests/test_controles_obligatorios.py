@@ -22,7 +22,7 @@ REGISTRO = RAIZ / "motor/configuracion" / "controles_obligatorios.yaml"
 
 def _cargar() -> tuple[dict, str, ast.Module]:
     reg = yaml.safe_load(REGISTRO.read_text(encoding="utf-8"))
-    fuente = (RAIZ / reg["motor"]).read_text(encoding="utf-8")
+    fuente = (RAIZ / "motor" / reg["motor"]).read_text(encoding="utf-8")
     return reg, fuente, ast.parse(fuente)
 
 

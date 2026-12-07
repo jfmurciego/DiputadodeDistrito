@@ -66,7 +66,7 @@ class DesignA(unittest.TestCase):
                 for flag,key in checks:
                     if state.get(flag):
                         self.assertIn(key,evidence,(row["territory_id"],flag))
-                        q=ROOT/evidence[key]
+                        q=ROOT/"motor"/evidence[key]
                         self.assertTrue(q.is_file() and q.stat().st_size>0,(row["territory_id"],key))
 
     def test_preparation_uses_common_registry_and_generation_keeps_readiness_gate(self):

@@ -206,7 +206,7 @@ class CongressCandidateCertifierTests(unittest.TestCase):
 
     def test_trusted_evidence_is_pinned_and_candidate_fields_are_compared_exactly(self):
         contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
-        trusted = _trusted_evidence(ROOT, contract)
+        trusted = _trusted_evidence(ROOT / "motor", contract)
         self.assertEqual(trusted["topology_gate"], "BLOCKED")
         self.assertEqual(len(trusted["units"]), 52)
 

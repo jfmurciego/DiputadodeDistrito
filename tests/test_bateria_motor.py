@@ -79,7 +79,7 @@ class BateriaMotor(unittest.TestCase):
             cfg_dir = root / "motor/territorios" / "aut10" / "config"
             cfg_dir.mkdir(parents=True)
             d = {"territory": {"id": "aut10", "edition": 2025, **anos_decl},
-                 "source_bindings": {"poblacion_por_sexo_y_edad": {}, "secciones_censales": {"materialized_path": "motor/inputs/x.zip"}}}
+                 "source_bindings": {"poblacion_por_sexo_y_edad": {}, "secciones_censales": {"materialized_path": "inputs/x.zip"}}}
             (cfg_dir / "fuentes_oficiales.yaml").write_text(yaml.safe_dump(d), encoding="utf-8")
 
         def generar(root, anio_contrato, modo):
@@ -95,7 +95,7 @@ class BateriaMotor(unittest.TestCase):
                     declaracion(Path(td))
                     d = generar(Path(td), anio, modo)
                 self.assertEqual((d["territory"]["population_year"], d["territory"]["section_year"]), (anio, anio))
-                self.assertEqual(d["source_bindings"]["secciones_censales"]["materialized_path"], f"motor/inputs/seccionado_{anio}.zip")
+                self.assertEqual(d["source_bindings"]["secciones_censales"]["materialized_path"], f"inputs/seccionado_{anio}.zip")
                 self.assertEqual("snapshot" in d["source_bindings"]["secciones_censales"], modo == "shapefile")
                 resultados[(anio, modo)] = d
         # control negativo: otro año en el contrato da otros años y otra ruta (fallaría si se usase un año fijo)
@@ -551,7 +551,7 @@ class BateriaMotor2EnActions(unittest.TestCase):
             h = hashlib.sha256((out / "vigente.csv").read_bytes()).hexdigest()
             self.assertEqual(self._con_bloque_vigente(out, "aut13", {"estado": "VALIDO", "sha256_origen": h})["estado"], "OK")
             r = self._con_bloque_vigente(out, "aut13", {"estado": "VALIDO", "sha256_origen": "f" * 64,
-                                                          "origen": "motor/datos/composicion/madrid.csv"})
+                                                          "origen": "datos/composicion/madrid.csv"})
             self.assertEqual(r["estado"], "NO_EVALUABLE")  # otro vigente en la competición: nunca se compara en silencio
             self.assertIn("vigente distinto del publicado", r["motivo"])
             self.assertEqual((self._aceptar(out, "aut13")["rc"], self._aceptar(out, "aut13")["vigente_sin"]), (1, ["aut13"]))

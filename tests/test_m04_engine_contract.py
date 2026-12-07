@@ -14,8 +14,8 @@ class M04EngineContract(unittest.TestCase):
         self.assertEqual(contract["status"],"ACTIVE")
         self.assertEqual(contract["engine_id"],"ddd_core.m04_seed_engine")
         self.assertIs(contract["dynamic_loading_allowed"],False)
-        self.assertTrue((ROOT/contract["active_entrypoint"]).is_file())
-        self.assertTrue((ROOT/contract["cli_entrypoint"]).is_file())
+        self.assertTrue((ROOT/"motor"/contract["active_entrypoint"]).is_file())
+        self.assertTrue((ROOT/"motor"/contract["cli_entrypoint"]).is_file())
 
     def test_entrypoints_publicos_no_seleccionan_version_ni_cargan_dinamicamente(self):
         for path in PUBLIC_ENTRYPOINTS:
