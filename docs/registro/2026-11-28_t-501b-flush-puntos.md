@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-28_t-501b-flush-puntos.md

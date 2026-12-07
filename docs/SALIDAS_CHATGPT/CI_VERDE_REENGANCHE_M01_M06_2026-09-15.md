@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/SALIDAS_CHATGPT/CI_VERDE_REENGANCHE_M01_M06_2026-09-15.md

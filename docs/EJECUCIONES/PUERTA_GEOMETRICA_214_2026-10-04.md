@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/EJECUCIONES/PUERTA_GEOMETRICA_214_2026-10-04.md

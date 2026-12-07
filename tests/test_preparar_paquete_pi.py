@@ -45,8 +45,8 @@ FICHEROS = {
 }
 ESPERADOS = [
     "ddd_core/__init__.py", "ddd_core/x.py", "ddd_core/y.py",
-    "documentacion/ARQUITECTURA/DESLINDE_1_0.md", "docs/ESTUDIOS/T179_nat/informe.md", "docs/ESTUDIOS/T196_bateria.md",
-    "docs/ESTUDIOS/T64_comarcas.md", "docs/ESTUDIOS/T64_comarcas/c.csv",
+    "docs/ESTUDIOS/T179_nat/informe.md", "docs/ESTUDIOS/T196_bateria.md",
+    "docs/ESTUDIOS/T64_comarcas.md", "docs/ESTUDIOS/T64_comarcas/c.csv", "documentacion/ARQUITECTURA/DESLINDE_1_0.md",
     "paquetes/deslinde/README.md", "paquetes/deslinde/pyproject.toml",
     "paquetes/deslinde/src/deslinde/__init__.py", "paquetes/deslinde/src/deslinde/a.py",
     "paquetes/deslinde/src/deslinde/b.py",

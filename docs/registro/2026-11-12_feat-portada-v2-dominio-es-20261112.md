@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-12_feat-portada-v2-dominio-es-20261112.md

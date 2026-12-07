@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-14_t203-procedencia-por-eleccion.md

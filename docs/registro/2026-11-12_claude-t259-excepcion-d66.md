@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-12_claude-t259-excepcion-d66.md

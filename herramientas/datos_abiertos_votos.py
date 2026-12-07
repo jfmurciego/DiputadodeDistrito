@@ -35,7 +35,7 @@ import doble_vuelta as dv  # noqa: E402
 import fuente_nazioenbehatokia as fn  # noqa: E402
 from ddd_core import territorio_ids as tid  # noqa: E402
 
-SALIDA = ROOT / "archivo/docs/ESTUDIOS/T476" / "votos"
+SALIDA = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T476" / "votos"
 BLOQUES_CSV = ROOT / "configuracion" / "bloques_partidos_2026-11-25.csv"
 ALIAS_CSV = ROOT / "configuracion" / "alias_partidos_generales.csv"
 ALIAS_BOE_CSV = ROOT / "configuracion" / "alias_siglas_boe_espejo.csv"

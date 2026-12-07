@@ -363,7 +363,7 @@ class Retomar(Congelado):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             srv = lote_release(d / "srv")
-            for n in ("herramientas", "docs"):
+            for n in ("herramientas", "documentacion"):
                 (d / n).symlink_to(ROOT / n)
             bin_ = d / "bin"
             bin_.mkdir()
@@ -427,7 +427,7 @@ class PruebaSinRelease(Congelado):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             lote_release(d / "lote", con_deslinde=False)
-            for n in ("herramientas", "docs"):
+            for n in ("herramientas", "documentacion"):
                 (d / n).symlink_to(ROOT / n)
             bin_ = d / "bin"
             bin_.mkdir()

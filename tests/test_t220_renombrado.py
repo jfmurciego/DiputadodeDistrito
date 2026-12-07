@@ -199,7 +199,7 @@ class SinIdsViejos(unittest.TestCase):
         # URL, rutas públicas o de datos derivados (no se renombran, D-61) y claves R2 `<id>/<run>/…`.
         # y nombres de fichero de datos derivados (`congreso_soria.csv`, `<id>.zip` de un M06 publicado).
         url = re.compile(r"\w+://\S+|(site/data|datos/resultados/finales|diagnostico/auto)/\w+|\bdatos(_abiertos)?/[\w/.\-]+"
-                         r"|(?<![\w/])(docs|resultados|data)/[\w/.\-]+|\b\w+\.(csv|zip)\b|(?<![\w/])\w+/\d+(?=[/\"'])")
+                         r"|(?<![\w/])((archivo/)?docs|documentacion|resultados|data)/[\w/.\-]+|\b\w+\.(csv|zip)\b|(?<![\w/])\w+/\d+(?=[/\"'])")
         alias = re.compile(r"\b(aut|nac)\d\d\b")  # una línea que nombra el id viejo y el nuevo documenta el alias
         malos = []
         for f in _ls_files():

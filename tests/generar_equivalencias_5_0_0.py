@@ -25,7 +25,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 TABLA = ROOT / "configuracion" / "notacion_territorial.csv"
 CATALOGO = ROOT / "configuracion" / "catalogo_territorios_espana_2025.yaml"
-SALIDA = ROOT / "documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md"
+SALIDA = ROOT / "documentacion" / "ARQUITECTURA" / "EQUIVALENCIAS_5_0_0.md"
 
 FASES = [  # (viejo, nuevo)
     ("M01 `01_preparar_base_territorial.py`", "P21 población y secciones + P22 geometría"),

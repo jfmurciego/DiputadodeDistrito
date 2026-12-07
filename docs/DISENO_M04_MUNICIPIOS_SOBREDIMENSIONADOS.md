@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS.md

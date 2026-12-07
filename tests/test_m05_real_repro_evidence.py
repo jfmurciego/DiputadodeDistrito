@@ -3,7 +3,7 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "archivo/docs/EJECUCIONES/2026-09-18_CYL_M05_FOCAL_LOCAL.json"
+MANIFEST = ROOT / "archivo" / "docs" / "EJECUCIONES" / "2026-09-18_CYL_M05_FOCAL_LOCAL.json"
 CHECKER = ROOT / "herramientas" / "verificar_evidencia_m05_real.py"
 
 

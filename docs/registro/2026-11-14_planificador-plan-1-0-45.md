@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-14_planificador-plan-1-0-45.md

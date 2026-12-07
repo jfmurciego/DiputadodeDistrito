@@ -32,7 +32,7 @@ from decimal import Decimal, InvalidOperation
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-LIBRO = RAIZ / "documentacion/costes" / "libro.jsonl"
+LIBRO = RAIZ / "documentacion" / "costes" / "libro.jsonl"
 ROLES = ("implementador", "coordinador", "planificador", "operador", "auditoria", "revisor", "motor")
 _SESION = re.compile(r"^session_[A-Za-z0-9]+$")
 # T-513 (D-217, informe T-509 apartado 4): un chat de rol no pasa de 200.000 tokens usados ni de linaje 6, y la

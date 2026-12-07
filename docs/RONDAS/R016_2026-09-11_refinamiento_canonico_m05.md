@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/RONDAS/R016_2026-09-11_refinamiento_canonico_m05.md

@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/ORQUESTACION/G10_SEMANTICA_Y_REENGANCHE_V2.md

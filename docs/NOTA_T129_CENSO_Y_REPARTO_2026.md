@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/NOTA_T129_CENSO_Y_REPARTO_2026.md

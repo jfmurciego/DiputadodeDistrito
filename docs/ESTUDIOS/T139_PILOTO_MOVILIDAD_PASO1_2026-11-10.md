@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/T139_PILOTO_MOVILIDAD_PASO1_2026-11-10.md

@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/T-83A_DISENO_HISTORICO_M07.md

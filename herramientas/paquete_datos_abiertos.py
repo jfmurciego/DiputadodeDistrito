@@ -39,7 +39,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import licencias_fuentes as lf  # noqa: E402
 
-VOTOS = ROOT / "archivo/docs/ESTUDIOS/T476" / "votos"
+VOTOS = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T476" / "votos"
 CSV_VOTOS = ("votos_partido_distrito.csv", "composicion_distrito.csv")
 NOMBRE = "diputado-de-distrito-congreso-2023"
 TITULO = "Diputado de Distrito: distritos y resultados por provincia (Congreso, 2023)"

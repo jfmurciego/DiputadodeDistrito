@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/SALIDAS_CHATGPT/CYL_PRODUCCION_2026-09-18.md

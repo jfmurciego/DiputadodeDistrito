@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/AUDITORIA_C07_CASO_SINTETICO_ADVERSARIAL.md

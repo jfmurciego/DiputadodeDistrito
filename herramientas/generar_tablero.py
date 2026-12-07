@@ -23,8 +23,8 @@ from collections import Counter
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-FICHAS = RAIZ / "archivo/docs/tareas"
-TABLERO = RAIZ / "archivo/docs/TABLERO.md"
+FICHAS = RAIZ / "archivo" / "docs" / "tareas"
+TABLERO = RAIZ / "archivo" / "docs" / "TABLERO.md"
 ESTADOS_ABIERTOS = ("PENDIENTE", "EN_CURSO", "REVISION", "RETENIDA", "ESPERA_PROPIETARIO", "ESPERA_CRITERIO")
 ESTADOS_CERRADOS = ("HECHA", "CERRADA")
 ESTADOS = ESTADOS_ABIERTOS + ESTADOS_CERRADOS

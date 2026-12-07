@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-12-02_claude-t678b-acotar-filtro-t598a.md

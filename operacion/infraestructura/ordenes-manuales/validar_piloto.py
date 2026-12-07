@@ -129,7 +129,7 @@ def f04(repo):
         package_hash=sha((package/'prepared_sources.zip').read_bytes())
         identity=territorial_identity(territory_id=territory,edition='2025',population_year=2025,section_year=2025,
                                      package_sha256=package_hash,compatibility_identity_sha256=report['compatibility_identity_sha256'])
-        receipt=read(repo/row['receipt'])
+        receipt=read(repo/('archivo/'+row['receipt'] if row['receipt'].startswith('docs/') else row['receipt']))  # T-750b2: la matriz cita docs/
         require(row['package_sha256']==package_hash and row['territorial_identity_sha256']==identity['territorial_identity_sha256'], 'Matriz contradice bytes')
         require(all(receipt[k]==v for k,v in identity.items()),'Receipt contradice identidad')
         checked.append({'territory':territory,'package_sha256':package_hash,'report_sha256':report_hash,'status':'PASS'})

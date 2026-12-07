@@ -57,7 +57,7 @@ HUELLAS_FIJAS_A = {  # las de la función A (antes de T-205; regeneradas en T-26
     "alava": "28b4350290cea09f1150e4b97597309d1a326b36b6641dd02393a3c871a500f0",
     "aut19": "5d464977e086fd71c359af9d0c444296660e9bfd55e65ea2ba5f486b37c3674e",
 }
-ESTUDIO = ROOT / "archivo/docs/ESTUDIOS/T132_BATERIA_MOTOR"
+ESTUDIO = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T132_BATERIA_MOTOR"
 
 
 def unidades(t):

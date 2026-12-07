@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/ORQUESTACION/PROCEDIMIENTO_POR_TRAMO_CERTIFICADO_V1.md

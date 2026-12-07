@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/ESTUDIOS/T528_SEGUNDA_COPIA_BLOQUEO_Y_SIMULACRO_2026-11-29.md

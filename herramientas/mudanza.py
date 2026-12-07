@@ -220,7 +220,7 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
         docs_map = {k: v for k, v in orig.items() if k.startswith("docs/")}
 
         def cadena_docs(m: re.Match) -> str:
-            """`ROOT / "docs" / "ESTUDIOS" / "T64_x" / "f.csv"` → `ROOT / "archivo/docs/ESTUDIOS/T64_x" / "f.csv"` (el prefijo más largo del mapa)."""
+            """`ROOT / "docs" / "ESTUDIOS" / "T64_x" / "f.csv"` → `ROOT / "archivo" / "docs" / "ESTUDIOS" / "T64_x" / "f.csv"` (el prefijo más largo del mapa)."""
             if _marcada(m):
                 return m.group(0)
             partes = ["docs"] + re.findall(r"""["']([^"'/\n]+)["']""", m.group("cadena"))
@@ -229,7 +229,8 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
                 if clave in docs_map:
                     cuenta["docs (cadena de literales)"] += 1
                     resto = "".join(f' / "{x}"' for x in partes[n:])
-                    return f'{m.group(1)}"{docs_map[clave]}"{resto}'
+                    destino = " / ".join(f'"{x}"' for x in docs_map[clave].split("/"))  # trozo a trozo: sigue siendo una ruta compuesta
+                    return f'{m.group(1)}{destino}{resto}'
             return m.group(0)
 
         res = re.sub(r"""(?<![\"'])(?<![\"']\s)(/\s*)["']docs["'](?P<cadena>(?:\s*/\s*["'][^"'/\n]+["'])+)""", cadena_docs, res)

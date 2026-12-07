@@ -67,7 +67,7 @@ class ReferenciasPorNombre(unittest.TestCase):
 
 class Equivalencias(unittest.TestCase):
     def test_documento_generado_al_dia(self):
-        doc = ROOT / "documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md"
+        doc = ROOT / "documentacion" / "ARQUITECTURA" / "EQUIVALENCIAS_5_0_0.md"
         self.assertEqual(doc.read_text(encoding="utf-8"), gen.generar(), "ejecuta tests/generar_equivalencias_5_0_0.py")
 
     def test_recuentos_y_sufijo_350(self):

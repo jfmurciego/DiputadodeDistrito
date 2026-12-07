@@ -51,7 +51,7 @@ class Clasificador(unittest.TestCase):
             (repo / "tests" / "test_lee_docs.py").write_text(self.LECTOR if lectores else "x = 1\n")
             (repo / "tests" / "test_lee_claude.py").write_text('R = ROOT / ".claude/rules/workflows.md"\n' if lectores else "y = 1\n")
             (repo / "tests" / "test_codigo.py").write_text("import herramientas\n")
-            (repo / "tests" / "test_partes.py").write_text('P = ROOT / "documentacion/PLAN.md"\n' if lectores else "v = 1\n")
+            (repo / "tests" / "test_partes.py").write_text('P = ROOT / "documentacion" / "PLAN.md"\n' if lectores else "v = 1\n")
             (repo / "tests" / "_ayudante.py").write_text('R = ROOT / ".claude" / "rules"\n' if lectores else "u = 1\n")
             (repo / "tests" / "test_usa_ayudante.py").write_text("from tests import _ayudante\n")
             (repo / "tests" / "test_t220_renombrado.py").write_text("z = 1\n")
@@ -189,7 +189,7 @@ class ControlLectores(Clasificador):
 
     def test_el_detector_ve_las_rutas_por_partes(self):
         with tempfile.TemporaryDirectory() as raw:
-            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ('ROOT / "documentacion/PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
+            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ('ROOT / "documentacion" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
                                ('"CLAUDE.md"', True), ('"documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
                 f = Path(raw) / "t.py"; f.write_text(f"x = {texto}\n")
                 self.assertEqual(lee_la_documentacion(f), lee, texto)

@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from herramientas import rutas_r2 as r  # noqa: E402
 from ddd_core import territorio_ids as ti  # noqa: E402
 
-CRUCE = ROOT / "archivo/docs/ESTUDIOS/T435_ESTRUCTURA_R2" / "CRUCE_claves.csv"
+CRUCE = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T435_ESTRUCTURA_R2" / "CRUCE_claves.csv"
 
 
 class Arbol(unittest.TestCase):

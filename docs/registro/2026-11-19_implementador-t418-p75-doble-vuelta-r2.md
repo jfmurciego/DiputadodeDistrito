@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-11-19_implementador-t418-p75-doble-vuelta-r2.md

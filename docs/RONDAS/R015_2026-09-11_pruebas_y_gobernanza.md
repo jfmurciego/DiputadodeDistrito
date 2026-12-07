@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/RONDAS/R015_2026-09-11_pruebas_y_gobernanza.md

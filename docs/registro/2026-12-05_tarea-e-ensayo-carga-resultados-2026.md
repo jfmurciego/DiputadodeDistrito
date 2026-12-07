@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/documentacion/registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md

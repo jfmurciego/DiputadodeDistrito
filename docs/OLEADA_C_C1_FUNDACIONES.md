@@ -1,1 +1,0 @@
-/tmp/claude-0/s/019977620367/scratchpad/d/archivo/docs/OLEADA_C_C1_FUNDACIONES.md
