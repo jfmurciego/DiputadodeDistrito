@@ -18,7 +18,7 @@ El estado operativo por territorio no está en este documento: lo genera el sist
 
 **Estado generado automáticamente desde el catálogo y las evidencias durables. No editar manualmente este bloque.**
 
-Actualizado: 2026-12-06T08:43:30.047784+00:00 · País: **ES · España** · Edición: **2025**
+Actualizado: 2026-12-07T07:42:36.161229+00:00 · País: **ES · España** · Edición: **2025**
 
 ## Resumen
 
@@ -52,7 +52,7 @@ FT = **fuentes territoriales (01)** · G = **generación territorial (02)** · F
 | **14 Región de Murcia** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43752744562 · SUCCESS | — | — | — |
 | **15 Comunidad Foral de Navarra** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43753347645 · SUCCESS | — | — | — |
 | **16 País Vasco** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43752121775 · SUCCESS | — | — | — |
-| **17 La Rioja** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 43754082828 · SUCCESS | — | — | — |
+| **17 La Rioja** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 47713023418 · SUCCESS | — | — | — |
 | **18 Ceuta** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 47598808416 · SUCCESS | — | — | — |
 | **19 Melilla** | 🟢 | 🟢 | 🟢 | 🟢 | ⚪ | Cadena completa validada | 47598808416 · SUCCESS | — | — | — |
 | **Nacional Álava** | 🟢 | 🟢 | ⚪ | ⚪ | ⚪ | Generación territorial validada | 46998529785 · SUCCESS | — | — | preparar fuentes electorales |

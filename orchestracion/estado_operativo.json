@@ -4,7 +4,7 @@
   "country_code": "ES",
   "country_name": "España",
   "country_display_name": "ES · España",
-  "generated_at": "2026-12-06T08:43:30.047784+00:00",
+  "generated_at": "2026-12-07T07:42:36.161229+00:00",
   "source_of_truth": "configuracion/catalogo_territorios_espana_2025.yaml + configuracion/catalogo_preparacion.yaml + configuracion/preparacion_legislatura_vigente.yaml + configuracion/registro_electoral.yaml + territorios/*/evidencia/catalogo/*.json",
   "source_readiness": {
     "schema": "ddd-source-readiness/1.0",
@@ -881,8 +881,8 @@
           "accredited": {
             "population_year": 2023,
             "section_year": 2023,
-            "run_id": 43749332670,
-            "receipt_path": "territorios/aut17/evidencia/fuentes_territoriales/2025/1f4fde781f7fb32c2188c4dc94c4637095aee1e59b3374c51069b29c9dd1e1ff/43749332670/receipt.json"
+            "run_id": 47713023418,
+            "receipt_path": "territorios/aut17/evidencia/fuentes_territoriales/2025/1f4fde781f7fb32c2188c4dc94c4637095aee1e59b3374c51069b29c9dd1e1ff/47713023418/receipt.json"
           }
         },
         "electoral": {
@@ -897,8 +897,8 @@
           "state": "ACTIVATED",
           "pair": {
             "current": true,
-            "receipt_path": "territorios/aut17/evidencia/pares_fuentes/2025/63c4fb5b68e524713da5c8c24c684796102aac88a8edfa3040635a9361c1322c.json",
-            "pair_sha256": "63c4fb5b68e524713da5c8c24c684796102aac88a8edfa3040635a9361c1322c",
+            "receipt_path": "territorios/aut17/evidencia/pares_fuentes/2025/6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a.json",
+            "pair_sha256": "6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a",
             "reason": "CURRENT_DURABLE_PAIR"
           }
         },
@@ -7979,9 +7979,9 @@
       "re": "green",
       "status": "Cadena completa validada",
       "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
-      "run_id": 43754082828,
+      "run_id": 47713023418,
       "last_run": {
-        "run_id": 43754082828,
+        "run_id": 47713023418,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
@@ -7994,9 +7994,9 @@
         "territorial_source": {
           "territory_id": "aut17",
           "edition": "2025",
-          "run_id": 43749332670,
-          "artifact_name": "ddd-source-package-aut17-2025-43749332670",
-          "artifact_sha256": "e5f79554fca47187001f86a99c6cba31891dce8fad7fc1f71bbad4267e86c557",
+          "run_id": 47713023418,
+          "artifact_name": "ddd-source-package-aut17-2025-47713023418",
+          "artifact_sha256": "60dde571962e510e4156ee2cc995a140831c4a95123196cd3cc12b9935d69c2a",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8005,13 +8005,13 @@
           "territory_id": "aut17",
           "territory_name": "La Rioja",
           "edition": "2025",
-          "run_id": 43749332670,
-          "artifact_name": "ddd-state-43749332670-M06",
-          "artifact_sha256": "8ef7e023565a1ea4fcd7d2f9010f6e3148e7fd18f838d6711c2f7b527b85bd00",
-          "source_commit": "e85661be572871495b1377dfd0c070a2350798d5",
+          "run_id": 47713023418,
+          "artifact_name": "ddd-state-47713023418-M06-campaign-47713023418-1--01--aut17",
+          "artifact_sha256": "360181e5be8084653aa9c726ac938eae13006e9eb745b288205af3a8804a763b",
+          "source_commit": "e94e4ad4fa9d7c8735426dbbd7345a8ac25d873d",
           "decision": "PASS_WITH_EXCEPTIONS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut17/evidencia/generaciones_m06/43749332670.json"
+          "producer_manifest_path": "territorios/aut17/evidencia/generaciones_m06/47713023418.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -8020,10 +8020,10 @@
           "territory_id": "aut17",
           "territory_name": "La Rioja",
           "edition": "2025",
-          "run_id": 43754082828,
-          "artifact_name": "ddd-state-43754082828-M08",
-          "artifact_sha256": "1e242a8d84246917469632d90b3222abca8204dbd1731cf08eeb5d51845ddbf0",
-          "source_commit": "d5e87db8cef3ab263d469f363a855f5abe39021f",
+          "run_id": 47713023418,
+          "artifact_name": "ddd-state-47713023418-M08-campaign-47713023418-1--01--aut17",
+          "artifact_sha256": "8057a7a5da0af3224d1d071ac8e029e7c25a9fd6ed6d5644a32aea4373962979",
+          "source_commit": "e94e4ad4fa9d7c8735426dbbd7345a8ac25d873d",
           "stage": "M08"
         }
       },
@@ -12230,13 +12230,13 @@
     "blocked_names": []
   },
   "latest_validated": {
-    "territory_id": "aut18",
-    "name": "Ceuta",
-    "display_name": "18 Ceuta",
-    "autonomous_community_code_ine": "18",
-    "run_id": 47598808416,
+    "territory_id": "aut17",
+    "name": "La Rioja",
+    "display_name": "17 La Rioja",
+    "autonomous_community_code_ine": "17",
+    "run_id": 47713023418,
     "stage": "M08",
-    "certification": "PASS",
+    "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
     "edition": "2025"
   },
   "alerts": [
