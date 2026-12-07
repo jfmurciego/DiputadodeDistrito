@@ -398,7 +398,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
             root = Path(td)
             contract_path, evidence = self.build(root, partitioned=False)
             evidence_rel = "territorios/demo/evidencia/catalogo/generation_preflight_2025.json"
-            evidence_path = root / evidence_rel
+            evidence_path = root / "motor" / evidence_rel  # T-754: evidence_rel es relativa a motor/
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             evidence_path.write_text(
                 json.dumps(evidence, ensure_ascii=False, indent=2) + "\n",

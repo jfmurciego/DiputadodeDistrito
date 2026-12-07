@@ -131,7 +131,7 @@ def _test_generation_gate_real_territories_and_both_entry_paths(self):
 
         direct = generation_enablement(
             root_dir=root,
-            contract_path="motor/territorios/demo/config/demo_2025.yaml",
+            contract_path="territorios/demo/config/demo_2025.yaml",
             territory_id="demo",
             certified_product_ready=False,
             first_generation_evidence=None,

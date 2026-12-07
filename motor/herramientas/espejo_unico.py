@@ -52,7 +52,7 @@ REPOSITORIO = "jfmurciego/DiputadodeDistrito"
 UA = "DiputadoDeDistrito/2.1 (+espejo INE)"
 # sha256 de los ayudantes que se descargan fuera del repositorio; un test comprueba que son los de los ficheros (cambiar un ayudante obliga a regenerar el guion)
 AYUDANTES = {
-    "motor/herramientas/espejo_ine_ogc.py": "aaad86821f362c773022d9901bf3af857c6e7caab4267d09cd595f6368907444",
+    "motor/herramientas/espejo_ine_ogc.py": "76deb70bb5379829c32908b475304becdbe8ea6099123a89fe589323df97957b",
     "motor/herramientas/subir_fuentes_r2.py": "cfd34e6c8a247faff0b25fc3bf93a993a264c2037603aa71bbe95710a5994d69",
 }
 INDICES = ("motor/orchestracion/espejo_ine_ogc_secciones.json", "motor/orchestracion/fuentes_r2.json")

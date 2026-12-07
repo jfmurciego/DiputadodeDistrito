@@ -17,15 +17,14 @@ import sys
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "motor") not in sys.path: sys.path.insert(0, str(ROOT / "motor"))
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path: sys.path.insert(0, str(ROOT))
 import geopandas as gpd
 import numpy as np
 import pyogrio
 import shapely
 from ddd_core.congreso_contract import validate_congress_identity
 from ddd_core.congreso_topology import analyze_unit, digest
-from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 BASE = "b583c52128daa85c14de9def0c9a3cb7d5f5e92e"
 
@@ -95,14 +94,14 @@ def load_inputs(parts_dir, root=ROOT):
     Only names are flattened in an ephemeral in-memory reader ZIP; shapefile,
     DBF, SHX and PRJ bytes and all coordinates remain exactly the originals.
     """
-    source_dir = raiz_motor(root) / "territorios/congreso/fuentes/ine_2025_2025"
+    source_dir = root / "territorios/congreso/fuentes/ine_2025_2025"
     source_bytes = (source_dir / "manifest.json").read_bytes()
     manifest = json.loads(source_bytes)
     identity = manifest.pop("manifest_identity_sha256")
     if bytes_hash(json.dumps(manifest, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()) != identity:
         raise ValueError("SOURCE_MANIFEST_IDENTITY_MISMATCH")
     manifest["manifest_identity_sha256"] = identity
-    contract_bytes = (raiz_motor(root) / "territorios/congreso/contrato_congreso_2026.json").read_bytes()
+    contract_bytes = (root / "territorios/congreso/contrato_congreso_2026.json").read_bytes()
     contract = json.loads(contract_bytes); validate_congress_identity(contract)
     if contract["accreditation"]["generation_authorized"] is not False: raise ValueError("GENERATION_MUST_REMAIN_FALSE")
     for role in ("geometry", "population"):
@@ -185,7 +184,7 @@ def run(parts_dir, output, root=ROOT, *, resume=False):
     frame, contract, evidence = load_inputs(parts_dir, root)
     versions = {"python": platform.python_version(), "shapely": shapely.__version__, "geos": shapely.geos_version_string,
                 "geopandas": gpd.__version__, "pyogrio": pyogrio.__version__, "numpy": np.__version__}
-    code_hashes = {name: bytes_hash((raiz_motor(root) / name).read_bytes()) for name in
+    code_hashes = {name: bytes_hash((root / name).read_bytes()) for name in
                    ("ddd_core/congreso_topology.py", "herramientas/preflight_topologico_nacional.py")}
     run_binding = digest({"sources": evidence, "software": versions, "implementation": code_hashes})
     output.mkdir(parents=True, exist_ok=True)

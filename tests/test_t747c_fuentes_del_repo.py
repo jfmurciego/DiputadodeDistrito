@@ -50,7 +50,7 @@ class PartesReales(unittest.TestCase):
         self.assertEqual((ficha["sha256"], ficha["bytes"]), (SHA_65034, BYTES_65034))
         p = S.Pieza("65034.csv.zip", ficha["clave"], ficha["sha256"], ficha["bytes"], ficha["origen_url"])
         with tempfile.TemporaryDirectory() as t:
-            if (ROOT / S.PARTES_DIR).is_dir():  # la imagen Docker de CI no lleva motor/inputs/ (.dockerignore): allí `bajar_del_repo` no encuentra partes y devuelve None
+            if (ROOT / "motor" / S.PARTES_DIR).is_dir():  # la imagen Docker de CI no lleva motor/inputs/ (.dockerignore): allí `bajar_del_repo` no encuentra partes y devuelve None
                 self.assertEqual(S.bajar_del_repo(p, Path(t) / "x"), (SHA_65034, BYTES_65034))
             else:
                 self.assertIsNone(S.bajar_del_repo(p, Path(t) / "x"))

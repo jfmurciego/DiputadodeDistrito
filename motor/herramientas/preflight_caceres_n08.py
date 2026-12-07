@@ -19,12 +19,12 @@ import tempfile
 import zipfile
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "motor") not in sys.path:
-    sys.path.insert(0, str(ROOT / "motor"))
-PRODUCT = ROOT / 'motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
-CONTRACT = ROOT / 'motor/territorios/congreso/contrato_congreso_2026.json'
-SOURCES = ROOT / 'motor/territorios/congreso/fuentes/ine_2025_2025'
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+PRODUCT = ROOT / 'docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto'
+CONTRACT = ROOT / 'territorios/congreso/contrato_congreso_2026.json'
+SOURCES = ROOT / 'territorios/congreso/fuentes/ine_2025_2025'
 PROVINCE = '10'
 def sha(data: bytes) -> str:
     return hashlib.sha256(data).hexdigest()
@@ -81,7 +81,7 @@ def _m01_real_input(parts_dir: Path, source_manifest: dict, code: str,
                     expected_sections: int, expected_population: int):
     """Exercise the actual M01 geometry/CIP loaders on one protected province."""
     import pandas as pd
-    m01 = _module(ROOT / 'motor/modulos/01_preparar_base_territorial.py', 'ddd_m01_caceres_preflight')
+    m01 = _module(ROOT / 'modulos/01_preparar_base_territorial.py', 'ddd_m01_caceres_preflight')
     geometry_source = source_manifest['sources']['geometry']
     parts = []
     for name, expected in sorted(geometry_source['part_sha256'].items()):
@@ -225,7 +225,7 @@ def _synthetic_m06_contract(contract, source_binding, *, province, quota, popula
     if len({r['CUSEC'] for r in out}) != quota or sum(r['POB_2025'] for r in out) != population:
         raise ValueError('M06_SYNTHETIC_TRACEABILITY')
     import pandas as pd
-    m06 = _module(ROOT / 'motor/modulos/06_consolidar_distritos.py', 'ddd_m06_caceres_preflight')
+    m06 = _module(ROOT / 'modulos/06_consolidar_distritos.py', 'ddd_m06_caceres_preflight')
     cusec_join = m06.joined_unique(pd.Series([r['CUSEC'] for r in out]))
     if cusec_join != ' | '.join(sorted(r['CUSEC'] for r in out)):
         raise ValueError('M06_CONSUMER_CUSEC_CONTRACT')
@@ -251,7 +251,7 @@ def _verify_historical_transition(transition_path: Path, product_dir: Path,
         raise ValueError('ARTIFACT_TRANSITION_74_OF_74_REQUIRED')
     if source_product.get('product_manifest_sha256') != sha(manifest_path.read_bytes()):
         raise ValueError('ARTIFACT_TRANSITION_PRODUCT_MANIFEST_HASH')
-    delivery_path = ROOT / 'motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/MANIFEST_ENTREGA.json'
+    delivery_path = ROOT / 'docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/MANIFEST_ENTREGA.json'
     delivery = read_json(delivery_path)
     if delivery.get('files_sha256', {}).get('producto/manifest.json') != sha(manifest_path.read_bytes()):
         raise ValueError('ARTIFACT_TRANSITION_OUTER_MANIFEST_HASH')
@@ -352,7 +352,7 @@ def run(parts_dir: Path, output: Path, province: str = PROVINCE, product_dir: Pa
             raise ValueError('M01_M03_ATTRIBUTE_JOIN:' + source_id)
         if sha(source_row.geometry.wkb) != node['geometry_sha256']:
             raise ValueError('M01_M03_GEOMETRY_IDENTITY:' + source_id)
-    m02 = _module(ROOT / 'motor/modulos/02_construir_adyacencias.py', 'ddd_m02_caceres_preflight')
+    m02 = _module(ROOT / 'modulos/02_construir_adyacencias.py', 'ddd_m02_caceres_preflight')
     # Pure consumer call on this province's source geometries, with no buffer, simplify,
     # bridges, or coordinate change. This does not rebuild the national product.
     # M02's contact predicate accepts pure points when its lower bound is zero.
@@ -365,7 +365,7 @@ def run(parts_dir: Path, output: Path, province: str = PROVINCE, product_dir: Pa
     accredited = {(e['u'], e['v']) for e in unit['edges']}
     if calculated != accredited:
         raise ValueError('M02_EDGE_SET_DIFFERS_FROM_N08_PRODUCT')
-    m03 = _module(ROOT / 'motor/modulos/03_construir_grafo.py', 'ddd_m03_caceres_preflight')
+    m03 = _module(ROOT / 'modulos/03_construir_grafo.py', 'ddd_m03_caceres_preflight')
     graph_nodes = m03.build_nodes(actual, '_CUSEC', 'POB_2025', ('CPRO', 'CUMUN'))
     graph_edges = [{'u': e['u'], 'v': e['v']} for e in unit['edges']]
     adjacency = {n['id']: set() for n in graph_nodes}

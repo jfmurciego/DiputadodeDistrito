@@ -9,13 +9,13 @@ FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py
 CAMBIOS: 1.3.1 (T-599, ensayo 47727356252, D-198): el release fuente-ine-padron-29005 solo tiene el asset `29005.csv`, SIN MANIFIESTO.json: `declara` daba None y P76 iba al INE (TLS no válido en el runner). Un asset de un release de una sola fuente (TAG_POR_ASSET) que está en el release se toma de él aunque no haya manifiesto (`en_release`); el sha256 y los bytes del ÍNDICE se comprueban igual tras bajarlo y, si no coinciden, NO se sube (FUENTES_RELEASE_HUELLA_DISTINTA, inmutable). El Censo 2011 sigue exigiendo manifiesto.
-CAMBIOS: 1.3.0 (T-747c): (1) `65034.csv.zip` (padrón por sección del INE, tabla 65034) entra como pieza opcional del grupo `padron` y se toma PRIMERO del repositorio: las partes `motor/inputs/partes/<nombre>.part00…` se concatenan en orden y la unión debe tener el sha256 y los bytes del índice (cada parte se contrasta además con `MANIFEST_PARTES.sha256` si está, y falta alguna que el manifiesto liste: FUENTES_PARTE_AUSENTE); un 403 o error de red al mirar R2 o el release de una pieza deja fallida esa pieza y no corta las demás; solo si no hay partes se va al release de espejo y, al final, al INE (nunca con TLS desactivado). (2) Cada pieza con su resultado: una pieza que choca con D-198 (clave de R2 con otra huella o sin huella verificable, o release de espejo con otra huella que el índice) ya no PARA todo: esa pieza queda `fallida` (y nunca se pisa) y las demás se procesan; el código sigue siendo 3 si alguna es D-198, 1 si falla otra, 0 si ninguna. Los demás efectos, idénticos.
+CAMBIOS: 1.3.0 (T-747c): (1) `65034.csv.zip` (padrón por sección del INE, tabla 65034) entra como pieza opcional del grupo `padron` y se toma PRIMERO del repositorio: las partes `inputs/partes/<nombre>.part00…` se concatenan en orden y la unión debe tener el sha256 y los bytes del índice (cada parte se contrasta además con `MANIFEST_PARTES.sha256` si está, y falta alguna que el manifiesto liste: FUENTES_PARTE_AUSENTE); un 403 o error de red al mirar R2 o el release de una pieza deja fallida esa pieza y no corta las demás; solo si no hay partes se va al release de espejo y, al final, al INE (nunca con TLS desactivado). (2) Cada pieza con su resultado: una pieza que choca con D-198 (clave de R2 con otra huella o sin huella verificable, o release de espejo con otra huella que el índice) ya no PARA todo: esa pieza queda `fallida` (y nunca se pisa) y las demás se procesan; el código sigue siendo 3 si alguna es D-198, 1 si falla otra, 0 si ninguna. Los demás efectos, idénticos.
 CAMBIOS: 1.2.0 (T-599): `29005.csv` (padrón municipal del INE, tabla de población de las generales por época) entra en el grupo `padron` y se toma de su propio release de espejo `fuente-ine-padron-29005`
   (`ReleasesEspejo` elige el release por asset; el del Censo 2011 sigue siendo `fuente-ine-censo2011-2011`). Mismas garantías que T-691 (D-198: huella distinta del índice PARA con código 3).
   1.1.0 (T-691): las dos piezas del Censo 2011 se toman primero del release `fuente-ine-censo2011-2011` (espejo hecho desde el ordenador del propietario con docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_*): si el MANIFIESTO.json
   del release, o el fichero bajado de él, no tiene el sha256 y los bytes del índice, PARA con código 3 (D-198): antes de subir nada si el manifiesto no cuadra, y en cuanto un fichero bajado del release no cuadra (las piezas siguientes quedan sin procesar); si el release no tiene la pieza, vuelve al INE como antes. 1.0.0: fichero nuevo (T-670).
-MOTIVO: subir fuentes del índice (`motor/orchestracion/fuentes_r2.json`) solo se podía desde un ordenador con las claves de R2
-  (`motor/herramientas/espejo_ine_observatorio_r2.ps1`, PowerShell). Ahora lo hace P70 con los secretos de R2 que ya usan sus jobs.
+MOTIVO: subir fuentes del índice (`orchestracion/fuentes_r2.json`) solo se podía desde un ordenador con las claves de R2
+  (`herramientas/espejo_ine_observatorio_r2.ps1`, PowerShell). Ahora lo hace P70 con los secretos de R2 que ya usan sus jobs.
 QUÉ HACE (grupo `padron`: tabla INE 30832, Censo 2011 por sección y cartografía del Censo 2011; mismo filtro de URL que el .ps1):
   1. Lee el índice y exige que la ficha de cada pieza traiga clave, sha256 y bytes (lo que no se puede verificar no se sube).
   2. Mira en R2 (head-object, sin bajar nada) el estado de cada clave del índice:
@@ -31,7 +31,7 @@ QUÉ HACE (grupo `padron`: tabla INE 30832, Censo 2011 por sección y cartograf�
 SALIDA: 0 = todo en R2; 1 = alguna pieza fallida; 2 = faltan claves o la CLI aws; 3 = D-198 (una clave existe con otra huella o sin huella verificable).
 CLAVES DE ENTORNO: AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, R2_ACCOUNT_ID, R2_BUCKET (como los demás jobs de P70).
 SALIDA ADICIONAL 3 (T-691): también cuando el release de espejo declara para una pieza otra huella que el índice.
-USO: python motor/herramientas/subir_fuentes_r2.py [--indice motor/orchestracion/fuentes_r2.json] [--grupo padron] [--trabajo DIR]
+USO: python herramientas/subir_fuentes_r2.py [--indice orchestracion/fuentes_r2.json] [--grupo padron] [--trabajo DIR]
 """
 from __future__ import annotations
 
@@ -47,17 +47,12 @@ import urllib.error
 import urllib.request
 from dataclasses import dataclass, field
 from pathlib import Path
-import sys as _sys_t754  # noqa: E402
-from pathlib import Path as _Path_t754  # noqa: E402
-if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
-    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
-from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 from typing import Callable
 
 SALIDA_FALLO = 1
 SALIDA_CONFIG = 2
 SALIDA_INMUTABLE = 3
-INDICE = "motor/orchestracion/fuentes_r2.json"
+INDICE = "orchestracion/fuentes_r2.json"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36"
 PREFIJOS_CLAVE = ("fuentes/", "arc-e/fuentes/")
 # Mismo filtro de URL que espejo_ine_observatorio_r2.ps1 (grupo padron: 3 piezas).
@@ -319,13 +314,13 @@ def _asset(p: Pieza) -> str:
     return p.url.rsplit("/", 1)[-1]
 
 
-RAIZ = Path(__file__).resolve().parents[2]
+RAIZ = Path(__file__).resolve().parents[1]
 PARTES_DIR = "inputs/partes"  # T-747c: fuentes del repositorio en partes de <100 MB (`<nombre>.part00…`, con MANIFEST_PARTES.sha256)
 
 
 def partes_del_repo(nombre: str, raiz: Path = RAIZ) -> list[Path]:
-    """Partes `<nombre>.partNN` de `motor/inputs/partes/` ordenadas; vacío si no hay."""
-    return sorted((raiz_motor(raiz) / PARTES_DIR).glob(f"{nombre}.part[0-9][0-9]"))
+    """Partes `<nombre>.partNN` de `inputs/partes/` ordenadas; vacío si no hay."""
+    return sorted((raiz / PARTES_DIR).glob(f"{nombre}.part[0-9][0-9]"))
 
 
 def bajar_del_repo(p: "Pieza", destino: Path, raiz: Path = RAIZ) -> tuple[str, int] | None:
@@ -335,7 +330,7 @@ def bajar_del_repo(p: "Pieza", destino: Path, raiz: Path = RAIZ) -> tuple[str, i
     if not partes:
         return None
     lista = {}
-    manifiesto = raiz_motor(raiz) / PARTES_DIR / "MANIFEST_PARTES.sha256"
+    manifiesto = raiz / PARTES_DIR / "MANIFEST_PARTES.sha256"
     if manifiesto.is_file():
         for linea in manifiesto.read_text(encoding="utf-8").splitlines():
             if linea.strip():

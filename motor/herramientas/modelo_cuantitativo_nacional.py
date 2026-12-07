@@ -241,7 +241,7 @@ def main():
     parser.add_argument("--year", type=int, required=True)
     parser.add_argument("--target", type=int, default=120000)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--inventory-root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--inventory-root", type=Path, default=Path(__file__).resolve().parents[1])
     args = parser.parse_args()
     # Calcula y valida todo antes de crear salida; exige destino nuevo para conservar runs.
     source = extract_ine(args.zip, args.expected_sha256, args.year)

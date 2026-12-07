@@ -28,6 +28,13 @@ PARES = (
     ('src=Path("motor", str(raw).format(**vals))', 'src=Path(str(raw).format(**vals))'),
     ('sections="${sections:+motor/$sections}"\n', ''),
     ("--producer-manifest-path '${manifest#motor/}'", "--producer-manifest-path '$manifest'"),
+    # P20 entrada y checkpoints: contrato desde la raíz y comparación de la decisión por nombre lógico.
+    ('[[ "$params" == motor/* ]] || params="motor/$params"  # T-754: el catálogo guarda el contrato relativo a motor/; aquí, desde la raíz\n', ''),
+    ('decision_params="$(jq -r \'.params // empty\' "$decision")"\n  ', ''),
+    ('if [[ "${decision_params#motor/}" != "${PARAMS#motor/}" ]]; then  # T-754: por nombre lógico (checkpoints anteriores a la mudanza)',
+     'if [[ "$(jq -r \'.params // empty\' "$decision")" != "$PARAMS" ]]; then'),
+    ('--contract-path "${PARAMS#motor/}" --workflow-run-id', '--contract-path "$PARAMS" --workflow-run-id'),
+    ('-w /app/motor --entrypoint python ddd-production:${GITHUB_SHA}', '-w /app --entrypoint python ddd-production:${GITHUB_SHA}'),
     # P00 cadena: el contrato que pasa a P20, los recibos de P11 y el recibo del par.
     ('jq -r \'.contract_path // empty | "motor/" + .\' "$plan"', 'jq -r \'.contract_path // empty\' "$plan"'),
     ('pathlib.Path("motor", "territorios", tid,', 'pathlib.Path("territorios", tid,'),

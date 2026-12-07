@@ -29,9 +29,9 @@ from pathlib import Path
 
 import geopandas as gpd
 
-ROOT = Path(__file__).resolve().parents[2]
-if str(ROOT / "motor") not in sys.path:
-    sys.path.insert(0, str(ROOT / "motor"))
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
 from ddd_core import m04_seed_engine
 
 

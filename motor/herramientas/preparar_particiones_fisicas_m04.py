@@ -13,11 +13,10 @@ from pathlib import Path
 import yaml
 
 from herramientas._resolver_ejecucion_completa_core import _hard_partition_spec
-from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 
 def _load_m04(root: Path):
-    path = raiz_motor(root) / "modulos" / "04_generar_semillas.py"
+    path = root / "modulos" / "04_generar_semillas.py"
     spec = importlib.util.spec_from_file_location("ddd_m04_entrypoint", path)
     if spec is None or spec.loader is None:
         raise RuntimeError("no se puede cargar el punto de entrada de Formación inicial")

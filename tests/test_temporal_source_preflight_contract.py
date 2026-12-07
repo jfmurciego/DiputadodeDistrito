@@ -634,7 +634,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
                 "territories:\n  - {territory_id: demo, name: Demo, status: source_prepared_pending_pre_m04}\n",
                 encoding="utf-8",
             )
-            contract_path = root / "contract.yaml"
+            contract_path = root / "motor/contract.yaml"  # contract_path="contract.yaml" es relativo a motor/
             contract_path.write_text(
                 yaml.safe_dump(contract(), sort_keys=False),
                 encoding="utf-8",
@@ -687,7 +687,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
                 "        evidence: {}\n",
                 encoding="utf-8",
             )
-            contract_path = root / "contract.yaml"
+            contract_path = root / "motor/contract.yaml"  # contract_path="contract.yaml" es relativo a motor/
             contract_path.write_text(
                 yaml.safe_dump(contract(), sort_keys=False),
                 encoding="utf-8",

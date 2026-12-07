@@ -17,7 +17,8 @@ import shapely
 from shapely import STRtree
 
 from ddd_core.congreso_topology import canonical_components, contacts
-from herramientas.preflight_topologico_nacional import ROOT, load_inputs
+from herramientas.preflight_topologico_nacional import load_inputs
+ROOT = Path(__file__).resolve().parents[2]  # T-754: raíz del repositorio (la de preflight_topologico_nacional es motor/)
 
 CASES = ("04", "07", "09", "15", "17", "27", "30", "34", "36")
 MATRIX = ROOT / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013/D04_COMPONENTES_MAYORES_QUE_K.csv"
