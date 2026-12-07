@@ -184,6 +184,21 @@ class Mudanza(unittest.TestCase):
         for ruta in ("visor/v2/index.html", "web/visor" + "/v4/app.js", "datos/resultados/finales/x.json"):
             self.assertRegex(ruta, regex)
 
+    def test_reescritura_de_carpetas_homonimas_de_r2_tambien_dentro_de_una_regex(self):
+        mapa = mudanza.cargar_mapa()
+        orig = {"fuentes": "datos/fuentes", "publicado": "datos/publicado"}
+        casos = {
+            "grep -E '^(fuentes/catalogo_oficial\\.yaml|x)'": "grep -E '^(datos/fuentes/catalogo_oficial\\.yaml|x)'",
+            "cp fuentes/catalogo_oficial.yaml /tmp/x": "cp datos/fuentes/catalogo_oficial.yaml /tmp/x",
+            "s3://b/fuentes/ine/2023/x.zip": "s3://b/fuentes/ine/2023/x.zip",  # clave de R2
+            "claves: fuentes/por-territorio/nacionales/x": "claves: fuentes/por-territorio/nacionales/x",
+            "prefijos_r2: [\"fuentes/observatorio_autonomicas/\"]": "prefijos_r2: [\"fuentes/observatorio_autonomicas/\"]",
+            "interno/estados/x/publicado/minimo-m06.zip": "interno/estados/x/publicado/minimo-m06.zip",
+            "cp -R publicado/dashboard/. /tmp/s/": "cp -R datos/publicado/dashboard/. /tmp/s/",
+        }
+        for entrada, esperado in casos.items():
+            self.assertEqual(mudanza.reescribir(entrada, "x.yml", mapa, orig)[0], esperado)
+
     def test_se_quedan_documentados(self):
         mapa = mudanza.cargar_mapa()
         for carpeta in ("modulos", "ddd_core", "ddd_motor2", "paquetes", "configuracion", "territorios"):

@@ -29,7 +29,7 @@ HUELLAS = {
     "p30-resultados-electorales": ("1.0.3", "a96802328fc7eb5cf9a0cc989ac0097f7b877067822b60ce13797d607f9947bb"),
     "p40-publicacion": ("1.5.0", "f9bfc9012415b23bd47ac7cd8880846976f5d50789eb1f225117af3677bb3084"),
     "p70-archivo": ("1.1.5", "ac0133866b1c6b43ca9b1c74ce011f8692c559bc2084267e689936cf0f781c52"),
-    "p90-automatico": ("1.4.0", "67361f93280cfb79d5af91110df59724143eb7b61a2a6be3a530eda5cf66b2b2"),
+    "p90-automatico": ("1.4.0", "44ba047cd32cc0eafa90aca310042af5ba5e6a61d282514d7afca31eb202b33a"),
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {

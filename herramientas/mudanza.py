@@ -155,7 +155,7 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             return m.group(0)
         hijos = mapa.get("solo_hijos", {}).get(n)
         if hijos is not None:  # carpeta homónima de una clave de R2 (`fuentes/`, `publicado/`): solo se reescribe si la ruta sigue con un hijo LOCAL
-            resto = texto[m.end("n") + 1:]
+            resto = texto[m.end("n") + 1:].replace("\\.", ".")  # también dentro de una regex (`catalogo_oficial\.yaml`)
             if not con_barra or not any(resto.startswith(h) and not re.match(r"[\w-]", resto[len(h): len(h) + 1] or " ") for h in hijos):
                 return m.group(0)
         if con_barra and any(texto.startswith(q, m.start("n")) and not re.match(r"\w", texto[m.start("n") + len(q): m.start("n") + len(q) + 1] or " ")

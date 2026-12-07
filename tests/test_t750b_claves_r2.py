@@ -36,6 +36,21 @@ def _cadenas(x, res):
         res.append(x)
 
 
+CAMPOS_DE_CLAVE = ("clave", "clave_r2", "key", "r2_key", "prefijo", "prefijos_r2")
+
+
+def _claves_con_datos(x, res, campo=None):
+    """Valores bajo un campo de clave de R2 que empiezan por `datos/` (la carpeta local no puede ser parte de una clave)."""
+    if isinstance(x, dict):
+        for k, v in x.items():
+            _claves_con_datos(v, res, k if k in CAMPOS_DE_CLAVE else None)
+    elif isinstance(x, list):
+        for v in x:
+            _claves_con_datos(v, res, campo)
+    elif isinstance(x, str) and campo and x.startswith("datos/"):
+        res.append(x)
+
+
 class ClavesR2(unittest.TestCase):
     def test_raices_y_protecciones(self):
         self.assertEqual(rutas_r2.RAICES, ('fuentes/', 'mapas/', 'interno/'))
@@ -61,15 +76,23 @@ class ClavesR2(unittest.TestCase):
             self.assertNotIn("datos/publicado", clave)
 
     def test_ningun_inventario_de_r2_lleva_la_carpeta_local_en_una_clave(self):
-        """Invariante (sin fotos de ficheros vivos, T-728): ninguna cadena de `orchestracion/*.json` con forma de clave de R2 empieza por
-        `datos/fuentes/` o `datos/publicado/` (las carpetas locales) ni contiene una clave con `/datos/` delante de una raíz de R2."""
+        """Invariante (sin fotos de ficheros vivos, T-728): en los inventarios de R2 de `orchestracion/`, ningún valor bajo una clave de R2
+        (`clave`, `clave_r2`, `key`, `r2_key`, `prefijo`, `prefijos_r2`) empieza por `datos/`: las claves nunca llevan la carpeta local."""
         res = []
         for f in sorted((RAIZ / "orchestracion").glob("*.json")):
-            _cadenas(json.loads(f.read_text(encoding="utf-8")), res)
-        self.assertTrue(res, "sin claves de R2 en los inventarios: ¿se movió algo?")
-        for clave in res:
-            self.assertFalse(clave.startswith(("datos/fuentes/", "datos/publicado/")), clave)
-            self.assertTrue(clave.startswith(RAICES_R2), clave)
+            _claves_con_datos(json.loads(f.read_text(encoding="utf-8")), res)
+        self.assertEqual(res, [])
+        solo_claves = []
+        for f in sorted((RAIZ / "orchestracion").glob("*.json")):
+            _cadenas(json.loads(f.read_text(encoding="utf-8")), solo_claves)
+        self.assertTrue(solo_claves, "sin claves de R2 en los inventarios: ¿se movió algo?")
+
+    def test_control_negativo_de_las_claves(self):
+        """Una clave que lleva la carpeta local SÍ se detecta (la mitad negativa no es vacua)."""
+        res = []
+        _claves_con_datos({"a": [{"clave": "datos/fuentes/ine/2023/x.zip"}, {"clave": "fuentes/ine/2023/x.zip"}],
+                           "prefijos_r2": ["datos/publicado/x/"], "licencia": {"fuente": "datos/fuentes/observatorio_autonomicas/iturriak.html"}}, res)
+        self.assertEqual(sorted(res), ["datos/fuentes/ine/2023/x.zip", "datos/publicado/x/"])
 
 
 if __name__ == "__main__":

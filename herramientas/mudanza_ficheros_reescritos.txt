@@ -9,7 +9,6 @@ docs/INVENTARIO_IMPACTO_NOTACION_AUT_NAC.md
 docs/INVENTARIO_OPERATIVO.md
 docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md
 docs/PLAN_VERIFICACION_2026-11-30.md
-docs/REGISTRO_DE_CAMBIOS.md
 documentacion/documentacion_publica/docs/fuentes.md
 documentacion/documentacion_publica/evidencias/source-index.json
 herramientas/adaptador_clm_2023.py
@@ -27,18 +26,14 @@ herramientas/generar_estado_operativo.py
 herramientas/generar_provincias_congreso.py
 herramientas/generar_provincias_congreso_350.py
 herramientas/historico_autonomico.py
-herramientas/huella_checkpoint_m05.py
-herramientas/huella_checkpoint_motor.py
 herramientas/licencias_fuentes.py
 herramientas/medir_historico_autonomico.py
 herramientas/persistir_estado_operativo_compartido.py
 herramientas/probar_fuentes_oficiales.py
 herramientas/reagregacion_autonomicas.py
 herramientas/reagregar_votos_aut.py
-herramientas/reanudacion.py
 herramientas/resolver_fuentes_territorio.py
 herramientas/resolver_preparacion_legislatura.py
-herramientas/verificar_evidencia_n08_readonly.py
 legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml
 legacy/workflows/ejecucion-completa-proyecto_v1.12.2_20261201.yml
 legacy/workflows/p0_operational_repair_20261025/_reutilizable-publicar-sitio.pre-p0.yml

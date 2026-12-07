@@ -258,7 +258,7 @@
   },
   ".github/workflows/p90-automatico.yml": {
    "origen": ".github/workflows/p90-automatico.yml",
-   "sha256": "fa0a6a25bb1b7a2cd8c1ee26ba2beec70cfb336f3dcf34a8742fe8a88409cbb4"
+   "sha256": "cf96da86d62e557f085219336838eb66feb00f89293e023884bad16a8f85954b"
   },
   "configuracion/contratos_infoelectoral.yaml": {
    "origen": "configuracion/contratos_infoelectoral.yaml",
@@ -291,10 +291,6 @@
   "docs/PLAN_VERIFICACION_2026-11-30.md": {
    "origen": "docs/PLAN_VERIFICACION_2026-11-30.md",
    "sha256": "dc9a727a949378fe9eb26eadd0f754f3968a20ebc7e805510b7d34c8ecd3407c"
-  },
-  "docs/REGISTRO_DE_CAMBIOS.md": {
-   "origen": "docs/REGISTRO_DE_CAMBIOS.md",
-   "sha256": "7afc4e8bd1631e0397d0f14eeb77329b67df712edf2cd2d2f934e45cf445163f"
   },
   "documentacion/documentacion_publica/docs/fuentes.md": {
    "origen": "documentacion/documentacion_publica/docs/fuentes.md",
@@ -364,14 +360,6 @@
    "origen": "herramientas/historico_autonomico.py",
    "sha256": "3cc5197e57b295221bc1abe9b18aaaf2545a0b0ac697c2d58d81ee0352ff7576"
   },
-  "herramientas/huella_checkpoint_m05.py": {
-   "origen": "herramientas/huella_checkpoint_m05.py",
-   "sha256": "5b96da5b262fce147e3caa87073952841728821c754a727c2fa4b5b04b97f609"
-  },
-  "herramientas/huella_checkpoint_motor.py": {
-   "origen": "herramientas/huella_checkpoint_motor.py",
-   "sha256": "d82cb4f781687b05bee023a6cee209deb7e114a6930c447c688e03e294341ff0"
-  },
   "herramientas/licencias_fuentes.py": {
    "origen": "herramientas/licencias_fuentes.py",
    "sha256": "662157fa6d76563158529100de4f43b4e711d4966ad44ead58ca5380bdedf59b"
@@ -396,10 +384,6 @@
    "origen": "herramientas/reagregar_votos_aut.py",
    "sha256": "76e07b1ee9c3c27f8a1362ab26dda1c4e4918d6ddf79fa9e847ad6d0211e1c36"
   },
-  "herramientas/reanudacion.py": {
-   "origen": "herramientas/reanudacion.py",
-   "sha256": "b2b68889d2bed5d2f196e0e26c03f9a8c6b21af23df5be4ac2a3d086eae1c5d3"
-  },
   "herramientas/resolver_fuentes_territorio.py": {
    "origen": "herramientas/resolver_fuentes_territorio.py",
    "sha256": "e2bbbd887486084b7c341acc326fefe62bb41e097a456e662ebd43fa2f68165a"
@@ -407,10 +391,6 @@
   "herramientas/resolver_preparacion_legislatura.py": {
    "origen": "herramientas/resolver_preparacion_legislatura.py",
    "sha256": "22844bb4d11507e6b24a01edb6935b3b0f18f9934c7977a1709d2cc79f8291b4"
-  },
-  "herramientas/verificar_evidencia_n08_readonly.py": {
-   "origen": "herramientas/verificar_evidencia_n08_readonly.py",
-   "sha256": "67c0a8c262c75a0a3d58b4a5457a642dcb9b9d7a4912d99e2dd706cb640de88d"
   },
   "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml": {
    "origen": "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml",
@@ -526,7 +506,7 @@
   },
   "tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml": {
    "origen": "tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml",
-   "sha256": "2c04386579cb4b233f59260fa3e120aeaa00780862fa75ce9127e19e7da75936"
+   "sha256": "c2c01b92f20d1e85b449fb17738936735b07b9b6a6f9da0e471323d17b615e52"
   },
   "tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml": {
    "origen": "tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml",
@@ -542,7 +522,7 @@
   },
   "tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml": {
    "origen": "tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml",
-   "sha256": "67361f93280cfb79d5af91110df59724143eb7b61a2a6be3a530eda5cf66b2b2"
+   "sha256": "44ba047cd32cc0eafa90aca310042af5ba5e6a61d282514d7afca31eb202b33a"
   },
   "tests/fixtures/t510/p40-publicacion_1.7.0.yml": {
    "origen": "tests/fixtures/t510/p40-publicacion_1.7.0.yml",
@@ -550,7 +530,7 @@
   },
   "tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml": {
    "origen": "tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml",
-   "sha256": "1e28bfe337e83356ee52d8ca3a879a609e0e27f3da3275f4d1de2619647726cc"
+   "sha256": "f5bc7a5a8eb16a259c7488e73aed74d5e7774decb12237c1cf7097e6bb4914a1"
   },
   "tests/legacy/ci_followup_20261026/test_ejecucion_completa_cff5d3c.py": {
    "origen": "tests/legacy/ci_followup_20261026/test_ejecucion_completa_cff5d3c.py",

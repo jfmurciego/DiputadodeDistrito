@@ -8,6 +8,8 @@ Claves de R2: `tests/test_t750b_claves_r2.py` fija las raíces (`rutas_r2.RAICES
 
 Gobernanza: los ficheros solo con rutas reescritas (lista de `herramientas/mudanza_ficheros_reescritos.txt`, regenerada contra la base actual) siguen la excepción acotada; lo demás sube VERSIÓN con copia en `legacy/`. Corrige el texto de 1.0.1: la guarda de un fichero listado que cambia después sin subir VERSIÓN no es de máquina, la hace cumplir la revisión. Test nuevo: si hay `.git`, existe `origin/main` y la PR toca el mapa o la base, ninguna huella cambia (`mudanza.huellas_distintas`).
 
+Filtros de P90: el de `escribe catalogo` (`datos/fuentes/catalogo_oficial\.yaml`) y `RUTAS_ROBOT` (`datos/publicado/…`) pasan a la ruta nueva, también dentro de regex con `\.` (corrección de la revisión de #1438; fixtures refijados). **Declarado:** `RUTAS_ROBOT` (`datos/.+\.(json|csv|md)`, ERE sin exclusiones) ahora cubre también `datos/fuentes/**`, que antes quedaba fuera: un push que solo cambie un `.json`, `.csv` o `.md` de `datos/fuentes/` se clasifica como de robot (solo guardián, la batería nocturna lo cubre); `datos/fuentes/*.yaml` sigue siendo código. Anotado: `configuracion/notacion_territorial.csv` (fichero de huella, no se toca) y fixtures conservan comentarios con `fuentes/ine_codigos_territoriales_2026-11-10/`; es inofensivo.
+
 `docs/` → `documentacion/` va en otra PR (T-750b2) con el mapa de T-752.
 
 Pruebas: suite completa en 4 grupos sin fallos nuevos frente a la base (solo `test_el_arbol_no_crece`, que falla también en `main`).
