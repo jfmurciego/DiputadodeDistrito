@@ -120,6 +120,13 @@ _RE_LITERAL_PATH = re.compile(r"""\b(?P<f>Path|PurePath|joinpath|join|glob|rglob
 _RE_YAML_RUTA = re.compile(r"""(?m)^(?P<p>\s*(?:-\s+)?(?:working-directory|directory|context|file|path|cwd)\s*:\s*["']?)(?P<n>{alt})(?P<s>["']?\s*(?:#.*)?)$""")
 
 
+def _marcada(m: re.Match) -> bool:
+    t = m.string
+    ini = t.rfind("\n", 0, m.start()) + 1
+    fin = t.find("\n", m.end())
+    return "mudanza:sitio" in t[ini: fin if fin >= 0 else len(t)]
+
+
 def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[str, Counter]:
     """Texto con las rutas viejas sustituidas por las nuevas y el recuento por origen."""
     cuenta: Counter = Counter()
@@ -148,10 +155,14 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
         cuenta["datos_abiertos (lista de rutas)"] += k
     if rel.endswith((".py", ".js", ".mjs", ".cjs")) and alt:
         def lit_barra(m: re.Match) -> str:
+            if _marcada(m):
+                return m.group(0)
             cuenta[m.group("n")] += 1
             return m.group(1) + m.group(2) + orig[m.group("n")] + m.group(2)
 
         def lit_path(m: re.Match) -> str:
+            if _marcada(m):
+                return m.group(0)
             cuenta[m.group("n")] += 1
             ini = m.start("n") - m.start()
             return m.group(0)[:ini] + orig[m.group("n")] + m.group(0)[ini + len(m.group("n")):]
