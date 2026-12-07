@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.3 · FECHA: 2026-12-07 · ESTADO: candidato
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.2_20261207.sh
+# VERSIÓN: 1.3.4 · FECHA: 2026-12-07 · ESTADO: candidato
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.3_20261207.sh
+# CAMBIOS: 1.3.4: T-599 (ensayo 47773874520: ModuleNotFoundError shapely con requirements.lock ya instalado): en el runner pip instala en el sitio del usuario («Defaulting to user installation») y `python3 -I` lo ignora; las dos llamadas a poblacion_seccion_historica.py (necesita geopandas/shapely) pasan de `-I` a `-E` (sigue ignorando PYTHON*, conserva el sitio del usuario). fuente_r2.py sigue con `-I` (sin dependencias). El resto, idéntico.
 # CAMBIOS: 1.3.3: T-599 (ensayo 47727356252, D-198): 29005.csv solo sale de R2 (clave 29005_82ec11d6a428.csv del índice, sha256 del índice); sin objeto o sin credenciales (rc 3) PARA con aviso (exit 1) y NUNCA prueba el INE vivo (el runner no valida su certificado: falló en TLS). Sube la pieza P76 desde el release fuente-ine-padron-29005.
 # CAMBIOS: 1.3.2: T-599 (ensayo 47720959235, D-198): los votos del Observatorio (nazioenbehatokia/<ruta>) se toman PRIMERO de R2 con la huella del índice (patrón 1mun00/T-448); el sitio vivo sirvió otro contenido en nac22 (e3af4dab… != 0e144f90…) y solo queda como alternativa si R2 no tiene el objeto o faltan credenciales (rc 3), siempre con sha256 fail-closed.
 # CAMBIOS: 1.3.1: T-599 2e (D-198): 29005.csv (padrón municipal; el INE cambió la tabla: 82ec11d6…, 28.262.006 B) se toma de R2 como las demás, con el sha256 del ÍNDICE (orchestracion/fuentes_r2.json), no uno fijo aquí; hasta que P76 lo suba a R2 (rc 3) se prueba el INE y, sin su certificado, falla cerrado. Las sumas de T-364 fijan el 29005 antiguo: se pasa tras ellas una línea con la huella actual del índice (la herramienta 1.2.0 no cambia). Control de identidad ANTES de dejar nada en la carpeta destino: las tablas se generan en un directorio temporal y se comparan las CINCO con las de los contratos (= las de T-364, herramienta 1.2.0); si alguna cambia, se borra lo temporal y PARA (exit 1) con el aviso D-198 (decide el propietario), sin resultados parciales. Corre en la primera ejecución real del ensayo (el test con los insumos reales se salta en CI). 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
@@ -93,7 +94,7 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   # sin tocar el histórico de T-364. Sin esto la herramienta para con «sha256 distinto» antes de generar y el control nunca llega a comparar las cinco tablas.
   python3 -c "import json,sys;f=json.load(open(sys.argv[1]))['fuentes']['29005.csv'];print(f['sha256']+'  '+str(f['bytes'])+'  '+f['origen_url'])" "$RAIZ/orchestracion/fuentes_r2.json" > "$CTRL/sumas_29005.txt"
   mkdir "$CTRL/tablas"
-  python3 -I "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
+  python3 -E "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --oficial "$D/29005.csv" --seccionados "$D/seccionados" --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" \
     "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" "$CTRL/sumas_29005.txt" --salida "$CTRL/tablas"
   for cj in "$RAIZ"/configuracion/historico_epoca/contrato_20*.json; do
@@ -106,7 +107,7 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   cp -p "$CTRL"/tablas/* "$D"/
   rm -rf "${CTRL:?}"; trap - EXIT
 elif [[ "$(leer "c['poblacion']['origen']")" == T-358* ]]; then
-  python3 -I "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
+  python3 -E "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" --tabla "$TABLA" --informe "$D/informe_provincias.csv"
 fi
 got=$(sha256sum "$TABLA" | cut -d' ' -f1)
