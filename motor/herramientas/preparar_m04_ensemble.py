@@ -41,7 +41,7 @@ def main() -> None:
     run_id = str(config.get("m04", {}).get("run_id", "ensemble-base"))
     environment["DDD_RUN_ID"] = run_id
     subprocess.run(
-        resolved, cwd=config_path.parents[3], check=True, shell=False, env=environment
+        resolved, cwd=config_path.parents[2], check=True, shell=False, env=environment
     )
     if not output.is_file():
         raise SystemExit("M04 terminó sin crear la salida declarada")

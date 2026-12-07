@@ -208,7 +208,7 @@ def extraer_composicion(k: str, raiz: Path = ROOT, descargar=_descargar, fecha: 
                         prov[c]["congreso"][i] = e
     return {
         "eleccion": k, "descarga": fecha or "2026-11-15", "metodo": "xml.php?id=<BOE-A-…> de boe.es; ids localizados barriendo datosabiertos/api/boe/sumario/AAAAMMDD",
-        "reproducir": "python motor/herramientas/alias_boe_espejo.py extraer",
+        "reproducir": "python herramientas/alias_boe_espejo.py extraer",
         "documentos": [{"boe": i, "url": f"https://www.boe.es/diario_boe/xml.php?id={i}", "fecha_publicacion": f, "sha256": s,
                         "papel": "proclamadas" if i == spec["proclamadas"][0] else "correccion"} for i, (_, s, f) in docs.items()],
         "correcciones_aplicadas": aplicadas, "provincias": dict(sorted(prov.items())),

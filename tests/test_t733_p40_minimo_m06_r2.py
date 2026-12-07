@@ -94,7 +94,7 @@ class _Entorno:
                  digest_git: str | None = None, alterar_minimo: bool = False):
         self.tmp = t = Path(tempfile.mkdtemp())
         test.addCleanup(shutil.rmtree, t, True)
-        for sub in ("herramientas", "orchestracion", ".ddd-publication", "bin", "cfg", "fuente"):
+        for sub in ("motor/herramientas", "motor/orchestracion", ".ddd-publication", "bin", "cfg", "fuente"):
             (t / sub).mkdir(parents=True, exist_ok=True)
         for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py"):
             shutil.copy(ROOT / "motor/herramientas" / f, t / "motor/herramientas" / f)
@@ -186,7 +186,7 @@ cp "{t}/minimo.zip" "$4"
         out = self.tmp / "desc.json"
         p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "registro_publicaciones_visor.py"), "describe-production",
                             "--production-root", str(self.tmp / "production"), "--run-id", RUN, "--output", str(out)],
-                           cwd=self.tmp, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
+                           cwd=self.tmp, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": os.pathsep.join((str(ROOT / "motor"), str(ROOT)))})
         if p.returncode != 0:
             raise AssertionError(p.stdout + p.stderr)
         d = json.loads(out.read_text(encoding="utf-8"))
@@ -267,12 +267,22 @@ class FallaCerrada(unittest.TestCase):
         self.assertIn(f"name={ORIGEN}", e.llamadas())  # se pregunta por ESE artefacto, no por el run compartido
 
 
+def _deshacer_pythonpath_t754(o):
+    """T-754 (paso 2): el PYTHONPATH del workflow pasó de la raíz a `motor:raíz`; se deshace solo ese valor exacto."""
+    if isinstance(o, dict):
+        return {k: _deshacer_pythonpath_t754(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_deshacer_pythonpath_t754(v) for v in o]
+    return "${{ github.workspace }}" if o == "${{ github.workspace }}/motor:${{ github.workspace }}" else o
+
+
 class Cabeceras(unittest.TestCase):
     def test_deshacer_devuelve_la_1_12_1(self):
         cur = yaml.safe_load(WF.read_text(encoding="utf-8"))
         old = yaml.safe_load((ROOT / "legacy" / "workflows" / "p40-publicacion_v1.12.1_20261204.yml").read_text(encoding="utf-8"))
         self.assertNotEqual(cur["jobs"], old["jobs"])
         from tests import _t746b  # T-746b (P40 1.15.0): sin el `exit 1` del resumen de la subida a R2
+        cur = _deshacer_pythonpath_t754(cur)  # T-754: la copia legacy ya lleva las rutas de motor/, no el PYTHONPATH nuevo
         self.assertEqual(_t733.deshacer(_t746b.deshacer(_t598b.deshacer("p40-publicacion", cur)["jobs"])), old["jobs"])  # T-598b se deshace antes
 
 

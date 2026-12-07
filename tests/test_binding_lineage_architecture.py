@@ -116,7 +116,7 @@ class BindingLineageArchitectureTests(unittest.TestCase):
             territory_id = plan["territory_id"]
             with self.subTest(territory_id=territory_id):
                 cfg = yaml.safe_load(
-                    (ROOT / states[territory_id]["contract_path"]).read_text(
+                    (ROOT / "motor" / states[territory_id]["contract_path"]).read_text(
                         encoding="utf-8"
                     )
                 )
@@ -248,9 +248,9 @@ class BindingLineageArchitectureTests(unittest.TestCase):
                     "schema": "ddd.resolved-source-binding/1.0",
                     "source_id": "ecuador_population",
                     "role": "population",
-                    "path": "motor/inputs/weird_population_file.parquet",
+                    "path": "inputs/weird_population_file.parquet",
                     "artifact": {
-                        "path": "motor/inputs/weird_population_file.parquet",
+                        "path": "inputs/weird_population_file.parquet",
                         "sha256": "a" * 64,
                         "bytes": 10,
                     },
@@ -276,9 +276,9 @@ class BindingLineageArchitectureTests(unittest.TestCase):
                     "schema": "ddd.resolved-source-binding/1.0",
                     "source_id": "ecuador_boundaries",
                     "role": "target_sectioning",
-                    "path": "motor/inputs/boundaries.gpkg",
+                    "path": "inputs/boundaries.gpkg",
                     "artifact": {
-                        "path": "motor/inputs/boundaries.gpkg",
+                        "path": "inputs/boundaries.gpkg",
                         "sha256": "b" * 64,
                         "bytes": 10,
                     },
@@ -304,13 +304,13 @@ class BindingLineageArchitectureTests(unittest.TestCase):
             {
                 "source_id": "ecuador_population",
                 "role": "population",
-                "path": "motor/inputs/weird_population_file.parquet",
+                "path": "inputs/weird_population_file.parquet",
                 "sha256": "a" * 64,
             },
             {
                 "source_id": "ecuador_boundaries",
                 "role": "target_sectioning",
-                "path": "motor/inputs/boundaries.gpkg",
+                "path": "inputs/boundaries.gpkg",
                 "sha256": "b" * 64,
             },
         ]

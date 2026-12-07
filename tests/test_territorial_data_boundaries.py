@@ -108,7 +108,7 @@ def _write_evidence(
             {
                 "source_id": "population",
                 "role": "population",
-                "path": "motor/inputs/population.zip",
+                "path": "inputs/population.zip",
                 "bytes": len(pop_payload),
                 "sha256": hashlib.sha256(pop_payload).hexdigest(),
                 "edition": 2025,
@@ -116,7 +116,7 @@ def _write_evidence(
             {
                 "source_id": "sections",
                 "role": "target_sectioning",
-                "path": "motor/inputs/sections.zip",
+                "path": "inputs/sections.zip",
                 "bytes": len(sec_payload),
                 "sha256": hashlib.sha256(sec_payload).hexdigest(),
                 "edition": 2025,

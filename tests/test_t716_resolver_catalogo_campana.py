@@ -69,7 +69,7 @@ class EscenarioResolver(EscenarioLote):
         salida = self.base / f"out-resolver-{t}-{abs(hash(run))}-{campana or 'sin'}"
         salida.write_text("", encoding="utf-8")
         temp = self.temp(f"resolver-{t}-{abs(hash(run))}-{campana or 'sin'}")
-        entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT),
+        entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT / "motor"),
                        RUNNER_TEMP=str(temp), GITHUB_OUTPUT=str(salida), GITHUB_RUN_ID=RUN, ALMACEN=f"dir:{self.almacen}",
                        CAMPANA=campana, UI_TERRITORY=ui or nombre_ui(t), UI_EDITION=EDICION, UI_PRODUCT="Distritos")
         r = subprocess.run(["bash", "-eo", "pipefail", "-c", run], cwd=co, capture_output=True, text=True, env=entorno)

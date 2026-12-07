@@ -78,7 +78,7 @@ def caducado(run: str, consulta=consultar_artefactos) -> bool:
 def territorio(root: Path, run: str) -> str:
     """Territorio del run: su registro durable en git; si no, el del archivo de R2; si no, `desconocido`."""
     for p in sorted((raiz_motor(root) / "territorios").glob(f"*/evidencia/ejecuciones_completas/{run}.json")):
-        return p.parents[3].name
+        return p.parents[2].name
     man = raiz_motor(root) / "orchestracion" / "archivo_r2.json"
     try:
         for e in json.loads(man.read_text(encoding="utf-8")).get("artefactos", {}).values():

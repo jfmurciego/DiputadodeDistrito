@@ -207,7 +207,7 @@ class EnsayoP12Aut18(unittest.TestCase):
         run = next(p["run"] for p in self.doc["jobs"][job]["steps"] if p.get("name") == nombre)
         if "motor/configuracion/procedencia_eleccionesdb_legacy.json" in run:  # el pin del ensayo no es el real: su propio registro de procedencia
             run = run.replace("motor/configuracion/procedencia_eleccionesdb_legacy.json", str(_registro(self.tmp, self.pin)))
-        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT),
+        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT / "motor"),
                "ELECCIONESDB_SNAPSHOT_SHA256": self.pin, "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": os.devnull,
                "GITHUB_STEP_SUMMARY": str(self.tmp / "resumen"), "RUNNER_TEMP": str(self.tmp / "rt")}
         env.update(extra)
@@ -219,7 +219,7 @@ class EnsayoP12Aut18(unittest.TestCase):
         run = next(p["run"] for p in self.doc["jobs"]["p12_electorales"]["steps"]
                    if p.get("name") == "Recuperar snapshot EleccionesDB durable y verificar huella")
         run = self._t.con_ruta_absoluta(run)
-        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT),
+        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT / "motor"),
                "ELECCIONESDB_SNAPSHOT_SHA256": self.pin, "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": os.devnull}
         w = self.tmp / "w"
         if w.exists():

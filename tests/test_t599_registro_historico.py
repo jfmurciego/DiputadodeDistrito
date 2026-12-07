@@ -221,7 +221,7 @@ class ConsumidoresDeKinds(unittest.TestCase):
         import re
         patron = re.compile(r'canonical_m08|vigente_por_eleccion|PRODUCTION_KINDS|get\("products"|\["products"\]')
         hallados = sorted(
-            str(f.relative_to(ROOT)) for d in ("herramientas", "ddd_core") for f in (ROOT / d).rglob("*.py")
+            str(f.relative_to(ROOT)) for d in ("motor/herramientas", "motor/ddd_core") for f in (ROOT / d).rglob("*.py")
             if patron.search(f.read_text(encoding="utf-8", errors="replace")))
         self.assertEqual(hallados, self.REVISADOS)
 

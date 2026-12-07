@@ -263,7 +263,7 @@ def _sealed_evidence(
     if not isinstance(evidence, dict):
         _block("HISTORICAL_ACCREDITATION_MISSING", f"{evidence_name}: evidencia durable ausente")
     expected_rel = (
-        Path("motor/territorios")
+        Path("territorios")
         / territory_id
         / "evidencia"
         / "acreditaciones_historicas"

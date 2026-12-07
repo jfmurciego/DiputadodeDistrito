@@ -381,7 +381,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/campana_registro.py"), "componer",
                                 "--almacen", f"dir:{e.almacen}", "--campana", CAMPANA, "--territorios", TID,
                                 "--root-dir", str(destino)], capture_output=True, text=True,
-                               env=dict(os.environ, PYTHONPATH=str(ROOT)))
+                               env=dict(os.environ, PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT)))))
             self.assertEqual(r.returncode, 0, r.stderr)
             git(destino, "add", "-A")
             git(destino, "commit", "-q", "-m", f"P00 campaña {CAMPANA}: cierre")

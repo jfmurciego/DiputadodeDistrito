@@ -150,7 +150,7 @@ class ContratosRepositorio(unittest.TestCase):
         self.assertEqual(f["espejo"]["release"], release)
         self.assertEqual(f["espejo"]["piezas"], {p["cpro"]: p["sha256"] for p in piezas if p["cpro"] != "padron"})
         self.assertEqual(len(f["espejo"]["piezas"]), 52)
-        self.assertEqual(f["tabla"]["sha256"], hashlib.sha256((ROOT / f["tabla"]["csv"]).read_bytes()).hexdigest())
+        self.assertEqual(f["tabla"]["sha256"], hashlib.sha256((ROOT / "motor" / f["tabla"]["csv"]).read_bytes()).hexdigest())
 
     def test_tremp_retirado_con_contacto_y_solape_geometrico_comprobados(self):
         tremp = [f for f in self.puentes if f["accion"] == "retirar"]

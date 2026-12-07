@@ -64,9 +64,9 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import IdReservado, IdTerritorioDesconocido, mismo_territorio, carpeta_de, resolver_id  # noqa: E402  (T-220: id viejo o nuevo)
 
-POLICY = Path("motor/configuracion/politica_generacion_territorial_2025.yaml")
-MASTER = Path("motor/configuracion/catalogo_territorios_espana_2025.yaml")
-PARTITIONS = Path("motor/configuracion/particiones_insulares_2025.json")
+POLICY = Path("configuracion/politica_generacion_territorial_2025.yaml")
+MASTER = Path("configuracion/catalogo_territorios_espana_2025.yaml")
+PARTITIONS = Path("configuracion/particiones_insulares_2025.json")
 
 
 def yload(path: Path) -> dict[str, Any]:
@@ -453,7 +453,7 @@ def source_input_manifest(package: Path) -> list[dict[str, Any]]:
         digest = str(source.get("sha256") or "").strip().lower()
         role = str(source.get("role") or "").strip()
         source_id = str(source.get("source_id") or "").strip()
-        if not path.startswith("motor/inputs/"):
+        if not path.startswith("inputs/"):
             raise ValueError(f"Ruta de fuente territorial no contractual: {path!r}")
         if path in seen:
             raise ValueError(f"Ruta de fuente territorial duplicada: {path}")
@@ -534,7 +534,7 @@ def _apply_source_contract(
             seccionado_cfg["section_key_col"] = str(section_fields["section_id"])
     else:
         # Compatibilidad sólo para paquetes durables creados antes de este contrato.
-        io_cfg.setdefault("seccionado", {})["path"] = f"motor/inputs/seccionado_{section_year}.zip"
+        io_cfg.setdefault("seccionado", {})["path"] = f"inputs/seccionado_{section_year}.zip"
 
     population_cfg = io_cfg.setdefault("population_cip", {})
     if isinstance(population_contract, dict):
@@ -710,12 +710,12 @@ def _component_quota(pentry: dict, territory_id: str, component_pop: dict[str, i
 
 
 def _declared_physical_bridges(root: Path, territory_id: str) -> list[dict[str, Any]]:
-    pdata = json.loads((root / PARTITIONS).read_text(encoding="utf-8"))
+    pdata = json.loads((raiz_motor(root) / PARTITIONS).read_text(encoding="utf-8"))
     return copy.deepcopy(((pdata.get("territories") or {}).get(territory_id) or {}).get("bridges") or [])
 
 
 def _component_populations(root: Path, territory_id: str, section_pop: dict[str, int]) -> dict[str, int]:
-    pdata = json.loads((root / PARTITIONS).read_text(encoding="utf-8"))
+    pdata = json.loads((raiz_motor(root) / PARTITIONS).read_text(encoding="utf-8"))
     territory = (pdata.get("territories") or {}).get(territory_id)
     if not territory:
         raise ValueError(f"Sin particiones físicas declaradas: {territory_id}")
@@ -869,7 +869,7 @@ def existing_or_bootstrap(
     if path.is_file():
         return yload(path), path
     run_name = f"{territory_id}_{edition}"
-    base = f"motor/territorios/{territory_id}/.cache/ddd/preparacion/{{run_name}}"
+    base = f"territorios/{territory_id}/.cache/ddd/preparacion/{{run_name}}"
     cfg = {
         "meta": {
             "procedure_name": "Diputado de Distrito", "territory_id": territory_id,
@@ -879,9 +879,9 @@ def existing_or_bootstrap(
         "io": {
             "project_root": {"path": "../../.."},
             "input": {
-                "seccionado": {"path": f"motor/inputs/seccionado_{section_year or edition}.zip", "layer": "", "section_key_col": "CUSEC"},
+                "seccionado": {"path": f"inputs/seccionado_{section_year or edition}.zip", "layer": "", "section_key_col": "CUSEC"},
                 "population_cip": {
-                    "paths": ["motor/inputs/65034.csv.zip"], "sep": "auto", "section_key_col": "Secciones",
+                    "paths": ["inputs/65034.csv.zip"], "sep": "auto", "section_key_col": "Secciones",
                     "pop_col": "Total",
                     "filters": {"year_col": "Periodo", "sexo_col": "Sexo", "edad_col": "Edad",
                                 "sexo_total_values": ["Total"], "edad_total_values": ["Todas las edades"]},
@@ -1005,8 +1005,8 @@ def materialize(
         raise ValueError("population_year y section_year son obligatorios; la edición no es un fallback temporal")
     population_year = str(population_year)
     section_year = str(section_year)
-    policy = yload(root / POLICY)
-    master_path = root / MASTER
+    policy = yload(raiz_motor(root) / POLICY)
+    master_path = raiz_motor(root) / MASTER
     master = yload(master_path)
     rows = [
         x for x in list(master.get("territories") or []) + list(master.get("pilot_territories") or [])
@@ -1139,7 +1139,7 @@ def materialize(
     meta = cfg.setdefault("meta", {})
     contract = cfg.setdefault("territory_contract", {})
     io_cfg = cfg.setdefault("io", {})
-    io_cfg.setdefault("runs", {"dir": f"motor/territorios/{territory_id}/resultados/ejecuciones/{{run_id}}"})
+    io_cfg.setdefault("runs", {"dir": f"territorios/{territory_id}/resultados/ejecuciones/{{run_id}}"})
 
     meta.update({
         "procedure_name": "Diputado de Distrito", "territory_id": territory_id, "territory": name,
@@ -1215,7 +1215,7 @@ def materialize(
         contract["population_floor_exempt_partitions"] = floor_exempt
         contract["small_component_exception_policy"] = policy["archipelago"]["small_component_policy"]
 
-    base = f"motor/territorios/{territory_id}/.cache/ddd/preparacion/{{run_name}}"
+    base = f"territorios/{territory_id}/.cache/ddd/preparacion/{{run_name}}"
     run_name = f"{territory_id}_{edition}"
     m04_in = source_geo
     if partition_lookup:

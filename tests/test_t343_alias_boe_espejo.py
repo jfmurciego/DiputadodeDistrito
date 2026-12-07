@@ -151,14 +151,14 @@ class PuertaConAlias(unittest.TestCase):
             raiz = Path(t)
             (raiz / "motor/orchestracion").mkdir(parents=True)
             (raiz / "motor/configuracion").mkdir(parents=True)
-            shutil.copy(ROOT / ab.MANIFIESTO, raiz / ab.MANIFIESTO)
+            shutil.copy(ROOT / "motor" / ab.MANIFIESTO, raiz / "motor" / ab.MANIFIESTO)  # T-754: constantes relativas a motor/
             for rel in ab.ELECCIONES.values():
                 for ext in ("csv", "json"):
                     shutil.copy(ROOT / f"motor/configuracion/resultados_oficiales_congreso_{rel}.{ext}", raiz / "motor/configuracion")
-            with (ROOT / ab.ACREDITADOS).open(encoding="utf-8") as fh:
+            with (ROOT / "motor" / ab.ACREDITADOS).open(encoding="utf-8") as fh:
                 filas = list(csv.reader(fh))
             filas.append(list(filas[1][:2]) + ["OTRA SIGLA BOE"] + filas[1][3:])  # misma sigla del espejo, otra sigla del BOE
-            with (raiz / ab.ACREDITADOS).open("w", encoding="utf-8", newline="") as fh:
+            with (raiz / "motor" / ab.ACREDITADOS).open("w", encoding="utf-8", newline="") as fh:
                 csv.writer(fh, lineterminator="\n").writerows(filas)
             self.assertTrue(any(e.startswith("SIGLA_ESPEJO_DUPLICADA") for e in ab.comprobar(raiz)))
 

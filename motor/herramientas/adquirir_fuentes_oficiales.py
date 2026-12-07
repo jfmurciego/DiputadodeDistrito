@@ -1063,8 +1063,8 @@ def _geometry_declared_use(
         }
 
     contract_path = (
-        Path(root_dir)
-        / "motor/territorios"
+        raiz_motor(root_dir)
+        / "territorios"
         / territory_id
         / "config"
         / f"{territory_id}_{int(edition)}.yaml"
@@ -1886,7 +1886,7 @@ def acquire(*, catalog: dict, declaration: dict, evidence_dir: Path, environment
             })
 
             if source.get("kind") == "ogc_features" and population_year != section_year:
-                origin_path = f"motor/inputs/seccionado_origen_poblacion_{population_year}.zip"
+                origin_path = f"inputs/seccionado_origen_poblacion_{population_year}.zip"
                 origin_urls = _source_urls(source, population_year, provinces)
                 origin_snapshot_meta: dict = {}
                 if mode == "verified_snapshot":

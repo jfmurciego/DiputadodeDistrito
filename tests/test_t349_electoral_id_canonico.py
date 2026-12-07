@@ -22,6 +22,7 @@ from ddd_core import territorio_ids
 from herramientas import preflight_preparacion_fuente as pf
 from herramientas import resolver_preparacion_legislatura as rpl
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent
+from herramientas.rutas_logicas import raiz_motor  # T-754: raíz del motor bajo una raíz de repositorio
 
 ROOT = Path(__file__).resolve().parents[1]
 CANON = "aut11"
@@ -33,11 +34,11 @@ P12 = ROOT / "tests/fixtures/p10_vistas/_p12-electorales.yml"
 # Estado congelado en el commit base (id viejo en los 71 recibos): los tests no dependen del catálogo vivo.
 FIX = ROOT / "tests/fixtures/t349_base/raiz"
 FLUJO = ROOT / "tests/fixtures/t349_flujo/raiz"  # estado registrado congelado (git show del commit base); nunca el vivo
-PLANTILLA = FIX / "motor/territorios/aut19/evidencia/fuentes_electorales/2025/8ac3f49c633f1be8ba441bf1290dc79c1a4b30b2bac0033f9c2699e73c1fd019/40832114779/receipt.json"
+PLANTILLA = FIX / "territorios/aut19/evidencia/fuentes_electorales/2025/8ac3f49c633f1be8ba441bf1290dc79c1a4b30b2bac0033f9c2699e73c1fd019/40832114779/receipt.json"
 
 
 def _recibo_congelado(tid: str) -> Path:
-    cat = yaml.safe_load((FIX / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+    cat = yaml.safe_load((FIX / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
     fila = next(r for r in cat["territories"] if r["territory_id"] == tid)
     return FIX / fila["editions"]["2025"]["evidence"]["electoral_source"]
 
@@ -111,7 +112,7 @@ class ActivacionConEstadoCongelado(unittest.TestCase):
 class Preflight(unittest.TestCase):
     def _preflight(self, territory: str, receipt_territory: str, artifact_territory: str) -> dict:
         with tempfile.TemporaryDirectory() as td:
-            registro = yaml.safe_load((FLUJO / "motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))
+            registro = yaml.safe_load((FLUJO / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8"))
             eleccion = (registro.get("territories") or {}).get(territory, {}).get("election_id")
             receipt = _recibo(Path(td), receipt_territory, artifact_territory, eleccion)
             state = {"electoral_source_prepared": True, "evidence": {"electoral_source": str(receipt)}}
@@ -277,7 +278,7 @@ class InventarioPorRama(unittest.TestCase):
 
     def test_rama_fuentes_territoriales_objeto_con_nombre_viejo_se_rechaza(self):
         raiz = _raiz_estado_viejo(canonico=True)
-        catalogo = yaml.safe_load((raiz / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        catalogo = yaml.safe_load((raiz / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         st = next(r for r in catalogo["territories"] if r["territory_id"] == "aut08")["editions"]["2025"]
         prep = st["preparation_evidence"]
         viejo = dict(st, preparation_evidence=dict(prep, artifact_name=f"ddd-source-package-{territorio_ids.tabla()['aut08'].id_legacy}-2025-{prep['run_id']}"))
@@ -305,7 +306,7 @@ class RamasDeLaCadenaD102(unittest.TestCase):
     """D-102: par, M06 y M08 registrados con id viejo NO se reutilizan en la P00/Activación (objetos reales del inventario)."""
 
     def _evidencia(self, tid: str, clave: str) -> str:
-        cat = yaml.safe_load((FIX / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        cat = yaml.safe_load((FIX / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         return next(r for r in cat["territories"] if r["territory_id"] == tid)["editions"]["2025"]["evidence"][clave]
 
     def test_par_congelado_con_id_viejo_se_rechaza(self):
@@ -331,7 +332,7 @@ class RamasDeLaCadenaD102(unittest.TestCase):
         from herramientas.resolver_ejecucion_completa import build_plan
         raiz = _raiz_estado_viejo(canonico=True)  # mismo estado de previo_r3 con ids canónicos (fixture versionada)
         plan = build_plan(territory="Castilla-La Mancha", edition="2025", execution_mode="reuse",
-                          catalog=raiz / "motor/configuracion/catalogo_preparacion.yaml", root_dir=raiz)
+                          catalog=raiz / "configuracion/catalogo_preparacion.yaml", root_dir=raiz)
         self.assertEqual(plan["execution_mode"], "reuse")
 
     def test_m08_congelado_con_id_viejo_se_descarta_para_reincorporar(self):
@@ -385,8 +386,8 @@ def _raiz_estado_viejo(canonico: bool = False) -> Path:
     from tests._previo_r3 import raiz_previo_r3
     raiz = raiz_previo_r3(canonico=canonico)
     # Configuración, fuentes y contratos del estado congelado (FLUJO, git show del commit base); nunca el vivo.
-    origenes = [(FLUJO, o) for o in [*Path(FLUJO / "motor/configuracion").rglob("*"), *Path(FLUJO / "datos" / "fuentes").rglob("*"),
-                                     *FLUJO.glob("motor/territorios/*/config/**/*")]]
+    origenes = [(FLUJO, o) for o in [*Path(FLUJO / "configuracion").rglob("*"), *Path(FLUJO / "datos" / "fuentes").rglob("*"),
+                                     *FLUJO.glob("territorios/*/config/**/*")]]
     for base, origen in origenes:
         if origen.is_file():
             destino = raiz / origen.relative_to(base)
@@ -405,7 +406,7 @@ class FlujoConEstadoViejo(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.raiz = _raiz_estado_viejo()
-        cls.catalogo = cls.raiz / "motor/configuracion/catalogo_preparacion.yaml"
+        cls.catalogo = cls.raiz / "configuracion/catalogo_preparacion.yaml"
 
     def test_activacion_no_reutiliza_nada(self):
         for t in self.TERRITORIOS:
@@ -497,7 +498,7 @@ class ProductoM06EnElPar(unittest.TestCase):
         from tests._raiz_congelada import frozen_root
         root = frozen_root()  # aee8215e: CyL con M06 histórico e id viejo en su recibo
         from ddd_core.territorio_ids import ruta_existente
-        receipt = json.loads(ruta_existente(root, "motor/territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json").read_text(encoding="utf-8"))
+        receipt = json.loads(ruta_existente(raiz_motor(root), "territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json").read_text(encoding="utf-8"))
         r = resolve_geometric_reuse(root_dir=root, territory_id="aut07", edition="2025", current_identity=receipt["territorial_identity_sha256"])
         self.assertFalse(r["compatible"])
         self.assertEqual(r["reason"], "PRODUCT_ID_NO_CANONICO")

@@ -48,8 +48,8 @@ def _raiz_congelada_t349() -> Path:
         atexit.register(shutil.rmtree, td, True)
         raiz = td / "r"
         shutil.copytree(ROOT / "tests/fixtures/t349_flujo/raiz", raiz)
-        for d in ("modulos", "herramientas", "ddd_core"):
-            os.symlink(ROOT / d, raiz / d)
+        for d in ("modulos", "herramientas", "ddd_core"):  # T-754: el código vive en motor/; la raíz congelada es plana
+            os.symlink(ROOT / "motor" / d, raiz / d)
         _RAIZ_T349 = raiz
     return _RAIZ_T349
 
@@ -130,7 +130,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                 self.assertEqual(territorial["crosswalk_decided_at"], "2026-10-29")
                 self.assertEqual(
                     territorial["temporal_evidence"],
-                    "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json",
+                    "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json",
                 )
 
     def test_2026_temporal_decision_fails_closed_without_approval(self):
@@ -207,7 +207,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         })
         self.assertEqual(
             source_plan["sources"]["population"]["artifact"]["planned_path"],
-            "motor/inputs/65034.csv.zip",
+            "inputs/65034.csv.zip",
         )
         self.assertEqual(
             source_plan["sources"]["population"]["fields"]["population"],
@@ -238,7 +238,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
 
     def test_andalucia_uses_reconciled_siel_with_2025_territorial_reference(self):
         state = {
-            "territorial_source_declaration": "motor/territorios/aut01/config/fuentes_oficiales.yaml",
+            "territorial_source_declaration": "territorios/aut01/config/fuentes_oficiales.yaml",
             "territorial_sources_prepared": False,
             "electoral_source_prepared": False,
             "evidence": {},
@@ -260,7 +260,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
 
     def test_aragon_source_receipt_is_repaired_without_reacquiring_historical_product(self):
         froz = _raiz_congelada_t349()  # T-349: estado congelado, no el vivo
-        froz_cat = froz / "motor/configuracion/catalogo_preparacion.yaml"
+        froz_cat = froz / "configuracion/catalogo_preparacion.yaml"
         plan = resolve(froz, "Aragón")["plans"][0]
         candidate = plan["territorial_candidate"]
         # Regla: el candidato es el receipt durable que el catálogo declara vigente
@@ -277,7 +277,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         self.assertEqual(plan["territorial_admissibility"], "ADMISSIBLE_TEMPORAL_SUBSTITUTION")
         # T-349: el recibo electoral de Aragón del commit base (fixture congelada) lleva el id legacy: no es reutilizable.
         fix = ROOT / "tests/fixtures/t349_base/raiz"
-        cat = yaml.safe_load((fix / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        cat = yaml.safe_load((fix / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         rel = next(r for r in cat["territories"] if r["territory_id"] == "aut02")["editions"]["2025"]["evidence"]["electoral_source"]
         eleccion = json.loads((fix / rel).read_text(encoding="utf-8"))["election_id"]
         c = rpl_t349._electoral_candidate(froz, "aut02", {"electoral_source_prepared": True, "evidence": {"electoral_source": str(fix / rel)}}, eleccion)
@@ -303,7 +303,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         if prep["run_id"] == source["run_id"]:
             self.assertEqual(prep["artifact_sha256"], source["artifact_sha256"])
         else:
-            receipts = sorted((froz / "motor/territorios" / "aut02" / "evidencia" / "fuentes_territoriales" / "2025")
+            receipts = sorted((froz / "territorios" / "aut02" / "evidencia" / "fuentes_territoriales" / "2025")
                               .glob(f"*/{source['run_id']}/receipt.json"))
             self.assertEqual(len(receipts), 1, f"sin receipt durable del paquete fuente del M06 ({source['run_id']})")
             producer_receipt = json.loads(receipts[0].read_text(encoding="utf-8"))
@@ -317,7 +317,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         # seguir evaluándose aunque el catálogo vivo incorpore después un receipt
         # electoral reusable. El resolvedor y sus validadores siguen siendo reales.
         state = {
-            "territorial_source_declaration": "motor/territorios/aut07/config/fuentes_oficiales.yaml",
+            "territorial_source_declaration": "territorios/aut07/config/fuentes_oficiales.yaml",
             "territorial_sources_prepared": True,
             "territorial_product_available": True,
             "electoral_source_prepared": False,
@@ -332,11 +332,11 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                 "population_year": 2025,
                 "section_year": 2025,
                 "territorial_identity_sha256": "380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c",
-                "receipt_path": "motor/territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json",
+                "receipt_path": "territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json",
             },
             "evidence": {
-                "territorial_product": "motor/territorios/aut07/evidencia/catalogo/territorial_product_2025.json",
-                "territorial_product_source_lineage": "motor/territorios/aut07/evidencia/linaje_producto_territorial/35889595424.json",
+                "territorial_product": "territorios/aut07/evidencia/catalogo/territorial_product_2025.json",
+                "territorial_product_source_lineage": "territorios/aut07/evidencia/linaje_producto_territorial/35889595424.json",
             },
         }
         with mock.patch(
@@ -362,7 +362,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         self.assertEqual(candidate["package_sha256"], "37eecb1a37e7bde56246a04866b09056e73088c91064043604d9ba22bf015752")
         self.assertEqual(
             candidate["receipt_path"],
-            "motor/territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json",
+            "territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json",
         )
         self.assertEqual(candidate["reason"], "TERRITORIAL_COMPATIBILITY_REPORT_MISSING")
         self.assertEqual(plan["territorial_action"], "ACQUIRE")
@@ -372,7 +372,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         self.assertEqual(state["last_valid_checkpoint"], {"run_id": 35889595424, "stage": "M06"})
         self.assertEqual(
             state["evidence"]["territorial_product_source_lineage"],
-            "motor/territorios/aut07/evidencia/linaje_producto_territorial/35889595424.json",
+            "territorios/aut07/evidencia/linaje_producto_territorial/35889595424.json",
         )
         self.assertNotIn("stage", state["preparation_evidence"])
 
@@ -426,7 +426,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
 
     def test_andalucia_matrix_describes_current_siel_source(self):
         state = {
-            "territorial_source_declaration": "motor/territorios/aut01/config/fuentes_oficiales.yaml",
+            "territorial_source_declaration": "territorios/aut01/config/fuentes_oficiales.yaml",
             "territorial_sources_prepared": False,
             "electoral_source_prepared": False,
             "evidence": {},
@@ -445,7 +445,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
 
     def test_partial_acquisition_reuses_electoral_but_replaces_wrong_year_territorial(self):
         state = {
-            "territorial_source_declaration": "motor/territorios/aut12/config/fuentes_oficiales.yaml",
+            "territorial_source_declaration": "territorios/aut12/config/fuentes_oficiales.yaml",
         }
         territorial_candidate = {
             "reusable": False,
@@ -499,7 +499,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
 
     def test_canarias_reacquires_territorial_but_reuses_current_electoral_receipt(self):
         state = {
-            "territorial_source_declaration": "motor/territorios/aut05/config/fuentes_oficiales.yaml",
+            "territorial_source_declaration": "territorios/aut05/config/fuentes_oficiales.yaml",
         }
         territorial_candidate = {
             "reusable": False,
@@ -548,7 +548,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         self.assertNotIn("source_year", territory)
         self.assertEqual(
             declaration["source_bindings"]["secciones_censales"]["materialized_path"],
-            "motor/inputs/seccionado_2026.zip",
+            "inputs/seccionado_2026.zip",
         )
         with self.assertRaisesRegex(ValueError, "population_year y section_year"):
             build_declaration("Comunidad de Madrid", 2025)
@@ -573,7 +573,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             raiz = Path(td) / "r"
             shutil.copytree(_raiz_congelada_t349(), raiz, symlinks=True)
-            cat_path = raiz / "motor/configuracion/catalogo_preparacion.yaml"
+            cat_path = raiz / "configuracion/catalogo_preparacion.yaml"
             cat = yaml.safe_load(cat_path.read_text(encoding="utf-8"))
             st = next(r for r in cat["territories"] if r["territory_id"] == "aut05")["editions"]["2025"]
             st["territorial_sources_prepared"] = False
@@ -663,10 +663,10 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                     "territory_id": "demo",
                     "name": "Demo",
                     "editions": {"2025": {
-                        "territorial_source_declaration": "motor/territorios/demo/config/fuentes_oficiales.yaml",
+                        "territorial_source_declaration": "territorios/demo/config/fuentes_oficiales.yaml",
                         "territorial_sources_prepared": True,
                         "territorial_product_available": True,
-                        "evidence": {"territorial_product": "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json"},
+                        "evidence": {"territorial_product": "territorios/demo/evidencia/catalogo/territorial_product_2025.json"},
                     }},
                 }],
             }
@@ -733,7 +733,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                     "section_year_selected": 2026,
                     "section_reference_label": "Secciones_2026",
                     "temporal_evidence": {
-                        "path": "motor/configuracion/temporal.json",
+                        "path": "configuracion/temporal.json",
                         "sha256": temporal_sha,
                         "provider": "INE",
                         "checked_at": "2026-09-30T10:51:00+02:00",
@@ -746,8 +746,8 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                         "artifact_sha256": "b" * 64,
                         "package_sha256": "a" * 64,
                         "source_commit": "c" * 40,
-                        "declaration": "motor/territorios/demo/config/fuentes.yaml",
-                        "receipt_path": "motor/territorios/demo/evidencia/fuentes/receipt.json",
+                        "declaration": "territorios/demo/config/fuentes.yaml",
+                        "receipt_path": "territorios/demo/evidencia/fuentes/receipt.json",
                         "territorial_identity_sha256": territorial["territorial_identity_sha256"],
                         "compatibility_report_member": "compatibilidad_poblacion_seccionado.json",
                         "compatibility_report_sha256": "e" * 64,
@@ -758,8 +758,8 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                         "artifact_name": "ddd-electoral-package-demo-2025-20",
                         "artifact_sha256": "d" * 64,
                         "source_commit": "e" * 40,
-                        "receipt": "motor/territorios/demo/evidencia/electoral/receipt.json",
-                        "provenance_reference": "motor/configuracion/registro_electoral.yaml",
+                        "receipt": "territorios/demo/evidencia/electoral/receipt.json",
+                        "provenance_reference": "configuracion/registro_electoral.yaml",
                     },
                 }]
             }
@@ -836,7 +836,7 @@ class PreparedPairIntegrationRegressionTests(unittest.TestCase):
         _tmp = tempfile.TemporaryDirectory()
         self.addCleanup(_tmp.cleanup)
         fix = ROOT / "tests/fixtures/t349_base/raiz"
-        fix_cat = yaml.safe_load((fix / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        fix_cat = yaml.safe_load((fix / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         fix_rel = next(r for r in fix_cat["territories"] if r["territory_id"] == "aut19")["editions"]["2025"]["evidence"]["electoral_source"]
         congelado = json.loads((fix / fix_rel).read_text(encoding="utf-8"))
         self.assertEqual(congelado["territory_id"], __import__("ddd_core.territorio_ids", fromlist=["x"]).id_legacy("aut19"))
@@ -860,7 +860,7 @@ class PreparedPairIntegrationRegressionTests(unittest.TestCase):
 
         territorial = plan["territorial_candidate"]
         electoral = plan["electoral_candidate"]
-        catalog = yaml.safe_load((froz / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        catalog = yaml.safe_load((froz / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         state = next(
             row for row in catalog["territories"]
             if row["territory_id"] == "aut19"

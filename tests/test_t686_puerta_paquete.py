@@ -53,7 +53,7 @@ class PuertaReal(unittest.TestCase):
         co = e.checkout(f"puerta-{len(list(e.base.iterdir()))}")
         if preflight:
             shutil.copytree(e.artefactos / preflight, co / ".ddd-generation-preflight")
-        env = dict(os.environ, PATH=f"{e.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT),
+        env = dict(os.environ, PATH=f"{e.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT / "motor"),
                    RUNNER_TEMP=str(e.temp("puerta")), GITHUB_OUTPUT=str(e.base / "out"), CAMPANA="", TERRITORY_ID=T,
                    EDITION="2025", GENERATION_PREFLIGHT_ARTIFACT_NAME=preflight,
                    SOURCE_PACKAGE_RUN_ID=paquete.get("run_id", ""), SOURCE_PACKAGE_ARTIFACT_NAME=paquete.get("artifact_name", ""),

@@ -26,7 +26,7 @@ from tests.test_t629_contrato_m01_paquete import DOCKER_FALSO
 
 ROOT = Path(__file__).resolve().parents[1]
 REL = "motor/territorios/nac43/config/nac43_2025.yaml"
-CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL  # T-637: previo al cierre de nac43
+CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL.removeprefix("motor/")  # fixture plana  # T-637: previo al cierre de nac43
 WF = ROOT / ".github/workflows/p20-distritos.yml"
 
 
@@ -58,7 +58,7 @@ class P27AuditaConContratoAlineado(unittest.TestCase):
 
     def _run(self, root: Path):
         env = dict(os.environ, PATH=f"{root / '_bin'}:{os.environ['PATH']}", PARAMS=REL, GITHUB_SHA="x",
-                   CACHE_DIR="cache_out", RUNS_DIR="run_out", PYTHONPATH=str(ROOT))
+                   CACHE_DIR="cache_out", RUNS_DIR="run_out", PYTHONPATH=str(ROOT / "motor"))
         return subprocess.run(["bash", "-eo", "pipefail", "-c", _paso("auditoria", "Restaurar estado M06")["run"]],
                               cwd=root, env=env, capture_output=True, text=True)
 

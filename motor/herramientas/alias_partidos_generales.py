@@ -39,7 +39,7 @@ from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas d
 ROOT = Path(__file__).resolve().parents[2]
 HOMOLOGACION = Path("datos/homologacion_siglas/homologacion_siglas_generales.csv")
 REGLAS = Path("datos/homologacion_siglas/reglas_generales.json")
-ALIAS_BOE = Path("motor/configuracion/alias_siglas_boe_espejo.csv")
+ALIAS_BOE = Path("configuracion/alias_siglas_boe_espejo.csv")
 BOE = {"201111": "2011_11", "201512": "2015_12", "201606": "2016_06", "201904": "2019_04", "201911": "2019_11", "202307": "2023"}
 SALIDA = Path("motor/configuracion/alias_partidos_generales.csv")
 PENDIENTES = Path("motor/configuracion/alias_partidos_generales_pendientes.csv")
@@ -70,7 +70,7 @@ def derivar(root: Path = ROOT) -> dict:
     for e, m in (reglas.get("interior") or {}).items():
         for s, p in m.items():
             alta(e, s, p, "INTERIOR", f"{REGLAS}#interior")
-    for x in csv.DictReader(open(root / ALIAS_BOE, encoding="utf-8", newline="")):
+    for x in csv.DictReader(open(raiz_motor(root) / ALIAS_BOE, encoding="utf-8", newline="")):
         e = x["eleccion"]
         ps = set()
         for s in [t.strip() for t in x["siglas_espejo"].split("+")] if "+" in x["siglas_espejo"] else [x["siglas_espejo"].strip()]:
@@ -122,7 +122,7 @@ def construir(root: Path = ROOT) -> dict:
     pend.sort(key=lambda p: (p["eleccion"], p["universo"], -p["votos"], p["id_fuente"]))
     resumen = {
         "schema": "ddd.alias-partidos-generales/1.0",
-        "fuentes": {str(p): sha256(root / p) for p in (HOMOLOGACION, REGLAS, ALIAS_BOE)},
+        "fuentes": {**{str(p): sha256(root / p) for p in (HOMOLOGACION, REGLAS)}, str(ALIAS_BOE): sha256(raiz_motor(root) / ALIAS_BOE)},
         "filas": len(d["filas"]), "conflictos": d["conflictos"],
         "cobertura_votos": {f"{e}/{u}": {"votos": tot[(e, u)], "sin_alias": sin[(e, u)],
                                          "pct_cubierto": round(100 * (1 - sin[(e, u)] / tot[(e, u)]), 4) if tot[(e, u)] else None}

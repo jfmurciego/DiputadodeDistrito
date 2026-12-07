@@ -2,13 +2,13 @@
 
 Las regresiones que fijan recuentos, receipts y linajes exactos de territorios reales se evalúan
 sobre esta raíz. Código y fixtures se enlazan al repositorio vivo; las zonas de estado que
-reescribe cada ejecución completa (motor/configuracion/, motor/orchestracion/, datos/publicado/dashboard/ y
+reescribe cada ejecución completa (configuracion/, orchestracion/, datos/publicado/dashboard/ y
 config/ y evidencia/ de cada territorio) contienen sólo los ficheros que existían en aee8215e:
 los idénticos se enlazan, los reescritos después se toman de
 tests/fixtures/raiz_congelada_aee8215e/overlay y los añadidos después no aparecen.
 
-T-220: en aee8215e las carpetas llevaban el id viejo (`motor/territorios/galicia`); la raíz congelada las conserva con ese
-nombre y enlaza cada carpeta viva renombrada (`motor/territorios/aut12`) bajo su id viejo. Un fichero de aee8215e se busca
+T-220: en aee8215e las carpetas llevaban el id viejo (`territorios/galicia`); la raíz congelada las conserva con ese
+nombre y enlaza cada carpeta viva renombrada (`territorios/aut12`) bajo su id viejo. Un fichero de aee8215e se busca
 en su ruta viva (id nuevo, `config/<nuevo>_AAAA.yaml`) y solo se enlaza si su sha256 coincide.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ if str(ROOT) not in sys.path:
 from ddd_core import territorio_ids  # noqa: E402
 
 FIXTURE = ROOT / "tests/fixtures/raiz_congelada_aee8215e"
-FROZEN = re.compile(r"^(configuracion|orchestracion|datos/publicado/dashboard|motor/territorios/[^/]+/(config|evidencia))$")
+FROZEN = re.compile(r"^(configuracion|orchestracion|datos/publicado/dashboard|territorios/[^/]+/(config|evidencia))$")
 
 
 def _sha(path: Path) -> str:
@@ -51,7 +51,8 @@ def _ruta_viva(rel: str) -> Path:
         viejo, partes[1] = partes[1], nuevo
         if len(partes) == 4 and partes[2] == "config" and re.fullmatch(re.escape(viejo) + r"_\d{4}\.yaml", partes[3]):
             partes[3] = nuevo + partes[3][len(viejo):]
-    return ROOT / "/".join(partes)
+    rel_vivo = "/".join(partes)
+    return ROOT / "motor" / rel_vivo if (ROOT / "motor" / rel_vivo).exists() else ROOT / rel_vivo
 
 
 def _materialize_frozen(relative: str, files: dict[str, str], root: Path) -> None:
@@ -74,41 +75,45 @@ def _materialize_frozen(relative: str, files: dict[str, str], root: Path) -> Non
             )
 
 
-def _mirror(src: Path, dst: Path, files: dict[str, str], root: Path, rel_src: str | None = None) -> None:
+def _mirror(srcs: list[Path], dst: Path, files: dict[str, str], root: Path, rel_src: str = "") -> None:
+    """Refleja en `dst` la unión de `srcs` (en la raíz: el repositorio sin motor/ y el contenido de motor/), plana como en aee8215e."""
     dst.mkdir(parents=True, exist_ok=True)
     viejos = {}
-    if src == ROOT / "motor/territorios":  # T-220: cada carpeta renombrada vuelve a su id viejo
+    if rel_src == "territorios":  # T-220: cada carpeta renombrada vuelve a su id viejo
         viejos = {t.id: t.id_legacy for t in territorio_ids.tabla().values()}
-    for entry in src.iterdir():
-        if entry.name == ".git":
-            continue
-        nombre = viejos.get(entry.name, entry.name)
-        rel = f"{rel_src}/{nombre}" if rel_src else entry.relative_to(ROOT).as_posix()
-        if nombre != entry.name:
-            rel = f"motor/territorios/{nombre}"
+    entradas: dict[str, list[Path]] = {}
+    for src in srcs:
+        for entry in src.iterdir():
+            if entry.name == ".git" or (src == ROOT and entry.name == "motor"):
+                continue
+            entradas.setdefault(entry.name, []).append(entry)
+    for nombre_vivo, entries in sorted(entradas.items()):
+        nombre = viejos.get(nombre_vivo, nombre_vivo)
+        rel = f"{rel_src}/{nombre}" if rel_src else nombre
         if FROZEN.match(rel):
             (root / rel).mkdir(parents=True, exist_ok=True)
             _materialize_frozen(rel, files, root)
-        elif entry.is_dir() and any(f.startswith(rel + "/") for f in files) and not entry.is_symlink():
-            _mirror(entry, dst / nombre, files, root, rel)
-        elif nombre == entry.name:
-            (dst / entry.name).symlink_to(entry)
+        elif all(e.is_dir() and not e.is_symlink() for e in entries) and (
+                len(entries) > 1 or any(f.startswith(rel + "/") for f in files)):
+            _mirror(entries, dst / nombre, files, root, rel)
+        elif nombre == nombre_vivo:
+            (dst / nombre).symlink_to(entries[0])
         # una carpeta renombrada sin ficheros de aee8215e no existía entonces: no aparece
 
 
 # T-297 (Deslinde 1.1): la evidencia pre-M04 de aee8215e se acreditó con M02 7.3.3 y M03 7.5.0; desde M02 7.4.0 /
 # M03 7.6.0 (shared_border_m) su binding ya no casa con el código vivo. La raíz congelada monta esas dos versiones
-# archivadas (como motor/herramientas/verificar_evidencia_n08_readonly con las suyas), salvo con codigo_vivo=True.
+# archivadas (como herramientas/verificar_evidencia_n08_readonly con las suyas), salvo con codigo_vivo=True.
 MODULOS_DE_LA_EPOCA = {"02_construir_adyacencias.py": "legacy/modulo02/02_construir_adyacencias_v7.3.3.py",
                        "03_construir_grafo.py": "legacy/modulo03/03_construir_grafo_v7.5.0.py"}
 
 
 def _modulos_de_la_epoca(tmp: Path) -> None:
-    destino = tmp / "motor/modulos"
+    destino = tmp / "modulos"
     if destino.is_symlink():
         destino.unlink()
     destino.mkdir(exist_ok=True)
-    for item in sorted((ROOT / "motor/modulos").iterdir()):
+    for item in sorted((ROOT / "motor" / "modulos").iterdir()):
         if (destino / item.name).exists() or (destino / item.name).is_symlink():
             continue
         archivado = MODULOS_DE_LA_EPOCA.get(item.name)
@@ -120,7 +125,7 @@ def frozen_root(codigo_vivo: bool = False) -> Path:
     files = json.loads((FIXTURE / "MANIFEST.json").read_text(encoding="utf-8"))["files"]
     tmp = Path(tempfile.mkdtemp(prefix="ddd-raiz-congelada-"))
     atexit.register(shutil.rmtree, tmp, True)
-    _mirror(ROOT, tmp, files, tmp)
+    _mirror([ROOT, ROOT / "motor"], tmp, files, tmp)
     if not codigo_vivo:
         _modulos_de_la_epoca(tmp)
     return tmp

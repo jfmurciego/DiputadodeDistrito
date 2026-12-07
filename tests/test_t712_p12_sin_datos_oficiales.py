@@ -123,12 +123,21 @@ def semaforo(territorios: str, alcance: str) -> tuple[int, str]:
         return p.returncode, p.stdout + p.stderr + resumen
 
 
+def _enlazar_con_configuracion_propia(tmp: Path) -> None:
+    """Enlaces al repositorio salvo motor/configuracion, que se copia (T-754: motor/ es un directorio real)."""
+    for p in ROOT.iterdir():
+        if not p.name.startswith(".") and p.name != "motor":
+            (tmp / p.name).symlink_to(p)
+    (tmp / "motor").mkdir()
+    for p in (ROOT / "motor").iterdir():
+        if p.name != "configuracion":
+            (tmp / "motor" / p.name).symlink_to(p)
+    shutil.copytree(ROOT / "motor/configuracion", tmp / "motor/configuracion")
+
+
 def _raiz_mixta(tmp: Path, con_datos: tuple[str, ...]) -> None:
     """Raíz temporal con el registro real, salvo `con_datos` (elección de 2023 sin la marca PENDIENTES)."""
-    for p in ROOT.iterdir():
-        if not p.name.startswith(".") and p.name != "configuracion":
-            (tmp / p.name).symlink_to(p)
-    shutil.copytree(ROOT / "motor/configuracion", tmp / "motor/configuracion")
+    _enlazar_con_configuracion_propia(tmp)
     reg = tmp / "motor/configuracion/registro_electoral.yaml"
     datos = yaml.safe_load(reg.read_text(encoding="utf-8"))
     for t in con_datos:
@@ -179,10 +188,7 @@ class P00ComprobacionPrevia(unittest.TestCase):
         from herramientas import campana_estado as ce
         with tempfile.TemporaryDirectory() as d:
             tmp = Path(d)
-            for p in ROOT.iterdir():
-                if not p.name.startswith(".") and p.name != "configuracion":
-                    (tmp / p.name).symlink_to(p)
-            shutil.copytree(ROOT / "motor/configuracion", tmp / "motor/configuracion")
+            _enlazar_con_configuracion_propia(tmp)
             reg = tmp / "motor/configuracion/registro_electoral.yaml"
             datos = yaml.safe_load(reg.read_text(encoding="utf-8"))
             datos["territories"]["nac22"].update(election_id="congreso_huesca_2023-07-23", election_date="2023-07-23")

@@ -41,11 +41,11 @@ class F10ReceiptContractTests(unittest.TestCase):
     # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); recibo de Extremadura con run_id fijo
     def test_extremadura_f10_receipt_is_authentic_evidence_without_replacing_product_lineage(self):
         receipt_rel = (
-            'motor/territorios/extremadura/evidencia/fuentes_territoriales/2025/'
+            'territorios/extremadura/evidencia/fuentes_territoriales/2025/'
             '70d7a964b7b837555ce03d5874c5fa04a74a80d5d724947b89fa9107684fd084/'
             '38091144559/receipt.json'
         )
-        receipt = json.loads((ROOT / receipt_rel).read_text(encoding='utf-8'))
+        receipt = json.loads((ROOT / 'motor' / receipt_rel).read_text(encoding='utf-8'))  # T-754: la ruta del registro es relativa a motor/
         registry = json.loads(
             (ROOT / 'docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json')
             .read_text(encoding='utf-8')

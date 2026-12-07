@@ -97,7 +97,7 @@ def escribir(destino: Path, geo: dict, pob: dict, *, crs: str | None = "EPSG:258
     """Paquete (directorio) con la estructura de `_persist`: inventario_fuentes.json + materialized/<path>."""
     zgeo = zip_seccionado(geo, crs)
     zpob = _zip_single("65034.csv", csv_poblacion(pob)) if poblacion_zip else csv_poblacion(pob)
-    ruta_geo, ruta_pob = "motor/inputs/seccionado_2025.zip", "motor/inputs/65034.csv.zip" if poblacion_zip else "motor/inputs/65034.csv"
+    ruta_geo, ruta_pob = "inputs/seccionado_2025.zip", "inputs/65034.csv.zip" if poblacion_zip else "inputs/65034.csv"
     (destino / "materialized/inputs").mkdir(parents=True)
     (destino / "materialized" / ruta_geo).write_bytes(zgeo)
     (destino / "materialized" / ruta_pob).write_bytes(zpob)

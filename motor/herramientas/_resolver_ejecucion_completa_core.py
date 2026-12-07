@@ -1047,13 +1047,13 @@ def main() -> None:
     ap.add_argument("--execution-mode", choices=["reuse", "from_start"], required=True)
     ap.add_argument("--optimization-algorithm", default="Canónico", choices=["Canónico", "GerryChain", "GerryChain 25", "GerryChain 50"])
     ap.add_argument("--reuse-existing-optimization", action="store_true")
-    ap.add_argument("--catalog", default="motor/configuracion/catalogo_preparacion.yaml")
+    ap.add_argument("--catalog", default="configuracion/catalogo_preparacion.yaml")
     ap.add_argument("--root-dir", default=".")
     ap.add_argument("--output")
     ns = ap.parse_args()
     root = Path(ns.root_dir)
     plan = build_plan(territory=ns.territory, edition=ns.edition, execution_mode=ns.execution_mode,
-                      catalog=root / ns.catalog, root_dir=root, optimization_algorithm=ns.optimization_algorithm,
+                      catalog=raiz_motor(root) / ns.catalog, root_dir=root, optimization_algorithm=ns.optimization_algorithm,
                       force_selected_algorithm=not ns.reuse_existing_optimization)
     text = json.dumps(plan, ensure_ascii=False, indent=2) + "\n"
     if ns.output:
