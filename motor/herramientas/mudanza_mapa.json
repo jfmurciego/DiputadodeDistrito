@@ -427,7 +427,6 @@
     "tests/_t696_fragmentos.py",
     "tests/_t697.py",
     "tests/_test_gestor_campana_core.py",
-    "tests/fixtures/p10_vistas/_p12-electorales.yml",
     "tests/legacy/ci_followup_20261026/test_gestor_campana_nacional_cff5d3c.py",
     "tests/legacy/ci_followup_20261026/test_materializacion_contratos_nacionales_cff5d3c.py",
     "tests/test_acreditacion_historica_territorial.py",
@@ -449,6 +448,7 @@
     "tests/test_ejecucion_completa.py",
     "tests/test_ensayo_03_t332.py",
     "tests/test_ensayo_carga_resultados_2026.py",
+    "tests/test_ensemble_toolkit.py",
     "tests/test_equivalencia_congreso.py",
     "tests/test_estado_operativo_entrypoint.py",
     "tests/test_estado_operativo_unico.py",
@@ -466,6 +466,7 @@
     "tests/test_m05_gerrychain_strategy.py",
     "tests/test_m06_durable_manifest.py",
     "tests/test_materializacion_contratos_nacionales.py",
+    "tests/test_modular_interface.py",
     "tests/test_motor2_naturalidad.py",
     "tests/test_motor2_semilla.py",
     "tests/test_national_campaign_registry.py",
@@ -573,7 +574,8 @@
     "tests/test_t754_huellas_nombre_logico.py",
     "tests/test_temporal_source_preflight_contract.py",
     "tests/test_territorial_data_boundaries.py",
-    "tests/test_verificar_evidencia_n08_readonly.py"
+    "tests/test_verificar_evidencia_n08_readonly.py",
+    "tests/test_visor_wgs84.py"
   ],
   "generados": [
     "orchestracion/*.json",
@@ -633,7 +635,8 @@
   },
   "lineas_sin_tocar": [
     "prefijos_r2",
-    "s3://"
+    "s3://",
+    "_galeria_t754._VENDOR"
   ],
   "relativas_al_motor": [
     "motor/**",

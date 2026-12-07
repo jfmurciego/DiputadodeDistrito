@@ -17,7 +17,7 @@ from ddd_ensemble.ensemble_plan import (
 )
 from ddd_ensemble.gallery import build_gallery
 import ddd_ensemble.gallery as _galeria_t754  # noqa: E402
-# T-754: gallery.py (blob del motor, sin cambios; ensembles retirados en D-138) busca visor/ junto a motor/; visor/ sigue en la raíz.
+# T-754: gallery.py (blob del motor, sin cambios; ensembles retirados en D-138) busca la carpeta del visor v2 junto a motor/; sigue en la raíz.
 _galeria_t754._VENDOR = Path(__file__).resolve().parents[1] / "visor" / "v2" / "vendor" / "maplibre-gl" / "5.7.0"
 from ddd_ensemble.prepared_bundle import BundleValidationError, validate_prepared_bundle
 

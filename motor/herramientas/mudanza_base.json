@@ -2116,10 +2116,6 @@
    "origen": "tests/_t746b.py",
    "sha256": "d69d2520bd41b1dafd223e42c6f8dbc30d03145dbe4fd92682c9600153de45bc"
   },
-  "tests/fixtures/p10_vistas/_p11-territoriales.yml": {
-   "origen": "tests/fixtures/p10_vistas/_p11-territoriales.yml",
-   "sha256": "8e8bc56b24ae629f9c2702d29f00e6cfc7ab79c330b691926e9a63bfb8cc54e3"
-  },
   "tests/fixtures/preparacion_resultados_electorales_main_1.0.16.yml": {
    "origen": "tests/fixtures/preparacion_resultados_electorales_main_1.0.16.yml",
    "sha256": "451641edacc75f912ae2eb605cee0583061477b681fdaf040949c8a7482a70f9"
@@ -2459,10 +2455,6 @@
   "tests/test_datos_abiertos.py": {
    "origen": "tests/test_datos_abiertos.py",
    "sha256": "8072463e151101b80d2e3ddb3cfebdce489b2d7fcd0d646e986068c70df7a563"
-  },
-  "tests/test_desajuste_d17.py": {
-   "origen": "tests/test_desajuste_d17.py",
-   "sha256": "8f76f2c7d648875d79c10bfa95725ceb82056c2fe672f7c0c0e26bd5d7013a97"
   },
   "tests/test_design_a_matriz_sintetica.py": {
    "origen": "tests/test_design_a_matriz_sintetica.py",
@@ -3264,10 +3256,6 @@
    "origen": "tests/test_t678_doi_versiones.py",
    "sha256": "28fb7f6e6d6306f36a0f80e9f760a0ba4168e113d35c7c331e17ca16eb2746ef"
   },
-  "tests/test_t682_p75_apartadas.py": {
-   "origen": "tests/test_t682_p75_apartadas.py",
-   "sha256": "77c46c2a3f900745ed1f8ae560fa264379f2dd69df188e331b3408e131d1efcc"
-  },
   "tests/test_t683_espejo_windows.py": {
    "origen": "tests/test_t683_espejo_windows.py",
    "sha256": "1ac326cf06be67b7f809dcb35fd733eb62bce9fa66795cd0a7306a2d1f77441b"
@@ -3970,12 +3958,24 @@
    "origen": "herramientas/vigente_congreso_2026.py",
    "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
   },
+  "tests/fixtures/p10_vistas/_p11-territoriales.yml": {
+   "origen": "tests/fixtures/p10_vistas/_p11-territoriales.yml",
+   "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
+  },
+  "tests/fixtures/p10_vistas/_p12-electorales.yml": {
+   "origen": "tests/fixtures/p10_vistas/_p12-electorales.yml",
+   "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
+  },
   "tests/test_archivar_artefactos_r2.py": {
    "origen": "tests/test_archivar_artefactos_r2.py",
    "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
   },
   "tests/test_catalogo_procedencia.py": {
    "origen": "tests/test_catalogo_procedencia.py",
+   "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
+  },
+  "tests/test_desajuste_d17.py": {
+   "origen": "tests/test_desajuste_d17.py",
    "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
   },
   "tests/test_estado_operativo_parada_publicacion.py": {
@@ -4064,6 +4064,10 @@
   },
   "tests/test_t660_vigilancia_fuentes.py": {
    "origen": "tests/test_t660_vigilancia_fuentes.py",
+   "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
+  },
+  "tests/test_t682_p75_apartadas.py": {
+   "origen": "tests/test_t682_p75_apartadas.py",
    "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
   },
   "tests/test_t683_espejo_ogc.py": {

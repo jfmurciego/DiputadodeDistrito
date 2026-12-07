@@ -465,7 +465,6 @@ tests/_t724c.py
 tests/_t733.py
 tests/_t735.py
 tests/_t746b.py
-tests/fixtures/p10_vistas/_p11-territoriales.yml
 tests/fixtures/preparacion_resultados_electorales_main_1.0.16.yml
 tests/fixtures/t366_workflows/auto-merge_1.2.1.yml
 tests/fixtures/t366_workflows/forense-00_1.0.2.yml
@@ -551,7 +550,6 @@ tests/test_congreso_visor.py
 tests/test_contador_worker.py
 tests/test_dashboard_source_readiness.py
 tests/test_datos_abiertos.py
-tests/test_desajuste_d17.py
 tests/test_design_a_matriz_sintetica.py
 tests/test_doble_vuelta_votos_aut.py
 tests/test_elecciones_generales_2026.py
@@ -752,7 +750,6 @@ tests/test_t666b_entradas.py
 tests/test_t666b_escalera.py
 tests/test_t676_asambleas_ceuta_melilla.py
 tests/test_t678_doi_versiones.py
-tests/test_t682_p75_apartadas.py
 tests/test_t683_espejo_windows.py
 tests/test_t691_espejo_censo2011.py
 tests/test_t692_sin_bloques.py
