@@ -20,7 +20,6 @@
 .github/workflows/p90-automatico.yml
 .gitignore
 CLAUDE.md
-README.md
 archivo/g10/checkpoints.py
 archivo/g10/core.py
 configuracion/excepciones_tamano_ficheros.tsv
@@ -116,7 +115,6 @@ herramientas/numeracion_publica.py
 herramientas/p80_cadenas.sh
 herramientas/p80_en_imagen.sh
 herramientas/paquete_datos_abiertos.py
-herramientas/persistir_estado_operativo_compartido.py
 herramientas/preparar_busca_distrito.py
 herramientas/preparar_paquete_pi.py
 herramientas/procesar_f10_resultados_aragon_cyl.py

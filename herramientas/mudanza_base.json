@@ -89,10 +89,6 @@
    "origen": "CLAUDE.md",
    "sha256": "d0c7b626a56798a6639546dcb2dd9b2592c502b5665e006d9c91a6cd043d9885"
   },
-  "README.md": {
-   "origen": "README.md",
-   "sha256": "b9ea5310ae22aede3d0b298e90466cefa2cd5708a524839382600f588dcae1f3"
-  },
   "archivo/g10/checkpoints.py": {
    "origen": "g10/checkpoints.py",
    "sha256": "5737b43e63b398d58af12f5ba09db82f7e5c51118c6d1045db6d11f8cfd74d91"
@@ -472,10 +468,6 @@
   "herramientas/paquete_datos_abiertos.py": {
    "origen": "herramientas/paquete_datos_abiertos.py",
    "sha256": "2741f3803a9aa5ae55210628a61ae1f8a9863a1d5df6558b5fecc83c86f79a74"
-  },
-  "herramientas/persistir_estado_operativo_compartido.py": {
-   "origen": "herramientas/persistir_estado_operativo_compartido.py",
-   "sha256": "cca119ac7df5c625736a6037a034762cde0ce6e7b239d33a17fece4f37962eb4"
   },
   "herramientas/preparar_busca_distrito.py": {
    "origen": "herramientas/preparar_busca_distrito.py",
