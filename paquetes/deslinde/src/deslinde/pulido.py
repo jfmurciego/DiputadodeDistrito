@@ -318,7 +318,7 @@ def pulir(problema: Problema, reglas: Reglas, natural, plan: Mapping[str, str], 
         import ortools  # noqa: PLC0415
     except ImportError as exc:  # nunca se salta en silencio (como exacto.py)
         raise RuntimeError("PULIDO_SIN_ORTOOLS: el pulido aplica (D8, K ≥ 2) y ortools no está instalado; "
-                           "instala operacion/requirements-exacto.lock (--no-deps --require-hashes)") from exc
+                           "instala requirements-exacto.lock (--no-deps --require-hashes)") from exc
     tope_sub = SUBPROBLEMAS_POR_DISTRITO * reglas.k
     actual = I.clave()
     version: dict = defaultdict(int)

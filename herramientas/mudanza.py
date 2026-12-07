@@ -380,6 +380,31 @@ def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, m
     return fallos
 
 
+def comprobar_huellas(raiz: Path = RAIZ, base: Path = BASE) -> list[str]:
+    """Fase 1 de D-293: NADA de lo que entra en las huellas M04/M05/motor2/N08 cambia (contenido y ruta) respecto a la base."""
+    import hashlib
+    datos = json.loads(base.read_text(encoding="utf-8"))
+    fallos = []
+    for ruta, sha in sorted(datos.get("huellas", {}).items()):
+        f = raiz / ruta
+        if not f.is_file():
+            fallos.append(f"huella: {ruta} ya no existe en su ruta")
+        elif hashlib.sha256(f.read_bytes()).hexdigest() != sha:
+            fallos.append(f"huella: {ruta} cambia respecto a la base")
+    if not datos.get("huellas"):
+        fallos.append("huella: mudanza_base.json no trae ficheros de huella")
+    return fallos
+
+
+def _ficheros_de_huella(commit: str, patrones: list[str]) -> dict[str, str]:
+    import hashlib
+    res = {}
+    for ruta in _git("ls-tree", "-r", "--name-only", commit).split("\n"):
+        if ruta and "__pycache__" not in ruta and any(fnmatch.fnmatchcase(ruta, p) for p in patrones):
+            res[ruta] = hashlib.sha256(subprocess.check_output(["git", "show", f"{commit}:{ruta}"], cwd=RAIZ)).hexdigest()
+    return res
+
+
 def cmd_base(args) -> int:
     """Fija la lista R015: los ficheros cuyo contenido es exactamente lo que la mudanza reproduce desde `--ref` (por defecto origin/main)."""
     import hashlib
@@ -408,7 +433,13 @@ def cmd_base(args) -> int:
             ficheros[nuevo] = {"origen": viejo, "sha256": hashlib.sha256((RAIZ / nuevo).read_bytes()).hexdigest()}
         else:
             no_mec.add(nuevo)
-    BASE.write_text(json.dumps({"commit_base": commit, "ficheros": dict(sorted(ficheros.items()))}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    huellas = _ficheros_de_huella(commit, mapa["huellas"])
+    cambian = [r for r, sha in huellas.items() if not (RAIZ / r).is_file() or __import__("hashlib").sha256((RAIZ / r).read_bytes()).hexdigest() != sha]
+    if cambian:
+        print("ERROR: la mudanza cambia ficheros de huella:", *cambian[:20], sep="\n  ")
+        return 1
+    BASE.write_text(json.dumps({"commit_base": commit, "huellas": dict(sorted(huellas.items())), "ficheros": dict(sorted(ficheros.items()))},
+                               indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     LISTA.write_text("\n".join(sorted(ficheros)) + "\n", encoding="utf-8")
     mapa["no_mecanicos"] = sorted(no_mec)
     MAPA.write_text(json.dumps(mapa, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
@@ -467,7 +498,7 @@ def rutas_viejas(mapa: dict | None = None) -> list[str]:
 
 
 def cmd_verificar(_args) -> int:
-    malas = rutas_viejas() + comprobar_lista()
+    malas = rutas_viejas() + comprobar_lista() + comprobar_huellas()
     for m in malas:
         print(m)
     return 1 if malas else 0

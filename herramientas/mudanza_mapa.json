@@ -168,7 +168,17 @@
     "ddd_ensemble/**",
     "herramientas/pruebas_web_r2.py",
     "herramientas/mudanza_base.json",
-    "herramientas/mudanza_ficheros_reescritos.txt"
+    "herramientas/mudanza_ficheros_reescritos.txt",
+    "paquetes/**",
+    "datos/composicion/**",
+    "datos/movilidad/**",
+    "datos/naturalidad/**",
+    "herramientas/huella_checkpoint_motor.py",
+    "herramientas/huella_checkpoint_m05.py",
+    "configuracion/m04_engine.json",
+    "configuracion/politica_generacion_territorial_2025.yaml",
+    "configuracion/partidos_judiciales.csv",
+    "configuracion/notacion_territorial.csv"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -211,7 +221,9 @@
   ],
   "no_mecanicos": [
     ".github/dependabot.yml",
+    "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh",
     "docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md",
+    "docs/REGISTRO_DE_CAMBIOS.md",
     "tests/_t697.py",
     "tests/fixtures/catalogo_procedencia/MANIFEST.json",
     "tests/fixtures/catalogo_procedencia/orchestracion/catalogo_procedencia.json",
@@ -240,6 +252,8 @@
     "tests/test_t510_p40_r2_publicacion.py",
     "tests/test_t541a_reanudacion.py",
     "tests/test_t556_p90_entorno_publicacion.py",
+    "tests/test_t599_bajar_fuentes_r2.py",
+    "tests/test_t599_control_t364.py",
     "tests/test_visor_sin_terceros.py",
     "tests/test_visor_v4_base.py",
     "tests/test_visor_v4_datos_caidos.js",
@@ -254,5 +268,22 @@
     "publicado/**",
     "tests/catalogo_vivo_modulos.json",
     "tests/tiempos_ci.json"
+  ],
+  "huellas": [
+    "modulos/*",
+    "ddd_core/*",
+    "ddd_motor2/*",
+    "ddd_ensemble/*",
+    "paquetes/deslinde/*",
+    "configuracion/m04_engine.json",
+    "configuracion/politica_generacion_territorial_2025.yaml",
+    "configuracion/partidos_judiciales.csv",
+    "configuracion/notacion_territorial.csv",
+    "herramientas/huella_checkpoint_motor.py",
+    "herramientas/huella_checkpoint_m05.py",
+    "herramientas/verificar_evidencia_n08_readonly.py",
+    "tests/test_preflight_caceres_n08.py",
+    "docs/ESTUDIOS/N08_*",
+    "docs/ESTUDIOS/T64_*/comarcas_agrarias.csv"
   ]
 }
