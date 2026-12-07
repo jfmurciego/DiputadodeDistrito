@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.974
-Fecha: 2026-12-06
-Alcance: T-752 — clasificación de `docs/` para la mudanza (T-750) y lista de ramas «REVISAR»
+Versión: 1.0.975
+Fecha: 2026-12-07
+Alcance: T-599 — bajar_fuentes.sh 1.3.2: los votos del Observatorio salen primero de R2
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-06_t752-clasificacion-docs-y-ramas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:adac4095678d50b364e2301bfab755f14ecce8e0
+Cambios/motivo: entrada docs/registro/2026-12-07_t599-votos-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d7d4b3d69dca0af5b73abe93ba3a638ef0550662
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:adac4095678d50b364e2301bfab755f14ecce8e0
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.975 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.2: los votos del Observatorio salen primero de R2](registro/2026-12-07_t599-votos-r2.md)
 - 1.0.974 · [2026-12-06 — T-752 — clasificación de `docs/` para la mudanza (T-750) y lista de ramas «REVISAR»](registro/2026-12-06_t752-clasificacion-docs-y-ramas.md)
 - 1.0.973 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 4 (15 de 57)](registro/2026-12-05_claude-t730-lote4.md)
 - 1.0.972 · [2026-12-05 — T-550 — P90: el revisor independiente es obligatorio en las PR que tocan rutas protegidas (enganche)](registro/2026-12-05_claude-t550-enganche-revisor.md)
