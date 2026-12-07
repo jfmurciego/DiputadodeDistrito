@@ -191,7 +191,7 @@ class DonantesDeGeometria(Arbol):
     def test_se_bajan_los_siete_seccionados_y_quedan_en_el_destino(self):
         r, d = self.correr()
         self.assertEqual(r.returncode, 0, r.stderr)
-        self.assertEqual(sorted(p.name for p in (d / "seccionados").iterdir()), [f"seccionado_{y}.zip" for y in AÑOS_SECCIONADOS])
+        self.assertEqual(sorted(p.name for p in (d / "seccionados").iterdir()), [f"seccionado_{y}.zip" for y in AÑOS_SECCIONADOS])  # foto: 2026-12-07 los siete seccionados de T-364b (README de T-364: del año 2015, 2016, 2019, 2020 y donantes 2012, 2021, 2022)
 
     def test_sin_un_donante_en_r2_para_cerrado_sin_ir_al_ine(self):
         (self.r2 / "seccionado_2021.zip").unlink()
@@ -203,7 +203,7 @@ class DonantesDeGeometria(Arbol):
         readme = (ROOT / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/README.md").read_text(encoding="utf-8")
         m = re.search(r"Seccionados ([\d, ]+) \(el del año\) y ([\d, ]+) \(donantes de geometría\)", readme)
         declarados = sorted(int(y) for y in re.findall(r"\d{4}", m.group(1) + " " + m.group(2)))
-        self.assertEqual(declarados, [2012, 2015, 2016, 2019, 2020, 2021, 2022])
+        self.assertEqual(declarados, [2012, 2015, 2016, 2019, 2020, 2021, 2022])  # foto: 2026-12-07 años que declara el README de T-364 (literal independiente del script)
         sumas = "".join((ROOT / f"archivo/docs/ESTUDIOS/{c}/SHA256SUMS.txt").read_text(encoding="utf-8")
                         for c in ("T357_PADRON_SECCION_2011_2020", "T364_POBLACION_SECCION_INTERPOLADA"))
         usados = sorted({int(y) for y in re.findall(r"seccionado_(\d{4})\.zip", sumas)} & set(declarados))
