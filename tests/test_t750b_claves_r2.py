@@ -21,7 +21,7 @@ from herramientas import podar_r2, rutas_r2, subir_fuentes_r2
 RAIZ = Path(__file__).resolve().parents[1]
 RAICES_R2 = ("fuentes/", "mapas/", "interno/", "arc-e/", "arc-p/", "web/actual/", "publicado/")
 # Punteros LOCALES (rutas del repositorio, no claves) que empiezan por `fuentes/` en `orchestracion/*.json` antes de la mudanza.
-LOCALES = {"fuentes/observatorio_autonomicas/iturriak.html", "fuentes/catalogo_oficial.yaml"}
+LOCALES = {"fuentes/observatorio_autonomicas/iturriak.html", "fuentes/catalogo_oficial.yaml"}  # mudanza:sitio (punteros locales ANTIGUOS: ya no son claves ni rutas)
 
 
 def _cadenas(x, res):
