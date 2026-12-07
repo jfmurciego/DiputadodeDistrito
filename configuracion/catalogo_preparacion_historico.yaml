@@ -21,7 +21,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 4
 - territory_id: nac02_h2011_11
@@ -44,7 +44,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 4
 - territory_id: nac03_h2011_11
@@ -67,7 +67,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: APARTADA_VOTOS
         K: 12
 - territory_id: nac04_h2011_11
@@ -90,7 +90,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac05_h2011_11
@@ -113,7 +113,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac06_h2011_11
@@ -136,7 +136,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac07_h2011_11
@@ -159,7 +159,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 8
 - territory_id: nac08_h2011_11
@@ -182,7 +182,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 31
 - territory_id: nac09_h2011_11
@@ -205,7 +205,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 4
 - territory_id: nac10_h2011_11
@@ -228,7 +228,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 4
 - territory_id: nac11_h2011_11
@@ -251,7 +251,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 8
 - territory_id: nac12_h2011_11
@@ -274,7 +274,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 5
 - territory_id: nac13_h2011_11
@@ -297,7 +297,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 5
 - territory_id: nac14_h2011_11
@@ -320,7 +320,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac15_h2011_11
@@ -343,7 +343,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 8
 - territory_id: nac16_h2011_11
@@ -366,7 +366,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac17_h2011_11
@@ -389,7 +389,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac18_h2011_11
@@ -412,7 +412,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 7
 - territory_id: nac19_h2011_11
@@ -435,7 +435,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac20_h2011_11
@@ -458,7 +458,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac21_h2011_11
@@ -481,7 +481,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 5
 - territory_id: nac22_h2011_11
@@ -504,7 +504,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac23_h2011_11
@@ -527,7 +527,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac24_h2011_11
@@ -550,7 +550,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: APARTADA_VOTOS
         K: 5
 - territory_id: nac25_h2011_11
@@ -573,7 +573,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 4
 - territory_id: nac26_h2011_11
@@ -596,7 +596,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 4
 - territory_id: nac27_h2011_11
@@ -619,7 +619,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: APARTADA_VOTOS
         K: 4
 - territory_id: nac28_h2011_11
@@ -642,7 +642,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 36
 - territory_id: nac29_h2011_11
@@ -665,7 +665,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 10
 - territory_id: nac30_h2011_11
@@ -688,7 +688,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 10
 - territory_id: nac31_h2011_11
@@ -711,7 +711,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 5
 - territory_id: nac32_h2011_11
@@ -734,7 +734,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: APARTADA_VOTOS
         K: 4
 - territory_id: nac33_h2011_11
@@ -757,7 +757,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: APARTADA_VOTOS
         K: 8
 - territory_id: nac34_h2011_11
@@ -780,7 +780,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac35_h2011_11
@@ -803,7 +803,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 8
 - territory_id: nac36_h2011_11
@@ -826,7 +826,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 7
 - territory_id: nac37_h2011_11
@@ -849,7 +849,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 4
 - territory_id: nac38_h2011_11
@@ -872,7 +872,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 7
 - territory_id: nac39_h2011_11
@@ -895,7 +895,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 5
 - territory_id: nac40_h2011_11
@@ -918,7 +918,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac41_h2011_11
@@ -941,7 +941,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 12
 - territory_id: nac42_h2011_11
@@ -964,7 +964,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 2
 - territory_id: nac43_h2011_11
@@ -987,7 +987,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac44_h2011_11
@@ -1010,7 +1010,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac45_h2011_11
@@ -1033,7 +1033,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 6
 - territory_id: nac46_h2011_11
@@ -1056,7 +1056,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 16
 - territory_id: nac47_h2011_11
@@ -1079,7 +1079,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 5
 - territory_id: nac48_h2011_11
@@ -1102,7 +1102,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 8
 - territory_id: nac49_h2011_11
@@ -1125,7 +1125,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 3
 - territory_id: nac50_h2011_11
@@ -1148,7 +1148,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 7
 - territory_id: nac51_h2011_11
@@ -1171,7 +1171,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 1
 - territory_id: nac52_h2011_11
@@ -1194,7 +1194,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: aac7d2d40083c79761c1811880dfa1017c9cb730b5907ab8883fb9bd73feebe1
+        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
         estado: LISTA
         K: 1
 - territory_id: nac01_h2015_12
@@ -1217,7 +1217,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 4
 - territory_id: nac02_h2015_12
@@ -1240,7 +1240,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 4
 - territory_id: nac03_h2015_12
@@ -1263,7 +1263,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 12
 - territory_id: nac04_h2015_12
@@ -1286,7 +1286,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 6
 - territory_id: nac05_h2015_12
@@ -1309,7 +1309,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac06_h2015_12
@@ -1332,7 +1332,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 6
 - territory_id: nac07_h2015_12
@@ -1355,7 +1355,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 8
 - territory_id: nac08_h2015_12
@@ -1378,7 +1378,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 31
 - territory_id: nac09_h2015_12
@@ -1401,7 +1401,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac10_h2015_12
@@ -1424,7 +1424,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 4
 - territory_id: nac11_h2015_12
@@ -1447,7 +1447,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 9
 - territory_id: nac12_h2015_12
@@ -1470,7 +1470,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 5
 - territory_id: nac13_h2015_12
@@ -1493,7 +1493,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 5
 - territory_id: nac14_h2015_12
@@ -1516,7 +1516,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 6
 - territory_id: nac15_h2015_12
@@ -1539,7 +1539,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 8
 - territory_id: nac16_h2015_12
@@ -1562,7 +1562,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac17_h2015_12
@@ -1585,7 +1585,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 6
 - territory_id: nac18_h2015_12
@@ -1608,7 +1608,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 7
 - territory_id: nac19_h2015_12
@@ -1631,7 +1631,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac20_h2015_12
@@ -1654,7 +1654,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 6
 - territory_id: nac21_h2015_12
@@ -1677,7 +1677,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 5
 - territory_id: nac22_h2015_12
@@ -1700,7 +1700,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 3
 - territory_id: nac23_h2015_12
@@ -1723,7 +1723,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 5
 - territory_id: nac24_h2015_12
@@ -1746,7 +1746,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 5
 - territory_id: nac25_h2015_12
@@ -1769,7 +1769,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 4
 - territory_id: nac26_h2015_12
@@ -1792,7 +1792,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 4
 - territory_id: nac27_h2015_12
@@ -1815,7 +1815,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 4
 - territory_id: nac28_h2015_12
@@ -1838,7 +1838,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 36
 - territory_id: nac29_h2015_12
@@ -1861,7 +1861,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 11
 - territory_id: nac30_h2015_12
@@ -1884,7 +1884,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 10
 - territory_id: nac31_h2015_12
@@ -1907,7 +1907,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 5
 - territory_id: nac32_h2015_12
@@ -1930,7 +1930,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 4
 - territory_id: nac33_h2015_12
@@ -1953,7 +1953,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 8
 - territory_id: nac34_h2015_12
@@ -1976,7 +1976,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac35_h2015_12
@@ -1999,7 +1999,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 8
 - territory_id: nac36_h2015_12
@@ -2022,7 +2022,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 7
 - territory_id: nac37_h2015_12
@@ -2045,7 +2045,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac38_h2015_12
@@ -2068,7 +2068,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 7
 - territory_id: nac39_h2015_12
@@ -2091,7 +2091,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 5
 - territory_id: nac40_h2015_12
@@ -2114,7 +2114,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac41_h2015_12
@@ -2137,7 +2137,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 12
 - territory_id: nac42_h2015_12
@@ -2160,7 +2160,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 2
 - territory_id: nac43_h2015_12
@@ -2183,7 +2183,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 6
 - territory_id: nac44_h2015_12
@@ -2206,7 +2206,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac45_h2015_12
@@ -2229,7 +2229,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 6
 - territory_id: nac46_h2015_12
@@ -2252,7 +2252,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 15
 - territory_id: nac47_h2015_12
@@ -2275,7 +2275,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 5
 - territory_id: nac48_h2015_12
@@ -2298,7 +2298,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_SIN_DATO
         K: 8
 - territory_id: nac49_h2015_12
@@ -2321,7 +2321,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac50_h2015_12
@@ -2344,7 +2344,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: BLOQUEADA_RELLENO
         K: 7
 - territory_id: nac51_h2015_12
@@ -2367,7 +2367,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 1
 - territory_id: nac52_h2015_12
@@ -2390,7 +2390,7 @@ territories:
       historico_epoca:
         eleccion: 2015-12
         contrato: configuracion/historico_epoca/contrato_2015_12.json
-        contrato_sha256: de475dca530b5ad4aa79984aceb4a53a8d2a049865ae83ee9b6c7a088c5a31e3
+        contrato_sha256: 54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8
         estado: LISTA
         K: 1
 - territory_id: nac01_h2016_06
@@ -2413,7 +2413,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 4
 - territory_id: nac02_h2016_06
@@ -2436,7 +2436,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 4
 - territory_id: nac03_h2016_06
@@ -2459,7 +2459,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 12
 - territory_id: nac04_h2016_06
@@ -2482,7 +2482,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 6
 - territory_id: nac05_h2016_06
@@ -2505,7 +2505,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac06_h2016_06
@@ -2528,7 +2528,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 6
 - territory_id: nac07_h2016_06
@@ -2551,7 +2551,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 8
 - territory_id: nac08_h2016_06
@@ -2574,7 +2574,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 31
 - territory_id: nac09_h2016_06
@@ -2597,7 +2597,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac10_h2016_06
@@ -2620,7 +2620,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 4
 - territory_id: nac11_h2016_06
@@ -2643,7 +2643,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 9
 - territory_id: nac12_h2016_06
@@ -2666,7 +2666,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 5
 - territory_id: nac13_h2016_06
@@ -2689,7 +2689,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 5
 - territory_id: nac14_h2016_06
@@ -2712,7 +2712,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 6
 - territory_id: nac15_h2016_06
@@ -2735,7 +2735,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 8
 - territory_id: nac16_h2016_06
@@ -2758,7 +2758,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac17_h2016_06
@@ -2781,7 +2781,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 6
 - territory_id: nac18_h2016_06
@@ -2804,7 +2804,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 7
 - territory_id: nac19_h2016_06
@@ -2827,7 +2827,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac20_h2016_06
@@ -2850,7 +2850,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 6
 - territory_id: nac21_h2016_06
@@ -2873,7 +2873,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 5
 - territory_id: nac22_h2016_06
@@ -2896,7 +2896,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 3
 - territory_id: nac23_h2016_06
@@ -2919,7 +2919,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 5
 - territory_id: nac24_h2016_06
@@ -2942,7 +2942,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac25_h2016_06
@@ -2965,7 +2965,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 4
 - territory_id: nac26_h2016_06
@@ -2988,7 +2988,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac27_h2016_06
@@ -3011,7 +3011,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 4
 - territory_id: nac28_h2016_06
@@ -3034,7 +3034,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 36
 - territory_id: nac29_h2016_06
@@ -3057,7 +3057,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 11
 - territory_id: nac30_h2016_06
@@ -3080,7 +3080,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 10
 - territory_id: nac31_h2016_06
@@ -3103,7 +3103,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 5
 - territory_id: nac32_h2016_06
@@ -3126,7 +3126,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 4
 - territory_id: nac33_h2016_06
@@ -3149,7 +3149,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 8
 - territory_id: nac34_h2016_06
@@ -3172,7 +3172,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac35_h2016_06
@@ -3195,7 +3195,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 8
 - territory_id: nac36_h2016_06
@@ -3218,7 +3218,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_SIN_DATO
         K: 7
 - territory_id: nac37_h2016_06
@@ -3241,7 +3241,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac38_h2016_06
@@ -3264,7 +3264,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 7
 - territory_id: nac39_h2016_06
@@ -3287,7 +3287,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 5
 - territory_id: nac40_h2016_06
@@ -3310,7 +3310,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac41_h2016_06
@@ -3333,7 +3333,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 12
 - territory_id: nac42_h2016_06
@@ -3356,7 +3356,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 2
 - territory_id: nac43_h2016_06
@@ -3379,7 +3379,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 6
 - territory_id: nac44_h2016_06
@@ -3402,7 +3402,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac45_h2016_06
@@ -3425,7 +3425,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 6
 - territory_id: nac46_h2016_06
@@ -3448,7 +3448,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 16
 - territory_id: nac47_h2016_06
@@ -3471,7 +3471,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 5
 - territory_id: nac48_h2016_06
@@ -3494,7 +3494,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_SIN_DATO
         K: 8
 - territory_id: nac49_h2016_06
@@ -3517,7 +3517,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac50_h2016_06
@@ -3540,7 +3540,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 7
 - territory_id: nac51_h2016_06
@@ -3563,7 +3563,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 1
 - territory_id: nac52_h2016_06
@@ -3586,7 +3586,7 @@ territories:
       historico_epoca:
         eleccion: 2016-06
         contrato: configuracion/historico_epoca/contrato_2016_06.json
-        contrato_sha256: 68b55b2b6bf5f8d039ce577dc28c2d31b4200f90a182925f2168a0bc69ac6be0
+        contrato_sha256: 4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67
         estado: LISTA
         K: 1
 - territory_id: nac01_h2019_04
@@ -3609,7 +3609,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac02_h2019_04
@@ -3632,7 +3632,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 4
 - territory_id: nac03_h2019_04
@@ -3655,7 +3655,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 12
 - territory_id: nac04_h2019_04
@@ -3678,7 +3678,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 6
 - territory_id: nac05_h2019_04
@@ -3701,7 +3701,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac06_h2019_04
@@ -3724,7 +3724,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 6
 - territory_id: nac07_h2019_04
@@ -3747,7 +3747,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 8
 - territory_id: nac08_h2019_04
@@ -3770,7 +3770,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 32
 - territory_id: nac09_h2019_04
@@ -3793,7 +3793,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac10_h2019_04
@@ -3816,7 +3816,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 4
 - territory_id: nac11_h2019_04
@@ -3839,7 +3839,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 9
 - territory_id: nac12_h2019_04
@@ -3862,7 +3862,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 5
 - territory_id: nac13_h2019_04
@@ -3885,7 +3885,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 5
 - territory_id: nac14_h2019_04
@@ -3908,7 +3908,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 6
 - territory_id: nac15_h2019_04
@@ -3931,7 +3931,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 8
 - territory_id: nac16_h2019_04
@@ -3954,7 +3954,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac17_h2019_04
@@ -3977,7 +3977,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 6
 - territory_id: nac18_h2019_04
@@ -4000,7 +4000,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 7
 - territory_id: nac19_h2019_04
@@ -4023,7 +4023,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac20_h2019_04
@@ -4046,7 +4046,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 6
 - territory_id: nac21_h2019_04
@@ -4069,7 +4069,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 5
 - territory_id: nac22_h2019_04
@@ -4092,7 +4092,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac23_h2019_04
@@ -4115,7 +4115,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 5
 - territory_id: nac24_h2019_04
@@ -4138,7 +4138,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 4
 - territory_id: nac25_h2019_04
@@ -4161,7 +4161,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 4
 - territory_id: nac26_h2019_04
@@ -4184,7 +4184,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac27_h2019_04
@@ -4207,7 +4207,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 4
 - territory_id: nac28_h2019_04
@@ -4230,7 +4230,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 37
 - territory_id: nac29_h2019_04
@@ -4253,7 +4253,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 11
 - territory_id: nac30_h2019_04
@@ -4276,7 +4276,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 10
 - territory_id: nac31_h2019_04
@@ -4299,7 +4299,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 5
 - territory_id: nac32_h2019_04
@@ -4322,7 +4322,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 4
 - territory_id: nac33_h2019_04
@@ -4345,7 +4345,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 7
 - territory_id: nac34_h2019_04
@@ -4368,7 +4368,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac35_h2019_04
@@ -4391,7 +4391,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 8
 - territory_id: nac36_h2019_04
@@ -4414,7 +4414,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 7
 - territory_id: nac37_h2019_04
@@ -4437,7 +4437,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 4
 - territory_id: nac38_h2019_04
@@ -4460,7 +4460,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 7
 - territory_id: nac39_h2019_04
@@ -4483,7 +4483,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 5
 - territory_id: nac40_h2019_04
@@ -4506,7 +4506,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac41_h2019_04
@@ -4529,7 +4529,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 12
 - territory_id: nac42_h2019_04
@@ -4552,7 +4552,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 2
 - territory_id: nac43_h2019_04
@@ -4575,7 +4575,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 6
 - territory_id: nac44_h2019_04
@@ -4598,7 +4598,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac45_h2019_04
@@ -4621,7 +4621,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 6
 - territory_id: nac46_h2019_04
@@ -4644,7 +4644,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 15
 - territory_id: nac47_h2019_04
@@ -4667,7 +4667,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 5
 - territory_id: nac48_h2019_04
@@ -4690,7 +4690,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 8
 - territory_id: nac49_h2019_04
@@ -4713,7 +4713,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac50_h2019_04
@@ -4736,7 +4736,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: BLOQUEADA_RELLENO
         K: 7
 - territory_id: nac51_h2019_04
@@ -4759,7 +4759,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 1
 - territory_id: nac52_h2019_04
@@ -4782,7 +4782,7 @@ territories:
       historico_epoca:
         eleccion: 2019-04
         contrato: configuracion/historico_epoca/contrato_2019_04.json
-        contrato_sha256: d74e92035b19221284209dd88314a1b80152353da5fbec22d1248781f2f4b557
+        contrato_sha256: b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc
         estado: LISTA
         K: 1
 - territory_id: nac01_h2019_11
@@ -4805,7 +4805,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac02_h2019_11
@@ -4828,7 +4828,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac03_h2019_11
@@ -4851,7 +4851,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 12
 - territory_id: nac04_h2019_11
@@ -4874,7 +4874,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 6
 - territory_id: nac05_h2019_11
@@ -4897,7 +4897,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 3
 - territory_id: nac06_h2019_11
@@ -4920,7 +4920,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 6
 - territory_id: nac07_h2019_11
@@ -4943,7 +4943,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 8
 - territory_id: nac08_h2019_11
@@ -4966,7 +4966,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 32
 - territory_id: nac09_h2019_11
@@ -4989,7 +4989,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac10_h2019_11
@@ -5012,7 +5012,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac11_h2019_11
@@ -5035,7 +5035,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 9
 - territory_id: nac12_h2019_11
@@ -5058,7 +5058,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 5
 - territory_id: nac13_h2019_11
@@ -5081,7 +5081,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 5
 - territory_id: nac14_h2019_11
@@ -5104,7 +5104,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 6
 - territory_id: nac15_h2019_11
@@ -5127,7 +5127,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 8
 - territory_id: nac16_h2019_11
@@ -5150,7 +5150,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 3
 - territory_id: nac17_h2019_11
@@ -5173,7 +5173,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: BLOQUEADA_RELLENO
         K: 6
 - territory_id: nac18_h2019_11
@@ -5196,7 +5196,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: BLOQUEADA_RELLENO
         K: 7
 - territory_id: nac19_h2019_11
@@ -5219,7 +5219,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: BLOQUEADA_RELLENO
         K: 3
 - territory_id: nac20_h2019_11
@@ -5242,7 +5242,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 6
 - territory_id: nac21_h2019_11
@@ -5265,7 +5265,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 5
 - territory_id: nac22_h2019_11
@@ -5288,7 +5288,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 3
 - territory_id: nac23_h2019_11
@@ -5311,7 +5311,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 5
 - territory_id: nac24_h2019_11
@@ -5334,7 +5334,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac25_h2019_11
@@ -5357,7 +5357,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac26_h2019_11
@@ -5380,7 +5380,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac27_h2019_11
@@ -5403,7 +5403,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac28_h2019_11
@@ -5426,7 +5426,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 37
 - territory_id: nac29_h2019_11
@@ -5449,7 +5449,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: BLOQUEADA_RELLENO
         K: 11
 - territory_id: nac30_h2019_11
@@ -5472,7 +5472,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 10
 - territory_id: nac31_h2019_11
@@ -5495,7 +5495,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: BLOQUEADA_RELLENO
         K: 5
 - territory_id: nac32_h2019_11
@@ -5518,7 +5518,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac33_h2019_11
@@ -5541,7 +5541,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: BLOQUEADA_RELLENO
         K: 7
 - territory_id: nac34_h2019_11
@@ -5564,7 +5564,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 3
 - territory_id: nac35_h2019_11
@@ -5587,7 +5587,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 8
 - territory_id: nac36_h2019_11
@@ -5610,7 +5610,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 7
 - territory_id: nac37_h2019_11
@@ -5633,7 +5633,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 4
 - territory_id: nac38_h2019_11
@@ -5656,7 +5656,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 7
 - territory_id: nac39_h2019_11
@@ -5679,7 +5679,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 5
 - territory_id: nac40_h2019_11
@@ -5702,7 +5702,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 3
 - territory_id: nac41_h2019_11
@@ -5725,7 +5725,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 12
 - territory_id: nac42_h2019_11
@@ -5748,7 +5748,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 2
 - territory_id: nac43_h2019_11
@@ -5771,7 +5771,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 6
 - territory_id: nac44_h2019_11
@@ -5794,7 +5794,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 3
 - territory_id: nac45_h2019_11
@@ -5817,7 +5817,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 6
 - territory_id: nac46_h2019_11
@@ -5840,7 +5840,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 15
 - territory_id: nac47_h2019_11
@@ -5863,7 +5863,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 5
 - territory_id: nac48_h2019_11
@@ -5886,7 +5886,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 8
 - territory_id: nac49_h2019_11
@@ -5909,7 +5909,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 3
 - territory_id: nac50_h2019_11
@@ -5932,7 +5932,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 7
 - territory_id: nac51_h2019_11
@@ -5955,7 +5955,7 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 1
 - territory_id: nac52_h2019_11
@@ -5978,6 +5978,6 @@ territories:
       historico_epoca:
         eleccion: 2019-11
         contrato: configuracion/historico_epoca/contrato_2019_11.json
-        contrato_sha256: 645a04bdd350ca03c4f867ebc96574f5e74c08e092e965b4e4fd0e6cb6aa8a44
+        contrato_sha256: b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58
         estado: LISTA
         K: 1
