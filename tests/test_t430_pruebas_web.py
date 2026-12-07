@@ -39,7 +39,7 @@ class PruebasWeb(unittest.TestCase):
 
     def test_montar_acepta_el_visor_en_web_visor_y_en_visor(self):
         """T-750a: el script de `main` monta el árbol de la PR con la mudanza (`web/visor/`) y con el árbol anterior (`visor/`)."""
-        for base in ("web/visor", "visor"):
+        for base, base_v2 in (("web/visor", "visor"), ("web/visor", "web/visor"), ("visor", "visor")):
             with tempfile.TemporaryDirectory() as d:
                 raiz = Path(d) / "repo"
                 v4 = raiz / base / "v4"
@@ -48,10 +48,10 @@ class PruebasWeb(unittest.TestCase):
                 (v4 / "NO_PUBLICAR.txt").write_text("interno.html\n", encoding="utf-8")
                 (v4 / "interno.html").write_text("<html><head></head></html>", encoding="utf-8")
                 for sub in ("vendor", "galeria"):
-                    (raiz / base / "v2" / sub).mkdir(parents=True)
-                    (raiz / base / "v2" / sub / "x.js").write_text("1", encoding="utf-8")
+                    (raiz / base_v2 / "v2" / sub).mkdir(parents=True)
+                    (raiz / base_v2 / "v2" / sub / "x.js").write_text("1", encoding="utf-8")
                 destino = Path(d) / "m"
-                self.assertGreaterEqual(p.montar(destino, raiz=raiz), 1, base)
+                self.assertGreaterEqual(p.montar(destino, raiz=raiz), 1, (base, base_v2))
                 self.assertIn(p.NOINDEX, (destino / "index.html").read_text(encoding="utf-8"), base)
                 self.assertFalse((destino / "interno.html").exists(), base)
                 self.assertTrue((destino / "v2/vendor/x.js").is_file(), base)
