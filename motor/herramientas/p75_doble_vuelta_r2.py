@@ -362,7 +362,7 @@ def votos_aut(root: Path, aut: str, run: str, eleccion: str) -> tuple[Path | Non
     ent = fich.get(ruta.removeprefix("datos/composicion/")) if ruta else None
     sha_m = (man.get("fuentes") or {}).get("composicion") or man.get("composicion_sha256")
     if str(man.get("run_m08")) != run or not ent or str(ent.get("run_id")) != run or ent.get("territorio") != aut \
-            or sha_m != ent.get("sha256_csv") or not (root / ruta).is_file() or dv.sha256(root / ruta) != sha_m:
+            or sha_m != ent.get("sha256_csv") or not (raiz_motor(root) / ruta).is_file() or dv.sha256(raiz_motor(root) / ruta) != sha_m:
         return None, man, "VOTOS_DE_OTRO_MAPA"
     cu = man.get("cuadre") or {}
     if not (cu.get("ok") or cu.get("exacto")):  # `ok` (reagregación) o `exacto` (T-426: Σ salida = Σ entrada)

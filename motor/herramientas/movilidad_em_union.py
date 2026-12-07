@@ -48,7 +48,7 @@ FLUJOS_CSV = DIR / "flujos_em1_origen_destino.csv"
 CODIGOS_CSV = DIR / "codigos_flujo.csv"
 PSEUDO = {"OTRO"}  # «OTROS DESTINOS»: agregado del INE sin área; se cuenta aparte, no se une
 MANIFEST = DIR / "MANIFEST.json"
-COMPOSICION = ROOT / "datos" / "composicion"
+COMPOSICION = raiz_motor(ROOT) / "datos" / "composicion"
 
 
 def normalizar(s: str) -> str:

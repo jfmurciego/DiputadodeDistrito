@@ -68,14 +68,14 @@ class Sinteticas(unittest.TestCase):
         self.addCleanup(self.tmp.cleanup)
         t = Path(self.tmp.name)
         self.raiz = t / "raiz"
-        (self.raiz / "motor/inputs/partes").mkdir(parents=True)
+        (self.raiz / "inputs/partes").mkdir(parents=True)
         self.partes = [b"parte-cero-", b"parte-uno-", b"parte-dos"]
         self.todo = b"".join(self.partes)
         manifiesto = []
         for i, d in enumerate(self.partes):
-            (self.raiz / f"motor/inputs/partes/x.zip.part0{i}").write_bytes(d)
+            (self.raiz / f"inputs/partes/x.zip.part0{i}").write_bytes(d)
             manifiesto.append(f"{sha(d)}  x.zip.part0{i}")
-        (self.raiz / "motor/inputs/partes/MANIFEST_PARTES.sha256").write_text("\n".join(manifiesto) + "\n", encoding="utf-8")
+        (self.raiz / "inputs/partes/MANIFEST_PARTES.sha256").write_text("\n".join(manifiesto) + "\n", encoding="utf-8")
         self.piezas = [S.Pieza("x.zip", "fuentes/ine/x.zip", sha(self.todo), len(self.todo), "https://ine.test/x"),
                        S.Pieza("b.csv", "fuentes/ine/b.csv", sha(self.B), len(self.B), "https://ine.test/b"),
                        S.Pieza("c.csv", "fuentes/ine/c.csv", sha(self.C), len(self.C), "https://ine.test/c")]
@@ -104,7 +104,7 @@ class Sinteticas(unittest.TestCase):
         self.assertNotIn("https://ine.test/x", self.pedidas)  # nunca fue al INE para esa pieza
 
     def test_parte_alterada_no_se_sube_y_las_demas_si(self):
-        (self.raiz / "motor/inputs/partes/x.zip.part01").write_bytes(b"parte-uno-ALTERADA")
+        (self.raiz / "inputs/partes/x.zip.part01").write_bytes(b"parte-uno-ALTERADA")
         r2 = R2Falso()
         inf = self.correr(r2)
         self.assertEqual(self.estados(inf), {"x.zip": "fallida", "b.csv": "subida", "c.csv": "subida"})
@@ -113,7 +113,7 @@ class Sinteticas(unittest.TestCase):
         self.assertEqual(inf.codigo, S.SALIDA_FALLO)
 
     def test_parte_ausente_segun_el_manifiesto_no_se_sube(self):
-        (self.raiz / "motor/inputs/partes/x.zip.part01").unlink()  # el manifiesto lista las tres: falta la del medio
+        (self.raiz / "inputs/partes/x.zip.part01").unlink()  # el manifiesto lista las tres: falta la del medio
         r2 = R2Falso()
         inf = self.correr(r2)
         self.assertEqual(self.estados(inf), {"x.zip": "fallida", "b.csv": "subida", "c.csv": "subida"})
@@ -143,7 +143,7 @@ class Sinteticas(unittest.TestCase):
         self.assertNotIn("https://ine.test/x", self.pedidas, "con partes en el repositorio no se prueba el INE")
 
     def test_sin_partes_vuelve_al_ine_como_antes(self):
-        for f in (self.raiz / "motor/inputs/partes").glob("x.zip.part*"):
+        for f in (self.raiz / "inputs/partes").glob("x.zip.part*"):
             f.unlink()
         self.web["https://ine.test/x"] = self.todo
         r2 = R2Falso()

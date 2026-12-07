@@ -1,6 +1,6 @@
 # Nombres y comunidades de interés — congreso_tarragona
 
-Generado por `motor/herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
+Generado por `herramientas/generar_nombres_comunidades_nacional.py` 1.2.0. Sin datos electorales.
 
 - Distritos: 7 (nombres únicos: 7)
 - Reglas: MAS_POBLADO 5, MUNICIPIO 2
@@ -8,10 +8,10 @@ Generado por `motor/herramientas/generar_nombres_comunidades_nacional.py` 1.2.0.
 
 ## C13 partidos judiciales partidos
 
-Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `motor/configuracion/partidos_judiciales.csv`.
+Fuente: Ley 38/1988, Anexo I (BOE-A-1988-29622), `configuracion/partidos_judiciales.csv`.
 - Partidos tocados por la provincia: 8
 - Partidos partidos entre distritos: 4
-- Cobertura: 92.9% de los municipios, 93.4% de la población (sin partido: 13, listados en `motor/configuracion/partidos_judiciales_no_conciliados.csv`).
+- Cobertura: 92.9% de los municipios, 93.4% de la población (sin partido: 13, listados en `configuracion/partidos_judiciales_no_conciliados.csv`).
 
 | Partido partido | Distritos |
 |---|---|

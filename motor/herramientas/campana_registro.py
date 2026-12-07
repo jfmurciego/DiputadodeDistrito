@@ -74,6 +74,7 @@ for p in (ROOT, ROOT / "motor/herramientas"):
 import archivar_artefactos_r2 as ar  # noqa: E402
 import campana_estado as ce  # noqa: E402
 from herramientas import registrar_en_main as rem  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 CATALOGO = "motor/configuracion/catalogo_preparacion.yaml"
 EXCLUIDAS = {rem.CATALOGO_PROCEDENCIA}
@@ -287,7 +288,7 @@ def retirar_m06(root: Path, run_id: str, territorios: list[str]) -> list[str]:
     """Retirada del M06 que contiene el M08 (lo que P30 hace con `--sustituye-m06-run` fuera de campaña), POR TERRITORIO:
     en una campaña todos comparten run y retirar por run borraría el M06 de los demás. Solo edita el manifiesto (entra en
     el commit de cierre); devuelve las claves de R2 a borrar DESPUÉS del push. Sin M08 del territorio, no retira nada."""
-    ruta = Path(root) / ar.MANIFIESTO
+    ruta = raiz_motor(Path(root)) / ar.MANIFIESTO
     if not ruta.is_file():
         return []
     man = ar.cargar_manifiesto(ruta)
@@ -423,7 +424,7 @@ def cerrar(root: Path, alm, campana: str, ref: str, run_id: str, source_sha: str
         manifiestos(r, alm, campana, run_id, source_sha, sanos)
         retiradas[:] = retirar_m06(r, campana, sanos)
 
-    rutas_commit = sorted(set(plan["ficheros"]) | ({ar.MANIFIESTO} if (root / ar.MANIFIESTO).is_file() else set()))
+    rutas_commit = sorted(set(plan["ficheros"]) | ({(raiz_motor(root) / ar.MANIFIESTO).relative_to(root).as_posix()} if (raiz_motor(root) / ar.MANIFIESTO).is_file() else set()))
     nuevo = hecho is None
     if nuevo:
         res = rem.registrar(root_dir=root, rama=rama, mensaje=mensaje, rutas=rutas_commit, aplicar=aplicar,

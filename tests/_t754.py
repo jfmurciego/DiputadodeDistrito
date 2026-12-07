@@ -35,6 +35,7 @@ PARES = (
      'if [[ "$(jq -r \'.params // empty\' "$decision")" != "$PARAMS" ]]; then'),
     ('--contract-path "${PARAMS#motor/}" --workflow-run-id', '--contract-path "$PARAMS" --workflow-run-id'),
     ('-w /app/motor --entrypoint python ddd-production:${GITHUB_SHA}', '-w /app --entrypoint python ddd-production:${GITHUB_SHA}'),
+    ('cp -a .ddd-sources/materialized/. motor/;', 'cp -a .ddd-sources/materialized/. .;'),
     # P00 cadena: el contrato que pasa a P20, los recibos de P11 y el recibo del par.
     ('jq -r \'.contract_path // empty | "motor/" + .\' "$plan"', 'jq -r \'.contract_path // empty\' "$plan"'),
     ('pathlib.Path("motor", "territorios", tid,', 'pathlib.Path("territorios", tid,'),
@@ -117,10 +118,29 @@ def sin_motor(doc):
     return d
 
 
+P80_OPCION = "huellas del motor"
+P80_DESC_SUFIJO = "; huellas del motor = huellas M05/motor/motor2 de la rama frente a main y a los checkpoints de R2 (solo lectura)"
+P90_PASO = "Guardián de la mudanza del motor — huellas y blobs por nombre lógico (T-754)"
+
+
+def _sin_condiciones_c_d(d):
+    """Condición (c): el alcance «huellas del motor» y el job `huellas_motor` de P80. Condición (d): el paso del guardián de P90."""
+    jobs = d.get("jobs") or {}
+    if d.get("name") == "P80 Verificación del motor" and "huellas_motor" in jobs:
+        jobs.pop("huellas_motor")
+        ent = d.get("on", d.get(True))["workflow_dispatch"]["inputs"]["alcance"]
+        ent["options"] = [o for o in ent["options"] if o != P80_OPCION]
+        ent["description"] = ent["description"].replace(P80_DESC_SUFIJO, "")
+    g = jobs.get("guardian") if isinstance(jobs.get("guardian"), dict) else None
+    if g and isinstance(g.get("steps"), list):
+        g["steps"] = [s for s in g["steps"] if not (isinstance(s, dict) and s.get("name") == P90_PASO)]
+    return d
+
+
 def deshacer(doc):
     if not isinstance(doc, dict):
         return doc
-    d = _cadenas(copy.deepcopy(doc))
+    d = _sin_condiciones_c_d(_cadenas(copy.deepcopy(doc)))
     for job in (d.get("jobs") or {}).values():
         for paso in (job.get("steps") or []) if isinstance(job, dict) else []:
             env = paso.get("env") if isinstance(paso, dict) else None

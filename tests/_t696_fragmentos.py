@@ -60,7 +60,7 @@ class Fragmento:
 
     def test_los_modulos_del_fragmento_pasan(self):
         mods = particion()[self.K - 1]
-        env = {**os.environ, ENV_COPIA: "1"}
+        env = {**os.environ, ENV_COPIA: "1", "PYTHONPATH": str(self.copia / "motor")}  # T-754: el código de la copia, no el del repositorio vivo
 
         def correr(m: str):
             r = subprocess.run([sys.executable, "-m", "unittest", f"tests.{m}"], cwd=self.copia, env=env,

@@ -211,7 +211,7 @@ def generation_ready_contract(*, root_dir: Path, state: dict, territory_id: str)
     if not gate.get("allowed"):
         return gate
 
-    contract_file = root_dir / contract_path
+    contract_file = raiz_motor(root_dir) / contract_path
     try:
         contract = yaml.safe_load(contract_file.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):

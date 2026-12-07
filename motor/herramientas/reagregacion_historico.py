@@ -45,6 +45,7 @@ import equivalencia_seccionados as eqs  # noqa: E402
 import fuente_nazioenbehatokia as fnb  # noqa: E402
 import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
 from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id viejo o nuevo)
@@ -367,7 +368,7 @@ def main(argv=None) -> int:
     ap.add_argument("--paquete", type=Path, help="carpeta del paquete M07 (T-83 A): <DIR>/<elección>/<territorio>/")
     ap.add_argument("--elecciones", nargs="*", help="claves del espejo (p. ej. 201911); por defecto, todas")
     a = ap.parse_args(argv)
-    espejo = json.loads((ROOT / eqs.MANIFIESTO_ESPEJO).read_text(encoding="utf-8"))
+    espejo = json.loads((raiz_motor(ROOT) / eqs.MANIFIESTO_ESPEJO).read_text(encoding="utf-8"))
     claves = {e["clave"] for e in espejo["elecciones"]}
     if a.elecciones and not set(a.elecciones) <= claves:
         raise SystemExit(f"ELECCION_DESCONOCIDA {sorted(set(a.elecciones) - claves)}; espejo: {sorted(claves)}")

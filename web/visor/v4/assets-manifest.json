@@ -124,7 +124,7 @@
       "license_url": "Autorización expresa en la conversación de DDD; alcance documentado en ../LEEME_PARA_JESUS.md, apartado Imágenes elegidas y alcance de uso.",
       "checked_on": "2026-11-23",
       "rights_status": "verified",
-      "rights_notes": "Composición (T-451) de la portada: ilustración del Congreso, ilustración de España y logotipo (mismos ficheros de este manifiesto, sin alterar sus bytes), con los textos de la portada y el dominio; JPEG 1200×630 calidad 82. Mismos derechos y alcance que los originales. Fuente: compartir-tarjeta.html (no se publica); se regenera con motor/herramientas/generar_vista_previa_v4.py.",
+      "rights_notes": "Composición (T-451) de la portada: ilustración del Congreso, ilustración de España y logotipo (mismos ficheros de este manifiesto, sin alterar sus bytes), con los textos de la portada y el dominio; JPEG 1200×630 calidad 82. Mismos derechos y alcance que los originales. Fuente: compartir-tarjeta.html (no se publica); se regenera con herramientas/generar_vista_previa_v4.py.",
       "attribution_required": false,
       "attribution": "Procedencia en auditoria-registro.html#procedencia.",
       "decorative": false,

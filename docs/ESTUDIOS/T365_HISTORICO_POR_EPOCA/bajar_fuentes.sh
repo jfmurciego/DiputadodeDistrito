@@ -99,7 +99,7 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
     --oficial "$D/29005.csv" --seccionados "$D/seccionados" --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" \
     "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" "$CTRL/sumas_29005.txt" --salida "$CTRL/tablas"
   : > "$CTRL/shas.tsv"; DISTINTAS=0
-  for cj in "$RAIZ"/configuracion/historico_epoca/contrato_20*.json; do
+  for cj in "$RAIZ"/motor/configuracion/historico_epoca/contrato_20*.json; do
     [[ "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['origen'])" "$cj")" == T-364* ]] || continue
     fich="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['fichero'])" "$cj")"
     esp="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['sha256'])" "$cj")"

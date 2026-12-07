@@ -111,7 +111,7 @@ def archivar_uno(artefacto: dict, territorio: str, root: Path, descargar, r2_sha
                  empaquetar=None, r2_cab=None) -> dict:
     """Archiva un artefacto concreto con el núcleo del archivista (con ``empaquetar``, su paquete mínimo);
     ValueError si no queda en R2."""
-    man = ar.cargar_manifiesto(root / ar.MANIFIESTO)
+    man = ar.cargar_manifiesto(raiz_motor(root) / ar.MANIFIESTO)
     res = ar.archivar([artefacto], {artefacto["name"]: territorio}, {}, man, descargar, r2_sha, r2_subir, bucket,
                       empaquetar=empaquetar, publicado=ar.publicados(root), r2_cab=r2_cab)
     if res["errores"]:
@@ -122,13 +122,13 @@ def archivar_uno(artefacto: dict, territorio: str, root: Path, descargar, r2_sha
         motivo = "ARCHIVO_R2_SUPERADO: R2 ya tiene un run mayor y este no es el publicado" if res.get("superados") else "no quedó anotado en el manifiesto"
         raise ValueError(f"{artefacto['name']}: {motivo}")
     k = suyas[0]
-    ar.guardar_manifiesto(root / ar.MANIFIESTO, man)
+    ar.guardar_manifiesto(raiz_motor(root) / ar.MANIFIESTO, man)
     return man["artefactos"][k]
 
 
 def retirar_m06(run_m06: str, clave_m08: str, root: Path, r2_borrar) -> list[str]:
     """Marca el M08 como contenedor del M06 del run y retira esas copias M06; devuelve las claves retiradas."""
-    ruta = root / ar.MANIFIESTO
+    ruta = raiz_motor(root) / ar.MANIFIESTO
     man = ar.cargar_manifiesto(ruta)
     man["artefactos"][clave_m08]["incluye_m06_run"] = str(run_m06)
     retiradas = []
@@ -270,7 +270,7 @@ def promover_canonica(territorio: str, run_id: str, root: Path) -> bool:
 
     Verifica el sha256 del CSV con la entrada ``runs`` del MANIFEST. False si el run no es el vigente o el canónico ya
     es de ese run; ValueError si el CSV archivado no cuadra con su sha256."""
-    registro = root / cm.REGISTRO_VISOR.relative_to(cm.ROOT)
+    registro = raiz_motor(root) / "orchestracion/publicaciones_visor.json"
     vig = cm.m06_vigentes(registro).get(territorio) if registro.is_file() else None
     if not vig or str(vig["run_id"]) != str(run_id):
         return False
@@ -279,7 +279,7 @@ def promover_canonica(territorio: str, run_id: str, root: Path) -> bool:
     e = man.get("runs", {}).get(f"{territorio}/{run_id}")
     if not e:
         raise ValueError(f"{territorio}/{run_id}: sin entrada runs en el MANIFEST de composición")
-    cuerpo = (root / e["ruta"]).read_bytes()
+    cuerpo = (raiz_motor(root) / e["ruta"]).read_bytes()
     if cm.sha256(cuerpo) != e["sha256_csv"]:
         raise ValueError(f"{territorio}/{run_id}: el CSV archivado no coincide con su sha256")
     actual = man.setdefault("territorios", {}).get(territorio)
@@ -332,7 +332,7 @@ def escribir_partidos(estado: Path, territorio: str, run_id: str, run_territoria
     comp = man_c.get(f"{territorio}/{run_territorial}")
     if not ctr or not comp:
         return None
-    rutac = root / comp["ruta"]
+    rutac = raiz_motor(root) / comp["ruta"]
     if cm.sha256(rutac.read_bytes()) != comp["sha256_csv"]:
         raise ValueError(f"sha256 de {comp['ruta']} no coincide con el MANIFEST")
     with tempfile.TemporaryDirectory() as tmp:
@@ -387,9 +387,9 @@ def cmd_partidos(a) -> int:
 
 def comprobar(root: Path) -> dict:
     """{'faltan': [...], 'sobran_excepciones': [...]} para los M06 publicados en el visor."""
-    vig = cm.m06_vigentes(root / cm.REGISTRO_VISOR.relative_to(cm.ROOT))
+    vig = cm.m06_vigentes(raiz_motor(root) / "orchestracion/publicaciones_visor.json")
     r2 = set()
-    for e in _json(root / ar.MANIFIESTO, {}).get("artefactos", {}).values():
+    for e in _json(raiz_motor(root) / ar.MANIFIESTO, {}).get("artefactos", {}).values():
         m = ar._FINAL.match(str(e.get("artefacto", "")))
         if m:  # M06 del run, o M08 acumulativo del mismo run o del que declara incluir el M06
             r2.add((e.get("territorio"), str(e.get("run_id"))))
@@ -397,7 +397,7 @@ def comprobar(root: Path) -> dict:
                 r2.add((e.get("territorio"), str(e["incluye_m06_run"])))
     man = _json(raiz_motor(root) / COMPOSICION / "MANIFEST.json", {})
     git = {(t, str(e.get("run_id"))) for t, e in man.get("territorios", {}).items() if fichero_por_id(raiz_motor(root) / COMPOSICION, "{}.csv", t).is_file()}
-    git |= {(e["territorio"], str(e["run_id"])) for e in man.get("runs", {}).values() if (root / e["ruta"]).is_file()}
+    git |= {(e["territorio"], str(e["run_id"])) for e in man.get("runs", {}).values() if (raiz_motor(root) / e["ruta"]).is_file()}
     exc = set(_json(raiz_motor(root) / EXCEPCIONES, {}).get("territorios", []))
     sin = sorted(t for t, p in vig.items() if (ar._slug(t), str(p["run_id"])) not in r2 and (t, str(p["run_id"])) not in git)
     return {"faltan": [t for t in sin if t not in exc], "sobran_excepciones": sorted(exc - set(sin))}

@@ -412,6 +412,20 @@ jobs:
           # Profundidad 1000: una rama con más commits propios daría un falso positivo (falla en seguro, no deja pasar nada).
           git fetch --no-tags --depth=1000 origin "$BASE_SHA" "$HEAD_SHA"
           python motor/herramientas/comprobar_guardian_main.py coautores --base "$BASE_SHA" --head "$HEAD_SHA"
+      - name: Guardián de la mudanza del motor — huellas y blobs por nombre lógico (T-754)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Solo si la PR mueve ficheros a motor/ o toca el mapa de la mudanza o el de rutas lógicas (fetch del paso anterior).
+          cambios="$(git diff --name-status -M "$BASE_SHA" "$HEAD_SHA")"
+          if grep -qE '^R[0-9]*[[:space:]].*[[:space:]]motor/|[[:space:]]motor/herramientas/(mudanza_mapa\.json|rutas_logicas\.py)$' <<<"$cambios"; then
+            python motor/herramientas/mudanza.py huellas --ref "$BASE_SHA"
+            python motor/herramientas/mudanza.py blobs --ref "$BASE_SHA" --arbol "$HEAD_SHA"
+          else
+            echo "La PR no mueve ficheros a motor/ ni toca el mapa: sin comprobación de mudanza."
+          fi
       - name: Auditar cabeceras y legacy en checkout
         run: python -m unittest tests.test_r015_invariantes.GovernanceHeaders -v
       - name: Probar SHA inmutable frente a avance de main

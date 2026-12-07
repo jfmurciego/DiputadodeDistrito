@@ -119,7 +119,7 @@ def mapa(p) -> dict[str, str]:
 def mismo_mapa(nac: str, v: dict) -> bool:
     """El mapa de secciones→distrito del histórico (motor/datos/composicion/<id>.csv) es idéntico al vigente."""
     hist = ROOT / "motor" / "datos" / "composicion" / f"{tid.id_legacy(nac)}.csv"
-    return hist.exists() and mapa(hist) == mapa(ROOT / v["composicion"])
+    return hist.exists() and mapa(hist) == mapa(raiz_motor(ROOT) / v["composicion"])
 
 
 def partidos_historico(nac: str, eleccion: str) -> Path:
@@ -155,9 +155,9 @@ def construir() -> dict:
     sin_casar: dict[str, dict] = {}
     for nac, v in vig.items():
         entradas[v["votos"]] = sha(ROOT / v["votos"])
-        entradas[v["composicion"]] = sha(ROOT / v["composicion"])
+        entradas[v["composicion"]] = sha(raiz_motor(ROOT) / v["composicion"])
         distritos: dict[str, list] = defaultdict(list)
-        for r in leer(ROOT / v["composicion"]):
+        for r in leer(raiz_motor(ROOT) / v["composicion"]):
             distritos[str(num(r["distrito"]))].append(int(r["poblacion"]))
         for d in sorted(distritos, key=int):
             comps.append({"territorio": nac, "distrito": d, "poblacion": sum(distritos[d]), "secciones": len(distritos[d])})

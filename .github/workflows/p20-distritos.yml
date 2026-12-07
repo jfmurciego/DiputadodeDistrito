@@ -1408,7 +1408,7 @@ jobs:
           # T-629: en campaña el contrato de main puede ser de otro año que el paquete (P11 lo rematerializa solo en el
           # ensayo); se alinea en el runner con el paquete durable, en cada etapa, sin commit.
           rutas=()
-          if [[ "$STAGE" == M01 ]]; then cp -a .ddd-sources/materialized/. .; rutas=(--comprobar-rutas); fi
+          if [[ "$STAGE" == M01 ]]; then cp -a .ddd-sources/materialized/. motor/; rutas=(--comprobar-rutas); fi
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
             -m herramientas.contrato_m01_desde_paquete --root-dir /app --params "$PARAMS" \
             --package /app/.ddd-source-package "${rutas[@]}"

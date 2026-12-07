@@ -289,7 +289,11 @@
     "motor/herramientas/reanudacion.py",
     "motor/herramientas/rutas_logicas.py",
     "motor/herramientas/comparar_huellas_motor.py",
-    "motor/docs/ESTUDIOS/**"
+    "motor/docs/ESTUDIOS/**",
+    "operacion/infraestructura/ordenes-manuales/ddd-1.1.0.patch",
+    "operacion/infraestructura/ordenes-manuales/ddd_auto.py",
+    "operacion/infraestructura/ordenes-manuales/validar_piloto.py",
+    "web/dashboard/metricas_proceso.json"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -408,5 +412,14 @@
   "lineas_sin_tocar": [
     "prefijos_r2",
     "s3://"
+  ],
+  "relativas_al_motor": [
+    "motor/**",
+    "datos/**",
+    "web/visor/**",
+    "web/dashboard/**",
+    "docs/TABLERO.md",
+    "tests/**",
+    "operacion/infraestructura/ordenes-manuales/legacy/**"
   ]
 }

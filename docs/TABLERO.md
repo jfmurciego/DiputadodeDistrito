@@ -1,6 +1,6 @@
 # Tablero de tareas
 
-Generado por `motor/herramientas/generar_tablero.py` desde `docs/tareas/` (T-514). No se edita a mano: cambia la ficha y ejecuta `python motor/herramientas/generar_tablero.py --escribir`.
+Generado por `herramientas/generar_tablero.py` desde `docs/tareas/` (T-514). No se edita a mano: cambia la ficha y ejecuta `python herramientas/generar_tablero.py --escribir`.
 
 Resumen: PENDIENTE 2 · EN_CURSO 3 · REVISION 2 · total 7
 

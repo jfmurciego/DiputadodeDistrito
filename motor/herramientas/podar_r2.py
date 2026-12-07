@@ -309,7 +309,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError) as exc:  # catálogo ilegible o incompleto: ninguna fila de paquete pasa
             print(f"::error::{exc}")
             citados = []
-    inf = podar(filas, root / ar.MANIFIESTO, sha, tiene_entrada, borrar, a.ejecutar, citados, leer_json)
+    inf = podar(filas, raiz_motor(root) / ar.MANIFIESTO, sha, tiene_entrada, borrar, a.ejecutar, citados, leer_json)
     texto = json.dumps(inf, ensure_ascii=False, indent=2, sort_keys=True)
     if a.informe:
         Path(a.informe).parent.mkdir(parents=True, exist_ok=True)

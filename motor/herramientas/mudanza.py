@@ -13,6 +13,8 @@ CAMBIOS: 1.2.0 (T-754 paso 2): `huellas --ref` y `base` comparan por NOMBRE LÓG
   Dockerfile (`_pythonpath_motor`, idempotente), y `RAIZ` pasa a parents[2] (la herramienta vive en motor/herramientas).
   `base` separa además los `adaptados` (D-295: el diff respecto a lo que reproduce la mudanza se reduce a `raiz_motor`/`motor/` y la
   cabecera, con VERSIÓN subida por guion y sin copia en legacy/; `normalizar_adaptacion`) y `verificar` los comprueba (`comprobar_adaptados`).
+  `relativas_al_motor` (mapa): en datos, herramientas y tests una ruta del motor relativa a motor/ no es ruta vieja; `blobs` exige que
+  todo fichero movido a motor/ conserve su blob salvo las herramientas de la lista.
   1.1.0 (T-750b): `solo_hijos` (carpetas homónimas de claves de R2: `fuentes/`, `publicado/` solo se reescriben si la ruta sigue con un hijo LOCAL), `lineas_sin_tocar`
   (`prefijos_r2`, `s3://`), regla de RUTAS_ROBOT de P90, `generados`/`no_mecanicos`/`huellas` del mapa y `mudanza.py huellas`. Corrige el texto de 1.0.1: la guarda de un fichero listado que
   cambia después SIN subir VERSIÓN no es de máquina (GovernanceHeaders solo mira unos ficheros fijos y t545 solo las citas a `legacy/`): la hace cumplir la revisión (`veredicto`).
@@ -611,13 +613,16 @@ def rutas_viejas(mapa: dict | None = None) -> list[str]:
     quedan = [f for f in ficheros if not _coincide(f, mapa.get("no_mover", []))]
     pendientes = [o for o in orig if any(f == o or f.startswith(o + "/") for f in quedan)]
     res = [f"existe todavía {o}" for o in pendientes]
+    # T-754 (D-295): en los ficheros de `relativas_al_motor` (datos, herramientas y tests) una ruta del motor relativa a motor/
+    # (nombre lógico, como en main) no es una ruta vieja; las demás mudanzas se comprueban igual.
+    orig_motor = {o: d for o, d in orig.items() if d != f"motor/{o}"}
     for f in ficheros:
         if _exento(f, mapa) or _sitio(f, mapa):
             continue
         t = _leer(RAIZ / f)
         if t is None:
             continue
-        _nt, c = reescribir(t, f, mapa, orig)
+        _nt, c = reescribir(t, f, mapa, orig_motor if _coincide(f, mapa.get("relativas_al_motor", [])) else orig)
         if c:
             res.append(f"{f}: {dict(c)}")
     return res
