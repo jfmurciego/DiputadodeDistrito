@@ -63,17 +63,42 @@ class Mudanza(unittest.TestCase):
         self.assertNotIn("/tmp/site-candidate/web/", p40)
 
     def test_la_excepcion_de_gobernanza_solo_cubre_lo_mecanico(self):
-        """R015 acotada (T-750): la lista exenta de VERSIÓN/legacy solo trae ficheros con rutas reescritas mecánicamente."""
+        """R015 acotada (T-750): cada fichero eximido es EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (con `.git` y el commit base,
+        se recalcula; sin ellos, el sha256 registrado hace fallar cualquier cambio posterior) y ninguno es un cambio no mecánico declarado."""
         mapa = mudanza.cargar_mapa()
+        self.assertEqual(mudanza.comprobar_lista(), [])
         lista = (RAIZ / "herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
         self.assertEqual(lista, sorted(set(lista)))
-        for f in lista:
-            self.assertTrue((RAIZ / f).is_file(), f"en la lista pero no existe: {f}")
         self.assertEqual(sorted(set(lista) & set(mapa["no_mecanicos"])), [])
         for f in ("operacion/Dockerfile", "operacion/procedimiento.sh", "operacion/ddd-local.sh", "tests/test_t297_deslinde_1_1.py"):
             self.assertNotIn(f, lista)
-        for f in lista:  # nada exento puede estar bajo lo que no se reescribe (huellas, historial)
-            self.assertFalse(mudanza._exento(f, mapa) and not f.startswith(("legacy/workflows/", "tests/fixtures/")), f)  # los fixtures de workflows los reescribe `refijar`
+
+    def test_control_negativo_de_la_excepcion(self):
+        """Un eximido con un cambio no mecánico, o cambiado después, hace fallar; lo mecánico pasa."""
+        import hashlib
+        import tempfile
+        mapa = mudanza.cargar_mapa()
+        orig = {"visor": "web/visor"}
+        viejo = "python visor/v4/x.py\n"
+        mecanico = mudanza.reproduce(viejo, "a.sh", "a.sh", mapa, orig)
+        self.assertEqual(mecanico, "python web/visor/v4/x.py\n")
+        self.assertNotEqual(mudanza.reproduce(viejo, "a.sh", "a.sh", mapa, orig), viejo + "echo nuevo\n")
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            (raiz / "a.sh").write_text(mecanico, encoding="utf-8")
+            base = raiz / "base.json"
+            lista = raiz / "lista.txt"
+            lista.write_text("a.sh\n", encoding="utf-8")
+            sha = hashlib.sha256(mecanico.encode()).hexdigest()
+            base.write_text(json.dumps({"commit_base": "0" * 40, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
+            (raiz / "a.sh").write_text(mecanico + "echo cambiado despues\n", encoding="utf-8")  # cambiado después de la mudanza
+            self.assertTrue(any("cambiado después" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+            (raiz / "a.sh").unlink()
+            self.assertTrue(any("no existe" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+            (raiz / "b.sh").write_text("nuevo\n", encoding="utf-8")  # fichero añadido a la lista sin registrar su base
+            lista.write_text("a.sh\nb.sh\n", encoding="utf-8")
+            self.assertTrue(any("no coinciden" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
 
     def test_el_filtro_de_productos_publicos_ve_visor_v2(self):
         import re

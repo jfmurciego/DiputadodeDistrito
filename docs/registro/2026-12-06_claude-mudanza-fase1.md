@@ -24,12 +24,14 @@ Sin reescribir (historial/huellas): `legacy/` (salvo `legacy/workflows`), `docs/
 `datos/INDEX.json`, que no cambia.
 
 Excepción de gobernanza R015, ACOTADA a esta mudanza (decisión del Planificador, 09:57Z): solo los ficheros con cambio mecánico de ruta no suben VERSIÓN ni
-llevan copia en `legacy/`. La lista exacta (449 ficheros: los que `mudanza.py` reproduce byte a byte desde `origin/main`, más las copias congeladas de
-workflows de `tests/fixtures` que reescribe `mudanza.py refijar`) está en `herramientas/mudanza_ficheros_reescritos.txt`; `tests/test_mudanza.py` comprueba que
-existen, que no hay duplicados y que ninguno está en `no_mecanicos` del mapa. Todo lo demás sigue la regla normal y sube VERSIÓN con copia en `legacy/` y ANTERIOR:
-`operacion/Dockerfile` 1.3.1, `operacion/procedimiento.sh` 2.9.5, `operacion/ddd-local.sh` 1.0.2, `.github/dependabot.yml` 1.1.1, `visor/v2/README.md` 1.0.1,
-`docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md` 1.0.1 y los 13 tests con cabecera versionada tocados a mano o con sha256 refijados
-(datos_abiertos, preparar_portada_v2, t113, t297, t369, t370, t372, t375, t376, t377, t510, t541a, t556). Los tests sin cabecera versionada, los
-catálogos regenerados (`tests/catalogo_vivo_modulos.json`, `tests/tiempos_ci.json`, fixture de `catalogo_procedencia`) y los datos reescritos no llevan VERSIÓN.
+llevan copia en `legacy/`. La lista exacta (449 ficheros) está en `herramientas/mudanza_ficheros_reescritos.txt` y `herramientas/mudanza_base.json` guarda, por
+fichero, su ruta y contenido base y el sha256 resultante (commit base `origen/main` del momento). `mudanza.py base` la genera: solo entra un fichero cuyo contenido es
+EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (reescritura de rutas, `parents[]` y, en fixtures de workflows, `refijar`). `tests/test_mudanza.py` la
+hace cumplir: con `.git` y el commit base recalcula cada fichero y lo compara; sin ellos (imagen de CI) un sha256 distinto al registrado falla (un cambio posterior no es
+mecánico), y un control negativo prueba que un eximido con cambio no mecánico, uno cambiado después o uno no registrado hacen fallar. Todo lo demás sigue la regla normal
+y sube VERSIÓN con copia en `legacy/` y ANTERIOR: `operacion/Dockerfile` 1.3.1, `operacion/procedimiento.sh` 2.9.5, `operacion/ddd-local.sh` 1.0.2,
+`.github/dependabot.yml` 1.1.1, `visor/v2/README.md` 1.0.1, `docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md` 1.0.1 y los 13 tests con cabecera versionada tocados
+a mano o con sha256 refijados (datos_abiertos, preparar_portada_v2, t113, t297, t369, t370, t372, t375, t376, t377, t510, t541a, t556). Sin cabecera versionada
+(no llevan VERSIÓN): los otros tests tocados, `tests/catalogo_vivo_modulos.json`, `tests/tiempos_ci.json`, el fixture de `catalogo_procedencia` y los datos reescritos.
 
 Pruebas: la suite completa sin fallos nuevos frente a `origin/main`. Se fusiona en un solo squash, revertible entero.

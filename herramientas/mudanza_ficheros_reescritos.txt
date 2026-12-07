@@ -123,7 +123,6 @@ herramientas/persistir_estado_operativo_compartido.py
 herramientas/preparar_busca_distrito.py
 herramientas/preparar_paquete_pi.py
 herramientas/procesar_f10_resultados_aragon_cyl.py
-herramientas/pruebas_web_r2.py
 herramientas/reagregacion_historico.py
 herramientas/reanudacion.py
 herramientas/ver_visor_v2_local.py
@@ -318,6 +317,7 @@ tests/_t623.py
 tests/_t630.py
 tests/_test_gestor_campana_core.py
 tests/fixtures/p10_vistas/_p11-territoriales.yml
+tests/fixtures/t349_flujo/raiz/configuracion/politica_topologia_territorial_2025.yaml
 tests/fixtures/t366_workflows/forense-00_1.0.2.yml
 tests/fixtures/t366_workflows/mantenimiento-programado_1.0.3.yml
 tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml

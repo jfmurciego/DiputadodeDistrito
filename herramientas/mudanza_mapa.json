@@ -166,8 +166,7 @@
     "herramientas/mudanza_mapa.json",
     "tests/test_mudanza.py",
     "ddd_ensemble/**",
-    "herramientas/pruebas_web_r2.py",
-    "tests/test_t430_pruebas_web.py"
+    "herramientas/pruebas_web_r2.py"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -212,14 +211,10 @@
     ".github/dependabot.yml",
     "datos/resultados/fase1/ESTADO_FACTUAL.json",
     "docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md",
-    "operacion/Dockerfile",
-    "operacion/ddd-local.sh",
-    "operacion/procedimiento.sh",
     "tests/_t697.py",
     "tests/catalogo_vivo_modulos.json",
     "tests/fixtures/catalogo_procedencia/MANIFEST.json",
     "tests/fixtures/catalogo_procedencia/orchestracion/catalogo_procedencia.json",
-    "tests/fixtures/t349_flujo/raiz/configuracion/politica_topologia_territorial_2025.yaml",
     "tests/test_ahorro_ci_pruebas.py",
     "tests/test_datos_abiertos.py",
     "tests/test_hemiciclo_sitio.py",

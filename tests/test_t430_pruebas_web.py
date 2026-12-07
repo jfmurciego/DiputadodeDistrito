@@ -38,7 +38,7 @@ class PruebasWeb(unittest.TestCase):
             p.rama_a_carpeta("  ")
 
     def test_montar_acepta_el_visor_en_web_visor_y_en_visor(self):
-        """T-750a: el script de `main` monta el árbol de la PR con la mudanza (`web/visor/`) y con el árbol anterior (`visor/`)."""
+        """T-750a: el script de `main` monta el árbol de la PR con la mudanza (`web/visor/`) y con el árbol anterior (`web/visor/`)."""
         for base, base_v2 in (("web/visor", "visor"), ("web/visor", "web/visor"), ("visor", "visor")):
             with tempfile.TemporaryDirectory() as d:
                 raiz = Path(d) / "repo"
@@ -57,7 +57,7 @@ class PruebasWeb(unittest.TestCase):
                 self.assertTrue((destino / "v2/vendor/x.js").is_file(), base)
 
     def test_montar_con_ambas_disposiciones_gana_web_visor(self):
-        """T-750a: si conviven `web/visor/v4` y `visor/v4` (con contenido distinto), se monta el de `web/visor`."""
+        """T-750a: si conviven `web/visor/v4` y `web/visor/v4` (con contenido distinto), se monta el de `web/visor`."""
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d) / "repo"
             for base, marca in (("web/visor", "NUEVO"), ("visor", "VIEJO")):
