@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.5.2 · FECHA: 2026-12-06 · ESTADO: candidato
-# ANTERIOR: legacy/workflows/p00-campana_v1.5.1_20261206.yml
+# VERSIÓN: 1.5.3 · FECHA: 2026-12-07 · ESTADO: candidato
+# ANTERIOR: legacy/workflows/p00-campana_v1.5.2_20261207.yml
+# CAMBIOS 1.5.3: T-599 (criterio del propietario: no se pide otro intento del ensayo de época hasta demostrar que pasa ENTERO): tercera opción de «Qué hacer»: «Ensayo en seco de la época». Solo con ids nacNN_hAAAA_MM y desde main; NO lanza la campaña (`lanzar` sigue en false: ni cadena, ni P10/P20/P30, ni cierre, ni publicación) y ejecuta UNA fila (la primera) del job «Histórico prueba» con sus mismas llaves de R2 (sin jobs ni filas de llaves nuevas, D-287): fuentes, cadena de época y producto; no hay tandas del resto. El resumen de ese job deja versiones del entorno y sha256 de cada fuente bajada (pasos nuevos solo en `historico_prueba`). `resultado` exige el job en verde en las dos opciones que lo ejecutan. «Solo comprobar» y «Comprobar y lanzar» quedan idénticas.
+# ANTERIOR (1.5.2): legacy/workflows/p00-campana_v1.5.1_20261206.yml
 # CAMBIOS 1.5.2: T-746b (decisión del Planificador): el job `resultado` ya no sale antes de registrar el estado cuando la publicación falla: ejecuta primero `campana_estado.py resultado --almacen r2` (el estado de la campaña queda en el log) y después sale con `exit 1` si `publicar` falló, dejándolo dicho en el resumen del run. La campaña sigue saliendo ROJA con la publicación a medias (que se vea es el objetivo); la IA de cierre de P90 puede dispararse. Sin publicación fallida, idéntico. El resto, idéntico.
 # ANTERIOR (1.5.1): legacy/workflows/p00-campana_v1.5.0_20261205.yml
 # CAMBIOS 1.5.1: T-599 (ensayo de época, run 47591188393 cayó en Huesca): el paso «Distritos de su época (ensayo) - fuentes, cadena y producto» recibe las llaves de R2 para que
@@ -137,6 +139,7 @@ on:
         options:
           - Solo comprobar
           - Comprobar y lanzar
+          - Ensayo en seco de la época
       publicar:
         description: 'Publicar al terminar'
         required: true
@@ -336,8 +339,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$MODO" == 'Comprobar y lanzar' && "$GITHUB_REF_NAME" != main ]]; then
-            echo "::error::Las campañas sólo se lanzan desde main."; exit 21
+          if [[ "$MODO" != 'Solo comprobar' && "$GITHUB_REF_NAME" != main ]]; then
+            echo "::error::Las campañas y el ensayo en seco de la época sólo se lanzan desde main."; exit 21
           fi
           # El histórico es solo de generales al Congreso: «todos» y «congreso» son todas las provincias.
           t="$(printf '%s' "$TERRITORIOS" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
@@ -361,12 +364,14 @@ jobs:
                 --salida filas_ok.json --apartadas apartadas.json; } | tee -a "$GITHUB_STEP_SUMMARY"
             [[ "$(jq length filas_ok.json)" -gt 0 ]] || { echo "::error::Ninguna provincia pedida tiene mapa de su época lanzable."; exit 1; }
           fi
-          [[ "$MODO" == 'Comprobar y lanzar' ]] || { echo "Solo comprobar: plan en seco hecho, no se lanza nada."; exit 0; }
+          [[ "$MODO" != 'Ensayo en seco de la época' || "$EPOCA" == true ]] || { echo "::error::El ensayo en seco de la época pide ids nacNN_hAAAA_MM (p. ej. nac22_h2019_11)."; exit 22; }
+          [[ "$MODO" == 'Comprobar y lanzar' || "$MODO" == 'Ensayo en seco de la época' ]] || { echo "Solo comprobar: plan en seco hecho, no se lanza nada."; exit 0; }
           C="$(jq -r .historico.clave plan.json)"
           jq -c --arg c "$C" '[.historico.include[] | . + {clave: (.clave // $c), provincia: (.provincia // "")}]' plan.json > filas.json
           if [[ "$EPOCA" == true ]]; then cp filas_ok.json filas.json; fi
           jq -c '[first // empty]' filas.json > pruebas.json
           jq -c '.[1:]' filas.json > resto.json
+          [[ "$MODO" != 'Ensayo en seco de la época' ]] || echo '[]' > resto.json  # una sola fila: la comprobación no lanza el resto
           echo "historico_prueba=$(jq -c '{include: .}' pruebas.json)" >> "$GITHUB_OUTPUT"
           if jq -e 'length > 0' resto.json >/dev/null; then
             echo "historico_resto=$(jq -c '{include: .[0:250]}' resto.json)" >> "$GITHUB_OUTPUT"
@@ -397,6 +402,12 @@ jobs:
         with:
           persist-credentials: false
       - run: python -m pip install --disable-pip-version-check -r requirements.lock
+      - name: Distritos de su época (ensayo) - entorno (versiones)
+        if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          { echo "## Entorno del ensayo"; python3 --version; python3 -c "import shapely,geopandas,pyproj,pyogrio,pandas,numpy,yaml;print('shapely',shapely.__version__,'geopandas',geopandas.__version__,'pyproj',pyproj.__version__,'pyogrio',pyogrio.__version__,'pandas',pandas.__version__,'numpy',numpy.__version__)"; echo "commit $(git rev-parse HEAD)"; } >> "$GITHUB_STEP_SUMMARY"
       - name: Distritos de su época (ensayo) - fuentes, cadena y producto
         if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
@@ -422,6 +433,12 @@ jobs:
             --salida salida_epoca --destino producto_epoca --segundos "$seg"
           python3 herramientas/historico_epoca_r2.py resumen producto_epoca --md producto_epoca.md > /dev/null
           cat producto_epoca.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Distritos de su época (ensayo) - huellas de las fuentes
+        if: ${{ always() && env.EPOCA == 'true' && github.event_name != 'pull_request' }}
+        shell: bash
+        run: |
+          [[ -d fuentes_epoca ]] || exit 0
+          { echo "## sha256 de las fuentes bajadas"; (cd fuentes_epoca && find . -type f -print0 | sort -z | xargs -0 sha256sum); } >> "$GITHUB_STEP_SUMMARY"
       - name: Distritos de su época (ensayo) - subir el producto a R2
         if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
         shell: bash
@@ -1053,11 +1070,12 @@ jobs:
           [[ "$COMPROBAR" == success ]] || { echo "::error::La comprobación previa no terminó en verde ($COMPROBAR)."; exit 1; }
           if [[ "$HISTORICO" == true ]]; then  # T-591a-1: el histórico no tiene cadena ni cierre
             [[ "$H_PLAN" == success ]] || { echo "::error::El plan del histórico no terminó en verde ($H_PLAN)."; exit 1; }
-            if [[ "$MODO_BOTON" != 'Comprobar y lanzar' ]]; then echo "Histórico, solo comprobar: plan en seco hecho."; exit 0; fi
+            if [[ "$MODO_BOTON" == 'Solo comprobar' ]]; then echo "Histórico, solo comprobar: plan en seco hecho."; exit 0; fi
             [[ "$H_PRUEBA" == success ]] || { echo "::error::El lote de prueba del histórico no terminó en verde ($H_PRUEBA)."; exit 1; }
             for r in "$H_RESTO" "$H_RESTO2"; do
               [[ "$r" == success || "$r" == skipped ]] || { echo "::error::Una tanda del histórico no terminó en verde ($r)."; exit 1; }
             done
+            if [[ "$MODO_BOTON" == 'Ensayo en seco de la época' ]]; then echo "Ensayo en seco de la época terminado: pasó entero (fuentes, cadena y producto)."; exit 0; fi
             echo "Histórico terminado: productos ddd-historico-<clave>-<territorio> de esta ejecución, en R2."; exit 0
           fi
           if [[ "$LANZAR" != true ]]; then echo "Solo comprobar (o prueba de humo): sin cadena ni cierre."; exit 0; fi
