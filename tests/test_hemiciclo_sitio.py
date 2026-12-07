@@ -43,7 +43,7 @@ class HemicicloEnElSitio(unittest.TestCase):
             copias = "\n".join(l for l in build.splitlines() if l.strip().startswith(("rm -rf /tmp/site-candidate", "cp ", "grep -q", "python herramientas/catalogo_procedencia_publico.py")) and "documentacion/documentacion_publica/site" not in l)
             script = "set -euo pipefail\n" + copias.replace("/tmp/site-candidate", str(site))
             subprocess.run(["bash", "-c", script], cwd=ROOT, check=True)
-            dash = site / "web/dashboard"
+            dash = site / "dashboard"
             for f in ("index.html", "hemiciclo.html", "hemiciclo.json", "status.json"):
                 self.assertTrue((dash / f).is_file(), f)
             html = (dash / "index.html").read_text(encoding="utf-8")
