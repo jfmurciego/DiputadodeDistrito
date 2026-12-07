@@ -1596,7 +1596,9 @@
     "datos/resultados/**",
     "configuracion/historico_epoca/**",
     "configuracion/decisiones/**",
-    "tests/test_t297_deslinde_1_1.py"
+    "tests/test_t297_deslinde_1_1.py",
+    "orchestracion/metricas_proceso.json",
+    "web/dashboard/metricas_proceso.json"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -1701,7 +1703,10 @@
     "herramientas/verificar_evidencia_n08_readonly.py",
     "tests/test_preflight_caceres_n08.py",
     "docs/ESTUDIOS/N08_*",
-    "docs/ESTUDIOS/T64_*/comarcas_agrarias.csv"
+    "docs/ESTUDIOS/T64_*/comarcas_agrarias.csv",
+    "herramientas/preparar_unidades_internas.py",
+    "herramientas/construir_unidades_internas_m04.py",
+    "herramientas/preparar_particiones_fisicas_m04.py"
   ],
   "solo_hijos": {
     "fuentes": [
@@ -1734,5 +1739,11 @@
       "buscar": "LECTORES_DOC: 'docs/|[\"'']docs[\"'']|",
       "por": "LECTORES_DOC: 'docs/|documentacion/|archivo/docs/|[\"'']docs[\"'']|[\"'']documentacion[\"'']|"
     }
-  ]
+  ],
+  "nombres_no_en": {
+    "resultados": [
+      "docs/**",
+      "archivo/docs/**"
+    ]
+  }
 }

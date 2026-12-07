@@ -39,7 +39,7 @@ class CorrectionTests(unittest.TestCase):
         with self.assertRaises(ValueError): allocate({'01':100})
 
     def test_determinism_and_preserved_artifact(self):
-        rows, s=build(); self.assertEqual(s,json.loads((HERE/'datos/resultados/correccion_ddd.json').read_text()))
+        rows, s=build(); self.assertEqual(s,json.loads((HERE/'resultados/correccion_ddd.json').read_text()))
         p={r['province_code']:r['population_2025'] for r in rows}
         self.assertEqual(allocate(p),allocate(dict(reversed(list(p.items())))))
         legacy=ROOT/'legacy/docs/ESTUDIOS/N06_DECISION_K_20261012_v1.0.0'

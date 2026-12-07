@@ -10,7 +10,7 @@ ESTADO: estudio (solo lee JSON de resultados)
 CAMBIOS: fichero nuevo.
 MOTIVO: juntar en un resumen los JSON del exacto (optimo_d8.py) y de GerryChain puro (gerrychain_puro.py, uno por semilla).
 ANTERIOR: ninguna (fichero nuevo)
-USO: python archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/tabla.py --exacto <dir> --gc <dir> --salida datos/resultados/RESUMEN.json
+USO: python archivo/docs/ESTUDIOS/T465_BANCO_PILOTO/tabla.py --exacto <dir> --gc <dir> --salida resultados/RESUMEN.json
 """
 from __future__ import annotations
 

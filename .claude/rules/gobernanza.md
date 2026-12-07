@@ -7,6 +7,7 @@ paths:
   - "configuracion/**"
   - "documentacion/**"
   - "archivo/docs/**"
+  - "docs/ESTUDIOS/**"
   - "operacion/procedimiento.sh"
 ---
 

@@ -59,6 +59,24 @@ class Mudanza(unittest.TestCase):
         for entrada, esperado in casos.items():
             self.assertEqual(mudanza.reescribir(entrada, "x.py", mapa, orig)[0], esperado)
 
+    def test_los_scripts_de_estudio_conservan_su_carpeta_de_resultados_y_su_profundidad(self):
+        """T-750b2: `resultados/` junto a un script archivado es la carpeta del estudio (no `datos/resultados` de la raíz), y un script
+        que sube a la raíz con `parents[k]` sube una carpeta más desde `archivo/docs/`."""
+        import re
+        malos = []
+        for p in sorted((RAIZ / "archivo/docs").rglob("*.py")):
+            for n, l in enumerate(p.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
+                if "datos/resultados" in l and re.search(r"HERE|AQUI|OUT|__file__|\.parent", l):
+                    malos.append(f"{p.relative_to(RAIZ)}:{n}")
+        self.assertEqual(malos, [])
+        mapa = mudanza.cargar_mapa()
+        self.assertIn("resultados", mapa["nombres_no_en"])
+        self.assertEqual(mudanza.ajuste_profundidad('R = Path(__file__).resolve().parents[3]\n', "docs/AUDITORIAS/X/s.py", "archivo/docs/AUDITORIAS/X/s.py"),
+                         'R = Path(__file__).resolve().parents[4]\n')
+        orig = {"resultados": "datos/resultados"}
+        txt = "HERE / 'resultados' / 'a.json'\n"
+        self.assertEqual(mudanza.reescribir(txt, "archivo/docs/ESTUDIOS/T1/s.py", mapa, orig)[0], txt)
+
     def test_el_sitio_publicado_conserva_sus_urls(self):
         p40 = (RAIZ / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
         self.assertIn('rel="dashboard/"', p40)

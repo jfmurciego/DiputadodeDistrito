@@ -2,14 +2,16 @@
 """Guardián de main: comprobaciones mecánicas que antes rompieron main.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.4.0 · FECHA: 2026-12-07 · ESTADO: candidato
+CAMBIOS 1.4.0 (T-750b2): el registro vive en documentacion/REGISTRO_DE_CAMBIOS.md; al leer el predecesor «git:<sha>» se prueba también la ruta anterior docs/REGISTRO_DE_CAMBIOS.md (un commit previo a la mudanza lo tiene allí).
 CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de legacy/; el commit debe existir (si falta, se pide a origin con fetch --depth=1; si no aparece, falla) y la Versión actual ser mayor que la del predecesor; sin git, falla. Solo rige para el registro. El registro ya no se copia a legacy/ (herramientas/numerar_registro.py 1.1.0).
 CAMBIOS 1.2.0 (T-505): comprobación `coautores`: ningún commit de la PR (base..head), y por tanto ningún cuerpo de squash que GitHub
   prevea a partir de ellos, lleva líneas «Co-authored-by:» ni «Claude-Session:» (orden del propietario, 24-11). Solo en PR; `todo` no la incluye.
 CAMBIOS 1.1.0 (T-46): `registro` comprueba también las entradas por fichero de documentacion/registro/ (nombre, título con
   la fecha del nombre, sin número ni cabecera, con cuerpo) y que el índice del registro solo apunte a entradas
   existentes, con números únicos y no mayores que la Versión de la cabecera.
-ANTERIOR: legacy/herramientas/comprobar_guardian_main_v1.2.0_20261126.py
+ANTERIOR: legacy/herramientas/comprobar_guardian_main_v1.3.0_20261202.py
+ANTERIOR (1.3.0): legacy/herramientas/comprobar_guardian_main_v1.2.0_20261126.py
 ANTERIOR (1.2.0): legacy/herramientas/comprobar_guardian_main_v1.1.0_20261126.py
 ANTERIOR (1.1.0): legacy/herramientas/comprobar_guardian_main_v1.0.0_20261107.py
 QUÉ HACE: dos comprobaciones deterministas, sin modelo y solo con la biblioteca estándar:
@@ -34,6 +36,17 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRO = "documentacion/REGISTRO_DE_CAMBIOS.md"
+REGISTRO_ANTERIOR = "docs/REGISTRO_DE_CAMBIOS.md"  # ruta del registro en los commits previos a T-750b2
+
+
+def _registro_de(raiz, sha: str):
+    """`git show <sha>:<registro>`: la ruta actual y, si el commit es anterior a la mudanza, la antigua."""
+    r = None
+    for ruta in (REGISTRO, REGISTRO_ANTERIOR):
+        r = subprocess.run(["git", "show", f"{sha}:{ruta}"], cwd=raiz, capture_output=True, text=True, timeout=60)
+        if r.returncode == 0:
+            break
+    return r
 
 _OPEN = re.compile(r"^<{7}(?: |$)")
 _BASE = re.compile(r"^\|{7}(?: |$)")
@@ -116,8 +129,7 @@ def comprobar_registro(raiz: Path) -> list[str]:
         try:
             existe = subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=raiz,
                                     capture_output=True, text=True, timeout=60)
-            r = subprocess.run(["git", "show", f"{sha}:{REGISTRO}"], cwd=raiz, capture_output=True,
-                               text=True, timeout=60)
+            r = _registro_de(raiz, sha)
         except (OSError, subprocess.SubprocessError) as e:
             return [f"::error file={REGISTRO}::git no responde al comprobar Anterior {anterior_rel}: {e}"]
         if existe.returncode != 0:
@@ -127,8 +139,7 @@ def comprobar_registro(raiz: Path) -> list[str]:
                                text=True, timeout=120)
                 existe = subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=raiz,
                                         capture_output=True, text=True, timeout=60)
-                r = subprocess.run(["git", "show", f"{sha}:{REGISTRO}"], cwd=raiz, capture_output=True,
-                                   text=True, timeout=60)
+                r = _registro_de(raiz, sha)
             except (OSError, subprocess.SubprocessError) as e:
                 return [f"::error file={REGISTRO}::git no responde al pedir {anterior_rel} a origin: {e}"]
             if existe.returncode != 0:

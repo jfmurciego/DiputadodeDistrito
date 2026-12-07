@@ -56,7 +56,7 @@ def build():
 
 if __name__ == '__main__':
     rows, summary = build()
-    (HERE/'datos/resultados/correccion_ddd.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2)+'\n')
-    with (HERE/'datos/resultados/reparto_ddd_52.csv').open('w', newline='') as stream:
+    (HERE/'resultados/correccion_ddd.json').write_text(json.dumps(summary, ensure_ascii=False, indent=2)+'\n')
+    with (HERE/'resultados/reparto_ddd_52.csv').open('w', newline='') as stream:
         writer=csv.DictWriter(stream, fieldnames=list(rows[0])); writer.writeheader(); writer.writerows(rows)
     print(f"K={summary['k_total']}; 52 circunscripciones; WAIT_OWNER")

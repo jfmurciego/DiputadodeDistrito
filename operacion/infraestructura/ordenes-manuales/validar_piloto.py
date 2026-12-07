@@ -1,5 +1,6 @@
-"""DDD validators 1.1.0, 2026-10-10; offline evidence only, candidate.
-Origin: existing handoff/consumer and prepared package validators. No predecessor.
+"""DDD validators 1.1.1, 2026-12-07; offline evidence only, candidate.
+CAMBIOS 1.1.1 (T-750b2): la evidencia F04 vive en archivo/docs/AUDITORIAS; el recibo que cita la matriz (docs/...) se resuelve allí.
+Origin: existing handoff/consumer and prepared package validators. Predecessor: legacy/operacion/infraestructura/ordenes-manuales/validar_piloto_v1.1.0_20261010.py.
 Never runs territorial stages or scripts supplied by the executor.
 """
 import argparse

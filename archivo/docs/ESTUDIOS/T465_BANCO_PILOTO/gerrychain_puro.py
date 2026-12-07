@@ -34,7 +34,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[4]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "herramientas"))
-sys.path.insert(0, str(ROOT / "archivo/docs/ESTUDIOS/T296_OPTIMO_D8"))
+sys.path.insert(0, str(ROOT / "archivo" / "docs" / "ESTUDIOS" / "T296_OPTIMO_D8"))
 
 import optimo_d8 as od  # noqa: E402
 from certificador_exacto import construir_atomos  # noqa: E402

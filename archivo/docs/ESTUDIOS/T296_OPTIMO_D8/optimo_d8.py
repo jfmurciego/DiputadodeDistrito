@@ -461,7 +461,7 @@ def main(argv=None) -> int:
     ap.add_argument("--out", type=Path, required=True, help="directorio de la batería (entradas + competicion)")
     ap.add_argument("--tiempo", type=float, default=120, help="tope por etapa (s)")
     ap.add_argument("--hilos", type=int, default=4)
-    ap.add_argument("--salida", type=Path, default=Path(__file__).parent / "datos/resultados")
+    ap.add_argument("--salida", type=Path, default=Path(__file__).parent / "resultados")
     ap.add_argument("--exportar", type=Path, default=None, help="escribe la instancia neutra (redist / GerryChain)")
     a = ap.parse_args(argv)
     a.salida.mkdir(parents=True, exist_ok=True)

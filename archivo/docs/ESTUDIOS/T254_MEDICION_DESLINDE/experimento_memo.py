@@ -9,7 +9,7 @@ ANTERIOR: ninguna (fichero nuevo)
 QUÉ HACE: en este proceso sustituye `ddd_motor2.reglas.evaluar.Contexto.rango_municipal` (función pura de
   p, techo y objetivo, con dos divisiones de Fraction por llamada) por una versión con caché, ejecuta la competición
   de la batería de un territorio y compara la huella del resultado y el sha256 de cada composición con los de la
-  repetición 0 de datos/resultados/MEDICION.json (medir.py, sin caché). No escribe en el motor.
+  repetición 0 de resultados/MEDICION.json (medir.py, sin caché). No escribe en el motor.
 USO: PYTHONHASHSEED=0 python3 archivo/docs/ESTUDIOS/T254_MEDICION_DESLINDE/experimento_memo.py congreso_huesca [la_rioja ...]
 """
 from __future__ import annotations
@@ -45,7 +45,7 @@ def main() -> int:
     evaluar.Contexto.rango_municipal = rango
     sub = medir.instrumentar()
     from ddd_motor2.competir import competir_territorio
-    base = json.loads((AQUI / "datos/resultados" / "MEDICION.json").read_text(encoding="utf-8"))["territorios"]
+    base = json.loads((AQUI / "resultados" / "MEDICION.json").read_text(encoding="utf-8"))["territorios"]
     out = {}
     for t in sys.argv[1:]:
         medir.T.clear(); sub.clear(); cache.clear()
@@ -61,7 +61,7 @@ def main() -> int:
                   "mismas_composiciones": h["candidatos"] == ref["huellas"]["candidatos"],
                   "mismo_ganador": h["ganador"] == ref["huellas"]["ganador"], "entradas_cache": len(cache)}
         print(json.dumps({t: out[t]}, ensure_ascii=False), flush=True)
-    (AQUI / "datos/resultados" / "EXPERIMENTO_MEMO.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n",
+    (AQUI / "resultados" / "EXPERIMENTO_MEMO.json").write_text(json.dumps(out, indent=1, ensure_ascii=False) + "\n",
                                                                encoding="utf-8")
     return 0
 

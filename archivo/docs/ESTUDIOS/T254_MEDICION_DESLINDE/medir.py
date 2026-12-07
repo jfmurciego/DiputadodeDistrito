@@ -153,7 +153,7 @@ def main(argv=None) -> int:
     ap.add_argument("--rep", type=int, default=3)
     ap.add_argument("--cadenas", type=int, default=10)
     ap.add_argument("--out", default=str(ROOT / "bateria"))
-    ap.add_argument("--salida", default=str(Path(__file__).resolve().parent / "datos/resultados"))
+    ap.add_argument("--salida", default=str(Path(__file__).resolve().parent / "resultados"))
     ap.add_argument("--p30", action="store_true")
     a = ap.parse_args(argv)
     out, dest = Path(a.out), Path(a.salida)

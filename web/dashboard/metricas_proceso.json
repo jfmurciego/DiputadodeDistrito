@@ -567,7 +567,7 @@
     "minutos": 1677.6
    },
    {
-    "workflow": "registro: numerar 1 entrada(s) de documentacion/registro",
+    "workflow": "registro: numerar 1 entrada(s) de docs/registro",
     "runs": 407,
     "minutos": 1389.6
    },
@@ -597,7 +597,7 @@
     "minutos": 264.3
    },
    {
-    "workflow": "registro: numerar 2 entrada(s) de documentacion/registro",
+    "workflow": "registro: numerar 2 entrada(s) de docs/registro",
     "runs": 43,
     "minutos": 258.7
    },
@@ -2607,7 +2607,7 @@
     "minutos": 14.3
    },
    {
-    "workflow": "registro: numerar 3 entrada(s) de documentacion/registro",
+    "workflow": "registro: numerar 3 entrada(s) de docs/registro",
     "runs": 4,
     "minutos": 14.2
    },
@@ -3182,7 +3182,7 @@
     "minutos": 12.7
    },
    {
-    "workflow": "Estado por temas: sustituye a documentacion/ESTADO.md",
+    "workflow": "Estado por temas: sustituye a docs/ESTADO.md",
     "runs": 3,
     "minutos": 12.7
    },
@@ -3327,7 +3327,7 @@
     "minutos": 12.2
    },
    {
-    "workflow": "T-546: retira datos/resultados/lotes_autonomos del árbol (#1363)",
+    "workflow": "T-546: retira resultados/lotes_autonomos del árbol (#1363)",
     "runs": 1,
     "minutos": 12.2
    },
@@ -3872,7 +3872,7 @@
     "minutos": 10.4
    },
    {
-    "workflow": "T-413: mapa con doble vuelta en web/visor/v4/mapa/ (página de ejemplo, sin enlazar)",
+    "workflow": "T-413: mapa con doble vuelta en visor/v4/mapa/ (página de ejemplo, sin enlazar)",
     "runs": 1,
     "minutos": 10.3
    },
@@ -3947,7 +3947,7 @@
     "minutos": 10.1
    },
    {
-    "workflow": "registro: numerar 4 entrada(s) de documentacion/registro",
+    "workflow": "registro: numerar 4 entrada(s) de docs/registro",
     "runs": 2,
     "minutos": 10.1
    },
@@ -4097,7 +4097,7 @@
     "minutos": 9.9
    },
    {
-    "workflow": "T-415 PR 1: base de web/visor/v4 (portada final), NOTICE y tests (#918)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "workflow": "T-415 PR 1: base de visor/v4 (portada final), NOTICE y tests (#918)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 9.9
    },
@@ -4197,7 +4197,7 @@
     "minutos": 9.8
    },
    {
-    "workflow": "T-415 PR 3: «La doble vuelta» en Comprender y tokens de bloques (sobre #918) (#924)\n\n* T-415 PR 1: base de web/visor/v4 (portada final), NOTICE y tests\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n* T-415 PR 3: «La doble vuelta» en Comprender y tokens de bloques\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n---------\n\nCo-authored-by: ...",
+    "workflow": "T-415 PR 3: «La doble vuelta» en Comprender y tokens de bloques (sobre #918) (#924)\n\n* T-415 PR 1: base de visor/v4 (portada final), NOTICE y tests\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n* T-415 PR 3: «La doble vuelta» en Comprender y tokens de bloques\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n---------\n\nCo-authored-by: ...",
     "runs": 1,
     "minutos": 9.8
    },
@@ -4557,7 +4557,7 @@
     "minutos": 9.4
    },
    {
-    "workflow": "T-415 PR 2: vídeo de presentación con URL configurable (sobre #918) (#919)\n\n* T-415 PR 1: base de web/visor/v4 (portada final), NOTICE y tests\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n* T-415 PR 2: vídeo de presentación con URL configurable\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n---------\n\nCo-authored-by: Claude <noreply@an...",
+    "workflow": "T-415 PR 2: vídeo de presentación con URL configurable (sobre #918) (#919)\n\n* T-415 PR 1: base de visor/v4 (portada final), NOTICE y tests\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n* T-415 PR 2: vídeo de presentación con URL configurable\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqjDAZStnRWyPonsy7\n\n---------\n\nCo-authored-by: Claude <noreply@an...",
     "runs": 1,
     "minutos": 9.4
    },
@@ -4782,7 +4782,7 @@
     "minutos": 9.2
    },
    {
-    "workflow": "T-415 PR 1: base de web/visor/v4 (portada final de la autora), NOTICE y tests",
+    "workflow": "T-415 PR 1: base de visor/v4 (portada final de la autora), NOTICE y tests",
     "runs": 1,
     "minutos": 9.2
    },
@@ -4797,7 +4797,7 @@
     "minutos": 9.2
    },
    {
-    "workflow": "T-413: mapa con doble vuelta en web/visor/v4/mapa/ (página de ejemplo, sin enlazar) (#910)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFsuAFYY5GqXAJHVAkU\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "workflow": "T-413: mapa con doble vuelta en visor/v4/mapa/ (página de ejemplo, sin enlazar) (#910)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFsuAFYY5GqXAJHVAkU\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 9.2
    },
@@ -5882,7 +5882,7 @@
     "minutos": 3.2
    },
    {
-    "workflow": "registro: numerar 5 entrada(s) de documentacion/registro",
+    "workflow": "registro: numerar 5 entrada(s) de docs/registro",
     "runs": 1,
     "minutos": 3.2
    },
@@ -6387,7 +6387,7 @@
     "minutos": 1.4
    },
    {
-    "workflow": "Estado por temas: sustituye a documentacion/ESTADO.md (#1135)",
+    "workflow": "Estado por temas: sustituye a docs/ESTADO.md (#1135)",
     "runs": 1,
     "minutos": 1.4
    },

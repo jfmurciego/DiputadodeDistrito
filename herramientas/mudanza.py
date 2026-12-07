@@ -17,7 +17,8 @@ CAMBIOS: 1.2.0 (T-750b2): `ajuste_profundidad` (scripts que suben a la raíz con
   1.0.0: fichero nuevo.
 MOTIVO: reorganizar la raíz en carpetas temáticas sin dejar rutas viejas y sin tocar lo que entra en las huellas
   M05/N08/motor2 ni las claves de R2 (`.claude/rules/huellas.md`).
-ANTERIOR: legacy/herramientas/mudanza_v1.0.1_20261207.py
+ANTERIOR: legacy/herramientas/mudanza_v1.1.0_20261207.py
+ANTERIOR (1.1.0): legacy/herramientas/mudanza_v1.0.1_20261207.py
 USO:
   python herramientas/mudanza.py seco [--informe FICHERO]   informe de lo que cambiaría; no escribe nada
   python herramientas/mudanza.py aplicar                     `git mv` + reescritura de referencias (un solo commit lo hace quien llama)
@@ -142,6 +143,8 @@ def _marcada(m: re.Match) -> bool:
 def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[str, Counter]:
     """Texto con las rutas viejas sustituidas por las nuevas y el recuento por origen."""
     cuenta: Counter = Counter()
+    # p. ej. `resultados/` en un script de estudio es la carpeta del propio estudio, no la de la raíz
+    orig = {k: v for k, v in orig.items() if not _coincide(rel, mapa.get("nombres_no_en", {}).get(k, []))}
     raices = mapa["raices_conocidas"]
     rx = _regex(orig)
     solo = mapa.get("solo_hijos", {})

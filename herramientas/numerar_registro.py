@@ -2,11 +2,12 @@
 """Numeración automática del registro de cambios (T-46).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Registro por fragmentos
-FECHA: 2026-12-02
+FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 1.1.0 (T-545) ya no copia el registro a legacy/docs (35 MB por semana); la cabecera cita el predecesor como git:<sha>.
+CAMBIOS: 1.2.0 (T-750b2): el registro y sus fragmentos pasan de docs/ a documentacion/ (REGISTRO, FRAGMENTOS y la ruta de cada entrada del índice).
+  1.1.0 (T-545) ya no copia el registro a legacy/docs (35 MB por semana); la cabecera cita el predecesor como git:<sha>.
   1.0.0: versión inicial.
 MOTIVO: cada PR editaba la cabecera de documentacion/REGISTRO_DE_CAMBIOS.md con un número pedido a mano; dos PR abiertas
   chocaban siempre (conflictos y renumeraciones en #429-#436). Ahora cada PR deja su entrada en un fichero propio
@@ -14,7 +15,8 @@ MOTIVO: cada PR editaba la cabecera de documentacion/REGISTRO_DE_CAMBIOS.md con 
 QUÉ HACE: busca en documentacion/registro/ las entradas (AAAA-MM-DD_<rama>.md) que aún no están en el índice del registro;
   por cada una, en orden de fecha y nombre, sube la Versión en 1 (el predecesor se cita por su sha de git), reescribe la cabecera y añade la entrada arriba del índice. Idempotente: sin entradas pendientes no cambia nada.
 NO HACE: commit ni push (lo hace el workflow «Numeración del Registro»); no toca las entradas históricas.
-ANTERIOR: legacy/herramientas/numerar_registro_v1.0.0_20261107.py
+ANTERIOR: legacy/herramientas/numerar_registro_v1.1.0_20261202.py
+ANTERIOR (1.1.0): legacy/herramientas/numerar_registro_v1.0.0_20261107.py
 
 Uso: python herramientas/numerar_registro.py [--raiz RUTA] [--fecha AAAA-MM-DD] [--comprobar]
 Salida: una línea por entrada numerada («1.0.106 documentacion/registro/...»); 0 siempre salvo error de formato (1).
