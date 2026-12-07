@@ -11,6 +11,8 @@ CAMBIOS: 1.2.0 (T-754 paso 2): `huellas --ref` y `base` comparan por NOMBRE LÓG
   se busca en su ruta movida según `mover`): la mudanza del motor a motor/ no cuenta como cambio de huella y cualquier cambio de
   contenido, sí. Con el motor en motor/, la reescritura añade motor/ al PYTHONPATH de cada workflow (y de sus `docker run`) y del
   Dockerfile (`_pythonpath_motor`, idempotente), y `RAIZ` pasa a parents[2] (la herramienta vive en motor/herramientas).
+  `base` separa además los `adaptados` (D-295: el diff respecto a lo que reproduce la mudanza se reduce a `raiz_motor`/`motor/` y la
+  cabecera, con VERSIÓN subida por guion y sin copia en legacy/; `normalizar_adaptacion`) y `verificar` los comprueba (`comprobar_adaptados`).
   1.1.0 (T-750b): `solo_hijos` (carpetas homónimas de claves de R2: `fuentes/`, `publicado/` solo se reescriben si la ruta sigue con un hijo LOCAL), `lineas_sin_tocar`
   (`prefijos_r2`, `s3://`), regla de RUTAS_ROBOT de P90, `generados`/`no_mecanicos`/`huellas` del mapa y `mudanza.py huellas`. Corrige el texto de 1.0.1: la guarda de un fichero listado que
   cambia después SIN subir VERSIÓN no es de máquina (GovernanceHeaders solo mira unos ficheros fijos y t545 solo las citas a `legacy/`): la hace cumplir la revisión (`veredicto`).
@@ -437,6 +439,65 @@ def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, m
     return fallos
 
 
+MOTIVO_ADAPTADO = "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
+_NORMALIZAR = [
+    (re.compile(r"[ \t]*#[^\n]*T-754[^\n]*"), ""),  # comentario de la adaptación
+    (re.compile(r"raiz_motor\(([^()]*)\)"), r"\1"),
+    (re.compile(r"\s*/\s*[\"']motor[\"']"), ""),
+    (re.compile(r"(?<![\w.-])motor/"), ""),
+    (re.compile(r"\.parents\[\d+\]"), ".parents[]"),
+    (re.compile(r"\bparents=True,\s*"), ""),
+    (re.compile(r"\(parents=True\)"), "()"),
+]
+_LINEA_FUERA = re.compile(r"^\s*(from herramientas\.rutas_logicas import raiz_motor\b.*|\W*(VERSIÓN|Versión|VERSION|FECHA|Fecha)\b.*|.*D-295.*)$")
+
+
+def normalizar_adaptacion(texto: str) -> list[str]:
+    """Texto sin lo que una adaptación D-295 puede cambiar: `raiz_motor(x)`, `motor/`, `/ "motor"`, la profundidad de
+    `parents[n]`, `mkdir(parents=True)`, la cabecera (VERSIÓN, FECHA, la línea D-295) y los comentarios T-754. Las líneas
+    consecutivas iguales cuentan una vez (una ruta añadida a sys.path junto a la que había)."""
+    for patron, sust in _NORMALIZAR:
+        texto = patron.sub(sust, texto)
+    salida: list[str] = []
+    for linea in texto.split("\n"):
+        linea = linea.rstrip()
+        if _LINEA_FUERA.match(linea) or (salida and salida[-1] == linea):
+            continue
+        salida.append(linea)
+    return salida
+
+
+def es_adaptacion(reproducido: str, actual: str) -> bool:
+    """¿El fichero actual difiere de lo que reproduce la mudanza solo en una adaptación D-295 (ver `normalizar_adaptacion`)?"""
+    return normalizar_adaptacion(reproducido) == normalizar_adaptacion(actual)
+
+
+def comprobar_adaptados(raiz: Path = RAIZ, base: Path = BASE, mapa: dict | None = None) -> list[str]:
+    """Fallos de la lista `adaptados` de la base (T-754, gobernanza del Planificador 07-12): cada fichero listado difiere de lo que
+    reproduce la mudanza desde su versión base solo en `raiz_motor`/`motor/` y la cabecera, y lleva el CAMBIOS D-295. Sin `.git`
+    o sin el commit base (imagen de CI) solo comprueba la cabecera."""
+    mapa = mapa or cargar_mapa()
+    datos = json.loads(base.read_text(encoding="utf-8"))
+    adaptados = datos.get("adaptados", {})
+    orig = origenes(mapa, list(adaptados) + [e["origen"] for e in adaptados.values()])
+    con_git = (raiz / ".git").exists() and subprocess.call(["git", "cat-file", "-e", datos["commit_base"] + "^{commit}"], cwd=raiz,
+                                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
+    fallos = []
+    for ruta, info in sorted(adaptados.items()):
+        f = raiz / ruta
+        if not f.is_file():
+            fallos.append(f"{ruta}: adaptado y no existe")
+            continue
+        actual = f.read_text(encoding="utf-8")
+        if info.get("motivo") != MOTIVO_ADAPTADO or MOTIVO_ADAPTADO not in actual:
+            fallos.append(f"{ruta}: sin el CAMBIOS «{MOTIVO_ADAPTADO}»")
+        if con_git:
+            viejo = subprocess.check_output(["git", "show", f"{datos['commit_base']}:{info['origen']}"], cwd=raiz).decode("utf-8")
+            if not es_adaptacion(reproduce(viejo, info["origen"], ruta, mapa, orig), actual):
+                fallos.append(f"{ruta}: el diff no se reduce a raiz_motor/motor/ y la cabecera")
+    return fallos
+
+
 def comprobar_huellas(raiz: Path = RAIZ, base: Path = BASE) -> list[str]:
     """Fase 1 de D-293: NADA de lo que entra en las huellas M04/M05/motor2/N08 cambia (contenido y ruta) respecto a la base."""
     import hashlib
@@ -471,12 +532,13 @@ def cmd_base(args) -> int:
     orig = origenes(mapa, ficheros_versionados())
     ficheros: dict[str, dict] = {}
     no_mec = set()
+    adaptados: dict[str, dict] = {}
     for linea in _git("diff", "--name-status", "-M", commit, "HEAD").split("\n"):
         c = linea.split("\t")
         if len(c) < 2 or c[0] in ("A", "D") or c[0] == "R100":
             continue
         viejo, nuevo = (c[1], c[1]) if c[0] == "M" else (c[1], c[2])
-        if nuevo.startswith(("herramientas/mudanza", "tests/test_mudanza", "docs/registro/")):
+        if nuevo.startswith(("herramientas/mudanza", "motor/herramientas/mudanza", "tests/test_mudanza", "docs/registro/")):
             continue
         if _coincide(nuevo, mapa.get("generados", [])):
             continue  # salida regenerada por jobs/robots: no se fija por sha256 ni entra en la lista
@@ -486,8 +548,11 @@ def cmd_base(args) -> int:
         except (subprocess.CalledProcessError, UnicodeDecodeError, OSError):
             no_mec.add(nuevo)
             continue
-        if reproduce(texto, viejo, nuevo, mapa, orig) == actual:
+        reproducido = reproduce(texto, viejo, nuevo, mapa, orig)
+        if reproducido == actual:
             ficheros[nuevo] = {"origen": viejo, "sha256": hashlib.sha256((RAIZ / nuevo).read_bytes()).hexdigest()}
+        elif es_adaptacion(reproducido, actual) and MOTIVO_ADAPTADO in actual:
+            adaptados[nuevo] = {"origen": viejo, "motivo": MOTIVO_ADAPTADO}  # T-754: VERSIÓN por guion, sin legacy
         else:
             no_mec.add(nuevo)
     huellas = _ficheros_de_huella(commit, mapa["huellas"])
@@ -497,12 +562,13 @@ def cmd_base(args) -> int:
     if cambian:
         print("ERROR: la mudanza cambia ficheros de huella:", *cambian[:20], sep="\n  ")
         return 1
-    BASE.write_text(json.dumps({"commit_base": commit, "huellas": dict(sorted(huellas.items())), "ficheros": dict(sorted(ficheros.items()))},
+    BASE.write_text(json.dumps({"commit_base": commit, "huellas": dict(sorted(huellas.items())), "ficheros": dict(sorted(ficheros.items())),
+                                "adaptados": dict(sorted(adaptados.items()))},
                                indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     LISTA.write_text("\n".join(sorted(ficheros)) + "\n", encoding="utf-8")
     mapa["no_mecanicos"] = sorted(no_mec)
     MAPA.write_text(json.dumps(mapa, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    print(f"lista R015: {len(ficheros)} mecánicos, {len(no_mec)} no mecánicos (base {commit[:8]})")
+    print(f"lista R015: {len(ficheros)} mecánicos, {len(adaptados)} adaptados (D-295), {len(no_mec)} no mecánicos (base {commit[:8]})")
     return 0
 
 
@@ -580,7 +646,7 @@ def cmd_huellas(args) -> int:
 
 
 def cmd_verificar(_args) -> int:
-    malas = rutas_viejas() + comprobar_lista()
+    malas = rutas_viejas() + comprobar_lista() + comprobar_adaptados()
     for m in malas:
         print(m)
     return 1 if malas else 0
