@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la tolerancia D-17 del archivista (T-101)
-VERSIÓN: 1.2.0 · FECHA: 2026-11-08 · ESTADO: candidato
+VERSIÓN: 1.2.1 · FECHA: 2026-11-08 · ESTADO: candidato
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.2.0 (T-104): partida con todas sus secciones M06 en un mismo distrito = «contenida_distrito», fuera del
   tope (caso sintético y Valencia/Bétera con la composición versionada); caso negativo: partida entre dos distritos.
   1.1.0 (T-103): recodificada (1:1), contenida y partida; solo las partidas cuentan para el tope; cifras de
