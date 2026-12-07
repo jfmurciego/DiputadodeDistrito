@@ -7,6 +7,9 @@ import unittest
 from pathlib import Path
 
 from ddd_ensemble.gallery import _write_web_geojson, build_gallery
+import ddd_ensemble.gallery as _galeria
+# T-750 (fase 1): ddd_ensemble/gallery.py no se toca (motor, fase 2) y su _VENDOR apunta aún a web/visor/v2; los tests lo apuntan a web/visor/v2.
+_galeria._VENDOR = Path(__file__).resolve().parents[1] / "web" / "visor" / "v2" / "vendor" / "maplibre-gl" / "5.7.0"
 from herramientas.preparar_visor_ejecucion import add_ensemble
 
 

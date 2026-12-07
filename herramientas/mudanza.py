@@ -100,7 +100,7 @@ def _es_fichero_raiz(n: str, orig: dict) -> bool:
     return "." in n or n[:1].isupper()  # ddd-local.sh, requirements*.lock, Dockerfile…
 
 
-_RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
+_RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|rel|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
 
 
 def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:

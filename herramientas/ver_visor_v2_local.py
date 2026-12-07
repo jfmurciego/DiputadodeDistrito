@@ -53,7 +53,13 @@ def main(argv=None) -> int:
     url = f"http://localhost:{a.puerto}/visor/v2/"
     print(f"Abre {url} (elige una provincia, pulsa «Secciones» y acerca el mapa). Ctrl+C para parar.")
     webbrowser.open(url)
-    h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(RAIZ))
+    class Manejador(http.server.SimpleHTTPRequestHandler):
+        def translate_path(self, path):  # T-750: el visor vive en web/visor; la URL de siempre (/visor/v2/) se conserva
+            if path.startswith("/visor/"):
+                path = "/web" + path
+            return super().translate_path(path)
+
+    h = functools.partial(Manejador, directory=str(RAIZ))
     http.server.ThreadingHTTPServer(("127.0.0.1", a.puerto), h).serve_forever()
     return 0
 

@@ -44,9 +44,21 @@ class Mudanza(unittest.TestCase):
             "el visor muestra": "el visor muestra",  # prosa
             "web/visor/x": "web/visor/x",  # idempotente
             "docker build -f Dockerfile .": "docker build -f operacion/Dockerfile .",
+            'rel="dashboard/"': 'rel="dashboard/"',  # URL del sitio publicado (p40: se concatena a PAGE_URL)
+            '<a href="dashboard/">': '<a href="dashboard/">',
+            'fetch("/visor/x.json")': 'fetch("/visor/x.json")',  # URL absoluta del sitio
+            "https://x.invalid/visor/v4/": "https://x.invalid/visor/v4/",
+            "ruta marcada visor/v4/app.js  # mudanza:sitio": "ruta marcada visor/v4/app.js  # mudanza:sitio",
         }
         for entrada, esperado in casos.items():
             self.assertEqual(mudanza.reescribir(entrada, "x.py", mapa, orig)[0], esperado)
+
+    def test_el_sitio_publicado_conserva_sus_urls(self):
+        p40 = (RAIZ / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
+        self.assertIn('rel="dashboard/"', p40)
+        self.assertNotIn('rel="web/', p40)
+        self.assertIn("/tmp/site-candidate/dashboard/", p40)
+        self.assertNotIn("/tmp/site-candidate/web/", p40)
 
     def test_se_quedan_documentados(self):
         mapa = mudanza.cargar_mapa()
