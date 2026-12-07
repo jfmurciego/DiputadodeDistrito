@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: candidato
-CAMBIOS: 1.1.0 (T-605): regla del Callejero del Censo Electoral del INE (aviso legal: reutilización citando la fuente), acreditada en docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md. 1.0.0: fichero nuevo.
+CAMBIOS: 1.1.0 (T-605): regla del Callejero del Censo Electoral del INE (aviso legal: reutilización citando la fuente), acreditada en archivo/docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md. 1.0.0: fichero nuevo.
 MOTIVO: las 651 fuentes de orchestracion/fuentes_r2.json no llevaban licencia. Una licencia no se escribe de memoria:
   cada regla cita el fichero del repositorio donde consta y la frase que lo prueba; si esa frase ya no está en el fichero,
   la comprobación falla. Lo que ninguna regla acredita queda «sin acreditar» (y se cuenta aparte), nunca se rellena.
@@ -43,7 +43,7 @@ REGLAS = (
      "CC BY 4.0", TABLA, ("Cartografía digitalizada de secciones censales", "CC BY 4.0")),
     (r"^https://www\.ine\.es/prodyser/callejero/caj_esp/caj_esp_\d{6}\.zip$",
      "Reutilización citando la fuente: «Elaboración propia con datos extraídos del sitio web del INE: www.ine.es» (aviso legal del INE)",
-     "docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md",
+     "archivo/docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md",
      ("Elaboración propia con datos extraídos del sitio web del INE: www.ine.es", "Debe citarse la fuente de la información objeto de reutilización")),
     (r"^https://abertos\.xunta\.gal/",
      "Reutilización citando la fuente (datos abiertos de cada comunidad)", TABLA,

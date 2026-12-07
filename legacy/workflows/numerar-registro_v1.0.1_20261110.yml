@@ -63,11 +63,11 @@ jobs:
           for intento in 1 2 3 4 5; do
             git fetch origin main
             git reset --hard origin/main
-            python motor/herramientas/numerar_registro.py | tee .ddd-numeracion.txt
+            python herramientas/numerar_registro.py | tee .ddd-numeracion.txt
             if git diff --quiet && [[ -z "$(git ls-files --others --exclude-standard legacy/docs)" ]]; then
               echo "Sin entradas pendientes."; exit 0
             fi
-            python motor/herramientas/comprobar_guardian_main.py registro
+            python herramientas/comprobar_guardian_main.py registro
             git add documentacion/REGISTRO_DE_CAMBIOS.md legacy/docs
             git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de documentacion/registro"
             if git push origin HEAD:main; then exit 0; fi

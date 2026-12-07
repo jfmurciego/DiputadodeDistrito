@@ -2,18 +2,18 @@
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
 # VERSIÓN: 1.8.0 · FECHA: 2026-12-04 · ESTADO: candidato
 # CAMBIOS 1.8.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
-#   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). `conservar` copia en R2 (arc-p/m06/) lo que P20
 #   ya escribió en R2, sin leer Actions; «Cerrar P20» lee el M06 de R2; el par verifica en R2.
 # ANTERIOR (1.7.2): legacy/workflows/p00-cadena_v1.7.2_20261204.yml
 # ANTERIOR (1.7.1): legacy/workflows/p00-cadena_v1.7.1_20261204.yml
-# CAMBIOS 1.7.2: T-721: toda descarga de artefactos de este workflow pasa por `motor/herramientas/descargar_artefacto.py`
+# CAMBIOS 1.7.2: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
 #   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
-#   Revisión de #1335: en los bucles de selección de candidatos (`motor/herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
 #   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
 #   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.7.2: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
@@ -65,7 +65,7 @@
 #   («completo» por defecto = como la 1.1.0; «territorial» = `territorial_only` de la 00: sin P12, puerta 03, P30 ni
 #   puerta 04; «Cerrar P30» lo cierra el paso `cerrar_territorial`: ok sin obligatorios y con huella `alcance`). La `cadena_electoral` de la 00 es el
 #   alcance «completo»: P30 tras P20 en el mismo run, sin relanzar nada por la API. Paso «Funciones de la 00» tras el
-#   «Plan del territorio» (motor/herramientas/p00_funciones.py): FROM_START_CONTRACT_BLOCK y replanificación de un producto
+#   «Plan del territorio» (herramientas/p00_funciones.py): FROM_START_CONTRACT_BLOCK y replanificación de un producto
 #   geométrico no reutilizable (con «Reutilizar»: P20 desde la fuente acreditada); sin replanificar, `modo_p20` y
 #   `acreditar` salen iguales que en la 1.1.0. Job `par` (el par de la Legislatura, `registrar_par` de
 #   preparacion-legislatura-vigente.yml): tras P12, revalida los recibos, verifica los dos artefactos y materializa el
@@ -82,12 +82,12 @@
 #   plan (empezar P10 y plan) → P11 → puerta 01 → P12 → cerrar P10 + empezar P20 → acreditar (si el plan lo pide) → P20 →
 #   puerta 02 → cerrar P20 + empezar P30 → puerta 03 → P30 → puerta 04 → cerrar P30.
 #   Cada «empezar» consulta la parada sistémica y deja la marca `sin_resultado` en R2; cada «cerrar» escribe ok o
-#   apartado con su causa (motor/herramientas/campana_estado.py, PR 1 + PR 3) y la salida `sano`. Todo job con predecesor
+#   apartado con su causa (herramientas/campana_estado.py, PR 1 + PR 3) y la salida `sano`. Todo job con predecesor
 #   lleva `!cancelled()` y exige el éxito y `sano == 'true'` del anterior: un territorio apartado salta el resto sin
 #   poner la matriz en rojo ni tocar a los demás.
 #   Inicio (D-130, opción de la campaña en español): «Reutilizar progreso existente», «Generar desde fuente territorial
 #   acreditada» (por defecto) o «Ejecutar desde el principio»; motor2 y Canónico fijos; edición y años del plan de la
-#   legislatura vigente; contrato de motor/herramientas/resolver_ejecucion_completa.py (sin el «Planificar» de la 00).
+#   legislatura vigente; contrato de herramientas/resolver_ejecucion_completa.py (sin el «Planificar» de la 00).
 #   `artifact_namespace = campaign-<run>-1--01--<territorio>` en P20 y P30 (formato que acepta la puerta 02): la matriz
 #   comparte run_id y los nombres de artefacto chocarían.
 #   3b: P10 y P20 registran EN ENSAYO (persist_state true; `origin` local, captura a R2, re-aplicación en el cierre) y
@@ -151,7 +151,7 @@ jobs:
         run: &empezar |
           set -euo pipefail
           rc=0
-          python3 motor/herramientas/campana_estado.py empezar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
+          python3 herramientas/campana_estado.py empezar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
             --paso "$PASO" --intento "$INTENTO" || rc=$?
           case "$rc" in
             0) echo "sano=true" >> "$GITHUB_OUTPUT" ;;
@@ -174,7 +174,7 @@ jobs:
             "Ejecutar desde el principio") modo=from_start; reutilizar=false; modo_p20="Ejecutar desde el principio" ;;
             *) echo "::error::Inicio no reconocido: $INICIO"; exit 2 ;;
           esac
-          leg="$(python3 motor/herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORIO")"
+          leg="$(python3 herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORIO")"
           fila="$(jq -ce '.plans | if length == 1 then .[0] else error("se esperaba un territorio") end' <<<"$leg")"
           edicion="$(jq -r .project_edition <<<"$fila")"
           mkdir -p .ddd-cadena
@@ -212,7 +212,7 @@ jobs:
           set -euo pipefail
           # T-613: lo que decidía el «Planificar» de la 00 y la cadena no hacía; sin replanificar, modo_p20 y acreditar
           # salen iguales que los del paso anterior.
-          python3 motor/herramientas/p00_funciones.py plan --plan .ddd-cadena/plan.json --alcance "$ALCANCE" \
+          python3 herramientas/p00_funciones.py plan --plan .ddd-cadena/plan.json --alcance "$ALCANCE" \
             --reutilizar "$REUTILIZAR" --modo-p20 "$MODO_P20" --acreditar "$ACREDITAR" --root-dir . | tee -a "$GITHUB_OUTPUT"
   p11:
     name: P11 Territoriales
@@ -294,14 +294,14 @@ jobs:
         run: |
           set -euo pipefail
           # T-613: origin pasa al repositorio de ensayo con los registros de P11 y P12 (capturas 10-12) ya aplicados.
-          base="$(python3 motor/herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama main --antes 13)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - name: Revalidar receipts efectivos después de P11/P12
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORY" --output .ddd-pair-plan.json
+          python herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORY" --output .ddd-pair-plan.json
           jq -e '.plans|length==1' .ddd-pair-plan.json >/dev/null
           jq -e '.plans[0].territorial_action == "REUSE" or .plans[0].territorial_action == "REUSE_TEMPORAL_SUBSTITUTION"' .ddd-pair-plan.json >/dev/null || {
             echo "::error::La fuente territorial efectiva no quedó acreditada."; exit 60;
@@ -366,7 +366,7 @@ jobs:
             artifact="$(jq -r '.artifact_name' <<<"$candidate")"
             expected="$(jq -r '.artifact_sha256' <<<"$candidate" | sed 's/^sha256://')"
             erc=0
-            live="$(GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --ficha --run "$run_id" --nombre "$artifact" --identidad "$expected")" || erc=$?
+            live="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$run_id" --nombre "$artifact" --identidad "$expected")" || erc=$?
             if [[ "$erc" == 0 ]]; then
               ident="$(jq -r '.digest' <<<"$live" | sed 's/^sha256://')"
               [[ "$ident" == "$expected" ]] || { echo "::error::Identidad en R2 contradictoria para $kind"; exit 65; }
@@ -403,7 +403,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/registrar_par_fuentes_legislatura.py \
+          python herramientas/registrar_par_fuentes_legislatura.py \
             --root-dir . --territory "$TERRITORY" \
             --remote-verification .ddd-pair-verification.json \
             --persist --target-branch main --max-attempts 4 \
@@ -416,10 +416,10 @@ jobs:
             echo "::error::El par preparado no quedó en un commit verificable del ensayo."
             exit 66
           }
-          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          python herramientas/catalogo_preparacion.py --root-dir . validate
           echo "receipt_path=$receipt" >> "$GITHUB_OUTPUT"
           echo "pair_sha256=$pair_sha" >> "$GITHUB_OUTPUT"
-          python motor/herramientas/registrar_par_fuentes_legislatura.py \
+          python herramientas/registrar_par_fuentes_legislatura.py \
             --root-dir . --territory "$TERRITORY" \
             --remote-verification .ddd-pair-verification.json --verify-only >/dev/null
       - name: Capturar el registro (campaña)
@@ -434,7 +434,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          python3 motor/herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
             --base "$BASE" --rama main --orden 13 --nombre par --intento "$GITHUB_RUN_ATTEMPT"
 
   cerrar_p10:
@@ -500,7 +500,7 @@ jobs:
           set -euo pipefail
           args=()
           for j in $OBLIGATORIOS; do args+=(--obligatorio "$j"); done
-          out="$(python3 motor/herramientas/campana_estado.py cerrar-paso --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
+          out="$(python3 herramientas/campana_estado.py cerrar-paso --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$TERRITORIO" \
             --paso "$PASO" --intento "$INTENTO" --resultados "$RESULTADOS" --huellas "$HUELLAS" "${args[@]}")"
           echo "$out"
           echo "sano=$(jq -r .sano <<<"$out")" >> "$GITHUB_OUTPUT"
@@ -627,7 +627,7 @@ jobs:
           EDICION: ${{ needs.plan.outputs.edition }}
         run: |
           set -euo pipefail
-          python3 motor/herramientas/producto_r2.py conservar --run "$GITHUB_RUN_ID" \
+          python3 herramientas/producto_r2.py conservar --run "$GITHUB_RUN_ID" \
             --estado "$ESTADO" --auditoria "$AUDITORIA" --territorio "$TERRITORIO" --edicion "$EDICION" --commit "$GITHUB_SHA"
 
   cerrar_p20:
@@ -655,7 +655,7 @@ jobs:
           PRODUCTO: "${{ needs.puerta_02.outputs.artifact_name }}"
           RUN_PRODUCTO: "${{ github.run_id }}"
           PRODUCTO_DESTINO: ".ddd-optimization-state"
-        run: python3 motor/herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
+        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
       - id: optim
         name: Optimización efectiva para el manifiesto
         if: ${{ needs.puerta_02.result == 'success' }}

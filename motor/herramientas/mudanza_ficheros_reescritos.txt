@@ -66,7 +66,6 @@ documentacion/POLITICA_TOPOLOGIA_TERRITORIAL.md
 documentacion/PREINSCRIPCION_OSF.md
 documentacion/PUBLICACION_ZENODO.md
 documentacion/R015_COMPONENTES_NORMALIZADOS.tsv
-documentacion/REGISTRO_DE_CAMBIOS.md
 documentacion/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md
 documentacion/autorizaciones/2026-11-10_historico-autonomico-andalucia-baleares-aragon.md
 documentacion/autorizaciones/2026-11-14_historico-paso-a-49x6.md

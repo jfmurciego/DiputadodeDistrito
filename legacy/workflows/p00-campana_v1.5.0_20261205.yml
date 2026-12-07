@@ -4,18 +4,18 @@
 # ANTERIOR: legacy/workflows/p00-campana_v1.4.5_20261205.yml
 # CAMBIOS 1.5.0: T-599 PR 2b (D-125, D-152, diseño T-599 §5; orden del Planificador 05-12: ENSAYO, no publica). SIN entradas nuevas (el formulario aprobado, D-235, no cambia): con una general
 #   histórica en «Elección» y ids `nacNN_hAAAA_MM` en «Territorios» (p. ej. nac22_h2019_11, nac28_h2019_11), el plan pide los distritos de su época: aparta las provincias no declaradas en
-#   motor/configuracion/catalogo_preparacion_historico.yaml (con su causa; también en «Solo comprobar») y cada provincia lanzada baja sus fuentes (bajar_fuentes.sh de T-365, sha256 contra el
-#   contrato por elección), ejecuta `contrato_historico_epoca.py cadena` (M01-M06, M07/M08 y PUERTA), empaqueta el producto con su MANIFEST (motor/herramientas/historico_epoca_r2.py), lo sube a R2
+#   configuracion/catalogo_preparacion_historico.yaml (con su causa; también en «Solo comprobar») y cada provincia lanzada baja sus fuentes (bajar_fuentes.sh de T-365, sha256 contra el
+#   contrato por elección), ejecuta `contrato_historico_epoca.py cadena` (M01-M06, M07/M08 y PUERTA), empaqueta el producto con su MANIFEST (herramientas/historico_epoca_r2.py), lo sube a R2
 #   `productos/<nacNN_hAAAA_MM>/<run>/` y deja una fila de tiempo, desvío máximo y PUERTA en el resumen del job. No publica (nada en P40 ni en el visor), rechaza «Publicar = sí» y no hay
 #   cierre. Con códigos de siempre (nac22, congreso…), todo idéntico a 1.4.5: el paso A, sus condiciones y su guardado en R2 no cambian.
 # CAMBIOS 1.4.5: tarea B, tema 6 (orden D-286): los tres `upload-artifact` del paso A del histórico (`historico_prueba`, `historico`,
-#   `historico_2`) pasan a `motor/herramientas/producto_r2.py subir` (mismo nombre `ddd-historico-<clave>-<territorio>`, en
+#   `historico_2`) pasan a `herramientas/producto_r2.py subir` (mismo nombre `ddd-historico-<clave>-<territorio>`, en
 #   `ci-productos/territorial/<run>/`, con identidad sha256 del índice canónico; sin artefacto de Actions ni retención de 90 días).
 #   Con la salida vacía solo avisa (antes `if-no-files-found: warn`); el paso excluye `pull_request` (test de T-552). Ningún workflow de producción sube ya artefactos de Actions.
 # MOTIVO 1.4.5: el almacenamiento de GitHub está al límite (0,5 de 0,5 GB) y la nube no descarga artefactos (D-233, D-242).
 # ANTERIOR de la 1.4.4: legacy/workflows/p00-campana_v1.4.3_20261204.yml
 # CAMBIOS 1.4.4: T-721: toda descarga de artefactos de este workflow (las dos evidencias de «Resolver y acreditar
-#   candidato huérfano») pasa por `motor/herramientas/descargar_artefacto.py` con `--sin-respaldo` (son opcionales): cuota
+#   candidato huérfano») pasa por `herramientas/descargar_artefacto.py` con `--sin-respaldo` (son opcionales): cuota
 #   de Actions reintentada con esperas acotadas y tope de cuota acumulado por job. Sustituye a `gh run download`
 #   suelto. Nada más cambia.
 # MOTIVO 1.4.4: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
@@ -25,7 +25,7 @@
 #   bucket de R2 (usa el almacén local `dir:`). Fuera de la prueba de humo, idéntico.
 # MOTIVO 1.4.3: custodia de llaves (revisión de seguridad T-677).
 # ANTERIOR (1.4.2): legacy/workflows/p00-campana_v1.4.2_20261203.yml
-# CAMBIOS 1.4.2: T-717: la sonda de R2 de «Hechos de campaña» usa `motor/herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
+# CAMBIOS 1.4.2: T-717: la sonda de R2 de «Hechos de campaña» usa `herramientas/aws_r2.py` (timeouts de la CLI, tope duro y reintentos acotados) en lugar de `aws` a pelo; si se agota, `r2=fallo`. Sin otro cambio de comportamiento.
 # ANTERIOR (1.4.1): legacy/workflows/p00-campana_v1.4.1_20261203.yml
 # CAMBIOS 1.4.1: T-712: «Semáforo por territorio» pasa `--alcance` a la comprobación previa (completo con «Mapa y resultados»,
 #   territorial con «Solo el mapa»): una elección sin datos oficiales (registro electoral, PENDIENTES) da rojo
@@ -55,9 +55,9 @@
 #   `max_paralelo` del Gestor que se retira. El lote de prueba sigue siendo una sola fila. El resto, idéntico.
 # CAMBIOS 1.2.0: T-591a-1 (D-241, T-585 §E3): paridad histórica con el Gestor. La Elección admite «generales 2019-11»,
 #   «generales 2019-04», «generales 2016», «generales 2015» y «generales 2011». Con una de ellas no hay semáforo ni cadena:
-#   el job «Plan del histórico» hace el mismo plan en seco que el Gestor (motor/herramientas/gestor_campanas_2.py, tipo nacional,
+#   el job «Plan del histórico» hace el mismo plan en seco que el Gestor (herramientas/gestor_campanas_2.py, tipo nacional,
 #   mapa 407, sin publicar) y, con «Comprobar y lanzar» desde main, los jobs «Histórico prueba» y «Histórico» ejecutan el
-#   paso A por provincia (motor/herramientas/historico_campana.py) con el lote de prueba primero y el resto en dos tandas de 250,
+#   paso A por provincia (herramientas/historico_campana.py) con el lote de prueba primero y el resto en dos tandas de 250,
 #   como el Gestor (con GH_TOKEN, como el Gestor). «resultado» cuenta esos jobs. Con «legislatura vigente», todo idéntico a 1.1.0.
 # CAMBIOS 1.1.0: T-590 (D-235, T-585 §E3): formulario limpio con las cinco opciones aprobadas y nombre visible en castellano llano
 #   (Territorios, Elección, Cómo empezar, Qué hacer, Publicar al terminar). «2026-11 (ensayo)» sale de la Elección (solo queda
@@ -77,7 +77,7 @@
 #   2. cadena: matriz de territorios (verde y ámbar), 15 a la vez, fail-fast false → p00-cadena.yml con `contents: read`.
 #   3. cierre_main (ref main, app de registro) / cierre_rama (otra ref, GITHUB_TOKEN a p00-cierre/<run> + PR en borrador):
 #      informe en el issue → UN commit que re-aplica sobre main lo registrado en ensayo por los sanos → objeto «cierre»
-#      en R2 (motor/herramientas/campana_registro.py cerrar; 3b).
+#      en R2 (herramientas/campana_registro.py cerrar; 3b).
 #   4. publicar: P40 solo si se pidió, no es ensayo, no hay parada y el cierre hizo commit en main.
 #   5. resultado: en rojo si hay ≥1 apartado, parada o cierre pendiente (dispara la IA de cierre de P90, §7).
 # NO HACE: lanzar ejecuciones por la API, grupo de concurrencia de workflow (la segunda campaña se rechaza, no se
@@ -143,7 +143,7 @@ on:
     paths:
       - '.github/workflows/p00-campana.yml'
       - '.github/workflows/p00-cadena.yml'
-      - 'motor/herramientas/campana_estado.py'
+      - 'herramientas/campana_estado.py'
 
 permissions:
   contents: read
@@ -184,7 +184,7 @@ jobs:
               --jq '.workflow_runs[] | {id, status, event}' >> .ddd-p00/runs.jsonl
           done
           jq -s '{workflow_runs: .}' .ddd-p00/runs.jsonl > .ddd-p00/runs.json
-          python3 motor/herramientas/campana_estado.py concurrencia --runs .ddd-p00/runs.json --run-id "$GITHUB_RUN_ID"
+          python3 herramientas/campana_estado.py concurrencia --runs .ddd-p00/runs.json --run-id "$GITHUB_RUN_ID"
       - name: CI de main (T-638)
         if: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' }}
         shell: bash
@@ -192,7 +192,7 @@ jobs:
           set -euo pipefail
           mkdir -p .ddd-p00
           # rc 3 (CI_MAIN_ROJO / CI_MAIN_EN_CURSO) para la campaña; en curso espera hasta 900 s; sin lectura solo avisa (T-246).
-          python3 motor/herramientas/campana_estado.py ci-main --repo "$GITHUB_REPOSITORY" --tope 900 --intervalo 30 \
+          python3 herramientas/campana_estado.py ci-main --repo "$GITHUB_REPOSITORY" --tope 900 --intervalo 30 \
             --salida .ddd-p00/ci_main.json
       - name: Hechos de campaña (CI de esta versión, R2, gasto semanal)
         if: ${{ github.event_name != 'pull_request' }}
@@ -214,12 +214,12 @@ jobs:
           r2=desconocido
           if [[ -n "${R2_BUCKET:-}" && -n "${R2_ACCOUNT_ID:-}" ]]; then
             # T-717: por el envoltorio común (timeouts de la CLI, tope duro y reintentos acotados); si se agota, «fallo»
-            if python3 motor/herramientas/aws_r2.py s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
+            if python3 herramientas/aws_r2.py s3api list-objects-v2 --bucket "$R2_BUCKET" --max-items 1 >/dev/null 2>&1; then r2=ok; else r2=fallo; fi
           fi
           ci_main=()
           if [[ -s .ddd-p00/ci_main.json ]]; then ci_main=(--ci-main .ddd-p00/ci_main.json); fi
-          python3 motor/herramientas/campana_estado.py hechos --runs-p90 .ddd-p00/p90.json --sha "$GITHUB_SHA" --r2 "$r2" \
-            --metricas motor/orchestracion/metricas_proceso.json "${ci_main[@]}" > .ddd-p00/hechos.json
+          python3 herramientas/campana_estado.py hechos --runs-p90 .ddd-p00/p90.json --sha "$GITHUB_SHA" --r2 "$r2" \
+            --metricas orchestracion/metricas_proceso.json "${ci_main[@]}" > .ddd-p00/hechos.json
           cat .ddd-p00/hechos.json
       - name: Hechos sintéticos (prueba de humo)
         if: ${{ github.event_name == 'pull_request' }}
@@ -252,7 +252,7 @@ jobs:
                 --almacen "$almacen" --campana "$GITHUB_RUN_ID" --alcance "$ALCANCE")
           [[ "$PUBLICAR" == true ]] && args+=(--publicar)
           rc=0
-          python3 motor/herramientas/campana_estado.py comprobar "${args[@]}" > .ddd-p00/semaforo.json || rc=$?
+          python3 herramientas/campana_estado.py comprobar "${args[@]}" > .ddd-p00/semaforo.json || rc=$?
           cat .ddd-p00/semaforo.json
           [[ "$rc" == 0 || "$rc" == 3 ]] || exit "$rc"
           if [[ "$HUMO" == true ]]; then
@@ -337,12 +337,12 @@ jobs:
           t="$(printf '%s' "$TERRITORIOS" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
           [[ "$t" == congreso ]] && TERRITORIOS=todos
           # T-599: ids nacNN_hAAAA_MM = ensayo de los distritos de su época (una elección; sin publicar)
-          EPOCA=false; epoca="$(python3 motor/herramientas/historico_epoca_r2.py ids --territorios "$TERRITORIOS")"
+          EPOCA=false; epoca="$(python3 herramientas/historico_epoca_r2.py ids --territorios "$TERRITORIOS")"
           if [[ "$(jq -r .epoca <<<"$epoca")" == true ]]; then
             EPOCA=true; TERRITORIOS="$(jq -r .territorios <<<"$epoca")"; CLAVE_EPOCA="$(jq -r .clave <<<"$epoca")"
             [[ "$PUBLICAR" != 'sí' ]] || { echo "::error::Los distritos de su época son un ensayo: no se publican."; exit 22; }
           fi
-          python motor/herramientas/gestor_campanas_2.py plan --eleccion "histórico: $ELECCION" --tipo nacional \
+          python herramientas/gestor_campanas_2.py plan --eleccion "histórico: $ELECCION" --tipo nacional \
             --territorios "$TERRITORIOS" --inicio "reutilizar progreso" --publicar "$PUBLICAR" --ensemble ninguno \
             --mapa 407 --solo-plan true --sin-api --salida plan.json --resumen plan.md
           cat plan.md >> "$GITHUB_STEP_SUMMARY"
@@ -351,7 +351,7 @@ jobs:
             C="$(jq -r .historico.clave plan.json)"
             [[ "$C" == "$CLAVE_EPOCA" ]] || { echo "::error::La elección del botón ($C) no es la de los ids pedidos ($CLAVE_EPOCA)."; exit 22; }
             jq -c --arg c "$C" '[.historico.include[] | . + {clave: (.clave // $c), provincia: (.provincia // ""), epoca: "true"}]' plan.json > filas_plan.json
-            { echo "## Distritos de su época (ensayo)"; python3 motor/herramientas/historico_epoca_r2.py filtrar --clave "$C" --filas filas_plan.json \
+            { echo "## Distritos de su época (ensayo)"; python3 herramientas/historico_epoca_r2.py filtrar --clave "$C" --filas filas_plan.json \
                 --salida filas_ok.json --apartadas apartadas.json; } | tee -a "$GITHUB_STEP_SUMMARY"
             [[ "$(jq length filas_ok.json)" -gt 0 ]] || { echo "::error::Ninguna provincia pedida tiene mapa de su época lanzable."; exit 1; }
           fi
@@ -396,19 +396,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ELECCION="$(python3 motor/herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
+          ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
           bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
-          python motor/herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
+          python herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
             --fuentes fuentes_epoca --salida salida_epoca || rc=$?
           seg=$(( $(date +%s) - t0 ))
           if [[ "$rc" != 0 ]]; then  # sin PUERTA PASS no hay producto; la fila del ensayo queda en el resumen
             echo "| $ELECCION | $TERRITORIO | FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"
             echo "::error::$TERRITORIO $ELECCION: la cadena terminó con rc $rc tras $seg s."; exit "$rc"
           fi
-          python3 motor/herramientas/historico_epoca_r2.py desde-cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" --run "$GITHUB_RUN_ID" \
+          python3 herramientas/historico_epoca_r2.py desde-cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" --run "$GITHUB_RUN_ID" \
             --salida salida_epoca --destino producto_epoca --segundos "$seg"
-          python3 motor/herramientas/historico_epoca_r2.py resumen producto_epoca --md producto_epoca.md > /dev/null
+          python3 herramientas/historico_epoca_r2.py resumen producto_epoca --md producto_epoca.md > /dev/null
           cat producto_epoca.md >> "$GITHUB_STEP_SUMMARY"
       - name: Distritos de su época (ensayo) - subir el producto a R2
         if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
@@ -419,13 +419,13 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 motor/herramientas/historico_epoca_r2.py subir producto_epoca
+        run: python3 herramientas/historico_epoca_r2.py subir producto_epoca
       - name: Paso A del histórico (reagregación → M07/M08) con puerta
         if: ${{ env.EPOCA != 'true' }}
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - name: Guardar el producto del histórico en R2 (TB, tema 6)
         if: ${{ always() && github.event_name != 'pull_request' && env.EPOCA != 'true' }}  # T-552: sin llaves de R2 en la prueba de humo
@@ -438,7 +438,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
           PRODUCTO_RUTA: salida_historico
-        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   historico:
     name: Histórico ${{ matrix.clave }} ${{ matrix.territorio }}
@@ -468,19 +468,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ELECCION="$(python3 motor/herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
+          ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
           bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
-          python motor/herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
+          python herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
             --fuentes fuentes_epoca --salida salida_epoca || rc=$?
           seg=$(( $(date +%s) - t0 ))
           if [[ "$rc" != 0 ]]; then  # sin PUERTA PASS no hay producto; la fila del ensayo queda en el resumen
             echo "| $ELECCION | $TERRITORIO | FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"
             echo "::error::$TERRITORIO $ELECCION: la cadena terminó con rc $rc tras $seg s."; exit "$rc"
           fi
-          python3 motor/herramientas/historico_epoca_r2.py desde-cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" --run "$GITHUB_RUN_ID" \
+          python3 herramientas/historico_epoca_r2.py desde-cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" --run "$GITHUB_RUN_ID" \
             --salida salida_epoca --destino producto_epoca --segundos "$seg"
-          python3 motor/herramientas/historico_epoca_r2.py resumen producto_epoca --md producto_epoca.md > /dev/null
+          python3 herramientas/historico_epoca_r2.py resumen producto_epoca --md producto_epoca.md > /dev/null
           cat producto_epoca.md >> "$GITHUB_STEP_SUMMARY"
       - name: Distritos de su época (ensayo) - subir el producto a R2
         if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
@@ -491,13 +491,13 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 motor/herramientas/historico_epoca_r2.py subir producto_epoca
+        run: python3 herramientas/historico_epoca_r2.py subir producto_epoca
       - name: Paso A del histórico (reagregación → M07/M08) con puerta
         if: ${{ env.EPOCA != 'true' }}
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - name: Guardar el producto del histórico en R2 (TB, tema 6)
         if: ${{ always() && github.event_name != 'pull_request' && env.EPOCA != 'true' }}  # T-552: sin llaves de R2 en la prueba de humo
@@ -510,7 +510,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
           PRODUCTO_RUTA: salida_historico
-        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   historico_2:
     name: Histórico (2) ${{ matrix.clave }} ${{ matrix.territorio }}
@@ -540,19 +540,19 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          ELECCION="$(python3 motor/herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
+          ELECCION="$(python3 herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
           bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
-          python motor/herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
+          python herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
             --fuentes fuentes_epoca --salida salida_epoca || rc=$?
           seg=$(( $(date +%s) - t0 ))
           if [[ "$rc" != 0 ]]; then  # sin PUERTA PASS no hay producto; la fila del ensayo queda en el resumen
             echo "| $ELECCION | $TERRITORIO | FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"
             echo "::error::$TERRITORIO $ELECCION: la cadena terminó con rc $rc tras $seg s."; exit "$rc"
           fi
-          python3 motor/herramientas/historico_epoca_r2.py desde-cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" --run "$GITHUB_RUN_ID" \
+          python3 herramientas/historico_epoca_r2.py desde-cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" --run "$GITHUB_RUN_ID" \
             --salida salida_epoca --destino producto_epoca --segundos "$seg"
-          python3 motor/herramientas/historico_epoca_r2.py resumen producto_epoca --md producto_epoca.md > /dev/null
+          python3 herramientas/historico_epoca_r2.py resumen producto_epoca --md producto_epoca.md > /dev/null
           cat producto_epoca.md >> "$GITHUB_STEP_SUMMARY"
       - name: Distritos de su época (ensayo) - subir el producto a R2
         if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' }}  # T-552: sin llaves de R2 en la prueba de humo
@@ -563,13 +563,13 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
-        run: python3 motor/herramientas/historico_epoca_r2.py subir producto_epoca
+        run: python3 herramientas/historico_epoca_r2.py subir producto_epoca
       - name: Paso A del histórico (reagregación → M07/M08) con puerta
         if: ${{ env.EPOCA != 'true' }}
         shell: bash
         run: |
           set -euo pipefail
-          python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
+          python herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
             --eleccion "$CLAVE" --salida salida_historico
       - name: Guardar el producto del histórico en R2 (TB, tema 6)
         if: ${{ always() && github.event_name != 'pull_request' && env.EPOCA != 'true' }}  # T-552: sin llaves de R2 en la prueba de humo
@@ -582,7 +582,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: ddd-historico-${{ matrix.clave }}-${{ matrix.territorio }}
           PRODUCTO_RUTA: salida_historico
-        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   cadena:
     name: Cadena
@@ -642,7 +642,7 @@ jobs:
             echo "::error::RECUPERACION_UN_TERRITORIO: «Recuperar resultados ya calculados» es de un territorio por campaña ($MATRIZ)."; exit 2;
           }
           territorio="$(jq -r '.[0]' <<<"$MATRIZ")"
-          edicion="$(python3 motor/herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$territorio" \
+          edicion="$(python3 herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$territorio" \
             | jq -re '.plans | if length == 1 then .[0].project_edition else error("se esperaba un territorio") end')"
           { echo "territory_id=$territorio"; echo "edition=$edicion"; } | tee -a "$GITHUB_OUTPUT"
       - id: detect
@@ -837,7 +837,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-p00
-          python3 motor/herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
+          python3 herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
           cat .ddd-p00/informe.md >> "$GITHUB_STEP_SUMMARY"
           # Si la API del issue falla, el cierre sigue y termina en rojo al final (§6.2).
           if [[ -n "$ISSUE" ]] && jq -n --rawfile b .ddd-p00/informe.md '{body: $b}' \
@@ -859,7 +859,7 @@ jobs:
           set -euo pipefail
           # Re-aplica sobre el main vigente las capturas del registro en ensayo de los territorios sanos (campana_registro.py);
           # rutas ⊆ RUTAS_ROBOT + catalogo_preparacion.yaml (D-147); idempotente por campaña y huella; tope 2 reintentos.
-          python3 motor/herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
+          python3 herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
             --ref "$GITHUB_REF" --run-id "$GITHUB_RUN_ID" --source-sha "$GITHUB_SHA" > .ddd-p00/cierre.json
           cat .ddd-p00/cierre.json
           {
@@ -922,7 +922,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-p00
-          python3 motor/herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
+          python3 herramientas/campana_estado.py informe --almacen r2 --campana "$GITHUB_RUN_ID" > .ddd-p00/informe.md
           cat .ddd-p00/informe.md >> "$GITHUB_STEP_SUMMARY"
           # Si la API del issue falla, el cierre sigue y termina en rojo al final (§6.2).
           if [[ -n "$ISSUE" ]] && jq -n --rawfile b .ddd-p00/informe.md '{body: $b}' \
@@ -944,7 +944,7 @@ jobs:
           set -euo pipefail
           # Re-aplica sobre el main vigente las capturas del registro en ensayo de los territorios sanos (campana_registro.py);
           # rutas ⊆ RUTAS_ROBOT + catalogo_preparacion.yaml (D-147); idempotente por campaña y huella; tope 2 reintentos.
-          python3 motor/herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
+          python3 herramientas/campana_registro.py cerrar --almacen r2 --campana "$GITHUB_RUN_ID" --root-dir destino \
             --ref "$GITHUB_REF" --run-id "$GITHUB_RUN_ID" --source-sha "$GITHUB_SHA" > .ddd-p00/cierre.json
           cat .ddd-p00/cierre.json
           {
@@ -1046,5 +1046,5 @@ jobs:
           [[ "$PUBLICAR" != failure ]] || { echo "::error::La publicación falló."; exit 1; }
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]] \
             || echo "::error::El cierre no terminó en verde (main: $CIERRE_MAIN, rama: $CIERRE_RAMA)."
-          python3 motor/herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"
+          python3 herramientas/campana_estado.py resultado --almacen r2 --campana "$GITHUB_RUN_ID"
           [[ "$CIERRE_MAIN" == success || "$CIERRE_RAMA" == success ]]

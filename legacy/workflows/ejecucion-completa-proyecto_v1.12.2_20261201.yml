@@ -26,7 +26,7 @@
 # CAMBIOS 1.11.0: T-360 (paralelismo de la cadena): «Actualizar estado operativo único» y «Registrar manifiesto de ejecución
 #   completa» dejan los grupos únicos ddd-shared-operational-state/ddd-catalog-promotion: las cadenas ya no se esperan; el
 #   estado re-deriva desde el HEAD remoto con reintento (10, espera exponencial) y el manifiesto se registra con
-#   motor/herramientas/registrar_en_main.py (re-aplicación, catálogo de procedencia en el mismo commit, PUSH_RECHAZADO_TRAS_N).
+#   herramientas/registrar_en_main.py (re-aplicación, catálogo de procedencia en el mismo commit, PUSH_RECHAZADO_TRAS_N).
 #   El estado sube a 20 regeneraciones: en la r4, ya serializado, agotó las 10 en 4 de 100 runs (p. ej. 43792098960).
 # ANTERIOR (1.11.0): legacy/workflows/ejecucion-completa-proyecto_v1.10.0_20261116.yml
 # CAMBIOS 1.10.0: T-234 (relevo formal, D-82/D-84): `motor` por defecto = motor2 («Deslinde 1.0»: canónico + 10 cadenas ReCom +
@@ -34,11 +34,11 @@
 #   autónoma del canónico, RETIRADA) solo con elección expresa: «Planificar» avisa (::warning::) y motor2 con un algoritmo
 #   GerryChain falla cerrado (exit 20) antes de gastar runners. Sin renombrar nada en el código.
 # CAMBIOS 1.9.1: T-268, primer paso de «Planificar» rechaza los «Congreso 350 <provincia>» (congreso350_*): D-76,
-#   fuera del motor y del registro (motor/herramientas/guarda_territorio_350.py); el selector no cambia.
+#   fuera del motor y del registro (herramientas/guarda_territorio_350.py); el selector no cambia.
 # CAMBIOS 1.9.0: T-246, «Planificar» comprueba al principio que el paquete electoral del par (sin 03) sigue
 #   descargable (Actions vivo, mismo digest en otro run o copia durable); solo con evidencia de que falta o caducó
 #   falla con la causa y el workflow que lo regenera; lo no determinable avisa y decide la puerta 03
-#   (motor/herramientas/comprobar_paquete_electoral_remoto.py).
+#   (herramientas/comprobar_paquete_electoral_remoto.py).
 # CAMBIOS 1.8.0: T-215 (corte 5.0.0, paso 4), nombre visible v5 «P00 Campaña» (antes 00 Ejecución Completa del Proyecto); run-name con el prefijo nuevo; la comprobación de duplicados acepta el nuevo y el viejo.
 # CAMBIOS 1.7.0: T-216 (corte 5.0.0, paso 3): entrada `motor` (m05 por defecto | motor2) en el botón y en workflow_call;
 #   pasa a la 02 (P30 del motor 2 en lugar de M04+M05 como decisor, con huella `motor2` en el checkpoint M06 y
@@ -50,7 +50,7 @@
 # conserva un manifiesto único y permite publicar el producto territorial certificado aunque no exista producto electoral.
 # NO HACE: expone módulos internos, checkpoints ni nombres técnicos al usuario.
 # CAMBIOS 1.4.2: opción del territorio piloto «Congreso Huesca».
-# CAMBIOS 1.4.3: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
+# CAMBIOS 1.4.3: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 1.4.4: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.4.5: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.4.6: entrada lanzado_por_eleccion; la «Activación por Elección» lanza el 00 como
@@ -131,18 +131,18 @@ on:
       - '.github/workflows/p20-distritos.yml'
       - '.github/workflows/p30-resultados-electorales.yml'
       - '.github/workflows/p40-publicacion.yml'
-      - 'motor/herramientas/resolver_ejecucion_completa.py'
-      - 'motor/herramientas/consumir_par_fuentes_legislatura.py'
-      - 'motor/herramientas/registrar_par_fuentes_legislatura.py'
-      - 'motor/herramientas/compatibilidad_poblacion_seccionado.py'
-      - 'motor/herramientas/resolver_activos_durables.py'
-      - 'motor/herramientas/escribir_manifest_ejecucion_completa.py'
-      - 'motor/herramientas/validar_puerta_ejecucion.py'
-      - 'motor/herramientas/generar_estado_operativo.py'
+      - 'herramientas/resolver_ejecucion_completa.py'
+      - 'herramientas/consumir_par_fuentes_legislatura.py'
+      - 'herramientas/registrar_par_fuentes_legislatura.py'
+      - 'herramientas/compatibilidad_poblacion_seccionado.py'
+      - 'herramientas/resolver_activos_durables.py'
+      - 'herramientas/escribir_manifest_ejecucion_completa.py'
+      - 'herramientas/validar_puerta_ejecucion.py'
+      - 'herramientas/generar_estado_operativo.py'
       - '.github/workflows/_reutilizable-puerta-validacion.yml'
       - '.github/workflows/p70-archivo.yml'
-      - 'motor/herramientas/detectar_producto_electoral_huerfano.py'
-      - 'motor/herramientas/persistir_producto_electoral_operacional.py'
+      - 'herramientas/detectar_producto_electoral_huerfano.py'
+      - 'herramientas/persistir_producto_electoral_operacional.py'
   workflow_dispatch:
     inputs:
       territory_id:
@@ -478,7 +478,7 @@ jobs:
             *) echo "::error::Modo de ejecución no reconocido: $UI_MODE"; exit 2 ;;
           esac
           mkdir -p .ddd-full-run
-          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          python herramientas/catalogo_preparacion.py --root-dir . validate
           extra_plan_args=()
           if [[ "$mode" == "reuse" ]]; then
             extra_plan_args+=(--reuse-existing-optimization)
@@ -1444,7 +1444,7 @@ jobs:
         with:
           name: ddd-estado-operativo-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}
           path: |
-            motor/orchestracion/estado_operativo.json
+            orchestracion/estado_operativo.json
             datos/publicado/dashboard/status.json
             README.md
           if-no-files-found: error
@@ -1684,7 +1684,7 @@ jobs:
             test -n "$optimization_evidence" || { echo "::error::La generación completó correctamente pero no dejó evidencia de estrategia efectiva."; exit 51; }
             optimization_evidence_args=(--optimization-evidence "$optimization_evidence")
           fi
-          python motor/herramientas/escribir_manifest_ejecucion_completa.py             --territory-id "$TERRITORY_ID" --territory-name "$TERRITORY_NAME"             --edition "${{ needs.planificar.outputs.edition }}" --execution-mode "$MODE"             --optimization-algorithm "$OPTIMIZATION_ALGORITHM" "${optimization_evidence_args[@]}" --workflow-run-id "$GITHUB_RUN_ID" --source-sha "${{ needs.planificar.outputs.source_sha }}"             --publication-mode-requested "$PUBLICATION_MODE_REQUESTED" --publication-mode-effective "$PUBLICATION_MODE_EFFECTIVE"             --electoral-classification-result "$ELECTORAL_CLASSIFICATION_RESULT" --electoral-activation-status "$ELECTORAL_ACTIVATION_STATUS" --electoral-completion-status "$ELECTORAL_COMPLETION_STATUS" --electoral-skip-reason "$ELECTORAL_SKIP_REASON"             --publish-requested "$PUBLISH_REQUESTED"             --prepare-territorial-result "$PREP_T_RESULT" --generate-result "$GEN_RESULT"             --prepare-electoral-result "$PREP_E_RESULT" --incorporate-result "$INC_RESULT"             --publish-result "$PUB_RESULT"             --prepare-territorial-executed "$RUN_PREP_T" --generate-executed "$RUN_GEN"             --prepare-electoral-executed "$RUN_PREP_E" --incorporate-executed "$RUN_INC"             --territorial-source-run-id "$terr_source_run" --territorial-source-artifact "$terr_source_artifact"             --territorial-product-run-id "$terr_product_run" --territorial-product-artifact "$terr_product_artifact"             --electoral-source-run-id "$elec_source_run" --electoral-source-artifact "$elec_source_artifact"             --electoral-product-run-id "$elec_product_run" --electoral-product-artifact "$elec_product_artifact"             --territorial-source-digest "${{ needs.puerta_01.outputs.artifact_digest }}"             --territorial-product-digest "${{ needs.puerta_02.outputs.artifact_digest }}"             --electoral-source-digest "${{ needs.puerta_03.outputs.artifact_digest }}"             --electoral-product-digest "${{ needs.puerta_04.outputs.artifact_digest }}"             --territorial-source-validation "${{ needs.puerta_01.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --territorial-product-validation "${{ needs.puerta_02.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --electoral-source-validation "${{ needs.puerta_03.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --electoral-product-validation "${{ needs.puerta_04.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --territorial-source-phase-decision "${{ needs.puerta_01.outputs.phase_decision }}"             --territorial-product-phase-decision "${{ needs.puerta_02.outputs.phase_decision }}"             --electoral-source-phase-decision "${{ needs.puerta_03.outputs.phase_decision }}"             --electoral-product-phase-decision "${{ needs.puerta_04.outputs.phase_decision }}"             --electoral-recovery-status "$RECOVERY_STATUS"             --electoral-recovery-result "$RECOVERY_RESULT"             --electoral-recovery-reason "$RECOVERY_REASON"             --electoral-recovery-source-run-id "$RECOVERY_SOURCE_RUN_ID"             --electoral-recovery-artifact "$RECOVERY_ARTIFACT"             --electoral-recovery-digest "$RECOVERY_DIGEST"             --electoral-recovery-source-commit "$RECOVERY_SOURCE_COMMIT"             --electoral-recovery-origin-manifest "$RECOVERY_ORIGIN_MANIFEST"             --electoral-recovery-registration-status "$RECOVERY_REGISTRATION_STATUS"             --electoral-recovery-receipt-accredited "${RECOVERY_RECEIPT_ACCREDITED:-false}"             --electoral-recovery-catalog-accredited "${RECOVERY_CATALOG_ACCREDITED:-false}"             --chain-electoral-requested "$CHAIN_ELECTORAL_REQUESTED" --chain-origin-run-id "${CHAIN_ORIGIN_RUN_ID:-}"             --output .ddd-full-run/manifest.json
+          python herramientas/escribir_manifest_ejecucion_completa.py             --territory-id "$TERRITORY_ID" --territory-name "$TERRITORY_NAME"             --edition "${{ needs.planificar.outputs.edition }}" --execution-mode "$MODE"             --optimization-algorithm "$OPTIMIZATION_ALGORITHM" "${optimization_evidence_args[@]}" --workflow-run-id "$GITHUB_RUN_ID" --source-sha "${{ needs.planificar.outputs.source_sha }}"             --publication-mode-requested "$PUBLICATION_MODE_REQUESTED" --publication-mode-effective "$PUBLICATION_MODE_EFFECTIVE"             --electoral-classification-result "$ELECTORAL_CLASSIFICATION_RESULT" --electoral-activation-status "$ELECTORAL_ACTIVATION_STATUS" --electoral-completion-status "$ELECTORAL_COMPLETION_STATUS" --electoral-skip-reason "$ELECTORAL_SKIP_REASON"             --publish-requested "$PUBLISH_REQUESTED"             --prepare-territorial-result "$PREP_T_RESULT" --generate-result "$GEN_RESULT"             --prepare-electoral-result "$PREP_E_RESULT" --incorporate-result "$INC_RESULT"             --publish-result "$PUB_RESULT"             --prepare-territorial-executed "$RUN_PREP_T" --generate-executed "$RUN_GEN"             --prepare-electoral-executed "$RUN_PREP_E" --incorporate-executed "$RUN_INC"             --territorial-source-run-id "$terr_source_run" --territorial-source-artifact "$terr_source_artifact"             --territorial-product-run-id "$terr_product_run" --territorial-product-artifact "$terr_product_artifact"             --electoral-source-run-id "$elec_source_run" --electoral-source-artifact "$elec_source_artifact"             --electoral-product-run-id "$elec_product_run" --electoral-product-artifact "$elec_product_artifact"             --territorial-source-digest "${{ needs.puerta_01.outputs.artifact_digest }}"             --territorial-product-digest "${{ needs.puerta_02.outputs.artifact_digest }}"             --electoral-source-digest "${{ needs.puerta_03.outputs.artifact_digest }}"             --electoral-product-digest "${{ needs.puerta_04.outputs.artifact_digest }}"             --territorial-source-validation "${{ needs.puerta_01.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --territorial-product-validation "${{ needs.puerta_02.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --electoral-source-validation "${{ needs.puerta_03.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --electoral-product-validation "${{ needs.puerta_04.result == 'success' && 'VALIDADO' || 'BLOQUEADO' }}"             --territorial-source-phase-decision "${{ needs.puerta_01.outputs.phase_decision }}"             --territorial-product-phase-decision "${{ needs.puerta_02.outputs.phase_decision }}"             --electoral-source-phase-decision "${{ needs.puerta_03.outputs.phase_decision }}"             --electoral-product-phase-decision "${{ needs.puerta_04.outputs.phase_decision }}"             --electoral-recovery-status "$RECOVERY_STATUS"             --electoral-recovery-result "$RECOVERY_RESULT"             --electoral-recovery-reason "$RECOVERY_REASON"             --electoral-recovery-source-run-id "$RECOVERY_SOURCE_RUN_ID"             --electoral-recovery-artifact "$RECOVERY_ARTIFACT"             --electoral-recovery-digest "$RECOVERY_DIGEST"             --electoral-recovery-source-commit "$RECOVERY_SOURCE_COMMIT"             --electoral-recovery-origin-manifest "$RECOVERY_ORIGIN_MANIFEST"             --electoral-recovery-registration-status "$RECOVERY_REGISTRATION_STATUS"             --electoral-recovery-receipt-accredited "${RECOVERY_RECEIPT_ACCREDITED:-false}"             --electoral-recovery-catalog-accredited "${RECOVERY_CATALOG_ACCREDITED:-false}"             --chain-electoral-requested "$CHAIN_ELECTORAL_REQUESTED" --chain-origin-run-id "${CHAIN_ORIGIN_RUN_ID:-}"             --output .ddd-full-run/manifest.json
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: ddd-full-run-manifest-${{ github.run_id }}${{ needs.planificar.outputs.artifact_suffix }}
@@ -1696,7 +1696,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          target="motor/territorios/$TERRITORY_ID/evidencia/ejecuciones_completas/$GITHUB_RUN_ID.json"
+          target="territorios/$TERRITORY_ID/evidencia/ejecuciones_completas/$GITHUB_RUN_ID.json"
           mkdir -p "$(dirname "$target")"
           cp .ddd-full-run/manifest.json "$target"
           python -m pip install --disable-pip-version-check --quiet PyYAML==6.0.2

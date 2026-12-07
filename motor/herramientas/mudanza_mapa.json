@@ -1715,7 +1715,6 @@
     "motor/orchestracion/metricas_proceso.json"
   ],
   "no_reescribir_excepto": [
-    "legacy/workflows/**",
     "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv",
     "docs/ESTUDIOS/*.py",
     "docs/AUDITORIAS/*.py",
