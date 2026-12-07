@@ -3,7 +3,7 @@
 # ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.2_20261207.py
 """T-599 PR2d: `29005.csv` (padrón municipal del INE) en `orchestracion/fuentes_r2.json`, en `subir_fuentes_r2.py` 1.2.0 y su guion del Mac.
 
-Los valores esperados (url, sha256, bytes, clave, tag) son literales del encargo y de docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, no los del código bajo prueba.
+Los valores esperados (url, sha256, bytes, clave, tag) son literales del encargo y de archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, no los del código bajo prueba.
 """
 import io
 import json
@@ -29,7 +29,7 @@ CLAVE = "arc-e/fuentes/ine/29005_82ec11d6a428.csv"
 SHA_T364 = "8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635"
 BYTES_T364 = 27348525
 TAG = "fuente-ine-padron-29005"
-DIR = ROOT / "docs" / "ESTUDIOS" / "T599_ESPEJO_PADRON_29005"
+DIR = ROOT / "archivo/docs/ESTUDIOS/T599_ESPEJO_PADRON_29005"
 SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
 FUENTES = json.loads((ROOT / "orchestracion" / "fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
 
@@ -268,8 +268,8 @@ class LectorYControlDeIdentidad(unittest.TestCase):
         with tempfile.TemporaryDirectory() as out:
             r = subprocess.run([sys.executable, "-I", str(ROOT / "herramientas" / "poblacion_seccion_historica.py"),
                                 "--atlas", str(d / "30832.csv"), "--censo", str(d / "indicadores_seccion_censal_csv.zip"), "--oficial", str(d / "29005.csv"),
-                                "--seccionados", str(d), "--sumas", str(ROOT / "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
-                                str(ROOT / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", out],
+                                "--seccionados", str(d), "--sumas", str(ROOT / "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
+                                str(ROOT / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", out],
                                capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stderr[-800:])
             real = {e: sha((Path(out) / f"poblacion_seccion_{e}.csv").read_bytes()) for e in self.TABLAS}

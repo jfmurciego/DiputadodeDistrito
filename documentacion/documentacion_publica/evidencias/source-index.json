@@ -65,62 +65,62 @@
       "bytes": 60089
     },
     {
-      "path": "docs/ARQUITECTURA_DEL_PROCEDIMIENTO.md",
+      "path": "documentacion/ARQUITECTURA_DEL_PROCEDIMIENTO.md",
       "sha256": "d2bbec1a517cd89ed48540db2274420d76e70b734c22a5fc8dd3498686fb8eab",
       "bytes": 6259
     },
     {
-      "path": "docs/INVENTARIO_OPERATIVO.md",
+      "path": "documentacion/INVENTARIO_OPERATIVO.md",
       "sha256": "3340b3f9fba19290c88ad8c61c81820d27c56dd91ca6467d8fecaefa6d0c0ec0",
       "bytes": 4130
     },
     {
-      "path": "docs/MODULOS/M01_BASE_TERRITORIAL.md",
+      "path": "documentacion/MODULOS/M01_BASE_TERRITORIAL.md",
       "sha256": "c82163ed12c77f6e0bf9291e44f4e57d2a0d7d3cbbe420f56876496ffada32bd",
       "bytes": 2122
     },
     {
-      "path": "docs/MODULOS/M02_ADYACENCIAS.md",
+      "path": "documentacion/MODULOS/M02_ADYACENCIAS.md",
       "sha256": "9602fefe965bc43e7276e8eb2bd17615296df33356b1306fe697a27584ea8bcf",
       "bytes": 1583
     },
     {
-      "path": "docs/MODULOS/M03_GRAFO_TERRITORIAL.md",
+      "path": "documentacion/MODULOS/M03_GRAFO_TERRITORIAL.md",
       "sha256": "876d631b69768344409f1bc9aaa5c3226aeb40692ca0179e5d3ec6dfe47baca5",
       "bytes": 1144
     },
     {
-      "path": "docs/MODULOS/M04_SOLUCION_INICIAL.md",
+      "path": "documentacion/MODULOS/M04_SOLUCION_INICIAL.md",
       "sha256": "980a716423c8824f5511787455131b0621e2a8e6ca0cff049ec54d18af9bbc08",
       "bytes": 4508
     },
     {
-      "path": "docs/MODULOS/M05_OPTIMIZACION.md",
+      "path": "documentacion/MODULOS/M05_OPTIMIZACION.md",
       "sha256": "da4de256b66be1353418353d827b831ab6086c828c1a4afab08ccb0ac90d12cf",
       "bytes": 8918
     },
     {
-      "path": "docs/MODULOS/M05_REPARACION_POBLACIONAL_GENERICA.md",
+      "path": "documentacion/MODULOS/M05_REPARACION_POBLACIONAL_GENERICA.md",
       "sha256": "e174214b9434ac56ff2736220eb4e1c878a81075443ae7209dcfcb454902d106",
       "bytes": 7380
     },
     {
-      "path": "docs/MODULOS/M06_CONSOLIDACION_TERRITORIAL.md",
+      "path": "documentacion/MODULOS/M06_CONSOLIDACION_TERRITORIAL.md",
       "sha256": "c5eafb3e5a6559c8456af99be0abe731ad99c8c800680aae246b2b312932f7a0",
       "bytes": 4040
     },
     {
-      "path": "docs/MODULOS/M07_AGREGACION_ELECTORAL.md",
+      "path": "documentacion/MODULOS/M07_AGREGACION_ELECTORAL.md",
       "sha256": "68581cb4ac9043e288628f553f26b41ed34fedc3a3748b0e07b2732fadf5bd88",
       "bytes": 2101
     },
     {
-      "path": "docs/MODULOS/M08_PRODUCTO_FINAL.md",
+      "path": "documentacion/MODULOS/M08_PRODUCTO_FINAL.md",
       "sha256": "645ae4ef7dee801e8e703761e798de401040a0ca0f5406929c84954c85eaf4e6",
       "bytes": 986
     },
     {
-      "path": "docs/MODULOS/README.md",
+      "path": "documentacion/MODULOS/README.md",
       "sha256": "87590f1f51ae3eaa98d58cf0b41e18ac4a8b626ebf93ff9e416fa5f22d6031a5",
       "bytes": 2452
     },

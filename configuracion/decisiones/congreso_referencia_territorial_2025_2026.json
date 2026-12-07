@@ -72,7 +72,7 @@
   "generation_authorized_by_this_decision": false,
   "source_promotion_authorized_by_this_decision": false,
   "prior_products_and_lineage": "PRESERVED",
-  "approval_basis": "D-65 y D-80 (decisiones del propietario); D-231 (año de población: el de las cifras oficiales del reparto, RD 1117/2025, referencia 1-1-2025) y D-236 (A: seccionado 2025; C: 2025 fijado por esta decisión registrada y no por la evidencia temporal; D: los votos de 2026 sin sección de 2025 cuentan como pérdida acotada en la conciliación), en docs/PLAN.md 1.0.88 (PR #1112). Orden T-586 del Planificador. No autoriza ejecuciones ni publicación.",
+  "approval_basis": "D-65 y D-80 (decisiones del propietario); D-231 (año de población: el de las cifras oficiales del reparto, RD 1117/2025, referencia 1-1-2025) y D-236 (A: seccionado 2025; C: 2025 fijado por esta decisión registrada y no por la evidencia temporal; D: los votos de 2026 sin sección de 2025 cuentan como pérdida acotada en la conciliación), en documentacion/PLAN.md 1.0.88 (PR #1112). Orden T-586 del Planificador. No autoriza ejecuciones ni publicación.",
   "review_requirements": [
     "Verificar la fuente oficial INE 2025/2025 de cada territorio con recibo auténtico de una 01",
     "Preparar la correspondencia 2026→2025 con el ZIP real de Interior",

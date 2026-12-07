@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.4 · FECHA: 2026-12-07 · ESTADO
 CAMBIOS 2.0.4 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 2.0.3: T-598b: P10 1.1.0 se deshace con `tests._t598b` antes que T-612 (los pasos de R2 vuelven a ser los de Actions).
 CAMBIOS 2.0.2: T-712: tercera diferencia permitida de P12: el paso «Identificar adaptador» ya no manda a /dev/null la salida de sus resolvers y escribe su causa (`neutralizar_p12` la deshace).
-CAMBIOS 2.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
+CAMBIOS 2.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t375_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el test
 FALLA (no se salta). P10 lleva los jobs de P11 (`p11_*`) y P12 (`p12_*`); la «vista» de cada tipo (`tests/generar_vistas_p10.py`) les devuelve la forma vieja y se compara
 job a job, salvo las diferencias declaradas. Controles negativos al final.

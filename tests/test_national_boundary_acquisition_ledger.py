@@ -7,7 +7,7 @@ from ddd_core.national_campaign_planner import select_ready_tasks
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CAMPAIGN = ROOT / "docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"
+CAMPAIGN = ROOT / "archivo/docs/ESTUDIOS/CAMPANA_NACIONAL_20261013"
 
 
 def _read(name):

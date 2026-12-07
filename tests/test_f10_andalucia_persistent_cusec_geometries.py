@@ -12,7 +12,7 @@ import unittest
 from shapely.geometry import shape
 from shapely.ops import unary_union
 
-BASE=Path(__file__).resolve().parents[1]/"docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+BASE=Path(__file__).resolve().parents[1]/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 MUNICIPALITIES=("11006","11012","11015","11028","14021","14038","18021",
                 "18145","21035","23018","23063","29067","29070","41038",
                 "41047","41081","41091")

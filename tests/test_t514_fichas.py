@@ -6,7 +6,7 @@ CAMBIOS 1.0.0: fichero nuevo.
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: criterio de T-514 (informe T-509, apartado 4): un test falla si una tarea abierta no tiene ficha con criterio y la
   CI falla si el tablero versionado difiere del generado. El plan aún lista tareas abiertas sin ficha (el recorte del plan
-  es del Planificador): `docs/tareas/SIN_FICHA.txt` las congela y solo puede encoger.
+  es del Planificador): `archivo/docs/tareas/SIN_FICHA.txt` las congela y solo puede encoger.
 """
 from __future__ import annotations
 
@@ -21,7 +21,7 @@ from herramientas import generar_tablero as gt
 
 RAIZ = Path(__file__).resolve().parents[1]
 PLAN = RAIZ / "docs" / ("PL" + "AN.md")  # solo se lee
-BASE = RAIZ / "docs" / "tareas" / "SIN_FICHA.txt"
+BASE = RAIZ / "archivo/docs/tareas" / "SIN_FICHA.txt"
 ABIERTA = re.compile(r"^(PENDIENTE|EN_CURSO|EN CURSO|RETENIDA|REVISIÓN)\b")
 
 FICHA_OK = """# T-900 · Prueba
@@ -93,10 +93,10 @@ class FichasDelRepositorio(unittest.TestCase):
             m = re.match(r"^\| (T-\d+[A-Za-z]?) \| .* \| ([^|]*) \|\s*$", linea)
             if m and ABIERTA.match(m.group(2).strip()):
                 abiertas.add(m.group(1))
-        con_ficha = {p.stem for p in (RAIZ / "docs" / "tareas").glob("T-*.md")}
+        con_ficha = {p.stem for p in (RAIZ / "archivo/docs/tareas").glob("T-*.md")}
         congeladas = {x.strip() for x in BASE.read_text(encoding="utf-8").splitlines() if x.strip() and not x.startswith("#")}
         nuevas = sorted(abiertas - con_ficha - congeladas)
-        self.assertEqual(nuevas, [], "tarea abierta en el plan sin ficha con criterio: crea docs/tareas/T-xxx.md; no amplíes SIN_FICHA.txt")
+        self.assertEqual(nuevas, [], "tarea abierta en el plan sin ficha con criterio: crea archivo/docs/tareas/T-xxx.md; no amplíes SIN_FICHA.txt")
         repetidas = sorted(congeladas & con_ficha)
         self.assertEqual(repetidas, [], "ya tienen ficha: quítalas de SIN_FICHA.txt (la lista solo encoge)")
 

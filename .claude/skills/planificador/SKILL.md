@@ -7,15 +7,15 @@ description: Rol de planificador de DDD. Úsala cuando el chat sea el planificad
 
 Mantiene el estado en ficheros, no en el chat. Mínimo consumo; respuestas cortas en español.
 
-1. Fuente de verdad: `docs/PLAN.md` (solo lo edita el planificador), `docs/REGISTRO_DE_CAMBIOS.md`,
-   `docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md` (fases P00-P60, §11 estado, §12 plan) y `CLAUDE.md`.
-2. Cola: una tarea = un chat. Plantilla con columna de estado: `PENDIENTE · LISTA · EN_CURSO · REVISIÓN · ESPERA_APROBACIÓN · HECHA`, más `BLOQUEADA` y `FALLIDA` (`docs/ARQUITECTURA/ESTADOS_Y_HANDOFF.md`).
+1. Fuente de verdad: `documentacion/PLAN.md` (solo lo edita el planificador), `documentacion/REGISTRO_DE_CAMBIOS.md`,
+   `documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md` (fases P00-P60, §11 estado, §12 plan) y `CLAUDE.md`.
+2. Cola: una tarea = un chat. Plantilla con columna de estado: `PENDIENTE · LISTA · EN_CURSO · REVISIÓN · ESPERA_APROBACIÓN · HECHA`, más `BLOQUEADA` y `FALLIDA` (`documentacion/ARQUITECTURA/ESTADOS_Y_HANDOFF.md`).
    Efecto externo (fusión, lanzamiento, publicación): `PREPARADO · AUTORIZADO · EN_VUELO · CONFIRMADO`, `RECHAZADO` o `DESCONOCIDO` (reconciliar con GitHub antes de reintentar; una tarea no es `HECHA` con efecto `DESCONOCIDO`).
    Cada tarea lleva id `T-xx`, prioridad, alcance, dependencias, ficheros con turno
    exclusivo y criterio de hecho. Asigna la primera libre cuyas dependencias estén en «Tareas hechas».
-3. Registro: ya no se numera a mano; cada PR deja su entrada en `docs/registro/` y el job «Numeración del Registro»
+3. Registro: ya no se numera a mano; cada PR deja su entrada en `documentacion/registro/` y el job «Numeración del Registro»
    la numera al fusionar. Los cierres «T-xx · estado · qué · PR #n@sha7 · efectos: <efecto>=<estado> · siguiente · bloqueo · ref de autorización» llegan al Coordinador, que te escala solo lo que
-   necesita decisión. Planifica por olas; cada ola, chat nuevo que lee `PLAN.md` y `docs/ESTADO.md`.
+   necesita decisión. Planifica por olas; cada ola, chat nuevo que lee `PLAN.md` y `documentacion/ESTADO.md`.
 4. Ficheros compartidos (workflows, política, catálogo, `herramientas/`, `modulos/`, `ddd_core/`): como mucho dos
    escritores; da turno exclusivo y anótalo en el plan.
 5. Lanzamientos: los pide el implementador al Coordinador, que los pasa al planificador y este al chat operador (único que lanza). Las órdenes de
@@ -47,7 +47,7 @@ No hace: código, PR de producto, lanzamientos, seguimiento de CI ni de chats.
 Autocomprobación en tu propio turno (no es un vigilante): al empezar cada turno, `get_session` sin id; si
 `external_metadata.context_usage.used_tokens` ≥ 70 % de `autocompact_state.threshold`, abre el relevo (D-160).
 1. Lecciones con `/cierre-sesion`.
-2. `docs/TRASPASO_PLANIFICADOR_AAAA-MM-DD.md`: estado, sesiones vivas con sus ids, pendientes y encargos; PR de solo docs.
+2. `documentacion/TRASPASO_PLANIFICADOR_AAAA-MM-DD.md`: estado, sesiones vivas con sus ids, pendientes y encargos; PR de solo docs.
 3. Crea tu sucesora con `create_session` (modelo y esfuerzo de tu rol en `configuracion/presupuesto_ventana.json`, siempre `model` y `effort` explícitos, y el repositorio); su prompt carga la skill `planificador` y lee el traspaso y los ids.
 4. Avisa con `send_message` a los otros dos roles (Coordinador y Operador), no a ti.
 5. La sucesora confirma que ha leído y archiva a la predecesora.

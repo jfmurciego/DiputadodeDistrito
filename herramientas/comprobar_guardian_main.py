@@ -6,7 +6,7 @@ VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
 CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de legacy/; el commit debe existir (si falta, se pide a origin con fetch --depth=1; si no aparece, falla) y la Versión actual ser mayor que la del predecesor; sin git, falla. Solo rige para el registro. El registro ya no se copia a legacy/ (herramientas/numerar_registro.py 1.1.0).
 CAMBIOS 1.2.0 (T-505): comprobación `coautores`: ningún commit de la PR (base..head), y por tanto ningún cuerpo de squash que GitHub
   prevea a partir de ellos, lleva líneas «Co-authored-by:» ni «Claude-Session:» (orden del propietario, 24-11). Solo en PR; `todo` no la incluye.
-CAMBIOS 1.1.0 (T-46): `registro` comprueba también las entradas por fichero de docs/registro/ (nombre, título con
+CAMBIOS 1.1.0 (T-46): `registro` comprueba también las entradas por fichero de documentacion/registro/ (nombre, título con
   la fecha del nombre, sin número ni cabecera, con cuerpo) y que el índice del registro solo apunte a entradas
   existentes, con números únicos y no mayores que la Versión de la cabecera.
 ANTERIOR: legacy/herramientas/comprobar_guardian_main_v1.2.0_20261126.py
@@ -15,11 +15,11 @@ ANTERIOR (1.1.0): legacy/herramientas/comprobar_guardian_main_v1.0.0_20261107.py
 QUÉ HACE: dos comprobaciones deterministas, sin modelo y solo con la biblioteca estándar:
   - marcas: ningún fichero versionado (git ls-files) contiene marcas de conflicto de Git
     (líneas que empiezan por «<<<<<<<», «|||||||» o «>>>>>>>», o «=======» dentro de un bloque abierto).
-  - registro: la cabecera de docs/REGISTRO_DE_CAMBIOS.md es consecutiva a su ANTERIOR: el predecesor existe,
+  - registro: la cabecera de documentacion/REGISTRO_DE_CAMBIOS.md es consecutiva a su ANTERIOR: el predecesor existe,
     su propia Versión es la que nombra el fichero y la Versión actual es la siguiente (último componente + 1);
-    y las entradas por fichero de docs/registro/ tienen el formato de herramientas/numerar_registro.py.
+    y las entradas por fichero de documentacion/registro/ tienen el formato de herramientas/numerar_registro.py.
 MOTIVO: marcas de conflicto en el registro rompieron main (hotfix #422); el plan de agentes (paso 1,
-  docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §12) pide estas dos comprobaciones en CI.
+  documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md §12) pide estas dos comprobaciones en CI.
 Uso: python herramientas/comprobar_guardian_main.py {marcas,registro,todo} [--raiz RUTA]
      python herramientas/comprobar_guardian_main.py coautores --base SHA --head SHA [--raiz RUTA]
 Salida: 0 si pasa; 1 con una línea «::error» por fallo.
@@ -33,7 +33,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRO = "docs/REGISTRO_DE_CAMBIOS.md"
+REGISTRO = "documentacion/REGISTRO_DE_CAMBIOS.md"
 
 _OPEN = re.compile(r"^<{7}(?: |$)")
 _BASE = re.compile(r"^\|{7}(?: |$)")
@@ -156,13 +156,13 @@ def comprobar_registro(raiz: Path) -> list[str]:
     if actual != siguiente(previa):
         errores.append(
             f"::error file={REGISTRO}::numeración no consecutiva: Versión {actual} tras {previa} "
-            f"(se esperaba {siguiente(previa)}); no edites el registro a mano: deja tu entrada en docs/registro/"
+            f"(se esperaba {siguiente(previa)}); no edites el registro a mano: deja tu entrada en documentacion/registro/"
         )
     return errores
 
 
 def comprobar_fragmentos(raiz: Path) -> list[str]:
-    """Entradas por fichero (T-46): formato de docs/registro/*.md e índice coherente."""
+    """Entradas por fichero (T-46): formato de documentacion/registro/*.md e índice coherente."""
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     import numerar_registro as nr  # noqa: E402
 
@@ -182,8 +182,8 @@ def comprobar_fragmentos(raiz: Path) -> list[str]:
         if version in vistos:
             errores.append(f"::error file={REGISTRO}::número {version} repetido en el índice")
         vistos.add(version)
-        if not (raiz / "docs" / rel).is_file():
-            errores.append(f"::error file={REGISTRO}::el índice apunta a docs/{rel}, que no existe")
+        if not (raiz / "documentacion" / rel).is_file():
+            errores.append(f"::error file={REGISTRO}::el índice apunta a documentacion/{rel}, que no existe")
         if actual and tuple(map(int, version.split("."))) > tuple(map(int, actual.split("."))):
             errores.append(f"::error file={REGISTRO}::el índice tiene {version}, mayor que la Versión {actual}")
     return errores

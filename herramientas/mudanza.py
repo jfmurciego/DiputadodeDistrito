@@ -96,6 +96,8 @@ def origenes(mapa: dict, ficheros: list[str]) -> dict[str, str]:
                     res[f] = d + f if d.endswith("/") else d
         else:
             res[o] = d
+            if "." in o:  # la misma ruta dentro de una regex (`docs/REGISTRO_DE_CAMBIOS\.md`)
+                res[o.replace(".", "\\.")] = d.replace(".", "\\.")
     return res
 
 
@@ -106,7 +108,7 @@ def _regex(orig: dict[str, str]) -> re.Pattern:
 
 
 def _es_fichero_raiz(n: str, orig: dict) -> bool:
-    return "." in n or n[:1].isupper()  # ddd-local.sh, requirements*.lock, Dockerfile…
+    return "." in n or n[:1].isupper() or n.startswith("docs/")  # ddd-local.sh, requirements*.lock, Dockerfile…; una ruta completa de docs/ no es prosa
 
 
 _RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|rel|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
@@ -197,6 +199,10 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_barra, res)
             res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_path, res)
     if rel.startswith(".github/workflows/") or rel.startswith("tests/fixtures/"):
+        for r in mapa.get("reemplazos_workflows", []):  # filtros de rutas con regex que la reescritura por prefijos no alcanza (docs/ ya no es una sola carpeta)
+            if r["buscar"] in res:
+                res = res.replace(r["buscar"], r["por"])
+                cuenta["reemplazo: " + r["buscar"][:30]] += 1
         # RUTAS_ROBOT de P90: la carpeta local `publicado/` (no la clave de R2) pasa a `datos/publicado/`
         res, k = re.subn(r"(\|)(?<!datos/)publicado/\.\+\\\.json", r"\1datos/publicado/.+\\.json", res)
         if k:
@@ -210,6 +216,23 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
         res, k2 = re.subn(r"docker build (?!-f)(--pull )?", lambda m: f"docker build -f {orig['Dockerfile']} " + (m.group(1) or ""), res)
         if k + k2:
             cuenta["Dockerfile (-f / file:)"] += k + k2
+    if rel.endswith(".py") and any(k.startswith("docs/") for k in orig):
+        docs_map = {k: v for k, v in orig.items() if k.startswith("docs/")}
+
+        def cadena_docs(m: re.Match) -> str:
+            """`ROOT / "docs" / "ESTUDIOS" / "T64_x" / "f.csv"` → `ROOT / "archivo/docs/ESTUDIOS/T64_x" / "f.csv"` (el prefijo más largo del mapa)."""
+            if _marcada(m):
+                return m.group(0)
+            partes = ["docs"] + re.findall(r"""["']([^"'/\n]+)["']""", m.group("cadena"))
+            for n in range(len(partes), 1, -1):
+                clave = "/".join(partes[:n])
+                if clave in docs_map:
+                    cuenta["docs (cadena de literales)"] += 1
+                    resto = "".join(f' / "{x}"' for x in partes[n:])
+                    return f'{m.group(1)}"{docs_map[clave]}"{resto}'
+            return m.group(0)
+
+        res = re.sub(r"""(?<![\"'])(?<![\"']\s)(/\s*)["']docs["'](?P<cadena>(?:\s*/\s*["'][^"'/\n]+["'])+)""", cadena_docs, res)
     if rel.endswith(".py"):
         for viejo, nuevo in mapa.get("modulos_python", {}).items():
             res, k = re.subn(r"(?m)^(\s*(?:from|import)\s+)" + re.escape(viejo) + r"(?=[\s.])", lambda m: m.group(1) + nuevo, res)

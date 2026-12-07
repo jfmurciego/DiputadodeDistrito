@@ -121,7 +121,7 @@ class F10PreparacionAisladaTests(unittest.TestCase):
 
     # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); 14 recibos históricos
     def test_fourteen_historical_receipts_remain_and_extremadura_f10_is_unpromoted(self):
-        prior = ROOT / 'docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json'
+        prior = ROOT / 'archivo/docs/AUDITORIAS/F04_F10_20261009/continuacion/evidencia-previa-reutilizada.json'
         rows = json.loads(prior.read_text())['rows']
         self.assertEqual(14, len(rows))
         for row in rows:
@@ -166,7 +166,7 @@ class F10PreparacionAisladaTests(unittest.TestCase):
         )
         receipt = json.loads((ROOT / receipt_rel).read_text(encoding='utf-8'))
         registry = json.loads(
-            (ROOT / 'docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json')
+            (ROOT / 'archivo/docs/AUDITORIAS/CIERRE_REAL_FUENTES_20261011/registro-autenticos.json')
             .read_text(encoding='utf-8')
         )
         row = next(item for item in registry['rows'] if item['territory_id'] == 'extremadura')

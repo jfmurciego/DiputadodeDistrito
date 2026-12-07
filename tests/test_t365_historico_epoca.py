@@ -703,7 +703,7 @@ class TablaT364b(unittest.TestCase):
                 self.assertTrue(self._anterior_valido(c["anterior"], e), c["anterior"])  # forma; la imagen de CI no trae legacy/
                 if (ROOT / ".git").exists() and (ROOT / "legacy").is_dir():  # existencia solo con árbol completo
                     self.assertTrue((ROOT / c["anterior"]).is_file())
-                self.assertIn(self.NUEVAS[e], (ROOT / "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/README.md").read_text(encoding="utf-8"))
+                self.assertIn(self.NUEVAS[e], (ROOT / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/README.md").read_text(encoding="utf-8"))
 
     def test_provincias_apartadas_son_bloqueada_sin_dato(self):
         for e, n in self.APARTADAS.items():
@@ -716,7 +716,7 @@ class TablaT364b(unittest.TestCase):
         self.assertEqual(sorted(k for k, p in c["provincias"].items() if p["estado"] == "BLOQUEADA_SIN_DATO"), ["36", "48"])
 
     def test_informe_t365b_coincide_con_los_contratos(self):
-        filas = list(csv.DictReader(open(ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/informe_t365b.csv", encoding="utf-8", newline="")))
+        filas = list(csv.DictReader(open(ROOT / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/informe_t365b.csv", encoding="utf-8", newline="")))
         for e in ELECCIONES:
             c = json.loads(che.ruta_contrato(e).read_text(encoding="utf-8"))
             ap = sorted(f["provincia"] for f in filas if f["elección"] == e and f["estado_contrato"] == "BLOQUEADA_SIN_DATO"
@@ -783,7 +783,7 @@ class EspejoTotalMunicipal(unittest.TestCase):
         idx = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["1mun00.csv"]
         self.assertEqual((idx["sha256"], idx["bytes"], idx["origen_url"], idx["clave"]), (f["sha256"], f["bytes"], f["url"], esp["clave"]))
         self.assertNotIn("respaldo", idx)  # D-202: sin Release
-        sh = (ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh").read_text(encoding="utf-8")
+        sh = (ROOT / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh").read_text(encoding="utf-8")
         self.assertNotIn("releases", sh)
         self.assertIn('herramientas/fuente_r2.py" bajar "$(tm "d[\'fuente\'][\'fichero\']")"', sh)
         self.assertIn("d['fuente']['sha256']", sh)
@@ -799,7 +799,7 @@ class EspejoTotalMunicipal(unittest.TestCase):
 
     def test_script_sintaxis(self):
         import subprocess
-        r = subprocess.run(["bash", "-n", str(ROOT / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")], capture_output=True)
+        r = subprocess.run(["bash", "-n", str(ROOT / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")], capture_output=True)
         self.assertEqual(r.returncode, 0, r.stderr)
 
 

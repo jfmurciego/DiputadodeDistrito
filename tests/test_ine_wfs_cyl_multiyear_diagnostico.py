@@ -13,7 +13,7 @@ from shapely.geometry import shape
 from shapely.ops import transform
 
 ROOT=Path(__file__).resolve().parents[1]
-FOLDER=ROOT/"docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+FOLDER=ROOT/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 CHANGES={
     "24089":({"2408904017","2408906020"},set()),
     "37023":({"3702301002"},set()),

@@ -37,7 +37,7 @@ import equivalencia_seccionados as eqs  # noqa: E402
 import reagregacion_autonomicas as ra  # noqa: E402
 import reagregacion_historico as rh  # noqa: E402
 
-PAQUETE = "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia"
+PAQUETE = "archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia"
 MESA = re.compile(r"^(?P<d>\d{2})-(?P<s>\d{3})-[A-Z0-9]+$")
 CERA_MUNICIPIO = "990"  # «Residentes ausentes-<provincia>»: voto CERA, sin sección censal
 

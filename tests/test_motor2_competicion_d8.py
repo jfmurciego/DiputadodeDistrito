@@ -397,7 +397,7 @@ class ClaveCompartida(unittest.TestCase):
         self.assertEqual(nat.clave(plan, "D8", huella="h"), lab.clave(plan_u, "D8", huella="h"))
 
     def test_leon(self):
-        d = ROOT / "docs/ESTUDIOS/T172_naturalidad/resultados/congreso_leon/congreso_leon_D8.csv"
+        d = ROOT / "archivo/docs/ESTUDIOS/T172_naturalidad/resultados/congreso_leon/congreso_leon_D8.csv"
         with open(d, encoding="utf-8") as fh:
             self.comparar("nac24", {r["seccion"]: r["distrito"] for r in csv.DictReader(fh)})
 

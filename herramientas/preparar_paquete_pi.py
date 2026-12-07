@@ -2,25 +2,26 @@
 """Paquete para el Registro de la Propiedad Intelectual de Deslinde: ZIP, copia identificativa en PDF y manifiesto.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 2.0.0
+VERSIÓN: 2.0.1
 NOMBRE DE VERSIÓN: Paquete PI de Deslinde · paquete independiente, PDF y manifiesto
-FECHA: 2026-11-23
+FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 2.0.0 (T-281, D-196) — la instantánea es el paquete independiente `paquetes/deslinde/**`, la definición
-  formal `docs/ARQUITECTURA/DESLINDE_1_0.md` y SOLO los estudios que esa definición cita (antes: `ddd_motor2/`, los
+CAMBIOS: 2.0.1 (T-750b2): los estudios que cita `DESLINDE_1_0.md` se buscan en `archivo/docs/ESTUDIOS/` y en `docs/ESTUDIOS/` (N08 y T64 siguen ahí hasta la fase 2).
+  2.0.0 (T-281, D-196) — la instantánea es el paquete independiente `paquetes/deslinde/**`, la definición
+  formal `documentacion/ARQUITECTURA/DESLINDE_1_0.md` y SOLO los estudios que esa definición cita (antes: `ddd_motor2/`, los
   módulos 05/06 y todo `docs/ESTUDIOS/`). Nuevos: COPIA_IDENTIFICATIVA.pdf (portada, descripción en lenguaje llano,
   índice con sha256 y código fuente impreso; `--extremos N` deja solo las N primeras y N últimas páginas de código),
-  NOTA_AUTORIA.pdf (desde `docs/registro_pi/NOTA_AUTORIA.md`) y MANIFIESTO.txt (sha256 del ZIP y de los PDF). El autor es
+  NOTA_AUTORIA.pdf (desde `documentacion/registro_pi/NOTA_AUTORIA.md`) y MANIFIESTO.txt (sha256 del ZIP y de los PDF). El autor es
   `--autor` (por defecto el marcador «[AUTOR]»: ningún dato personal se versiona). PDF sin dependencias (escritor
   propio, Courier, WinAnsi) y determinista. 1.0.1 — (T-257) entra paquetes/deslinde/**. 1.0.0 — fichero nuevo (T-281).
 MOTIVO: D-196: el repositorio sigue público y Deslinde se protege con licencia propietaria y registro de la propiedad
   intelectual; el registro pide una copia identificativa del programa y la declaración de la autoría humana.
-ANTERIOR: legacy/herramientas/preparar_paquete_pi_v1.0.1_20261123.py
+ANTERIOR: legacy/herramientas/preparar_paquete_pi_v2.0.0_20261207.py
 QUÉ HACE: lee SOLO del objeto git del commit (no del árbol de trabajo):
   - paquetes/deslinde/** (el programa) y el cierre de imports `ddd_core` si lo hubiera (AST, transitivo);
-  - docs/ARQUITECTURA/DESLINDE_1_0.md y los estudios que cita: rutas `docs/ESTUDIOS/...` y referencias `T-nnn`/`Tnnn`
+  - documentacion/ARQUITECTURA/DESLINDE_1_0.md y los estudios que cita: rutas `docs/ESTUDIOS/...` y referencias `T-nnn`/`Tnnn`
     que coinciden con una entrada `docs/ESTUDIOS/Tnnn_*` (carpeta o fichero);
-  - docs/registro_pi/DESCRIPCION.md y NOTA_AUTORIA.md (textos del PDF; no entran en el ZIP).
+  - documentacion/registro_pi/DESCRIPCION.md y NOTA_AUTORIA.md (textos del PDF; no entran en el ZIP).
   Excluye por ruta CLAUDE.md, .claude/, secretos y cachés; FALLA (código 2) ante tokens, claves privadas o correos.
   Escribe en la salida (por defecto documentacion/propiedad_intelectual/, ignorada por git salvo su README): paquete_deslinde.zip
   (orden por ruta, fecha 1980-01-01, 0644, sin compresión), COPIA_IDENTIFICATIVA.pdf, NOTA_AUTORIA.pdf, MANIFEST.json
@@ -49,11 +50,12 @@ ROOT = Path(__file__).resolve().parents[1]
 NOMBRE_ZIP = "paquete_deslinde.zip"
 NOMBRE_PDF = "COPIA_IDENTIFICATIVA.pdf"
 NOMBRE_NOTA = "NOTA_AUTORIA.pdf"
-DOC_DESLINDE = "docs/ARQUITECTURA/DESLINDE_1_0.md"
-DOC_DESCRIPCION = "docs/registro_pi/DESCRIPCION.md"
-DOC_NOTA = "docs/registro_pi/NOTA_AUTORIA.md"
+DOC_DESLINDE = "documentacion/ARQUITECTURA/DESLINDE_1_0.md"
+DOC_DESCRIPCION = "documentacion/registro_pi/DESCRIPCION.md"
+DOC_NOTA = "documentacion/registro_pi/NOTA_AUTORIA.md"
 PREFIJO_PAQUETE = "paquetes/deslinde/"
 PREFIJO_ESTUDIOS = "docs/ESTUDIOS/"
+PREFIJOS_ESTUDIOS = ("archivo/docs/ESTUDIOS/", "docs/ESTUDIOS/")  # T-750b2: los estudios pasan a `archivo/docs/ESTUDIOS/` (N08 y T64 siguen en `docs/ESTUDIOS/` hasta la fase 2)
 INIT_PAQUETE = "paquetes/deslinde/src/deslinde/__init__.py"
 PAQUETES_SEGUIDOS = ("ddd_core",)
 FECHA_ZIP = (1980, 1, 1, 0, 0, 0)
@@ -167,11 +169,19 @@ def _imports(arbol: Arbol, ruta: str) -> tuple[set[str], set[str]]:
 
 
 
+def _entrada_estudio(ruta: str) -> str | None:
+    """Entrada (carpeta o fichero) de `archivo/docs/ESTUDIOS/` o `docs/ESTUDIOS/` a la que pertenece `ruta`."""
+    for pref in PREFIJOS_ESTUDIOS:
+        if ruta.startswith(pref):
+            return ruta[len(pref):].split("/", 1)[0]
+    return None
+
+
 def estudios_citados(arbol: Arbol) -> dict[str, list[str]]:
     """{entrada de docs/ESTUDIOS/ (carpeta o fichero): referencias que la citan} según DESLINDE_1_0.md."""
     texto = arbol.leer(DOC_DESLINDE).decode("utf-8", "replace")
     numeros = sorted({int(n) for n in RE_REF_ESTUDIO.findall(texto)})
-    entradas = {r[len(PREFIJO_ESTUDIOS):].split("/", 1)[0] for r in arbol.blobs if r.startswith(PREFIJO_ESTUDIOS)}
+    entradas = {e for e in (_entrada_estudio(r) for r in arbol.blobs) if e}
     citados: dict[str, list[str]] = {}
     for e in sorted(entradas):
         m = re.match(r"T(\d+)(?:[_.]|$)", e)
@@ -185,10 +195,10 @@ def seleccionar(arbol: Arbol, excluir: list[str]) -> dict:
         if doc not in arbol.blobs:
             raise PaqueteError(f"falta {doc} en el commit")
     estudios = estudios_citados(arbol)
-    prefijos = tuple([PREFIJO_PAQUETE] + [f"{PREFIJO_ESTUDIOS}{e}" for e in estudios])
+    prefijos = tuple([PREFIJO_PAQUETE] + [f"{pref}{e}" for pref in PREFIJOS_ESTUDIOS for e in estudios])
     base = {r for r in arbol.blobs if r.startswith(prefijos)} | {DOC_DESLINDE}
     base = {r for r in base if r.startswith(PREFIJO_PAQUETE) or r == DOC_DESLINDE
-            or r[len(PREFIJO_ESTUDIOS):].split("/", 1)[0] in estudios}
+            or _entrada_estudio(r) in estudios}
     pendientes = sorted(r for r in base if r.endswith(".py") and r.startswith(PREFIJO_PAQUETE))
     vistos, externos = set(pendientes), set()
     while pendientes:

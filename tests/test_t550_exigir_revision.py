@@ -42,7 +42,7 @@ class ExigirRevision(unittest.TestCase):
                 self.assertTrue(er.decidir(f(ruta))["revision_obligatoria"])
 
     def test_una_pr_de_documentacion_no_la_exige(self):
-        r = er.decidir(f("docs/registro/x.md", "tests/test_otro.py", ".claude/skills/x/SKILL.md"))
+        r = er.decidir(f("documentacion/registro/x.md", "tests/test_otro.py", ".claude/skills/x/SKILL.md"))
         self.assertFalse(r["revision_obligatoria"])
         self.assertEqual(r["rutas"], [])
 

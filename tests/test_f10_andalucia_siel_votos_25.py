@@ -4,7 +4,7 @@ import csv,json
 from pathlib import Path
 import unittest
 
-BASE=Path(__file__).resolve().parents[1]/"docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+BASE=Path(__file__).resolve().parents[1]/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 
 def csv_rows(path):
     with (BASE/path).open("r",encoding="utf-8",newline="") as f:

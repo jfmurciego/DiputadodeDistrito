@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T-194 · criterio escrito y automatizado de «el motor nuevo puede relevar» (docs/ARQUITECTURA/ACEPTACION_MOTOR2.md).
+"""T-194 · criterio escrito y automatizado de «el motor nuevo puede relevar» (documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md).
 
 VERSIÓN: 1.3.0
 CAMBIOS 1.3.0 (T-562): HUELLAS_FIJAS (D8) regeneradas: el bloque «pulido» entra en la huella (en los tres, NO_APLICA
@@ -57,7 +57,7 @@ HUELLAS_FIJAS_A = {  # las de la función A (antes de T-205; regeneradas en T-26
     "alava": "28b4350290cea09f1150e4b97597309d1a326b36b6641dd02393a3c871a500f0",
     "aut19": "5d464977e086fd71c359af9d0c444296660e9bfd55e65ea2ba5f486b37c3674e",
 }
-ESTUDIO = ROOT / "docs" / "ESTUDIOS" / "T132_BATERIA_MOTOR"
+ESTUDIO = ROOT / "archivo/docs/ESTUDIOS/T132_BATERIA_MOTOR"
 
 
 def unidades(t):
@@ -249,7 +249,7 @@ class CasosAdversos(unittest.TestCase):
 class MismoMapaIdViejoYNuevo(unittest.TestCase):
     """(e) D-60: el motor con identificador viejo y nuevo y la misma semilla da el mismo mapa bit a bit."""
 
-    @unittest.skip("pendiente hasta el corte 5.0.0 (D-60, docs/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos")
+    @unittest.skip("pendiente hasta el corte 5.0.0 (D-60, documentacion/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos")
     def test_mismo_mapa(self):
         # tras el corte: competir con el id viejo y con el nuevo («nac01» ↔ «NAC01 · Soria») y comparar
         # competir_t(...).ganador.composicion_sha256 y .huella() de ambos: deben ser idénticos.

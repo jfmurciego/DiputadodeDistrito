@@ -16,7 +16,7 @@ from herramientas import correspondencia_puentes_2025 as cp
 from herramientas.verificar_puentes_congreso import classify
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLA = ROOT / "docs/ESTUDIOS/T703_PUENTES_2025/TABLA.json"
+TABLA = ROOT / "archivo/docs/ESTUDIOS/T703_PUENTES_2025/TABLA.json"
 
 # Edición sintética: municipio 25234 con 4 secciones (la 03001 ya no existe) y 47134/47183 con una cada uno.
 EDICION = {"2523401001": "25234", "2523401002": "25234", "2523402001": "25234", "2523402002": "25234",

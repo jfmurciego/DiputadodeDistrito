@@ -296,7 +296,7 @@
     {
      "gravedad": "bloqueante",
      "clase": "marcas_conflicto",
-     "fichero": "docs/REGISTRO_DE_CAMBIOS.md",
+     "fichero": "documentacion/REGISTRO_DE_CAMBIOS.md",
      "linea": 3,
      "detalle": "Quedan marcas <<<<<<< HEAD, ======= y >>>>>>> origin/main sin resolver."
     }

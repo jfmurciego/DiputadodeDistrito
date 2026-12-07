@@ -33,7 +33,7 @@ FIX = ROOT / "tests" / "fixtures" / "t377_workflows"
 SHAS = {
     "produccion-distritos_8.3.0.yml": "975c319475975bbd2132153322d98662bc3ff9fc03ad1dbf569681399a65959a",
     "reutilizable-generacion-territorial_1.6.0.yml": "3977a3145d96e122e86e8b18aef47a73a4a262f152bdd4d886cf62bcd4b270cd",
-    "generar-alternativas-territoriales_2.6.2.yml": "e44f2593bb5caf45d97f148db2e8fc7445ed46108f6bad5d24b8e5cc69916f98",
+    "generar-alternativas-territoriales_2.6.2.yml": "299c9f0f1e65a9842b2e2ef329df0d3ff8244701de392f4077bccdf82ddf13b4",
     "p40-publicacion_1.0.0.yml": "e1cd67308fa3fa4b3ef9450e61abbea85827c5129536f45fe41acb0e1f9a97df",
 }
 # Rótulos del log (D-129; con espacio, sin «·»): P21 base y población, P22 adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto, P27 auditoría.

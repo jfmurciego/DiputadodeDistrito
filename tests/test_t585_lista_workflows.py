@@ -1,6 +1,6 @@
 """T-585 (D-129, D-130, D-159, D-234, D-235): lista aprobada de workflows (PR 1 de la limpieza).
 
-Diseño aprobado: PR #1110 (`docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/DISENO.md`), con seis botones (D-235).
+Diseño aprobado: PR #1110 (`archivo/docs/ESTUDIOS/T585_LIMPIEZA_WORKFLOWS/DISENO.md`), con seis botones (D-235).
 Falla si: (1) hay un workflow fuera de la lista (aprobada o de transición) o falta uno aprobado;
 (2) dos workflows tienen el mismo nombre visible (salvo el par de transición «P00 Campaña»);
 (3) el botón (`workflow_dispatch`) no coincide con el diseño; un workflow con botón no empieza por «P»

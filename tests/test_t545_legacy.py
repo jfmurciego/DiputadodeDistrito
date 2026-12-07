@@ -6,7 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 RX = re.compile(r"legacy/[\w./\-]+\.(?:py|md|yml|yaml|json|csv|cff|txt|sh|html|js|css)\b")
-SALTAR = ("legacy/", "docs/registro/", "docs/AUDITORIAS/", "docs/REGISTRO_DE_CAMBIOS.md", "tests/fixtures/")
+SALTAR = ("legacy/", "documentacion/registro/", "docs/AUDITORIAS/", "documentacion/REGISTRO_DE_CAMBIOS.md", "tests/fixtures/")
 
 
 # Rutas ya ausentes en origin/main antes de T-545 (informe T-509, D-2): ninguna sale de esta retirada. Corregirlas exige

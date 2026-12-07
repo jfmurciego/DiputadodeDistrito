@@ -11,7 +11,7 @@ from tests import _t598a  # T-598a
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github/workflows/p70-archivo.yml"
 ANT = ROOT / "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml"  # copia congelada (en CI no hay legacy/)
-HUELLA = "4820bd98797c98f4bfda2a74843ef63f7ab27d107f76c05b103e470c769260f7"
+HUELLA = "facf0ab86b6cf9d340e650eded5d7edd156d707c0a1e4af4192c0efc3d3d7782"
 
 
 def carga(p):

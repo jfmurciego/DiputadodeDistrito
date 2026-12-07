@@ -36,7 +36,7 @@ def bash(bloque, env, cwd=None):
 class Clasificador(unittest.TestCase):
     """Ejecuta el paso real de `cambios` en un repositorio temporal con un `tests/` mínimo."""
 
-    LECTOR = 'TEXTO = (ROOT / "docs/PLAN.md").read_text()\n'
+    LECTOR = 'TEXTO = (ROOT / "documentacion/PLAN.md").read_text()\n'
 
     def clasificar(self, evento, ficheros, *, actor="persona", base="HEAD~1", lectores=True, repartidor=True, env_extra=None):
         paso = next(s for s in cargar()["jobs"]["cambios"]["steps"] if s.get("id") == "f")
@@ -51,7 +51,7 @@ class Clasificador(unittest.TestCase):
             (repo / "tests" / "test_lee_docs.py").write_text(self.LECTOR if lectores else "x = 1\n")
             (repo / "tests" / "test_lee_claude.py").write_text('R = ROOT / ".claude/rules/workflows.md"\n' if lectores else "y = 1\n")
             (repo / "tests" / "test_codigo.py").write_text("import herramientas\n")
-            (repo / "tests" / "test_partes.py").write_text('P = ROOT / "docs" / "PLAN.md"\n' if lectores else "v = 1\n")
+            (repo / "tests" / "test_partes.py").write_text('P = ROOT / "documentacion/PLAN.md"\n' if lectores else "v = 1\n")
             (repo / "tests" / "_ayudante.py").write_text('R = ROOT / ".claude" / "rules"\n' if lectores else "u = 1\n")
             (repo / "tests" / "test_usa_ayudante.py").write_text("from tests import _ayudante\n")
             (repo / "tests" / "test_t220_renombrado.py").write_text("z = 1\n")
@@ -69,7 +69,7 @@ class Clasificador(unittest.TestCase):
 
     def test_pr_solo_de_documentacion_nivel_1_con_lectores_y_barridos(self):
         for ficheros in (["docs/ESTUDIOS/a.md"], ["CLAUDE.md"], [".claude/rules/workflows.md", ".claude/skills/x/SKILL.md"],
-                         ["legacy/docs/a.md", "docs/registro/2026-11-30_x.md"], ["docs/datos.json"]):
+                         ["legacy/docs/a.md", "documentacion/registro/2026-11-30_x.md"], ["docs/datos.json"]):
             with self.subTest(ficheros=ficheros):
                 o = self.clasificar("pull_request", ficheros)
                 self.assertEqual((o["documentacion"], o["robot"], o["web"]), ("true", "false", "false"))
@@ -93,7 +93,7 @@ class Clasificador(unittest.TestCase):
             "documentación pública": ("pull_request", ["documentacion/documentacion_publica/a.md"]),
             "visor": ("pull_request", ["web/visor/v3/v3.js"]),
             "código en docs": ("pull_request", ["docs/ESTUDIOS/x.py"]),
-            "script en docs": ("push", ["docs/registro/x.sh"]),
+            "script en docs": ("push", ["documentacion/registro/x.sh"]),
             "js en docs": ("pull_request", ["docs/a.js"]),
             "push de código": ("push", ["docs/a.md", "modulos/x.py"]),
         }
@@ -123,11 +123,11 @@ class Clasificador(unittest.TestCase):
     def test_push_solo_de_documentacion_solo_guardian_opcion_m(self):
         for actor in ("persona", "ddd-registro[bot]"):
             with self.subTest(actor=actor):
-                o = self.clasificar("push", ["docs/PLAN.md", "CLAUDE.md"], actor=actor)
+                o = self.clasificar("push", ["documentacion/PLAN.md", "CLAUDE.md"], actor=actor)
                 self.assertEqual((o["documentacion"], o["robot"], o["doc_grupo_1"]), ("true", "true", ""))
 
     def test_push_de_robot_del_registro_sigue_igual(self):
-        o = self.clasificar("push", ["docs/registro/x.md", "docs/REGISTRO_DE_CAMBIOS.md"], actor="ddd-registro[bot]")
+        o = self.clasificar("push", ["documentacion/registro/x.md", "documentacion/REGISTRO_DE_CAMBIOS.md"], actor="ddd-registro[bot]")
         self.assertEqual((o["robot"], o["documentacion"]), ("true", "false"))  # estado_vivo corre como antes
 
 
@@ -189,7 +189,7 @@ class ControlLectores(Clasificador):
 
     def test_el_detector_ve_las_rutas_por_partes(self):
         with tempfile.TemporaryDirectory() as raw:
-            for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
+            for texto, lee in (('ROOT / "documentacion/PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
                                ('"CLAUDE.md"', True), ('"documentacion/documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
                 f = Path(raw) / "t.py"; f.write_text(f"x = {texto}\n")
                 self.assertEqual(lee_la_documentacion(f), lee, texto)

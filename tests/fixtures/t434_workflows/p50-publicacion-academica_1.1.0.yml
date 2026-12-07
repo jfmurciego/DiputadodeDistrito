@@ -205,7 +205,7 @@ jobs:
           mkdir -p zen
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir zen --pattern 'ddd-*-v*.tar.gz' --pattern SHA256SUMS
           python3 herramientas/zenodo_deposito.py linaje --dir zen --salida zen/LINAJE.json
-          cp docs/zenodo/LICENCIA_CC-BY-4.0.txt docs/zenodo/NOTA_FUENTES.md zen/
+          cp documentacion/zenodo/LICENCIA_CC-BY-4.0.txt documentacion/zenodo/NOTA_FUENTES.md zen/
           ls -l zen
 
       - name: Depositar en Zenodo (prueba)

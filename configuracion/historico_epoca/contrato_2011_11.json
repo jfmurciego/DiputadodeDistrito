@@ -245,7 +245,7 @@
      "pct": "0.2143",
      "secciones_fuera": 5,
      "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
+     "fuente": "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
      "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
@@ -1877,7 +1877,7 @@
      "pct": "0.2825",
      "secciones_fuera": 1,
      "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
+     "fuente": "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
      "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
@@ -2089,7 +2089,7 @@
      "pct": "0.5369",
      "secciones_fuera": 3,
      "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
+     "fuente": "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
      "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
@@ -2630,7 +2630,7 @@
      "pct": "0.2012",
      "secciones_fuera": 1,
      "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
+     "fuente": "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
      "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
@@ -2843,7 +2843,7 @@
      "pct": "0.2489",
      "secciones_fuera": 3,
      "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
+     "fuente": "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
      "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },

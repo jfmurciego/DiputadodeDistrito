@@ -8,16 +8,16 @@ FECHA: 2026-12-02
 ESTADO: candidato
 CAMBIOS: 1.1.0 (T-545) ya no copia el registro a legacy/docs (35 MB por semana); la cabecera cita el predecesor como git:<sha>.
   1.0.0: versión inicial.
-MOTIVO: cada PR editaba la cabecera de docs/REGISTRO_DE_CAMBIOS.md con un número pedido a mano; dos PR abiertas
+MOTIVO: cada PR editaba la cabecera de documentacion/REGISTRO_DE_CAMBIOS.md con un número pedido a mano; dos PR abiertas
   chocaban siempre (conflictos y renumeraciones en #429-#436). Ahora cada PR deja su entrada en un fichero propio
   sin número y este script, desde un job de main, asigna los números en orden.
-QUÉ HACE: busca en docs/registro/ las entradas (AAAA-MM-DD_<rama>.md) que aún no están en el índice del registro;
+QUÉ HACE: busca en documentacion/registro/ las entradas (AAAA-MM-DD_<rama>.md) que aún no están en el índice del registro;
   por cada una, en orden de fecha y nombre, sube la Versión en 1 (el predecesor se cita por su sha de git), reescribe la cabecera y añade la entrada arriba del índice. Idempotente: sin entradas pendientes no cambia nada.
 NO HACE: commit ni push (lo hace el workflow «Numeración del Registro»); no toca las entradas históricas.
 ANTERIOR: legacy/herramientas/numerar_registro_v1.0.0_20261107.py
 
 Uso: python herramientas/numerar_registro.py [--raiz RUTA] [--fecha AAAA-MM-DD] [--comprobar]
-Salida: una línea por entrada numerada («1.0.106 docs/registro/...»); 0 siempre salvo error de formato (1).
+Salida: una línea por entrada numerada («1.0.106 documentacion/registro/...»); 0 siempre salvo error de formato (1).
 """
 from __future__ import annotations
 
@@ -29,8 +29,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-REGISTRO = "docs/REGISTRO_DE_CAMBIOS.md"
-FRAGMENTOS = "docs/registro"
+REGISTRO = "documentacion/REGISTRO_DE_CAMBIOS.md"
+FRAGMENTOS = "documentacion/registro"
 INICIO = "<!-- indice-registro:inicio -->"
 FIN = "<!-- indice-registro:fin -->"
 TITULO_INDICE = "## Índice de entradas por fichero (numeración automática)"
@@ -81,7 +81,7 @@ def fragmentos(raiz: Path) -> list[Path]:
 
 
 def indice(texto: str) -> list[tuple[str, str]]:
-    """[(versión, ruta relativa a docs/)] del índice, en el orden del fichero."""
+    """[(versión, ruta relativa a documentacion/)] del índice, en el orden del fichero."""
     if INICIO not in texto or FIN not in texto:
         return []
     bloque = texto[texto.index(INICIO) + len(INICIO):texto.index(FIN)]
@@ -136,7 +136,7 @@ def numerar(raiz: Path, fecha: str | None = None, escribir: bool = True) -> list
             f"Fecha: {fecha}",
             f"Alcance: {tarea} — {titulo}",
             "Estado: vigente",
-            f"Cambios/motivo: entrada docs/{rel} numerada al fusionar en main (herramientas/numerar_registro.py)",
+            f"Cambios/motivo: entrada documentacion/{rel} numerada al fusionar en main (herramientas/numerar_registro.py)",
             f"Anterior: {copia}",
             "-->",
         ])
@@ -146,11 +146,11 @@ def numerar(raiz: Path, fecha: str | None = None, escribir: bool = True) -> list
             i = cuerpo.index(INICIO) + len(INICIO)
             cuerpo = cuerpo[:i] + "\n" + linea + cuerpo[i:]
         else:
-            cuerpo = (f"\n\n{TITULO_INDICE}\n\nCada entrada vive en `docs/registro/`; el número lo asigna el job "
+            cuerpo = (f"\n\n{TITULO_INDICE}\n\nCada entrada vive en `documentacion/registro/`; el número lo asigna el job "
                       f"«Numeración del Registro» al fusionar en `main`.\n\n{INICIO}\n{linea}\n{FIN}\n\n"
                       + cuerpo.lstrip("\n"))
         texto = cab + cuerpo
-        hechos.append((nueva, f"docs/{rel}"))
+        hechos.append((nueva, f"documentacion/{rel}"))
     if escribir and hechos:
         ruta.write_text(texto, encoding="utf-8")
     return hechos

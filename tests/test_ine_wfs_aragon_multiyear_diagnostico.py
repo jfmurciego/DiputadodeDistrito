@@ -8,7 +8,7 @@ from shapely.ops import transform
 from pyproj import Transformer
 
 ROOT=Path(__file__).resolve().parents[1]
-BASE=ROOT/"docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+BASE=ROOT/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 
 def load(municipality,year):
     p=BASE/f"INE_WFS_ARAGON_{municipality}_{year}.geojson"

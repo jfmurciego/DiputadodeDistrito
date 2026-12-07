@@ -24,7 +24,7 @@
       "source_year_binding": "2025; not a 2023-specific contract",
       "role": "reproduced historical baseline only"
     },
-    "existing_2023_contract_record": "docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/CIERRE_UNIVERSO_Y_BLOQUEO_GEOMETRICO.md"
+    "existing_2023_contract_record": "archivo/docs/AUDITORIAS/F10_CIERRE_VALENCIA_20261012/CIERRE_UNIVERSO_Y_BLOQUEO_GEOMETRICO.md"
   },
   "execution": {
     "module": "modulos/02_construir_adyacencias.py",

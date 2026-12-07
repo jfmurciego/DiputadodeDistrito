@@ -5,8 +5,8 @@ from pathlib import Path
 import unittest
 
 ROOT=Path(__file__).resolve().parents[1]
-DOC=ROOT/"docs/AUDITORIAS/CIERRE_FUENTES_20261019"
-ED=ROOT/"docs/AUDITORIAS/CIERRE_FUENTES_20261017"
+DOC=ROOT/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261019"
+ED=ROOT/"archivo/docs/AUDITORIAS/CIERRE_FUENTES_20261017"
 def load(name,folder=DOC):
     return json.loads((folder/name).read_text(encoding="utf-8"))
 def table(name,folder):

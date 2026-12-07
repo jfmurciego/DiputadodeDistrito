@@ -24,7 +24,7 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-LINEA_BASE = RAIZ / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json"
+LINEA_BASE = RAIZ / "archivo/docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion/LINEA_BASE.json"
 P20 = RAIZ / ".github/workflows/p20-distritos.yml"
 LOCK = RAIZ / "operacion/requirements.lock"
 SALIDA_DISTINTO = 3

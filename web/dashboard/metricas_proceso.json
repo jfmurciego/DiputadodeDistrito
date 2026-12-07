@@ -1010,7 +1010,7 @@
     "minutos": 766.0
    },
    {
-    "workflow": "registro: numerar 1 entrada(s) de docs/registro",
+    "workflow": "registro: numerar 1 entrada(s) de documentacion/registro",
     "runs": 198,
     "minutos": 668.5
    },
@@ -1555,7 +1555,7 @@
     "minutos": 78.2
    },
    {
-    "workflow": "registro: numerar 2 entrada(s) de docs/registro",
+    "workflow": "registro: numerar 2 entrada(s) de documentacion/registro",
     "runs": 22,
     "minutos": 76.6
    },
@@ -5025,7 +5025,7 @@
     "minutos": 7.1
    },
    {
-    "workflow": "registro: numerar 3 entrada(s) de docs/registro",
+    "workflow": "registro: numerar 3 entrada(s) de documentacion/registro",
     "runs": 2,
     "minutos": 7.1
    },
@@ -5455,7 +5455,7 @@
     "minutos": 3.3
    },
    {
-    "workflow": "registro: numerar 4 entrada(s) de docs/registro",
+    "workflow": "registro: numerar 4 entrada(s) de documentacion/registro",
     "runs": 1,
     "minutos": 3.3
    },

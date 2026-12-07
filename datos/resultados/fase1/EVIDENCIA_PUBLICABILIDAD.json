@@ -4,7 +4,7 @@
   "method": "descriptive_analysis_of_existing_m06_catalogues",
   "recalculated_modules": [],
   "audit_findings": ["C-02", "C-03", "C-12", "C-13", "C-14"],
-  "policy": "docs/POLITICA_PUBLICABILIDAD.md",
+  "policy": "documentacion/POLITICA_PUBLICABILIDAD.md",
   "shape_gate": {
     "metric": "polsby_popper",
     "minimum": 0.05,

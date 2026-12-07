@@ -13,7 +13,7 @@ from herramientas.inventariar_cartografia_historica import sectioning_reference
 from herramientas.comparar_cartografia_nacional import workbook_summary
 
 ROOT=Path(__file__).resolve().parents[1]
-FOLDER=ROOT/'docs/ESTUDIOS/cartografia_nacional_20261008'
+FOLDER=ROOT/'archivo/docs/ESTUDIOS/cartografia_nacional_20261008'
 
 
 class HistoricalInventory(unittest.TestCase):

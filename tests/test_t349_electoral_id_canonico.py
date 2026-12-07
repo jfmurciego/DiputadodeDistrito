@@ -290,7 +290,7 @@ class InventarioPorRama(unittest.TestCase):
         self.assertEqual(self.tabla["ramas"]["poblacion"]["politica"], "ESTRICTA")
 
     def test_inventario_comprometido_declara_las_mismas_ramas_y_su_procedencia(self):
-        committed = json.loads((ROOT / "docs/diagnostico/inventario_ids_no_canonicos.json").read_text(encoding="utf-8"))
+        committed = json.loads((ROOT / "documentacion/diagnostico/inventario_ids_no_canonicos.json").read_text(encoding="utf-8"))
         self.assertEqual(committed["ramas"], self.tabla["ramas"])
         self.assertEqual({f["territorio"] for f in committed["filas"]}, {f["territorio"] for f in self.tabla["filas"]})
         # El base_commit es el del commit del que se generó la tabla; que sea un sha completo evita un inventario sin procedencia.

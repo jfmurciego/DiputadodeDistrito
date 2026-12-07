@@ -7,7 +7,7 @@
 # ESTADO: candidato
 # NOTA: sin unzip ni bc (la imagen no los trae): el sha256 se calcula con zipfile; un fichero vacío da P80_HUELLA_VACIA y una herramienta ausente P80_HERRAMIENTA_AUSENTE.
 # QUÉ HACE: criterio 2 de T-697 (D-284): P80 MIDE las huellas de nac06 y nac36 en la imagen de producción y las compara con LINEA_BASE.json
-#   (las de CPython 3.11.13, T-685; con 3.13 salen otras). Misma receta que la línea base (docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion):
+#   (las de CPython 3.11.13, T-685; con 3.13 salen otras). Misma receta que la línea base (archivo/docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion):
 #   entradas con el contrato `_2026` por la ruta de la batería (`entradas2026.py`) y `formacion_y_optimizacion.sh` (M04 y M05 con PYTHONHASHSEED=0;
 #   huella = sha256[:16] del GeoJSON descomprimido). Sin red salvo R2 (copias nacionales verificadas por sha256).
 #   preparar <salida>  bajar las copias nacionales y calcular las entradas M01-M03 de los territorios de la línea base
@@ -27,7 +27,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 from ddd_core.territorio_ids import carpeta_de  # noqa: E402  (como la batería)
-ESTUDIO = RAIZ / "docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion"
+ESTUDIO = RAIZ / "archivo/docs/ESTUDIOS/T666_DESLINDE_FORMACION_GLOBAL/comparacion"
 LINEA_BASE = ESTUDIO / "LINEA_BASE.json"
 TERRITORIOS = ("nac06", "nac36")  # los dos que cambian con Python 3.13 (T-685)
 SALIDA_DISTINTA = 5

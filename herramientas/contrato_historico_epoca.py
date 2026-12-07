@@ -56,7 +56,7 @@ QUÉ HACE (determinista, sin reloj, sin red):
                 Falla cerrado. MANIFEST.json con election_date/election_id (dimensión de elección del registro, T-199).
   `cadena`      materializar + admisión del contrato (ddd_core.territory_contract ≥ 1.5.0: K contra el contrato de su elección)
                 + modulos/01..06 + electoral (piloto local).
-NO HACE: descargar (las fuentes las baja quien ejecuta: docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh), publicar ni
+NO HACE: descargar (las fuentes las baja quien ejecuta: archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh), publicar ni
   escribir en el registro del visor (T-355).
 Uso: python herramientas/contrato_historico_epoca.py contrato --eleccion 2019-11 --tabla poblacion.csv --tabla-origen "T-358 …"
      python herramientas/contrato_historico_epoca.py cadena --eleccion 2019-11 --territorio nac22 --fuentes DIR --salida DIR
@@ -84,14 +84,14 @@ SCHEMA = "ddd.contrato-historico-epoca/1.0"
 DIR_CONTRATOS = "configuracion/historico_epoca"
 FUENTES_R2 = "orchestracion/fuentes_r2.json"
 ESPEJO = "orchestracion/fuente_nazioenbehatokia.json"
-SUMAS_T357 = "docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"
+SUMAS_T357 = "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"
 CARTOGRAFIA_CENSO_2011 = "cartografia_censo2011_nacional.zip"  # secciones del Censo 2011 (T-357, sha256 acreditado): donante de 2011
-SUMAS_T364 = "docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"
+SUMAS_T364 = "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"
 LEGISLATURA = "configuracion/legislatura_vigente.yaml"
 # elección → clave del espejo, fecha (reagregacion_historico.FECHAS), CSV BOE (historico_campana.OFICIAL_BOE) y año de referencia
 # de la población (D-126, poblacion_seccion_historica.ELECCIONES). Se comprueban contra esos módulos en `_eleccion`.
 ELECCIONES = {"2011-11": "201111", "2015-12": "201512", "2016-06": "201606", "2019-04": "201904", "2019-11": "201911"}
-VOTOS_FUERA_CSV = "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv"  # votos del Observatorio en secciones fuera del seccionado (2011-11), D-158
+VOTOS_FUERA_CSV = "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv"  # votos del Observatorio en secciones fuera del seccionado (2011-11), D-158
 APARTADAS_POR_VOTOS = ("2011-11",)  # elecciones con provincias apartadas por votos sin asignar > 0,1 % (D-158)
 UMBRAL_RELLENO_PCT = 1  # D-126: > 1 % de población rellenada → la provincia no se publica sin decisión del propietario
 EXENCIONES_RELLENO = "configuracion/historico_epoca/exenciones_relleno_epoca.json"  # D-197: provincias de un diputado exentas del 1 %

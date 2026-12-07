@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """T-443: árbol nuevo de R2 (D-188, D-190). Fija el árbol y la regla de nombres de herramientas/rutas_r2.py.
 
-Los valores esperados son literales de docs/ESTUDIOS/T435_ESTRUCTURA_R2/CRUCE_claves.csv (cruce clave a clave del P74, run 44871986746),
+Los valores esperados son literales de archivo/docs/ESTUDIOS/T435_ESTRUCTURA_R2/CRUCE_claves.csv (cruce clave a clave del P74, run 44871986746),
 salvo las dos decisiones del 22-11 (Coordinador, criterio técnico): nombre completo de la tabla maestra en todas las carpetas
 (`principado-de-asturias`) y `congreso350_*` → `interno/competicion/<provincia>/` sin run en el nombre.
 """
@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT))
 from herramientas import rutas_r2 as r  # noqa: E402
 from ddd_core import territorio_ids as ti  # noqa: E402
 
-CRUCE = ROOT / "docs" / "ESTUDIOS" / "T435_ESTRUCTURA_R2" / "CRUCE_claves.csv"
+CRUCE = ROOT / "archivo/docs/ESTUDIOS/T435_ESTRUCTURA_R2" / "CRUCE_claves.csv"
 
 
 class Arbol(unittest.TestCase):

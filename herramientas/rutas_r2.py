@@ -11,7 +11,7 @@ CAMBIOS: 1.1.0 (T-443, D-198): en `interno/` la vigente es «publicado + último
   orchestracion/publicaciones_visor.json) y `ultimo/` (el más reciente); la doble vuelta de trabajo va a `interno/doble-vuelta/…`
   (`ruta_doble_vuelta`, `ruta_informe_doble_vuelta_interno`); `mapas/` solo lo escribe la publicación (P40). Paquete P10 inmutable por
   edición del contrato (Planificador, dentro de D-198): `ruta_paquete_p10(tid, edicion)` → `fuentes/por-territorio/<ámbito>/<territorio>/<edición>/paquete.zip`.
-  1.0.0: fichero nuevo (T-443, paso 1 del §c de docs/ESTUDIOS/T435_ESTRUCTURA_R2/DISENO.md).
+  1.0.0: fichero nuevo (T-443, paso 1 del §c de archivo/docs/ESTUDIOS/T435_ESTRUCTURA_R2/DISENO.md).
 MOTIVO: cada herramienta componía su clave a su manera (`<territorio>/<run>/…`, `nacNN/…`, `arc-e/paquetes-p10/<sha>.zip`); D-188 fija
   un árbol en español sin códigos, runs, sha ni versiones en la ruta: `fuentes/`, `mapas/` e `interno/`. El run, la huella y el sha256
   van en `manifiesto.json` de la carpeta.

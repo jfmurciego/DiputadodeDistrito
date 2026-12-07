@@ -83,7 +83,7 @@ territory_contract:
     se divide. T-666c: retirado el techo de 1,40 (P08), que solo existía por Lanzarote
     y La Graciosa en un distrito; D-268, nunca umbrales por territorio (Planificador).'
   limits_exception_evidence: configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits;
-    docs/PLAN.md D-268 y D-275 (T-666c)
+    documentacion/PLAN.md D-268 y D-275 (T-666c)
   limits_exception_decided_at: '2026-12-03'
 modulos:
   modulo_01_preparar_base_territorial:
@@ -218,8 +218,8 @@ validation:
       decided_by: propietario
       reason: 'Mogán (62.453 hab., 0,55 de la media): exención municipal en contrato
         y no de toda Gran Canaria (35-C01).'
-      evidence: 'PR #384 (6466afc6) y #405; docs/REGISTRO_DE_CAMBIOS.md «2026-11-02
-        — T-24» y «2026-11-02 — T-13»; docs/PLAN.md T-02b'
+      evidence: 'PR #384 (6466afc6) y #405; documentacion/REGISTRO_DE_CAMBIOS.md «2026-11-02
+        — T-24» y «2026-11-02 — T-13»; documentacion/PLAN.md T-02b'
   population_floor_exempt_partition_decisions:
     35-G01:
       decided_at: '2026-12-02'
@@ -229,7 +229,7 @@ validation:
         la escalera de D-268 resuelve en el peldaño ① con 2 distritos exentos de suelo
         (media 83.439, 0,712 de la media; desvío 0,288), no en el ② de D-83 (1 distrito
         exento de techo, 0,424). D-268 deroga D-83: reparto 7/1/2.'
-      evidence: docs/PLAN.md D-268 y D-275; docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/COMPONENTES.md
+      evidence: documentacion/PLAN.md D-268 y D-275; archivo/docs/ESTUDIOS/T666B_DESLINDE_ENTRADAS/COMPONENTES.md
         (certificado ① de Deslinde 1.6 con la formación global); configuracion/politica_generacion_territorial_2025.yaml#territories.nac35
   partition_apportionment_audit:
     35-C01:

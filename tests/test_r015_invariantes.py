@@ -277,10 +277,10 @@ class GovernanceHeaders(unittest.TestCase):
     ]
     CANONICAL_VERSIONED_DOCS = [
         "README.md",
-        "docs/ESTADO_MAESTRO_PROYECTO.md",
-        "docs/CONTINUIDAD_NUEVO_CHAT.md",
-        "docs/BITACORA.md",
-        "docs/POLITICA_DE_VERSIONES.md",
+        "archivo/docs/ESTADO_MAESTRO_PROYECTO.md",
+        "archivo/docs/CONTINUIDAD_NUEVO_CHAT.md",
+        "archivo/docs/BITACORA.md",
+        "documentacion/POLITICA_DE_VERSIONES.md",
     ]
 
     def test_cabeceras_y_predecesores_legacy(self):
@@ -317,7 +317,7 @@ class GovernanceHeaders(unittest.TestCase):
             self.assertTrue((ROOT / rel).is_file(), f"falta recuperación documental R015: {rel}")
 
     def test_contrato_m05_distingue_version_activa_y_logica_validada(self):
-        contract = (ROOT / "docs/MODULOS/M05_OPTIMIZACION.md").read_text(encoding="utf-8")
+        contract = (ROOT / "documentacion/MODULOS/M05_OPTIMIZACION.md").read_text(encoding="utf-8")
         executable = (ROOT / "modulos/05_optimizar_distritos.py").read_text(encoding="utf-8")[:3000]
         m = re.search(r"(?m)^VERSIÓN:\s*(\d+\.\d+\.\d+)\s*$", executable)
         self.assertIsNotNone(m, "M05 activo no declara VERSIÓN SemVer")
@@ -326,8 +326,8 @@ class GovernanceHeaders(unittest.TestCase):
         self.assertIn("Run #8", contract)
 
     def test_documentos_r015_presentes(self):
-        self.assertTrue((ROOT / "docs/RONDAS/R015_2026-09-11_pruebas_y_gobernanza.md").exists())
-        self.assertTrue((ROOT / "docs/DEUDA_HISTORICA_LEGACY.md").exists())
+        self.assertTrue((ROOT / "archivo/docs/RONDAS/R015_2026-09-11_pruebas_y_gobernanza.md").exists())
+        self.assertTrue((ROOT / "documentacion/DEUDA_HISTORICA_LEGACY.md").exists())
 
 
 if __name__ == "__main__":

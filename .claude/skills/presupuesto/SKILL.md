@@ -19,7 +19,7 @@ Antes de gastar:
 
 Libro de costes (una línea por ejecución de agente, run o chat cerrado, en el cierre de la tarea):
 `fecha · rol/tarea · tokens o minutos (si se conocen) · PR · resultado · ¿a la primera?`
-Topes por chat: ver `docs/ARQUITECTURA/FICHAS_AGENTES.md` §1; al llegar al tope, parar y cerrar con la evidencia.
+Topes por chat: ver `documentacion/ARQUITECTURA/FICHAS_AGENTES.md` §1; al llegar al tope, parar y cerrar con la evidencia.
 
 Métricas (FRAMEWORK §8): coste por provincia cerrada; % de 00 que pasan a la primera (al 02-11 ~20 %, objetivo
 > 60 %); causas raíz cerradas por día. Tope de gasto semanal: el que fije el propietario; al acercarse, parar y avisar.

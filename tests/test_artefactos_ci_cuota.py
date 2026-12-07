@@ -6,7 +6,7 @@ CAMBIOS 1.0.3: tarea B, tema 6: P00 Campaña (histórico) pasa a R2; `PRODUCCION
 ANTERIOR (1.0.2): legacy/tests/test_artefactos_ci_cuota_v1.0.2_20261205.py
 CAMBIOS 1.0.2: T-598b: P10, P20, P30 y la puerta salen de PRODUCCION (ya no suben artefactos).
 ANTERIOR (1.0.1): legacy/tests/test_artefactos_ci_cuota_v1.0.1_20261202.py
-CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
+CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 FECHA: 2026-11-14
 CAMBIO: T-271. Todo upload-artifact de los workflows de pruebas sube solo si el job falla, con
 continue-on-error y retention-days <= 1, para que el veredicto dependa de los tests y no de la cuota
