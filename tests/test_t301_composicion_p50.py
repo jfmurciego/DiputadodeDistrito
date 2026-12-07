@@ -104,8 +104,8 @@ class FlujoP50(unittest.TestCase):
     def test_workflow_extrae_antes_de_crear_blobs_y_persiste(self):
         self.assertIn("motor/herramientas/composicion_m06.py --descriptores", WORKFLOW)
         self.assertLess(WORKFLOW.index("composicion_m06.py --descriptores"), WORKFLOW.index("Promover productos a blob persistente"))
-        self.assertIn('datos/abiertos datos/composicion)', WORKFLOW)
-        self.assertIn('git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion', WORKFLOW)
+        self.assertIn('datos/abiertos motor/datos/composicion)', WORKFLOW)
+        self.assertIn('git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos motor/datos/composicion', WORKFLOW)
         self.assertNotIn("set +e", WORKFLOW)
 
     def test_descarga_selectiva_m06_con_respaldo_completo_y_registra_cual(self):

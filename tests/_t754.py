@@ -27,6 +27,7 @@ PARES = (
     ('--contract-path "${PARAMS#motor/}"', '--contract-path "$PARAMS"'),
     ('src=Path("motor", str(raw).format(**vals))', 'src=Path(str(raw).format(**vals))'),
     ('sections="${sections:+motor/$sections}"\n', ''),
+    ("--producer-manifest-path '${manifest#motor/}'", "--producer-manifest-path '$manifest'"),
     # P00 cadena: el contrato que pasa a P20, los recibos de P11 y el recibo del par.
     ('jq -r \'.contract_path // empty | "motor/" + .\' "$plan"', 'jq -r \'.contract_path // empty\' "$plan"'),
     ('pathlib.Path("motor", "territorios", tid,', 'pathlib.Path("territorios", tid,'),

@@ -201,8 +201,8 @@ class JobsP90(unittest.TestCase):
     def test_bloques_bajo_pipefail(self):
         rc, llamadas, _ = self._correr("pruebas_web", "README.md web/visor/v4/index.html")
         self.assertEqual(rc, 0)
-        self.assertIn("_main/herramientas/pruebas_web_r2.py montar --raiz . --destino /tmp/pruebas-web", llamadas)  # script de main
-        self.assertIn("_main/herramientas/pruebas_web_r2.py subir --origen /tmp/pruebas-web --rama t430/x", llamadas)
+        self.assertIn("_main/motor/herramientas/pruebas_web_r2.py montar --raiz . --destino /tmp/pruebas-web", llamadas)  # script de main
+        self.assertIn("_main/motor/herramientas/pruebas_web_r2.py subir --origen /tmp/pruebas-web --rama t430/x", llamadas)
         rc, llamadas, salida = self._correr("pruebas_web", "README.md motor/herramientas/x.py")
         self.assertEqual((rc, llamadas), (0, ""))
         self.assertIn("no toca web/visor/v4/", salida)

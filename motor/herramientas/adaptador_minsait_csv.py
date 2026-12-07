@@ -19,6 +19,7 @@ import json
 from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 EQUIVALENCE_REQUIRED_COLUMNS = {"tipo", "peso_poblacion"}
@@ -49,7 +50,7 @@ def section_equivalence_record(path: Path, *, root: Path = REPO_ROOT) -> dict[st
     """Registro equivalence_table de una tabla versionada en el repo: las dos primeras columnas son origen y destino."""
     resolved = (path if path.is_absolute() else root / path).resolve()
     try:
-        relative = resolved.relative_to(root.resolve()).as_posix()
+        relative = resolved.relative_to(raiz_motor(root).resolve()).as_posix()  # T-754: el contrato guarda rutas relativas a motor/
     except ValueError as exc:
         raise ValueError(f"La tabla de equivalencia debe estar versionada en el repositorio: {path}") from exc
     with resolved.open(encoding="utf-8", newline="") as fh:

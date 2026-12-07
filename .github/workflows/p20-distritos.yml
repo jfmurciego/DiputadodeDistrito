@@ -458,7 +458,8 @@ jobs:
             if [[ "$(jq -r '.territory_id // empty' "$decision")" != "$TERRITORY_ID" ]]; then
               rm -rf "$tmp_decision"; continue
             fi
-            if [[ "$(jq -r '.params // empty' "$decision")" != "$PARAMS" ]]; then
+            decision_params="$(jq -r '.params // empty' "$decision")"
+            if [[ "${decision_params#motor/}" != "${PARAMS#motor/}" ]]; then  # T-754: por nombre lógico (checkpoints anteriores a la mudanza)
               record_discard "$run_id" decision "contrato o edición distintos"
               rm -rf "$tmp_decision"; continue
             fi
@@ -915,6 +916,7 @@ jobs:
             source_evidence_artifact_sha256="$IN_SOURCE_EVIDENCE_ARTIFACT_SHA256"; source_evidence_package_sha256="$IN_SOURCE_EVIDENCE_PACKAGE_SHA256"
           fi
           [[ -n "$params" ]] || { echo "::error::P20_ENTRADA_SIN_CONTRATO: el motor necesita un contrato (ruta $RUTA)" >&2; exit 2; }
+          [[ "$params" == motor/* ]] || params="motor/$params"  # T-754: el catálogo guarda el contrato relativo a motor/; aquí, desde la raíz
           # T-694: en campaña la P00 reparte sus territorios en el MISMO run; cada artefacto del motor lleva el espacio del
           # territorio («acreditar»: ranura 00; «generar»: 01). Sin él cada territorio baja el de otro (run 46961719612).
           if [[ -n "${IN_CAMPANA:-}" ]]; then
@@ -2744,7 +2746,7 @@ jobs:
             --artifact-index .ddd-artifact-index.json --artifact-roles .ddd-artifact-roles.json \
             --territory-id "$TERRITORY_ID" --territory-name "$territory_name" \
             --edition "$(python -c 'import os,yaml; print((yaml.safe_load(open(os.environ["PARAMS"],encoding="utf-8")) or {}).get("meta",{}).get("year",""))')" \
-            --contract-path "$PARAMS" --workflow-run-id "$GITHUB_RUN_ID" \
+            --contract-path "${PARAMS#motor/}" --workflow-run-id "$GITHUB_RUN_ID" \
             --workflow-run-attempt "$GITHUB_RUN_ATTEMPT" --workflow-sha "$WORKFLOW_SHA" \
             --checkout-sha "$checkout_sha" --workflow-name "$WORKFLOW_NAME" \
             --execution-mode "$EXECUTION_MODE" --from-stage "$FROM_STAGE" --to-stage "$TO_STAGE" \
@@ -2788,7 +2790,7 @@ jobs:
           promote="python motor/herramientas/promover_catalogo_operacional.py --kind territorial_product"
           promote+=" --territory-id '$TERRITORY_ID' --edition '$edition' --run-id '$GITHUB_RUN_ID'"
           promote+=" --artifact-name '$artifact_name' --artifact-sha256 '$digest' --source-commit '$checkout_sha'"
-          promote+=" --decision '$decision' --producer-manifest-path '$manifest'"
+          promote+=" --decision '$decision' --producer-manifest-path '${manifest#motor/}'"
           promote+=" && python motor/herramientas/catalogo_preparacion.py --root-dir . validate"
           rc=0
           python -m herramientas.registrar_en_main --rama "$GITHUB_REF_NAME" --aplicar "$promote" \

@@ -25,7 +25,8 @@ def par_con_exit(job_par, codigo):
             git("init", "-q")
             git("-c", "user.name=t", "-c", "user.email=t@example.org", "commit", "-q", "--allow-empty", "-m", "x")
             head = git("rev-parse", "HEAD")
-            Path(d, "receipt.json").write_text("{}")
+            Path(d, "motor").mkdir()  # T-754: receipt_path es relativo a motor/
+            Path(d, "motor", "receipt.json").write_text("{}")
             py.write_text('#!/bin/bash\nif [[ "$*" == *--persist* ]]; then\n'
                           f'echo \'{{"receipt_path":"receipt.json","pair_sha256":"{"e" * 64}","promotion_sha":"{head}"}}\' > .ddd-prepared-source-pair.json\nfi\nexit 0\n')
         else:

@@ -33,6 +33,7 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent as nombre_ok  # noqa: E402
 from tests import _t591a, _t591b, _t613, _t628, _t638, _t677, _t684, _t694, _t712, _t721  # noqa: E402
+from tests import _t754  # noqa: E402  T-754: adaptaciones posteriores a la mudanza (la primera capa)
 
 NS = "campaign-900-1--01--aut11"
 
@@ -207,7 +208,7 @@ class Equivalencia(unittest.TestCase):
 
     def test_cadena(self):
         from tests import _t598b  # T-598b (cadena 1.8.0), la más reciente: se deshace la primera
-        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t684.deshacer_cadena(_t694.deshacer_cadena(_t721.deshacer_cadena(_t598b.deshacer("p00-cadena", leer(WF / "p00-cadena.yml"))))))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628; T-694; T-721; T-598b
+        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t684.deshacer_cadena(_t694.deshacer_cadena(_t721.deshacer_cadena(_t598b.deshacer("p00-cadena", _t754.deshacer(leer(WF / "p00-cadena.yml")))))))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628; T-694; T-721; T-598b
         d = _t613.deshacer_cadena(copy.deepcopy(nuevo))  # T-613: funciones de la 00
         j = d["jobs"]
         del j["puerta_04"]

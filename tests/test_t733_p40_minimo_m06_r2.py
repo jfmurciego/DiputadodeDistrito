@@ -283,6 +283,8 @@ class Cabeceras(unittest.TestCase):
         self.assertNotEqual(cur["jobs"], old["jobs"])
         from tests import _t746b  # T-746b (P40 1.15.0): sin el `exit 1` del resumen de la subida a R2
         cur = _deshacer_pythonpath_t754(cur)  # T-754: la copia legacy ya lleva las rutas de motor/, no el PYTHONPATH nuevo
+        from tests import _t754
+        cur = _t754.deshacer(cur)  # T-754: sin las adaptaciones posteriores a la mudanza (motor/datos/composicion)
         self.assertEqual(_t733.deshacer(_t746b.deshacer(_t598b.deshacer("p40-publicacion", cur)["jobs"])), old["jobs"])  # T-598b se deshace antes
 
 

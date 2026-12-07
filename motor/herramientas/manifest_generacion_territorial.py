@@ -269,7 +269,7 @@ def build_manifest(
     root = root_dir.resolve()
     state_dir = state_dir.resolve()
     audit_dir = audit_dir.resolve()
-    params = root / contract_path
+    params = raiz_motor(root) / contract_path
     if not params.resolve().is_relative_to(root):
         raise GenerationManifestError("La ruta del contrato sale del repositorio")
     if not params.is_file():

@@ -100,7 +100,7 @@ def alinear(root: Path, params: Path, package: Path) -> dict[str, Any]:
         raise SystemExit(f"Contrato sin meta.territory_id o meta.year: {params}")
     result = materialize(root, territory_id, edition, package,
                          population_year=str(pedidos[0]), section_year=str(pedidos[1]))
-    if (root / result["contract_path"]).resolve() != params.resolve():
+    if (raiz_motor(root) / result["contract_path"]).resolve() != params.resolve():
         raise SystemExit(f"La rematerialización escribió {result['contract_path']}, no {params}")
     return {"decision": "REMATERIALIZADO", "desde": list(actuales), "anios": list(pedidos),
             "params": result["contract_path"], "contract_sha256": result.get("contract_sha256")}
