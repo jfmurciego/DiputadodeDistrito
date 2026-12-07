@@ -14,12 +14,12 @@
   },
   "communities_of_interest": {
     "criterion": "P07",
-    "contract": "configuracion/comunidades_interes.json",
+    "contract": "motor/configuracion/comunidades_interes.json",
     "decision": "FORMAL_SCOPE_DECLARED_NO_TERRITORY_EVALUABLE"
   },
   "district_names": {
     "criterion": "P08",
-    "contract": "configuracion/nombres_distrito.json",
+    "contract": "motor/configuracion/nombres_distrito.json",
     "evidence": "datos/resultados/fase1/NOMBRES_DISTRITO_INFORME.json",
     "status": "PASS_TECHNICAL"
   },
@@ -36,7 +36,7 @@
   ],
   "territories": {
     "aragon": {
-      "source": "territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",
+      "source": "motor/territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",
       "districts": 67,
       "polsby_popper": {"min": 0.052728804944, "p10": 0.084911826213, "p25": 0.149375054378, "median": 0.211614994952, "p75": 0.327771812940, "p90": 0.407871698990, "max": 0.544739246924, "below_0_10": 9, "below_0_15": 17, "share_below_0_15": 0.253731343284, "below_0_20": 31},
       "pearson_abs_population_deviation_vs_shape": -0.175147047397,
@@ -47,7 +47,7 @@
       "publication_status": "BLOCKED"
     },
     "castilla_y_leon": {
-      "source": "territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",
+      "source": "motor/territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",
       "districts": 82,
       "polsby_popper": {"min": 0.028089664051, "p10": 0.050276213272, "p25": 0.088241090541, "median": 0.157153271917, "p75": 0.240223697114, "p90": 0.351002627856, "max": 0.563462107589, "below_0_10": 24, "below_0_15": 40, "share_below_0_15": 0.487804878049, "below_0_20": 54},
       "pearson_abs_population_deviation_vs_shape": -0.329313388780,
@@ -66,7 +66,7 @@
       "publication_status": "BLOCKED"
     },
     "extremadura": {
-      "source": "territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",
+      "source": "motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv",
       "districts": 65,
       "polsby_popper": {"min": 0.115150736575, "p10": 0.152438628660, "p25": 0.190978972711, "median": 0.223624261140, "p75": 0.312597448556, "p90": 0.391810432467, "max": 0.489386237018, "below_0_10": 0, "below_0_15": 7, "share_below_0_15": 0.107692307692, "below_0_20": 23},
       "pearson_abs_population_deviation_vs_shape": -0.067646476148,

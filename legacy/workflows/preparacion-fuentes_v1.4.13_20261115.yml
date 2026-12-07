@@ -10,7 +10,7 @@
 # CAMBIOS: en reutilización ordinaria, si el artefacto registrado caducó o fue eliminado, vuelve a adquirir la fuente oficial en vez de fallar (la recuperación exacta sigue bloqueando); el aviso de PENDING solo se emite si la preparación tuvo éxito.
 # MOTIVO: los artefactos de Actions caducan y bloqueaban "Reutilizar progreso existente" (Andalucía, run 40604585745; Comunidad Valenciana, run 40604791319).
 # CAMBIOS 1.4.3: opción del territorio piloto «Congreso Huesca».
-# CAMBIOS 1.4.4: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
+# CAMBIOS 1.4.4: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 1.4.5: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.4.6: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.4.7: T-10, paso «Credencial de registro» antes de registrar en main: con los secretos
@@ -216,13 +216,13 @@ jobs:
           RECOVERY_SHA256: ${{ inputs.recover_artifact_sha256 || '' }}
         run: |
           set -euo pipefail
-          python herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
 
           # workflow_call hereda el evento del caller; no usar github.event_name para
           # distinguir una ejecución manual directa de una llamada reutilizable.
           # data_edition es obligatoria en workflow_call y no existe en workflow_dispatch.
           if [[ -z "$EDITION_INPUT" ]]; then
-            current="$(python herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORY")"
+            current="$(python motor/herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORY")"
             plan="$(jq -ce '.plans | if length == 1 then .[0] else error("La preparación manual exige exactamente un territorio") end' <<<"$current")"
             EDITION="$(jq -r .project_edition <<<"$plan")"
             population_year="$(jq -r .population_year_selected <<<"$plan")"
@@ -248,7 +248,7 @@ jobs:
             echo "::error::Contrato temporal incompleto: faltan años de población o seccionado."
             exit 40
           }
-          persist_json="$(python herramientas/evaluar_persistencia_preparacion.py resolve --requested "$persist_requested")"
+          persist_json="$(python motor/herramientas/evaluar_persistencia_preparacion.py resolve --requested "$persist_requested")"
           echo "persist_state=$(jq -r '.persist_state|tostring' <<<"$persist_json")" >> "$GITHUB_OUTPUT"
           echo "edition=$EDITION" >> "$GITHUB_OUTPUT"
           echo "reuse_enabled=$reuse_enabled" >> "$GITHUB_OUTPUT"
@@ -257,10 +257,10 @@ jobs:
           echo "population_year=$population_year" >> "$GITHUB_OUTPUT"
           echo "section_year=$section_year" >> "$GITHUB_OUTPUT"
           if [[ "$population_year" == "$section_year" ]]; then echo "source_year=$population_year" >> "$GITHUB_OUTPUT"; else echo "source_year=" >> "$GITHUB_OUTPUT"; fi
-          row="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY" --edition "$EDITION")"
+          row="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY" --edition "$EDITION")"
           TERRITORY="$(jq -r .territory_id <<<"$row")"
-          python herramientas/resolver_fuentes_territorio.py declaration --territory "$TERRITORY" --edition "$EDITION" --population-year "$population_year" --section-year "$section_year" >/dev/null
-          preflight="$(python herramientas/preflight_preparacion_fuente.py --root-dir . --kind territorial --territory "$TERRITORY" --edition "$EDITION")"
+          python motor/herramientas/resolver_fuentes_territorio.py declaration --territory "$TERRITORY" --edition "$EDITION" --population-year "$population_year" --section-year "$section_year" >/dev/null
+          preflight="$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind territorial --territory "$TERRITORY" --edition "$EDITION")"
           echo "territory_id=$TERRITORY" >> "$GITHUB_OUTPUT"
           if [[ -n "$RECOVERY_RUN_ID" || -n "$RECOVERY_SHA256" ]]; then
             echo "explicit_recovery=true" >> "$GITHUB_OUTPUT"
@@ -324,7 +324,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$SOURCE_DECLARATION")"
-          python herramientas/resolver_fuentes_territorio.py declaration \
+          python motor/herramientas/resolver_fuentes_territorio.py declaration \
             --territory "$TERRITORY" \
             --edition "$EDITION" \
             --population-year "$POPULATION_YEAR" \
@@ -419,7 +419,7 @@ jobs:
           case "$mode" in official_live|verified_snapshot) ;; *) echo "::error::Modo productivo inválido: $mode"; exit 40;; esac
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
       - if: ${{ steps.previous.outputs.reused_candidate != 'true' && steps.mode.outputs.mode == 'verified_snapshot' }}
-        run: bash inputs/partes/reconstruir_fuentes.sh
+        run: bash motor/inputs/partes/reconstruir_fuentes.sh
       - id: acquire
         name: Adquirir y congelar fuentes
         if: ${{ steps.previous.outputs.reused_candidate != 'true' }}
@@ -509,12 +509,12 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$SOURCE_DECLARATION")"
-          python herramientas/resolver_fuentes_territorio.py declaration             --territory "$TERRITORY" --edition "$EDITION" --population-year "$POPULATION_YEAR" --section-year "$SECTION_YEAR" --output "$SOURCE_DECLARATION"
+          python motor/herramientas/resolver_fuentes_territorio.py declaration             --territory "$TERRITORY" --edition "$EDITION" --population-year "$POPULATION_YEAR" --section-year "$SECTION_YEAR" --output "$SOURCE_DECLARATION"
           python -m herramientas.promover_catalogo_tras_preparacion             --root-dir .             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --package .ddd-source-package             --source-declaration "$SOURCE_DECLARATION"             --run-id "$GITHUB_RUN_ID"             --artifact-name "$ARTIFACT_NAME"             --artifact-sha256 "$ARTIFACT_SHA256"             --source-commit "$GITHUB_SHA"             --persist             --target-branch "$TARGET_BRANCH"             --max-attempts 4 > .ddd-catalog-promotion.json
           echo "artifact_sha256=$(jq -r .artifact_sha256 .ddd-catalog-promotion.json)" >> "$GITHUB_OUTPUT"
           echo "package_sha256=$(jq -r .package_sha256 .ddd-catalog-promotion.json)" >> "$GITHUB_OUTPUT"
-          python herramientas/catalogo_preparacion.py --root-dir . validate
-          durable="$(python herramientas/preflight_preparacion_fuente.py --root-dir . --kind territorial --territory "$TERRITORY_ID" --edition "$EDITION")"
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          durable="$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind territorial --territory "$TERRITORY_ID" --edition "$EDITION")"
           [[ "$(jq -r .run_id <<<"$durable")" == "$GITHUB_RUN_ID" ]] || { echo "::error::El registro territorial durable no apunta al run actual."; exit 48; }
           [[ "$(jq -r .artifact_name <<<"$durable")" == "$ARTIFACT_NAME" ]] || { echo "::error::El registro territorial durable no conserva el artefacto esperado."; exit 49; }
           [[ "$(jq -r .artifact_sha256 <<<"$durable")" == "${ARTIFACT_SHA256#sha256:}" ]] || { echo "::error::El registro territorial durable no conserva el SHA-256 esperado."; exit 50; }
@@ -567,7 +567,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          contract_path="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path')"
+          contract_path="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path')"
           [[ -n "$contract_path" && "$contract_path" != null ]] || {
             echo "::error::La fuente acreditada no tiene contrato territorial efectivo."
             exit 56
@@ -635,7 +635,7 @@ jobs:
             echo "::error::La fuente fue preparada, pero no quedó persistido su estado PENDING de generación: $GENERATION_PENDING_RESULT"
             exit 56
           fi
-          python herramientas/evaluar_persistencia_preparacion.py terminal \
+          python motor/herramientas/evaluar_persistencia_preparacion.py terminal \
             --preparation-result "$PREPARATION_RESULT" \
             --registration-result "$REGISTRATION_RESULT" \
             --persist-state "$PERSIST_STATE"

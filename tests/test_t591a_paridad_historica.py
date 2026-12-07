@@ -60,7 +60,7 @@ def _bash(script, env):
 
 
 def _plan(eleccion, territorios, modo="Comprobar y lanzar", rama="main", publicar="no"):
-    # el bloque llama a herramientas/… con ruta relativa: se ejecuta desde la raíz con un enlace
+    # el bloque llama a motor/herramientas/… con ruta relativa: se ejecuta desde la raíz con un enlace
     script = f'cd "{ROOT}"\n' + _paso("historico_plan", paso_id="plan").replace(
         "plan.json", '"$TMPP/plan.json"').replace("plan.md", '"$TMPP/plan.md"').replace(
         "filas.json", '"$TMPP/filas.json"').replace("pruebas.json", '"$TMPP/pruebas.json"').replace(
@@ -155,7 +155,7 @@ class CredencialesPasoA(unittest.TestCase):
 
     def _tokens_que_lee(self):
         import re
-        src = (ROOT / "herramientas" / "historico_campana.py").read_text(encoding="utf-8")
+        src = (ROOT / "motor/herramientas" / "historico_campana.py").read_text(encoding="utf-8")
         nombres = set(re.findall(r"os\.environ\.get\(\"([A-Z_]+)\"", src))
         tokens = {n for n in nombres if n.endswith("TOKEN")}
         self.assertEqual(tokens, {"GH_TOKEN", "GITHUB_TOKEN"})  # si cambia, revisar los jobs

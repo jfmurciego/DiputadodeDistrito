@@ -5,8 +5,8 @@ editions:
   '2025':
     territory_declared: true
     preparation_status: READY
-    contract_path: territorios/aragon/config/aragon_2025.yaml
-    territorial_source_declaration: territorios/aragon/config/fuentes_oficiales.yaml
+    contract_path: motor/territorios/aragon/config/aragon_2025.yaml
+    territorial_source_declaration: motor/territorios/aragon/config/fuentes_oficiales.yaml
     electoral_source_declaration: null
     territorial_sources_prepared: true
     territorial_contract_complete: true
@@ -14,10 +14,10 @@ editions:
     electoral_source_prepared: true
     electoral_product_available: true
     evidence:
-      territorial_product: territorios/aragon/evidencia/catalogo/territorial_product_2025.json
-      territorial_product_source_lineage: territorios/aragon/evidencia/linaje_producto_territorial/36321736287.json
-      electoral_source: territorios/aragon/evidencia/catalogo/electoral_source_2025.json
-      electoral_product: territorios/aragon/evidencia/catalogo/electoral_product_2025.json
+      territorial_product: motor/territorios/aragon/evidencia/catalogo/territorial_product_2025.json
+      territorial_product_source_lineage: motor/territorios/aragon/evidencia/linaje_producto_territorial/36321736287.json
+      electoral_source: motor/territorios/aragon/evidencia/catalogo/electoral_source_2025.json
+      electoral_product: motor/territorios/aragon/evidencia/catalogo/electoral_product_2025.json
     territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
     production_authorization: AUTHORIZED
     last_valid_checkpoint:
@@ -26,7 +26,7 @@ editions:
     independent_source_evidence:
       status: AUTHENTIC_EVIDENCE_ONLY_HISTORICAL_PRODUCT_LINEAGE_PRESERVED
       promoted: false
-      receipt_path: territorios/aragon/evidencia/fuentes_territoriales/2025/e93472693aea78e48318bdf65a612c72d5bd1cd559b472b12ce0cfeb251b83ac/38093067883/receipt.json
+      receipt_path: motor/territorios/aragon/evidencia/fuentes_territoriales/2025/e93472693aea78e48318bdf65a612c72d5bd1cd559b472b12ce0cfeb251b83ac/38093067883/receipt.json
       run_id: 38093067883
       artifact_name: ddd-source-package-aragon-2025-38093067883
       artifact_sha256: 35adcbfcf41619c3e54219714aefac5b4885fae0ccd08ae5fcf9930e0528db51
@@ -47,4 +47,4 @@ editions:
       population_year: 2025
       section_year: 2025
       territorial_identity_sha256: 4ec21d6470c2dd934d4785e1a6e906d49a230a82dc7078218f224c91159afce0
-      receipt_path: territorios/aragon/evidencia/fuentes_territoriales/2025/4ec21d6470c2dd934d4785e1a6e906d49a230a82dc7078218f224c91159afce0/35728613828/receipt.json
+      receipt_path: motor/territorios/aragon/evidencia/fuentes_territoriales/2025/4ec21d6470c2dd934d4785e1a6e906d49a230a82dc7078218f224c91159afce0/35728613828/receipt.json

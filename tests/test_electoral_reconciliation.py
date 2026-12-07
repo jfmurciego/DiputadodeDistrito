@@ -244,7 +244,7 @@ class GovernedLossExceptionTests(unittest.TestCase):
         import yaml
         from pathlib import Path
         root = Path(__file__).resolve().parents[1]
-        data = yaml.safe_load((root / "configuracion/excepciones_reconciliacion_electoral_2025.yaml").read_text(encoding="utf-8"))
+        data = yaml.safe_load((root / "motor/configuracion/excepciones_reconciliacion_electoral_2025.yaml").read_text(encoding="utf-8"))
         from ddd_core.electoral_reconciliation import _loss_limit
         from fractions import Fraction
         self.assertEqual(Fraction(1, 50), _loss_limit({"loss_exception": data["elections"]["galicia_parlamento_2024"]}))

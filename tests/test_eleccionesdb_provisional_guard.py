@@ -7,7 +7,7 @@ import unittest
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-ADAPTER = ROOT / "herramientas/adaptador_eleccionesdb.py"
+ADAPTER = ROOT / "motor/herramientas/adaptador_eleccionesdb.py"
 
 
 def load_adapter():

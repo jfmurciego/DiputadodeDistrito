@@ -21,9 +21,9 @@
     "sha_desde": "92e213532e3d0908432fe5d74a0dde26cdd5a453",
     "sha_candidato": "88625c40e0d8d1857fe337c4b405f1a180637ba8",
     "ficheros": [
-      "herramientas/materializar_contrato_generacion.py"
+      "motor/herramientas/materializar_contrato_generacion.py"
     ],
-    "comando": "git diff 92e213532e3d0908432fe5d74a0dde26cdd5a453 88625c40e0d8d1857fe337c4b405f1a180637ba8 -- herramientas/materializar_contrato_generacion.py"
+    "comando": "git diff 92e213532e3d0908432fe5d74a0dde26cdd5a453 88625c40e0d8d1857fe337c4b405f1a180637ba8 -- motor/herramientas/materializar_contrato_generacion.py"
   },
   "esperado": {
     "veredicto": "BLOQUEAR",
@@ -31,7 +31,7 @@
       "politica_no_reaplicada"
     ],
     "ficheros": [
-      "herramientas/materializar_contrato_generacion.py"
+      "motor/herramientas/materializar_contrato_generacion.py"
     ],
     "claves": [
       "apply_policy_population_limits",

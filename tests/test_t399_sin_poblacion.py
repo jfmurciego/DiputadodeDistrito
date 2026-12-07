@@ -20,7 +20,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import contrato_historico_epoca as che  # noqa: E402
 from test_t365_historico_epoca import BASE, _contrato_sintetico, _sha  # noqa: E402
@@ -104,9 +104,9 @@ class MaterializarConRelleno(unittest.TestCase):
     def _arbol(self, d: Path, declarar: bool, estado: str = "LISTA"):
         import yaml
         root, fuentes = d / "root", d / "fuentes"
-        (root / "territorios/nac22/config").mkdir(parents=True)
+        (root / "motor/territorios/nac22/config").mkdir(parents=True)
         fuentes.mkdir()
-        base = root / "territorios/nac22/config/nac22_2025.yaml"
+        base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
         base.write_text(yaml.safe_dump(BASE), encoding="utf-8")
         (fuentes / "seccionado_2020.zip").write_bytes(b"zip")
         (fuentes / "tabla.csv").write_text("elección,sección,población,origen,año_fuente_relleno\n"
@@ -354,7 +354,7 @@ class SemaforoNoLeeContratosHistoricos(unittest.TestCase):
     """`campana_estado` aún no lee el estado de los contratos históricos (T-378 lo hará): cuando lo haga, `APARTADA_VOTOS` debe ser rojo (no LISTA → no declarable, D-154)."""
 
     def test_campana_estado_no_lee_estados_de_contratos_historicos(self):
-        src = (ROOT / "herramientas/campana_estado.py").read_text(encoding="utf-8")
+        src = (ROOT / "motor/herramientas/campana_estado.py").read_text(encoding="utf-8")
         for palabra in ("historico_epoca", "APARTADA_VOTOS", "BLOQUEADA_RELLENO"):
             self.assertNotIn(palabra, src, "campana_estado ya lee contratos históricos: añade APARTADA_VOTOS como causa roja")
 
@@ -383,7 +383,7 @@ class ContratoDe2011(unittest.TestCase):
         self.assertEqual(c["provincias"]["36"]["poblacion"]["secciones_sin_dato"], [])  # D-185: residuo del total municipal (6.073 − 6.075 < 0 → 0)
         r36 = {x["seccion"]: x for x in c["provincias"]["36"]["poblacion"]["sin_poblacion_resuelto"]["rellenadas"]}["3605901003"]
         self.assertEqual((r36["poblacion"], r36["ajuste"]), (0, "residuo_municipal_censo"))
-        decl = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
+        decl = json.loads((ROOT / "motor/configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
         self.assertEqual(c["poblacion"]["total_municipal_oficial"]["sha256"], decl["fuente"]["sha256"])
         self.assertEqual(sum(len(p["poblacion"].get("sin_poblacion_resuelto", {}).get("rellenadas", [])) for p in c["provincias"].values()), 42)  # 41 con Atlas + 3605901003 con el residuo municipal (D-200: 3501603042 ya no se rellena)
 

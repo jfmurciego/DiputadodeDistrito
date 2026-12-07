@@ -1,5 +1,5 @@
 """Verifica que el motor de producción M05 conserva todos los controles
-declarados en configuracion/controles_obligatorios.yaml.
+declarados en motor/configuracion/controles_obligatorios.yaml.
 
 Es un análisis estático: no importa gerrychain ni ejecuta el motor, así que
 corre en la CI general sin el entorno aislado de GerryChain.
@@ -17,7 +17,7 @@ from pathlib import Path
 import yaml
 
 RAIZ = Path(__file__).resolve().parents[1]
-REGISTRO = RAIZ / "configuracion" / "controles_obligatorios.yaml"
+REGISTRO = RAIZ / "motor/configuracion" / "controles_obligatorios.yaml"
 
 
 def _cargar() -> tuple[dict, str, ast.Module]:

@@ -21,7 +21,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import archivar_artefactos_r2 as ar  # noqa: E402
 import doble_vuelta_cobertura as cob  # noqa: E402
 
@@ -74,15 +74,15 @@ class DobleVueltaEnP30(unittest.TestCase):
 
     def test_el_directorio_solo_queda_si_ambas_herramientas_terminan_bien(self):
         run = self.paso["run"]
-        i = {k: run.index(k) for k in ("rm -rf doble_vuelta\n", "trap '", "mkdir -p doble_vuelta", "doble_vuelta_cobertura.py", "herramientas/doble_vuelta.py", "ok=1")}
-        self.assertEqual(sorted(i, key=i.get), ["rm -rf doble_vuelta\n", "trap '", "mkdir -p doble_vuelta", "doble_vuelta_cobertura.py", "herramientas/doble_vuelta.py", "ok=1"])
+        i = {k: run.index(k) for k in ("rm -rf doble_vuelta\n", "trap '", "mkdir -p doble_vuelta", "doble_vuelta_cobertura.py", "motor/herramientas/doble_vuelta.py", "ok=1")}
+        self.assertEqual(sorted(i, key=i.get), ["rm -rf doble_vuelta\n", "trap '", "mkdir -p doble_vuelta", "doble_vuelta_cobertura.py", "motor/herramientas/doble_vuelta.py", "ok=1"])
         self.assertIn('[[ "$ok" == 1 ]] || rm -rf doble_vuelta', run)
 
     def test_ambas_herramientas_pasan_el_alias(self):
         run = self.paso["run"]
         self.assertEqual(run.count('--alias "$alias"'), 2)
-        self.assertIn("alias=configuracion/alias_partidos_generales.csv", run)
-        self.assertTrue((ROOT / "configuracion/alias_partidos_generales.csv").is_file())
+        self.assertIn("alias=motor/configuracion/alias_partidos_generales.csv", run)
+        self.assertTrue((ROOT / "motor/configuracion/alias_partidos_generales.csv").is_file())
 
     def test_va_despues_de_m08_y_antes_del_archivo(self):
         n = [s.get("name") for s in pasos(self.texto)]

@@ -27,7 +27,7 @@ from ddd_motor2.reglas import Criterio, Reglas  # noqa: E402
 from herramientas.certificador_exacto import juzgar  # noqa: E402
 
 F = ROOT / "tests" / "fixtures" / "t194b_soria_real"
-CONTRATO = ROOT / "territorios" / "congreso350_soria" / "config" / "congreso350_soria_2025.yaml"
+CONTRATO = ROOT / "motor/territorios" / "congreso350_soria" / "config" / "congreso350_soria_2025.yaml"
 COLUMNAS = ["CUSEC_KEY", "district_id", "section_pop", "CPRO", "CUMUN"]
 
 

@@ -37,14 +37,14 @@ def load_module(relative_path: str, name: str):
     return module
 
 
-M07 = load_module("modulos/07_agregar_resultados_electorales.py", "ddd_m07_r039")
-M08 = load_module("modulos/08_integrar_resultados.py", "ddd_m08_r039")
+M07 = load_module("motor/modulos/07_agregar_resultados_electorales.py", "ddd_m07_r039")
+M08 = load_module("motor/modulos/08_integrar_resultados.py", "ddd_m08_r039")
 
 
 class R039ElectoralContract(unittest.TestCase):
     # foto: 2026-12-05 contrato electoral de Aragón 2023: sha256 anclado y 15 siglas del diccionario de partidos; la elección es histórica
     def test_contrato_aragon_verifica_hash_y_todas_las_siglas(self):
-        config_path = ROOT / "territorios/aut02/config/aut02_2025.yaml"
+        config_path = ROOT / "motor/territorios/aut02/config/aut02_2025.yaml"
         config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
         m07 = config["modulos"]["modulo_07_agregar_resultados_electorales"]
         self.assertEqual(
@@ -74,7 +74,7 @@ class R039ElectoralContract(unittest.TestCase):
             self.assertEqual(len(observed), 15)
             self.assertIn("IU_MOVIMIENTO_SUMAR", observed)
         else:
-            manifest = (ROOT / "territorios/aut02/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
+            manifest = (ROOT / "motor/territorios/aut02/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
             self.assertIn(
                 f"{source_record['sha256']}  {source_record['path']}",
                 manifest,
@@ -159,8 +159,8 @@ class R039ElectoralContract(unittest.TestCase):
             M08.integrate_results(geometry, pd.concat([complete, complete.iloc[:1]]))
 
     def test_modulos_no_contienen_tablas_ni_nombres_territoriales(self):
-        m07_text = (ROOT / "modulos/07_agregar_resultados_electorales.py").read_text(encoding="utf-8")
-        m08_text = (ROOT / "modulos/08_integrar_resultados.py").read_text(encoding="utf-8")
+        m07_text = (ROOT / "motor/modulos/07_agregar_resultados_electorales.py").read_text(encoding="utf-8")
+        m08_text = (ROOT / "motor/modulos/08_integrar_resultados.py").read_text(encoding="utf-8")
         for forbidden in ("RTVE", "aut02", "PP", "PSOE", "PODEMOS"):
             self.assertNotIn(forbidden, m07_text + m08_text)
 

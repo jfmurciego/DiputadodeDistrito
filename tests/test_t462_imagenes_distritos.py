@@ -25,7 +25,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import imagenes_distritos as im  # noqa: E402
 
@@ -577,7 +577,7 @@ class ElegirPrevio(unittest.TestCase):  # T-508
         self.assertIsNone(im.elegir_previo(malos))
 
     def test_cli_elegir_previo(self):
-        r = subprocess.run([sys.executable, str(ROOT / "herramientas" / "imagenes_distritos.py"), "elegir-previo"],
+        r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "imagenes_distritos.py"), "elegir-previo"],
                            input="\n".join([self._a(5, dia=4), self._a(6, rama="x", dia=9)]), capture_output=True, text=True)
         self.assertEqual((r.returncode, r.stdout.strip()), (0, "5 sha256:" + "a" * 64))
 

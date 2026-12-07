@@ -33,7 +33,7 @@ jobs:
           def ck(i,label,fn):
             try: checks.append({"id":i,"label":label,"status":"PASS" if fn() else "FAIL"})
             except Exception as e: checks.append({"id":i,"label":label,"status":"FAIL","detail":str(e)})
-          cfgs=[r/"territorios/aragon/config/aragon_2025.yaml",r/"territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml",r/"territorios/extremadura/config/extremadura_2025.yaml"]
+          cfgs=[r/"motor/territorios/aragon/config/aragon_2025.yaml",r/"motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml",r/"motor/territorios/extremadura/config/extremadura_2025.yaml"]
           for n,p in enumerate(cfgs,1):
             text=p.read_text(); ck(f"C{n:02d}","contrato explícito "+p.parent.parent.name,lambda text=text:all(x in text for x in ["population_floor_ratio:","population_cap_ratio:","target_tolerance_ratio:"]))
           geo=[
@@ -41,12 +41,12 @@ jobs:
             r/"datos/resultados/lotes_autonomos/gh-34713827926-1/lote-recibido/lote-cyl/castilla_y_leon_distritos.geojson"]
           for n,p in enumerate(geo,10):
             ck(f"C{n:02d}","GeoJSON "+p.stem,lambda p=p:json.loads(p.read_text())["type"]=="FeatureCollection")
-          cats=[r/"territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",r/"territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",r/"territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv"]
+          cats=[r/"motor/territorios/aragon/resultados/ejecuciones/gh-34599224954-1/M06/catalogo_distritos.csv",r/"motor/territorios/castilla_y_leon/resultados/ejecuciones/gh-34701897922-1/M06/catalogo_distritos.csv",r/"motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv"]
           compactness={}
           for p in cats:
             rows=list(csv.DictReader(p.open())); vals=[float(x.get("polsby_popper",x.get("compactness_polsby_popper"))) for x in rows]
             compactness[p.parts[1]]={"n":len(vals),"median":statistics.median(vals),"minimum":min(vals),"below_0_15":sum(x<.15 for x in vals)}
-          root=r/"datos/resultados/ejecuciones"; ar=r/"territorios/aragon/resultados/ejecuciones"
+          root=r/"datos/resultados/ejecuciones"; ar=r/"motor/territorios/aragon/resultados/ejecuciones"
           common=[p.relative_to(root) for p in root.rglob("*") if p.is_file() and (ar/p.relative_to(root)).is_file()]
           exact=sum((root/p).read_bytes()==(ar/p).read_bytes() for p in common)
           ck("C20","duplicación Aragón cuantificada",lambda:len(common)>=0)
@@ -90,12 +90,12 @@ jobs:
           mkdir -p salida/extremadura
           python3 - <<'PY'
           import csv,json,pathlib
-          r=pathlib.Path("."); p=r/"territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv"
+          r=pathlib.Path("."); p=r/"motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/M06/catalogo_distritos.csv"
           rows=list(csv.DictReader(p.open())); out=[]
           for x in rows:
             dev=float(x.get("relative_deviation",x.get("deviation_ratio",0)))
             if abs(dev)>0.10: out.append({"district_id":x.get("district_id"),"relative_deviation":dev,"population":x.get("district_pop",x.get("population"))})
-          val=json.loads((r/"territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/VALIDACION.json").read_text())
+          val=json.loads((r/"motor/territorios/extremadura/resultados/ejecuciones/gh-34703213474-1/VALIDACION.json").read_text())
           pathlib.Path("salida/extremadura/DIAGNOSTICO.json").write_text(json.dumps({"status":"EXPERIMENTAL_BLOCKED","outside_target_tolerance":out,"validation":val},ensure_ascii=False,indent=2))
           PY
           rc=$?

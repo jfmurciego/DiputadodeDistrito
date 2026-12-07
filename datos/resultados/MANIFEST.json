@@ -1,6 +1,6 @@
 {
  "schema": "ddd.resultados-ligeros/1.0",
- "origen": "orchestracion/publicaciones_visor.json (canonical_m08)",
+ "origen": "motor/orchestracion/publicaciones_visor.json (canonical_m08)",
  "territorios": {
   "aut01": {
    "run_id": "43736363274",

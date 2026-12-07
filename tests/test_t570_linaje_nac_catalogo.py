@@ -93,18 +93,18 @@ class LinajeCongreso(unittest.TestCase):
     def test_nac22_catalogo_apunta_al_paquete_que_enlaza_su_manifiesto(self):
         """Invariante válido en cualquier estado: si el producto M06 enlaza un paquete, el catálogo apunta al mismo
         o hay una pendiente explícita (generation_preflight PENDING) ligada al paquete registrado."""
-        cat = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        cat = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         ed = _fila_2025(cat, "nac22")
         prep = ed["preparation_evidence"]
         self.assertTrue(prep.get("run_id") and prep.get("artifact_sha256"))
         try:
-            bloq = bloqueos_de_linaje(ROOT / "configuracion/catalogo_preparacion.yaml", territorios=["nac22"])
+            bloq = bloqueos_de_linaje(ROOT / "motor/configuracion/catalogo_preparacion.yaml", territorios=["nac22"])
         except Exception as exc:  # noqa: BLE001
             self.fail(str(exc))
         self.assertEqual(bloq, {})
 
     def test_las_52_planifican_sin_bloqueo_de_linaje(self):
-        self.assertEqual(bloqueos_de_linaje(ROOT / "configuracion/catalogo_preparacion.yaml"), {})
+        self.assertEqual(bloqueos_de_linaje(ROOT / "motor/configuracion/catalogo_preparacion.yaml"), {})
 
 
 class GeneracionPendiente(unittest.TestCase):
@@ -116,7 +116,7 @@ class GeneracionPendiente(unittest.TestCase):
         self.raiz = Path(tmp.name)
 
     def _catalogo_temporal(self, cambios: dict):
-        cat = copy.deepcopy(yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")))
+        cat = copy.deepcopy(yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")))
         for t, f in cambios.items():
             f(_fila_2025(cat, t))
         ruta = self.raiz / "catalogo.yaml"
@@ -184,7 +184,7 @@ class GeneracionPendiente(unittest.TestCase):
         ruta, cat = self._catalogo_temporal({t: self._con_pendiente(t, 46800000002, "1" * 64) for t in ids})
         self.assertTrue(generacion_pendiente(_fila_2025(cat, "nac08"), self.raiz))
         self.assertEqual(bloqueos_de_linaje(ruta, territorios=ids, raiz_evidencia=self.raiz), {})
-        real = ROOT / "configuracion/catalogo_preparacion.yaml"
+        real = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
         self.assertEqual(bloqueos_de_linaje(real, territorios=["nac08"]), {})
 
 

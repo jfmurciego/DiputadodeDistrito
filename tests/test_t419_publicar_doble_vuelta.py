@@ -21,7 +21,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import publicar_doble_vuelta as pdv  # noqa: E402
 
 ENC = ("district_id,escenario,vuelta_decisiva,candidatura_ganadora,bloque_ganador,votos_1v,cuota_1v,finalista_a,finalista_b,votos_a_2v,votos_b_2v,"
@@ -84,9 +84,9 @@ class Montaje:
                 indice[t] = {"geojson": {"sha256": sha(g)}}
         sitio.mkdir(parents=True, exist_ok=True)
         (sitio / "INDEX.json").write_text(json.dumps({"territorios": indice}), encoding="utf-8")
-        (td / "orchestracion").mkdir()
-        (td / "configuracion").mkdir()
-        (td / "orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": [
+        (td / "motor/orchestracion").mkdir()
+        (td / "motor/configuracion").mkdir()
+        (td / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": [
             {"kind": "canonical_m08", "territory_id": t, "territory_label": f"Congreso {n}"} for t, n in (("nac01", "Álava"), ("nac02", "Albacete"))]}), encoding="utf-8")
         filas = []
         for t, (run, z) in zip(("nac01", "nac02"), zips.items()):
@@ -103,7 +103,7 @@ class Montaje:
         self.escribir_pin()
 
     def escribir_pin(self):
-        (self.td / "configuracion/doble_vuelta_publicada.json").write_text(json.dumps(self.pin), encoding="utf-8")
+        (self.td / "motor/configuracion/doble_vuelta_publicada.json").write_text(json.dumps(self.pin), encoding="utf-8")
 
     def cp(self, origen, destino, extra=None):
         clave = origen.split("/", 3)[3]
@@ -247,7 +247,7 @@ class Publicar(unittest.TestCase):
 
     def test_sin_fijado_no_hace_nada(self):
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
-            Path(t, "configuracion").mkdir()
+            Path(t, "motor/configuracion").mkdir()
             self.assertIsNone(pdv.publicar(Path(t), Path(d), lambda *a: 1 / 0, "b"))
             self.assertEqual(list(Path(d).iterdir()), [])
 
@@ -363,7 +363,7 @@ class Publicar(unittest.TestCase):
 
     def test_main_sin_credenciales_y_sin_fijado(self):
         with mock.patch.dict(os.environ, {}, clear=True):
-            self.assertEqual(pdv.main(["--destino", "/tmp/x", "--fijado", "configuracion/no_existe.json"]), 0)
+            self.assertEqual(pdv.main(["--destino", "/tmp/x", "--fijado", "motor/configuracion/no_existe.json"]), 0)
 
 
 class WorkflowP40(unittest.TestCase):
@@ -463,7 +463,7 @@ class Fijado(unittest.TestCase):
         # control: con un informe cuyo sha256 NO es el fijado, el publicador falla cerrado (no publica con otra huella)
         with tempfile.TemporaryDirectory() as t, tempfile.TemporaryDirectory() as d:
             m = Montaje(Path(t), zips_buenos())
-            (Path(t) / "configuracion/doble_vuelta_publicada.json").write_text((ROOT / pdv.FIJADO).read_text(encoding="utf-8"), encoding="utf-8")
+            (Path(t) / "motor/configuracion/doble_vuelta_publicada.json").write_text((ROOT / pdv.FIJADO).read_text(encoding="utf-8"), encoding="utf-8")
             m.objetos[self.pin["informe_clave"]] = m.informe  # sirve OTRO informe con ese nombre
             with self.assertRaisesRegex(pdv.DobleVueltaError, "INFORME_SHA256_DISTINTO"):
                 pdv.publicar(Path(t), Path(d), m.cp, "b", "2026-11-19", sitio=Path(t) / "sitio")

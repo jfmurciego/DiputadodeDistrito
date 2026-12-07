@@ -314,7 +314,7 @@
    "lineas": [
     "congreso_las_palmas (confirmar con TERRITORY:), run 41358199178",
     "Paso de la 04 sin identificar: leer anotaciones del job y MANIFEST.json de diagnostico/auto/",
-    "Sin mensaje en el caso; mirar CHECKPOINT_RUN_ID y si cambió modulos/04",
+    "Sin mensaje en el caso; mirar CHECKPOINT_RUN_ID y si cambió motor/modulos/04",
     "Causa no determinada; no inventarla ni relanzar para ver qué pasa",
     "Solo lectura: informar al propietario; si hace falta 00, pedirla al operador con permiso explícito"
    ],

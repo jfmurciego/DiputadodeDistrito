@@ -4,7 +4,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 Qué vigila (sobre el YAML real, sin red): (1) el paso de `revisor_comprobar` se ejecuta de verdad con un `gh` simulado y la herramienta real
-`herramientas/exigir_revision.py`, bajo `bash -eo pipefail`: obligatoria con o sin etiqueta, falla cerrado si la API falla, sin token o en un fork
+`motor/herramientas/exigir_revision.py`, bajo `bash -eo pipefail`: obligatoria con o sin etiqueta, falla cerrado si la API falla, sin token o en un fork
 con obligación no se omite en silencio; (2) `veredicto` corre y falla cerrado cuando la revisión es obligatoria; (3) controles negativos.
 Los valores esperados son literales (rutas, salidas), no recalculados con el código.
 """
@@ -53,7 +53,7 @@ def ejecutar(ficheros_paginas, etiqueta="false", token="t", head_repo="o/r", fal
         (t / "paginas.txt").write_text("\n".join(json.dumps(p) for p in ficheros_paginas), encoding="utf-8")
         trabajo = t / "w"
         trabajo.mkdir()
-        (trabajo / "herramientas").symlink_to(ROOT / "herramientas")
+        (trabajo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         salida = t / "out.txt"
         salida.write_text("", encoding="utf-8")
         env = {"PATH": f"{t / 'bin'}:{os.environ['PATH']}", "GITHUB_OUTPUT": str(salida), "GITHUB_REPOSITORY": repo,
@@ -95,8 +95,8 @@ class PasoComprobar(unittest.TestCase):
         self.assertEqual((rc, out), (0, {"obligatoria": "false", "listo": "true"}))
 
     def test_cada_ruta_protegida_obliga(self):
-        for ruta in (".claude/hooks/rol_herramientas.py", ".claude/agents/revisor.md", "herramientas/decidir_auto_merge.py",
-                     "herramientas/exigir_revision.py", "configuracion/controles_obligatorios.yaml"):
+        for ruta in (".claude/hooks/rol_herramientas.py", ".claude/agents/revisor.md", "motor/herramientas/decidir_auto_merge.py",
+                     "motor/herramientas/exigir_revision.py", "motor/configuracion/controles_obligatorios.yaml"):
             with self.subTest(ruta=ruta):
                 self.assertEqual(ejecutar([fichs(ruta)])[1]["obligatoria"], "true")
 

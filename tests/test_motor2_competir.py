@@ -129,7 +129,7 @@ class FirmaBanco(unittest.TestCase):
         import importlib.util
         from ddd_motor2.competidor import parser, territorio_de
         self.assertIsNotNone(importlib.util.find_spec("ddd_motor2.competidor"))
-        a = parser().parse_args(["--params", "territorios/huesca/config/huesca_2025.yaml", "--run-id", "banco-x",
+        a = parser().parse_args(["--params", "motor/territorios/huesca/config/huesca_2025.yaml", "--run-id", "banco-x",
                                  "--semilla", "3"])
         self.assertEqual((a.run_id, a.semilla, a.cadenas), ("banco-x", 3, 5))
         self.assertEqual(territorio_de(Path(a.params)), "huesca")

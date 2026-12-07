@@ -4,11 +4,11 @@
 # ESTADO: candidato
 # CAMBIOS: 1.1.0 (T-388, D-146): job `zenodo` tras la Release: deposita los mapas (CC BY 4.0, sin código) por la API de Zenodo; botón `destino` (prueba | Zenodo). 1.0.0: T-370 (D-133, migración paso 4): fichero nuevo; sustituye a publicar-version-mapa.yml 1.1.2 («P60 Publicación académica»).
 # MOTIVO: un solo botón sin parámetros técnicos: territorios (códigos o «todos» = los publicados). El M06 sale del visor
-#   (blob de orchestracion/publicaciones_visor.json con su sha256, no un artefacto de Actions). Versión automática (D-88/D-94).
+#   (blob de motor/orchestracion/publicaciones_visor.json con su sha256, no un artefacto de Actions). Versión automática (D-88/D-94).
 # ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.0.0_20261116.yml
 # Publica mapas como versión inmutable: manifiesto SHA-256, atestación SLSA firmada con Sigstore y GitHub Release.
 # Una Release por lote, `mapas-v<versión>`, con todos los territorios elegidos; el job `zenodo` la deposita por la API
-# (herramientas/zenodo_deposito.py; sin integración GitHub–Zenodo) y Zenodo asigna el DOI (uno por versión de la serie). Versión: 1.0.0 la primera; sube la menor si cambia el mapa; se NIEGA si no cambia.
+# (motor/herramientas/zenodo_deposito.py; sin integración GitHub–Zenodo) y Zenodo asigna el DOI (uno por versión de la serie). Versión: 1.0.0 la primera; sube la menor si cambia el mapa; se NIEGA si no cambia.
 # El entorno `publicacion`, la atestación y el empaquetado determinista son los de la versión anterior.
 name: P50 Publicación académica
 
@@ -66,7 +66,7 @@ jobs:
             gh api "repos/$GITHUB_REPOSITORY/releases" --paginate --jq '.[].tag_name'
             gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/mapas-v" --paginate --jq '.[].ref | sub("^refs/tags/"; "")'
           } | sort -u > tags.txt
-          ult="$(python3 herramientas/p50_resolver.py ultima --tags tags.txt)"
+          ult="$(python3 motor/herramientas/p50_resolver.py ultima --tags tags.txt)"
           previo=""
           if [[ -n "$ult" ]]; then
             id="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/$ult" --jq '[.assets[] | select(.name=="MAPAS.json")][0].id // empty')"
@@ -75,7 +75,7 @@ jobs:
               previo=MAPAS_previo.json
             fi
           fi
-          python3 herramientas/p50_resolver.py plan --territorios "$TERRITORIOS" --tags tags.txt --previo "$previo" > plan.json
+          python3 motor/herramientas/p50_resolver.py plan --territorios "$TERRITORIOS" --tags tags.txt --previo "$previo" > plan.json
           jq . plan.json
           echo "version=$(jq -r .version plan.json)" >> "$GITHUB_OUTPUT"
           echo "tag=$(jq -r .tag plan.json)" >> "$GITHUB_OUTPUT"
@@ -115,8 +115,8 @@ jobs:
         run: |
           set -euo pipefail
           while IFS=$'\t' read -r T RUN BLOB SHA; do
-            python3 herramientas/p50_resolver.py blob --repo "$GITHUB_REPOSITORY" --blob-sha "$BLOB" --sha256 "$SHA" \
-              --salida "paquetes/$T/productos/${T}_m06_${RUN}.zip"
+            python3 motor/herramientas/p50_resolver.py blob --repo "$GITHUB_REPOSITORY" --blob-sha "$BLOB" --sha256 "$SHA" \
+              --salida "motor/paquetes/$T/productos/${T}_m06_${RUN}.zip"
           done < <(jq -r '.territorios[] | [.territory_id, .run_id, .blob_sha, .sha256] | @tsv' plan.json)
 
       - name: Añadir contexto de linaje
@@ -124,11 +124,11 @@ jobs:
           set -euo pipefail
           export SRC_SHA="$(git rev-parse HEAD)"
           while IFS=$'\t' read -r T RUN BLOB SHA; do
-            test -d "territorios/$T" || { echo "::error::Territorio desconocido: $T"; exit 1; }
-            mkdir -p "paquetes/$T/contexto"
-            cp -r "territorios/$T/config" "paquetes/$T/contexto/config"
-            cp configuracion/controles_obligatorios.yaml "paquetes/$T/contexto/"
-            cp CITATION.cff "paquetes/$T/"
+            test -d "motor/territorios/$T" || { echo "::error::Territorio desconocido: $T"; exit 1; }
+            mkdir -p "motor/paquetes/$T/contexto"
+            cp -r "motor/territorios/$T/config" "motor/paquetes/$T/contexto/config"
+            cp motor/configuracion/controles_obligatorios.yaml "motor/paquetes/$T/contexto/"
+            cp CITATION.cff "motor/paquetes/$T/"
             T="$T" RUN="$RUN" BLOB="$BLOB" SHA="$SHA" python3 - <<PY
           import json, os, datetime
           t = os.environ["T"]
@@ -143,14 +143,14 @@ jobs:
             "sha256": os.environ["SHA"],
             "published_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
             "oficial": False,
-          }, open(f"paquetes/{t}/LINAJE.json", "w"), ensure_ascii=False, indent=2)
+          }, open(f"motor/paquetes/{t}/LINAJE.json", "w"), ensure_ascii=False, indent=2)
           PY
           done < <(jq -r '.territorios[] | [.territory_id, .run_id, .blob_sha, .sha256] | @tsv' plan.json)
 
       - name: Manifiesto SHA-256
         run: |
           set -euo pipefail
-          for d in paquetes/*/; do
+          for d in motor/paquetes/*/; do
             (cd "$d" && find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS && cat SHA256SUMS)
           done
 
@@ -158,11 +158,11 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p salida
-          for d in paquetes/*/; do
+          for d in motor/paquetes/*/; do
             T="$(basename "$d")"
             out="salida/ddd-${T}-v${V}.tar.gz"
             tar --sort=name --mtime='1980-01-01 00:00Z' --owner=0 --group=0 --numeric-owner \
-                -czf "$out" -C "paquetes/$T" .
+                -czf "$out" -C "motor/paquetes/$T" .
           done
           (cd salida && sha256sum ddd-*-v*.tar.gz > SHA256SUMS)
           cp plan.json salida/PLAN.json
@@ -204,7 +204,7 @@ jobs:
           set -euo pipefail
           mkdir -p zen
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir zen --pattern 'ddd-*-v*.tar.gz' --pattern SHA256SUMS
-          python3 herramientas/zenodo_deposito.py linaje --dir zen --salida zen/LINAJE.json
+          python3 motor/herramientas/zenodo_deposito.py linaje --dir zen --salida zen/LINAJE.json
           cp docs/zenodo/LICENCIA_CC-BY-4.0.txt docs/zenodo/NOTA_FUENTES.md zen/
           ls -l zen
 
@@ -214,7 +214,7 @@ jobs:
           ZENODO_TOKEN: ${{ secrets.ZENODO_SANDBOX_TOKEN }}   # solo este secreto, solo en este paso; sin respaldo cruzado
         run: |
           set -euo pipefail
-          python3 herramientas/zenodo_deposito.py depositar --destino prueba --version "$V" --tag "$TAG" \
+          python3 motor/herramientas/zenodo_deposito.py depositar --destino prueba --version "$V" --tag "$TAG" \
             --repo "$GITHUB_REPOSITORY" --ficheros zen/* > informe_zenodo.json
           jq -r '"- Depósito de prueba: \(.doi // "sin publicar") · concepto nuevo: \(.concepto_nuevo)"' informe_zenodo.json >> "$GITHUB_STEP_SUMMARY"
 
@@ -227,7 +227,7 @@ jobs:
           set -euo pipefail
           extra=()
           if [[ "$CONCEPTO_NUEVO" == "true" ]]; then extra=(--permitir-concepto-nuevo); fi
-          python3 herramientas/zenodo_deposito.py depositar --destino Zenodo --version "$V" --tag "$TAG" \
+          python3 motor/herramientas/zenodo_deposito.py depositar --destino Zenodo --version "$V" --tag "$TAG" \
             --repo "$GITHUB_REPOSITORY" --ficheros zen/* "${extra[@]}" > informe_zenodo.json
           {
             echo "### Depósito en Zenodo"

@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import bloques_autonomicas as ba  # noqa: E402
 import doble_vuelta as dv  # noqa: E402
 
@@ -42,7 +42,7 @@ class BloquesAutonomicas(unittest.TestCase):
         self.assertEqual(dv.cargar_alias(a, "2023-05", "aut15")["PSN-PSOE"], "PSOE")
 
     def test_sin_comunidad_el_alias_general_no_cambia(self):
-        a = ROOT / "configuracion/alias_partidos_generales.csv"
+        a = ROOT / "motor/configuracion/alias_partidos_generales.csv"
         self.assertEqual(dv.cargar_alias(a, "2023-07"), dv.cargar_alias(a, "2023-07", None))
 
     def test_extremo_a_extremo_sin_votos_sin_casar(self):

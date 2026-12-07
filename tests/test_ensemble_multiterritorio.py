@@ -27,20 +27,20 @@ from ddd_ensemble.ensemble_plan import (
 
 ROOT = Path(__file__).resolve().parents[1]
 TERRITORIES = {
-    "aut02": ("territorios/aut02/config/aut02_2025.yaml", 67, "CUMUN"),
+    "aut02": ("motor/territorios/aut02/config/aut02_2025.yaml", 67, "CUMUN"),
     "aut03": (
-        "territorios/aut03/config/aut03_2025.yaml",
+        "motor/territorios/aut03/config/aut03_2025.yaml",
         45,
         "M04_PARTITION_UNIT",
     ),
-    "aut12": ("territorios/aut12/config/aut12_2025.yaml", 75, "CUMUN"),
+    "aut12": ("motor/territorios/aut12/config/aut12_2025.yaml", 75, "CUMUN"),
     "aut07": (
-        "territorios/aut07/config/aut07_2025.yaml",
+        "motor/territorios/aut07/config/aut07_2025.yaml",
         82,
         "CUMUN",
     ),
     "aut11": (
-        "territorios/aut11/config/aut11_2025.yaml",
+        "motor/territorios/aut11/config/aut11_2025.yaml",
         65,
         "M04_PARTITION_UNIT",
     ),
@@ -95,10 +95,10 @@ def structural_binding(territory_id: str, cfg: dict) -> dict:
 class MultiTerritoryEnsembleContractTests(unittest.TestCase):
     def test_engine_has_no_aragon_specific_branch(self):
         for relative in (
-            "ddd_ensemble/ensemble_plan.py",
-            "ddd_ensemble/runner.py",
-            "ddd_ensemble/ensemble_assembler.py",
-            "ddd_core/m05_gerrychain_engine.py",
+            "motor/ddd_ensemble/ensemble_plan.py",
+            "motor/ddd_ensemble/runner.py",
+            "motor/ddd_ensemble/ensemble_assembler.py",
+            "motor/ddd_core/m05_gerrychain_engine.py",
         ):
             source = (ROOT / relative).read_text(encoding="utf-8").lower()
             self.assertNotIn('"aut02"', source, relative)

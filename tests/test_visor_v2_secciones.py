@@ -30,7 +30,7 @@ except ImportError:  # pragma: no cover
 class GeneradorSecciones(unittest.TestCase):
     def test_une_seccionado_y_composicion(self):
         import sys
-        sys.path.insert(0, str(RAIZ / "herramientas"))
+        sys.path.insert(0, str(RAIZ / "motor/herramientas"))
         import generar_secciones_visor as g
         with tempfile.TemporaryDirectory() as t:
             t = Path(t)
@@ -59,7 +59,7 @@ class GeneradorSecciones(unittest.TestCase):
 
     def test_provincia_solo_en_runs(self):
         import sys, hashlib
-        sys.path.insert(0, str(RAIZ / "herramientas"))
+        sys.path.insert(0, str(RAIZ / "motor/herramientas"))
         import generar_secciones_visor as g
         with tempfile.TemporaryDirectory() as t:
             c = Path(t); (c / "runs").mkdir()
@@ -76,7 +76,7 @@ class GeneradorSecciones(unittest.TestCase):
 
     def test_sin_seccionado_no_falla(self):
         import sys
-        sys.path.insert(0, str(RAIZ / "herramientas"))
+        sys.path.insert(0, str(RAIZ / "motor/herramientas"))
         import generar_secciones_visor as g
         with tempfile.TemporaryDirectory() as t:
             self.assertEqual(g.generar(Path(t) / "no.zip", Path(t) / "out", RAIZ / "datos" / "composicion"), 0)
@@ -84,7 +84,7 @@ class GeneradorSecciones(unittest.TestCase):
 
     def test_composicion_con_sha_distinto_falla(self):
         import sys
-        sys.path.insert(0, str(RAIZ / "herramientas"))
+        sys.path.insert(0, str(RAIZ / "motor/herramientas"))
         import generar_secciones_visor as g
         with tempfile.TemporaryDirectory() as t:
             c = Path(t)

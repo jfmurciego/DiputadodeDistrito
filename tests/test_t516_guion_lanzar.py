@@ -27,14 +27,14 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 FIX = ROOT / "tests" / "fixtures" / "guion_lanzar"
-GUION = ROOT / "herramientas" / "guion_lanzar.py"
+GUION = ROOT / "motor/herramientas" / "guion_lanzar.py"
 NOCHE = FIX / "2026-11-29_noche-generales.md"
 REGEN = FIX / "2026-11-29_regeneracion-exacto-un-hilo.md"
 REGEN_P00 = FIX / "v2" / "2026-11-29_regeneracion-exacto-un-hilo.md"  # T-591a-3a: copia de la ficha 2.0.1 (lanza «P00 Campaña»)
 SHA_REGEN_P00 = "5497676fa670cbb95909d9882a9ed4eec356eecd48af6e2e81ce0d5e86d918b5"
 ANTES = "2026-11-30T10:00"
 
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import guion_lanzar  # noqa: E402
 
 

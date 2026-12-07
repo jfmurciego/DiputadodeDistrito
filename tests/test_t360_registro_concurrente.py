@@ -8,7 +8,7 @@ CAMBIOS 1.0.1: T-591a-3b (D-245): la clase CierreP00 añade los equivalentes en 
 FECHA: 2026-12-01
 ANTERIOR: legacy/tests/test_t360_registro_concurrente_v1.0.1_20261201.py
 FUNCIÓN: 14 cadenas (14 clones de un remoto bare en tmp, en hilos) registran a la vez con
-herramientas/registrar_en_main.py: entrada propia en un JSON compartido (delta), fichero propio del run y una
+motor/herramientas/registrar_en_main.py: entrada propia en un JSON compartido (delta), fichero propio del run y una
 promoción re-derivada (--aplicar) sobre un YAML compartido. Ningún push queda rechazado de forma definitiva y no se
 pierde ninguna entrada. Control negativo: con un solo intento (sin reintento) y todos los pushes a la vez, al menos
 una cadena acaba en PUSH_RECHAZADO_TRAS_1. También: los grupos únicos ya no están en los jobs de registro y el
@@ -46,10 +46,10 @@ def _repo(td: Path, catalogo: bool = False) -> Path:
     semilla = td / "semilla"
     git(td, "clone", "--quiet", str(remoto), str(semilla))
     git(semilla, "config", "user.name", "t"); git(semilla, "config", "user.email", "t@t")
-    (semilla / "orchestracion").mkdir()
+    (semilla / "motor/orchestracion").mkdir()
     _r2(semilla, {"schema": "x", "artefactos": {"base/1": {"sha256": "0" * 64}}})
-    (semilla / "configuracion").mkdir()
-    (semilla / "configuracion/catalogo.yaml").write_text("territorios: {}\n", encoding="utf-8")
+    (semilla / "motor/configuracion").mkdir()
+    (semilla / "motor/configuracion/catalogo.yaml").write_text("territorios: {}\n", encoding="utf-8")
     if catalogo:  # catálogo real, regenerado con la herramienta sobre la semilla
         from herramientas import catalogo_procedencia as cp
         (semilla / rm.CATALOGO_PROCEDENCIA).write_text(cp.serializar(cp.generar(semilla)), encoding="utf-8")
@@ -60,7 +60,7 @@ def _repo(td: Path, catalogo: bool = False) -> Path:
 
 def _r2(raiz: Path, doc: dict) -> None:
     """Mismo formato que el archivista real (indent=2, sort_keys=True)."""
-    (raiz / "orchestracion/archivo_r2.json").write_text(
+    (raiz / "motor/orchestracion/archivo_r2.json").write_text(
         json.dumps(doc, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
@@ -73,7 +73,7 @@ def _clon(td: Path, remoto: Path, i: int) -> Path:
 def _promover(i: int):
     """La promoción sobre un YAML compartido: se re-deriva desde el HEAD vigente (como promover_catalogo_operacional)."""
     def aplicar(root: Path) -> None:
-        p = root / "configuracion/catalogo.yaml"
+        p = root / "motor/configuracion/catalogo.yaml"
         doc = yaml.safe_load(p.read_text(encoding="utf-8")) or {}
         doc.setdefault("territorios", {})[f"aut{i + 1:02d}"] = {"run_id": 1000 + i}
         p.write_text(yaml.safe_dump(doc, sort_keys=True), encoding="utf-8")
@@ -83,7 +83,7 @@ def _promover(i: int):
 def _cadenas(td: Path, remoto: Path, max_intentos: int, catalogo: bool = True):
     clones = [_clon(td, remoto, i) for i in range(CADENAS)]
     for i, c in enumerate(clones):  # el paso del job deja su cambio en el árbol (como archivo_origen.py)
-        p = c / "orchestracion/archivo_r2.json"
+        p = c / "motor/orchestracion/archivo_r2.json"
         doc = json.loads(p.read_text(encoding="utf-8"))
         doc["artefactos"][f"aut{i + 1:02d}/{1000 + i}"] = {"sha256": f"{i:064x}"}
         doc["actualizado_en"] = f"t{i}"
@@ -101,7 +101,7 @@ def _cadenas(td: Path, remoto: Path, max_intentos: int, catalogo: bool = True):
         try:
             resultados[i] = rm.registrar(
                 root_dir=clones[i], rama="main", mensaje=f"chore: registrar aut{i:02d}",
-                rutas=["orchestracion/archivo_r2.json", "datos/runs", "configuracion/catalogo.yaml"],
+                rutas=["motor/orchestracion/archivo_r2.json", "datos/runs", "motor/configuracion/catalogo.yaml"],
                 aplicar=_promover(i), max_intentos=max_intentos, backoff=lambda n: rm.espera(n) / 20,  # misma forma, escala 1/20
                 antes_de_push=antes_de_push, catalogo=catalogo)
         except Exception as exc:  # noqa: BLE001
@@ -135,15 +135,15 @@ class RegistroConcurrente(unittest.TestCase):
         self.assertTrue(all(r.estado == "REGISTRADO" for r in res.values()))
         self.assertTrue(any(r.intento > 1 for r in res.values()), "sin colisión el test sería vacuo")
         final = _estado_final(self.td, remoto)
-        r2 = json.loads((final / "orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
+        r2 = json.loads((final / "motor/orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
         esperado = {"base/1"} | {f"aut{i + 1:02d}/{1000 + i}" for i in range(CADENAS)}
         self.assertEqual(set(r2["artefactos"]), esperado)
         self.assertEqual(r2["schema"], "x")
-        cat = yaml.safe_load((final / "configuracion/catalogo.yaml").read_text(encoding="utf-8"))
+        cat = yaml.safe_load((final / "motor/configuracion/catalogo.yaml").read_text(encoding="utf-8"))
         self.assertEqual(cat["territorios"], {f"aut{i + 1:02d}": {"run_id": 1000 + i} for i in range(CADENAS)})
         self.assertEqual(len(list((final / "datos/runs").glob("*.csv"))), CADENAS)
         self.assertEqual(int(git(final, "rev-list", "--count", "HEAD")), CADENAS + 1)
-        texto = (final / "orchestracion/archivo_r2.json").read_text(encoding="utf-8")  # formato del archivista intacto
+        texto = (final / "motor/orchestracion/archivo_r2.json").read_text(encoding="utf-8")  # formato del archivista intacto
         self.assertEqual(texto, json.dumps(r2, ensure_ascii=False, indent=2, sort_keys=True) + "\n")
         from herramientas import catalogo_procedencia as cp  # el versionado no va por detrás del registro
         self.assertEqual((final / rm.CATALOGO_PROCEDENCIA).read_text(encoding="utf-8"), cp.serializar(cp.generar(final)))
@@ -166,20 +166,20 @@ class RegistroConcurrente(unittest.TestCase):
         self.assertGreaterEqual(len(rechazados), 1)
         self.assertTrue(all(str(r).startswith("PUSH_RECHAZADO_TRAS_1:") for r in rechazados))
         final = _estado_final(self.td, remoto)
-        r2 = json.loads((final / "orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
+        r2 = json.loads((final / "motor/orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
         self.assertLess(len(r2["artefactos"]), CADENAS + 1)
 
     def test_no_op_si_ya_esta_registrado(self):
         remoto = _repo(self.td)
         c = _clon(self.td, remoto, 0)
-        r = rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["orchestracion/archivo_r2.json"], backoff=None)
+        r = rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["motor/orchestracion/archivo_r2.json"], backoff=None)
         self.assertEqual(r.estado, "NO_OP")
 
     def test_catalogo_de_procedencia_en_el_mismo_commit(self):
         remoto = _repo(self.td, catalogo=True)
         c = _clon(self.td, remoto, 0)
         # catálogo por detrás de los registros (lo que dejaba el robot aparte): el registro lo repone en su commit
-        (c / "configuracion/catalogo.yaml").write_text("territorios: {aut01: {run_id: 1}}\n", encoding="utf-8")
+        (c / "motor/configuracion/catalogo.yaml").write_text("territorios: {aut01: {run_id: 1}}\n", encoding="utf-8")
         (c / rm.CATALOGO_PROCEDENCIA).write_text("{}\n", encoding="utf-8")
         git(c, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "registro ajeno sin catálogo")
         git(c, "push", "-q", "origin", "HEAD:main")
@@ -197,13 +197,13 @@ class RegistroConcurrente(unittest.TestCase):
         remoto = _repo(self.td)
         a, b = _clon(self.td, remoto, 0), _clon(self.td, remoto, 1)
         for c, v in ((a, "A"), (b, "B")):
-            doc = json.loads((c / "orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
+            doc = json.loads((c / "motor/orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
             cambiar(doc, v)
             _r2(c, doc)
         for c in (a, b):  # b derivó del mismo HEAD que a: su primer push se rechaza y re-aplica su delta
-            rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["orchestracion/archivo_r2.json"],
+            rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["motor/orchestracion/archivo_r2.json"],
                          backoff=None, catalogo=False)
-        return json.loads((_estado_final(self.td, remoto) / "orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
+        return json.loads((_estado_final(self.td, remoto) / "motor/orchestracion/archivo_r2.json").read_text(encoding="utf-8"))
 
     def test_misma_clave_gana_el_ultimo_en_registrar(self):
         r2 = self._dos(lambda d, v: d["artefactos"].__setitem__("aut01/1", {"sha256": v}))
@@ -244,13 +244,13 @@ class RegistroConcurrente(unittest.TestCase):
     def test_rutas_no_fusionables_se_rechazan_antes_de_empujar(self):
         remoto = _repo(self.td)
         c = _clon(self.td, remoto, 0)
-        (c / "configuracion/catalogo.yaml").write_text("territorios: {aut01: 1}\n", encoding="utf-8")
-        with self.assertRaisesRegex(rm.RutaNoFusionable, "RUTA_NO_FUSIONABLE: configuracion/catalogo.yaml"):
-            rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["configuracion/catalogo.yaml"], backoff=None)
-        git(c, "checkout", "--", "configuracion/catalogo.yaml")
-        (c / "orchestracion/archivo_r2.json").write_text("[1, 2]\n", encoding="utf-8")
+        (c / "motor/configuracion/catalogo.yaml").write_text("territorios: {aut01: 1}\n", encoding="utf-8")
+        with self.assertRaisesRegex(rm.RutaNoFusionable, "RUTA_NO_FUSIONABLE: motor/configuracion/catalogo.yaml"):
+            rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["motor/configuracion/catalogo.yaml"], backoff=None)
+        git(c, "checkout", "--", "motor/configuracion/catalogo.yaml")
+        (c / "motor/orchestracion/archivo_r2.json").write_text("[1, 2]\n", encoding="utf-8")
         with self.assertRaisesRegex(rm.RutaNoFusionable, "objeto JSON en la raíz"):
-            rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["orchestracion/archivo_r2.json"], backoff=None)
+            rm.registrar(root_dir=c, rama="main", mensaje="x", rutas=["motor/orchestracion/archivo_r2.json"], backoff=None)
         self.assertEqual(int(git(_estado_final(self.td, remoto), "rev-list", "--count", "HEAD")), 1)
 
     def test_catalogo_que_no_se_regenera_falla_cerrado(self):
@@ -343,7 +343,7 @@ class PasosBash(unittest.TestCase):
                                "# T-360")
         env = {"TERRITORY_ID": "aut07", "GITHUB_RUN_ID": "1", "GITHUB_REF_NAME": "main", "edition": "2025",
                "artifact_name": "ddd-state-1-M06", "digest": "sha256:" + "a" * 64, "checkout_sha": "b" * 40,
-               "decision": "PASS", "manifest": "territorios/aut07/evidencia/generaciones_m06/1.json"}
+               "decision": "PASS", "manifest": "motor/territorios/aut07/evidencia/generaciones_m06/1.json"}
         frag = "".join(f"{k}='{v}'\n" for k, v in env.items() if k.islower()) + frag
         ok = self._correr(frag, 0, env)
         self.assertEqual(ok.returncode, 0, ok.stderr)
@@ -390,10 +390,10 @@ class FallaCerradoYSalidas(unittest.TestCase):
         from herramientas.persistir_estado_operativo_compartido import persist_rederived_tree
 
         def aplicar(root, _intento):
-            (root / "orchestracion/estado.json").write_text("{}\n", encoding="utf-8")
+            (root / "motor/orchestracion/estado.json").write_text("{}\n", encoding="utf-8")
         with self._catalogo_roto():
             with self.assertRaisesRegex(rm.CatalogoNoRegenerado, "CATALOGO_PROCEDENCIA_NO_REGENERADO"):
-                persist_rederived_tree(root_dir=self.clon, target_branch="main", paths=["orchestracion/estado.json"],
+                persist_rederived_tree(root_dir=self.clon, target_branch="main", paths=["motor/orchestracion/estado.json"],
                                        commit_message="x", apply=aplicar, max_attempts=2)
         self.assertEqual(self._commits(), 1)
         self.assertEqual(git(self.clon, "rev-parse", "HEAD"), git(self.remoto, "rev-parse", "main"))  # ni commit local
@@ -457,22 +457,22 @@ class FallaCerradoYSalidas(unittest.TestCase):
         self.assertEqual(self._commits(), 1)
 
     def test_main_salida_77_ruta_no_fusionable(self):
-        (self.clon / "configuracion/catalogo.yaml").write_text("territorios: {aut01: 1}\n", encoding="utf-8")
+        (self.clon / "motor/configuracion/catalogo.yaml").write_text("territorios: {aut01: 1}\n", encoding="utf-8")
         self.assertEqual(rm.main(["--root-dir", str(self.clon), "--mensaje", "x",
-                                  "--ruta", "configuracion/catalogo.yaml"]), 77)
+                                  "--ruta", "motor/configuracion/catalogo.yaml"]), 77)
         self.assertEqual(self._commits(), 1)
 
     def test_remoto_que_pasa_a_raiz_no_objeto_entre_intentos_es_77(self):
-        p = self.clon / "orchestracion/archivo_r2.json"
+        p = self.clon / "motor/orchestracion/archivo_r2.json"
         doc = json.loads(p.read_text(encoding="utf-8"))
         doc["artefactos"]["aut01/1"] = {"sha256": "a"}
         _r2(self.clon, doc)
         otro = _clon(self.td, self.remoto, 1)  # otro robot cambia la raíz del JSON en el remoto
-        (otro / "orchestracion/archivo_r2.json").write_text("[1]\n", encoding="utf-8")
+        (otro / "motor/orchestracion/archivo_r2.json").write_text("[1]\n", encoding="utf-8")
         git(otro, "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-am", "raíz lista")
         git(otro, "push", "-q", "origin", "HEAD:main")
         self.assertEqual(rm.main(["--root-dir", str(self.clon), "--mensaje", "x",
-                                  "--ruta", "orchestracion/archivo_r2.json"]), 77)
+                                  "--ruta", "motor/orchestracion/archivo_r2.json"]), 77)
         self.assertEqual(self._commits(), 2)
 
 
@@ -493,7 +493,7 @@ class CierreP00(unittest.TestCase):
         import inspect
         from herramientas import campana_registro as cr
         self.assertEqual(inspect.signature(cr.cerrar).parameters["intentos"].default, 3)
-        registro = (ROOT / "herramientas" / "campana_registro.py").read_text(encoding="utf-8")
+        registro = (ROOT / "motor/herramientas" / "campana_registro.py").read_text(encoding="utf-8")
         self.assertEqual(registro.count("from herramientas import registrar_en_main as rem"), 1)
         pasos = yaml.safe_load((WF / "p00-campana.yml").read_text(encoding="utf-8"))["jobs"]["cierre_main"]["steps"]
         runs = [st.get("run", "") for st in pasos]

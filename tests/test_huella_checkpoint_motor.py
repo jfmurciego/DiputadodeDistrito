@@ -21,8 +21,8 @@ class Base(unittest.TestCase):
         self.root = Path(self._tmp.name)
         self.h = base_selector.ProductiveCheckpointSelectorTests()
         self.params = self.h.prepare_root(self.root)
-        for rel, txt in (("modulos/04_generar_semillas.py", "m04 v1\n"), ("ddd_core/m04_seed_engine.py", "motor v1\n"),
-                         ("configuracion/m04_engine.json", "{}\n"), (motor.POLITICA, POLITICA)):
+        for rel, txt in (("motor/modulos/04_generar_semillas.py", "m04 v1\n"), ("motor/ddd_core/m04_seed_engine.py", "motor v1\n"),
+                         ("motor/configuracion/m04_engine.json", "{}\n"), (motor.POLITICA, POLITICA)):
             f = self.root / rel
             f.parent.mkdir(parents=True, exist_ok=True)
             f.write_text(txt, encoding="utf-8")
@@ -43,10 +43,10 @@ class Comparacion(Base):
         self.assertEqual(motor.comparar(self.antigua, self.actual(), 6)["status"], motor.MATCH)
 
     def test_motor_m04_distinto_rehace_desde_m04(self):
-        self.escribir("ddd_core/m04_seed_engine.py", "motor v2\n")
+        self.escribir("motor/ddd_core/m04_seed_engine.py", "motor v2\n")
         r = motor.comparar(self.antigua, self.actual(), 4)
         self.assertEqual((r["status"], r["invalidate_from"]), (motor.MISMATCH, "M04"))
-        self.assertIn("ddd_core/m04_seed_engine.py", r["differences"][0])
+        self.assertIn("motor/ddd_core/m04_seed_engine.py", r["differences"][0])
 
     def test_politica_y_contrato_distintos(self):
         self.escribir(motor.POLITICA, POLITICA.replace("1.15", "1.16"))
@@ -59,7 +59,7 @@ class Comparacion(Base):
         self.assertIn("contrato materializado", motor.comparar(self.antigua, self.actual(), 4)["differences"])
 
     def test_motor_m05_distinto_solo_invalida_desde_m05(self):
-        self.escribir("ddd_core/m05_population_repair.py", "otra reparación\n")
+        self.escribir("motor/ddd_core/m05_population_repair.py", "otra reparación\n")
         self.assertEqual(motor.comparar(self.antigua, self.actual(), 4)["status"], motor.MATCH)
         r = motor.comparar(self.antigua, self.actual(), 6)
         self.assertEqual((r["status"], r["invalidate_from"]), (motor.MISMATCH, "M05"))
@@ -84,7 +84,7 @@ class Seleccion(Base):
     def test_checkpoint_de_huella_antigua_rehace_desde_m04(self):
         st = self.estado("state_old", self.antigua)
         pkg = self.h.package(self.root, "pkg")
-        self.escribir("ddd_core/m04_seed_engine.py", "motor v2\n")
+        self.escribir("motor/ddd_core/m04_seed_engine.py", "motor v2\n")
         cands = [{"run_id": 41432561787, "stage": s, "package": pkg, "state_root": st} for s in ("M06", "M05", "M04")]
         cands.append({"run_id": 41432561787, "stage": "M03", "package": pkg, "state_root": st})
         r, err = self.seleccionar(cands)
@@ -96,7 +96,7 @@ class Seleccion(Base):
 
     def test_solo_m05_distinto_deriva_m04_y_rehace_desde_m05(self):
         st = self.estado("state_m05", self.antigua)
-        self.escribir("ddd_core/m05_swap_polish.py", "otro pulido\n")
+        self.escribir("motor/ddd_core/m05_swap_polish.py", "otro pulido\n")
         # m05.json del checkpoint se rehace con el motor nuevo para aislar el efecto de motor.json
         (st / "compatibility" / "m05.json").write_text(json.dumps(
             motor.build_m05_fingerprint(params=self.params, root_dir=self.root)), encoding="utf-8")

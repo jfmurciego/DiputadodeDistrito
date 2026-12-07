@@ -15,16 +15,16 @@ from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import legislatura_vigente as lv  # noqa: E402
 
 HOY = date(2026, 11, 30)
-WRITER = ROOT / "herramientas/escribir_manifest_ejecucion_completa.py"
+WRITER = ROOT / "motor/herramientas/escribir_manifest_ejecucion_completa.py"
 
 
 def manifiesto(root: Path, extra: dict) -> None:
-    d = root / "territorios" / "nac22" / "evidencia" / "ejecuciones_completas"
+    d = root / "motor/territorios" / "nac22" / "evidencia" / "ejecuciones_completas"
     d.mkdir(parents=True)
     m = {"status": "SUCCESS", "electoral_status": "COMPLETE", "workflow_run_id": 5, "generated_at": "2026-11-28T10:00:00+00:00", **extra}
     (d / "5.json").write_text(json.dumps(m), encoding="utf-8")
@@ -54,8 +54,8 @@ class EstadoPorEleccion(unittest.TestCase):
 class EscritorDelManifiesto(unittest.TestCase):
     def escribir(self, tid: str) -> dict:
         with tempfile.TemporaryDirectory() as td:
-            (Path(td) / "configuracion").mkdir()
-            (Path(td) / "configuracion" / "registro_electoral.yaml").write_text(
+            (Path(td) / "motor/configuracion").mkdir()
+            (Path(td) / "motor/configuracion" / "registro_electoral.yaml").write_text(
                 "territories:\n  nac22:\n    election_id: congreso_huesca_2026-11-29\n    election_date: '2026-11-29'\n", encoding="utf-8")
             out = Path(td) / "m.json"
             cmd = [sys.executable, str(WRITER), "--root-dir", td, "--territory-id", tid, "--territory-name", "X", "--edition", "2025",

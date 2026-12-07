@@ -7,7 +7,7 @@ Anterior: `legacy/docs/AUDITORIA_C08_MOTOR_M04_v1.0.0.md`.
 
 ## Hallazgo
 
-El ejecutable `modulos/04_generar_semillas.py` cargaba por ruta el snapshot
+El ejecutable `motor/modulos/04_generar_semillas.py` cargaba por ruta el snapshot
 `m04_seed_engine_v754.py`; este repetía el mecanismo para ejecutar v7.4.5 y el
 postproceso v7.4.9. Otros seis snapshots con cargadores semejantes permanecían
 en el mismo directorio. El resultado era reproducible, pero no permitía
@@ -16,9 +16,9 @@ imports ordinarios.
 
 ## Resolución vinculante
 
-- `ddd_core/m04_seed_engine.py` es el único motor vigente.
-- `modulos/04_generar_semillas.py` es su único ejecutable del pipeline.
-- `configuracion/m04_engine.json` identifica versión, punto de entrada y los dos
+- `motor/ddd_core/m04_seed_engine.py` es el único motor vigente.
+- `motor/modulos/04_generar_semillas.py` es su único ejecutable del pipeline.
+- `motor/configuracion/m04_engine.json` identifica versión, punto de entrada y los dos
   componentes internos congelados que componen el comportamiento certificado.
 - El ejecutable y la herramienta auxiliar usan imports estáticos del motor
   canónico; no contienen carga por ruta ni selector de versión.
@@ -43,7 +43,7 @@ territorial.
 
 ## Riesgo residual
 
-Los snapshots históricos continúan físicamente en `ddd_core/` para evitar una
+Los snapshots históricos continúan físicamente en `motor/ddd_core/` para evitar una
 retirada destructiva en el mismo cambio que fija la ruta operativa. No pueden
 seleccionarse desde el pipeline ni desde la herramienta auxiliar. Su traslado
 material a `legacy/` pertenece a la limpieza R038, que sigue suspendida.

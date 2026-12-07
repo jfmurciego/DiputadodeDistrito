@@ -39,7 +39,7 @@ class RegistroEscenariosTests(unittest.TestCase):
     def test_par_de_escenario_valido_y_canonicos_intactos(self):
         reg.validate_registry(registry(entry("canonical_m06", "c6"), entry("canonical_m08", "c8"),
                                        scenario(), scenario("scenario_m08", "s8")))
-        reg.validate_registry(json.loads((ROOT / "orchestracion/publicaciones_visor.json").read_text(encoding="utf-8")))
+        reg.validate_registry(json.loads((ROOT / "motor/orchestracion/publicaciones_visor.json").read_text(encoding="utf-8")))
 
     def test_campos_obligatorios_del_escenario(self):
         for broken in (scenario(scenario_id=""), scenario(strategy="Otra"), scenario(strategy=None),

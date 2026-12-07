@@ -7,7 +7,7 @@ import unittest
 import zipfile
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "herramientas"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor/herramientas"))
 import composicion_m06 as cm  # noqa: E402
 import recuperar_composicion_ine as rc  # noqa: E402
 

@@ -20,7 +20,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import p75_doble_vuelta_r2 as p75  # noqa: E402
 import test_t427_p75_aut as t427  # noqa: E402
@@ -29,15 +29,15 @@ import test_t427_p75_aut as t427  # noqa: E402
 def aut02_cuadre_roto(td: Path, ok: bool = False):
     """aut02 con votos y composición propios del run 2002, pero con cuadre.ok = false (el caso de Melilla en #1233)."""
     comp = t427.COMP
-    (td / "datos/composicion/runs/aut02_2002.csv").write_bytes(comp.encode())
-    mr = td / "datos/composicion/MANIFEST_RUNS.json"
+    (td / "motor/datos/composicion/runs/aut02_2002.csv").write_bytes(comp.encode())
+    mr = td / "motor/datos/composicion/MANIFEST_RUNS.json"
     j = json.loads(mr.read_text(encoding="utf-8"))
     j["ficheros"]["runs/aut02_2002.csv"] = {"territorio": "aut02", "run_id": "2002", "sha256_csv": t427.sha(comp.encode())}
     mr.write_text(json.dumps(j), encoding="utf-8")
     c = td / "datos/resultados/doble_vuelta_autonomicas/aut02/202602"
     c.mkdir(parents=True)
     (c / "aut02_partidos.csv").write_text(t427.VOTOS, encoding="utf-8")
-    (c / "MANIFEST.json").write_text(json.dumps({"territorio": "aut02", "run_m08": "2002", "composicion_ruta": "datos/composicion/runs/aut02_2002.csv",
+    (c / "MANIFEST.json").write_text(json.dumps({"territorio": "aut02", "run_m08": "2002", "composicion_ruta": "motor/datos/composicion/runs/aut02_2002.csv",
                                                  "fuentes": {"composicion": t427.sha(comp.encode())},
                                                  "cuadre": {"ok": ok, "aproximado_en_distrito": False, "nivel": "seccion"}}), encoding="utf-8")
 

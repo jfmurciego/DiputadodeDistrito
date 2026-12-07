@@ -20,7 +20,7 @@ RETIRADAS = {"m06-congreso350_valladolid-42613899978", "m08-congreso350_valladol
 
 class RegistroSinMapa350(unittest.TestCase):
     def setUp(self):
-        self.ruta = ROOT / "orchestracion/publicaciones_visor.json"
+        self.ruta = ROOT / "motor/orchestracion/publicaciones_visor.json"
         self.registro = json.loads(self.ruta.read_text("utf-8"))
 
     def test_sin_entradas_congreso350(self):

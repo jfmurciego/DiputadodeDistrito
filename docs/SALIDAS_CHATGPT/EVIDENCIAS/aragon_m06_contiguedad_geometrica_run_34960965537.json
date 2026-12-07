@@ -3,7 +3,7 @@
   "source_run": 34960965537,
   "source_artifact": "ddd-production-34960965537-1",
   "source_product": "aragon_2025_m06_secciones.geojson.zip",
-  "tool_semantics": "herramientas/auditar_componentes_geometricos.py v1.0.0",
+  "tool_semantics": "motor/herramientas/auditar_componentes_geometricos.py v1.0.0",
   "working_crs": "EPSG:3035",
   "section_field": "CUSEC_KEY",
   "district_field": "district_id",

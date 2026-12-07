@@ -41,7 +41,7 @@ Esta separación es ya una decisión arquitectónica: evita usar un único campo
 
 ## Implementación experimental
 
-`herramientas/construir_unidades_internas_m04.py` v1.0.1 construye las macro-unidades de manera determinista, sin alterar población, geometría ni `CUMUN`. Para municipios sobredimensionados estima un número de partes a partir de `chunk_ratio × target`, utiliza partición conexa y rebalanceo local y valida conectividad final y pertenencia municipal.
+`motor/herramientas/construir_unidades_internas_m04.py` v1.0.1 construye las macro-unidades de manera determinista, sin alterar población, geometría ni `CUMUN`. Para municipios sobredimensionados estima un número de partes a partir de `chunk_ratio × target`, utiliza partición conexa y rebalanceo local y valida conectividad final y pertenencia municipal.
 
 ## Evidencia Extremadura
 

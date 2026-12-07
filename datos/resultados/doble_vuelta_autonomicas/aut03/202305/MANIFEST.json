@@ -1,6 +1,6 @@
 {
  "aproximado_en_distrito": true,
- "composicion_ruta": "datos/composicion/runs/aut03_47542153579.csv",
+ "composicion_ruta": "motor/datos/composicion/runs/aut03_47542153579.csv",
  "composicion_sha256": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
  "cuadre": {
   "distritos": 45,

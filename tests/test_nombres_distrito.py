@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 class NombresDistrito(unittest.TestCase):
     def test_nombres_publicados_son_completos_unicos_y_recomputables(self):
-        config=json.loads((ROOT/"configuracion/nombres_distrito.json").read_text(encoding="utf-8"))
+        config=json.loads((ROOT/"motor/configuracion/nombres_distrito.json").read_text(encoding="utf-8"))
         with (ROOT/config["output_csv"]).open(encoding="utf-8",newline="") as source:
             published=list(csv.DictReader(source))
         expected=[]

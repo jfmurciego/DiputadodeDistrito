@@ -102,7 +102,7 @@ class WorkflowSafety(unittest.TestCase):
             self.assertTrue((archived/historical).is_file(),historical)
 
     def test_produccion_aplica_politica_geometrica_y_preserva_excepciones(self):
-        state_builder=(ROOT/"herramientas/estado_produccion.py").read_text(encoding="utf-8")
+        state_builder=(ROOT/"motor/herramientas/estado_produccion.py").read_text(encoding="utf-8")
         self.assertIn('"PASS_WITH_EXCEPTIONS"', state_builder)
         self.assertIn("geometric_exceptions_causally_governed", state_builder)
 

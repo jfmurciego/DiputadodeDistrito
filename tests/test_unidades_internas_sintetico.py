@@ -10,7 +10,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "herramientas/preparar_unidades_internas.py"
+SCRIPT = ROOT / "motor/herramientas/preparar_unidades_internas.py"
 
 
 class InternalUnitsSyntheticExecution(unittest.TestCase):

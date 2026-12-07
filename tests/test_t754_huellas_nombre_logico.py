@@ -159,7 +159,7 @@ def REF_plan(root: Path, t: str, edicion: str) -> dict:
     sha_f = lambda p: _sha(p.read_bytes())  # noqa: E731
     rel_c = f"territorios/{t}/config/{t}_{edicion}.yaml"
     contrato = r.identidad({rel_c: sha_f(root / rel_c)})
-    entorno = sha_f(root / "operacion/requirements.lock")
+    entorno = sha_f(rutas_logicas.ruta(root, "operacion/requirements.lock"))  # fuera de la raíz del motor desde el paso 2
     parametros = r.parametros_completos(None)
     previa, etapas = "", []
     for etapa in r.ETAPAS:
@@ -187,8 +187,12 @@ def _texto(d: dict) -> str:  # como lo escribe p20 (compatibility/*.json)
 class IdentidadByteAByte(unittest.TestCase):
     """Con el mapa de hoy (identidad), cada huella de los 71 territorios es la de antes, byte a byte."""
 
-    def test_mapa_de_hoy_es_identidad(self):
-        self.assertTrue(all(k == v for k, v in rutas_logicas.MAPA.items()), rutas_logicas.MAPA)
+    def test_mapa_de_hoy(self):
+        """Dentro de la raíz del motor, identidad; fuera (paso 2: motor/), solo operacion, legacy y tests, con `../`."""
+        fuera = {"operacion", "legacy", "tests"}
+        self.assertTrue(all(v == k for k, v in rutas_logicas.MAPA.items() if k not in fuera), rutas_logicas.MAPA)
+        esperado = "../{}" if RAIZ != REPO else "{}"
+        self.assertEqual({k: rutas_logicas.MAPA[k] for k in fuera}, {k: esperado.format(k) for k in fuera})
 
     def test_huellas_m05_y_motor_71_territorios(self):
         contratos = [c for t in TERRITORIOS for c in _contratos(t)]

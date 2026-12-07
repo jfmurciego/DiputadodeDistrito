@@ -15,7 +15,7 @@ from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("arc", ROOT / "herramientas/archivar_artefactos_r2.py")
+spec = importlib.util.spec_from_file_location("arc", ROOT / "motor/herramientas/archivar_artefactos_r2.py")
 arc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(arc)
 
@@ -56,7 +56,7 @@ class Archivista(unittest.TestCase):
     def setUp(self):
         self.td = tempfile.TemporaryDirectory()
         self.root = Path(self.td.name)
-        (self.root / "orchestracion").mkdir()
+        (self.root / "motor/orchestracion").mkdir()
         (self.root / arc.CATALOGO).write_text(json.dumps({"t": {"cantabria": {
             "territory_id": "cantabria",
             "x": {"artifact_name": "ddd-state-41037133327-M06"},
@@ -316,7 +316,7 @@ class PaqueteMinimo(unittest.TestCase):
         self.assertFalse(arc.es_del_publicado("ddd-audit-300", "cantabria", "300", pub))
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "orchestracion").mkdir()
+            (root / "motor/orchestracion").mkdir()
             (root / arc.VISOR).write_text(json.dumps({"products": [
                 {"kind": "canonical_m06", "territory_id": "aut06", "run_id": "100"},
                 {"kind": "canonical_m08", "territory_id": "aut06", "run_id": "200"},

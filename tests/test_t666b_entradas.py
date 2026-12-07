@@ -20,7 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "paquetes" / "deslinde" / "src"))
+sys.path.insert(0, str(ROOT / "motor/paquetes" / "deslinde" / "src"))
 
 from deslinde import entradas as E  # noqa: E402
 

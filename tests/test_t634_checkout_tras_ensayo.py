@@ -50,11 +50,11 @@ class CheckoutTrasEnsayo(unittest.TestCase):
         repo = td / "repo"
         (repo / ".github/workflows").mkdir(parents=True)
         shutil.copy2(ROOT / ".github/workflows/p90-automatico.yml", repo / ".github/workflows/p90-automatico.yml")
-        (repo / "herramientas").symlink_to(ROOT / "herramientas")
-        (repo / "configuracion").mkdir()
-        (repo / "configuracion/catalogo_preparacion.yaml").write_text("territories: []\n", encoding="utf-8")
-        (repo / "modulos").mkdir()
-        (repo / "modulos/m.py").write_text("x = 1\n", encoding="utf-8")
+        (repo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
+        (repo / "motor/configuracion").mkdir()
+        (repo / "motor/configuracion/catalogo_preparacion.yaml").write_text("territories: []\n", encoding="utf-8")
+        (repo / "motor/modulos").mkdir()
+        (repo / "motor/modulos/m.py").write_text("x = 1\n", encoding="utf-8")
         _git(repo, "init", "-q")
         _git(repo, "add", "-A")
         _git(repo, "commit", "-q", "-m", "autorizado")
@@ -87,20 +87,20 @@ class CheckoutTrasEnsayo(unittest.TestCase):
             return movido, r2
 
     def test_la_1_0_6_reproduce_el_48(self):
-        movido, r = self._cadena(V106, "configuracion/catalogo_preparacion.yaml")
+        movido, r = self._cadena(V106, "motor/configuracion/catalogo_preparacion.yaml")
         self.assertTrue(movido, "el ensayo debe dejar un commit encima del autorizado")
         self.assertEqual(r.returncode, 48)
         self.assertIn("SHA de checkout distinto del commit inmóvil autorizado", r.stdout + r.stderr)
 
     def test_la_vigente_acepta_el_commit_de_ensayo_con_rutas_de_registro(self):
-        for ruta in ("configuracion/catalogo_preparacion.yaml", "territorios/nac43/evidencia/catalogo/x.json"):
+        for ruta in ("motor/configuracion/catalogo_preparacion.yaml", "motor/territorios/nac43/evidencia/catalogo/x.json"):
             with self.subTest(ruta=ruta):
                 movido, r = self._cadena(VIGENTE, ruta)
                 self.assertTrue(movido)
                 self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_la_vigente_sigue_saliendo_48_si_el_ensayo_toca_codigo(self):
-        movido, r = self._cadena(VIGENTE, "modulos/m.py")
+        movido, r = self._cadena(VIGENTE, "motor/modulos/m.py")
         self.assertTrue(movido)
         self.assertEqual(r.returncode, 48)
 

@@ -3,7 +3,7 @@
  * VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
  * Monta el sitio como test_visor_v4_historico.js (web/visor/v4 en la raíz, visor/v2 en /v2/, datos/abiertos/INDEX.json) y añade a /data/viewer-results.json los `historico_m08` de dos provincias por elección
  * (Álava en verde, Madrid en ámbar con su aviso) con un M08 sintético en /data/results/epoca/<AAAA-MM>/<nacNN>/<run>/m08.geojson (K franjas del recuadro de la provincia; K = escaños del contrato de la elección,
- * leídos de configuracion/historico_epoca/contrato_AAAA_MM.json). Lo que se prueba es la lectura, el color, la etiqueta y el aviso, no la geometría. Para cada una de las cinco elecciones: el botón
+ * leídos de motor/configuracion/historico_epoca/contrato_AAAA_MM.json). Lo que se prueba es la lectura, el color, la etiqueta y el aviso, no la geometría. Para cada una de las cinco elecciones: el botón
  * #epoca-toggle existe, activarlo pinta solo los distritos de esas dos provincias (K de Álava + K de Madrid) con ganador y color, la etiqueta es «Distritos de <fecha>, con datos de esa época», sale el aviso ámbar,
  * una provincia sin mapa de su época (Teruel) lo dice y desactivarlo vuelve a los 407 distritos de hoy. En 2023 no hay botón. Salida: un JSON por elección. */
 "use strict";
@@ -29,13 +29,13 @@ function franjas(geom, k, props) {
     return { type: "Feature", properties: props(i), geometry: { type: "Polygon", coordinates: [[[l, y0], [r, y0], [r, y1], [l, y1], [l, y0]]] } };
   }) };
 }
-const escanos = (anioMes, cod) => JSON.parse(fs.readFileSync(path.join(RAIZ, `configuracion/historico_epoca/contrato_${anioMes.replace("-", "_")}.json`), "utf8")).provincias[cod].K;
+const escanos = (anioMes, cod) => JSON.parse(fs.readFileSync(path.join(RAIZ, `motor/configuracion/historico_epoca/contrato_${anioMes.replace("-", "_")}.json`), "utf8")).provincias[cod].K;
 
 function servidor() {
   const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, "datos/abiertos/INDEX.json"), "utf8"));
   const prov = JSON.parse(fs.readFileSync(path.join(RAIZ, "visor/v2/datos/provincias.json"), "utf8"));
   const tmp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "t599-")), rotF = path.join(tmp, "rotacion.json");
-  require("node:child_process").execFileSync("python3", [path.join(RAIZ, "herramientas/generar_rotacion_visor.py"), "--salida", rotF], { stdio: "pipe" });
+  require("node:child_process").execFileSync("python3", [path.join(RAIZ, "motor/herramientas/generar_rotacion_visor.py"), "--salida", rotF], { stdio: "pipe" });
   const rot = JSON.parse(fs.readFileSync(rotF, "utf8"));
   const results = [];
   for (const [, , fecha] of ELECCIONES) for (const [cod, semaforo] of [["01", "verde"], ["28", "ambar"]]) {

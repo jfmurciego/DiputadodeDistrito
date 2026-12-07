@@ -20,7 +20,7 @@ from herramientas.resolver_ejecucion_completa import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-WRITER = ROOT / "herramientas/escribir_manifest_ejecucion_completa.py"
+WRITER = ROOT / "motor/herramientas/escribir_manifest_ejecucion_completa.py"
 
 
 def manifest_cmd(output: Path, *, completion: str, prep_e_result: str = "skipped",
@@ -261,7 +261,7 @@ class TerritorialElectoralIndependenceTests(unittest.TestCase):
             "territory_id": "demo",
             "territory_name": "Demo",
             "edition": "2025",
-            "contract_path": "territorios/demo/config/demo_2025.yaml",
+            "contract_path": "motor/territorios/demo/config/demo_2025.yaml",
             "generation_execution_mode": "reuse",
             "optimization_algorithm": "GerryChain 50",
             "run_prepare_territorial": False,

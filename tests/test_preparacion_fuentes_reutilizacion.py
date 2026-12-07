@@ -69,12 +69,12 @@ def build_package(
     target_sectioning = _section_zip(crs="EPSG:4326")
     origin_sectioning = _section_zip(crs="EPSG:4326")
     payloads = {
-        "population": ("inputs/population.zip", b"official-population-bytes", population_year, "population"),
-        "target_sectioning": ("inputs/sections.zip", target_sectioning, section_year, "sections"),
+        "population": ("motor/inputs/population.zip", b"official-population-bytes", population_year, "population"),
+        "target_sectioning": ("motor/inputs/sections.zip", target_sectioning, section_year, "sections"),
     }
     if population_year != section_year:
         payloads["population_sectioning_origin"] = (
-            "inputs/sections-origin.zip",
+            "motor/inputs/sections-origin.zip",
             origin_sectioning,
             population_year,
             "sections_origin",

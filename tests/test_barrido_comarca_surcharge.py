@@ -10,7 +10,7 @@ from herramientas.barrer_comarca_surcharge_aragon import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-SPEC = ROOT / "configuracion/experimentos/barrido_comarca_surcharge_aragon.yaml"
+SPEC = ROOT / "motor/configuracion/experimentos/barrido_comarca_surcharge_aragon.yaml"
 
 
 class BarridoComarcaSurchargeTests(unittest.TestCase):

@@ -15,7 +15,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import restaurar_estado_r2 as r2  # noqa: E402
 
 RUN = "43204696160"
@@ -90,7 +90,7 @@ class RestaurarR2(unittest.TestCase):
     def test_workflow_orden_y_secretos_solo_en_el_paso(self):
         wf = (ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
         self.assertLess(wf.index("gh run download \"$run\" \"${pats[@]}\""), wf.index("--pattern 'ddd-*'"))
-        self.assertLess(wf.index("--pattern 'ddd-*'"), wf.index("python herramientas/restaurar_estado_r2.py"))
+        self.assertLess(wf.index("--pattern 'ddd-*'"), wf.index("python motor/herramientas/restaurar_estado_r2.py"))
         job_env = wf.split("\n    env:\n", 1)[1].split("\n    steps:", 1)[0]
         self.assertNotIn("R2_", job_env)
         self.assertIn("secrets.R2_ACCESS_KEY_ID", wf)

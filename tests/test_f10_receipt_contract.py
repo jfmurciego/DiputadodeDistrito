@@ -41,7 +41,7 @@ class F10ReceiptContractTests(unittest.TestCase):
     # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); recibo de Extremadura con run_id fijo
     def test_extremadura_f10_receipt_is_authentic_evidence_without_replacing_product_lineage(self):
         receipt_rel = (
-            'territorios/extremadura/evidencia/fuentes_territoriales/2025/'
+            'motor/territorios/extremadura/evidencia/fuentes_territoriales/2025/'
             '70d7a964b7b837555ce03d5874c5fa04a74a80d5d724947b89fa9107684fd084/'
             '38091144559/receipt.json'
         )
@@ -87,7 +87,7 @@ class F10ReceiptContractTests(unittest.TestCase):
 
         plan = build_plan(
             territory='Extremadura', edition='2025', execution_mode='reuse',
-            catalog=ROOT / 'configuracion/catalogo_preparacion.yaml', root_dir=ROOT,
+            catalog=ROOT / 'motor/configuracion/catalogo_preparacion.yaml', root_dir=ROOT,
             optimization_algorithm='Canónico', force_selected_algorithm=True,
         )
         self.assertFalse(plan['run_prepare_territorial'])
@@ -113,7 +113,7 @@ class F10ReceiptContractTests(unittest.TestCase):
             'AUTHENTIC_EVIDENCE_ONLY_HISTORICAL_PRODUCT_LINEAGE_PRESERVED',
             row['independent_source_evidence']['status'])
         self.assertFalse(row['independent_source_evidence']['promoted'])
-        product = json.loads((ROOT / 'territorios/extremadura/evidencia/catalogo/territorial_product_2025.json').read_text())
+        product = json.loads((ROOT / 'motor/territorios/extremadura/evidencia/catalogo/territorial_product_2025.json').read_text())
         self.assertEqual(40656175842, product['run_id'])
 
     def test_retagging_and_borrowing_historical_run_cannot_accredit_candidate(self):

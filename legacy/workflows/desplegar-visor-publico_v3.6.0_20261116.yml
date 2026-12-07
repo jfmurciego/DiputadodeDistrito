@@ -122,7 +122,7 @@ jobs:
           mkdir -p .ddd-publication
           source_ref="$(python -m herramientas.persistir_estado_operativo_compartido \
             --root-dir . --edition 2025 --target-branch main --sync-dashboard-assets)"
-          cp orchestracion/estado_operativo.json .ddd-publication/status.json
+          cp motor/orchestracion/estado_operativo.json .ddd-publication/status.json
           production_run_id="$PRODUCTION_RUN_ID_OVERRIDE"
           if [[ -z "$production_run_id" ]]; then
             echo "Sin production_run_id: modo solo sitio (se despliega con el registro durable actual; no se añaden entradas)."

@@ -19,7 +19,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import composicion_m06 as cm  # noqa: E402
 import resultados_ligeros as rl  # noqa: E402
 import resultados_partidos as rp  # noqa: E402
@@ -243,7 +243,7 @@ class Partidos(Base):
 
 
 class IdsVigentes(Base):
-    """T-567: el registro usa nacNN (con alias_de) y datos/composicion/MANIFEST.json sigue con ids legacy."""
+    """T-567: el registro usa nacNN (con alias_de) y motor/datos/composicion/MANIFEST.json sigue con ids legacy."""
 
     def setUp(self):
         super().setUp()

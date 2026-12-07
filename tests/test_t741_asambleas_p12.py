@@ -6,7 +6,7 @@ COMPONENTE: la P12 de aut18 y aut19 sale de la fuente oficial por mesa de Interi
 VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS 1.1.0 (T-745): La Rioja también sale del snapshot (`SERVIDAS_POR_FUENTE_OFICIAL`); el resto, igual.
 ANTERIOR: legacy/tests/test_t741_asambleas_p12_v1.0.0_20261205.py
-FUNCIÓN: (1) los dos contratos de `configuracion/contratos_infoelectoral.yaml` casan con los recortes oficiales guardados (sha256 de ORIGEN.json),
+FUNCIÓN: (1) los dos contratos de `motor/configuracion/contratos_infoelectoral.yaml` casan con los recortes oficiales guardados (sha256 de ORIGEN.json),
   leídos con un lector propio de este test (posiciones de FICHEROS.doc), no con el código de la herramienta; (2) la conversión REAL (`convert`, el
   paso de la P12) sobre un ZIP con esos recortes da el mismo resumen y un paquete con los votos por sección y partido de los ficheros; (3) las siglas
   del paquete están todas en `alias_partidos_autonomicas.csv` (homologación ya aprobada, sin tabla nueva); (4) el CERA derivado solo pasa con las
@@ -30,7 +30,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from herramientas import adaptador_eleccionesdb as edb  # noqa: E402
 from herramientas import adaptador_minsait_csv as minsait  # noqa: E402
 from herramientas import construir_snapshot_eleccionesdb as constructor  # noqa: E402
@@ -68,7 +68,7 @@ def _lector(com: str) -> dict:
 
 
 def _contrato(aut: str) -> dict:
-    raiz = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
+    raiz = yaml.safe_load((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
     return raiz["contracts"][ELECCIONES[aut][0]]
 
 
@@ -160,7 +160,7 @@ class ConversionReal(unittest.TestCase):
                 self.assertEqual(manifiesto["source_status"], "DEFINITIVE")
 
     def test_las_siglas_estan_homologadas(self):
-        with (ROOT / "configuracion/alias_partidos_autonomicas.csv").open(encoding="utf-8") as f:
+        with (ROOT / "motor/configuracion/alias_partidos_autonomicas.csv").open(encoding="utf-8") as f:
             tabla = {(r["comunidad"], r["eleccion"], r["id_fuente"]) for r in csv.DictReader(f)}
         for aut, (_e, com, _p) in ELECCIONES.items():
             siglas = {p for _, p in _lector(com)["votos"]}
@@ -173,13 +173,13 @@ class CeraDerivadoD274(unittest.TestCase):
     """Un control negativo por condición: `resolve` se para con CERA_DERIVADO_NO_VALIDO."""
 
     def _raiz(self, tmp: Path, cambio=None, doc=True) -> Path:
-        cfg = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))
         cfg["contracts"] = {k: copy.deepcopy(v) for k, v in cfg["contracts"].items() if k in {e[0] for e in ELECCIONES.values()}}
         if cambio:
             cambio(cfg["contracts"]["ceuta_asamblea_local_2023"])
-        (tmp / "configuracion").mkdir()
-        (tmp / "configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
-        (tmp / "configuracion/registro_electoral.yaml").write_text(
+        (tmp / "motor/configuracion").mkdir()
+        (tmp / "motor/configuracion/contratos_infoelectoral.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+        (tmp / "motor/configuracion/registro_electoral.yaml").write_text(
             "territories:\n  aut18: {election_id: ceuta_asamblea_local_2023}\n", encoding="utf-8")
         if doc:
             (tmp / "fuentes/infoelectoral_asambleas_2023").mkdir(parents=True)
@@ -243,7 +243,7 @@ class CeraDerivadoD274(unittest.TestCase):
 
     def test_solo_los_dos_contratos_nuevos_llevan_cera_derivado(self):
         """Los contratos de generales (CERA oficial, sin `origen`) no pasan por la validación nueva."""
-        raiz = yaml.safe_load((ROOT / "configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))["contracts"]
+        raiz = yaml.safe_load((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_text(encoding="utf-8"))["contracts"]
         derivados = {k for k, v in raiz.items() if ((v.get("official_totals") or {}).get("cera") or {}).get("origen") == "derivado"}
         self.assertEqual(derivados, {e[0] for e in ELECCIONES.values()})
         self.assertTrue([k for k, v in raiz.items() if ((v.get("official_totals") or {}).get("cera") or {}) and k not in derivados])

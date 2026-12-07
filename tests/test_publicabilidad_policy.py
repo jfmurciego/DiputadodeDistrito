@@ -12,7 +12,7 @@ from ddd_core.territorio_ids import ruta_existente  # noqa: E402  (T-220: eviden
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json"
-REGISTRY = ROOT / "orchestracion/productos_publicos.json"
+REGISTRY = ROOT / "motor/orchestracion/productos_publicos.json"
 
 
 class PublicationPolicy(unittest.TestCase):

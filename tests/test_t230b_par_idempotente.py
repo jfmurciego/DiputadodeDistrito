@@ -34,7 +34,7 @@ class RegistroParIdempotente(unittest.TestCase):
     def _run(self, stored: dict | None, rebuilt: dict, *, verify_only: bool = False):
         tmp = Path(tempfile.mkdtemp())
         path = (
-            tmp / "territorios" / rebuilt["territory_id"] / "evidencia/pares_fuentes"
+            tmp / "motor/territorios" / rebuilt["territory_id"] / "evidencia/pares_fuentes"
             / rebuilt["edition"] / f"{rebuilt['pair_sha256']}.json"
         )
         if stored is not None:
@@ -60,7 +60,7 @@ class RegistroParIdempotente(unittest.TestCase):
 
     def test_receipt_real_de_alava(self):
         root = Path(__file__).resolve().parents[1]
-        real = root / "territorios/nac01/evidencia/pares_fuentes/2025" / f"{SHA}.json"
+        real = root / "motor/territorios/nac01/evidencia/pares_fuentes/2025" / f"{SHA}.json"
         if not real.is_file():
             self.skipTest("receipt de Álava no presente")
         stored = json.loads(real.read_text(encoding="utf-8"))

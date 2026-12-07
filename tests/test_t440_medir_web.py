@@ -76,7 +76,7 @@ class MedirWeb(unittest.TestCase):
         # único secreto (T-450 §4): MEDICION_CDN, en el env del paso que mide
         self.assertEqual(bloque.count("secrets."), 1)
         self.assertEqual(j["steps"][-1]["env"], {"MEDICION_CDN": "${{ secrets.MEDICION_CDN }}"})
-        self.assertIn("herramientas/medir_web.py", bloque)
+        self.assertIn("motor/herramientas/medir_web.py", bloque)
         # ningún otro job sin `if` propio ni dependencia corre con este evento
         for nombre, otro in wf["jobs"].items():
             if nombre != "medir_web":

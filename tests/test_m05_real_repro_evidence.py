@@ -4,7 +4,7 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs" / "EJECUCIONES" / "2026-09-18_CYL_M05_FOCAL_LOCAL.json"
-CHECKER = ROOT / "herramientas" / "verificar_evidencia_m05_real.py"
+CHECKER = ROOT / "motor/herramientas" / "verificar_evidencia_m05_real.py"
 
 
 class M05RealReproducibilityEvidence(unittest.TestCase):
@@ -16,11 +16,11 @@ class M05RealReproducibilityEvidence(unittest.TestCase):
         self.assertEqual(self.m["input"]["origin_run_id"], 35319351944)
         self.assertEqual(self.m["input"]["artifact_name"], "ddd-state-35319351944-M06")
         self.assertEqual(self.m["input"]["artifact_sha256"], "ce0f198fc09a34877853bc0df8a3728be15d842fe2b0ba128ed869f8d5b20944")
-        self.assertEqual(self.m["command"]["entrypoint"], "modulos/05_optimizar_distritos.py")
-        self.assertEqual(self.m["command"]["argv"][1], "modulos/05_optimizar_distritos.py")
+        self.assertEqual(self.m["command"]["entrypoint"], "motor/modulos/05_optimizar_distritos.py")
+        self.assertEqual(self.m["command"]["argv"][1], "motor/modulos/05_optimizar_distritos.py")
         blobs = {row["path"]: row["git_blob_sha1"] for row in self.m["source_integrity"]["operational_files"]}
-        self.assertEqual(blobs["ddd_core/m05_population_repair.py"], "235260463214673c5ef84ca59017d55a102799a2")
-        self.assertEqual(blobs["modulos/05_optimizar_distritos.py"], "649b1dad6cbab1fbb553d87322754fca1d102842")
+        self.assertEqual(blobs["motor/ddd_core/m05_population_repair.py"], "235260463214673c5ef84ca59017d55a102799a2")
+        self.assertEqual(blobs["motor/modulos/05_optimizar_distritos.py"], "649b1dad6cbab1fbb553d87322754fca1d102842")
 
     def test_real_population_progression_and_invariants_are_explicit(self):
         p = self.m["observed_state_progression"]

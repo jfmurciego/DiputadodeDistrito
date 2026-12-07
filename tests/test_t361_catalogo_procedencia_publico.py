@@ -14,10 +14,10 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import catalogo_procedencia_publico as cpp  # noqa: E402
 
-ORIGEN = ROOT / "orchestracion" / "catalogo_procedencia.json"
+ORIGEN = ROOT / "motor/orchestracion" / "catalogo_procedencia.json"
 PUB = ROOT / ".github/workflows/p40-publicacion.yml"
 PROHIBIDAS = {"run_id", "receipt_path", "blob_sha", "copias_r2", "copia_r2_prefijo", "asset_id", "copia_git",
               "copia_release", "package_sha256", "artifact_sha256", "territorial_identity_sha256",
@@ -104,7 +104,7 @@ class ListaBlanca(unittest.TestCase):
         venenos = {
             "producto con run id": lambda c: prod(c).update(producto="M06_43204696160"),
             "producto desconocido": lambda c: prod(c).update(producto="otro"),
-            "eleccion con ruta": lambda c: prod(c).update(eleccion="territorios/aut01/2023-07-23"),
+            "eleccion con ruta": lambda c: prod(c).update(eleccion="motor/territorios/aut01/2023-07-23"),
             "sha256 corto": lambda c: prod(c).update(sha256="abc"),
             "url r2": lambda c: c["fuentes_oficiales"]["poblacion_por_sexo_y_edad"].update(url="r2://bucket/x"),
             "url http": lambda c: c["fuentes_oficiales"]["poblacion_por_sexo_y_edad"].update(url="http://www.ine.es/x"),
@@ -120,7 +120,7 @@ class ListaBlanca(unittest.TestCase):
                     cpp.filtrar(con(f))
 
     def test_ningun_string_publico_lleva_datos_internos(self):
-        patron = re.compile(r"\b\d{10,}\b|territorios/|receipt|r2://|actions/runs", re.I)
+        patron = re.compile(r"\b\d{10,}\b|motor/territorios/|receipt|r2://|actions/runs", re.I)
         def textos(o):
             if isinstance(o, dict):
                 for k, v in o.items():
@@ -149,15 +149,15 @@ class PasoDelWorkflow(unittest.TestCase):
     def test_paso_tras_materializar_sin_cp_crudo(self):
         run = paso_build()
         self.assertIn("set -euo pipefail", run)
-        self.assertNotIn("cp orchestracion/catalogo_procedencia.json", run)
-        i = run.index("herramientas/catalogo_procedencia_publico.py")
+        self.assertNotIn("cp motor/orchestracion/catalogo_procedencia.json", run)
+        i = run.index("motor/herramientas/catalogo_procedencia_publico.py")
         self.assertGreater(i, run.index("--materializar"))
         self.assertIn("--salida /tmp/site-candidate/datos/catalogo_procedencia.json", run)
 
     def test_el_paso_falla_si_falta_el_catalogo(self):
         with tempfile.TemporaryDirectory() as d:
             linea = [l.strip() for l in paso_build().splitlines() if "catalogo_procedencia_publico" in l][0]
-            r = subprocess.run(["bash", "-c", "set -euo pipefail\n" + linea.replace("herramientas/catalogo_procedencia_publico.py", "herramientas/catalogo_procedencia_publico.py --origen " + d + "/no.json").replace("/tmp/site-candidate", d)],
+            r = subprocess.run(["bash", "-c", "set -euo pipefail\n" + linea.replace("motor/herramientas/catalogo_procedencia_publico.py", "motor/herramientas/catalogo_procedencia_publico.py --origen " + d + "/no.json").replace("/tmp/site-candidate", d)],
                                cwd=ROOT, capture_output=True, text=True)
             self.assertNotEqual(r.returncode, 0)
 
@@ -166,11 +166,11 @@ class CompatibilidadVisor(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "sin node")
     def test_visor_v3_con_catalogo_filtrado(self):
         src = (ROOT / "tests/test_visor_v3_ui.js").read_text(encoding="utf-8")
-        self.assertIn('orchestracion/catalogo_procedencia.json', src)
+        self.assertIn('motor/orchestracion/catalogo_procedencia.json', src)
         with tempfile.TemporaryDirectory() as d:
             f = Path(d) / "catalogo.json"
             f.write_text(cpp.generar(cpp.ORIGEN), encoding="utf-8")
-            alt = src.replace('path.join(ROOT,"orchestracion/catalogo_procedencia.json")', json.dumps(str(f)))
+            alt = src.replace('path.join(ROOT,"motor/orchestracion/catalogo_procedencia.json")', json.dumps(str(f)))
             self.assertNotEqual(alt, src)
             tmp = ROOT / "tests" / "_t361_visor_tmp.js"
             tmp.write_text(alt, encoding="utf-8")

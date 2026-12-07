@@ -40,7 +40,7 @@ def _equivalence_args(election_date: str, edition: str) -> str:
 class Paso03Equivalencia(unittest.TestCase):
     def test_generales_2026_en_mapas_vigentes(self):
         self.assertEqual(_equivalence_args("2026-11-29", "2025"),
-                         "--section-equivalence|configuracion/equivalencia_seccionado_ine_2026_a_2023.csv|")
+                         "--section-equivalence|motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv|")
 
     def test_2023_no_cambia(self):
         self.assertEqual(_equivalence_args("2023-07-23", "2025"), "|")
@@ -70,7 +70,7 @@ class Paso03Equivalencia(unittest.TestCase):
                 w.writerow(["16", "20", "69", "1", "1", "A", "P1", "7"])
             sha = __import__("hashlib").sha256(src.read_bytes()).hexdigest()
             out = Path(td) / "pkg"
-            subprocess.run([sys.executable, "herramientas/adaptador_minsait_csv.py", "--source", str(src), "--out", str(out),
+            subprocess.run([sys.executable, "motor/herramientas/adaptador_minsait_csv.py", "--source", str(src), "--out", str(out),
                             "--territory-id", "nac20", "--election-id", "nac20_2026-11-29", "--election-date", "2026-11-29",
                             "--edition", "2025", "--expected-sha256", sha, "--expected-ccaa", "16",
                             "--expected-provinces", "1", "--expected-sections", "1", "--expected-polling-stations", "1",
@@ -78,7 +78,7 @@ class Paso03Equivalencia(unittest.TestCase):
                             "--publisher", "Minsait", *args], cwd=ROOT, check=True, capture_output=True, text=True)
             contrato = json.loads((out / "contract/election_contract.json").read_text(encoding="utf-8"))
         self.assertEqual(contrato["section_reconciliation"]["equivalence_table"]["path"],
-                         "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
+                         "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
 
 
 if __name__ == "__main__":

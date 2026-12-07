@@ -12,8 +12,8 @@
 # CAMBIOS 1.0.4: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
 # ANTERIOR (1.0.3): legacy/workflows/p30-resultados-electorales_v1.0.3_20261123.yml
 # CAMBIOS 1.0.3: T-409 (revisión de #911): el directorio `doble_vuelta/` existe solo si `doble_vuelta_cobertura.py` y `doble_vuelta.py` terminan bien (trap que lo borra si no);
-#   sin él el paso de archivo no pasa `--extra`, así que no se archiva una salida parcial. Ambas herramientas llevan `--alias` (configuracion/alias_partidos_generales.csv, #914).
-# CAMBIOS 1.0.2: T-409 (D-171): tras M08, `herramientas/doble_vuelta.py` (dv_base, dv_A, dv_B) y `doble_vuelta_cobertura.py` (% de votos sin casar con la
+#   sin él el paso de archivo no pasa `--extra`, así que no se archiva una salida parcial. Ambas herramientas llevan `--alias` (motor/configuracion/alias_partidos_generales.csv, #914).
+# CAMBIOS 1.0.2: T-409 (D-171): tras M08, `motor/herramientas/doble_vuelta.py` (dv_base, dv_A, dv_B) y `doble_vuelta_cobertura.py` (% de votos sin casar con la
 #   tabla de bloques) sobre la tabla por partido y distrito de M07, NO FATAL (continue-on-error) y solo con persistir y sin `campana` (D-163: nada en main
 #   con campaña); su salida va al mismo paquete de R2 con `--extra` en el paso de archivo en origen (sin subida nueva). Sin la doble vuelta, P30 es igual.
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
@@ -91,7 +91,7 @@ jobs:
           PERSISTIR: ${{ toJSON(inputs.persist_state) }}
         run: |
           set -euo pipefail
-          out="$(python3 herramientas/p30_resolver.py resolver --territorio "$TERRITORIO" --territory-id "$TERRITORY_ID" --edicion "$EDICION" --persistir "$PERSISTIR")"
+          out="$(python3 motor/herramientas/p30_resolver.py resolver --territorio "$TERRITORIO" --territory-id "$TERRITORY_ID" --edicion "$EDICION" --persistir "$PERSISTIR")"
           echo "$out" | jq .
           {
             echo "territorio=$(jq -r .territorio <<<"$out")"
@@ -131,7 +131,7 @@ jobs:
           ELECTORAL_DIGEST: ${{ inputs.electoral_package_artifact_digest }}
         run: |
           set -euo pipefail
-          python herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
           explicit=0
           [[ -n "$ELECTORAL_RUN_ID" ]] && explicit=$((explicit + 1))
           [[ -n "$ELECTORAL_ARTIFACT" ]] && explicit=$((explicit + 1))
@@ -141,10 +141,10 @@ jobs:
             exit 46
           fi
           if (( explicit == 3 )); then
-            row="$(python herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+            row="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
             route=validated_gate_evidence
           else
-            row="$(python herramientas/catalogo_preparacion.py resolve --mode electoral_application --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+            row="$(python motor/herramientas/catalogo_preparacion.py resolve --mode electoral_application --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
             route=catalog_accredited
           fi
           territory_id="$(jq -r '.territory_id' <<<"$row")"
@@ -272,7 +272,7 @@ jobs:
               exit 46
             }
 
-            python herramientas/validar_paquete_electoral.py               --package "$tmp/package" --params "$PARAMS" --territory-id "$TERRITORY_ID"               --edition "$EDITION" --root-dir . >/dev/null || {
+            python motor/herramientas/validar_paquete_electoral.py               --package "$tmp/package" --params "$PARAMS" --territory-id "$TERRITORY_ID"               --edition "$EDITION" --root-dir . >/dev/null || {
                 rm -rf "$tmp"
                 echo "::error::ELECTORAL_GATE_BLOCK: el paquete electoral no supera validación profunda."
                 exit 46
@@ -295,7 +295,7 @@ jobs:
             for artifact_name in "${names[@]}"; do
               tmp="$(mktemp -d)"
               if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp" >/dev/null 2>&1 &&
-                 python herramientas/validar_paquete_electoral.py                    --package "$tmp" --params "$PARAMS" --territory-id "$TERRITORY_ID"                    --edition "$EDITION" --root-dir . >/dev/null 2>&1; then
+                 python motor/herramientas/validar_paquete_electoral.py                    --package "$tmp" --params "$PARAMS" --territory-id "$TERRITORY_ID"                    --edition "$EDITION" --root-dir . >/dev/null 2>&1; then
                 echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
                 echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
                 rm -rf "$tmp"
@@ -387,14 +387,14 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p .ddd-electoral-evidence
-          python herramientas/validar_paquete_electoral.py             --package .ddd-electoral-package             --params "$PARAMS"             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --root-dir .             --materialize             --output .ddd-electoral-evidence/validacion_paquete_electoral.json
+          python motor/herramientas/validar_paquete_electoral.py             --package .ddd-electoral-package             --params "$PARAMS"             --territory-id "$TERRITORY_ID"             --edition "$EDITION"             --root-dir .             --materialize             --output .ddd-electoral-evidence/validacion_paquete_electoral.json
           test "$(jq -r '.decision' .ddd-electoral-evidence/validacion_paquete_electoral.json)" = READY_PACKAGE
 
       - name: Materializar contrato electoral de ejecución
         shell: bash
         run: |
           set -euo pipefail
-          runtime_params="$(python herramientas/materializar_contrato_electoral_runtime.py             --params "$PARAMS"             --validation .ddd-electoral-evidence/validacion_paquete_electoral.json             --output .ddd-electoral-runtime/params.yaml)"
+          runtime_params="$(python motor/herramientas/materializar_contrato_electoral_runtime.py             --params "$PARAMS"             --validation .ddd-electoral-evidence/validacion_paquete_electoral.json             --output .ddd-electoral-runtime/params.yaml)"
           echo "PARAMS=$runtime_params" >> "$GITHUB_ENV"
           echo "Contrato electoral de ejecución: $runtime_params"
 
@@ -497,15 +497,15 @@ jobs:
           print((cfg.get("_runtime") or {}).get("electoral_package_election_id") or "")
           PY
           )"
-          bloques="$(ls configuracion/bloques_partidos_2*.csv | sort | tail -n1)"
-          alias=configuracion/alias_partidos_generales.csv  # id de fuente → partido homologado (T-409, #914)
+          bloques="$(ls motor/configuracion/bloques_partidos_2*.csv | sort | tail -n1)"
+          alias=motor/configuracion/alias_partidos_generales.csv  # id de fuente → partido homologado (T-409, #914)
           # `doble_vuelta/` solo queda si ambas herramientas terminan bien: el paso de archivo lo añade al paquete de R2 si existe.
           rm -rf doble_vuelta
           ok=0
           trap '[[ "$ok" == 1 ]] || rm -rf doble_vuelta' EXIT
           mkdir -p doble_vuelta
-          python herramientas/doble_vuelta_cobertura.py --votos "$csv" --bloques "$bloques" --eleccion "$eleccion" --alias "$alias" --salida doble_vuelta/cobertura.json
-          python herramientas/doble_vuelta.py --votos "$csv" --bloques "$bloques" --eleccion "$eleccion" --alias "$alias" \
+          python motor/herramientas/doble_vuelta_cobertura.py --votos "$csv" --bloques "$bloques" --eleccion "$eleccion" --alias "$alias" --salida doble_vuelta/cobertura.json
+          python motor/herramientas/doble_vuelta.py --votos "$csv" --bloques "$bloques" --eleccion "$eleccion" --alias "$alias" \
             --salida doble_vuelta/doble_vuelta.csv --manifiesto doble_vuelta/manifiesto.json
           ok=1
 
@@ -669,7 +669,7 @@ jobs:
         run: |
           set -euo pipefail
           # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
-          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+          base="$(python3 motor/herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama main --antes 30)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - name: Archivo en origen — M08 a R2 y votos por partido a git
@@ -691,16 +691,16 @@ jobs:
           artifact_name="ddd-state-$GITHUB_RUN_ID-M08$suffix"
           extra=(); [[ -d "$GITHUB_WORKSPACE/doble_vuelta" ]] && extra=(--extra "$GITHUB_WORKSPACE/doble_vuelta")
           sustituye="$TERRITORIAL_RUN_ID"; [[ -z "${CAMPANA:-}" ]] || sustituye=''  # T-379 3b: con campaña retira el cierre
-          python herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
+          python motor/herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
             --sustituye-m06-run "$sustituye" "${extra[@]}"
           t1=$(date +%s)
           gh run download "$GITHUB_RUN_ID" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir .ddd-m08-state
-          python herramientas/archivo_origen.py partidos --estado .ddd-m08-state --territorio "$TERRITORY_ID" \
+          python motor/herramientas/archivo_origen.py partidos --estado .ddd-m08-state --territorio "$TERRITORY_ID" \
             --run-id "$GITHUB_RUN_ID" --run-territorial "$TERRITORIAL_RUN_ID"
           echo "ARCHIVO_ORIGEN_TIEMPOS: r2=$((t1-t0))s partidos=$(( $(date +%s)-t1 ))s"
           rc=0
           python -m herramientas.registrar_en_main --rama main \
-            --ruta orchestracion/archivo_r2.json --ruta datos/resultados/MANIFEST.json --ruta datos/resultados/runs \
+            --ruta motor/orchestracion/archivo_r2.json --ruta datos/resultados/MANIFEST.json --ruta datos/resultados/runs \
             --mensaje "chore(archivo): M08 de $TERRITORY_ID en R2 y votos por partido del run $GITHUB_RUN_ID" || rc=$?
           [[ "$rc" == 0 ]] || { echo '::error title=ARCHIVO_ORIGEN_FAILED::No se pudo registrar el archivo en origen en main.'; exit 1; }
       - name: Registrar disponibilidad del producto electoral
@@ -748,5 +748,5 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+          python3 motor/herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
             --base "$BASE" --rama main --orden 30 --nombre incorporar --intento "$GITHUB_RUN_ATTEMPT"

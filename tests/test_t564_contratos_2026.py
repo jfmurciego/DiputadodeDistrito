@@ -97,11 +97,11 @@ def _disfrazar(origen: Path, destino: Path) -> Path:
 
 
 def _raiz_temporal(td: Path) -> Path:
-    (td / "configuracion").mkdir()
+    (td / "motor/configuracion").mkdir()
     shutil.copyfile(ROOT / g.CONTRATOS, td / g.CONTRATOS)
     # T-594: la carga falla cerrado sin registro; aquí, el registro con los datos ya llegados (sin la marca de pendiente).
-    (td / "configuracion/registro_electoral.yaml").write_text(
-        (ROOT / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
+    (td / "motor/configuracion/registro_electoral.yaml").write_text(
+        (ROOT / "motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
         encoding="utf-8")
     return td
 
@@ -238,7 +238,7 @@ class ZipDe2023DisfrazadoDe2026(unittest.TestCase):
         ct = fim.resolve(election_id=eid, territory_id="nac22", election_date="2026-11-29", root_dir=d, contract_path=Path("c.yaml"))
         res = fim.convert(self.zip, ct, d / "m.csv")
         self.assertEqual((res["sections"], res["polling_stations"], res["candidate_votes"]), (286, 403, 117735))
-        tabla = ROOT / "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
+        tabla = ROOT / "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
         adaptador.build(d / "m.csv", d / "pkg", territory_id="nac22", election_id=eid, election_date="2026-11-29", edition="2025",
                         expected_sha256=res["csv_sha256"], expected_ccaa=ct["expected"]["ccaa"], expected_provinces=1,
                         expected_sections=ct["expected"]["sections"], expected_polling_stations=ct["expected"]["polling_stations"],
@@ -251,12 +251,12 @@ class ZipDe2023DisfrazadoDe2026(unittest.TestCase):
         man = json.loads((d / "pkg/manifest.json").read_text(encoding="utf-8"))
         self.assertEqual((man["decision"], man["election_id"]), ("ACQUIRE", eid))
         rec = json.loads((d / "pkg/contract/election_contract.json").read_text(encoding="utf-8"))["section_reconciliation"]
-        self.assertEqual(rec["equivalence_table"]["path"], "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
+        self.assertEqual(rec["equivalence_table"]["path"], "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv")
         # M07/M08 ligero: ganadores del M08 vigente y composición de Huesca (las rutas de los datos de 2023 siguen vigentes)
         m08 = json.loads((ROOT / "datos/resultados/MANIFEST.json").read_text(encoding="utf-8"))["territorios"]["nac22"]
         gan = rl.ganadores(ROOT / "datos/resultados", "nac22", {"blob_sha": m08["blob_sha"]})
         self.assertIsNotNone(gan)
-        comp = rp.leer_composicion(ROOT / "datos/composicion/congreso_huesca.csv")
+        comp = rp.leer_composicion(ROOT / "motor/datos/composicion/congreso_huesca.csv")
         cuerpo, inf = rp.agregar_informe(self.zip, {"election_id": eid, **ct}, comp, gan, mayoria=rp.leer_equivalencia_mayoria())
         filas = list(csv.DictReader(io.StringIO(cuerpo.decode("utf-8"))))
         self.assertTrue(filas)

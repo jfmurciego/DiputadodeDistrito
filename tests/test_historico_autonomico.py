@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import historico_autonomico as ha  # noqa: E402
 
 ESPERADAS = {"aut12": ["201210", "201609", "202007"],

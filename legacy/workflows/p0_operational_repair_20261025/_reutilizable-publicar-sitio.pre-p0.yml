@@ -49,7 +49,7 @@ jobs:
       ENSEMBLE_SHA256: ${{ inputs.ensemble_sha256 || '' }}
       TARGET_PAGE: ${{ inputs.target_page || 'Visor territorial' }}
       PYTHONPATH: ${{ github.workspace }}
-      PUBLICATION_REGISTRY: orchestracion/publicaciones_visor.json
+      PUBLICATION_REGISTRY: motor/orchestracion/publicaciones_visor.json
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -75,7 +75,7 @@ jobs:
           test -f publicado/dashboard/styles.css
           test -f publicado/dashboard/status.json
           test -f "$PUBLICATION_REGISTRY"
-          python -m py_compile herramientas/preparar_visor_ejecucion.py herramientas/evaluar_publicacion_visor.py herramientas/registro_publicaciones_visor.py
+          python -m py_compile motor/herramientas/preparar_visor_ejecucion.py motor/herramientas/evaluar_publicacion_visor.py motor/herramientas/registro_publicaciones_visor.py
           mkdir -p .ddd-publication
           cat > .ddd-publication/materializar_registro.sh <<'SH'
           #!/usr/bin/env bash
@@ -84,7 +84,7 @@ jobs:
           target="$2"
           rm -rf "$target"
           mkdir -p "$target"
-          python herramientas/registro_publicaciones_visor.py validate --registry "$registry"
+          python motor/herramientas/registro_publicaciones_visor.py validate --registry "$registry"
           while IFS= read -r row; do
             [[ -n "$row" ]] || continue
             id="$(jq -r '.id' <<<"$row")"
@@ -111,7 +111,7 @@ jobs:
                 ;;
             esac
           done < <(jq -c '.products[]?, .ensembles[]?' "$registry")
-          python herramientas/registro_publicaciones_visor.py verify             --registry "$registry" --materialized-root "$target"
+          python motor/herramientas/registro_publicaciones_visor.py verify             --registry "$registry" --materialized-root "$target"
           SH
           chmod +x .ddd-publication/materializar_registro.sh
 
@@ -137,14 +137,14 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/evaluar_publicacion_visor.py             --requested-run-id "$PRODUCTION_RUN_ID"             --production-root /tmp/production             --phase source             --output .ddd-publication/publicacion_visor.json             --strict-request
+          python motor/herramientas/evaluar_publicacion_visor.py             --requested-run-id "$PRODUCTION_RUN_ID"             --production-root /tmp/production             --phase source             --output .ddd-publication/publicacion_visor.json             --strict-request
 
       - name: Promover productos a blob persistente verificable
         if: ${{ inputs.production_run_id != '' }}
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/registro_publicaciones_visor.py describe-production             --production-root /tmp/production             --run-id "$PRODUCTION_RUN_ID"             --output /tmp/product-descriptors.json
+          python motor/herramientas/registro_publicaciones_visor.py describe-production             --production-root /tmp/production             --run-id "$PRODUCTION_RUN_ID"             --output /tmp/product-descriptors.json
 
           printf '[]\n' > /tmp/new-entries.json
           mkdir -p /tmp/promotion-verify
@@ -204,14 +204,14 @@ jobs:
           }
           mkdir -p /tmp/release-resolution
           gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" | jq 'add' > /tmp/release-resolution/ensemble-releases.json
-          python herramientas/resolver_release_asset.py release \
+          python motor/herramientas/resolver_release_asset.py release \
             --releases /tmp/release-resolution/ensemble-releases.json --tag "$tag" \
             > /tmp/release-resolution/ensemble-release.json || {
               echo "::error::Ensemble requiere exactamente un release, draft o publicado: $tag"; exit 56;
             }
           release_id="$(jq -r '.id' /tmp/release-resolution/ensemble-release.json)"
           gh api "repos/$GITHUB_REPOSITORY/releases/$release_id" > /tmp/release-resolution/ensemble-release-current.json
-          python herramientas/resolver_release_asset.py asset \
+          python motor/herramientas/resolver_release_asset.py asset \
             --release /tmp/release-resolution/ensemble-release-current.json --name "$asset_name" \
             > /tmp/release-resolution/ensemble-asset.json || {
               echo "::error::Ensemble requiere exactamente un release asset: $tag/$asset_name"; exit 56;
@@ -228,7 +228,7 @@ jobs:
             echo "::error::Ensemble $tag: SHA-256 observado $sha != acreditado $expected_sha"; exit 57;
           }
           unzip -q /tmp/ensemble/asset -d /tmp/ensemble/unpacked
-          python herramientas/registro_publicaciones_visor.py describe-ensemble             --ensemble-root /tmp/ensemble/unpacked             --release-tag "$tag"             --output /tmp/ensemble-descriptor.json
+          python motor/herramientas/registro_publicaciones_visor.py describe-ensemble             --ensemble-root /tmp/ensemble/unpacked             --release-tag "$tag"             --output /tmp/ensemble-descriptor.json
           entry="$(jq             --arg repository "$GITHUB_REPOSITORY"             --arg release_tag "$tag"             --arg asset_name "$asset_name"             --arg asset_id "$asset_id"             --arg sha256 "$sha"             '. + {
               source_type:"release_asset",
               repository:$repository,
@@ -247,7 +247,7 @@ jobs:
         run: |
           set -euo pipefail
           [[ -f /tmp/new-entries.json ]] || printf '[]\n' > /tmp/new-entries.json
-          python herramientas/registro_publicaciones_visor.py candidate             --registry "$PUBLICATION_REGISTRY"             --entries /tmp/new-entries.json             --output /tmp/publicaciones_visor.candidate.json
+          python motor/herramientas/registro_publicaciones_visor.py candidate             --registry "$PUBLICATION_REGISTRY"             --entries /tmp/new-entries.json             --output /tmp/publicaciones_visor.candidate.json
 
       - name: Preflight completo del registro candidato
         shell: bash
@@ -262,7 +262,7 @@ jobs:
           rm -rf /tmp/site-candidate && mkdir -p /tmp/site-candidate/dashboard
           cp web/visor/index.html web/visor/app.js web/visor/styles.css /tmp/site-candidate/
           cp -R publicado/dashboard/. /tmp/site-candidate/dashboard/
-          python herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
+          python motor/herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
 
       - name: Validar sitio candidato completo
         shell: bash
@@ -300,7 +300,7 @@ jobs:
           PY
           args=(--requested-run-id "$PRODUCTION_RUN_ID" --registry /tmp/site-candidate/data/viewer-results.json --phase prepared --output .ddd-publication/publicacion_visor.json)
           [[ -n "$PRODUCTION_RUN_ID" ]] && args+=(--production-root /tmp/production --strict-request)
-          python herramientas/evaluar_publicacion_visor.py "${args[@]}"
+          python motor/herramientas/evaluar_publicacion_visor.py "${args[@]}"
 
       - name: Verificar Pages habilitado para GitHub Actions
         shell: bash
@@ -360,7 +360,7 @@ jobs:
           mkdir -p .ddd-publication
           args=(--requested-run-id "$PRODUCTION_RUN_ID" --registry /tmp/site-candidate/data/viewer-results.json --viewer-url "$PAGE_URL" --deployment-outcome "$DEPLOYMENT_OUTCOME" --phase final --output .ddd-publication/publicacion_visor.json)
           [[ -n "$PRODUCTION_RUN_ID" && -d /tmp/production ]] && args+=(--production-root /tmp/production)
-          python herramientas/evaluar_publicacion_visor.py "${args[@]}"
+          python motor/herramientas/evaluar_publicacion_visor.py "${args[@]}"
           case "$TARGET_PAGE" in "Dashboard operativo") rel="dashboard/";; *) rel="";; esac
           jq -n --arg pagina "$TARGET_PAGE" --arg url "$PAGE_URL$rel" --arg pages_root "$PAGE_URL" --arg run_id "$GITHUB_RUN_ID"             '{pagina_solicitada:$pagina,url_objetivo:$url,pages_root:$pages_root,workflow_run_id:$run_id}'             > .ddd-publication/pagina_publicada.json
 

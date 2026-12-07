@@ -179,7 +179,7 @@ class PreservedNationalResults(unittest.TestCase):
         manifest = json.loads((self.folder / 'MANIFEST.json').read_text())
         for name, digest in manifest['files'].items():
             self.assertEqual(hashlib.sha256((self.folder / name).read_bytes()).hexdigest(), digest)
-        generator = Path(__file__).resolve().parents[1] / 'herramientas/modelo_cuantitativo_nacional.py'
+        generator = Path(__file__).resolve().parents[1] / 'motor/herramientas/modelo_cuantitativo_nacional.py'
         self.assertEqual(hashlib.sha256(generator.read_bytes()).hexdigest(), manifest['generator_sha256'])
         report = json.loads((self.folder / 'comparacion_mapas.json').read_text())
         self.assertEqual(report['status'], 'NOT_COMPARABLE')

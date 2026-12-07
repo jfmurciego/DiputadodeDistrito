@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "herramientas" / "generar_informe_ejecucion.py"
+SCRIPT = ROOT / "motor/herramientas" / "generar_informe_ejecucion.py"
 
 
 def load_module():
@@ -51,8 +51,8 @@ class ExecutionReportSyntheticTests(unittest.TestCase):
         return payload
 
     def _complete_fixture(self, root: Path) -> None:
-        write_json(root / "ddd-fuentes-123" / "inventario_fuentes.json", {"territory_id": "synthetic", "edition": 2025, "acquisition_mode": "verified_snapshot", "sources": [{"source_id": "official.population", "edition": 2025, "path": "inputs/pop.csv", "sha256": "a" * 64, "bytes": 1234, "urls": ["https://official.example/pop.csv"], "acquired_at": "2026-09-17", "publisher": "Official Authority"}]})
-        write_json(root / "ddd-fuentes-123" / "manifiesto_procedencia.json", {"sources": [{"source_id": "official.population", "edition": 2025, "path": "inputs/pop.csv", "sha256": "a" * 64, "bytes": 1234, "urls": ["https://official.example/pop.csv"], "acquired_at": "2026-09-17", "publisher": "Official Authority"}]})
+        write_json(root / "ddd-fuentes-123" / "inventario_fuentes.json", {"territory_id": "synthetic", "edition": 2025, "acquisition_mode": "verified_snapshot", "sources": [{"source_id": "official.population", "edition": 2025, "path": "motor/inputs/pop.csv", "sha256": "a" * 64, "bytes": 1234, "urls": ["https://official.example/pop.csv"], "acquired_at": "2026-09-17", "publisher": "Official Authority"}]})
+        write_json(root / "ddd-fuentes-123" / "manifiesto_procedencia.json", {"sources": [{"source_id": "official.population", "edition": 2025, "path": "motor/inputs/pop.csv", "sha256": "a" * 64, "bytes": 1234, "urls": ["https://official.example/pop.csv"], "acquired_at": "2026-09-17", "publisher": "Official Authority"}]})
         write_json(root / "ddd-fuentes-123" / "decision_preparacion.json", {"decision": "READY", "checks": {"population_valid": True, "province_coverage_exact": True}})
         write_json(root / "ddd-state-123-M01" / "run" / "synthetic_m01_informe.json", {"sections": 100, "population_total": 100000, "checks": {"unique_sections": True, "population_complete": True}})
         write_json(root / "ddd-state-123-M04" / "run" / "synthetic_m04_informe.json", {"K": 10, "district_count": 10})
