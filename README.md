@@ -112,4 +112,4 @@ Lo que sigue en la raíz hasta la siguiente fase, para no invalidar las huellas 
 | `visor/v2/` | Una versión anterior del visor que aún usa la publicación | `web/` |
 | `docs/`, `legacy/` | Arquitectura, guías, registro de cambios y versiones anteriores | `documentacion/` y `archivo/` |
 
-En la raíz quedan además `README.md`, `LICENSE` y `CITATION.cff`.
+En la raíz quedan además `README.md`, `LICENSE`, `CITATION.cff` y el `CLAUDE.md` de las sesiones de trabajo.
