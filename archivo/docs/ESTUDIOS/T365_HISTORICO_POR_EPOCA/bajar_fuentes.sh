@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.5 · FECHA: 2026-12-07 · ESTADO: candidato
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.4_20261207.sh
+# VERSIÓN: 1.3.6 · FECHA: 2026-12-07 · ESTADO: candidato
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.5_20261207.sh
+# CAMBIOS: 1.3.6: T-599 (ensayo 47807602073, diagnóstico de 1.3.5): las tablas 2016-06 y 2019-11 difieren del contrato por SECCIONADOS DONANTES que faltan, no por el padrón (la población de todas las provincias da +0). T-364b usó, además de los del año (2015, 2016, 2019, 2020), 2012, 2021 y 2022 como donantes de geometría (README de T-364, línea «Seccionados …»; sumas en T-357 y T-364): sin ellos, las secciones que la fuente tiene y el seccionado del año no (p. ej. 4622004005, 0301403041…) salen «sin sucesora única (sin_geometria)», la tabla conserva esas secciones y 1+14 provincias pasan a APARTADAS. Ahora se bajan los siete (huella de las sumas de T-357 y T-364, primero de R2; sin objeto, rc 3, falla cerrado como antes). El resto, idéntico.
 # CAMBIOS: 1.3.5: T-599 (ensayo 47796315674: el control D-198 paró en 2016-06 sin decir por qué; 2019-11 también difería y 14 provincias pasaron a APARTADAS): el control compara las CINCO tablas (no se detiene en la primera) y, SIEMPRE (también si pasa), vuelca al resumen del job y a stderr el diagnóstico: versiones del entorno (Python, shapely+GEOS, geopandas, pyproj, pyogrio), tabla por tabla sha real/esperado, las filas APARTADA del informe de provincias con su `motivo`, y para cada una el nº de secciones y la población (nueva y la de T-364) y las 5 provincias-elección con mayor diferencia de población respecto a T-364. Solo lee del temporal; nada se deja fuera; el D-198 sigue igual (exit 1, no copia nada). Un fallo del diagnóstico nunca cambia el resultado.
 # CAMBIOS: 1.3.4: T-599 (ensayo 47773874520: ModuleNotFoundError shapely con operacion/requirements.lock ya instalado): en el runner pip instala en el sitio del usuario («Defaulting to user installation») y `python3 -I` lo ignora; las dos llamadas a poblacion_seccion_historica.py (necesita geopandas/shapely) pasan de `-I` a `-E` (sigue ignorando PYTHON*, conserva el sitio del usuario). fuente_r2.py sigue con `-I` (sin dependencias). El resto, idéntico.
 # CAMBIOS: 1.3.3: T-599 (ensayo 47727356252, D-198): 29005.csv solo sale de R2 (clave 29005_82ec11d6a428.csv del índice, sha256 del índice); sin objeto o sin credenciales (rc 3) PARA con aviso (exit 1) y NUNCA prueba el INE vivo (el runner no valida su certificado: falló en TLS). Sube la pieza P76 desde el release fuente-ine-padron-29005.
@@ -83,8 +84,9 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   SHA29005="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['fuentes']['29005.csv']['sha256'])" "$RAIZ/orchestracion/fuentes_r2.json")"
   bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" "$SHA29005" 29005.csv solo_r2
   mkdir -p "$D/seccionados"
-  for y in 2015 2016 2019 2020; do
-    sha=$(awk -v f="seccionado_$y.zip" '$3 ~ f"$" {print $1}' "$RAIZ/archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt")
+  for y in 2012 2015 2016 2019 2020 2021 2022; do  # 1.3.6: los del año (2015, 2016, 2019, 2020) y los donantes de geometría de T-364b (2012, 2021, 2022)
+    sha=$(awk -v f="seccionado_$y.zip" '$3 ~ f"$" {print $1; exit}' "$RAIZ/archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" "$RAIZ/archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt")
+    [[ -n "$sha" ]] || { echo "ERROR sin huella del seccionado $y en las sumas de T-357/T-364" >&2; exit 1; }
     bajar "https://www.ine.es/prodyser/cartografia/seccionado_$y.zip" "$D/seccionados/seccionado_$y.zip" "$sha" "seccionado_$y.zip"
   done
   # Control de identidad (D-198) ANTES de dejar nada en $D: se genera en un directorio temporal y se comparan las CINCO tablas con las de los contratos (= T-364);

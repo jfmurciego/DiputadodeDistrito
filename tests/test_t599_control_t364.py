@@ -17,7 +17,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"
 EPOCAS = ["2011-11", "2015-12", "2016-06", "2019-04", "2019-11"]
+AÑOS_SECCIONADOS = (2012, 2015, 2016, 2019, 2020, 2021, 2022)  # los del año + los donantes de geometría de T-364b (README de T-364)
 CONTENIDO = {"seccionado_2020.zip": b"s20", "seccionado_2015.zip": b"s15", "seccionado_2016.zip": b"s16", "seccionado_2019.zip": b"s19",
+             "seccionado_2012.zip": b"s12", "seccionado_2021.zip": b"s21", "seccionado_2022.zip": b"s22",
              "30832.csv": b"atlas", "indicadores_seccion_censal_csv.zip": b"censo", "29005.csv": b"padron", "22.json": b"votos"}
 
 STUB_R2 = """#!/usr/bin/env python3
@@ -77,7 +79,7 @@ class Arbol(unittest.TestCase):
                                                                                                 "origen_url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv"}}}), encoding="utf-8")
         (self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv").write_text(
             "elección,provincia,secciones,población,estado,motivo\n2019-11,08,3613,5622654,ok,\n2019-11,28,4417,6641046,ok,\n2019-11,22,300,220000,ok,\n", encoding="utf-8")
-        sumas = "".join(f"{_sha(CONTENIDO[f'seccionado_{y}.zip'])}  1  https://x/seccionado_{y}.zip\n" for y in (2015, 2016, 2019, 2020))
+        sumas = "".join(f"{_sha(CONTENIDO[f'seccionado_{y}.zip'])}  1  https://x/seccionado_{y}.zip\n" for y in AÑOS_SECCIONADOS)
         (self.raiz / "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt").write_text(sumas, encoding="utf-8")
         for n, b in CONTENIDO.items():
             (self.r2 / n).write_bytes(b)
@@ -181,6 +183,33 @@ def parsear(md: str) -> dict:
     ap = {(m[0], m[1]) for m in t["apartadas"]}
     t["mayores"] = [m for m in re.findall(r"(?m)^- (\d{4}-\d\d) prov (\d\d): (\d+ vs \d+ hab .+)$", md) if (m[0], m[1]) not in ap]
     return t
+
+
+class DonantesDeGeometria(Arbol):
+    """1.3.6 (ensayo 47807602073): faltaban los seccionados donantes de T-364b (2012, 2021, 2022): sin ellos hay «sin_geometria» y provincias APARTADAS."""
+
+    def test_se_bajan_los_siete_seccionados_y_quedan_en_el_destino(self):
+        r, d = self.correr()
+        self.assertEqual(r.returncode, 0, r.stderr)
+        self.assertEqual(sorted(p.name for p in (d / "seccionados").iterdir()), [f"seccionado_{y}.zip" for y in AÑOS_SECCIONADOS])  # foto: 2026-12-07 los siete seccionados de T-364b (README de T-364: del año 2015, 2016, 2019, 2020 y donantes 2012, 2021, 2022)
+
+    def test_sin_un_donante_en_r2_para_cerrado_sin_ir_al_ine(self):
+        (self.r2 / "seccionado_2021.zip").unlink()
+        r, d = self.correr()
+        self.assertEqual((r.returncode, "seccionado_2021.zip" in r.stderr), (1, True))
+
+    def test_los_anios_del_script_son_los_que_declaran_el_readme_y_las_sumas_reales_de_t357_y_t364(self):
+        """Datos reales del repositorio: README de T-364 (literal), sumas de T-357 y T-364 y el bucle del script dan los mismos siete años."""
+        readme = (ROOT / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/README.md").read_text(encoding="utf-8")
+        m = re.search(r"Seccionados ([\d, ]+) \(el del año\) y ([\d, ]+) \(donantes de geometría\)", readme)
+        declarados = sorted(int(y) for y in re.findall(r"\d{4}", m.group(1) + " " + m.group(2)))
+        self.assertEqual(declarados, [2012, 2015, 2016, 2019, 2020, 2021, 2022])  # foto: 2026-12-07 años que declara el README de T-364 (literal independiente del script)
+        sumas = "".join((ROOT / f"archivo/docs/ESTUDIOS/{c}/SHA256SUMS.txt").read_text(encoding="utf-8")
+                        for c in ("T357_PADRON_SECCION_2011_2020", "T364_POBLACION_SECCION_INTERPOLADA"))
+        usados = sorted({int(y) for y in re.findall(r"seccionado_(\d{4})\.zip", sumas)} & set(declarados))
+        self.assertEqual(usados, declarados)  # cada año declarado tiene huella en las sumas
+        bucle = re.search(r"for y in ([\d ]+); do", SCRIPT.read_text(encoding="utf-8")).group(1)
+        self.assertEqual(sorted(int(y) for y in bucle.split()), declarados)
 
 
 class ControlT364(Arbol):
