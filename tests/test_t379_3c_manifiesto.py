@@ -232,7 +232,8 @@ class Equivalencia(unittest.TestCase):
         nuevo, viejo = leer(WF / "p00-campana.yml"), leer(fijo("p00-campana_1.0.0.yml"))
         texto = (WF / "p00-campana.yml").read_text(encoding="utf-8").split("\nname: ", 1)[1]
         self.assertEqual(texto.count('--source-sha "$GITHUB_SHA"'), 2)
-        d = _t591a.deshacer(_t613.deshacer_campana(_t638.deshacer_campana(_t712.deshacer_campana(_t677.deshacer_campana(copy.deepcopy(_t721.deshacer_campana(nuevo)))))))  # T-677; T-638; T-591a-1: paridad histórica; T-613; T-721
+        from tests import _t746b  # T-746b (P00 1.5.2): el estado se registra antes de salir por la publicación fallida
+        d = _t591a.deshacer(_t613.deshacer_campana(_t638.deshacer_campana(_t712.deshacer_campana(_t677.deshacer_campana(copy.deepcopy(_t721.deshacer_campana(_t746b.deshacer_campana(nuevo))))))))  # T-677; T-638; T-591a-1: paridad histórica; T-613; T-721
         j = d["jobs"]
         # T-717: la sonda de R2 de «Hechos de campaña» va por `aws_r2.py` (timeouts); se deshace aquí a la llamada `aws` de la 1.0.0
         hechos = next(x for x in j["comprobar"]["steps"] if str(x.get("name", "")).startswith("Hechos de campaña"))

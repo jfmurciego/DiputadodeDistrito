@@ -1,0 +1,116 @@
+"""T-527 (E-1 de T-509): el espejo de los productos del registro del visor lista N de N objetos y falla si falta uno.
+
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t527_espejo_registro_v1.0.0_20261205.py
+
+(1) Registro real: N sale del propio registro (483 = 246 M06 + 235 M08 + 2 estáticos; el informe de T-509 cuenta 479 sin los estáticos).
+(2) Repositorio temporal con los N blobs: ensayo = 0, árbol y commit deterministas, sin referencia; cada objeto pasa `git cat-file -e`.
+(3) Control negativo: con un blob ausente falla y nombra el objeto. (4) `--ref` crea solo una referencia local bajo refs/ddd/.
+(5) `traer` repone el ausente desde un `gh` de prueba y rechaza un contenido con otro sha256.
+Los blobs de la prueba son literales (contenido conocido), no recalculados con el código bajo prueba: sus sha git están fijados abajo.
+"""
+import collections
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "herramientas"))
+import espejo_registro_productos as esp  # noqa: E402
+
+# `printf 'uno\n' | git hash-object --stdin` y equivalentes (salida del git de la sesión, no calculada con el código bajo prueba).
+CONTENIDOS = {b"uno\n": "e43848767ec2d4a55daa5e73115631ee1b651ef7", b"dos\n": "4723a1ba8df59360ed5f5cb86a34cc8ad08dca31",
+              b"tres\n": "ce755dda333caeef57e3b0827320ff48adb8d8ce"}
+
+
+def _git(repo, *a, **k):
+    return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, check=True, **k)
+
+
+class RegistroReal(unittest.TestCase):
+    def test_cuenta_n_desde_el_registro(self):
+        objetos = esp.leer_objetos()
+        self.assertEqual(len(objetos), 483)
+        self.assertEqual(collections.Counter(o["kind"] for o in objetos),
+                         {"canonical_m06": 246, "canonical_m08": 235, "static": 2})
+
+    def test_ensayo_sin_objetos_falla_y_los_nombra(self):
+        with tempfile.TemporaryDirectory() as d:
+            _git(d, "init", "-q")
+            self.assertEqual(esp.main(["--repo", d]), 1)
+            self.assertEqual(len(esp.faltan(Path(d), esp.leer_objetos())), 483)
+
+
+class Espejo(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.repo = Path(self.tmp.name) / "r"
+        self.repo.mkdir()
+        _git(self.repo, "init", "-q")
+        self.nombres = {}
+        for i, (c, _sha) in enumerate(CONTENIDOS.items()):
+            sha = _git(self.repo, "hash-object", "-w", "--stdin", input=c).stdout.decode().strip()
+            self.assertEqual(sha, _sha)
+            self.nombres[f"m06-t-{i}"] = (sha, c)
+        self.registro = Path(self.tmp.name) / "reg.json"
+        self._escribir(self.nombres)
+
+    def _escribir(self, nombres):
+        import hashlib
+        prods = [{"id": i, "blob_sha": s, "sha256": hashlib.sha256(c).hexdigest(), "repository": "o/r", "kind": "canonical_m06"}
+                 for i, (s, c) in nombres.items()]
+        self.registro.write_text(json.dumps({"schema": "x", "products": prods, "ensembles": []}), encoding="utf-8")
+
+    def test_ensayo_n_de_n_sin_referencia_y_determinista(self):
+        self.assertEqual(esp.ejecutar(self.registro, self.repo), 0)
+        objs = esp.leer_objetos(self.registro)
+        a = esp.construir(self.repo, objs)
+        b = esp.construir(self.repo, list(reversed(objs)))
+        self.assertEqual(a, b)
+        self.assertEqual(esp.comprobar_arbol(self.repo, a[1], objs), [])
+        self.assertEqual(_git(self.repo, "for-each-ref").stdout, b"")
+        self.assertEqual(_git(self.repo, "rev-list", "--parents", "-n1", a[1]).stdout.decode().split(), [a[1]])
+
+    def test_falla_si_falta_un_objeto(self):
+        ausente = "0" * 39 + "1"
+        self.nombres["m08-falta"] = (ausente, b"x")
+        self._escribir(self.nombres)
+        objs = esp.leer_objetos(self.registro)
+        self.assertEqual([o["blob_sha"] for o in esp.faltan(self.repo, objs)], [ausente])
+        self.assertEqual(esp.ejecutar(self.registro, self.repo), 1)
+
+    def test_ref_local_solo_bajo_refs_ddd(self):
+        self.assertEqual(esp.ejecutar(self.registro, self.repo, ref="refs/ddd/productos"), 0)
+        self.assertIn("refs/ddd/productos", _git(self.repo, "for-each-ref", "--format=%(refname)").stdout.decode())
+        with self.assertRaises(esp.EspejoError):
+            esp.construir(self.repo, esp.leer_objetos(self.registro), ref="refs/heads/main")
+
+    def test_registro_con_ids_o_blobs_repetidos_se_rechaza(self):
+        prods = json.loads(self.registro.read_text())["products"]
+        for malo in ({**prods[0], "id": prods[1]["id"]}, {**prods[0], "id": "a/b"}):
+            self.registro.write_text(json.dumps({"products": [prods[0], malo]}))
+            with self.assertRaises(esp.EspejoError):
+                esp.leer_objetos(self.registro)
+
+    def test_traer_repone_el_ausente_y_rechaza_otro_contenido(self):
+        sha, c = self.nombres["m06-t-0"]
+        otro = Path(self.tmp.name) / "r2"
+        otro.mkdir()
+        _git(otro, "init", "-q")
+        objs = [o for o in esp.leer_objetos(self.registro) if o["blob_sha"] == sha]
+        for contenido, esperado in ((c, []), (b"otro\n", "sha256")):
+            gh = Path(self.tmp.name) / "gh.py"
+            gh.write_text(f"import sys\nsys.stdout.buffer.write({contenido!r})\n")
+            errs = esp.traer(otro, objs, gh=(sys.executable, str(gh)))
+            if esperado:
+                self.assertTrue(errs and esperado in errs[0])
+            else:
+                self.assertEqual(errs, [])
+                self.assertTrue(esp.existe(otro, sha))
+
+
+if __name__ == "__main__":
+    unittest.main()

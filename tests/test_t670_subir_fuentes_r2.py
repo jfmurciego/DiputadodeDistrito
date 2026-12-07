@@ -128,20 +128,22 @@ class SubirFuentes(unittest.TestCase):
         r2 = R2Falso({"fuentes/ine/2011/b.zip": (len(CONT_B), None)})
         inf = self.correr(r2)
         self.assertEqual(inf.codigo, S.SALIDA_INMUTABLE)
-        self.assertEqual(self.estados(inf), {"a.zip": "no_procesada", "b.zip": "fallida", "c.csv": "no_procesada"})
+        self.assertEqual(self.estados(inf), {"a.zip": "subida", "b.zip": "fallida", "c.csv": "subida"})  # T-747c: cada pieza con su resultado; solo b queda parada
         self.assertIn("objeto en R2 sin huella verificable: verificar a mano", next(r.detalle for r in inf.resultados if r.estado == "fallida"))
-        self.assertEqual((r2.puestos, self.web.pedidas), ([], []))
+        self.assertEqual(sorted(r2.puestos), sorted([self.piezas[0].clave, self.piezas[2].clave]))
+        self.assertEqual(sorted(self.web.pedidas), sorted([URL_A, URL_C]))  # b no se baja ni se sube
         self.assertEqual(r2.objetos["fuentes/ine/2011/b.zip"], (len(CONT_B), None), "no se pisa")
 
     # --- si es distinto, para (D-198)
-    def test_si_hay_otra_huella_para_todo_antes_de_bajar_o_subir(self):
+    def test_si_hay_otra_huella_esa_pieza_para_y_las_demas_siguen(self):
         for malo in ({"sha256": "f" * 64, "bytes": len(CONT_B)}, {"sha256": sha(CONT_B), "bytes": len(CONT_B) + 1}, {"sha256": None, "bytes": len(CONT_B) + 1}):
             r2 = R2Falso({"fuentes/ine/2011/b.zip": (malo["bytes"], malo["sha256"])})
             web = Descargas({URL_A: CONT_A, URL_B: CONT_B, URL_C: CONT_C})
             inf = self.correr(r2, web)
             self.assertEqual(inf.codigo, S.SALIDA_INMUTABLE, malo)
-            self.assertEqual(self.estados(inf), {"a.zip": "no_procesada", "b.zip": "fallida", "c.csv": "no_procesada"})
-            self.assertEqual((r2.puestos, web.pedidas), ([], []), "ni siquiera sube las que sí faltaban")
+            self.assertEqual(self.estados(inf), {"a.zip": "subida", "b.zip": "fallida", "c.csv": "subida"})  # T-747c: la pieza D-198 para, las demás siguen
+            self.assertEqual(sorted(r2.puestos), sorted([self.piezas[0].clave, self.piezas[2].clave]), "solo sube las que sí faltaban, nunca la distinta")
+            self.assertEqual(sorted(web.pedidas), sorted([URL_A, URL_C]))
             self.assertIn("D-198", next(r.detalle for r in inf.resultados if r.estado == "fallida"))
             self.assertEqual(r2.objetos["fuentes/ine/2011/b.zip"], (malo["bytes"], malo["sha256"]), "no se pisa")
 
@@ -232,7 +234,9 @@ class IndiceReal(unittest.TestCase):
 
     def test_las_dos_piezas_que_faltan_tienen_clave_y_bytes_del_encargo(self):
         piezas = {p.nombre: p for p in S.seleccionar_piezas(json.loads((ROOT / S.INDICE).read_text(encoding="utf-8")))}
-        self.assertEqual(len(piezas), 3)
+        self.assertEqual(len(piezas), 5)  # T-599: más el padrón municipal 29005; T-747c: y 65034.csv.zip (opcionales del grupo)
+        c = piezas["29005.csv"]
+        self.assertEqual((c.bytes, c.clave, c.sha256), (28262006, "arc-e/fuentes/ine/29005_82ec11d6a428.csv", "82ec11d6a428cd6605e57f4e3580e5b2940edce6a2317d11fd1f78538382dd3a"))
         a = piezas["indicadores_seccion_censal_csv.zip"]
         b = piezas["cartografia_censo2011_nacional.zip"]
         self.assertEqual((a.bytes, a.clave), (4575186, "arc-e/fuentes/ine/indicadores_seccion_censal_csv_305a19f11b87.zip"))

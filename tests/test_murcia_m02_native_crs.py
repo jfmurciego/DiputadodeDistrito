@@ -1,4 +1,5 @@
-"""Regresión M02 Murcia, versión 1.0.0, 2026-10-26.
+"""Regresión M02 Murcia, versión 1.0.1, 2026-12-05.
+Cambio 1.0.1 (T-730): la configuración aut14 es una copia congelada (tests/fixtures/t730/aut14_2025.yaml). Anterior: legacy/tests/test_murcia_m02_native_crs_v1.0.0_20261205.py
 
 Alcance: frontera oficial Yecla–Jumilla de run 40241734290.
 Estado: candidato. Origen: fixture exacto M01, sin predecesor.
@@ -13,7 +14,7 @@ import geopandas as gpd
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-CONFIG = ROOT / "territorios/aut14/config/aut14_2025.yaml"
+CONFIG = ROOT / "tests/fixtures/t730/aut14_2025.yaml"  # copia congelada (T-730): configuración a la que pertenece la geometría de 2023
 FIXTURE = ROOT / "tests/fixtures/murcia_m02_native_crs/source_touch_pairs_2023.geojson"
 SPEC = importlib.util.spec_from_file_location("m02_murcia", ROOT / "modulos/02_construir_adyacencias.py")
 M02 = importlib.util.module_from_spec(SPEC)

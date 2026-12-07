@@ -19,6 +19,7 @@ class DashboardPages(unittest.TestCase):
                 self.assertTrue((base/name).is_file())
         self.assertTrue((ROOT/"publicado/dashboard/status.json").is_file())
 
+    # foto: 2026-12-05 compara el dashboard con el mismo catálogo vivo (coherencia, no cifra de cierre); «2025» es la clave de edición
     def test_dashboard_se_genera_desde_catalogo(self):
         payload=build(ROOT,"2025")
         self.assertEqual(payload["schema"],"ddd-estado-operativo/2.2")

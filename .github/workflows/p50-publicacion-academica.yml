@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.5.0
-# ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
+# VERSIÓN: 1.6.0
+# ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
+# CAMBIOS 1.6.0: T-554 (D-287, excepción a D-127): publicar de verdad (destino `Zenodo`: Release pública, atestación de Sigstore y depósito con DOI) exige antes la
+#   confirmación de un revisor humano: job nuevo `confirmar` (entorno `irreversible`, sin secretos ni permisos) que `publicar` y `zenodo` necesitan con
+#   `needs.confirmar.result == 'success'`. El destino `prueba` no pasa por la puerta. Los dos jobs conservan su entorno, sus llaves y su código.
+#   Lo vigila tests/test_t554_irreversibles.py.
+# ANTERIOR (1.5.0): legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
 # CAMBIOS 1.5.0 (revisión del Coordinador): `registrar_doi` solo corre con destino `prueba` (lo real exige la frase del propietario) y empuja a main con la app de registro (patrón de P70, exenta en el ruleset `proteger-main`); entorno `registro`.
 # CAMBIOS 1.5.0: T-678 (diseño T-532, D-243, D-271): tras un depósito publicado, el job `zenodo` guarda en R2 el informe y el SHA256SUMS y el job nuevo
 #   `registrar_doi` (contents: write) añade una fila (versión, DOI de versión y de concepto, sha256 de cada paquete) a `web/visor/v4/doi_versiones.json`
@@ -9,7 +14,7 @@
 # ANTERIOR (1.4.0): legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
 # ANTERIOR (1.3.0): legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml
 # CAMBIOS 1.4.0: T-598a (D-233, D-242): sin subir artefactos de Actions: el plan (resolutor → publicación) y el lote de prueba (publicación → Zenodo) viajan por R2 con sha256 verificado al recibirlos. El producto va a R2 con su sha256 en el mismo job (`herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
-# FECHA: 2026-12-02
+# FECHA: 2026-12-05
 # ESTADO: candidato
 # CAMBIOS: 1.3.0 (T-590, D-235): fuera del formulario la casilla `concepto_nuevo` (serie de DOI): el paso «Depositar en Zenodo» recibe
 #   siempre `CONCEPTO_NUEVO: 'false'` (su valor por defecto de antes), así que ninguna ejecución cambia. Si Zenodo no admite seguir la
@@ -124,9 +129,20 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: python3 herramientas/producto_ci_r2.py subir --flujo p50 --nombre plan --si-vacio error plan.json
 
+  confirmar:  # T-554 (D-287): la puerta humana de lo irreversible; sin secretos, sin permisos, sin pasos que cambien nada
+    name: Confirmar la publicación real
+    needs: resolver  # no pide aprobación si el resolutor falla (nada que publicar)
+    if: ${{ inputs.destino == 'Zenodo' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    environment: irreversible
+    steps:
+      - run: echo "Publicación real (Release, Sigstore y Zenodo) confirmada por el revisor del entorno irreversible."
+
   publicar:
-    needs: resolver
-    if: ${{ needs.resolver.outputs.modo == 'nueva' }}   # al retomar no se crea nada: ni paquete ni Release
+    needs: [resolver, confirmar]
+    if: ${{ !cancelled() && needs.resolver.result == 'success' && needs.resolver.outputs.modo == 'nueva' && (inputs.destino != 'Zenodo' || needs.confirmar.result == 'success') }}   # al retomar no se crea nada: ni paquete ni Release
     runs-on: ubuntu-latest
     environment: publicacion          # entorno de la versión anterior, sin cambios
     permissions:
@@ -243,9 +259,9 @@ jobs:
 
   zenodo:
     name: Depositar mapas en Zenodo
-    needs: [resolver, publicar]
+    needs: [resolver, publicar, confirmar]
     # nueva: tras `publicar`; retomar: `publicar` se salta y se deposita la Release ya creada
-    if: ${{ !cancelled() && needs.resolver.result == 'success' && (needs.publicar.result == 'success' || (needs.publicar.result == 'skipped' && needs.resolver.outputs.modo == 'retomar')) }}
+    if: ${{ !cancelled() && needs.resolver.result == 'success' && (inputs.destino != 'Zenodo' || needs.confirmar.result == 'success') && (needs.publicar.result == 'success' || (needs.publicar.result == 'skipped' && needs.resolver.outputs.modo == 'retomar')) }}
     runs-on: ubuntu-latest
     environment: publicacion          # el mismo entorno; aquí viven ZENODO_TOKEN y ZENODO_SANDBOX_TOKEN
     permissions:

@@ -1,7 +1,11 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.2.0 · FECHA: 2026-11-23 · ESTADO: candidato
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.1.0_20261123.sh
+# VERSIÓN: 1.3.1 · FECHA: 2026-12-06 · ESTADO: candidato
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.0_20261206.sh
+# CAMBIOS: 1.3.1: T-599 2e (D-198): 29005.csv (padrón municipal; el INE cambió la tabla: 82ec11d6…, 28.262.006 B) se toma de R2 como las demás, con el sha256 del ÍNDICE (orchestracion/fuentes_r2.json), no uno fijo aquí; hasta que P76 lo suba a R2 (rc 3) se prueba el INE y, sin su certificado, falla cerrado. Las sumas de T-364 fijan el 29005 antiguo: se pasa tras ellas una línea con la huella actual del índice (la herramienta 1.2.0 no cambia). Control de identidad ANTES de dejar nada en la carpeta destino: las tablas se generan en un directorio temporal y se comparan las CINCO con las de los contratos (= las de T-364, herramienta 1.2.0); si alguna cambia, se borra lo temporal y PARA (exit 1) con el aviso D-198 (decide el propietario), sin resultados parciales. Corre en la primera ejecución real del ensayo (el test con los insumos reales se salta en CI). 1.3.0: T-599 (ensayo de P00, run 47591188393): el runner no valida el certificado del INE (no manda el intermedio FNMT) y el `curl` directo a ine.es
+#   fallaba con «unable to get local issuer certificate». Cada fuente que tiene entrada en orchestracion/fuentes_r2.json (el seccionado del año, los de los donantes,
+#   30832.csv y indicadores_seccion_censal_csv.zip) se toma PRIMERO de R2 (herramientas/fuente_r2.py, que verifica el sha256 del índice); solo si R2 no la tiene o no hay
+#   credenciales (rc 3) se prueba el INE, y cualquier otro código falla cerrado. Nunca se desactiva TLS. (1.3.1: 29005.csv ya va también primero a R2.)
 # CAMBIOS: 1.2.0: T-448 (D-202): 1mun00.csv se baja primero de R2 (herramientas/fuente_r2.py, clave e índice de
 #   orchestracion/fuentes_r2.json) en vez de la Release; sin objeto o sin credenciales (rc 3), del INE; huella igual.
 #   1.1.0: T-448 (D-185/D-197): en 2011-11 baja también 1mun00.csv (total municipal del Censo 2011, para
@@ -20,23 +24,34 @@ RAIZ="$(cd "$(dirname "$0")/../../.." && pwd)"
 C="$RAIZ/configuracion/historico_epoca/contrato_${E/-/_}.json"
 mkdir -p "$D"
 leer() { python3 -c "import json,sys;c=json.load(open(sys.argv[1]));print(eval(sys.argv[2]))" "$C" "$1"; }
-bajar() {  # url destino sha256
+bajar() {  # url destino sha256 [nombre en fuentes_r2.json: primero R2]
   if [[ -f "$2" ]] && [[ "$(sha256sum "$2" | cut -d' ' -f1)" == "$3" ]]; then echo "ya está: $2"; return; fi
+  if [[ -n "${4:-}" ]]; then
+    rc=0; python3 -I "$RAIZ/herramientas/fuente_r2.py" bajar "$4" "$2" || rc=$?
+    if [[ "$rc" == 0 ]]; then
+      got=$(sha256sum "$2" | cut -d' ' -f1)
+      [[ "$got" == "$3" ]] || { echo "ERROR sha256 $2 (R2): $got != $3" >&2; exit 1; }
+      echo "OK $2 (R2 $4)"; return
+    elif [[ "$rc" != 3 ]]; then
+      echo "ERROR R2 $4 (rc $rc)" >&2; exit 1
+    fi
+    echo "R2 sin $4 (rc 3: sin objeto o sin credenciales): se prueba el INE" >&2
+  fi
   code=$(curl -sS -L -o "$2" -w "%{http_code}" "$1" || true)
   [[ "$code" == "200" ]] || { echo "ERROR HTTP $code: $1" >&2; exit 1; }
   got=$(sha256sum "$2" | cut -d' ' -f1)
   [[ "$got" == "$3" ]] || { echo "ERROR sha256 $2: $got != $3" >&2; exit 1; }
   echo "OK $2"
 }
-bajar "$(leer "c['seccionado']['origen_url']")" "$D/$(leer "c['seccionado']['fichero']")" "$(leer "c['seccionado']['sha256']")"
+bajar "$(leer "c['seccionado']['origen_url']")" "$D/$(leer "c['seccionado']['fichero']")" "$(leer "c['seccionado']['sha256']")" "$(leer "c['seccionado']['fichero']")"
 RUTA="$(leer "c['provincias']['$CPRO']['votos']['ruta']")"
 mkdir -p "$D/nazioenbehatokia/$(dirname "$RUTA")"
 bajar "https://nazioenbehatokia.eus/$RUTA" "$D/nazioenbehatokia/$RUTA" "$(leer "c['provincias']['$CPRO']['votos']['sha256']")"
 # Población por sección: la tabla del contrato se reconstruye desde las fuentes del INE con la herramienta declarada en
 # c['poblacion']['origen'] (hoy T-358; T-364 la sustituirá). Huellas de las fuentes en el propio contrato.
-bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv "$D/30832.csv" "$(leer "c['poblacion']['fuentes']['30832.csv']")"
+bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv "$D/30832.csv" "$(leer "c['poblacion']['fuentes']['30832.csv']")" 30832.csv
 bajar https://www.ine.es/censos2011_datos/indicadores_seccion_censal_csv.zip "$D/indicadores_seccion_censal_csv.zip" \
-  "$(leer "c['poblacion']['fuentes']['indicadores_seccion_censal_csv.zip']")"
+  "$(leer "c['poblacion']['fuentes']['indicadores_seccion_censal_csv.zip']")" indicadores_seccion_censal_csv.zip
 if [[ "$E" == "2011-11" ]]; then
   TM="$RAIZ/configuracion/historico_epoca/total_municipal_censo_2011.json"
   tm() { python3 -c "import json,sys;d=json.load(open(sys.argv[1]));print(eval(sys.argv[2]))" "$TM" "$1"; }
@@ -58,19 +73,37 @@ fi
 TABLA="$D/$(leer "c['poblacion']['fichero']")"
 if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
   # T-364 (D-128, #840): padrón municipal 29005 y los seccionados de 2015, 2016, 2019 y 2020 (huellas de T-357/T-364)
-  bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" 8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635
+  SHA29005="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['fuentes']['29005.csv']['sha256'])" "$RAIZ/orchestracion/fuentes_r2.json")"
+  bajar https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv "$D/29005.csv" "$SHA29005" 29005.csv
   mkdir -p "$D/seccionados"
   for y in 2015 2016 2019 2020; do
     sha=$(awk -v f="seccionado_$y.zip" '$3 ~ f"$" {print $1}' "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt")
-    bajar "https://www.ine.es/prodyser/cartografia/seccionado_$y.zip" "$D/seccionados/seccionado_$y.zip" "$sha"
+    bajar "https://www.ine.es/prodyser/cartografia/seccionado_$y.zip" "$D/seccionados/seccionado_$y.zip" "$sha" "seccionado_$y.zip"
   done
+  # Control de identidad (D-198) ANTES de dejar nada en $D: se genera en un directorio temporal y se comparan las CINCO tablas con las de los contratos (= T-364);
+  # si alguna difiere (el INE habría revisado datos antiguos) se borra lo temporal y se PARA sin resultados parciales.
+  CTRL="$(mktemp -d "${TMPDIR:-/tmp}/ddd_control_t364.XXXXXX")"
+  trap 'rm -rf "${CTRL:?}"' EXIT
+  # La herramienta verifica 29005.csv contra las sumas (la última manda): las de T-364 fijan la tabla ANTIGUA; se añade una línea con la huella ACTUAL del índice,
+  # sin tocar el histórico de T-364. Sin esto la herramienta para con «sha256 distinto» antes de generar y el control nunca llega a comparar las cinco tablas.
+  python3 -c "import json,sys;f=json.load(open(sys.argv[1]))['fuentes']['29005.csv'];print(f['sha256']+'  '+str(f['bytes'])+'  '+f['origen_url'])" "$RAIZ/orchestracion/fuentes_r2.json" > "$CTRL/sumas_29005.txt"
+  mkdir "$CTRL/tablas"
   python3 -I "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --oficial "$D/29005.csv" --seccionados "$D/seccionados" --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" \
-    "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" --salida "$D"
+    "$RAIZ/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt" "$CTRL/sumas_29005.txt" --salida "$CTRL/tablas"
+  for cj in "$RAIZ"/configuracion/historico_epoca/contrato_20*.json; do
+    [[ "$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['origen'])" "$cj")" == T-364* ]] || continue
+    fich="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['fichero'])" "$cj")"
+    esp="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['poblacion']['sha256'])" "$cj")"
+    real="$(sha256sum "$CTRL/tablas/$fich" 2>/dev/null | cut -d' ' -f1 || true)"
+    [[ "$real" == "$esp" ]] || { echo "ERROR control D-198: $fich da ${real:-ausente}, el contrato (T-364) $esp. PARAR e informar al Coordinador (decide el propietario); no se deja ningún resultado" >&2; exit 1; }
+  done
+  cp -p "$CTRL"/tablas/* "$D"/
+  rm -rf "${CTRL:?}"; trap - EXIT
 elif [[ "$(leer "c['poblacion']['origen']")" == T-358* ]]; then
   python3 -I "$RAIZ/herramientas/poblacion_seccion_historica.py" --atlas "$D/30832.csv" --censo "$D/indicadores_seccion_censal_csv.zip" \
     --sumas "$RAIZ/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt" --tabla "$TABLA" --informe "$D/informe_provincias.csv"
 fi
 got=$(sha256sum "$TABLA" | cut -d' ' -f1)
-[[ "$got" == "$(leer "c['poblacion']['sha256']")" ]] || { echo "ERROR sha256 tabla de población: $got" >&2; exit 1; }
+[[ "$got" == "$(leer "c['poblacion']['sha256']")" ]] || { echo "ERROR sha256 tabla de población: $got (esperado el del contrato = T-364). D-198: PARAR e informar al Coordinador; si cambia, el INE habrá revisado datos antiguos y lo decide el propietario" >&2; exit 1; }
 echo "Fuentes de $E/$CPRO listas en $D"

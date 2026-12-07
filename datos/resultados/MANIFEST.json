@@ -10,18 +10,18 @@
    "sha256_csv": "33c775d15b4019f812740dd78bfa3483f23de45cdec015ac75b64347bce22db2"
   },
   "aut02": {
-   "run_id": "43742224175",
-   "blob_sha": "2965eee12ecf84a944b9549d691711b42376f56f",
-   "sha256_origen": "f15592f3e4ba08c1b32fd22980bd9e32d05ddb988bb60f9c9a4c5218f9551cba",
+   "run_id": "47557396352",
+   "blob_sha": "ff7ee0f72bde61666c8952294c74052df0178847",
+   "sha256_origen": "daa2ea140753c957d5aa380a48c54f9447d176cf4874af2ec4aa1091ed977c4e",
    "distritos": 67,
-   "sha256_csv": "88a1531ab2a8d317c18a71d00b6e9a82836ff29f445af2a22834ba145e0d5775"
+   "sha256_csv": "a9202077ceded08fd50b56f86b50781243846ea1ffc42da168354620f8f89881"
   },
   "aut03": {
-   "run_id": "43742340201",
-   "blob_sha": "15187079d9ca2c62668c2ff447397527d7b8d5c7",
-   "sha256_origen": "f2554454ea84b36671a708d9c3b911bdaa960dbc2bae4543780caa384a435478",
+   "run_id": "47542153579",
+   "blob_sha": "2c5dec0c11af1e75ccbb9cdcb69eb01e9ada484d",
+   "sha256_origen": "b7d95d82de4dd4a9f9c2acbae1adb90f206b08dae32edf5e93ab5f3370e78ad0",
    "distritos": 45,
-   "sha256_csv": "feffa92faa169829657e59b6e72ae5b3fd562fa3486e6294077c2bf01988d3e2"
+   "sha256_csv": "0bac673447cfe2eff32e3b7990a45d50cd2200d06eb4c0eb9a5349250d29649a"
   },
   "aut04": {
    "run_id": "43734347063",
@@ -45,11 +45,11 @@
    "sha256_csv": "a689409c8edf38d14321c15c4c580a7cb08366e0604a94fdb8032ba67bc07c2a"
   },
   "aut07": {
-   "run_id": "43744356991",
-   "blob_sha": "aef086016252f266124a5f6e1783be15b507ea6c",
-   "sha256_origen": "6b21bea1ab3675fa24132243cddb46e6297b910d7a3036a0ec9bfc058c114280",
+   "run_id": "47557396352",
+   "blob_sha": "b4a8d32b62760ea1fa6b552aa99da2e47f5bdcb1",
+   "sha256_origen": "229cb926c249611f3c22c169ba5e1c83220ed037a7b160ad255fda5eaed84352",
    "distritos": 82,
-   "sha256_csv": "c52129eff49038563911efc229d455b5c69022c9bed93d29cc6caa27db3a694b"
+   "sha256_csv": "992a112eec82ff4a8fcdae908825ef3e668101d68ec237fbc7bb3bde6bcdc781"
   },
   "aut08": {
    "run_id": "43745006294",
@@ -80,11 +80,11 @@
    "sha256_csv": "950d2319345d884f3c98d19d59051ea3a56fe0e7e94a7022034a770392f79e1c"
   },
   "aut12": {
-   "run_id": "43830877204",
-   "blob_sha": "03a98c270c1b7c6a681ef7cdfd1a174367a814c1",
-   "sha256_origen": "6480777a2fdbe4b2f77f1e2d47c0d314b9aaad35e6166d335bb172853a34d2cb",
+   "run_id": "47557396352",
+   "blob_sha": "01f276c420c91e4605fdded9c22e3f2bedd973db",
+   "sha256_origen": "eccd76e55211874a97296695b6c55afd401104021a38468c797eb1a9235ef76e",
    "distritos": 75,
-   "sha256_csv": "c9517ac1c17f367e3c68b3ac843e2a9a1a9b9c9a2a59f8e0a6fc673839948c7d"
+   "sha256_csv": "e3e292355c95fa637b5c3081637fd5df263724aec58a6f875f7b09f202034882"
   },
   "aut13": {
    "run_id": "43749008571",
@@ -122,16 +122,16 @@
    "sha256_csv": "78ba85ef2e571c1d71d71e70e2b23551f6ff33621f399007d2b916af536701b8"
   },
   "aut18": {
-   "run_id": "43755466122",
-   "blob_sha": "0716e68c0d93571cf9d3f2e3cca28fa38198103c",
-   "sha256_origen": "55897fb495e3311ca441805f0dcd26a9ea152bc95985f40511865e063c2dee91",
+   "run_id": "47598808416",
+   "blob_sha": "26016521316a4c85549a1bf7554d7a5ca48c8d6e",
+   "sha256_origen": "7c775e5e3356d888b8810f55f6722ddf0c1aea80e6bd60e08bf81bd236c9d490",
    "distritos": 25,
    "sha256_csv": "032029f787958c5004db7d830ad6646b29b6cac17c3e12f1f60c1f1264b2a49b"
   },
   "aut19": {
-   "run_id": "43755885850",
-   "blob_sha": "3c1dde9da0e541ffd195aceb2658e65588586cb4",
-   "sha256_origen": "9407dea1c7a36e1d88f799dd71f0e678b49bc44b1f6844920a2cb3424f6d30f7",
+   "run_id": "47598808416",
+   "blob_sha": "a4e528f71acd62d70a06d2e4e7c813ec28ac6ccb",
+   "sha256_origen": "fbc4abc7d2d760b557baee4f611d528467d6e5bc200e4c6fd59018bd8a58483e",
    "distritos": 25,
    "sha256_csv": "4701421bb8851ead100eccc24a1c6c702a4ec9ea8d1a1e9227028b43a4713266"
   },

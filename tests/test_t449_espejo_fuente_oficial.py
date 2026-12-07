@@ -761,7 +761,7 @@ class JobP10(unittest.TestCase):
 
     def test_opcion_y_condicion(self):
         tipo = (self.w.get("on") or self.w[True])["workflow_dispatch"]["inputs"]["tipo"]
-        self.assertEqual(tipo["options"], ["P11 territoriales", "P12 electorales", "Espejo de fuente oficial", "Imágenes de distritos (hoja de contactos)", "Imágenes de distritos y subir a R2"])
+        self.assertEqual(tipo["options"], ["P11 territoriales", "P12 electorales", "Espejo de fuente oficial", "Snapshot de EleccionesDB y subir a R2", "Imágenes de distritos (hoja de contactos)", "Imágenes de distritos y subir a R2"])
         self.assertEqual(self.j["if"], "${{ inputs.tipo == 'Espejo de fuente oficial' && github.ref == 'refs/heads/main' && !inputs.campana }}")
         g = self.w["concurrency"]["group"]
         self.assertTrue(g.startswith("${{ inputs.tipo == 'Espejo de fuente oficial' && format('ddd-espejo-fuente-{0}', inputs.territorio) || "), g)

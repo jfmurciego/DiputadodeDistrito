@@ -157,7 +157,7 @@ class SielAndaluciaAdapterTests(unittest.TestCase):
             self.assertFalse(upstream["section_locator"]["votes_consumed"])
             validation = validate_package(
                 package=out,
-                params=ROOT / "territorios/aut01/config/aut01_2025.yaml",
+                params=ROOT / "tests/fixtures/t730/aut01_2025.yaml",  # copia congelada (T-730)
                 territory_id="aut01",
                 edition="2025",
                 root=ROOT,

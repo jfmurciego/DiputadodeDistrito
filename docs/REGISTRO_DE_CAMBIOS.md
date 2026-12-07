@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.908
-Fecha: 2026-12-04
-Alcance: T-598b — P10, P20, P30 y la cadena de P00 escriben su producto en R2 con identidad canónica
+Versión: 1.0.974
+Fecha: 2026-12-06
+Alcance: T-752 — clasificación de `docs/` para la mudanza (T-750) y lista de ramas «REVISAR»
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-02_t598b-r2-identidad.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3981210a398c92197367455b280e6a09370f8296
+Cambios/motivo: entrada docs/registro/2026-12-06_t752-clasificacion-docs-y-ramas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:adac4095678d50b364e2301bfab755f14ecce8e0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,72 @@ Anterior: git:3981210a398c92197367455b280e6a09370f8296
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.974 · [2026-12-06 — T-752 — clasificación de `docs/` para la mudanza (T-750) y lista de ramas «REVISAR»](registro/2026-12-06_t752-clasificacion-docs-y-ramas.md)
+- 1.0.973 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 4 (15 de 57)](registro/2026-12-05_claude-t730-lote4.md)
+- 1.0.972 · [2026-12-05 — T-550 — P90: el revisor independiente es obligatorio en las PR que tocan rutas protegidas (enganche)](registro/2026-12-05_claude-t550-enganche-revisor.md)
+- 1.0.971 · [2026-12-06 — T-599 — PR 2e: huella nueva del padrón 29005 (el INE cambió la tabla; D-198)](registro/2026-12-06_t599-2e-padron-29005-huella.md)
+- 1.0.970 · [2026-12-05 — T-745 — P12 de aut17 (La Rioja, Parlamento 2023) desde el CSV oficial por mesa del Gobierno de La Rioja](registro/2026-12-05_claude-t745-larioja-oficial.md)
+- 1.0.969 · [2026-12-06 — T-746b — P40 1.15.0 y P00 1.5.2: el job queda en rojo si la subida a R2 no terminó, y la campaña P00 sale en rojo registrando antes su estado](registro/2026-12-06_t746b-p40-subida-falla.md)
+- 1.0.968 · [2026-12-06 — T-747d — Homologación de siglas autonómicas: búsqueda con el id nuevo y 15 siglas de Aragón 2026](registro/2026-12-06_t747d-homologacion-ids.md)
+- 1.0.967 · [2026-12-06 — T-747b — P77: cada par con su resultado (ya no «todo o nada»)](registro/2026-12-06_t747b-p77-cada-par.md)
+- 1.0.966 · [2026-12-06 — T-747c — P76: 65034.csv.zip desde el repositorio y cada pieza con su resultado](registro/2026-12-06_t747c-65034-del-repo.md)
+- 1.0.965 · [2026-12-06 — T-747a — P70 1.6.0: acción «P77 Reagregar votos aut con el mapa vigente»](registro/2026-12-06_t747a-job-p77.md)
+- 1.0.964 · [2026-12-05 — T-543 — D3: restricciones de diseño de T-540 (absorbida por el ejecutor único)](registro/2026-12-05_claude-t543-restricciones-t540.md)
+- 1.0.963 · [2026-12-05 — T-554 — Puerta humana `irreversible` para borrar de R2 y depositar en Zenodo real (D-287, alcance de D-290)](registro/2026-12-05_claude-t554-irreversibles-entorno.md)
+- 1.0.962 · [2026-12-06 — T-747a — `reagregar_votos_aut`: votos de las autonómicas sobre el run vigente, con fuentes de R2 por sha256](registro/2026-12-06_t747a-reagregar-votos-aut.md)
+- 1.0.961 · [2026-12-06 — Coordinador — lecciones 05-06/12 y estado](registro/2026-12-06_coordinador-lecciones-06-12.md)
+- 1.0.960 · [2026-12-06 — T-599 — PR2d: el padrón 29005 del INE entra en el índice de fuentes y P76 lo toma de un release espejo](registro/2026-12-06_t599-pr2d-padron-29005.md)
+- 1.0.959 · [2026-12-06 — T-746d — test_t527: espejo = registro, sin número fijo](registro/2026-12-06_t746d-espejo-487.md)
+- 1.0.958 · [2026-12-06 — T-746e — Ceuta y Melilla (aut18, aut19): votos de la Asamblea sobre el run M08 vigente 47598808416](registro/2026-12-06_t746e-votos-aut18-19.md)
+- 1.0.957 · [2026-12-06 — T-742c — Pin de autonómicas al informe completo 18/19](registro/2026-12-06_t742c-pin-completo.md)
+- 1.0.956 · [2026-12-06 — T-599 — PR 2c: las fuentes del INE del ensayo de época se toman de R2 (el runner no valida el certificado del INE)](registro/2026-12-06_claude-t599-pr2c-fuentes-r2.md)
+- 1.0.955 · [2026-12-06 — T-742c — Pin de autonómicas al informe intermedio 17/19 (no publicable)](registro/2026-12-06_t742c-pin-intermedio.md)
+- 1.0.954 · [2026-12-05 — T-599 — PR 2b: ensayo de los distritos de su época en P00 Campaña (sin publicar)](registro/2026-12-05_claude-t599-pr2b-p00-epoca-ensayo.md)
+- 1.0.953 · [2026-12-05 — T-599 — PR 5b: la V4 pinta los «distritos de su época»](registro/2026-12-05_claude-t599-pr5b-visor-v4-epoca.md)
+- 1.0.952 · [2026-12-05 — T-599 — PR 2a: producto de un mapa por época en R2 (MANIFEST, semáforo y medidas del ensayo)](registro/2026-12-05_claude-t599-pr2a-historico-epoca-r2.md)
+- 1.0.951 · [2026-12-05 — T-748 — Comparar la partición de los candidatos del P30 con el mapa publicado (herramienta y P80)](registro/2026-12-05_claude-t748-comparar-particion-p30.md)
+- 1.0.950 · [2026-12-05 — T-749 — `restaurar_estado_r2.buscar` reconoce el paquete de campaña](registro/2026-12-05_claude-t749-buscar-campana.md)
+- 1.0.949 · [2026-12-05 — T-742 — P75 no pisa un informe que el fijado de P40 no conoce](registro/2026-12-05_claude-t742-p75-pin.md)
+- 1.0.948 · [2026-12-05 — T-746c — catalogo_procedencia 1.6.1: el índice R2 reconoce los artefactos de campaña](registro/2026-12-05_t746c-indice-r2-campana.md)
+- 1.0.947 · [2026-12-05 — T-746 — main en verde: contador del espejo (483) y votos de aut03 sobre el mapa vigente 47542153579](registro/2026-12-05_t746-main-verde-aut03.md)
+- 1.0.946 · [2026-12-05 — T-599 — PR 5a: el catálogo de procedencia, privado y público, admite los mapas por época](registro/2026-12-05_claude-t599-pr5a-procedencia-historico.md)
+- 1.0.945 · [2026-12-05 — T-742 — Pin de autonómicas al P75 47049146822](registro/2026-12-05_claude-t742-pin-aut.md)
+- 1.0.944 · [2026-12-05 — T-741 — P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (sin snapshot de EleccionesDB)](registro/2026-12-05_claude-t741-asambleas-interior.md)
+- 1.0.943 · [2026-12-05 — B (tema 6) — Ningún workflow sube artefactos de Actions: el histórico de P00 Campaña pasa a R2](registro/2026-12-05_claude-tb-r2-almacenamiento.md)
+- 1.0.942 · [2026-12-05 — T-599 — PR 3b: el histórico por época llega al sitio y a los resultados ligeros](registro/2026-12-05_claude-t599-pr3b-visor-datos-historico.md)
+- 1.0.941 · [2026-12-05 — T-737 — Productor del snapshot de EleccionesDB en R2 (regresión de T-598b)](registro/2026-12-05_t737-snapshot-eleccionesdb.md)
+- 1.0.940 · [2026-12-05 — T-739 — `conservar` copia con `copy-object` y nombra el campo que difiere](registro/2026-12-05_claude-t739-conservar-copia.md)
+- 1.0.939 · [2026-12-05 — T-599 — PR 3a: kinds `historico_m06` y `historico_m08` en el registro de publicaciones del visor](registro/2026-12-05_claude-t599-pr3a-registro-historico.md)
+- 1.0.938 · [2026-12-05 — T-514 — D1: fichas de tareas, tablero generado y test de fichas (sin tocar el plan)](registro/2026-12-05_claude-d1-t514-fichas-tablero.md)
+- 1.0.937 · [2026-12-05 — T-548 — D1 lote 2: el porcentaje de aserciones de texto no puede subir](registro/2026-12-05_claude-d1-t548b-aserciones-texto.md)
+- 1.0.936 · [2026-12-05 — T-546 — D1: lotes autónomos viejos fuera del árbol, con índice sha256 y topes de tamaño](registro/2026-12-05_claude-d1-t546-retirados-arbol.md)
+- 1.0.935 · [2026-12-05 — T-551 — D1: la guía de ajustes de GitHub contrastada con el modelo autónomo](registro/2026-12-05_claude-d1-guia-compat-modelo-autonomo.md)
+- 1.0.934 · [2026-12-05 — T-738a — Revertir #1344 (T-704B): P26 vuelve a correr en el runner](registro/2026-12-05_t738a-revertir-1344.md)
+- 1.0.933 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 3 (12 de 93)](registro/2026-12-05_claude-t730-lote3.md)
+- 1.0.932 · [2026-12-05 — T-548 — D1: motivo de `catalogo_historico_epoca.py` en la lista de código sin cita](registro/2026-12-05_claude-d1-t548-motivo-catalogo-historico.md)
+- 1.0.931 · [2026-12-05 — T-599 — PR 1d: autorización de las filas históricas heredada del contrato vigente y test exhaustivo de ids](registro/2026-12-05_claude-t599-pr1d-autorizacion.md)
+- 1.0.930 · [2026-12-05 — T-552 — D1: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)](registro/2026-12-05_claude-d1-t552-llaves-r2-y-guia.md)
+- 1.0.929 · [2026-12-05 — T-550 — D1: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)](registro/2026-12-05_claude-d1-t550-exigir-revision.md)
+- 1.0.928 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 2 (12 de 93; acumulado 24)](registro/2026-12-05_claude-t730-lote2.md)
+- 1.0.927 · [2026-12-05 — Tarea E (temas 3 y 13) — Ensayo en CI de la carga de resultados del 29-11-2026 y qué falta para Extremadura](registro/2026-12-05_tarea-e-ensayo-carga-resultados-2026.md)
+- 1.0.926 · [2026-12-05 — T-599 — PR 1: ids `<t>_hAAAA_MM` y 260 filas del histórico en un fichero lateral del catálogo](registro/2026-12-05_claude-t599-pr1-ids-historico.md)
+- 1.0.925 · [2026-12-05 — Tarea A (tema 2) — Inventario de retirada de parches y retirada de la configuración muerta (P58, P59)](registro/2026-12-05_claude-retirar-parches-motor.md)
+- 1.0.924 · [2026-12-05 — T-548 — D1 lote 1: todo fichero de código tiene cita viva o motivo escrito](registro/2026-12-05_claude-d1-t548a-codigo-sin-cita.md)
+- 1.0.923 · [2026-12-05 — T-513 — D1: el libro de costes falla si un chat pasa de 200.000 tokens o de linaje 6](registro/2026-12-05_claude-d1-t513-limites-chat.md)
+- 1.0.922 · [2026-12-05 — D-286 — Modelo de trabajo autónomo por semana](registro/2026-12-05_planificador-modelo-autonomia-semanal.md)
+- 1.0.921 · [2026-12-05 — D-287 — Criterios de seguridad T-550, T-552 y T-554 aprobados](registro/2026-12-05_coordinador-d287-seguridad.md)
+- 1.0.920 · [2026-12-05 — T-730 — Lista del guardián T-728, lote 1 (12 de 93)](registro/2026-12-05_claude-t730-lote1.md)
+- 1.0.919 · [2026-12-05 — T-547 — D1: medidas de T-547, T-542 y T-539 contra su criterio (sin cambios de código)](registro/2026-12-05_claude-d1-medidas-t547-t542-t539.md)
+- 1.0.918 · [2026-12-05 — T-736 — Asturias (aut03): total oficial con fuente y excepción documentada del CERA, en el INDEX y en el visor](registro/2026-12-05_t736-total-oficial-aut03.md)
+- 1.0.917 · [2026-12-05 — T-543 — D1: diseño del ejecutor único (solo diseño)](registro/2026-12-05_claude-d1-t543-diseno-ejecutor.md)
+- 1.0.916 · [2026-12-05 — T-599 — Diseño de los mapas por época 2011-2019 (solo documento)](registro/2026-12-05_claude-t599-diseno-mapas-epoca.md)
+- 1.0.915 · [2026-12-05 — T-509 — D1: inventario de las acciones pendientes del plan del 28-11](registro/2026-12-05_claude-d1-inventario-investigacion.md)
+- 1.0.914 · [2026-12-05 — Coordinador — Estado, lecciones y decisión sobre Asturias](registro/2026-12-05_coordinador-estado-lecciones.md)
+- 1.0.913 · [2026-12-05 — Operador — Ficha «52 provincias 2025, cierre» renovada hasta el 08-12 (D-52)](registro/2026-12-05_operador-ficha-renovacion.md)
+- 1.0.912 · [2026-12-05 — T-735 — RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19](registro/2026-12-05_t735-rutas-robot-aut.md)
+- 1.0.911 · [2026-12-05 — Coordinador — Traspaso por relevo de contexto](registro/2026-12-05_coordinador-traspaso.md)
+- 1.0.910 · [2026-12-05 — Coordinador — Estado: tema 1 en verde con T-733](registro/2026-12-05_coordinador-estado-tema1.md)
+- 1.0.909 · [2026-12-04 — T-704B — P26 de P20 corre dentro de la imagen de producción y falla cerrada si el entorno no coincide](registro/2026-12-04_t704b-p26-imagen.md)
 - 1.0.908 · [2026-12-02 — T-598b — P10, P20, P30 y la cadena de P00 escriben su producto en R2 con identidad canónica](registro/2026-12-02_t598b-r2-identidad.md)
 - 1.0.907 · [2026-12-03 — T-686 — La puerta de generación de P20 compara la fuente con el paquete del run, no el catálogo consigo mismo](registro/2026-12-03_t686-puerta-p20-paquete.md)
 - 1.0.906 · [2026-12-03 — T-716 — «Resolver territorio, edición y recorrido» de P20 lee el catálogo de la campaña](registro/2026-12-03_t716-resolver-catalogo-campana.md)

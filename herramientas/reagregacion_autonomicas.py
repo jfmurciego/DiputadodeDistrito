@@ -3,7 +3,8 @@
 """Reagregación del histórico AUTONÓMICO a los distritos autonómicos vigentes (T-121, paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.5.1 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 1.5.1 (T-747d): `homologacion()` normaliza la comunidad de cada fila de la tabla de siglas al id nuevo (`ddd_core.territorio_ids.resolver_id`: acepta `castilla_y_leon` o `aut07`): la tabla de T-121 usa los nombres viejos y `procesar` busca con `aut07`, así que NINGUNA sigla casaba y toda elección salía «sin homologar» (siglas_sin_homologar.json, P77 47662933638). (2, D-198) con `DDD_OBS_SOLO_CACHE=1` (lo pone `reagregar_votos_aut.py`) `bajar` NO descarga del Observatorio: un fichero que no esté ya en la copia fijada es `OBSERVATORIO_FUERA_DE_LA_COPIA_FIJADA`. Sin la variable, igual que antes.
 CAMBIOS: 1.5.0 (T-689b): el seccionado histórico del INE (`seccionado_<año>.zip`, bajado o en caché) se comprueba contra el sha256 de `orchestracion/fuentes_r2.json`; sin huella medida (null) o distinta = SECCIONADO_SIN_HUELLA / SECCIONADO_HUELLA_DISTINTA y para. Los ficheros del Observatorio no cambian (fuente secundaria, sha256 en el MANIFEST).
 CAMBIOS: 1.4.0 (T-651, D-259): guarda `comunidades_oficiales`: una comunidad cuyo MANIFEST en el DESTINO (`<salida>/<aut>/`) ya declara `procedencia: "oficial"` (aut09, aut12: la regeneran reagregacion_autonomicas_gencat.py / _oficial.py desde su fuente oficial) se OMITE y se avisa; este generador, que solo lee del Observatorio, nunca la reescribe como `secundaria`. La guarda está en `procesar` (la función que escribe: vale llamándola directamente o con cualquier `--salida`, también con otra ruta que apunte a la vigente) y, antes de descargar nada, en `main` con `--mapa-vigente`.
 CAMBIOS: 1.3.0 (T-649, D-259): el MANIFEST lleva `procedencia: "secundaria"` (los votos por sección salen del Observatorio Electoral de las Naciones, `rol: secundaria` en orchestracion/fuente_nazioenbehatokia.json); P40 (publicar_doble_vuelta) falla cerrado sin ese campo.
@@ -16,7 +17,7 @@ CAMBIOS: 1.1.0 (T-131): excluye el voto CERA que La Rioja trae como pseudo-secci
 MOTIVO: orden del propietario (09-11): reproducir para las comunidades el paso B de las generales (T-83): votos de cada
   autonómica → distritos vigentes con la equivalencia de seccionados de T-85 y peso por población (D-13).
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.4.0_20261203.py
+ANTERIOR: legacy/herramientas/reagregacion_autonomicas_v1.5.0_20261206.py
 QUÉ HACE: fuera de línea (no lanza ni publica). Por comunidad y elección en alcance de configuracion/calendario_autonomicas.csv:
   (1) descarga del Observatorio data/autonomikoak/sekzioa/<cca>-<AAAAMM>/<provincia>.json y data/autonomikoak/hauteskundea/
   <cca>-<AAAAMM>.json (sha256 en el MANIFEST; la fuente no publica huellas previas); (2) lleva las secciones históricas
@@ -36,6 +37,7 @@ import argparse
 import csv
 import hashlib
 import json
+import os
 import sys
 import time
 import urllib.request
@@ -52,7 +54,7 @@ import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
-from ddd_core.territorio_ids import fichero_por_id  # noqa: E402  (T-220: id viejo o nuevo)
+from ddd_core.territorio_ids import fichero_por_id, resolver_id  # noqa: E402  (T-220: id viejo o nuevo)
 
 SCHEMA = "ddd.reagregacion-autonomicas/1.0"
 BASE = "https://nazioenbehatokia.eus/data/autonomikoak/"
@@ -74,6 +76,8 @@ def bajar(url: str, destino: Path) -> bytes:
     """Descarga con reintentos y caché; devuelve los bytes."""
     if destino.exists():
         return destino.read_bytes()
+    if os.environ.get("DDD_OBS_SOLO_CACHE") == "1" and "nazioenbehatokia" in url:  # T-747d (D-198): solo la copia fijada, nunca el sitio vivo
+        raise SystemExit(f"OBSERVATORIO_FUERA_DE_LA_COPIA_FIJADA {url}: no está en la copia fijada de R2; no se descarga del sitio vivo (D-198)")
     for i in range(5):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "ddd-historico-autonomicas"})
@@ -203,13 +207,21 @@ def cuadre_autonomico(votos: dict, res: dict, red: dict, total: dict) -> dict:
     return c
 
 
+def _id_nuevo(comunidad: str) -> str:
+    """T-747d: id nuevo (`aut07`) de una comunidad dada con el nombre viejo (`castilla_y_leon`) o el nuevo; lo desconocido se deja tal cual."""
+    try:
+        return resolver_id(comunidad)
+    except Exception:  # noqa: BLE001 - id fuera de la tabla maestra: se conserva (no casará con ningún `aut`)
+        return comunidad
+
+
 def homologacion(raiz: Path = ROOT) -> dict:
-    """{(comunidad, elección AAAAMM, sigla_fuente): partido_homologado} si existe la tabla (PR de siglas)."""
+    """{(id nuevo de la comunidad, elección AAAAMM, sigla_fuente): partido_homologado} si existe la tabla (PR de siglas)."""
     p = raiz / HOMOLOGACION
     if not p.exists():
         return {}
     with open(p, encoding="utf-8", newline="") as f:
-        return {(r["comunidad"], r["eleccion"], r["sigla_fuente"]): r["partido_homologado"] for r in csv.DictReader(f)}
+        return {(_id_nuevo(r["comunidad"]), r["eleccion"], r["sigla_fuente"]): r["partido_homologado"] for r in csv.DictReader(f)}
 
 
 def ganador_h(votos: dict, hom: dict, com: str, ele: str, sin: set) -> str:

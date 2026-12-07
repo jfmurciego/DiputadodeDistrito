@@ -3,7 +3,11 @@
 """Versión pública (lista blanca) del catálogo de procedencia (T-361).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-16 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.1.0 (T-599 PR 5a, diseño T-395 C4): admite los productos `historico_m06`/`historico_m08` (mapas por época) y, solo en ellos, `semaforo` (verde o
+  ámbar), `aviso_epoca` (texto sin rutas internas) y `datos_epoca` (año de seccionado y de padrón y K oficial); sin `run_id` ni `historico_id`. Sin esos
+  productos, la salida es idéntica a 1.0.1. Antes, el primer producto histórico habría hecho fallar cerrado el sitio entero.
+  ANTERIOR (1.0.1): legacy/herramientas/catalogo_procedencia_publico_v1.0.1_20261116.py
 CAMBIOS: 1.0.1: valida también los VALORES permitidos (tipo y formato; url https de dominios oficiales; sin run id, rutas internas ni r2://) y falla cerrado.
   1.0.0: fichero nuevo.
 MOTIVO: la P50 publicaba el catálogo entero (run_id, receipt_path, blob_sha, copias R2…); el público solo ve lo que lee el visor V3 (D-92, T-273).
@@ -32,7 +36,11 @@ CAMPOS_FUENTE_TERRITORIAL = ("population_year", "section_year")
 
 
 DOMINIOS = ("ine.es", "interior.gob.es", "boe.es")
-PRODUCTOS = {"M06", "M08", "composicion", "resultados", "static", "ensemble", "datos_abiertos"}
+PRODUCTOS = {"M06", "M08", "composicion", "resultados", "static", "ensemble", "datos_abiertos", "historico_m06", "historico_m08"}
+PRODUCTOS_EPOCA = {"historico_m06", "historico_m08"}
+SEMAFOROS_EPOCA = {"verde", "ambar"}  # D-154: las rojas no se publican
+RE_ANIO = re.compile(r"\d{4}")
+RE_AVISO = re.compile(r"[^\n<>]{1,300}")
 RE_FECHA = re.compile(r"\d{4}-\d{2}-\d{2}")
 RE_SHA = re.compile(r"[0-9a-f]{64}")
 RE_ID = re.compile(r"[A-Za-z0-9_]{1,40}")
@@ -88,6 +96,23 @@ def _fuente(d, ruta):
     return _tomar(d, CAMPOS_FUENTE)
 
 
+def _epoca(p, tid) -> dict:
+    """Campos públicos de un mapa por época (T-395 §7): semáforo, aviso visible y datos de la época; todo validado."""
+    if p.get("semaforo") not in SEMAFOROS_EPOCA:
+        raise ErrorCatalogo(f"territorio {tid}: semaforo de época no publicable")
+    out = {"semaforo": p["semaforo"]}
+    if p.get("aviso_epoca"):
+        out["aviso_epoca"] = _ok(p["aviso_epoca"], RE_AVISO, f"{tid}.aviso_epoca")
+    elif p["semaforo"] == "ambar":
+        raise ErrorCatalogo(f"territorio {tid}: mapa ámbar sin aviso_epoca")
+    d = p.get("datos_epoca")
+    if not isinstance(d, dict) or not isinstance(d.get("k_oficial"), int) or isinstance(d.get("k_oficial"), bool) or not 1 <= d["k_oficial"] <= 60:
+        raise ErrorCatalogo(f"territorio {tid}: datos_epoca sin K oficial válido")
+    out["datos_epoca"] = {"seccionado": _ok(d.get("seccionado"), RE_ANIO, f"{tid}.datos_epoca.seccionado"),
+                          "padron": _ok(d.get("padron"), RE_ANIO, f"{tid}.datos_epoca.padron"), "k_oficial": d["k_oficial"]}
+    return out
+
+
 def filtrar(cat) -> dict:
     if not isinstance(cat, dict):
         raise ErrorCatalogo("el catálogo no es un objeto JSON")
@@ -131,7 +156,10 @@ def filtrar(cat) -> dict:
                 _ok(p["generado"], RE_FECHA, f"{tid}.generado")
             if p["vigente"] and (not p.get("eleccion") or not p.get("sha256")):
                 raise ErrorCatalogo(f"territorio {tid}: producto vigente sin eleccion/sha256")
-            prods.append(_tomar(p, CAMPOS_PRODUCTO))
+            pub_p = _tomar(p, CAMPOS_PRODUCTO)
+            if p["producto"] in PRODUCTOS_EPOCA:
+                pub_p.update(_epoca(p, tid))
+            prods.append(pub_p)
         ft = _tomar(t.get("fuente_territorial") or {}, CAMPOS_FUENTE_TERRITORIAL)
         for k, v in ft.items():
             if not isinstance(v, int) or isinstance(v, bool) or not 1900 <= v <= 2100:

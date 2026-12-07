@@ -38,7 +38,7 @@ INVENTARIO = {
     ("p20-distritos.yml", "pre_m04_evidence"), ("p20-distritos.yml", "pre_m04_diagnostic"), ("p20-distritos.yml", "registrar"),
     ("p30-resultados-electorales.yml", "incorporar"),
     ("p40-publicacion.yml", "preparar"), ("p40-publicacion.yml", "publicar"),
-    *(("p70-archivo.yml", j) for j in ("archivar_r2", "resolver_producto", "acreditar", "registrar", "acreditar_registro", "extraer_m06", "podar")),
+    *(("p70-archivo.yml", j) for j in ("archivar_r2", "resolver_producto", "acreditar", "registrar", "acreditar_registro", "extraer_m06", "podar", "reagregar_votos_aut")),
     *(("p90-automatico.yml", j) for j in ("catalogo", "resultados", "numeracion", "metricas")),
     ("p50-publicacion-academica.yml", "registrar_doi"),  # T-678: solo sandbox; añade la fila del DOI de la versión al registro
     ("p00-campana.yml", "cierre_main"),  # T-379 3b: el cierre escribe en main con la app (un solo commit)
@@ -107,8 +107,8 @@ class Huellas(Base):
                     ahora = sin_t449(ahora)
                 if n == "p70-archivo":  # T-443 (p70 1.1.7), posterior a la 2a: se deshace solo eso
                     from tests import _t443
-                    from tests import _t670  # T-670 (p70 1.3.0): sin la acción P76
-                    ahora = _t443.deshacer(_t670.deshacer(ahora))
+                    from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
+                    ahora = _t443.deshacer(_t670.deshacer(_t747a.deshacer(ahora)))
                 if n == "p40-publicacion":  # T-582 (P40 1.9.0): comprobación y vuelta atrás, lo último: se deshace primero
                     from tests import _t582, _t677_p40  # T-677 (P40 1.12.1): permisos por job, aún antes
                     ahora = _t582.deshacer_p40(_t677_p40.deshacer_p40(ahora))
@@ -160,7 +160,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 23)  # T-591a-3c: 26 menos los 4 usos de la 00 y la Legislatura
+        self.assertEqual(len(INVENTARIO), 24)  # T-591a-3c: 26 menos los 4 usos de la 00 y la Legislatura; T-747a: +1 (P77)
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job
@@ -248,7 +248,7 @@ class SinPartir(Base):
 
     def test_p40_y_p70_sin_jobs_nuevos(self):
         antes = {n: yaml.safe_load((FIX / f"{n}_{HUELLAS[n][0]}.yml").read_text(encoding="utf-8")) for n in ("p40-publicacion", "p70-archivo")}
-        nuevos = {"p40-publicacion": {"subir_r2"}, "p70-archivo": {"subir_fuentes_r2"}}  # T-510 (P40 1.8.0): solo la subida a R2 de la web, sin app ni push; T-670 (P70 1.3.0): P76 sube fuentes a R2, sin app ni push
+        nuevos = {"p40-publicacion": {"subir_r2"}, "p70-archivo": {"subir_fuentes_r2", "confirmar_poda", "reagregar_votos_aut"}}  # T-747a (P70 1.6.0): P77 registra votos con la app  # T-554: `confirmar`/`confirmar_poda` son puertas vacías (sin app ni push); T-510 (P40 1.8.0): solo la subida a R2 de la web, sin app ni push; T-670 (P70 1.3.0): P76 sube fuentes a R2, sin app ni push
         for n, d in antes.items():
             self.assertEqual(set(self.docs[f"{n}.yml"]["jobs"]), set(d["jobs"]) | nuevos[n], n)
         j = self.docs["p40-publicacion.yml"]["jobs"]

@@ -4,11 +4,11 @@
   "territory_id": "aut07",
   "territory_name": "Castilla y León",
   "edition": "2025",
-  "run_id": 43739255985,
-  "artifact_name": "ddd-state-43739255985-M06",
-  "artifact_sha256": "d504dcba513739b2238205f9138749d54225476e16219ca3516cf3263f6c5497",
-  "source_commit": "0907cf1ad13dce98994a5780e716320660d278eb",
+  "run_id": 47557396352,
+  "artifact_name": "ddd-state-47557396352-M06-campaign-47557396352-1--01--aut07",
+  "artifact_sha256": "cbc0e1661d3e14dad976b73cf21ce0621e413f8a0cddd9c7f5646ec9df063bff",
+  "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut07/evidencia/generaciones_m06/43739255985.json"
+  "producer_manifest_path": "territorios/aut07/evidencia/generaciones_m06/47557396352.json"
 }

@@ -227,6 +227,14 @@
   "motivo": "árbol sin legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio",
   "n": 1
  },
+ "test_t546_retirados_arbol.py": {
+  "motivo": "sin git (imagen de la suite): los topes y el commit de recuperación leen el árbol versionado con git",
+  "n": 2
+ },
+ "test_t548_codigo_sin_cita.py": {
+  "motivo": "sin git (imagen de la suite): el test lee el árbol versionado con git ls-files",
+  "n": 1
+ },
  "test_t564_contratos_2026.py": {
   "motivo": "ZIP oficial 2023 no disponible (DDD_ZIP_INFOELECTORAL_2023)",
   "n": 1
@@ -244,6 +252,10 @@
   "n": 1
  },
  "test_t612b_rutas_robot.py": {
+  "motivo": "sin grep",
+  "n": 1
+ },
+ "test_t735_rutas_robot_aut.py": {
   "motivo": "sin grep",
   "n": 1
  },
@@ -302,6 +314,10 @@
  "test_t690_ensayo_campana.py": {
   "motivo": "git y bash necesarios",
   "n": 1
+ },
+ "test_t599_padron_29005.py": {
+  "motivo": "hace falta shasum y sh; el control de identidad de las cinco tablas necesita los insumos de R2 (DDD_CONTROL_T364_DIR)",
+  "n": 2
  },
  "test_t691_espejo_censo2011.py": {
   "motivo": "hace falta shasum y sh; zsh no está instalado (el guion se documenta para zsh; sin él solo corre con sh)",
@@ -385,6 +401,10 @@
  },
  "test_visor_v4_doi.py": {
   "motivo": "sin node",
+  "n": 1
+ },
+ "test_visor_v4_epoca.py": {
+  "motivo": "sin node o playwright",
   "n": 1
  },
  "test_visor_v4_explorar_red.py": {

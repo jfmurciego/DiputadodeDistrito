@@ -1,8 +1,9 @@
-"""Version: 1.0.3; name: F10 Valencian receipt regression; date: 2026-10-28.
+"""Version: 1.0.4; name: F10 Valencian receipt regression; date: 2026-10-28.
 Scope: Valencian independent-source receipt and fail-closed F10 projection.
 Status: candidate. Change/reason: exact counts and receipts run on the frozen aee8215e root
 (tests/_raiz_congelada.py), so new full runs do not change the historical case.
-Previous: legacy/tests/test_f10_valencia_2023_durable_receipt_v1.0.2_20261028.py.
+CAMBIOS 1.0.4 (T-730): marca «# foto» / copia congelada.
+Previous: legacy/tests/test_f10_valencia_2023_durable_receipt_v1.0.3_20261205.py.
 """
 from __future__ import annotations
 
@@ -98,6 +99,7 @@ class Valencia2023DurableReceiptTests(unittest.TestCase):
                             root_dir=ROOT, territory="comunidad_valenciana", edition="2025"
                         )
 
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()); originales de Valencia 2023 con sha256 fijo
     def test_full_original_input_hashes_and_geometry_results_are_pinned(self):
         expected_hashes = {
             "03": "fc0e20f94d6e54dc35885977c053212d1ff5bbe6250101d9b2acf4ca1215fe46",

@@ -1,5 +1,5 @@
 {
- "composicion_ruta": "datos/composicion/runs/aut02_43742224175.csv",
+ "composicion_ruta": "datos/composicion/runs/aut02_47557396352.csv",
  "comunidad": "aut02",
  "cuadre": {
   "aproximado_en_distrito": false,
@@ -29,23 +29,23 @@
    "metodo": "sección vigente ausente de la composición M06 → distrito de la unión de secciones conocidas más próxima; empate: mayor contacto",
    "secciones": 0
   },
-  "calendario": "5c866ec5fc13c48f08e7b7e27bca0b8af91b4914c3695fbf55df855298e05cd5",
-  "composicion": "9578b8245f691dfd57b8eb6a2de75bef1739d626a16ee395a4d14da7c9a35482",
+  "calendario": "7103c96d100b3c7b274ad04cbb810f6ee81cb9cada7fdb9465a678b42a6ab120",
+  "composicion": "2b07bc5cc1e92f45aa4d3ad3cb87c0b730a45a9d71f064bc232933bb8a8f5611",
   "historicos": {
    "2024": "df931fa0d372808eb81abb2f2645ed5ecccbd6ed397b85db656980748ddd6bf7"
   },
   "observatorio": {
-   "hauteskundea/02-202602.json": "b52bf1b25d9b534a97bc5b7c25de993768c6b2665e88cac0a93802426bc799ad",
-   "sekzioa/02-202602/22.json": "a4998ed6cf682c49f4d6f8cb02f47f84ba6e6929de63042b034b60518ff3107e",
-   "sekzioa/02-202602/44.json": "ee0976646158973abf4d1ab68bfc6dec42a3f69edc311359df09d6dad7efda55",
-   "sekzioa/02-202602/50.json": "b8bb92b07e18e226b1fd52e34cde64e6a1d5c636950325393c92d0094ef90163"
+   "hauteskundea/02-202602.json": "a0877e7aa5864fef3844877d080c9877784830b5b883909a70abc4ccf68578b0",
+   "sekzioa/02-202602/22.json": "d30c243f4f1f2952d8e718858b6936949732982bce6974bae629e4501f3a5fb1",
+   "sekzioa/02-202602/44.json": "aed3d83aaa280809ec01cb97d39f7cff26259df647c2ebda5dd5a64177cf2021",
+   "sekzioa/02-202602/50.json": "214984b9c95f9197e0810a8e73502a9d75061aaac3247888c40ab5c8221ff948"
   },
   "padron_65034": "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3",
   "seccionado_2025": "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4"
  },
  "peso": "poblacion (D-13)",
  "procedencia": "secundaria",
- "run_m08": "43742224175",
+ "run_m08": "47557396352",
  "schema": "ddd.reagregacion-autonomicas/1.0",
  "seccionado_historico": 2024,
  "territorio": "aut02"

@@ -73,7 +73,6 @@ territory_contract:
   require_municipality_discipline: true
   oversized_municipality_rule: closed_target_cores_plus_open_residual
   municipality_atomicity_limit_ratio: 1.12
-  require_closed_core_province_residual_feasibility: true
   require_auditable_district_catalogue: true
   notes:
   - R022 congeló 2134 secciones y 2714741 habitantes sin faltantes.
@@ -235,7 +234,6 @@ validation:
   require_single_province_per_district: true
   require_municipality_discipline: true
   municipality_atomicity_limit_ratio: 1.12
-  require_closed_core_province_residual_feasibility: true
   max_mixed_districts_per_split_municipality: 1
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
@@ -374,6 +372,6 @@ generation_state:
       fields:
         section_id: CUSEC
         territorial_filter: CPRO
-  pre_m04_run_id: 43743658384
-  pre_m04_source_commit: 089d6ce7ce34b55da0cb591b2484fd26ef259c6d
-  pre_m04_artifact_sha256: 3986b55714ade6fef9f3c179c65b334029f92148b4d0a298cdb6759f48f6da7f
+  pre_m04_run_id: 47557396352
+  pre_m04_source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+  pre_m04_artifact_sha256: f02600924b1c9cebcda458b18b1ea82b5599b47b141b4b10457fed2b9cdd1a6a

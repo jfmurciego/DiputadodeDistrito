@@ -1,6 +1,7 @@
 """T-605 (D-243): el paso de la P40 que sube los datos de «Busca tu distrito».
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_busca_encendido_v1.0.0_20261205.py
+CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 Esperados literales: la bandera está encendida, el paso existe en la P40 tras la V4 y antes de la doble vuelta, y la cita del INE es la fórmula del aviso legal.
 """
 import json
@@ -94,6 +95,7 @@ class Degradacion(unittest.TestCase):
                 pb.preparar(sitio_falso(t))
             self.assertEqual(b.call_args.args[0], "caj_esp_072023.zip")
 
+    # foto: 2026-12-05 huella oficial del ZIP caj_esp_072023.zip (INE); fuente histórica inmutable
     def test_el_espejo_esta_en_el_indice_con_la_huella_oficial(self):
         f = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["caj_esp_072023.zip"]
         self.assertEqual(f["sha256"], "1f17e473ae5b0e16f8c4eb8ed3205a1a5cebde1d9cacf00d4efccae118c5bda3")

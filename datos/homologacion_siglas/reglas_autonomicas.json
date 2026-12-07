@@ -1,6 +1,6 @@
 {
  "schema": "ddd.homologacion-siglas-reglas-autonomicas/1.0",
- "version": "1.0.0",
+ "version": "1.1.0",
  "estado": "CANDIDATA",
  "nota": "Se suman a datos/homologacion_siglas/reglas_generales.json (D-20): las familias del Observatorio son las mismas en generales y autonómicas. Aquí solo las reglas propias de autonómicas; lo que no tenga regla queda con su sigla y nivel BAJA para decisión del propietario.",
  "familias": {},
@@ -31,6 +31,17 @@
    "homologado": "UPN y coaliciones",
    "certeza": "DECIDIDA",
    "nota": "Misma decisión que D-20 C para las generales en Navarra (las reglas generales usan el código de provincia 31, que aquí no coincide): evita que UPN-PP caiga en la familia del PP."
+  },
+  {
+   "id": "SALF-DECISION-19-11",
+   "siglas": [
+    "SALF"
+   ],
+   "elecciones": "*",
+   "provincias": "*",
+   "homologado": "SALF",
+   "certeza": "DECIDIDA",
+   "nota": "Decisión del propietario (19-11): SALF → bloque Patriotas (configuracion/bloques_partidos_autonomicas_2026-11-19.csv: aut01 2026-05, aut02 2026-02 y aut07 2026-03). Identidad de partido: SALF no se funde con ningún otro; la decisión de bloque no cambia la sigla."
   }
  ]
 }

@@ -1,9 +1,17 @@
 {
  "aproximado_en_distrito": true,
- "composicion_ruta": "datos/composicion/runs/aut03_43742340201.csv",
- "composicion_sha256": "256109845b5b00bd4c076a700bb3322a6fc806b5b07f5ce323a7d30144489c19",
+ "composicion_ruta": "datos/composicion/runs/aut03_47542153579.csv",
+ "composicion_sha256": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
  "cuadre": {
   "distritos": 45,
+  "excepcion_cera": {
+   "condiciones": [
+    "exclusion_documentada",
+    "no_negativo",
+    "participacion_menor_que_mesas"
+   ],
+   "referencia": "decisión del propietario 05-12, aceptar Asturias sin la evidencia del CERA (docs/registro/2026-12-05_coordinador-estado-lecciones.md, PR #1349)"
+  },
   "fuera_de_distritos": {
    "votos_ausentes_no_repartidos": {
     "ANDECHA": 28,
@@ -25,13 +33,18 @@
    }
   },
   "ok": true,
+  "total_oficial": 527500,
+  "total_oficial_fuente": {
+   "fichero": "fuentes/sadei_asturias_2023/190426_votos_2023.csv",
+   "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06"
+  },
   "votos_entrada": 520466,
   "votos_salida": 520466
  },
  "eleccion": "202305",
  "entrada_sha256": "c9fd92cf0d04759488ddd43abc571f70e0d1c38fbbfd7c3cc04b7601e23fb6db",
  "fuentes": {
-  "composicion": "256109845b5b00bd4c076a700bb3322a6fc806b5b07f5ce323a7d30144489c19",
+  "composicion": "6a8fcfb163375d87f6c4f794eb37c6efe8790033439703fd1552d3def977fae6",
   "fuente": {
    "sha256": "197045e10fe0d2ada7170054371673340690d36846d85cb5b8b047226f248f06",
    "url": "https://www.sadei.es/sadei/pxweb/es/01/19__04/190426.px/"
@@ -39,7 +52,7 @@
  },
  "nivel": "municipio",
  "procedencia": "oficial",
- "run_m08": "43742340201",
+ "run_m08": "47542153579",
  "schema": "ddd.doble-vuelta-votos-aut/1.0",
  "territorio": "aut03"
 }

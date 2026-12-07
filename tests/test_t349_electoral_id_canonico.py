@@ -491,6 +491,7 @@ class FlujoConEstadoViejo(unittest.TestCase):
 
 
 class ProductoM06EnElPar(unittest.TestCase):
+    # foto: 2026-12-05 lee la raíz congelada aee8215e (frozen_root()): Castilla y León con M06 histórico e id viejo en su recibo
     def test_recibo_m06_con_id_viejo_no_es_compatible_aunque_el_linaje_case(self):
         from herramientas.consumir_par_fuentes_legislatura import resolve_geometric_reuse
         from tests._raiz_congelada import frozen_root

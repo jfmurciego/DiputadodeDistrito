@@ -5,7 +5,9 @@ from datetime import datetime,timezone,timedelta
 from pathlib import Path
 
 # Única configuración territorial: el algoritmo es común para todas las elecciones.
-ELECTIONS={
+# ELECTIONS_SNAPSHOT = lo que contiene el snapshot (pin ELECCIONESDB_SNAPSHOT_SHA256 de P10): el constructor del snapshot y `build` lo usan,
+# así que quitar una elección de aquí cambiaría el sha256 del snapshot. ELECTIONS = lo que la P12 sirve desde él (T-741).
+ELECTIONS_SNAPSHOT={
  'illes_balears_parlament_2023':(235,'04','aut04','2023-05-28'),
  'canarias_parlamento_2023':(236,'05','aut05','2023-05-28'),
  'cantabria_parlamento_2023':(237,'06','aut06','2023-05-28'),
@@ -19,6 +21,13 @@ ELECTIONS={
  'ceuta_asamblea_local_2023':(247,'18','aut18','2023-05-28'),
  'melilla_asamblea_local_2023':(247,'19','aut19','2023-05-28'),
 }
+
+# T-741: el export upstream de EleccionesDB ya no existe y Ceuta y Melilla salen de su fuente oficial por mesa (Interior, locales 2023-05; contratos de
+# configuracion/contratos_infoelectoral.yaml). La P12 las decide por ELECTIONS, así que dejan de ir por el snapshot; este sigue conteniéndolas.
+SERVIDAS_POR_INTERIOR=frozenset({'ceuta_asamblea_local_2023','melilla_asamblea_local_2023'})
+# T-745: La Rioja sale del CSV oficial por mesa del Gobierno de La Rioja (contrato de contratos_infoelectoral.yaml, `formato: csv_detalle_votos_mesa_larioja`).
+SERVIDAS_POR_FUENTE_OFICIAL=SERVIDAS_POR_INTERIOR|{'la_rioja_parlamento_2023'}
+ELECTIONS={k:v for k,v in ELECTIONS_SNAPSHOT.items() if k not in SERVIDAS_POR_FUENTE_OFICIAL}
 
 def sha256(path:Path)->str:
  h=hashlib.sha256()
@@ -56,8 +65,8 @@ def _party_expr(con):
  return 'CAST(p.id AS TEXT)'
 
 def build(db:Path,election_id:str,out:Path,snapshot_sha256:str|None=None,edition:str='2025',retrieved_at:str|None=None)->dict:
- if election_id not in ELECTIONS: raise ValueError(f'Elección no autorizada para adaptador EleccionesDB: {election_id}')
- edb_id,ccaa,territory,expected_date=ELECTIONS[election_id]
+ if election_id not in ELECTIONS_SNAPSHOT: raise ValueError(f'Elección no autorizada para adaptador EleccionesDB: {election_id}')
+ edb_id,ccaa,territory,expected_date=ELECTIONS_SNAPSHOT[election_id]
  verified_retrieved_at=_verified_retrieved_at(retrieved_at)
  actual_snapshot=sha256(db)
  if snapshot_sha256 and actual_snapshot!=snapshot_sha256: raise ValueError('Huella del snapshot EleccionesDB no coincide')

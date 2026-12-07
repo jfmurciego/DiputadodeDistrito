@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.14.0
+# VERSIÓN: 1.15.0
+# CAMBIOS 1.15.0: T-746b: el resumen de la subida a R2 (`Resumen de la subida a R2 (T-510)`) sale con 1 cuando algún paso no terminó bien (antes solo avisaba con `::error::R2_SUBIDA_FALLIDA` y el job quedaba en `success`: run con TERRITORIOS_DESAPARECEN en `datos_web` dado por bueno). Pages ya está desplegada y no se ve afectada: solo cambia el color del job. Los pasos de la subida siguen con `continue-on-error` (el resumen necesita su resultado y `web_r2` depende de `datos_web`). El resto, idéntico.
+# ANTERIOR: legacy/workflows/p40-publicacion_v1.14.0_20261206.yml
 # CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -1250,4 +1252,5 @@ jobs:
             msg="R2_SUBIDA_FALLIDA: la subida a R2 no terminó (recibir=${RECIBIR:-?}, desempaquetar=${SITIO:-?}, datos=${DATOS:-?}, web=${WEB:-?}). Pages está publicada y NO se ve afectada; R2 conserva su índice anterior."
             echo "::error::$msg"
             echo "- **Error:** $msg" >> "$GITHUB_STEP_SUMMARY"
+            exit 1  # T-746b: el job no puede quedar en verde si la subida no terminó (Pages ya está desplegada y no cambia)
           fi

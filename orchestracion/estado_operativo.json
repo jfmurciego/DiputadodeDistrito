@@ -4,7 +4,7 @@
   "country_code": "ES",
   "country_name": "España",
   "country_display_name": "ES · España",
-  "generated_at": "2026-12-04T08:13:19.242717+00:00",
+  "generated_at": "2026-12-06T08:43:30.047784+00:00",
   "source_of_truth": "configuracion/catalogo_territorios_espana_2025.yaml + configuracion/catalogo_preparacion.yaml + configuracion/preparacion_legislatura_vigente.yaml + configuracion/registro_electoral.yaml + territorios/*/evidencia/catalogo/*.json",
   "source_readiness": {
     "schema": "ddd-source-readiness/1.0",
@@ -116,8 +116,8 @@
           "accredited": {
             "population_year": 2025,
             "section_year": 2025,
-            "run_id": 43728693144,
-            "receipt_path": "territorios/aut02/evidencia/fuentes_territoriales/2025/2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375/43728693144/receipt.json"
+            "run_id": 47557396352,
+            "receipt_path": "territorios/aut02/evidencia/fuentes_territoriales/2025/2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375/47557396352/receipt.json"
           }
         },
         "electoral": {
@@ -132,8 +132,8 @@
           "state": "ACTIVATED",
           "pair": {
             "current": true,
-            "receipt_path": "territorios/aut02/evidencia/pares_fuentes/2025/ab5c48154f4f53fa8d74a9d3d01d6884f63e6c028b5f5b5784483df114829bcd.json",
-            "pair_sha256": "ab5c48154f4f53fa8d74a9d3d01d6884f63e6c028b5f5b5784483df114829bcd",
+            "receipt_path": "territorios/aut02/evidencia/pares_fuentes/2025/aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f.json",
+            "pair_sha256": "aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f",
             "reason": "CURRENT_DURABLE_PAIR"
           }
         },
@@ -167,8 +167,8 @@
           "accredited": {
             "population_year": 2023,
             "section_year": 2023,
-            "run_id": 43728705200,
-            "receipt_path": "territorios/aut03/evidencia/fuentes_territoriales/2025/0d5ae802e3fcc3e1d9759b401ba6eb9dd6cc1ab3d33a4fb2ec67a1888287d127/43728705200/receipt.json"
+            "run_id": 47542153579,
+            "receipt_path": "territorios/aut03/evidencia/fuentes_territoriales/2025/0d5ae802e3fcc3e1d9759b401ba6eb9dd6cc1ab3d33a4fb2ec67a1888287d127/47542153579/receipt.json"
           }
         },
         "electoral": {
@@ -183,8 +183,8 @@
           "state": "ACTIVATED",
           "pair": {
             "current": true,
-            "receipt_path": "territorios/aut03/evidencia/pares_fuentes/2025/deb8f4533f4fe96d95b9c39e74019de24ed1e8b72221b2459795ebf0f76a1cd9.json",
-            "pair_sha256": "deb8f4533f4fe96d95b9c39e74019de24ed1e8b72221b2459795ebf0f76a1cd9",
+            "receipt_path": "territorios/aut03/evidencia/pares_fuentes/2025/e5d17641c96ffc0ae58170078272b071edb167d9ac5165ceb9e3b544a4b757ee.json",
+            "pair_sha256": "e5d17641c96ffc0ae58170078272b071edb167d9ac5165ceb9e3b544a4b757ee",
             "reason": "CURRENT_DURABLE_PAIR"
           }
         },
@@ -371,8 +371,8 @@
           "accredited": {
             "population_year": 2025,
             "section_year": 2025,
-            "run_id": 43739255985,
-            "receipt_path": "territorios/aut07/evidencia/fuentes_territoriales/2025/0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7/43739255985/receipt.json"
+            "run_id": 47557396352,
+            "receipt_path": "territorios/aut07/evidencia/fuentes_territoriales/2025/0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7/47557396352/receipt.json"
           }
         },
         "electoral": {
@@ -387,8 +387,8 @@
           "state": "ACTIVATED",
           "pair": {
             "current": true,
-            "receipt_path": "territorios/aut07/evidencia/pares_fuentes/2025/ad085fe423a7e6a6acd4910629260cef18980ce30e8c48693cc3199b7b207fed.json",
-            "pair_sha256": "ad085fe423a7e6a6acd4910629260cef18980ce30e8c48693cc3199b7b207fed",
+            "receipt_path": "territorios/aut07/evidencia/pares_fuentes/2025/905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f.json",
+            "pair_sha256": "905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f",
             "reason": "CURRENT_DURABLE_PAIR"
           }
         },
@@ -626,8 +626,8 @@
           "accredited": {
             "population_year": 2024,
             "section_year": 2024,
-            "run_id": 43743658384,
-            "receipt_path": "territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/43743658384/receipt.json"
+            "run_id": 47557396352,
+            "receipt_path": "territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/47557396352/receipt.json"
           }
         },
         "electoral": {
@@ -642,8 +642,8 @@
           "state": "ACTIVATED",
           "pair": {
             "current": true,
-            "receipt_path": "territorios/aut12/evidencia/pares_fuentes/2025/16b0d7861956a9a77b810a3b1446c86fde6660a2ed53838640240046f1f3e8ec.json",
-            "pair_sha256": "16b0d7861956a9a77b810a3b1446c86fde6660a2ed53838640240046f1f3e8ec",
+            "receipt_path": "territorios/aut12/evidencia/pares_fuentes/2025/f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6.json",
+            "pair_sha256": "f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6",
             "reason": "CURRENT_DURABLE_PAIR"
           }
         },
@@ -932,8 +932,8 @@
           "accredited": {
             "population_year": 2023,
             "section_year": 2023,
-            "run_id": 43749637927,
-            "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/43749637927/receipt.json"
+            "run_id": 47598808416,
+            "receipt_path": "territorios/aut18/evidencia/fuentes_territoriales/2025/2cdeea2b02fe2bd6d328393f3c9ab25f8f996c90f73d0e583fd5f9c6a02e60ab/47598808416/receipt.json"
           }
         },
         "electoral": {
@@ -948,8 +948,8 @@
           "state": "ACTIVATED",
           "pair": {
             "current": true,
-            "receipt_path": "territorios/aut18/evidencia/pares_fuentes/2025/bca1eb48d06dae4f24d8c14c0d7923e8dbd861bc6055a3856b92141bfcf2c6ea.json",
-            "pair_sha256": "bca1eb48d06dae4f24d8c14c0d7923e8dbd861bc6055a3856b92141bfcf2c6ea",
+            "receipt_path": "territorios/aut18/evidencia/pares_fuentes/2025/be30d44f379834e5d5b07cf023e8cf01df627c8ec43f534bf0ed2c794ca67722.json",
+            "pair_sha256": "be30d44f379834e5d5b07cf023e8cf01df627c8ec43f534bf0ed2c794ca67722",
             "reason": "CURRENT_DURABLE_PAIR"
           }
         },
@@ -983,8 +983,8 @@
           "accredited": {
             "population_year": 2023,
             "section_year": 2023,
-            "run_id": 43750065634,
-            "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/43750065634/receipt.json"
+            "run_id": 47598808416,
+            "receipt_path": "territorios/aut19/evidencia/fuentes_territoriales/2025/080b9483c3c7dcfb0a5e78d600c1c7e83d3329c1273662274e1d6d1bbe31471b/47598808416/receipt.json"
           }
         },
         "electoral": {
@@ -999,8 +999,8 @@
           "state": "ACTIVATED",
           "pair": {
             "current": true,
-            "receipt_path": "territorios/aut19/evidencia/pares_fuentes/2025/4c4b573dac549061b216e151dfbdfb63385dbadfee39a23e0455cad05c187686.json",
-            "pair_sha256": "4c4b573dac549061b216e151dfbdfb63385dbadfee39a23e0455cad05c187686",
+            "receipt_path": "territorios/aut19/evidencia/pares_fuentes/2025/ae5a224b6f0e511d1a5e1a7f1b503d1a3dc5ef4c9f64e809b80a6999145d236e.json",
+            "pair_sha256": "ae5a224b6f0e511d1a5e1a7f1b503d1a3dc5ef4c9f64e809b80a6999145d236e",
             "reason": "CURRENT_DURABLE_PAIR"
           }
         },
@@ -7064,9 +7064,9 @@
       "re": "green",
       "status": "Cadena completa validada",
       "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
-      "run_id": 43742224175,
+      "run_id": 47557396352,
       "last_run": {
-        "run_id": 43742224175,
+        "run_id": 47557396352,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
@@ -7079,9 +7079,9 @@
         "territorial_source": {
           "territory_id": "aut02",
           "edition": "2025",
-          "run_id": 43728693144,
-          "artifact_name": "ddd-source-package-aut02-2025-43728693144",
-          "artifact_sha256": "0b93a615e5d8c0354e1932e23280a63e42dfbae042464316f4c7f9779a057940",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-source-package-aut02-2025-47557396352",
+          "artifact_sha256": "e02112f9c9dc0526ca35b8f2ef6e2c748a9715b064b9fa69a8e7aa5db6a03f6c",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -7090,13 +7090,13 @@
           "territory_id": "aut02",
           "territory_name": "Aragón",
           "edition": "2025",
-          "run_id": 43739218361,
-          "artifact_name": "ddd-state-43739218361-M06",
-          "artifact_sha256": "8cd62baa8cbd4bf1bb0e0f5f438f5f260d849845636f24f397e279ec078d0ae5",
-          "source_commit": "d4854f740a5bde3835055c2fb7aaf20ed473fbea",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-state-47557396352-M06-campaign-47557396352-1--01--aut02",
+          "artifact_sha256": "a79f59a500f6fc1dc5ddda37178ddc11d1c439b6fb4fa5369eca44c18348dc67",
+          "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
           "decision": "PASS_WITH_EXCEPTIONS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut02/evidencia/generaciones_m06/43739218361.json"
+          "producer_manifest_path": "territorios/aut02/evidencia/generaciones_m06/47557396352.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -7105,10 +7105,10 @@
           "territory_id": "aut02",
           "territory_name": "Aragón",
           "edition": "2025",
-          "run_id": 43742224175,
-          "artifact_name": "ddd-state-43742224175-M08",
-          "artifact_sha256": "dcdc6a92b678906d2f3711ebbd0686544d6f9383248d2777d6ef0ef329e0baa8",
-          "source_commit": "69dc23db27c687847e1a80412718b1b857cb9e13",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-state-47557396352-M08-campaign-47557396352-1--01--aut02",
+          "artifact_sha256": "237c6ce679eb6ffef0517540f1adef71b0ba3ab43df7083125671190760221e6",
+          "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
           "stage": "M08"
         }
       },
@@ -7125,9 +7125,9 @@
       "re": "green",
       "status": "Cadena completa validada",
       "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
-      "run_id": 43742340201,
+      "run_id": 47542153579,
       "last_run": {
-        "run_id": 43742340201,
+        "run_id": 47542153579,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
@@ -7140,9 +7140,9 @@
         "territorial_source": {
           "territory_id": "aut03",
           "edition": "2025",
-          "run_id": 43728705200,
-          "artifact_name": "ddd-source-package-aut03-2025-43728705200",
-          "artifact_sha256": "ed89058c657fc272520ea378b4c0aafde3c5aa57a8dee9b0c33d8ed39ec0a710",
+          "run_id": 47542153579,
+          "artifact_name": "ddd-source-package-aut03-2025-47542153579",
+          "artifact_sha256": "86048bd2a613a7fe255012a3351903635937dc596d35edf883fbb27c805b540c",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -7151,13 +7151,13 @@
           "territory_id": "aut03",
           "territory_name": "Principado de Asturias",
           "edition": "2025",
-          "run_id": 43739230787,
-          "artifact_name": "ddd-state-43739230787-M06",
-          "artifact_sha256": "1a5fd752ca464d76acd85da83cc1a8dd8d17cfed6247d5f0d469cfa52105202c",
-          "source_commit": "d4854f740a5bde3835055c2fb7aaf20ed473fbea",
+          "run_id": 47542153579,
+          "artifact_name": "ddd-state-47542153579-M06-campaign-47542153579-1--01--aut03",
+          "artifact_sha256": "031e1a6c9d2fce474a9a9f79f98c3bb7f6e4bec795c17848d0530811e9376e8e",
+          "source_commit": "b11c0d4f9bc9b2655ebe3580684fbb5215c5650e",
           "decision": "PASS_WITH_EXCEPTIONS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut03/evidencia/generaciones_m06/43739230787.json"
+          "producer_manifest_path": "territorios/aut03/evidencia/generaciones_m06/47542153579.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -7166,10 +7166,10 @@
           "territory_id": "aut03",
           "territory_name": "Principado de Asturias",
           "edition": "2025",
-          "run_id": 43742340201,
-          "artifact_name": "ddd-state-43742340201-M08",
-          "artifact_sha256": "6f04c7c445daf6f31229b5e16fa5288f7f7000344742e493b157e6b9c23a6ac6",
-          "source_commit": "dbbbb9cb48a3e3449bc6fa3c8c97a65e3ebc24a1",
+          "run_id": 47542153579,
+          "artifact_name": "ddd-state-47542153579-M08-campaign-47542153579-1--01--aut03",
+          "artifact_sha256": "979ed026a76289bee111a424e74627f15e95361a459485399d8f07b41b68d7e2",
+          "source_commit": "b11c0d4f9bc9b2655ebe3580684fbb5215c5650e",
           "stage": "M08"
         }
       },
@@ -7369,9 +7369,9 @@
       "re": "green",
       "status": "Cadena completa validada",
       "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
-      "run_id": 43744356991,
+      "run_id": 47557396352,
       "last_run": {
-        "run_id": 43744356991,
+        "run_id": 47557396352,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
@@ -7384,9 +7384,9 @@
         "territorial_source": {
           "territory_id": "aut07",
           "edition": "2025",
-          "run_id": 43739255985,
-          "artifact_name": "ddd-source-package-aut07-2025-43739255985",
-          "artifact_sha256": "b4bf690c260bbc48ae0843f2a42c8b0e60a8fa94bda7dca65986dfa0675947f3",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-source-package-aut07-2025-47557396352",
+          "artifact_sha256": "27b2ed4d8f20c00538ff610a37d364c4025c10698cc17d5fc6889cd201cbdc10",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -7395,13 +7395,13 @@
           "territory_id": "aut07",
           "territory_name": "Castilla y León",
           "edition": "2025",
-          "run_id": 43739255985,
-          "artifact_name": "ddd-state-43739255985-M06",
-          "artifact_sha256": "d504dcba513739b2238205f9138749d54225476e16219ca3516cf3263f6c5497",
-          "source_commit": "0907cf1ad13dce98994a5780e716320660d278eb",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-state-47557396352-M06-campaign-47557396352-1--01--aut07",
+          "artifact_sha256": "cbc0e1661d3e14dad976b73cf21ce0621e413f8a0cddd9c7f5646ec9df063bff",
+          "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
           "decision": "PASS_WITH_EXCEPTIONS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut07/evidencia/generaciones_m06/43739255985.json"
+          "producer_manifest_path": "territorios/aut07/evidencia/generaciones_m06/47557396352.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -7410,10 +7410,10 @@
           "territory_id": "aut07",
           "territory_name": "Castilla y León",
           "edition": "2025",
-          "run_id": 43744356991,
-          "artifact_name": "ddd-state-43744356991-M08",
-          "artifact_sha256": "035ab8e83db900fec513c0a8231a4c7c83c37234494eaea803638035e7ff9e5b",
-          "source_commit": "aaaea2084dfcb3d18a655fffedf443eb9f846a74",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-state-47557396352-M08-campaign-47557396352-1--01--aut07",
+          "artifact_sha256": "5e2362c5bb74f9e29554342f4c56ac3e1469a7a06d256dcef5a4aaa310f789e7",
+          "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
           "stage": "M08"
         }
       },
@@ -7674,9 +7674,9 @@
       "re": "green",
       "status": "Cadena completa validada",
       "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
-      "run_id": 43830877204,
+      "run_id": 47557396352,
       "last_run": {
-        "run_id": 43830877204,
+        "run_id": 47557396352,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
@@ -7689,9 +7689,9 @@
         "territorial_source": {
           "territory_id": "aut12",
           "edition": "2025",
-          "run_id": 43743658384,
-          "artifact_name": "ddd-source-package-aut12-2025-43743658384",
-          "artifact_sha256": "fa26ef18de2ad760a3630dd029bdef88bdee10b111997822dd2aa938da7fcc76",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-source-package-aut12-2025-47557396352",
+          "artifact_sha256": "c86d58c449dbd5f4f7809ca2bdc237f2ea7645711df9c0db422dc3636383c7be",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -7700,13 +7700,13 @@
           "territory_id": "aut12",
           "territory_name": "Galicia",
           "edition": "2025",
-          "run_id": 43826783667,
-          "artifact_name": "ddd-state-43826783667-M06",
-          "artifact_sha256": "ab669700b55201bf0646d0365a67bacb108efe9f6f551d998622bb4b14aba8ca",
-          "source_commit": "db18ac8ffd910570afbd4709e63c5ca97658d357",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-state-47557396352-M06-campaign-47557396352-1--01--aut12",
+          "artifact_sha256": "18d8e1bd3714d389114493086b889b5ab306eab7af9a879f68ff159edbbeb081",
+          "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
           "decision": "PASS_WITH_EXCEPTIONS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut12/evidencia/generaciones_m06/43826783667.json"
+          "producer_manifest_path": "territorios/aut12/evidencia/generaciones_m06/47557396352.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -7715,10 +7715,10 @@
           "territory_id": "aut12",
           "territory_name": "Galicia",
           "edition": "2025",
-          "run_id": 43830877204,
-          "artifact_name": "ddd-state-43830877204-M08",
-          "artifact_sha256": "4cc472b10dfd400d132dbe27f52eb86c5efa7866671a8449b51207c6060dc14d",
-          "source_commit": "740b4e4029f155bac243f8b97c5e46c17da0dc5f",
+          "run_id": 47557396352,
+          "artifact_name": "ddd-state-47557396352-M08-campaign-47557396352-1--01--aut12",
+          "artifact_sha256": "3d638d208a137af71d93ed4598d0aeeb08c4f54833456ca99b8a22bdcf060f19",
+          "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
           "stage": "M08"
         }
       },
@@ -8040,9 +8040,9 @@
       "re": "green",
       "status": "Cadena completa validada",
       "certification": "PASS",
-      "run_id": 43755466122,
+      "run_id": 47598808416,
       "last_run": {
-        "run_id": 43755466122,
+        "run_id": 47598808416,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
@@ -8055,9 +8055,9 @@
         "territorial_source": {
           "territory_id": "aut18",
           "edition": "2025",
-          "run_id": 43749637927,
-          "artifact_name": "ddd-source-package-aut18-2025-43749637927",
-          "artifact_sha256": "1b9b5e475a37227c4a5c9c6df7d892c61bcfb64bf23401089c0cf216bd961822",
+          "run_id": 47598808416,
+          "artifact_name": "ddd-source-package-aut18-2025-47598808416",
+          "artifact_sha256": "89b22672121b835e8fdc15002a77d058b694874b11650be0970dc997dcc99dde",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8066,13 +8066,13 @@
           "territory_id": "aut18",
           "territory_name": "Ceuta",
           "edition": "2025",
-          "run_id": 43749637927,
-          "artifact_name": "ddd-state-43749637927-M06",
-          "artifact_sha256": "8ca902d7825ab5b2b15ec84b2f78dcd765fbc86eadcf0820bceb00deaf165bb7",
-          "source_commit": "d3e081f223bc9af35b02fff21cfb45d1e9170063",
+          "run_id": 47598808416,
+          "artifact_name": "ddd-state-47598808416-M06-campaign-47598808416-1--01--aut18",
+          "artifact_sha256": "a34cb1ca2078d5abbbff564da2806dca5fb47e85b51144daac4ab6e13f425893",
+          "source_commit": "30f07c95aa7e2034ba486332409a79d9801f5cd5",
           "decision": "PASS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut18/evidencia/generaciones_m06/43749637927.json"
+          "producer_manifest_path": "territorios/aut18/evidencia/generaciones_m06/47598808416.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -8081,10 +8081,10 @@
           "territory_id": "aut18",
           "territory_name": "Ceuta",
           "edition": "2025",
-          "run_id": 43755466122,
-          "artifact_name": "ddd-state-43755466122-M08",
-          "artifact_sha256": "561a4322659bfc90a321928b6e1a8df65d665f8c3292a6ae01c083ccf75cac3a",
-          "source_commit": "f713c62e372fe05e68007c88e5721c1e70ec8486",
+          "run_id": 47598808416,
+          "artifact_name": "ddd-state-47598808416-M08-campaign-47598808416-1--01--aut18",
+          "artifact_sha256": "15dcb7b2d5bf615b74a3678ed11f74111fbca792dde58f26f65c278fcfd850ee",
+          "source_commit": "30f07c95aa7e2034ba486332409a79d9801f5cd5",
           "stage": "M08"
         }
       },
@@ -8101,9 +8101,9 @@
       "re": "green",
       "status": "Cadena completa validada",
       "certification": "PASS",
-      "run_id": 43755885850,
+      "run_id": 47598808416,
       "last_run": {
-        "run_id": 43755885850,
+        "run_id": 47598808416,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
@@ -8116,9 +8116,9 @@
         "territorial_source": {
           "territory_id": "aut19",
           "edition": "2025",
-          "run_id": 43750065634,
-          "artifact_name": "ddd-source-package-aut19-2025-43750065634",
-          "artifact_sha256": "3d1100768f781af25db7101df9a837cb42b55c96a99471f82e4bc92b0b4d2e66",
+          "run_id": 47598808416,
+          "artifact_name": "ddd-source-package-aut19-2025-47598808416",
+          "artifact_sha256": "e7e3780bbd410e0d1992ae96f5ac67c27a0ff45329a06a2ad7ec8f2d1f4f8a7e",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -8127,13 +8127,13 @@
           "territory_id": "aut19",
           "territory_name": "Melilla",
           "edition": "2025",
-          "run_id": 43750065634,
-          "artifact_name": "ddd-state-43750065634-M06",
-          "artifact_sha256": "46c79752e4f569d53704db1f7655307247c5ff3d9c40cb4b4507a1abfaf16047",
-          "source_commit": "e1e60501b80c798d2ffdff61fb8d0c817b7dda5f",
+          "run_id": 47598808416,
+          "artifact_name": "ddd-state-47598808416-M06-campaign-47598808416-1--01--aut19",
+          "artifact_sha256": "51fcb7a9d966f607189a86665982e3e3e46b90cd0a0a4782b31aeea4d10ae845",
+          "source_commit": "30f07c95aa7e2034ba486332409a79d9801f5cd5",
           "decision": "PASS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut19/evidencia/generaciones_m06/43750065634.json"
+          "producer_manifest_path": "territorios/aut19/evidencia/generaciones_m06/47598808416.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -8142,10 +8142,10 @@
           "territory_id": "aut19",
           "territory_name": "Melilla",
           "edition": "2025",
-          "run_id": 43755885850,
-          "artifact_name": "ddd-state-43755885850-M08",
-          "artifact_sha256": "3e391b66cd9cf955c22c509271edf865fc6521093bd8088a6b1a98cba09d84f3",
-          "source_commit": "cbccb52a05c3272332ffad5bc2b2761c65a2bb8e",
+          "run_id": 47598808416,
+          "artifact_name": "ddd-state-47598808416-M08-campaign-47598808416-1--01--aut19",
+          "artifact_sha256": "1072d886d561f35c57d15f2fcca5303599d94352b1971e4b9f94449f1d974d22",
+          "source_commit": "30f07c95aa7e2034ba486332409a79d9801f5cd5",
           "stage": "M08"
         }
       },
@@ -12230,13 +12230,13 @@
     "blocked_names": []
   },
   "latest_validated": {
-    "territory_id": "aut12",
-    "name": "Galicia",
-    "display_name": "12 Galicia",
-    "autonomous_community_code_ine": "12",
-    "run_id": 43830877204,
+    "territory_id": "aut18",
+    "name": "Ceuta",
+    "display_name": "18 Ceuta",
+    "autonomous_community_code_ine": "18",
+    "run_id": 47598808416,
     "stage": "M08",
-    "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
+    "certification": "PASS",
     "edition": "2025"
   },
   "alerts": [
