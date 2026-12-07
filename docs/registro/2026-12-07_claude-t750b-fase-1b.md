@@ -1,0 +1,13 @@
+## 2026-12-07 — T-750b — Fase 1b (D-295): `fuentes/` y `publicado/` a `datos/`
+
+Causa: la raíz de `main` seguía con `fuentes/` y `publicado/` porque comparten nombre con las raíces de claves de R2 (`fuentes/`, `publicado/` en `rutas_r2`, `espejo_fuente_oficial`, `podar_r2`, `subir_fuentes_r2`). Sin huella; solo había que distinguir cada referencia (carpeta del repositorio o clave de R2).
+
+Cambio: `fuentes/` → `datos/fuentes/` y `publicado/` → `datos/publicado/` (39 ficheros) con `mudanza.py` 1.1.0: la regla `solo_hijos` del mapa reescribe `fuentes/<hijo local>` y `publicado/dashboard` y no toca una ruta que no siga con un hijo local (las claves `fuentes/ine/…`, `fuentes/gobierno-vasco/…`, `fuentes/por-territorio/…`, `interno/…/publicado/…` quedan como están); `lineas_sin_tocar` (`prefijos_r2`, `s3://`) protege los prefijos de R2 de `mapa_almacenamiento.yaml`; los literales de código solo se reescriben con un hijo local detrás. `RUTAS_ROBOT` de P90 pasa a `datos/publicado/…` (fixtures refijados). Quedan las referencias genéricas a R2 en prosa y código de R2 sin tocar. Fixtures movidos a la nueva disposición: `t349_flujo/raiz`, `catalogo_procedencia` (salida y manifiesto regenerados) y el overlay y manifiesto de la raíz congelada (`datos/publicado/dashboard`). `espejo_ine_ogc.py` cambia de ruta de catálogo y su sha256 está fijado en `espejo_unico.py`: `espejo_unico.py` 1.0.4 y los guiones Mac y Windows 1.0.4 (copias en `legacy/`): **el guion que el propietario tenga descargado dará `UNICO_CAMBIADO` hasta que se le pase el nuevo**.
+
+Claves de R2: `tests/test_t750b_claves_r2.py` fija las raíces (`rutas_r2.RAICES`, `espejo_fuente_oficial.RAICES`, `podar_r2.PROTEGIDAS`, `subir_fuentes_r2.PREFIJOS_CLAVE`), las claves compuestas por `ruta_fuente`, `ruta_estado`, `ruta_paquete_p10`, `ruta_mapa` y `clave_r2` (valores idénticos a `origin/main` antes de la mudanza) y que ninguna clave de los inventarios de `orchestracion/` lleva `datos/fuentes` ni `datos/publicado`.
+
+Gobernanza: los ficheros solo con rutas reescritas (lista de `herramientas/mudanza_ficheros_reescritos.txt`, regenerada contra la base actual) siguen la excepción acotada; lo demás sube VERSIÓN con copia en `legacy/`. Corrige el texto de 1.0.1: la guarda de un fichero listado que cambia después sin subir VERSIÓN no es de máquina, la hace cumplir la revisión. Test nuevo: si hay `.git`, existe `origin/main` y la PR toca el mapa o la base, ninguna huella cambia (`mudanza.huellas_distintas`).
+
+`docs/` → `documentacion/` va en otra PR (T-750b2) con el mapa de T-752.
+
+Pruebas: suite completa en 4 grupos sin fallos nuevos frente a la base (solo `test_el_arbol_no_crece`, que falla también en `main`).

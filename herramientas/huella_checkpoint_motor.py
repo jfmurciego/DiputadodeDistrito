@@ -2,11 +2,16 @@
 """Huella del motor para checkpoints reutilizables (T-51).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0
-NOMBRE DE VERSIÓN: Huella de motor, contrato y política · escalera D-268 con certificado en la capa M04
-FECHA: 2026-12-03
+VERSIÓN: 1.6.0
+NOMBRE DE VERSIÓN: Huella de motor, contrato y política · por nombre lógico
+FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 1.5.0 (T-687) — la capa M04 incluye ddd_core/escalera_d268.py: M04 escribe con él el certificado de la
+CAMBIOS: 1.6.0 (T-754) — las claves de engine_files (capas M04, M05 y motor2) son NOMBRES LÓGICOS
+  (herramientas/rutas_logicas.py; hoy = la ruta de siempre) y cada fichero se lee en su ruta física; la política
+  también se resuelve por nombre lógico. La capa motor2 se calcula aquí (`huella_motor2`, misma fórmula y mismas
+  constantes que ddd_motor2.produccion.huella_motor, que no se toca porque su propio código entra en la huella motor2).
+  Con el mapa identidad la salida es byte a byte la de 1.5.0 (tests/test_t754_huellas_nombre_logico.py).
+  1.5.0 (T-687) — la capa M04 incluye ddd_core/escalera_d268.py: M04 escribe con él el certificado de la
   escalera junto a su salida y decide con él qué plan es la salida (la capa M05 ya lo incluye por el cierre de imports
   de modulos/05). Sin cambios en el resto de capas.
   1.4.0 (T-666b, PR-2) — la capa M04 incluye deslinde/componentes.py (clases insulares y reparto exacto de K que
@@ -26,6 +31,7 @@ CAMBIOS: 1.5.0 (T-687) — la capa M04 incluye ddd_core/escalera_d268.py: M04 es
   difiere (o una está y la otra no), CHECKPOINT_ENGINE_MISMATCH desde M05: un M06 de un modo no se reutiliza en el otro;
   los checkpoints M04/M05 valen en los dos modos (el canónico es el mismo).
   1.0.0 — versión inicial.
+MOTIVO 1.6.0: T-754 / D-295: mover carpetas del motor (D-293) no debe cambiar ninguna huella ni invalidar checkpoints.
 MOTIVO 1.5.0: T-687: un cambio del certificado de la escalera debe invalidar el M04, no solo el M05.
 MOTIVO 1.4.0: T-666b: la formación global de las islas depende de deslinde.componentes.
 MOTIVO 1.3.0: T-666b: modulos/04 valida sus entradas con Deslinde; un cambio de esa validación debe invalidar el M04.
@@ -41,7 +47,7 @@ QUÉ HACE: calcula una huella por capas y la compara con la guardada en el check
   `comparar` devuelve MATCH, CHECKPOINT_ENGINE_MISMATCH (con la etapa desde la que hay que rehacer: M04 o M05 y qué
   componente cambió) o CHECKPOINT_ENGINE_UNVERIFIED (checkpoint anterior a esta huella).
 NO HACE: decidir qué checkpoint se usa (lo hace seleccionar_checkpoint_productivo.py).
-ANTERIOR: legacy/herramientas/huella_checkpoint_motor_v1.4.0_20261203.py
+ANTERIOR: legacy/herramientas/huella_checkpoint_motor_v1.5.0_20261207.py
 
 Uso: python herramientas/huella_checkpoint_motor.py --params CONTRATO [--root-dir .] [--output compatibility/motor.json]
      [--motor m05|motor2]
@@ -52,11 +58,12 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import yaml
 
 from herramientas.huella_checkpoint_m05 import build_fingerprint as build_m05_fingerprint
+from herramientas.rutas_logicas import glob_logico, logico, ruta
 
 ESQUEMA = "ddd.checkpoint-engine/1.0"
 POLITICA = "configuracion/politica_generacion_territorial_2025.yaml"
@@ -94,17 +101,18 @@ def _canon(data) -> bytes:
 
 
 def ficheros_motor_m04(root_dir: Path) -> list[str]:
-    rels = [r for r in M04_FICHEROS_FIJOS if (root_dir / r).is_file()]
-    rels += sorted(p.relative_to(root_dir).as_posix() for p in root_dir.glob(M04_GLOB) if p.is_file())
-    rels += sorted(p.relative_to(root_dir).as_posix() for p in root_dir.glob(M04_GLOB_DESLINDE) if p.is_file())
+    """Nombres lógicos de los ficheros de la capa M04 (fijos en su orden, después cada glob ordenado)."""
+    rels = [r for r in M04_FICHEROS_FIJOS if ruta(root_dir, r).is_file()]
+    rels += sorted(glob_logico(root_dir, M04_GLOB))
+    rels += sorted(glob_logico(root_dir, M04_GLOB_DESLINDE))
     return rels
 
 
 def _limites_politica(root_dir: Path, territory_id: str | None, politica: str) -> dict | None:
-    ruta = root_dir / politica
-    if not territory_id or not ruta.is_file():
+    fichero = ruta(root_dir, politica)
+    if not territory_id or not fichero.is_file():
         return None
-    datos = yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}
+    datos = yaml.safe_load(fichero.read_text(encoding="utf-8")) or {}
     return ((datos.get("territories") or {}).get(territory_id) or {}).get("population_limits")
 
 
@@ -121,7 +129,7 @@ def build_fingerprint(*, params: Path, root_dir: Path = Path("."), politica: str
         "modulo_04_generar_semillas": (cfg.get("modulos") or {}).get("modulo_04_generar_semillas") or {},
     }
     m04 = {
-        "engine_files": {rel: _sha((root_dir / rel).read_bytes()) for rel in ficheros_motor_m04(root_dir)},
+        "engine_files": {rel: _sha(ruta(root_dir, rel).read_bytes()) for rel in ficheros_motor_m04(root_dir)},
         "contract_sha256": _sha(_canon(contrato_m04)),
         "policy_population_limits_sha256": _sha(_canon(_limites_politica(root_dir, tid, politica))),
     }
@@ -131,13 +139,42 @@ def build_fingerprint(*, params: Path, root_dir: Path = Path("."), politica: str
                "m05": {"fingerprint": m05["fingerprint"], "engine_files": m05["engine_files"],
                        "m05_config_sha256": m05["m05_config_sha256"]}}
     if motor_pedido(motor) == "motor2":
-        from ddd_motor2.produccion import huella_motor  # noqa: PLC0415  (solo en el modo motor2)
         payload["motor"] = "motor2"
-        payload["motor2"] = huella_motor(root=root_dir)
+        payload["motor2"] = huella_motor2(root_dir)
         payload["fingerprint"] = _sha(_canon({"m04": m04["fingerprint"], "m05": m05["fingerprint"],
                                               "motor2": payload["motor2"]["fingerprint"]}))
         return payload
     payload["fingerprint"] = _sha(_canon({"m04": m04["fingerprint"], "m05": m05["fingerprint"]}))
+    return payload
+
+
+def huella_vigente(t: str, root_dir: Path) -> dict:
+    """= ddd_motor2.produccion.huella_vigente con la ruta del vigente como nombre lógico."""
+    from ddd_motor2.vigente import vigente_publicado  # noqa: PLC0415  (solo en el modo motor2)
+    root_dir = Path(root_dir)
+    v = vigente_publicado(t, root_dir)
+    return {"territorio": t, "run": v.run,
+            "ruta": logico(v.ruta.relative_to(root_dir).as_posix()) if v.ruta else None,
+            "sha256": _sha(v.ruta.read_bytes()) if v.ruta else None, **({"motivo": v.motivo} if v.motivo else {})}
+
+
+def huella_motor2(root_dir: Path, territorio: str | None = None, funcion: str | None = None,
+                  cadenas: int | None = None) -> dict:
+    """Capa motor2 (= ddd_motor2.produccion.huella_motor, misma fórmula, constantes y orden) con nombres lógicos.
+    produccion.py no se modifica: su propio contenido entra en esta huella."""
+    from ddd_motor2 import produccion as p2  # noqa: PLC0415  (solo en el modo motor2)
+    root_dir = Path(root_dir)
+    funcion = p2.FUNCION if funcion is None else funcion
+    cadenas = p2.CADENAS if cadenas is None else cadenas
+    rels = sorted((r for d in ("ddd_motor2", p2.DESLINDE) for r in glob_logico(root_dir, d + "/*.py", recursivo=True)
+                   if "__pycache__" not in PurePosixPath(r).parts), key=PurePosixPath)
+    for patron in p2.DATOS_NATURALIDAD:
+        rels += sorted(glob_logico(root_dir, patron), key=PurePosixPath)
+    engine = {r: _sha(ruta(root_dir, r).read_bytes()) for r in rels}
+    payload = {"motor": "motor2", "funcion": funcion, "cadenas": int(cadenas), "engine_files": engine}
+    if territorio:
+        payload["vigente"] = huella_vigente(territorio, root_dir)
+    payload["fingerprint"] = _sha(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8"))
     return payload
 
 

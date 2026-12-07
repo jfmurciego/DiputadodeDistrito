@@ -235,6 +235,7 @@
     "tests/fixtures/previo_r3/MANIFEST.json",
     "tests/fixtures/previo_r3_canonico/MANIFEST.json",
     "tests/fixtures/raiz_congelada_aee8215e/MANIFEST.json",
+    "tests/test_skills_coherencia.py",
     "tests/test_t349_electoral_id_canonico.py",
     "tests/test_t366_p90_equivalencia.py",
     "tests/test_t372_p40_equivalencia.py",
