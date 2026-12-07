@@ -14,6 +14,7 @@ from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente, carpeta_de, misma_ruta  # noqa: E402  (T-220: id viejo o nuevo)
+from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 from ddd_core import territorio_ids  # noqa: E402
 
 
@@ -303,7 +304,7 @@ def _sealed_evidence(
             f"{evidence_name}: procedencia no coincide con la materialización original",
         )
 
-    path = ruta_existente(root, rel.as_posix())  # T-220: carpeta nueva o, en raíces históricas, vieja
+    path = ruta_existente(raiz_motor(root), rel.as_posix())  # T-220: carpeta nueva o, en raíces históricas, vieja
     if not path.is_file():
         _block("HISTORICAL_ACCREDITATION_MISSING", f"{evidence_name}: evidencia original durable ausente")
     try:

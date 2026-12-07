@@ -36,6 +36,7 @@ from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
 from ddd_core.territorio_ids import mismo_territorio, variantes, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
+from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 from ddd_core import territorio_ids as _ti  # noqa: E402
 
 
@@ -116,7 +117,7 @@ def _temporal_evidence(root: Path, matrix: dict) -> dict:
     rel = str(policy.get("availability_evidence") or "")
     if not rel:
         raise ValueError("TEMPORAL_EVIDENCE_MISSING: falta availability_evidence")
-    path = ruta_existente(root, rel)
+    path = ruta_existente(raiz_motor(root), rel)
     if not path.is_file():
         raise ValueError(f"TEMPORAL_EVIDENCE_MISSING: no existe {rel}")
     data = _json(path)
@@ -293,7 +294,7 @@ def _territorial_candidate(
     declaration_rel = state.get("territorial_source_declaration")
     if not state.get("territorial_sources_prepared") or not isinstance(prep, dict) or not declaration_rel:
         return {"reusable": False, "reason": "TERRITORIAL_PACKAGE_MISSING"}
-    declaration_path = ruta_existente(root, str(declaration_rel))
+    declaration_path = ruta_existente(raiz_motor(root), str(declaration_rel))
     if not declaration_path.is_file():
         return {"reusable": False, "reason": "TERRITORIAL_DECLARATION_MISSING"}
     declaration = _yaml(declaration_path)
@@ -356,8 +357,8 @@ def _territorial_candidate(
 
     receipt_rel = str(prep.get("receipt_path") or "")
     esperado = None  # T-220: un receipt ya emitido fija con qué id se selló su identidad
-    if receipt_rel and ruta_existente(root, receipt_rel).is_file():
-        esperado = str(_json(ruta_existente(root, receipt_rel)).get("territorial_identity_sha256") or "") or None
+    if receipt_rel and ruta_existente(raiz_motor(root), receipt_rel).is_file():
+        esperado = str(_json(ruta_existente(raiz_motor(root), receipt_rel)).get("territorial_identity_sha256") or "") or None
     identity = territorial_identity(
         territory_id=territory_id,
         edition=edition,
@@ -371,7 +372,7 @@ def _territorial_candidate(
         # T-349 (D-102), SOLO_LECTURA_RECONCILIACION: la huella sellada con el id viejo se reconoce, no se reutiliza.
         return {"reusable": False, "reason": "TERRITORIAL_ID_NO_CANONICO", "registered_identity_territory_id": identity["territory_id"]}
     if receipt_rel:
-        receipt_path = ruta_existente(root, receipt_rel)
+        receipt_path = ruta_existente(raiz_motor(root), receipt_rel)
         if not receipt_path.is_file():
             return {"reusable": False, "reason": "TERRITORIAL_RECEIPT_MISSING"}
         receipt = _json(receipt_path)
@@ -456,7 +457,7 @@ def _electoral_candidate(root: Path, territory_id: str, state: dict, election_id
     rel = evidence.get("electoral_source") if isinstance(evidence, dict) else None
     if not state.get("electoral_source_prepared") or not rel:
         return {"reusable": False, "reason": "ELECTORAL_PACKAGE_MISSING"}
-    path = ruta_existente(root, str(rel))
+    path = ruta_existente(raiz_motor(root), str(rel))
     if not path.is_file():
         return {"reusable": False, "reason": "ELECTORAL_RECEIPT_MISSING"}
     data = _json(path)
@@ -494,7 +495,7 @@ def _electoral_candidate(root: Path, territory_id: str, state: dict, election_id
         registry_rel = str(data.get("election_registry") or "").strip()
         contract_rel = str(data.get("election_contract") or "").strip()
         if declaration_rel:
-            ref_path = ruta_existente(root, declaration_rel)
+            ref_path = ruta_existente(raiz_motor(root), declaration_rel)
             if not ref_path.is_file():
                 return {"reusable": False, "reason": "ELECTORAL_PROVENANCE_REFERENCE_MISSING"}
             ref = _document(ref_path)
@@ -512,7 +513,7 @@ def _electoral_candidate(root: Path, territory_id: str, state: dict, election_id
             provenance_reference = registry_rel
             provenance_election_date = str(registered.get("election_date") or "")
         elif contract_rel:
-            ref_path = ruta_existente(root, contract_rel)
+            ref_path = ruta_existente(raiz_motor(root), contract_rel)
             if not ref_path.is_file():
                 return {"reusable": False, "reason": "ELECTORAL_PROVENANCE_REFERENCE_MISSING"}
             ref = _document(ref_path)
@@ -741,7 +742,7 @@ def _decision_pair(root: Path, rel: str) -> dict:
     """Una decisión registrada del propietario: territorios y par de años salen del JSON, no del código."""
     if not rel.startswith("motor/configuracion/decisiones/") or not rel.endswith(".json"):
         raise ValueError("TERRITORIAL_REFERENCE_DECISION_PATH_MISSING_OR_INVALID")
-    path = ruta_existente(root, rel)
+    path = ruta_existente(raiz_motor(root), rel)
     if not path.is_file():
         raise ValueError("TERRITORIAL_REFERENCE_DECISION_MISSING")
     decision = _json(path)

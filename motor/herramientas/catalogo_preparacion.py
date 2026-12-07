@@ -16,6 +16,7 @@ import sys as _sys
 _RAIZ=str(Path(__file__).resolve().parents[2])
 if _RAIZ not in _sys.path: _sys.path.insert(0,_RAIZ)
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente, variantes, misma_ruta, base_y_eleccion, es_historico  # noqa: E402  (T-220: evidencia con id viejo o nuevo; T-599: histórico)
+from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 
 
 def _mismo(a,b)->bool:
@@ -157,7 +158,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                 errors.append(f"{tid}/{edition}: `historico_epoca` solo en las filas `_hAAAA_MM` y obligatorio en ellas")
             if isinstance(hist,dict): errors.extend(_errores_historico(root,tid,edition,hist,base_tid))
             contract_raw=state.get("contract_path")
-            contract=ruta_existente(root,contract_raw) if contract_raw else None
+            contract=ruta_existente(raiz_motor(root),contract_raw) if contract_raw else None
             cfg=None
             if contract_raw:
                 if not contract.is_file():
@@ -181,7 +182,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                 if str(src_raw)!=str(hist.get("contrato")):
                     errors.append(f"{tid}/{edition}: la declaración territorial del histórico no es su contrato por elección")
             elif src_raw:
-                src=ruta_existente(root,src_raw)
+                src=ruta_existente(raiz_motor(root),src_raw)
                 if not src.is_file(): errors.append(f"{tid}/{edition}: declaración territorial inexistente: {src_raw}")
                 else:
                     d=_yaml(src); tr=d.get("territory") or {}
@@ -194,14 +195,14 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
             if state.get("territorial_sources_prepared") and not src_raw:
                 errors.append(f"{tid}/{edition}: fuentes preparadas sin declaración")
             ed_raw=state.get("electoral_source_declaration")
-            if ed_raw and not ruta_existente(root,ed_raw).is_file():
+            if ed_raw and not ruta_existente(raiz_motor(root),ed_raw).is_file():
                 errors.append(f"{tid}/{edition}: declaración electoral inexistente: {ed_raw}")
 
             prep=state.get("preparation_evidence") or {}
             if state.get("territorial_sources_prepared") and isinstance(prep,dict):
                 receipt_raw=str(prep.get("receipt_path") or "")
                 if receipt_raw:
-                    receipt_path=ruta_existente(root,receipt_raw)
+                    receipt_path=ruta_existente(raiz_motor(root),receipt_raw)
                     if not receipt_path.is_file():
                         errors.append(f"{tid}/{edition}: receipt territorial versionado inexistente: {receipt_raw}")
                     else:
@@ -223,7 +224,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
             generation_raw=str(evidence.get("generation_preflight") or "")
             generation_status=""
             if generation_raw:
-                generation_path=ruta_existente(root,generation_raw)
+                generation_path=ruta_existente(raiz_motor(root),generation_raw)
                 if not generation_path.is_file():
                     errors.append(f"{tid}/{edition}: evidencia pre-generación inexistente: {generation_raw}")
                 else:
@@ -280,7 +281,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                     )
             pair_raw=str(evidence.get("prepared_source_pair") or "")
             if pair_raw:
-                pair_path=ruta_existente(root,pair_raw)
+                pair_path=ruta_existente(raiz_motor(root),pair_raw)
                 if not pair_path.is_file():
                     errors.append(f"{tid}/{edition}: par preparado durable inexistente: {pair_raw}")
                 else:
@@ -294,14 +295,14 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                             errors.append(f"{tid}/{edition}: clave geométrica no coincide con identidad territorial del par")
                         for side in ("territorial_source","electoral_source"):
                             receipt_rel=str((pair.get(side) or {}).get("receipt_path") or "")
-                            if not receipt_rel or not ruta_existente(root,receipt_rel).is_file():
+                            if not receipt_rel or not ruta_existente(raiz_motor(root),receipt_rel).is_file():
                                 errors.append(f"{tid}/{edition}: par preparado sin receipt durable de {side}")
                     except Exception as exc:
                         errors.append(f"{tid}/{edition}: par preparado inválido: {exc}")
 
             lineage_raw=str(evidence.get("territorial_product_source_lineage") or "")
             if lineage_raw:
-                lineage_path=ruta_existente(root,lineage_raw)
+                lineage_path=ruta_existente(raiz_motor(root),lineage_raw)
                 if not lineage_path.is_file():
                     errors.append(f"{tid}/{edition}: linaje producto→fuente inexistente: {lineage_raw}")
                 else:
@@ -320,7 +321,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                 if not raw:
                     errors.append(f"{tid}/{edition}: {flag}=true sin evidence.{kind}")
                     return None
-                p=ruta_existente(root,str(raw))
+                p=ruta_existente(raiz_motor(root),str(raw))
                 if not p.is_file() or p.stat().st_size<=0:
                     errors.append(f"{tid}/{edition}: evidencia inexistente o vacía: {raw}")
                     return None
@@ -352,7 +353,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                             if registry_raw!="motor/configuracion/registro_electoral.yaml":
                                 errors.append(f"{tid}/{edition}: registro electoral de evidencia no autorizado: {registry_raw}")
                             else:
-                                registry_path=ruta_existente(root,registry_raw)
+                                registry_path=ruta_existente(raiz_motor(root),registry_raw)
                                 if not registry_path.is_file():
                                     errors.append(f"{tid}/{edition}: registro electoral común inexistente")
                                 else:
@@ -379,7 +380,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                             if not election_contract_raw or not re.fullmatch(r"[0-9a-f]{64}",election_contract_hash):
                                 errors.append(f"{tid}/{edition}: evidencia electoral sin contrato materializado ni registro común verificable")
                             else:
-                                election_contract_path=ruta_existente(root,election_contract_raw)
+                                election_contract_path=ruta_existente(raiz_motor(root),election_contract_raw)
                                 if not election_contract_path.is_file():
                                     errors.append(f"{tid}/{edition}: contrato electoral de evidencia inexistente: {election_contract_raw}")
                                 elif _sha256(election_contract_path).lower()!=election_contract_hash:
@@ -400,7 +401,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                     else:
                         m07=(cfg.get("modulos") or {}).get("modulo_07_agregar_resultados_electorales") or {}
                         contract_raw=m07.get("election_contract")
-                        contract_path=ruta_existente(root,str(contract_raw)) if contract_raw else None
+                        contract_path=ruta_existente(raiz_motor(root),str(contract_raw)) if contract_raw else None
                         if contract_path is None or not contract_path.is_file():
                             errors.append(f"{tid}/{edition}: fuente electoral preparada sin election_contract real")
                         else:
@@ -411,7 +412,7 @@ def validate_repository(path:Path=CATALOG,root_dir:Path=Path("."))->list[str]:
                                     errors.append(f"{tid}/{edition}: election_contract sin fuentes")
                                 for source in sources:
                                     src_raw=source.get("path"); expected=str(source.get("sha256") or "").lower()
-                                    src=ruta_existente(root,str(src_raw)) if src_raw else None
+                                    src=ruta_existente(raiz_motor(root),str(src_raw)) if src_raw else None
                                     if not src_raw or not expected:
                                         errors.append(f"{tid}/{edition}: fuente electoral sin path/sha256 contractual")
                                     elif src is not None and src.is_file() and _sha256(src).lower()!=expected:

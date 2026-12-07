@@ -27,7 +27,8 @@ DISEÑO:
   - Gana el prefijo más largo. Sin prefijo, error. El mapa debe ser invertible (`comprobar_mapa`, al importar).
   - Este fichero NO entra en ninguna huella: cambiar el mapa no cambia ninguna (siempre que el contenido sea el mismo).
 QUÉ HACE: `fisica`/`ruta` (lógico → físico), `logico` (físico → lógico) y `glob_logico` (glob con patrón lógico que
-  devuelve nombres lógicos).
+  devuelve nombres lógicos). `raiz_motor(root)`: raíz del motor bajo una raíz de repositorio (para resolver las rutas
+  que guardan los datos).
 NO HACE: mover ficheros (herramientas/mudanza.py, T-750) ni decidir qué entra en cada huella.
 """
 from __future__ import annotations
@@ -127,6 +128,14 @@ def comprobar_mapa(mapa: dict[str, str] = MAPA) -> None:
     for k in claves:  # la ida y la vuelta deben ser la identidad
         if logico(fisica(k + "/x", mapa), mapa) != k + "/x":
             raise RutaLogicaError(f"RUTAS_LOGICAS_NO_INVERTIBLE: {k}")
+
+
+def raiz_motor(root: Path) -> Path:
+    """Raíz del motor bajo `root` (la del repositorio o una copia): `root/motor` si existe, si no `root` (árboles anteriores
+    al paso 2 o copias de prueba planas). Las rutas que guardan los datos del motor (contratos, catálogos, evidencias) son
+    relativas a ella (project_root `../../..` del contrato)."""
+    root = Path(root)
+    return root / "motor" if (root / "motor" / "configuracion").is_dir() else root
 
 
 def ruta(root: Path, logico_: str, mapa: dict[str, str] | None = None) -> Path:

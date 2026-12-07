@@ -22,6 +22,7 @@ from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente, carpeta_de  # noqa: E402  (T-220: id viejo o nuevo)
+from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 
 try:
     from herramientas.catalogo_territorios import normalize_territory_input
@@ -58,7 +59,7 @@ def _catalog_preparation_row(root_dir: Path, territory: str, edition: str | None
 
 def _declaration_candidates(root_dir, territory_id, state):
     result=[]; explicit=state.get("electoral_source_declaration")
-    if explicit and (ruta_existente(root_dir, str(explicit))).is_file(): result.append(ruta_existente(root_dir, str(explicit)))
+    if explicit and (ruta_existente(raiz_motor(root_dir), str(explicit))).is_file(): result.append(ruta_existente(raiz_motor(root_dir), str(explicit)))
     folder=root_dir/"motor/territorios"/carpeta_de(root_dir, territory_id)/"config"/"elecciones"
     if folder.is_dir():
         for p in sorted(folder.glob("*.yaml")):
@@ -68,10 +69,10 @@ def _declaration_candidates(root_dir, territory_id, state):
 
 def _row_from_materialized_contract(*,territory_id,name,territorial_edition,state,root_dir):
     raw=state.get("contract_path")
-    if not raw or not (ruta_existente(root_dir, str(raw))).is_file(): return None
-    params=_load_yaml(ruta_existente(root_dir, str(raw))); eraw=((params.get("modulos") or {}).get("modulo_07_agregar_resultados_electorales") or {}).get("election_contract")
-    if not eraw or not (ruta_existente(root_dir, str(eraw))).is_file(): return None
-    try: data=json.loads((ruta_existente(root_dir, str(eraw))).read_text(encoding="utf-8"))
+    if not raw or not (ruta_existente(raiz_motor(root_dir), str(raw))).is_file(): return None
+    params=_load_yaml(ruta_existente(raiz_motor(root_dir), str(raw))); eraw=((params.get("modulos") or {}).get("modulo_07_agregar_resultados_electorales") or {}).get("election_contract")
+    if not eraw or not (ruta_existente(raiz_motor(root_dir), str(eraw))).is_file(): return None
+    try: data=json.loads((ruta_existente(raiz_motor(root_dir), str(eraw))).read_text(encoding="utf-8"))
     except Exception: return None
     if any(data.get(k) in (None,"") for k in ("territory_id","election_id","election_date")): return None
     if not mismo_territorio(str(data["territory_id"]), str(territory_id)): raise SystemExit(f"Contrato electoral de otro territorio: {eraw}")
@@ -91,7 +92,7 @@ def resolve(territory:str,path:Path=DEFAULT,root_dir:Path=Path("."),edition:str|
     rows=[r for r in load_catalog(override)["territories"] if token in {str(r.get("territory_id") or ""),str(r.get("name") or "")}]
     if len(rows)>1: raise SystemExit(f"Elección vigente ambigua para territorio={territory!r}")
     if len(rows)==1:
-        row=dict(rows[0]); declaration=ruta_existente(root, str(row.get("declaration") or ""))
+        row=dict(rows[0]); declaration=ruta_existente(raiz_motor(root), str(row.get("declaration") or ""))
         if any(row.get(k) in (None,"") for k in ("territory_id","name","territorial_edition","election_id","election_date","declaration")) or not declaration.is_file():
             raise SystemExit("Elección vigente incompleta")
         declared=_load_yaml(declaration)

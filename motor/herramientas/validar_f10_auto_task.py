@@ -15,6 +15,7 @@ import sys as _sys_t220  # noqa: E402
 if str(Path(__file__).resolve().parents[2]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from ddd_core.territorio_ids import mismo_territorio, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
+from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
@@ -102,7 +103,7 @@ def validate(root: Path, task_id: str, cards_path: Path = CARDS,
         if relative.is_absolute() or ".." in relative.parts:
             raise ValueError("Ruta de evidencia fuera del repositorio")
         evidence_paths.add(relative.as_posix())
-        source = ruta_existente(root, relative.as_posix())  # T-220: carpeta nueva o, en raíces históricas, vieja
+        source = ruta_existente(raiz_motor(root), relative.as_posix())  # T-220: carpeta nueva o, en raíces históricas, vieja
         actual_hash = sha256(source)
         if actual_hash != item.get("sha256"):
             raise ValueError(f"Hash de evidencia distinto: {relative}")
@@ -139,7 +140,7 @@ def validate(root: Path, task_id: str, cards_path: Path = CARDS,
 
     computed = []
     if task_id == "F10-ARA-CROSSWALK-2025-2026":
-        contract = json.loads(ruta_existente(root, "motor/territorios/aut02/config/elecciones/aragon_cortes_2026.json").read_text())
+        contract = json.loads(ruta_existente(raiz_motor(root), "motor/territorios/aut02/config/elecciones/aragon_cortes_2026.json").read_text())
         reconc = contract["reconciliation"]
         result_only = reconc["allowed_result_only_sections"]
         map_only = reconc["allowed_map_only_sections"]
@@ -151,7 +152,7 @@ def validate(root: Path, task_id: str, cards_path: Path = CARDS,
             raise ValueError("Excepciones Aragón no reconcilian con el contrato fijado")
         computed.append(actual)
     elif task_id == "F10-CYL-CROSSWALK-2025-2026":
-        reconc = json.loads(ruta_existente(root, "motor/territorios/aut07/evidencia/reconciliacion_secciones_2025_2026.json").read_text())
+        reconc = json.loads(ruta_existente(raiz_motor(root), "motor/territorios/aut07/evidencia/reconciliacion_secciones_2025_2026.json").read_text())
         actual = {"electoral_only_count": len(reconc["electoral_only"]), "map_only_count": len(reconc["m06_only"]),
                   "electoral_only_votes_sum": sum(reconc["electoral_only_votes"].values()),
                   "declared_electoral_only_votes": reconc["electoral_only_total_votes"],
@@ -163,7 +164,7 @@ def validate(root: Path, task_id: str, cards_path: Path = CARDS,
             raise ValueError("Recuentos Castilla y León no concilian")
         computed.append(actual)
     elif task_id == "F10-EXT-ELECTORAL-SOURCE":
-        blocked = json.loads(ruta_existente(root, "motor/territorios/aut11/config/elecciones/bloqueo_fuente_oficial_2025.json").read_text())
+        blocked = json.loads(ruta_existente(raiz_motor(root), "motor/territorios/aut11/config/elecciones/bloqueo_fuente_oficial_2025.json").read_text())
         definite = blocked["definitive_reconciliation_reference"]["candidate_votes"]
         provisional = blocked["provisional_granular_evidence"]["candidate_votes"]
         actual = {"definitive_votes": definite, "provisional_votes": provisional,

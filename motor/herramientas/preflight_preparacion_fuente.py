@@ -31,6 +31,7 @@ from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[2]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[2]))
 from ddd_core.territorio_ids import mismo_territorio, variantes, ruta_existente  # noqa: E402  (T-220: id viejo o nuevo)
+from herramientas.rutas_logicas import raiz_motor  # T-754: los datos guardan rutas relativas a motor/
 
 try:
     from herramientas.catalogo_territorios import normalize_territory_input
@@ -111,7 +112,7 @@ def _package_years(root: Path, evidence: dict) -> tuple[int, int]:
     pop, sec = evidence.get("population_year"), evidence.get("section_year")
     if pop in (None, "") or sec in (None, ""):
         rel = str(evidence.get("receipt_path") or "")
-        path = ruta_existente(root, rel) if rel else None
+        path = ruta_existente(raiz_motor(root), rel) if rel else None
         if path is None or not path.is_file():
             raise ReferenciaNoAcreditada("sin años en el registro del paquete ni recibo legible")
         try:
@@ -172,7 +173,7 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
         population_year = int(edition)
         section_year = int(edition)
         if declaration_rel:
-            declaration_path = ruta_existente(root, str(declaration_rel))
+            declaration_path = ruta_existente(raiz_motor(root), str(declaration_rel))
             if not declaration_path.is_file():
                 raise ValueError(f"{tid}/{edition}: declaración territorial inexistente: {declaration_rel}")
             declaration = _load_yaml(declaration_path)
@@ -227,7 +228,7 @@ def preflight(root: Path, kind: str, territory: str, edition: str) -> dict:
             raise ValueError(
                 f"{tid}/{edition}: fuente electoral marcada preparada sin evidence.electoral_source"
             )
-        receipt = ruta_existente(root, str(evidence_rel))
+        receipt = ruta_existente(raiz_motor(root), str(evidence_rel))
         if not receipt.is_file():
             raise ValueError(f"{tid}/{edition}: registro electoral inexistente: {evidence_rel}")
         try:
