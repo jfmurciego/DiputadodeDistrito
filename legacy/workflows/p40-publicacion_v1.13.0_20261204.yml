@@ -381,7 +381,7 @@ jobs:
           node --check web/visor/app.js
           node --check web/visor/escenarios.js
           node --check web/visor/nacional/nacional.js
-          node --check web/visor/v2/v2.js
+          node --check visor/v2/v2.js
           test -f publicado/dashboard/index.html
           test -f publicado/dashboard/app.js
           test -f publicado/dashboard/styles.css
@@ -701,7 +701,7 @@ jobs:
           python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
           python herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
           cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
-          cp -R web/visor/v2/. /tmp/site-candidate/v2/
+          cp -R visor/v2/. /tmp/site-candidate/v2/
           cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/
           mkdir -p /tmp/site-candidate/v4 && cp -R web/visor/v4/. /tmp/site-candidate/v4/  # T-409: el visor V4 completo (el paso de la doble vuelta añade v4/mapa/datos/ después)
           while IFS= read -r f; do [[ -z "$f" || "$f" == \#* || "$f" == /* || "$f" == *..* ]] || rm -rf "/tmp/site-candidate/v4/$f"; done < web/visor/v4/NO_PUBLICAR.txt  # lo ficticio o interno no se publica
@@ -1057,7 +1057,7 @@ jobs:
             args=(--requested-run-id "${PRODUCTION_RUN_ID%%:*}" --registry /tmp/site-candidate/data/viewer-results.json --viewer-url "$PAGE_URL" --deployment-outcome "$DEPLOYMENT_OUTCOME" --phase final --output .ddd-publication/publicacion_visor.json)
             python herramientas/evaluar_publicacion_visor.py "${args[@]}"
           fi
-          case "$TARGET_PAGE" in "Dashboard operativo") rel="web/dashboard/";; *) rel="";; esac
+          case "$TARGET_PAGE" in "Dashboard operativo") rel="dashboard/";; *) rel="";; esac
           jq -n --arg pagina "$TARGET_PAGE" --arg url "$PAGE_URL$rel" --arg pages_root "$PAGE_URL" --arg run_id "$GITHUB_RUN_ID"             '{pagina_solicitada:$pagina,url_objetivo:$url,pages_root:$pages_root,workflow_run_id:$run_id}'             > .ddd-publication/pagina_publicada.json
 
       - name: Publicar evidencia (en R2)

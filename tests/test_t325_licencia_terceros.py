@@ -8,9 +8,9 @@ import unittest
 from pathlib import Path
 
 R = Path(__file__).resolve().parents[1]
-CLAUSULA = ("Material de terceros. Las fotografías de la galería territorial del visor (`web/visor/v2/galeria/`) no son obra del titular. "
+CLAUSULA = ("Material de terceros. Las fotografías de la galería territorial del visor (`visor/v2/galeria/`) no son obra del titular. "
             "Se rigen por su propia licencia Creative Commons (CC BY, CC BY-SA o CC0), indicada para cada una en "
-            "`web/visor/v2/galeria/NOTICE.md`, y no por esta licencia.")
+            "`visor/v2/galeria/NOTICE.md`, y no por esta licencia.")
 SHA_LICENSE_ANTERIOR = "47d51e56998e0085e7bc19eb5851acff63624ec9fe9083784cfd3e72e7c9e486"  # literal: LICENSE 1.0.0 de origin/main (15-11)
 LEGACY = R / "legacy" / "licencias" / "LICENSE_pre_t325_20261115.txt"
 
@@ -31,7 +31,7 @@ class LicenciaTerceros(unittest.TestCase):
         self.assertEqual(hashlib.sha256(LEGACY.read_bytes()).hexdigest(), SHA_LICENSE_ANTERIOR)
 
     def test_notice_existe_y_se_rige_cada_foto_por_su_licencia(self):
-        n = (R / "web/visor" / "v2" / "galeria" / "NOTICE.md").read_text(encoding="utf-8")
+        n = (R / "visor" / "v2" / "galeria" / "NOTICE.md").read_text(encoding="utf-8")
         self.assertIn("se rige por su propia licencia", _plano(n))
 
 

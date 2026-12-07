@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.976
+Versión: 1.0.981
 Fecha: 2026-12-07
-Alcance: T-599 — el padrón 29005 sale solo de R2 y P76 lo toma de su release sin manifiesto
+Alcance: T-750a — `pruebas_web_r2.py` acepta `web/visor/` y `visor/`
 Estado: vigente
-Cambios/motivo: entrada docs/registro/2026-12-07_t599-29005-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:299c8668a8b9bc7746f60de5f5c762457e18ef15
+Cambios/motivo: entrada docs/registro/2026-12-07_claude-t750a-pruebas-web-acepta-web-visor.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b4a79e3a1a0422f4e22dc0ab672534c71d981b08
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,11 @@ Anterior: git:299c8668a8b9bc7746f60de5f5c762457e18ef15
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.981 · [2026-12-07 — T-750a — `pruebas_web_r2.py` acepta `web/visor/` y `visor/`](registro/2026-12-07_claude-t750a-pruebas-web-acepta-web-visor.md)
+- 1.0.980 · [2026-12-07 — T-599 — P00 1.5.3: «Ensayo en seco de la época» (comprobar que el ensayo pasa ENTERO antes de pedir otro intento)](registro/2026-12-07_t599-ensayo-en-seco.md)
+- 1.0.979 · [2026-12-06 — T-000 — Operador: tablas «Ejecutado» de las fichas de autorización](registro/2026-12-06_operador-ejecutado-fichas.md)
+- 1.0.978 · [2026-12-07 — T-747f — Homologación de siglas autonómicas: 10 siglas de La Rioja 2023 (aut17)](registro/2026-12-07_t747f-homologacion-aut17.md)
+- 1.0.977 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.4: la tabla de población ve las librerías instaladas en el sitio del usuario](registro/2026-12-07_t599-ensayo-sitio-usuario.md)
 - 1.0.976 · [2026-12-07 — T-599 — el padrón 29005 sale solo de R2 y P76 lo toma de su release sin manifiesto](registro/2026-12-07_t599-29005-r2.md)
 - 1.0.975 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.2: los votos del Observatorio salen primero de R2](registro/2026-12-07_t599-votos-r2.md)
 - 1.0.974 · [2026-12-06 — T-752 — clasificación de `docs/` para la mudanza (T-750) y lista de ramas «REVISAR»](registro/2026-12-06_t752-clasificacion-docs-y-ramas.md)

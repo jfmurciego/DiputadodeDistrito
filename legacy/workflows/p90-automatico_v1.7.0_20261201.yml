@@ -478,14 +478,14 @@ jobs:
         run: |
           set -euo pipefail
           node --check web/visor/app.js
-          node --check web/visor/v2/v2.js
+          node --check visor/v2/v2.js
           python herramientas/g10_public_product_manifest.py --registry orchestracion/productos_publicos.json --output public-products.json
       - name: Empaquetar producto estático verificable
         run: |
           set -euo pipefail
           mkdir -p site/data/aragon site/data/castilla_y_leon
           cp web/visor/index.html web/visor/app.js web/visor/styles.css site/
-          mkdir -p site/v2 && cp -R web/visor/v2/. site/v2/ && cp web/textos.md site/v2/textos.md
+          mkdir -p site/v2 && cp -R visor/v2/. site/v2/ && cp web/textos.md site/v2/textos.md
           sed -i 's#data-textos="../../web/textos.md"#data-textos="textos.md"#' site/v2/index.html
           cp datos/resultados/finales/aragon/distritos.geojson site/data/aragon/
           cp datos/resultados/finales/castilla_y_leon/distritos.geojson site/data/castilla_y_leon/

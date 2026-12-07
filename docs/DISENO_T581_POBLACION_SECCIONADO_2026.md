@@ -79,7 +79,7 @@ datos (ver duda B).
 Los cuatro sitios dicen hoy: «Los distritos de las generales de 2026 están trazados con el padrón y el seccionado de
 2023; se actualizarán con el padrón de 2025.»
 - `web/visor/nacional/nacional.js:18` (`NOTAS_ELECCION`)
-- `web/visor/v2/v2.js:88` (`NOTAS_ELECCION`)
+- `visor/v2/v2.js:88` (`NOTAS_ELECCION`)
 - `web/visor/v3/index.html:68` (`#padron-note`)
 - `web/visor/v4/mapa/index.html:82` (`#padron-note`)
 

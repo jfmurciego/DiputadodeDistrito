@@ -23,7 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t366_workflows"
 HUELLAS = {  # sha256 de las versiones sustituidas (las mismas que `legacy/workflows/*_20261116.yml`)
-    "pruebas": ("pruebas-plataforma_1.10.4.yml", "d7f4ea6e1a36e2887e948e24d11692f3164dd7f332d912eb3142c1966b4b680b"),
+    "pruebas": ("pruebas-plataforma_1.10.4.yml", "8e75accca61a6627007598e34b19e4508512a273a3379e7cc00d8e5d667b6f55"),
     "forense": ("forense-00_1.0.2.yml", "b991db6520403859419961618c7e87d8fadc18b4d9971af13ece86a2729f9ec4"),
     "mant": ("mantenimiento-programado_1.0.3.yml", "7e0bf3ca672f6f55959aacae58aa85facee51b6364db13dbdfc03e5378564e33"),
     "merge": ("auto-merge_1.2.1.yml", "4d78624f3c99d9b44d081e3199a3ca046ef6cc79132a98d4185d44f80b0588e3"),

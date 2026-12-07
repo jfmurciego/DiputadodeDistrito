@@ -4,7 +4,7 @@ hide:
   - navigation
 ---
 <!-- VERSIÓN: 2.0.2 · FECHA: 2026-11-28 · T-557 (D-218): la licencia del código es PolyForm Strict 1.0.0. ANTERIOR: legacy/documentacion_publica/docs/metodo_pre_t557_20261128.md. 2.0.1 · 2026-11-26 · T-463: solo afirmaciones ciertas hoy (sin «miles de mapas alternativos», sin «repetirlo»). 2.0.0 · 2026-11-19 · T-423: reescrita para el público general (decisión del propietario): capítulos en español llano,
-     sin jerga ni códigos internos. Ejemplo de Huesca: cifras de datos/abiertos/INDEX.json (nac22) y web/visor/v2/datos/provincias.json.
+     sin jerga ni códigos internos. Ejemplo de Huesca: cifras de datos/abiertos/INDEX.json (nac22) y visor/v2/datos/provincias.json.
      ANTERIOR: legacy/documentacion_publica/docs/metodo_pre_t463_20261126.md -->
 
 # Cómo se hace este mapa

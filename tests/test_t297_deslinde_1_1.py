@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de Deslinde 1.1 (T-297): frontera medida (M02 7.4.0 / M03 7.6.0) y candidato exacto (exacto.py)
-VERSIÓN: 1.0.0
-FECHA: 2026-11-14
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
+FECHA: 2026-12-07
+ANTERIOR: legacy/tests/test_t297_deslinde_1_1_v1.0.0_20261114.py (fichero nuevo)
 Sintéticos; las partes de CP-SAT se saltan sin ortools y las de M02 sin shapely.
 """
 from __future__ import annotations

@@ -56,6 +56,7 @@ if [[ -f "$f" ]]; then cp "$f" "$out"; printf 200; else : > "$out"; printf 404; 
 """
 
 STUB_TABLA = """#!/usr/bin/env python3
+import modulo_de_usuario  # 1.3.4: como shapely en el runner, solo está en el sitio del usuario (python3 -I no lo ve)
 import sys
 from pathlib import Path
 a = sys.argv
@@ -95,12 +96,17 @@ class BajarFuentes(unittest.TestCase):
             (self.web / n).write_bytes(b)
         (self.r2 / VOTOS_R2).parent.mkdir(parents=True)  # 1.3.2: los votos van primero a R2 (clave nazioenbehatokia/<ruta>)
         (self.r2 / VOTOS_R2).write_bytes(CONTENIDO["22.json"])
+        self.base_usuario = Path(self._t.name) / "usuario"  # pip del runner instala en el sitio del usuario
+        sitio = subprocess.run(["python3", "-c", "import site;print(site.getusersitepackages())"], capture_output=True, text=True,
+                               env={**os.environ, "PYTHONUSERBASE": str(self.base_usuario)}).stdout.strip()
+        Path(sitio).mkdir(parents=True)
+        (Path(sitio) / "modulo_de_usuario.py").write_text("", encoding="utf-8")
         self.log = Path(self._t.name) / "log.txt"
         self.log.write_text("", encoding="utf-8")
 
     def correr(self, **extra_env):
         env = {**os.environ, "PATH": f"{self.bin}:{os.environ['PATH']}", "STUB_LOG": str(self.log), "STUB_R2_DIR": str(self.r2),
-               "STUB_WEB_DIR": str(self.web), **extra_env}
+               "STUB_WEB_DIR": str(self.web), "PYTHONUSERBASE": str(self.base_usuario), **extra_env}
         r = subprocess.run(["bash", str(self.raiz / "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh"), "2019-11", "22", str(self.raiz / "fuentes")],
                            capture_output=True, text=True, env=env)
         return r, self.log.read_text(encoding="utf-8").splitlines()
@@ -158,8 +164,8 @@ class BajarFuentes(unittest.TestCase):
         self.assertIn("['fuentes']['29005.csv']['sha256']", texto)
         self.assertRegex(texto, r'29005\.csv "\$D/29005\.csv" "\$SHA29005" 29005\.csv')
         self.assertIn("D-198: PARAR e informar", texto)
-        self.assertIn("VERSIÓN: 1.3.3", texto)
-        self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.2_20261207.sh", texto)
+        self.assertIn("VERSIÓN: 1.3.4", texto)
+        self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.3_20261207.sh", texto)
 
 
 if __name__ == "__main__":

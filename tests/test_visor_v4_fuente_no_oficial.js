@@ -3,7 +3,7 @@
  * VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.1.0_20261205.js
  * CAMBIOS 1.2.0 (T-736): Asturias (`oficial` + `excepcion` cera_sin_evidencia) con el aviso suave del voto del extranjero.
  * CAMBIOS 1.1.0 (T-649, D-259): tres niveles de `procedencia` en vez de `oficial`.
- * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2 = web/visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
+ * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2 = visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
  * Castilla y León `secundaria` (aviso suave), Andalucía `oficial` y Canarias sin el campo (sin aviso). Salida: un JSON por ancho.
  * CAPTURAS_DIR (opcional) guarda una captura de escritorio (1366) y una de móvil (390), deviceScaleFactor 2. */
 "use strict";
@@ -28,7 +28,7 @@ function ruta(u) {
   if (u === "/data/viewer-results.json") return { cuerpo: JSON.stringify({ results: [] }), tipo: "application/json" };
   let f = FUENTES[u];
   if (!f && u.startsWith("/mapa/")) f = path.join(ROOT, "web/visor/v4", u);
-  if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "web/visor", u);
+  if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "visor", u); // mudanza:sitio (visor/v2 se queda en la raíz)
   if (!f && /^\/(assets|styles\.css|tokens-bloques\.css|app\.js|tokens)/.test(u)) f = path.join(ROOT, "web/visor/v4", u);
   if (!f || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return null;
   return { cuerpo: fs.readFileSync(f), tipo: TIPOS[path.extname(f)] || "application/octet-stream" };

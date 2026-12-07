@@ -12,7 +12,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path"), vm = require("node:vm");
 const ROOT = path.resolve(__dirname, "..");
 const leer = f => fs.readFileSync(path.join(ROOT, f), "utf8");
-const provincias = JSON.parse(leer("web/visor/v2/datos/provincias.json")), comunidades = JSON.parse(leer("web/visor/v2/datos/comunidades.json"));
+const provincias = JSON.parse(leer("visor/v2/datos/provincias.json")), comunidades = JSON.parse(leer("visor/v2/datos/comunidades.json"));
 const datos = JSON.parse(leer("web/visor/v4/mapa/puntos_v5_2023.json"));
 const puntosSrc = leer("web/visor/v4/mapa/puntos.js"), explorarSrc = leer("web/visor/v4/mapa/explorar.js"), dvSrc = leer("web/visor/v4/mapa/dv.js");
 const eq = (a, b, m) => assert.deepEqual(JSON.parse(JSON.stringify(a)), b, m);

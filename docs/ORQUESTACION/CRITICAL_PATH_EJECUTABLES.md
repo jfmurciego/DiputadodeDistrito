@@ -1,7 +1,8 @@
 # Critical path de ejecutables DDD
 
-**Versión:** 1.0.0  
-**Fecha:** 2026-09-20  
+**Versión:** 1.0.1  
+**Cambios 1.0.1:** rutas de la mudanza de la raíz (T-750, D-293).  
+**Fecha:** 2026-12-07  
 **Estado:** vigente
 
 ## Objetivo

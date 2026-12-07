@@ -2,7 +2,8 @@
 """T-377 (D-138, D-139, paso 8): P20 Distritos sustituye a `produccion-distritos.yml` y `_reutilizable-generacion-territorial.yml`;
 `generar-alternativas-territoriales.yml` (P28) se retira sin sustituto, con su rama en P40, el ensemble del Gestor y `configuracion/ensemble/`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t377_p20_equivalencia_v1.0.0_20261116.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t377_p20_equivalencia_v1.0.1_20261201.py
+CAMBIOS 1.0.2 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 La equivalencia se calcula contra COPIAS CONGELADAS (`tests/fixtures/t377_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su
 huella el test FALLA (no se salta). Controles negativos: un permiso, paso, comando, `needs`, `if`, entorno o artefacto cambiados se detectan.
@@ -33,7 +34,7 @@ SHAS = {
     "produccion-distritos_8.3.0.yml": "975c319475975bbd2132153322d98662bc3ff9fc03ad1dbf569681399a65959a",
     "reutilizable-generacion-territorial_1.6.0.yml": "3977a3145d96e122e86e8b18aef47a73a4a262f152bdd4d886cf62bcd4b270cd",
     "generar-alternativas-territoriales_2.6.2.yml": "e44f2593bb5caf45d97f148db2e8fc7445ed46108f6bad5d24b8e5cc69916f98",
-    "p40-publicacion_1.0.0.yml": "4b0007f81b75b73dd1f3da267ca15338ad523ada841ec737bb269137f4633acc",
+    "p40-publicacion_1.0.0.yml": "f33b1b3b9d68f818711df3c206375035ba6490cf4a83b8b88b3718033fc6e8cb",
 }
 # Rótulos del log (D-129; con espacio, sin «·»): P21 base y población, P22 adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto, P27 auditoría.
 ETIQUETAS = {"resolve": "P20", "official_sources": "P21", "m01": "P21", "m02": "P22", "m03": "P23", "internal_units": "P24",

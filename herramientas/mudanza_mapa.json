@@ -130,7 +130,7 @@
     "modulos": "huella M05/M04 y evidencias N08 (no renombrar modulos/0X_*)",
     "ddd_core": "cierre de imports de la huella M05; tocarlo invalida M05/M06",
     "ddd_motor2": "huella motor2",
-    "ddd_ensemble": "motor (fase 2)",
+    "ddd_ensemble": "motor (fase 2); gallery._VENDOR apunta a visor/v2/vendor, que por eso se queda",
     "paquetes": "paquetes/deslinde/src/deslinde entra en la huella motor2 (ddd_motor2/produccion.py: DESLINDE)",
     "configuracion": "ddd_motor2/produccion.py (huella motor2) y modulos/07 la leen por ruta literal",
     "datos": "datos/composicion y datos/movilidad entran en la huella motor2 (DATOS_NATURALIDAD); es ya el destino de datos_abiertos y resultados",
@@ -142,7 +142,8 @@
     "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2)",
     "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)",
     "fuentes": "homonimo de la raiz de claves R2 `fuentes/`; no se puede separar por texto sin riesgo de cambiar claves de R2",
-    "publicado": "homonimo de la clave R2 `publicado/` (rutas_r2: hueco publicado); misma razon que fuentes"
+    "publicado": "homonimo de la clave R2 `publicado/` (rutas_r2: hueco publicado); misma razon que fuentes",
+    "visor/v2": "visor/v2 (vendor, galeria, datos) lo usan ddd_ensemble/gallery.py (_VENDOR) y p40; se agrupa en web/ en la fase 2 (decisión del Planificador)"
   },
   "modulos_python": {
     "g10": "archivo.g10"
@@ -156,13 +157,18 @@
     "web/visor/v3/**",
     "tests/fixtures/**",
     "modulos/**",
+    "configuracion/retirados_del_arbol.tsv",
     "ddd_core/**",
     "ddd_motor2/**",
     "tests/test_preflight_caceres_n08.py",
     "herramientas/verificar_evidencia_n08_readonly.py",
     "herramientas/mudanza.py",
     "herramientas/mudanza_mapa.json",
-    "tests/test_mudanza.py"
+    "tests/test_mudanza.py",
+    "ddd_ensemble/**",
+    "herramientas/pruebas_web_r2.py",
+    "herramientas/mudanza_base.json",
+    "herramientas/mudanza_ficheros_reescritos.txt"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -196,5 +202,57 @@
     "repo_root",
     "..",
     "."
+  ],
+  "no_mover": [
+    "visor/v2/**"
+  ],
+  "no_mover_prefijos": [
+    "visor/v2"
+  ],
+  "no_mecanicos": [
+    ".github/dependabot.yml",
+    "docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md",
+    "tests/_t697.py",
+    "tests/fixtures/catalogo_procedencia/MANIFEST.json",
+    "tests/fixtures/catalogo_procedencia/orchestracion/catalogo_procedencia.json",
+    "tests/skips_declarados.json",
+    "tests/test_ahorro_ci_pruebas.py",
+    "tests/test_datos_abiertos.py",
+    "tests/test_hemiciclo_sitio.py",
+    "tests/test_metricas_proceso.py",
+    "tests/test_preparar_portada_v2.py",
+    "tests/test_procedimiento_encadenado.py",
+    "tests/test_skills_coherencia.py",
+    "tests/test_t113_gestor_historico.py",
+    "tests/test_t297_deslinde_1_1.py",
+    "tests/test_t301_composicion_p50.py",
+    "tests/test_t366_p90_equivalencia.py",
+    "tests/test_t369_p80_equivalencia.py",
+    "tests/test_t370_p50_equivalencia.py",
+    "tests/test_t372_p40_equivalencia.py",
+    "tests/test_t375_p10_equivalencia.py",
+    "tests/test_t376_p30_equivalencia.py",
+    "tests/test_t377_p20_equivalencia.py",
+    "tests/test_t379_2a_entorno_registro.py",
+    "tests/test_t379_2b_campana.py",
+    "tests/test_t379_3b_workflows.py",
+    "tests/test_t420b_p74_duplicados.py",
+    "tests/test_t510_p40_r2_publicacion.py",
+    "tests/test_t541a_reanudacion.py",
+    "tests/test_t556_p90_entorno_publicacion.py",
+    "tests/test_visor_sin_terceros.py",
+    "tests/test_visor_v4_base.py",
+    "tests/test_visor_v4_datos_caidos.js",
+    "tests/test_visor_v4_epoca.js",
+    "tests/test_visor_v4_fuente_no_oficial.js",
+    "tests/test_visor_v4_historico.js",
+    "visor/v2/README.md"
+  ],
+  "generados": [
+    "orchestracion/*.json",
+    "datos/**",
+    "publicado/**",
+    "tests/catalogo_vivo_modulos.json",
+    "tests/tiempos_ci.json"
   ]
 }

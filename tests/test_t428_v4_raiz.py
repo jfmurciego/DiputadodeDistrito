@@ -37,7 +37,7 @@ def construir(site: Path, hasta_v3=False):
     """Copias del paso «Construir sitio candidato completo» (visor raíz, v2, v3, v4 y NO_PUBLICAR) y los pasos de portada."""
     run = _pasos()["Construir sitio candidato completo"]["run"]
     lineas = [l.split("  #")[0].strip() for l in run.splitlines()
-              if l.strip().startswith(("rm -rf /tmp/site-candidate &&", "cp web/visor/", "cp -R web/visor/v2/", "mkdir -p /tmp/site-candidate/v4", "while IFS="))]
+              if l.strip().startswith(("rm -rf /tmp/site-candidate &&", "cp web/visor/", "cp -R visor/v2/", "mkdir -p /tmp/site-candidate/v4", "while IFS="))]
     assert len(lineas) == 7, lineas  # mkdir, raíz, nacional, v2, v3, v4 y NO_PUBLICAR: si cambian, este test se revisa
     for l in lineas:
         subprocess.run(["bash", "-eo", "pipefail", "-c", l.replace("/tmp/site-candidate", str(site))], cwd=ROOT, check=True)
@@ -151,7 +151,7 @@ class Sitio(unittest.TestCase):
                          "/data/viewer-results.json", "/datos/catalogo_procedencia.json", "/v2/datos/territorial.json"):
             self.assertIn(esperado, publicas.values())
         for r in ("/v2/datos/provincias.json", "/v2/datos/comunidades.json"):
-            self.assertTrue((self.site / r.lstrip("/")).is_file(), r)  # salen de web/visor/v2, copiado entero
+            self.assertTrue((self.site / r.lstrip("/")).is_file(), r)  # salen de visor/v2, copiado entero
 
     def test_v4_redirige_a_la_raiz(self):
         esperado = {"v4/index.html": "/", "v4/comprender.html": "/comprender.html", "v4/mapa/index.html": "/mapa/"}

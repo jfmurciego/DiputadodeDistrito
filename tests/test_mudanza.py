@@ -28,7 +28,9 @@ class Mudanza(unittest.TestCase):
             if "*" in e["origen"]:
                 self.assertEqual([p.name for p in RAIZ.glob(e["origen"])], [], e["origen"])
             else:
-                self.assertFalse((RAIZ / e["origen"]).exists(), f"sigue en la raíz: {e['origen']}")
+                quedan = [p for p in (RAIZ / e["origen"]).rglob("*") if p.is_file() and not mudanza._coincide(p.relative_to(RAIZ).as_posix(), mapa.get("no_mover", []))] \
+                    if (RAIZ / e["origen"]).is_dir() else ([RAIZ / e["origen"]] if (RAIZ / e["origen"]).exists() else [])
+                self.assertEqual(quedan, [], f"sigue en la raíz: {e['origen']}")
             self.assertTrue((RAIZ / e["destino"]).exists() or e["destino"].endswith("/"), e["destino"])
 
     def test_no_queda_ruta_vieja(self):
@@ -44,9 +46,100 @@ class Mudanza(unittest.TestCase):
             "el visor muestra": "el visor muestra",  # prosa
             "web/visor/x": "web/visor/x",  # idempotente
             "docker build -f Dockerfile .": "docker build -f operacion/Dockerfile .",
+            'rel="dashboard/"': 'rel="dashboard/"',  # URL del sitio publicado (p40: se concatena a PAGE_URL)
+            '<a href="dashboard/">': '<a href="dashboard/">',
+            'fetch("/visor/x.json")': 'fetch("/visor/x.json")',  # URL absoluta del sitio
+            "https://x.invalid/visor/v4/": "https://x.invalid/visor/v4/",
+            "ruta marcada visor/" + "v4/app.js  # mudanza:sitio": "ruta marcada visor/" + "v4/app.js  # mudanza:sitio",
         }
         for entrada, esperado in casos.items():
             self.assertEqual(mudanza.reescribir(entrada, "x.py", mapa, orig)[0], esperado)
+
+    def test_el_sitio_publicado_conserva_sus_urls(self):
+        p40 = (RAIZ / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
+        self.assertIn('rel="dashboard/"', p40)
+        self.assertNotIn('rel="web/', p40)
+        self.assertIn("/tmp/site-candidate/dashboard/", p40)
+        self.assertNotIn("/tmp/site-candidate/web/", p40)
+
+    def test_la_excepcion_de_gobernanza_solo_cubre_lo_mecanico(self):
+        """R015 acotada (T-750): cada fichero eximido es EXACTAMENTE lo que `mudanza.py` reproduce desde su versión base (con `.git` y el commit base,
+        se recalcula; en la imagen de CI, sin `.git`, solo se comprueba el sha256 registrado en este PR: un cambio posterior lo hace fallar, pero no
+        se recalcula la reescritura) y ninguno es un cambio no mecánico declarado. Los ficheros de `no_mecanicos` no se comprueban por máquina:
+        siguen la regla normal (VERSIÓN + `legacy/`) y los vigila la revisión."""
+        mapa = mudanza.cargar_mapa()
+        self.assertEqual(mudanza.comprobar_lista(), [])
+        lista = (RAIZ / "herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
+        self.assertEqual(lista, sorted(set(lista)))
+        self.assertEqual(sorted(set(lista) & set(mapa["no_mecanicos"])), [])
+        for f in ("operacion/Dockerfile", "operacion/procedimiento.sh", "operacion/ddd-local.sh", "tests/test_t297_deslinde_1_1.py"):
+            self.assertNotIn(f, lista)
+
+    def test_control_negativo_de_la_excepcion(self):
+        """Un eximido con un cambio no mecánico, o cambiado después, hace fallar; lo mecánico pasa."""
+        import hashlib
+        import tempfile
+        mapa = mudanza.cargar_mapa()
+        orig = {"visor": "web/visor"}
+        viejo = "python visor/" + "v4/x.py\n"
+        mecanico = mudanza.reproduce(viejo, "a.sh", "a.sh", mapa, orig)
+        self.assertEqual(mecanico, "python " + "web/visor" + "/v4/x.py\n")
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            (raiz / "a.sh").write_text(mecanico, encoding="utf-8")
+            base = raiz / "base.json"
+            lista = raiz / "lista.txt"
+            lista.write_text("a.sh\n", encoding="utf-8")
+            sha = hashlib.sha256(mecanico.encode()).hexdigest()
+            base.write_text(json.dumps({"commit_base": "0" * 40, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
+            (raiz / "a.sh").write_text(mecanico + "echo cambiado despues\n", encoding="utf-8")  # cambiado después de la mudanza
+            self.assertTrue(any("cambiado después" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+            (raiz / "a.sh").unlink()
+            self.assertTrue(any("no existe" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+            (raiz / "b.sh").write_text("nuevo\n", encoding="utf-8")  # fichero añadido a la lista sin registrar su base
+            lista.write_text("a.sh\nb.sh\n", encoding="utf-8")
+            self.assertTrue(any("no coinciden" in f for f in mudanza.comprobar_lista(raiz, lista, base, mapa)))
+
+    def test_control_negativo_recalculando_contra_el_commit_base(self):
+        """Rama «con .git y commit base»: un eximido cuyo cambio NO es solo de rutas falla aunque su sha256 esté registrado."""
+        import hashlib
+        import shutil
+        import subprocess
+        import tempfile
+        if not shutil.which("git"):
+            self.skipTest("sin git")  # skip declarado: sin el binario no se puede montar el repositorio de prueba
+        mapa = mudanza.cargar_mapa()
+        with tempfile.TemporaryDirectory() as d:
+            raiz = Path(d)
+            git = lambda *a: subprocess.check_output(["git", "-c", "user.email=t@t.invalid", "-c", "user.name=t", *a], cwd=raiz, text=True).strip()
+            git("init", "-q")
+            (raiz / "a.sh").write_text("python visor/" + "v4/x.py\n", encoding="utf-8")
+            git("add", "a.sh")
+            git("commit", "-qm", "base")
+            commit = git("rev-parse", "HEAD")
+            lista = raiz / "lista.txt"
+            base = raiz / "base.json"
+            lista.write_text("a.sh\n", encoding="utf-8")
+
+            def registrar():
+                sha = hashlib.sha256((raiz / "a.sh").read_bytes()).hexdigest()
+                base.write_text(json.dumps({"commit_base": commit, "ficheros": {"a.sh": {"origen": "a.sh", "sha256": sha}}}), encoding="utf-8")
+
+            (raiz / "a.sh").write_text("python " + "web/visor" + "/v4/x.py\n", encoding="utf-8")  # solo rutas
+            registrar()
+            self.assertEqual(mudanza.comprobar_lista(raiz, lista, base, mapa), [])
+            (raiz / "a.sh").write_text("python web/visor" + "/v4/x.py\necho no mecanico\n", encoding="utf-8")  # cambio real, sha registrado
+            registrar()
+            fallos = mudanza.comprobar_lista(raiz, lista, base, mapa)
+            self.assertTrue(any("no es solo reescritura" in f for f in fallos), fallos)
+
+    def test_el_filtro_de_productos_publicos_ve_visor_v2(self):
+        import re
+        p90 = (RAIZ / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
+        regex = re.search(r"productos='([^']+)'", p90).group(1)
+        for ruta in ("visor/v2/index.html", "web/visor" + "/v4/app.js", "datos/resultados/finales/x.json"):
+            self.assertRegex(ruta, regex)
 
     def test_se_quedan_documentados(self):
         mapa = mudanza.cargar_mapa()

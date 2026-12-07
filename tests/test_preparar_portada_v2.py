@@ -1,10 +1,11 @@
 """Regresiones de la portada V2 y las rutas relativas de V1.
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
-FECHA: 2026-11-12
+VERSIÓN: 1.0.2
+CAMBIOS 1.0.2 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
+FECHA: 2026-12-07
 CAMBIOS: aceptar la promoción encadenada V3 sin eliminar los contratos de V2 ni de V1.
 MOTIVO: V3 tiene nuevo destino público; V2 se conserva en /v2/.
-ANTERIOR: legacy/tests/test_preparar_portada_v2_v1.0.0_20261112.py
+ANTERIOR: legacy/tests/test_preparar_portada_v2_v1.0.1_20261112.py
 """
 import tempfile
 import unittest

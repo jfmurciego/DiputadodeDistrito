@@ -61,7 +61,8 @@ def _coincide(rel: str, patrones: list[str]) -> bool:
 
 
 def movimientos(mapa: dict, ficheros: list[str]) -> list[tuple[str, str]]:
-    """Pares (origen, destino) de ficheros versionados, expandiendo carpetas y globs de raíz."""
+    """Pares (origen, destino) de ficheros versionados, expandiendo carpetas y globs de raíz (menos `no_mover`)."""
+    ficheros = [f for f in ficheros if not _coincide(f, mapa.get("no_mover", []))]
     pares = []
     for e in mapa["mover"]:
         o, d = e["origen"], e["destino"]
@@ -100,7 +101,7 @@ def _es_fichero_raiz(n: str, orig: dict) -> bool:
     return "." in n or n[:1].isupper()  # ddd-local.sh, requirements*.lock, Dockerfile…
 
 
-_RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
+_RE_URL_SITIO = re.compile(r"""(?:href|src|action|poster|srcset|content|rel|data-[\w-]+)\s*=\s*["']?$|url\(\s*["']?$|fetch\(\s*["'`]$|\.(?:href|src)\s*=\s*["'`]$|https?://\S*$""")
 
 
 def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:
@@ -115,8 +116,8 @@ def _predecesor_ok(texto: str, ini: int, raices: list[str]) -> bool:
     return previo in raices  # una barra inicial (`"/visor/..."`) es URL absoluta del sitio, no ruta del repositorio
 
 
-_RE_LITERAL_BARRA = re.compile(r"""(?<![\"'])(?<![\"']\s)(/\s*)(["'])(?P<n>{alt})\2""")
-_RE_LITERAL_PATH = re.compile(r"""\b(?P<f>Path|PurePath|joinpath|join|glob|rglob|exists|is_dir|is_file|mkdir|read_text)\(\s*(?:[^()\n]*?,\s*)?(["'])(?P<n>{alt})\2""")
+_RE_LITERAL_BARRA = re.compile(r"""(?<![\"'])(?<![\"']\s)(/\s*)(["'])(?P<n>{alt})\2(?!\s*[/,]\s*["']v2["'])""")
+_RE_LITERAL_PATH = re.compile(r"""\b(?P<f>Path|PurePath|joinpath|join|glob|rglob|exists|is_dir|is_file|mkdir|read_text)\(\s*(?:[^()\n]*?,\s*)?(["'])(?P<n>{alt})\2(?!\s*[/,]\s*["']v2["'])""")
 _RE_YAML_RUTA = re.compile(r"""(?m)^(?P<p>\s*(?:-\s+)?(?:working-directory|directory|context|file|path|cwd)\s*:\s*["']?)(?P<n>{alt})(?P<s>["']?\s*(?:#.*)?)$""")
 
 
@@ -141,6 +142,9 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             return m.group(0)  # nombre suelto de carpeta: prosa o identificador; solo los literales de código
         if not _predecesor_ok(texto, m.start("n"), raices):
             return m.group(0)
+        if con_barra and any(texto.startswith(q, m.start("n")) and not re.match(r"\w", texto[m.start("n") + len(q): m.start("n") + len(q) + 1] or " ")
+                             for q in mapa.get("no_mover_prefijos", [])):
+            return m.group(0)  # p. ej. `visor/v2`: se queda en la raíz hasta la fase 2
         ini_l = texto.rfind("\n", 0, m.start("n")) + 1
         fin_l = texto.find("\n", m.end("n"))
         if "mudanza:sitio" in texto[ini_l: fin_l if fin_l >= 0 else len(texto)]:
@@ -169,6 +173,11 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
 
         res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", alt), lit_barra, res)
         res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", alt), lit_path, res)
+    if rel.startswith(".github/workflows/") or rel.startswith("tests/fixtures/"):
+        # `visor/v2/` se queda en la raíz y se publica: el filtro de productos públicos debe seguir viéndolo
+        res, k = re.subn(r"(productos='\^\(web/visor/\|)(?!visor/v2/)", r"\1visor/v2/|", res)
+        if k:
+            cuenta["filtro productos (+visor/v2/)"] += k
     if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")) and "Dockerfile" in orig:
         res, k = re.subn(r"(?m)^(\s*)context: \.\n(?!\s*file:)", lambda m: f"{m.group(1)}context: .\n{m.group(1)}file: {orig['Dockerfile']}\n", res)
         res, k2 = re.subn(r"docker build (?!-f)(--pull )?", lambda m: f"docker build -f {orig['Dockerfile']} " + (m.group(1) or ""), res)
@@ -326,6 +335,87 @@ def overlay_raiz_congelada(base: str = "origin/main") -> int:
     return n
 
 
+LISTA = Path(__file__).with_name("mudanza_ficheros_reescritos.txt")
+BASE = Path(__file__).with_name("mudanza_base.json")
+
+
+def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: dict[str, str]) -> str:
+    """Lo que la mudanza escribe en `ruta_nueva` a partir del contenido de `ruta_vieja` (reescritura de rutas y nada más)."""
+    if "/raiz_congelada" not in ruta_nueva and ruta_nueva.startswith("tests/fixtures/") and ruta_nueva.endswith((".yml", ".yaml")):
+        return reescribir(viejo, ".github/workflows/" + Path(ruta_nueva).name, mapa, orig)[0]  # `refijar`
+    texto = viejo if _exento(ruta_vieja, mapa) else reescribir(viejo, ruta_nueva, mapa, orig)[0]
+    if ruta_vieja != ruta_nueva and ruta_nueva.endswith(".py"):
+        extra = profundidad_extra(ruta_vieja, ruta_nueva)
+        texto = re.sub(r"\.parents\[(\d+)\]", lambda m: f".parents[{int(m.group(1)) + extra}]", texto)
+    return texto
+
+
+def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, mapa: dict | None = None) -> list[str]:
+    """Fallos de la excepción de gobernanza R015: un fichero eximido debe ser EXACTAMENTE lo que la mudanza reproduce desde su versión base.
+    Sin `.git` o sin el commit base solo se comprueba el sha256 registrado (cambiado o añadido después = fallo)."""
+    import hashlib
+    mapa = mapa or cargar_mapa()
+    datos = json.loads(base.read_text(encoding="utf-8"))
+    nombres = lista.read_text(encoding="utf-8").split()
+    fallos = []
+    if sorted(nombres) != sorted(datos["ficheros"]):
+        fallos.append("la lista y mudanza_base.json no coinciden")
+    orig = origenes(mapa, list(datos["ficheros"]) + [e["origen"] for e in datos["ficheros"].values()])
+    con_git = (raiz / ".git").exists() and subprocess.call(["git", "cat-file", "-e", datos["commit_base"] + "^{commit}"], cwd=raiz,
+                                                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
+    for ruta, info in sorted(datos["ficheros"].items()):
+        f = raiz / ruta
+        if not f.is_file():
+            if ruta.startswith("legacy/") and not (raiz / ".git").exists():
+                continue  # la imagen de CI no lleva `legacy/` (.dockerignore): se comprueba con el checkout completo
+            fallos.append(f"{ruta}: no existe")
+            continue
+        if hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
+            fallos.append(f"{ruta}: cambiado después de la mudanza (no es mecánico)")
+            continue
+        if con_git:
+            viejo = subprocess.check_output(["git", "show", f"{datos['commit_base']}:{info['origen']}"], cwd=raiz).decode("utf-8")
+            if reproduce(viejo, info["origen"], ruta, mapa, orig) != f.read_text(encoding="utf-8"):
+                fallos.append(f"{ruta}: no es solo reescritura de rutas respecto a {datos['commit_base'][:8]}")
+    return fallos
+
+
+def cmd_base(args) -> int:
+    """Fija la lista R015: los ficheros cuyo contenido es exactamente lo que la mudanza reproduce desde `--ref` (por defecto origin/main)."""
+    import hashlib
+    ref = args.ref
+    commit = subprocess.check_output(["git", "rev-parse", ref], cwd=RAIZ, text=True).strip()
+    mapa = cargar_mapa()
+    orig = origenes(mapa, ficheros_versionados())
+    ficheros: dict[str, dict] = {}
+    no_mec = set()
+    for linea in _git("diff", "--name-status", "-M", commit, "HEAD").split("\n"):
+        c = linea.split("\t")
+        if len(c) < 2 or c[0] in ("A", "D") or c[0] == "R100":
+            continue
+        viejo, nuevo = (c[1], c[1]) if c[0] == "M" else (c[1], c[2])
+        if nuevo.startswith(("herramientas/mudanza", "tests/test_mudanza", "docs/registro/")):
+            continue
+        if _coincide(nuevo, mapa.get("generados", [])):
+            continue  # salida regenerada por jobs/robots: no se fija por sha256 ni entra en la lista
+        try:
+            texto = subprocess.check_output(["git", "show", f"{commit}:{viejo}"], cwd=RAIZ).decode("utf-8")
+            actual = (RAIZ / nuevo).read_text(encoding="utf-8")
+        except (subprocess.CalledProcessError, UnicodeDecodeError, OSError):
+            no_mec.add(nuevo)
+            continue
+        if reproduce(texto, viejo, nuevo, mapa, orig) == actual:
+            ficheros[nuevo] = {"origen": viejo, "sha256": hashlib.sha256((RAIZ / nuevo).read_bytes()).hexdigest()}
+        else:
+            no_mec.add(nuevo)
+    BASE.write_text(json.dumps({"commit_base": commit, "ficheros": dict(sorted(ficheros.items()))}, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    LISTA.write_text("\n".join(sorted(ficheros)) + "\n", encoding="utf-8")
+    mapa["no_mecanicos"] = sorted(no_mec)
+    MAPA.write_text(json.dumps(mapa, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"lista R015: {len(ficheros)} mecánicos, {len(no_mec)} no mecánicos (base {commit[:8]})")
+    return 0
+
+
 def cmd_refijar(_args) -> int:
     print(f"fixtures de workflows refijados: {refijar_fixtures(cargar_mapa())}")
     if (RAIZ / ".git").exists():
@@ -361,7 +451,8 @@ def rutas_viejas(mapa: dict | None = None) -> list[str]:
     mapa = mapa or cargar_mapa()
     ficheros = ficheros_versionados()
     orig = origenes(mapa, ficheros)
-    pendientes = [o for o in orig if (RAIZ / o).exists()]
+    quedan = [f for f in ficheros if not _coincide(f, mapa.get("no_mover", []))]
+    pendientes = [o for o in orig if any(f == o or f.startswith(o + "/") for f in quedan)]
     res = [f"existe todavía {o}" for o in pendientes]
     for f in ficheros:
         if _exento(f, mapa) or _sitio(f, mapa):
@@ -376,7 +467,7 @@ def rutas_viejas(mapa: dict | None = None) -> list[str]:
 
 
 def cmd_verificar(_args) -> int:
-    malas = rutas_viejas()
+    malas = rutas_viejas() + comprobar_lista()
     for m in malas:
         print(m)
     return 1 if malas else 0
@@ -390,6 +481,9 @@ def main() -> int:
     s.set_defaults(f=cmd_seco)
     sp.add_parser("aplicar").set_defaults(f=cmd_aplicar)
     sp.add_parser("reescribir").set_defaults(f=cmd_reescribir)
+    b = sp.add_parser("base")
+    b.add_argument("--ref", default="origin/main")
+    b.set_defaults(f=cmd_base)
     sp.add_parser("refijar").set_defaults(f=cmd_refijar)
     sp.add_parser("verificar").set_defaults(f=cmd_verificar)
     ap.add_argument("--mapa", type=Path, help="mapa alternativo (ajuste sobre un árbol ya mudado)")

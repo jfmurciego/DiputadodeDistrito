@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-369 (D-131/D-132, paso 3): P80 Verificación del motor sustituye a `bateria-motor.yml` sin cambiar comandos, permisos, concurrencia ni artefactos.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t369_p80_equivalencia_v1.0.0_20261116.py (fichero nuevo)
+CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 La equivalencia se calcula contra una COPIA CONGELADA (`tests/fixtures/t369_workflows/`, con sha256; en CI no hay `legacy/`). Si falta o cambia su huella
 el test FALLA (no se salta). Los controles negativos comprueban que un permiso, una concurrencia, un paso, un artefacto o un `if` cambiados se detectan.
 """
