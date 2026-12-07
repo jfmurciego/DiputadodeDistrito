@@ -1,5 +1,5 @@
 {
- "commit_base": "898a715a55cb7ff60b96f2bc3d1cdd62500fc986",
+ "commit_base": "eadc436053807ee0ea460886bb961b2e79b2a0e6",
  "huellas": {
   "configuracion/m04_engine.json": "3bcf39dc6602aa131d964ada9489e52d9c9a055547260aa611e8577a7cb80384",
   "configuracion/notacion_territorial.csv": "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee",
@@ -200,8 +200,11 @@
   "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/51.json.gz": "16fb951cf5bb3553e2ce38bfda95212006cd4e4daabfcd46e983beb880495120",
   "docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/unidades/52.json.gz": "00940668086499d50c1ddc716cf9571bdb5dcb1dc0630e65f352bf6ce9e72178",
   "docs/ESTUDIOS/T64_comarcas_partidos/comarcas_agrarias.csv": "2f4123267a6390670efe9b60b4b6d5c3509a7ef15a122e983693cf294a6317e3",
+  "herramientas/construir_unidades_internas_m04.py": "f4d93367ca5020d6fd0376669b08148f4ed9fcbda11674233a587f996c0062e1",
   "herramientas/huella_checkpoint_m05.py": "5b96da5b262fce147e3caa87073952841728821c754a727c2fa4b5b04b97f609",
   "herramientas/huella_checkpoint_motor.py": "d82cb4f781687b05bee023a6cee209deb7e114a6930c447c688e03e294341ff0",
+  "herramientas/preparar_particiones_fisicas_m04.py": "67b5416e511004b431b3d00ef71e347ece43dea4e587441f84d5f1fffda21941",
+  "herramientas/preparar_unidades_internas.py": "6d275e4ba1ba6d10714e537e1010f6066677500b90371760b1d48bc975a69266",
   "herramientas/verificar_evidencia_n08_readonly.py": "67c0a8c262c75a0a3d58b4a5457a642dcb9b9d7a4912d99e2dd706cb640de88d",
   "modulos/01_preparar_base_territorial.py": "cd6474ec7150bc6980928ee5d790c2cd420eef6555c6a6fde61c78eb27b33308",
   "modulos/02_construir_adyacencias.py": "c92862ed71708b9320635da019b3a238f4d0ab3ca85f1c1bf0a1bbdded597257",
@@ -250,7 +253,7 @@
  "ficheros": {
   ".claude/agents/revisor.md": {
    "origen": ".claude/agents/revisor.md",
-   "sha256": "acd56beb40c4c9fa7a5dcea3de285a2dd90b9ededc0b7f6b388716659934d135"
+   "sha256": "300e972fd3dcc768db681d7753ac36646f56887fbaa8500ea2ff1ca6759e0742"
   },
   ".claude/rules/cadena-campana.md": {
    "origen": ".claude/rules/cadena-campana.md",
@@ -258,7 +261,7 @@
   },
   ".claude/rules/contratos.md": {
    "origen": ".claude/rules/contratos.md",
-   "sha256": "cd225c922d8858e079644648765a0c7f2a252aeec827c5924e371e698a557159"
+   "sha256": "98b5f7a828275018c947e7c393b61b54436af85b5f7f617590a1292293fd8125"
   },
   ".claude/rules/diagnostico-local.md": {
    "origen": ".claude/rules/diagnostico-local.md",
@@ -271,10 +274,6 @@
   ".claude/rules/fuentes-oficiales.md": {
    "origen": ".claude/rules/fuentes-oficiales.md",
    "sha256": "a1bee5895cd77e5166e6f41ab9123dea89a36c14e4b46cf6df0235fb7ed75d93"
-  },
-  ".claude/rules/gobernanza.md": {
-   "origen": ".claude/rules/gobernanza.md",
-   "sha256": "21f238a7d8054fb37a423ae25fa4c2711fc0177cda7497d902d59ae533060fd5"
   },
   ".claude/rules/huellas.md": {
    "origen": ".claude/rules/huellas.md",
@@ -290,7 +289,7 @@
   },
   ".claude/skills/coordinador/SKILL.md": {
    "origen": ".claude/skills/coordinador/SKILL.md",
-   "sha256": "ef2459152b46428bc6f6f08bfde8c65431bc10aaa0bfe3df73e5c0bbccb8744f"
+   "sha256": "f85a2b046517601d04d265de9c29922beeba1d60e248690c0b02d4f0021718b5"
   },
   ".claude/skills/diagnosticar-run/SKILL.md": {
    "origen": ".claude/skills/diagnosticar-run/SKILL.md",
@@ -298,7 +297,7 @@
   },
   ".claude/skills/implementador/SKILL.md": {
    "origen": ".claude/skills/implementador/SKILL.md",
-   "sha256": "d821a772d375fee0fc672eedb391829f9f94ce4cd928888cfa5e429c5c2a59e6"
+   "sha256": "176e9449ac413be81751970efa9ab8f6852ae340686ea1a55e8b4c9731d2a14d"
   },
   ".claude/skills/lanzar-campana/SKILL.md": {
    "origen": ".claude/skills/lanzar-campana/SKILL.md",
@@ -306,23 +305,23 @@
   },
   ".claude/skills/operador/SKILL.md": {
    "origen": ".claude/skills/operador/SKILL.md",
-   "sha256": "726c7e2d996b691e34032dd865f1c37eeb711c2db51405e6956d14aefd4bb06f"
+   "sha256": "507c2ca59e247eec6ffeeb012a43b67c2a16b73d90c731c477fb777d313254b4"
   },
   ".claude/skills/planificador/SKILL.md": {
    "origen": ".claude/skills/planificador/SKILL.md",
-   "sha256": "2f708e39d95610c6b903713fa315f0a7c67bdff6c550f4354cca9fc8b9b190a3"
+   "sha256": "d52c6d50affda747221ea8ecc806ee5b87a43432a775714643d1303dd9b6e0b2"
   },
   ".claude/skills/presupuesto/SKILL.md": {
    "origen": ".claude/skills/presupuesto/SKILL.md",
-   "sha256": "16f2dfd8f8c87d3793a5d00c2ccf8c489c38eed723aaf219930612ac81f728e3"
+   "sha256": "28264fc19d9a7021692ad0d152307b6cbc69923e91dd7b15f165037a0ede36b7"
   },
   ".claude/skills/publicar-visor/SKILL.md": {
    "origen": ".claude/skills/publicar-visor/SKILL.md",
-   "sha256": "c0214bc2d5d867a3d1112c1b2b92e16db4f59f3427f9f5c47ca37e238431e636"
+   "sha256": "ee3bdbd9f3bece54a608839b89a88d12113e36226ef9763ca7d9c9f040fa3135"
   },
   ".claude/skills/revisar-pr/SKILL.md": {
    "origen": ".claude/skills/revisar-pr/SKILL.md",
-   "sha256": "d333d5988e363b529161ff0ec288ac16dff5b99ec0db38af17e975c2c87911ea"
+   "sha256": "643304c4f0bf6596d05ab546282673ce6e02c886d816f5c69f0f45f364401dca"
   },
   ".dockerignore": {
    "origen": ".dockerignore",
@@ -330,19 +329,19 @@
   },
   ".gitattributes": {
    "origen": ".gitattributes",
-   "sha256": "2bb9fcbe4011614f64fa181b0d15244199784d6b1ba0a95ae2569af2abb345ed"
+   "sha256": "a6e49d866829edc535f9df7c9568c6138f592b73f155124c46c5945f39f1e01e"
   },
   ".github/CONTRIBUTING.md": {
    "origen": ".github/CONTRIBUTING.md",
-   "sha256": "8420e7183ac4fd5bbb76444098b1d5167f9923f698df831626e879bce0643a70"
+   "sha256": "e7af1bdb0d096cbee0dda12cca97b593eb0afa40f1cd4a5196caefc6918b29af"
   },
   ".github/workflows/p00-campana.yml": {
    "origen": ".github/workflows/p00-campana.yml",
-   "sha256": "09bf91825c063ab05b58d9f74480b8d041c4237d1a52e2d04ffcca02eba5773f"
+   "sha256": "d58ebbde542fdc9fd236bcd8567762d26f6f3a4cbbd0fc616d780d9e13cf53e5"
   },
   ".github/workflows/p50-publicacion-academica.yml": {
    "origen": ".github/workflows/p50-publicacion-academica.yml",
-   "sha256": "6078b051859671f8db1ddc41fcf903688bbb1fa8d6d49e87f1d4968be9f73e82"
+   "sha256": "69a52f08011f3e4922872f69df430be4cb1fb995729f3fe4b60db16324a4c5e6"
   },
   ".gitignore": {
    "origen": ".gitignore",
@@ -350,7 +349,7 @@
   },
   "CLAUDE.md": {
    "origen": "CLAUDE.md",
-   "sha256": "b3894df78854b97e0ae094c43b806bd1629aca93383f79469c5f8fdc3f83192e"
+   "sha256": "fd1256444cc57a2c1beb11ea8d96ddb9285510d1c77a139ec11970b1e4b23645"
   },
   "README.md": {
    "origen": "README.md",
@@ -358,455 +357,203 @@
   },
   "archivo/LEEME_KIT.md": {
    "origen": "archivo/LEEME_KIT.md",
-   "sha256": "2a4a793cb77a328bbc200d42cecdb438bd97a22f779e92d6ba998cb64c7884fb"
+   "sha256": "2af52ca9302e73a72e6e7b1904ac3c1a7764a0b50c25402159d51fd9c28c82c9"
   },
-  "docs/ARQUITECTURA/ACEPTACION_MOTOR2.md": {
-   "origen": "docs/ARQUITECTURA/ACEPTACION_MOTOR2.md",
-   "sha256": "1418302861683110e24ea5c9561fc0092b71ef27476fcdc81040607b6e7d96f2"
+  "documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md": {
+   "origen": "documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md",
+   "sha256": "e79213b4c1d47d6df365b0834489db0227888226fd2e980909287af3d3a19d0f"
   },
-  "docs/ARQUITECTURA/ADR-001-enfoque.md": {
-   "origen": "docs/ARQUITECTURA/ADR-001-enfoque.md",
-   "sha256": "6bb025609f426ba3ff682d0d06a7ded39686ece163432bd92732428dd5ccfb43"
+  "documentacion/ARQUITECTURA/ADR-001-enfoque.md": {
+   "origen": "documentacion/ARQUITECTURA/ADR-001-enfoque.md",
+   "sha256": "642c54d674a64daa05c02d8b9759e1fe13e175fdac383405ca117d45914dd502"
   },
-  "docs/ARQUITECTURA/CORTE_5_0_0.md": {
-   "origen": "docs/ARQUITECTURA/CORTE_5_0_0.md",
-   "sha256": "c8dacce54c358403fa3464ac13982f1dc78311e1f2d5dec1b3c3113970459496"
+  "documentacion/ARQUITECTURA/CORTE_5_0_0.md": {
+   "origen": "documentacion/ARQUITECTURA/CORTE_5_0_0.md",
+   "sha256": "f0d1e5b01883822558587cd768cf3274fb151060c811575942d7126f088d811f"
   },
-  "docs/ARQUITECTURA/DESLINDE_1_0.md": {
-   "origen": "docs/ARQUITECTURA/DESLINDE_1_0.md",
-   "sha256": "e8a9764468e237a6fd9668a7dc77218dc492ce357fe569404d750e9274f87cd0"
+  "documentacion/ARQUITECTURA/DESLINDE_1_0.md": {
+   "origen": "documentacion/ARQUITECTURA/DESLINDE_1_0.md",
+   "sha256": "292d83595287c2bf5c62aa4bd6aa8f93ff26423dfef765eaa31139009b6f4684"
   },
-  "docs/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md": {
-   "origen": "docs/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md",
-   "sha256": "42dac0ab9d53db73dee49106deaa7a303a05fb388800a48ce23922fb1804ba4e"
+  "documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md": {
+   "origen": "documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md",
+   "sha256": "7d0a4b97e24814841eb503d8eb8e4322f00e3e3cdf075fe055ec2562085f80c5"
   },
-  "docs/ARQUITECTURA/FICHAS_AGENTES.md": {
-   "origen": "docs/ARQUITECTURA/FICHAS_AGENTES.md",
-   "sha256": "abfc65768f83218cd71b110c0c75ad0680079a3e1c9e638a49bdd4fe411de75d"
+  "documentacion/ARQUITECTURA/FICHAS_AGENTES.md": {
+   "origen": "documentacion/ARQUITECTURA/FICHAS_AGENTES.md",
+   "sha256": "90753e33b9273bd9b55071c1c7e80db56aecc82f9c74335685d2ba2b1fbe12e5"
   },
-  "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md": {
-   "origen": "docs/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md",
-   "sha256": "8b68e7781681487f8c263e0e253a4b37cdf0a10c3b239585392d374bb715277c"
+  "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md": {
+   "origen": "documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md",
+   "sha256": "667a336a1dc747736c79399c8a399ad919ce68e9083c0da2a67d8f2300d3f273"
   },
-  "docs/ARQUITECTURA/MADUREZ.md": {
-   "origen": "docs/ARQUITECTURA/MADUREZ.md",
-   "sha256": "a762b7c37bfec777b63527d9ad783fe8869003379dbaf45910cbf0aa8a2bd74b"
+  "documentacion/ARQUITECTURA/MADUREZ.md": {
+   "origen": "documentacion/ARQUITECTURA/MADUREZ.md",
+   "sha256": "6cbdcad4702d92cd11714b3eafc3ef4ce55cea2fcfdcd0e8ec5fa109e4e50f0b"
   },
-  "docs/ARQUITECTURA/NORMALIZACION_GEOMETRICA.md": {
-   "origen": "docs/ARQUITECTURA/NORMALIZACION_GEOMETRICA.md",
+  "documentacion/ARQUITECTURA/NORMALIZACION_GEOMETRICA.md": {
+   "origen": "documentacion/ARQUITECTURA/NORMALIZACION_GEOMETRICA.md",
    "sha256": "7de97f50b6420d84b2ccb0ddc8e4539de138766f3c18702bd0ea7ada56ad13df"
   },
-  "docs/ARQUITECTURA/NUCLEO_REGLAS.md": {
-   "origen": "docs/ARQUITECTURA/NUCLEO_REGLAS.md",
-   "sha256": "b42a7c690e5ed3e34bd718229900af2bada97b11c9388c54a8f8388a5fe23a43"
+  "documentacion/ARQUITECTURA/NUCLEO_REGLAS.md": {
+   "origen": "documentacion/ARQUITECTURA/NUCLEO_REGLAS.md",
+   "sha256": "fce39383611f0a98c0bd8cf85dfd6721b11cb6fd4635bed5ddcdce0e945d7a58"
   },
-  "docs/ARQUITECTURA/corte_5_0_0/INDEX.json": {
-   "origen": "docs/ARQUITECTURA/corte_5_0_0/INDEX.json",
+  "documentacion/ARQUITECTURA/corte_5_0_0/INDEX.json": {
+   "origen": "documentacion/ARQUITECTURA/corte_5_0_0/INDEX.json",
    "sha256": "ec99aefb83ff2bb42a9a82eae13b50d1578b3658a7ddec5a8b950dcd50f35abe"
   },
-  "docs/ARQUITECTURA/corte_5_0_0/MANIFEST.md": {
-   "origen": "docs/ARQUITECTURA/corte_5_0_0/MANIFEST.md",
-   "sha256": "32d359e35e1906799e8e2c708749b1db210e9eee1878332856f7a563cf93c056"
+  "documentacion/ARQUITECTURA/corte_5_0_0/MANIFEST.md": {
+   "origen": "documentacion/ARQUITECTURA/corte_5_0_0/MANIFEST.md",
+   "sha256": "69f0f626cb8a72cc27bf2e23de878f6257c72e77fddfd24ecd77f7fb1b2bb616"
   },
-  "docs/ARQUITECTURA/corte_5_0_0/catalogo_procedencia.json": {
-   "origen": "docs/ARQUITECTURA/corte_5_0_0/catalogo_procedencia.json",
+  "documentacion/ARQUITECTURA/corte_5_0_0/catalogo_procedencia.json": {
+   "origen": "documentacion/ARQUITECTURA/corte_5_0_0/catalogo_procedencia.json",
    "sha256": "237f2e842d28a5cb83c428b2356d90b9db30f5c94efc7f31df7040f0bfbe32f6"
   },
-  "docs/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md": {
-   "origen": "docs/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md",
-   "sha256": "46abece51a3b429fc463d01292a7cf92f84bc24e694a42ac9287314e895c2562"
+  "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md": {
+   "origen": "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md",
+   "sha256": "d0e250cc8b46be95961ac146913b77bb022005c01f1a0b789723d1b002c4ac0b"
   },
-  "docs/ARQUITECTURA/visor_v2/LEEME.md": {
-   "origen": "docs/ARQUITECTURA/visor_v2/LEEME.md",
+  "documentacion/ARQUITECTURA/visor_v2/LEEME.md": {
+   "origen": "documentacion/ARQUITECTURA/visor_v2/LEEME.md",
    "sha256": "d3d436d6cab85025e582512944860a19aca0eeb01463a7af466a8cba0e629988"
   },
-  "docs/ARQUITECTURA_MULTI_TERRITORIO.md": {
-   "origen": "docs/ARQUITECTURA_MULTI_TERRITORIO.md",
-   "sha256": "c93d8234b4aadd14a14ed8585389c374640a41098ef98e9736b8443f16f59609"
+  "documentacion/ARQUITECTURA_MULTI_TERRITORIO.md": {
+   "origen": "documentacion/ARQUITECTURA_MULTI_TERRITORIO.md",
+   "sha256": "a0bdb265ae90d2b856db73744791da8077c9e7ee7e24f72cf517c199f2e083c5"
   },
-  "docs/ARTICULO_JOSS/paper.md": {
-   "origen": "docs/ARTICULO_JOSS/paper.md",
-   "sha256": "4e3ea703ec9874f78ccaa341b3da9827cb7ec8bb25c4459d7389f705941f7a33"
+  "documentacion/ARTICULO_JOSS/paper.md": {
+   "origen": "documentacion/ARTICULO_JOSS/paper.md",
+   "sha256": "04663021d59dd1f98ed286ccac797557702bd97f4c1f974c5ea8b60c71c3c0b9"
   },
-  "docs/AUDITORIA_C04_SESGO_REPARTO_K.md": {
-   "origen": "docs/AUDITORIA_C04_SESGO_REPARTO_K.md",
-   "sha256": "1e9d1688cb035befd123ff7ebf0619b20d1781aa754942eaac6746b589ef153f"
+  "documentacion/CONTINUIDAD_CASTILLA_Y_LEON.md": {
+   "origen": "documentacion/CONTINUIDAD_CASTILLA_Y_LEON.md",
+   "sha256": "4e6a5c21f9d31e01133c4b9aab8e8d8dbd4a2a9d51d6f987036ec6a25a6c97ff"
   },
-  "docs/AUDITORIA_C06_VERIFICACION_INDEPENDIENTE.md": {
-   "origen": "docs/AUDITORIA_C06_VERIFICACION_INDEPENDIENTE.md",
-   "sha256": "c3ee4b2f562d9e71108e20cfbff11d88a5d4e7603acfd71fe42af81f2abffa97"
-  },
-  "docs/AUDITORIA_C08_MOTOR_M04.md": {
-   "origen": "docs/AUDITORIA_C08_MOTOR_M04.md",
-   "sha256": "333a3acba3acacf31e2ecceadbb3235961aa8f1d3753484971f1cd6b90145d2a"
-  },
-  "docs/AUDITORIA_C10_CONTRATO_ESQUEMA_M06.md": {
-   "origen": "docs/AUDITORIA_C10_CONTRATO_ESQUEMA_M06.md",
-   "sha256": "f66c21b7b586bed3d4067e9c23676afd5380958e3427b71f46c077ec566e4602"
-  },
-  "docs/AUDITORIA_C12_NOMBRES_DISTRITO.md": {
-   "origen": "docs/AUDITORIA_C12_NOMBRES_DISTRITO.md",
-   "sha256": "39935c5f872a40125d5cd538917f9430c88d85ce94b35a94a13710d9f5222a54"
-  },
-  "docs/AUDITORIA_C13_COMUNIDADES_INTERES.md": {
-   "origen": "docs/AUDITORIA_C13_COMUNIDADES_INTERES.md",
-   "sha256": "529bc7b725b7dd2348b01550305cb40966b0c9d29485ccda3ff9bfb1e6ab8d9e"
-  },
-  "docs/AUDITORIA_R039_CONTRATO_ELECTORAL.md": {
-   "origen": "docs/AUDITORIA_R039_CONTRATO_ELECTORAL.md",
-   "sha256": "b67d8ffff8c019f7e00dc68417385d3fa96dac657474c4503c698092116ac7a4"
-  },
-  "docs/BITACORA.md": {
-   "origen": "docs/BITACORA.md",
-   "sha256": "482cc36b9c6f5095aabc33576e0bd3744259008ece12423c4571e515feaf982b"
-  },
-  "docs/CIERRE_INGENIERIA_PRODUCCION.md": {
-   "origen": "docs/CIERRE_INGENIERIA_PRODUCCION.md",
-   "sha256": "ce7ce4b2998fae41bbf04f1bf02d02486a6608fbe3dcdd3cee48ee55b9920218"
-  },
-  "docs/CONTINUIDAD_AUDITORIA_PLATAFORMA.md": {
-   "origen": "docs/CONTINUIDAD_AUDITORIA_PLATAFORMA.md",
-   "sha256": "04dd84c6489db14dc081b881706c00041a1ed257337eec2b3bd1fd50cfa225d1"
-  },
-  "docs/CONTINUIDAD_CASTILLA_Y_LEON.md": {
-   "origen": "docs/CONTINUIDAD_CASTILLA_Y_LEON.md",
-   "sha256": "bf1f19293beffd7567c7c0027188d09f46fa8047ffc170bde82a3dbec41ffe6c"
-  },
-  "docs/CONTRATO_TERRITORIO.md": {
-   "origen": "docs/CONTRATO_TERRITORIO.md",
+  "documentacion/CONTRATO_TERRITORIO.md": {
+   "origen": "documentacion/CONTRATO_TERRITORIO.md",
    "sha256": "441c49a7470bdcba61db0dcf32408e1ec286c58476a6a4812f521b4e2515186b"
   },
-  "docs/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS.md": {
-   "origen": "docs/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS.md",
+  "documentacion/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS.md": {
+   "origen": "documentacion/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS.md",
    "sha256": "fd31b241d85686d54d24032abc00540b48e5502a46ecc87f16b853581144a7de"
   },
-  "docs/DISENO_T532_DOI_POR_VERSION.md": {
-   "origen": "docs/DISENO_T532_DOI_POR_VERSION.md",
-   "sha256": "ac16f616c53b89019c0ce0b490874c398f8832d778abb0935091346d7bf8fb34"
-  },
-  "docs/DISENO_T581_POBLACION_SECCIONADO_2026.md": {
-   "origen": "docs/DISENO_T581_POBLACION_SECCIONADO_2026.md",
-   "sha256": "42a843ea18006fcda0afe4b8a7f5ad3e559c1e7b4aa277b452c8cf57a8e772f4"
-  },
-  "docs/DISENO_T593_ELECCION_2026_SIN_DATOS.md": {
-   "origen": "docs/DISENO_T593_ELECCION_2026_SIN_DATOS.md",
-   "sha256": "b072c4f962881d6fca59f0b937738cc7fc674bddc7203b901107101b1e1d1f25"
-  },
-  "docs/EJECUCIONES/2026-09-18_CYL_M05_FOCAL_LOCAL.json": {
-   "origen": "docs/EJECUCIONES/2026-09-18_CYL_M05_FOCAL_LOCAL.json",
-   "sha256": "78b8c3730c5e9515a4e50f81d01d050650c2a450659588ee317971929d5961f8"
-  },
-  "docs/EJECUCIONES/GITHUB_RUN_0001_2026-09-11.md": {
-   "origen": "docs/EJECUCIONES/GITHUB_RUN_0001_2026-09-11.md",
-   "sha256": "7e20e94ba11c4e054062142c16e64651aaec5997c48024eb717103158b306584"
-  },
-  "docs/ESTADO.md": {
-   "origen": "docs/ESTADO.md",
+  "documentacion/ESTADO.md": {
+   "origen": "documentacion/ESTADO.md",
    "sha256": "a89890244d83f253703d36f0da36c9cca8b7b853bd96d3ddc79c7b7b68c9fd26"
   },
-  "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv": {
-   "origen": "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv",
-   "sha256": "ddab444b155a0de34f73777adcc9aecedc6e7f57667614f172f9061991073400"
-  },
-  "docs/GUIA_AJUSTES_GITHUB.md": {
-   "origen": "docs/GUIA_AJUSTES_GITHUB.md",
+  "documentacion/GUIA_AJUSTES_GITHUB.md": {
+   "origen": "documentacion/GUIA_AJUSTES_GITHUB.md",
    "sha256": "45427e269b7e77afccb46ededd7e1f60cd04305e8d5b3b3787f4dfb3b2a75d83"
   },
-  "docs/GUIA_FUENTES_R2.md": {
-   "origen": "docs/GUIA_FUENTES_R2.md",
+  "documentacion/GUIA_FUENTES_R2.md": {
+   "origen": "documentacion/GUIA_FUENTES_R2.md",
    "sha256": "13b436944983d04771ec08b5ff208b942a89abc033738765edd79e1dfaea54d6"
   },
-  "docs/GUIA_GESTOR_CAMPANAS.md": {
-   "origen": "docs/GUIA_GESTOR_CAMPANAS.md",
+  "documentacion/GUIA_GESTOR_CAMPANAS.md": {
+   "origen": "documentacion/GUIA_GESTOR_CAMPANAS.md",
    "sha256": "7c365576897bd9f935002756a812c55cfc730bd0b610f98a94773413d883a8bd"
   },
-  "docs/HISTORIAL_WORKFLOWS.md": {
-   "origen": "docs/HISTORIAL_WORKFLOWS.md",
-   "sha256": "da3fdec3a41591799c06dae98ce52b6c8eaf2423c9e90ba0f6320b5f15668a14"
+  "documentacion/INVENTARIO_OPERATIVO.md": {
+   "origen": "documentacion/INVENTARIO_OPERATIVO.md",
+   "sha256": "0199ceadff392ba506d40fbaa06cefdf79ae12f43718055ffe3a98e45cb0f09b"
   },
-  "docs/INVENTARIO_IMPACTO_NOTACION_AUT_NAC.md": {
-   "origen": "docs/INVENTARIO_IMPACTO_NOTACION_AUT_NAC.md",
-   "sha256": "148789cf519bd74ba010326b608d02d288d6237070b4aba6a44c8dc0ae2c8a31"
+  "documentacion/LICENCIA_OPCIONES.md": {
+   "origen": "documentacion/LICENCIA_OPCIONES.md",
+   "sha256": "755ea2dafae86049f598859437b391d865c99446cae259cee7fad98cc3517e71"
   },
-  "docs/INVENTARIO_OPERATIVO.md": {
-   "origen": "docs/INVENTARIO_OPERATIVO.md",
-   "sha256": "5018714655c26faad933d4fb434ed52f80128f0a7621d2074ed2cb7e6e8855e1"
-  },
-  "docs/LICENCIA_OPCIONES.md": {
-   "origen": "docs/LICENCIA_OPCIONES.md",
-   "sha256": "53760a0154a015b3333622a3a9bcaed6cdcf08909297b1a3cce879d86ba8ce64"
-  },
-  "docs/MODULOS/M04_SOLUCION_INICIAL.md": {
-   "origen": "docs/MODULOS/M04_SOLUCION_INICIAL.md",
+  "documentacion/MODULOS/M04_SOLUCION_INICIAL.md": {
+   "origen": "documentacion/MODULOS/M04_SOLUCION_INICIAL.md",
    "sha256": "abf45fe252dbfe71b87145c976f6ebce85f20c4098b45596dd574c7e51880e39"
   },
-  "docs/MODULOS/M05_OPTIMIZACION.md": {
-   "origen": "docs/MODULOS/M05_OPTIMIZACION.md",
+  "documentacion/MODULOS/M05_OPTIMIZACION.md": {
+   "origen": "documentacion/MODULOS/M05_OPTIMIZACION.md",
    "sha256": "5da66663a079e35b36f1b008eb17abd51851647610beb45facc72c797a85b5ea"
   },
-  "docs/MODULOS/M05_REPARACION_POBLACIONAL_GENERICA.md": {
-   "origen": "docs/MODULOS/M05_REPARACION_POBLACIONAL_GENERICA.md",
+  "documentacion/MODULOS/M05_REPARACION_POBLACIONAL_GENERICA.md": {
+   "origen": "documentacion/MODULOS/M05_REPARACION_POBLACIONAL_GENERICA.md",
    "sha256": "86aeba88f7acaea2c06497871160abb8d3d4605632d7fc0db096b04e79e5b5d8"
   },
-  "docs/MODULOS/M06_CONSOLIDACION_TERRITORIAL.md": {
-   "origen": "docs/MODULOS/M06_CONSOLIDACION_TERRITORIAL.md",
+  "documentacion/MODULOS/M06_CONSOLIDACION_TERRITORIAL.md": {
+   "origen": "documentacion/MODULOS/M06_CONSOLIDACION_TERRITORIAL.md",
    "sha256": "d0d81f19879b9a4251dbf3620e2449ac617941b6961a2c37772a67e7d3e1e84c"
   },
-  "docs/MODULOS/M07_AGREGACION_ELECTORAL.md": {
-   "origen": "docs/MODULOS/M07_AGREGACION_ELECTORAL.md",
+  "documentacion/MODULOS/M07_AGREGACION_ELECTORAL.md": {
+   "origen": "documentacion/MODULOS/M07_AGREGACION_ELECTORAL.md",
    "sha256": "8f2c9128c2ea4d5da4dc846309f47b975879557c189293b1ab7abdd150ef28bf"
   },
-  "docs/NOCHE_29-11_HOJA_OPERADOR.md": {
-   "origen": "docs/NOCHE_29-11_HOJA_OPERADOR.md",
-   "sha256": "f3ad8ecf6990d28aae4030d2b93600101544a21da5903c16757c23af7da440ed"
+  "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md": {
+   "origen": "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md",
+   "sha256": "f785c2f00a4a2392cece898b4caab21b7b62557f1924741154e68ff4fd00979a"
   },
-  "docs/NOMBRES_Y_COMUNIDADES_NACIONAL.md": {
-   "origen": "docs/NOMBRES_Y_COMUNIDADES_NACIONAL.md",
-   "sha256": "254c4b6891995989004e8191d0580fc7fa5fd9ac31ba881723bc46489dd33e5f"
-  },
-  "docs/NOTA_T129_CENSO_Y_REPARTO_2026.md": {
-   "origen": "docs/NOTA_T129_CENSO_Y_REPARTO_2026.md",
-   "sha256": "7cef4fa74c8fe5a1f77afed11e33edcc41bd7d3d176f78a6e0ef80af321308e8"
-  },
-  "docs/OLEADA_C_C1_FUNDACIONES.md": {
-   "origen": "docs/OLEADA_C_C1_FUNDACIONES.md",
-   "sha256": "ac517763d162401e229692b77b9ff34954ff9a510cdc179355f291ddcc3a3995"
-  },
-  "docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md": {
-   "origen": "docs/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md",
-   "sha256": "837f81d2ff5660fea2d200b853bb4104baecae65a0c5cf43df5db0a5807c9d81"
-  },
-  "docs/ORQUESTACION/G10_CHECKPOINTS_Y_REENGANCHE_V1.md": {
-   "origen": "docs/ORQUESTACION/G10_CHECKPOINTS_Y_REENGANCHE_V1.md",
+  "documentacion/ORQUESTACION/G10_CHECKPOINTS_Y_REENGANCHE_V1.md": {
+   "origen": "documentacion/ORQUESTACION/G10_CHECKPOINTS_Y_REENGANCHE_V1.md",
    "sha256": "5fa953a0434176b0120b9f862b54fd788c24b96a8f90674686e9770ac89c9a81"
   },
-  "docs/ORQUESTACION/G10_SEMANTICA_Y_REENGANCHE_V2.md": {
-   "origen": "docs/ORQUESTACION/G10_SEMANTICA_Y_REENGANCHE_V2.md",
+  "documentacion/ORQUESTACION/G10_SEMANTICA_Y_REENGANCHE_V2.md": {
+   "origen": "documentacion/ORQUESTACION/G10_SEMANTICA_Y_REENGANCHE_V2.md",
    "sha256": "75bbc6fac53c11fafb7326467e0ba68eb3ef6e62166941e62130da1fba89db26"
   },
-  "docs/PLAN.md": {
-   "origen": "docs/PLAN.md",
-   "sha256": "31ae399bad5c14736c98b35adb25b32a520fe5c48cbca49abf9033799ae7d631"
+  "documentacion/PLAN.md": {
+   "origen": "documentacion/PLAN.md",
+   "sha256": "339eab122cf2e8b7dfd2d4e1eb081028008dc148891625f265423dbff77a98ad"
   },
-  "docs/PLAN_TRIAGE_2026-11-29.md": {
-   "origen": "docs/PLAN_TRIAGE_2026-11-29.md",
-   "sha256": "234f5153dd0ff312604aa28d39fda063b6ba6a86b39a1e82b7c2f818405cd943"
+  "documentacion/POLITICA_DE_VERSIONES.md": {
+   "origen": "documentacion/POLITICA_DE_VERSIONES.md",
+   "sha256": "af3a9af6a99bf303ad29181a9603e13cc982124cdbf46099a43c26b3fdc97b5b"
   },
-  "docs/PLAN_VERIFICACION_2026-11-30.md": {
-   "origen": "docs/PLAN_VERIFICACION_2026-11-30.md",
-   "sha256": "98ff3c30ac427ef9ed58274fbf1c74e7376b5dd7b70e544267aab77a63c8b04b"
-  },
-  "docs/POLITICA_DE_VERSIONES.md": {
-   "origen": "docs/POLITICA_DE_VERSIONES.md",
-   "sha256": "0759c7903b27cef95522d34282b1fda96ca93599f5ca9eeb7c7ccade4504acdb"
-  },
-  "docs/POLITICA_K_LIMITES_Y_ESQUEMA.md": {
-   "origen": "docs/POLITICA_K_LIMITES_Y_ESQUEMA.md",
+  "documentacion/POLITICA_K_LIMITES_Y_ESQUEMA.md": {
+   "origen": "documentacion/POLITICA_K_LIMITES_Y_ESQUEMA.md",
    "sha256": "f9b6cf69a9bf35aa2f6cf2b8a6ac3d8e26da3f42e2bb4b78ebf0507affad9e29"
   },
-  "docs/POLITICA_TOPOLOGIA_TERRITORIAL.md": {
-   "origen": "docs/POLITICA_TOPOLOGIA_TERRITORIAL.md",
+  "documentacion/POLITICA_TOPOLOGIA_TERRITORIAL.md": {
+   "origen": "documentacion/POLITICA_TOPOLOGIA_TERRITORIAL.md",
    "sha256": "7eacf3a7b72ed85b51c849dc11c0664f7f13273542f19b07d3456bbaa3605551"
   },
-  "docs/PREINSCRIPCION_OSF.md": {
-   "origen": "docs/PREINSCRIPCION_OSF.md",
+  "documentacion/PREINSCRIPCION_OSF.md": {
+   "origen": "documentacion/PREINSCRIPCION_OSF.md",
    "sha256": "8a06ddfe0d2cd9f1cd4fc45b1b736f4812990bba9a58748165986bbc53f13b7d"
   },
-  "docs/PROGRESS_LOG.md": {
-   "origen": "docs/PROGRESS_LOG.md",
-   "sha256": "7c7f16c9bea5c83dbe2d98af471cc390f44ed3502b9d5b7d031613ad69b0e2c9"
+  "documentacion/PUBLICACION_ZENODO.md": {
+   "origen": "documentacion/PUBLICACION_ZENODO.md",
+   "sha256": "fd70ccd08201328e33f638c2324177ec197d35fe42010041568394a49e0ef73f"
   },
-  "docs/PUBLICACION_ZENODO.md": {
-   "origen": "docs/PUBLICACION_ZENODO.md",
-   "sha256": "08a302bb775dc01cbbc25773de9bb87724edb1dc464d25fdaef717e4dabb65b9"
-  },
-  "docs/R015_COMPONENTES_NORMALIZADOS.tsv": {
-   "origen": "docs/R015_COMPONENTES_NORMALIZADOS.tsv",
+  "documentacion/R015_COMPONENTES_NORMALIZADOS.tsv": {
+   "origen": "documentacion/R015_COMPONENTES_NORMALIZADOS.tsv",
    "sha256": "607267872733c22a703b0c773a01fd5f0af868a836dc694dcf1389614ba43bd9"
   },
-  "docs/RONDAS/R005_2026-09-11_auditoria_y_fail_fast.md": {
-   "origen": "docs/RONDAS/R005_2026-09-11_auditoria_y_fail_fast.md",
-   "sha256": "a4b8517d44d0c37c427055d401ef7eede78cb39ff39ff4e7d4239df8a5079ed2"
-  },
-  "docs/RONDAS/R006_2026-09-11_adquisicion_fuentes_oficiales.md": {
-   "origen": "docs/RONDAS/R006_2026-09-11_adquisicion_fuentes_oficiales.md",
-   "sha256": "bbe6d731d8e5510d37cbe8d495363f588a86e3382d64a031efe2428408af4c72"
-  },
-  "docs/RONDAS/R008_2026-09-11_fuentes_congeladas_desarrollo.md": {
-   "origen": "docs/RONDAS/R008_2026-09-11_fuentes_congeladas_desarrollo.md",
-   "sha256": "8e6e2dbe492fecd91516d58d4a176438d698babef028b0cfe4dc180190a3dd67"
-  },
-  "docs/RONDAS/R011_2026-09-11_completud_outputs_modulares.md": {
-   "origen": "docs/RONDAS/R011_2026-09-11_completud_outputs_modulares.md",
-   "sha256": "c9bd9998549f730a0828416310f800f1bdb6c4d8b2dc6a39191111378d4f7b78"
-  },
-  "docs/RONDAS/R014_2026-09-11_escape_minimo_local_m05.md": {
-   "origen": "docs/RONDAS/R014_2026-09-11_escape_minimo_local_m05.md",
-   "sha256": "021891ba4b5b554229c04804940b72b478b6272999d3ecc65d5a9552858ccdc1"
-  },
-  "docs/SALIDAS_CHATGPT/CI_VERDE_REENGANCHE_M01_M06_2026-09-15.md": {
-   "origen": "docs/SALIDAS_CHATGPT/CI_VERDE_REENGANCHE_M01_M06_2026-09-15.md",
-   "sha256": "d047c5582df742023806cc158c87c852614ea644eb96cab6308f366359fe1652"
-  },
-  "docs/SALIDAS_CHATGPT/CONTINUIDAD_M04_TOPOLOGIA_2026-09-15.md": {
-   "origen": "docs/SALIDAS_CHATGPT/CONTINUIDAD_M04_TOPOLOGIA_2026-09-15.md",
-   "sha256": "ec4c13ea6202c3ba79906f7207684932145b16c26a7cb46b07f4a6e3077ce1cd"
-  },
-  "docs/SALIDAS_CHATGPT/DECISION_METODOLOGICA_K_PROVINCIAS_COMARCAS_2026-09-15.md": {
-   "origen": "docs/SALIDAS_CHATGPT/DECISION_METODOLOGICA_K_PROVINCIAS_COMARCAS_2026-09-15.md",
-   "sha256": "49f8d9ec4a1057f962d71e31ae1e0163615b633309acb4ff1d71b881734fab0a"
-  },
-  "docs/SALIDAS_CHATGPT/EVIDENCIAS/C04_SESGO_REPARTO_K.json": {
-   "origen": "docs/SALIDAS_CHATGPT/EVIDENCIAS/C04_SESGO_REPARTO_K.json",
-   "sha256": "c1574c2f62a4213a77b211df221db116563991d7ea8dd003861e4ac8c9fb77ba"
-  },
-  "docs/SALIDAS_CHATGPT/EVIDENCIAS/C10_ESQUEMA_M06.json": {
-   "origen": "docs/SALIDAS_CHATGPT/EVIDENCIAS/C10_ESQUEMA_M06.json",
-   "sha256": "5eb17e58e99303979385c32253d389b6316b393fcdb6159b665e8add44aa1780"
-  },
-  "docs/SALIDAS_CHATGPT/EVIDENCIAS/PAQUETE_A_RECONCILIACION_ARAGON.json": {
-   "origen": "docs/SALIDAS_CHATGPT/EVIDENCIAS/PAQUETE_A_RECONCILIACION_ARAGON.json",
-   "sha256": "c49fca480d240e1e2f9f96222ef971e962d551cd67bd925113ce45a41b55e337"
-  },
-  "docs/SALIDAS_CHATGPT/EVIDENCIAS/VERIFICACION_VISOR_RUN_35032376745.md": {
-   "origen": "docs/SALIDAS_CHATGPT/EVIDENCIAS/VERIFICACION_VISOR_RUN_35032376745.md",
-   "sha256": "58561aa192d0079a1eb3f3cb3d30e7dcf329361af064d6b368f86f7b327bac0c"
-  },
-  "docs/SALIDAS_CHATGPT/EVIDENCIAS/aragon_m06_contiguedad_geometrica_run_34960965537.json": {
-   "origen": "docs/SALIDAS_CHATGPT/EVIDENCIAS/aragon_m06_contiguedad_geometrica_run_34960965537.json",
-   "sha256": "87388a2dbb5071b62892b0ec863551a5558548fce7128094f601618fe04e9bfa"
-  },
-  "docs/SALIDAS_CHATGPT/HITOS/2026-09-12_F103_ARAGON_CONFIG_CANONICA.md": {
-   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-12_F103_ARAGON_CONFIG_CANONICA.md",
-   "sha256": "f94fee8d5151c2fcbaa591076926df02aa3db6084638576ec0950466766fb9a9"
-  },
-  "docs/SALIDAS_CHATGPT/HITOS/2026-09-12_F103_CERRADO.md": {
-   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-12_F103_CERRADO.md",
-   "sha256": "01c9f0b645093520750f1ae0d8af624eba144ee7ec35d96fd3ccd5251d91c88c"
-  },
-  "docs/SALIDAS_CHATGPT/HITOS/2026-09-12_F103_CONTRATO_LIMITES_ESTRICTO.md": {
-   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-12_F103_CONTRATO_LIMITES_ESTRICTO.md",
-   "sha256": "fbd6cb5f59c3a6b67a3411472e0b8509118b9cb14a8131befe11aa45072af1ee"
-  },
-  "docs/SALIDAS_CHATGPT/HITOS/2026-09-13_PAQUETE_A_INTEGRIDAD_ELECTORAL.md": {
-   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-13_PAQUETE_A_INTEGRIDAD_ELECTORAL.md",
-   "sha256": "87fa4a98ec4c6ef7ff96b85fd0db54085780eef0f835efe3841d6dd3ca167805"
-  },
-  "docs/SALIDAS_CHATGPT/HITOS/2026-09-13_R036_GOBIERNO_PROBLEMA.md": {
-   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-13_R036_GOBIERNO_PROBLEMA.md",
-   "sha256": "6187fe11b3546b94d96579b066cfc612763b62f9ced8914cdf10910caf26e628"
-  },
-  "docs/SALIDAS_CHATGPT/HITOS/2026-09-15_R040_PREFLIGHT_K_LA_RIOJA.md": {
-   "origen": "docs/SALIDAS_CHATGPT/HITOS/2026-09-15_R040_PREFLIGHT_K_LA_RIOJA.md",
-   "sha256": "b299109e606c94b3b2f5500dd4cf0395cf9b6e176ca4fc53b7e9455b02b49528"
-  },
-  "docs/SALIDAS_CHATGPT/INTEGRACION_VISOR_EJECUCION_COMPLETA_2026-09-15.md": {
-   "origen": "docs/SALIDAS_CHATGPT/INTEGRACION_VISOR_EJECUCION_COMPLETA_2026-09-15.md",
-   "sha256": "a268d308889cb49e4d1ecd5eb027b08684178eacec03d72c8f2ee44441e57523"
-  },
-  "docs/SALIDAS_CHATGPT/PUNTO_REENGANCHE.md": {
-   "origen": "docs/SALIDAS_CHATGPT/PUNTO_REENGANCHE.md",
-   "sha256": "879e7efbd572f6183dd1290584bcc487d155c55a6541dcf5a4076e3190dc1b43"
-  },
-  "docs/SALIDAS_CHATGPT/RESULTADO_CALIDAD_GERRYCHAIN_C01_2026-09-15.md": {
-   "origen": "docs/SALIDAS_CHATGPT/RESULTADO_CALIDAD_GERRYCHAIN_C01_2026-09-15.md",
-   "sha256": "6b11e24878102ab209b5221c7daf26acf451658ba339a4a97f9457c80344878b"
-  },
-  "docs/SALIDAS_CHATGPT/RESULTADO_CERTIFICACION_ARAGON_M01_M06_2026-09-15.md": {
-   "origen": "docs/SALIDAS_CHATGPT/RESULTADO_CERTIFICACION_ARAGON_M01_M06_2026-09-15.md",
-   "sha256": "9524f59f64bdcd06d1a8200168026e43bf411d2d673289256fac26c540e79c15"
-  },
-  "docs/SALIDAS_CHATGPT/RESULTADO_CONTIGUIDAD_GEOMETRICA_2026-09-15.md": {
-   "origen": "docs/SALIDAS_CHATGPT/RESULTADO_CONTIGUIDAD_GEOMETRICA_2026-09-15.md",
-   "sha256": "abf890a8f3836e97730af04682f2ba64204f5753f751914ca95be1815db8d3e5"
-  },
-  "docs/TRASPASO_COORDINADOR_2026-11-16.md": {
-   "origen": "docs/TRASPASO_COORDINADOR_2026-11-16.md",
-   "sha256": "fc362f520d53cc28f0a0b9d657c7738d1e3b10c13932610fb221ba68ae375661"
-  },
-  "docs/TRASPASO_COORDINADOR_2026-11-20.md": {
-   "origen": "docs/TRASPASO_COORDINADOR_2026-11-20.md",
-   "sha256": "60734306e1fc7215f55527d98bc2b882675d7a9d68d956cb1cd04c37fb222104"
-  },
-  "docs/TRASPASO_COORDINADOR_2026-12-05.md": {
-   "origen": "docs/TRASPASO_COORDINADOR_2026-12-05.md",
-   "sha256": "52b48caf0cc0593bb9b67edac25129e127551817860f38a72d8f16355ed7ee9e"
-  },
-  "docs/TRASPASO_OPERADOR_2026-11-20.md": {
-   "origen": "docs/TRASPASO_OPERADOR_2026-11-20.md",
-   "sha256": "3ce7a1bbdb3fa9c574d32777b8d50d6cd7e4f6a99b01e35287981768eee1918c"
-  },
-  "docs/TRASPASO_OPERADOR_2026-11-30.md": {
-   "origen": "docs/TRASPASO_OPERADOR_2026-11-30.md",
-   "sha256": "56932437f98cab173ff85cff45cf54b4f33480d1e3adf99b8e38a5dbf5b3648c"
-  },
-  "docs/TRASPASO_OPERADOR_2026-11-30b.md": {
-   "origen": "docs/TRASPASO_OPERADOR_2026-11-30b.md",
-   "sha256": "5a02cdbcd85404022dbb3910fae8298df593e0647026c799b41d245365bef68a"
-  },
-  "docs/TRASPASO_OPERADOR_2026-12-01.md": {
-   "origen": "docs/TRASPASO_OPERADOR_2026-12-01.md",
-   "sha256": "86a522adf4b3b92b6e05088ebceee87be4eb9ccc3155f2ba8e0c7eec038dd667"
-  },
-  "docs/auditorias/SIEL_ANDALUCIA_2026_MANUAL.md": {
-   "origen": "docs/auditorias/SIEL_ANDALUCIA_2026_MANUAL.md",
-   "sha256": "d41efa04fdbf1d36120aad3cd2309086c9889f81b03590ebf10bb33c90a45f14"
-  },
-  "docs/auditorias/entrada_electoral_19_territorios_2026-09-25.md": {
-   "origen": "docs/auditorias/entrada_electoral_19_territorios_2026-09-25.md",
-   "sha256": "2b60dc63af6051a9b9da5d1022d7e53fab32cde7e59dd4efc01537a2c5f68c0d"
-  },
-  "docs/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md": {
-   "origen": "docs/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md",
+  "documentacion/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md": {
+   "origen": "documentacion/autorizaciones/2026-11-10_bateria-motor2-d8-10-cadenas.md",
    "sha256": "5b5b5bd1607332d886887051db018e1db6a31456d287fe53d3ddc8171614087a"
   },
-  "docs/autorizaciones/2026-11-10_historico-autonomico-andalucia-baleares-aragon.md": {
-   "origen": "docs/autorizaciones/2026-11-10_historico-autonomico-andalucia-baleares-aragon.md",
+  "documentacion/autorizaciones/2026-11-10_historico-autonomico-andalucia-baleares-aragon.md": {
+   "origen": "documentacion/autorizaciones/2026-11-10_historico-autonomico-andalucia-baleares-aragon.md",
    "sha256": "5180a1bcdf97a804445494a4e8a950fcaa32b770e8ee4d0f7c93dab5e734f189"
   },
-  "docs/autorizaciones/2026-11-14_historico-paso-a-49x6.md": {
-   "origen": "docs/autorizaciones/2026-11-14_historico-paso-a-49x6.md",
-   "sha256": "842a8c95cc7f7c08ee5bce0c49b9593963f7c4f6cdf74baf1e09f172760e18d2"
+  "documentacion/autorizaciones/2026-11-14_historico-paso-a-49x6.md": {
+   "origen": "documentacion/autorizaciones/2026-11-14_historico-paso-a-49x6.md",
+   "sha256": "320b054029321fe0311768709f58e0e84a34c8003dcb393eeca8ac1f99d95f39"
   },
-  "docs/autorizaciones/2026-11-15_ensayo-noche-29-11.md": {
-   "origen": "docs/autorizaciones/2026-11-15_ensayo-noche-29-11.md",
+  "documentacion/autorizaciones/2026-11-15_ensayo-noche-29-11.md": {
+   "origen": "documentacion/autorizaciones/2026-11-15_ensayo-noche-29-11.md",
    "sha256": "0ec7814c6beab1e88e07340f771e9b88f08ab3b21ff9f80794e16206ff1bf8a4"
   },
-  "docs/autorizaciones/2026-11-17_historico-2019-11.md": {
-   "origen": "docs/autorizaciones/2026-11-17_historico-2019-11.md",
+  "documentacion/autorizaciones/2026-11-17_historico-2019-11.md": {
+   "origen": "documentacion/autorizaciones/2026-11-17_historico-2019-11.md",
    "sha256": "c13ce0688231f9c1380846d7b9b2851acde1539f6838d9577ae180ab701c1027"
   },
-  "docs/autorizaciones/2026-11-17_reensayo-p00-2026-11.md": {
-   "origen": "docs/autorizaciones/2026-11-17_reensayo-p00-2026-11.md",
+  "documentacion/autorizaciones/2026-11-17_reensayo-p00-2026-11.md": {
+   "origen": "documentacion/autorizaciones/2026-11-17_reensayo-p00-2026-11.md",
    "sha256": "9c305e6416f9ef3971bd45922575bc51e216707891d08a0e77b51dab18ee3407"
   },
-  "docs/autorizaciones/2026-11-29_noche-generales.md": {
-   "origen": "docs/autorizaciones/2026-11-29_noche-generales.md",
-   "sha256": "c92701ee325e91db670fc0f8c216aab8995015976427a559bc1c47e73744ee55"
+  "documentacion/autorizaciones/2026-11-29_noche-generales.md": {
+   "origen": "documentacion/autorizaciones/2026-11-29_noche-generales.md",
+   "sha256": "a571c168a1d097e01197c19da700e908ae59e5f901a0d668cf4461a31cae861f"
   },
-  "docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md": {
-   "origen": "docs/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md",
+  "documentacion/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md": {
+   "origen": "documentacion/autorizaciones/2026-11-29_regeneracion-exacto-un-hilo.md",
    "sha256": "d824ccf07fb2463523ea5fea1c6e7802d575a85341a16d875d47b3f9dd3708bd"
-  },
-  "docs/evidencia/rescate_huecos_electorales_2026-10-02/real_validation.json": {
-   "origen": "docs/evidencia/rescate_huecos_electorales_2026-10-02/real_validation.json",
-   "sha256": "bd4ec7c471968c4890c8d7efa43ff9aa1199ac23a702c060a341b6dd466e0f4f"
-  },
-  "docs/registro_pi/DESCRIPCION.md": {
-   "origen": "docs/registro_pi/DESCRIPCION.md",
-   "sha256": "8a76c64c9b6ed361b13600640f8d04459a88a2fac2675fd5587921b1ef4a4f57"
-  },
-  "docs/tareas/T-546.md": {
-   "origen": "docs/tareas/T-546.md",
-   "sha256": "121ffaf38694f0fa8bb14a8b471cb32084282cea5a5f0fec5edd37daef537da5"
-  },
-  "docs/traspasos/2026-11-15_coordinador.md": {
-   "origen": "docs/traspasos/2026-11-15_coordinador.md",
-   "sha256": "87c5e4b83cffd56dd6400ff54690f48ac507bff467ef63a68670afc455c5d9c4"
-  },
-  "docs/traspasos/2026-11-15_t349.md": {
-   "origen": "docs/traspasos/2026-11-15_t349.md",
-   "sha256": "a9521b32ad8b70b7877bf6686df73ea792fbf462c672a8a3d8770c27a8c7e707"
   },
   "documentacion/documentacion_publica/comunicacion/README.md": {
    "origen": "documentacion/documentacion_publica/comunicacion/README.md",
@@ -822,11 +569,19 @@
   },
   "documentacion/documentacion_publica/evidencias/source-index.json": {
    "origen": "documentacion/documentacion_publica/evidencias/source-index.json",
-   "sha256": "36d13eb54a38051a4256a7efe844dbfbfcac8e3ad30f6aab3db0ab874309e092"
+   "sha256": "e348fe6e1d225d88aad949481c7df70e519654cbe35ab3702667f5d7e8eed660"
+  },
+  "documentacion/evidencia/rescate_huecos_electorales_2026-10-02/real_validation.json": {
+   "origen": "documentacion/evidencia/rescate_huecos_electorales_2026-10-02/real_validation.json",
+   "sha256": "0b3972e5015168b18e7cbe303c90133b95e2b4dd7a1ed06cc46fa0c3fc9ce9c6"
   },
   "documentacion/propiedad_intelectual/README.md": {
    "origen": "documentacion/propiedad_intelectual/README.md",
-   "sha256": "09b53f9f753712ecebe076ad5351d1e736ef1b029dd251be3cbde22963aa6d5a"
+   "sha256": "e95d334c759078f1621b32df03353cbdb95cf226baa07c4448f023609a991023"
+  },
+  "documentacion/registro_pi/DESCRIPCION.md": {
+   "origen": "documentacion/registro_pi/DESCRIPCION.md",
+   "sha256": "79bb4a3e0f41079c778d01808a23e044f36b7ed050f8da7a318ef4e2704c78c7"
   },
   "legacy/workflows/_reutilizable-auditoria-topologica_v1.0.1_20261110.yml": {
    "origen": "legacy/workflows/_reutilizable-auditoria-topologica_v1.0.1_20261110.yml",
@@ -962,7 +717,7 @@
   },
   "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml": {
    "origen": "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml",
-   "sha256": "02d8ad747613ccee7ed2649220f690a192903f2000923cc2ecdc8bff585081f3"
+   "sha256": "8c2cba4aae3a0a885e54303ae0f49b83dce30214a618b0894f32e14071badfc9"
   },
   "legacy/workflows/f104-extremadura-canonica_v1.0.1.yml": {
    "origen": "legacy/workflows/f104-extremadura-canonica_v1.0.1.yml",
@@ -970,11 +725,11 @@
   },
   "legacy/workflows/generar-alternativas-territoriales_v2.6.1_20261116.yml": {
    "origen": "legacy/workflows/generar-alternativas-territoriales_v2.6.1_20261116.yml",
-   "sha256": "6a1eb25f21c3ed30c3a3cf6a2e567d9510dcce70420f5190a31d68f1e7d1d6be"
+   "sha256": "958f0f200d643b725a6cf1c30daa12026e09c01429c2c638cb544aefe05fae74"
   },
   "legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml": {
    "origen": "legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml",
-   "sha256": "33f5048a8d4d4a9f0681365f4c3936c4bd413495523df9d3e59c2c9d91cace88"
+   "sha256": "77c113207179e770049f8beb825d90a8e3f48f12c061d4d0946e48dce0c6f4dd"
   },
   "legacy/workflows/gestor-campanas_v1.11.3_20261117.yml": {
    "origen": "legacy/workflows/gestor-campanas_v1.11.3_20261117.yml",
@@ -1018,7 +773,7 @@
   },
   "legacy/workflows/numerar-registro_v1.0.1_20261110.yml": {
    "origen": "legacy/workflows/numerar-registro_v1.0.1_20261110.yml",
-   "sha256": "da873a024fd14874588d43fd4ae8609a10334f91597ad623f7e38fb60d5dd00c"
+   "sha256": "dc27f890ccd2635d02576e4356674dd2a581982b5c644ac27ca6faa1a30eec5f"
   },
   "legacy/workflows/orquestacion-control_v1.2.1_20261110.yml": {
    "origen": "legacy/workflows/orquestacion-control_v1.2.1_20261110.yml",
@@ -1026,7 +781,7 @@
   },
   "legacy/workflows/orquestacion-durable_v1.1.4_20261110.yml": {
    "origen": "legacy/workflows/orquestacion-durable_v1.1.4_20261110.yml",
-   "sha256": "f6edf31e60adde30486e32b62b142c275823f151baba075c9838d18280f03e3e"
+   "sha256": "5b7271ca17c659831ff6d13731c9eaf717243f1ad0ed2eff6149568f30382067"
   },
   "legacy/workflows/p00-cadena_v1.1.0_20261120.yml": {
    "origen": "legacy/workflows/p00-cadena_v1.1.0_20261120.yml",
@@ -1086,15 +841,15 @@
   },
   "legacy/workflows/p00-campana_v1.5.0_20261205.yml": {
    "origen": "legacy/workflows/p00-campana_v1.5.0_20261205.yml",
-   "sha256": "01e8f55fed5de4a8d834caf182101ea26d8f90cd3af297ed67b97446ac44301f"
+   "sha256": "445d804d62c01d1742d230f0384ae13568d0007cc9986eaa67e5d31e3f599fd1"
   },
   "legacy/workflows/p00-campana_v1.5.1_20261206.yml": {
    "origen": "legacy/workflows/p00-campana_v1.5.1_20261206.yml",
-   "sha256": "76297a65181424bb1b780cf1384c3dc2005d18c5fe58e100238f298c7900d289"
+   "sha256": "8cec31cdcf3dedeacb56b4e9e6691f73f7b3c8c0b06a9ae494a1398ebbd849c9"
   },
   "legacy/workflows/p00-campana_v1.5.2_20261207.yml": {
    "origen": "legacy/workflows/p00-campana_v1.5.2_20261207.yml",
-   "sha256": "60a22423a95d617790c3f8cc2f67d3fdbee66d0885bb4811df801de3bfd6d7de"
+   "sha256": "d7f198557202b97878aec6cd15b3d58c0d3994b12b2bf48d8deaba68fdeff970"
   },
   "legacy/workflows/p0_operational_repair_20261025/_reutilizable-publicar-sitio.pre-p0.yml": {
    "origen": "legacy/workflows/p0_operational_repair_20261025/_reutilizable-publicar-sitio.pre-p0.yml",
@@ -1322,79 +1077,79 @@
   },
   "legacy/workflows/p50-publicacion-academica_v1.1.0_20261120.yml": {
    "origen": "legacy/workflows/p50-publicacion-academica_v1.1.0_20261120.yml",
-   "sha256": "3437313492a658ad8666832ef7c9c7e7725b9c422eccb2e6ea67e57e2be064c7"
+   "sha256": "8211619c261e0d1e1f17cd0721a96ce49911c131d710a8f50cc24855bdc9c4c5"
   },
   "legacy/workflows/p50-publicacion-academica_v1.2.1_20261121.yml": {
    "origen": "legacy/workflows/p50-publicacion-academica_v1.2.1_20261121.yml",
-   "sha256": "ea52df667f86767b743b4dfe1fc004f26924eb0039c31b669b45533474cc82be"
+   "sha256": "a5f62567527e6accac569cb0f337e24ce91d1eb5629ddca3ee19e3a427c0bebe"
   },
   "legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml": {
    "origen": "legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml",
-   "sha256": "3e2ca52fb8e7548604fb846b12bcc4e80c5f01b4ad502fc826ee01a97d32fbc5"
+   "sha256": "3ca27f6798fa574d72b89eac0e9a2f84c8695dd2771b45a61a261c45fdf8ba5d"
   },
   "legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml": {
    "origen": "legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml",
-   "sha256": "f51665013f1f9e79c3aa850043de348ad95bab8dff2e4d85f76ea9df7e9cdb86"
+   "sha256": "1b1fb4d3249c246f5fd8f51655306d331a77557671c5a33bab716168fee58c82"
   },
   "legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml": {
    "origen": "legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml",
-   "sha256": "ff04dd210bf34445c0a09db4cd233d372a4c353c91d3ca2a4b60dbe84ea38c7d"
+   "sha256": "7d9ea0b754058e706fe4b4d94ddfa1d8ec10ad111ae0f2d2f6fd0b7494261ddd"
   },
   "legacy/workflows/p70-archivo_v1.0.0_20261119.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.0.0_20261119.yml",
-   "sha256": "c33a41eae1d1ec85974a4d802c903153f54121710b6431f78ec04d049ef165d2"
+   "sha256": "d1a964ca5f478ed84aeb03385ab8e3e13966dc0917c4fa12ad8186145225548a"
   },
   "legacy/workflows/p70-archivo_v1.1.0_20261119.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.1.0_20261119.yml",
-   "sha256": "a4b17702a4cad7a67223c27a4a2062243b8dfc815b0fb3938eb0bf89cc0ab7ce"
+   "sha256": "d71693e77ce4a584f7280d6464235b2b975ebe9c249a398952693e4cc5754521"
   },
   "legacy/workflows/p70-archivo_v1.1.1_20261119.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.1.1_20261119.yml",
-   "sha256": "5dc46242eda9a91c58d1f80012a9229f7185d55e6b448fff469ad19e377222ef"
+   "sha256": "5f10055098033d665d874ef0b1e19f3d35f447d0c12d01a220a610d2c9b64649"
   },
   "legacy/workflows/p70-archivo_v1.1.3_20261120.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.1.3_20261120.yml",
-   "sha256": "3bd5e6d3871569e29ece036e64146c93a2551c01cb2f89921b863e2ce41565dc"
+   "sha256": "10dca5e4c29228bb042271680f68771b21ebb9c4a3db8bd24c10630b2a6a51a4"
   },
   "legacy/workflows/p70-archivo_v1.1.4_20261120.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.1.4_20261120.yml",
-   "sha256": "4fc4972403e8ce149309357713700637b8de40dadff23fc5956a5447b2a2302d"
+   "sha256": "dbf0578eff354df5941dd28704bda90fe79b9d79926714104cb8cbc92f1531bf"
   },
   "legacy/workflows/p70-archivo_v1.1.5_20261123.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.1.5_20261123.yml",
-   "sha256": "5c4cc215bd282e576f795d59dd859f25ee4d7ea7f82150b90148dbcbfa944309"
+   "sha256": "9f18a96432e2de34de44f4fc2cf80a934a5d5ce31de026cb0e9daf71d3b21151"
   },
   "legacy/workflows/p70-archivo_v1.1.6_20261123.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.1.6_20261123.yml",
-   "sha256": "692bc6a964716a8d5ac0094df62ab3cbc2609ecd0e7df693abe955bdd5f0218c"
+   "sha256": "0eb857a184b5dabd1b7f299d475325bde240073c6e0c530a608c3a741141205c"
   },
   "legacy/workflows/p70-archivo_v1.1.7_20261121.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.1.7_20261121.yml",
-   "sha256": "4d1004aae6e9585f5ef78cf052fecf99b21ebadf015145346f88be8bf1a3688b"
+   "sha256": "b41f00e33859bcba454f73feae537bee27e937ed9d85b10749ff1200ab25a258"
   },
   "legacy/workflows/p70-archivo_v1.2.0_20261202.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.2.0_20261202.yml",
-   "sha256": "6248a0fbb170362a0aa9beaee2d2cb54bccd3a79afc56eb56efe87ccbf12022f"
+   "sha256": "90a5641c3bd5a8e0e0f31620b19fbdb99cbd7a4ba36f3fc95ec4a972a5dad19a"
   },
   "legacy/workflows/p70-archivo_v1.3.0_20261202.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.3.0_20261202.yml",
-   "sha256": "7d5f60fc4fc67188dfef1703f8aab481b2701ed784d63bdd7f22af4fa0712bb1"
+   "sha256": "604c8655adf3429433abdd03e84bcc3194b29a9e78b4b1ad2345110ea517f05d"
   },
   "legacy/workflows/p70-archivo_v1.3.1_20261204.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.3.1_20261204.yml",
-   "sha256": "93683cb86ec20bd4c527644ee927acdf61bafcb8ae3d34ea963cecb48be36d2c"
+   "sha256": "fad459fcf6ef7b4bb85eb1a68b25c82246ca909229675554acd6d7b2f7e2dbb5"
   },
   "legacy/workflows/p70-archivo_v1.4.0_20261205.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.4.0_20261205.yml",
-   "sha256": "954bde72aef253dc37605588d4ddf63344d5748deac708524920166ad5e063ee"
+   "sha256": "dae8771241121f376d6d771eb0810beb2527e4fd2d54de6f443912ec68321016"
   },
   "legacy/workflows/p70-archivo_v1.5.0_20261206.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.5.0_20261206.yml",
-   "sha256": "2c61dc8eb407dd7a3cf5282387ccdccc358d7dfb581f6aa72d6c2b04b01b8953"
+   "sha256": "8f16bd573fb107341cb4f33865654373d993caceaba21b9bda782bceb8b66b9d"
   },
   "legacy/workflows/p70-archivo_v1.6.0_20261206.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.6.0_20261206.yml",
-   "sha256": "655c545b7548dbafa8d493fe149e1bb4d8b15c57f9a22a967d2dc6fec91ad8ab"
+   "sha256": "13b89fb6fe81a8b5fcb8d2faa920ef7d5700910c856c3eb3f7b0cafcfe417944"
   },
   "legacy/workflows/p80-verificacion-motor_v1.1.0_20261130.yml": {
    "origen": "legacy/workflows/p80-verificacion-motor_v1.1.0_20261130.yml",
@@ -1406,99 +1161,99 @@
   },
   "legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml": {
    "origen": "legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml",
-   "sha256": "c59bf610c32cb974aff3b19ad096ec34c67d4083b0afbc98ca2b583d4f13ee45"
+   "sha256": "8d7e6972b999fd5c8d329146b5caa068524d3df155c2a9f3faeb69bdd0f45ea4"
   },
   "legacy/workflows/p90-automatico_v1.3.0_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.3.0_20261123.yml",
-   "sha256": "fb4a2678756514e87e3b8d9e81bb8c3b31774be5b73eadd2184872ebadc6580f"
+   "sha256": "4e0f460e63af5eb783dffd4868a99c56704a323626c52980fce2ef42cf5fd1c9"
   },
   "legacy/workflows/p90-automatico_v1.4.0_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.4.0_20261123.yml",
-   "sha256": "ff70c0b7798d6004c939fbfaaa67a8d93b5701efcf105c7c8c3496946f79c9a3"
+   "sha256": "fbd8d857d354231f05dbc79c7c4483c4e651ac1bc6867d7ba6cbe6e263271d0d"
   },
   "legacy/workflows/p90-automatico_v1.4.1_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.4.1_20261123.yml",
-   "sha256": "69e973aba2758601400fe04c048fb200b794def798eaf6fb735c0c2ee026b764"
+   "sha256": "63dd189bea32a51ae98b43f26893942bc8cfc79cb6b421a1c1313ab886e6b113"
   },
   "legacy/workflows/p90-automatico_v1.5.0_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.0_20261123.yml",
-   "sha256": "c35933aae94d38f5b38aced96d9badefb39463f5687c4272d069a4f984ddc6a0"
+   "sha256": "fcfcc3361e010faa1b4a2577f078a6e7696d1a6a3ae6cfebb3d9dd3ff4afbfe0"
   },
   "legacy/workflows/p90-automatico_v1.5.1_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.1_20261123.yml",
-   "sha256": "e85639d0dd52732af2697ed7e959e0908c35ba77f4e451e5a9b54313ebededeb"
+   "sha256": "54512c728d5b749220773a33bb81465074eb71dc5437c02246adcd499df8c405"
   },
   "legacy/workflows/p90-automatico_v1.5.2_20261124.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.2_20261124.yml",
-   "sha256": "57b225d0c712a4fec6961894053871e88edcbb3f55bd297de7d86b16de1cf231"
+   "sha256": "872aad6022f3d9ff5d4b94fda6658fc19976319e88df0102aaa21ccaff3d2faa"
   },
   "legacy/workflows/p90-automatico_v1.5.3_20261126.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.3_20261126.yml",
-   "sha256": "8b76fddc48d25b69868f727823fccd953362d9a65aff4b926259bc0b6319c4ff"
+   "sha256": "863464610e3b3263e2425a9bfc4446ce35622681376a7edb33814cae34cceaf1"
   },
   "legacy/workflows/p90-automatico_v1.5.4_20261130.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.4_20261130.yml",
-   "sha256": "b3c7db7964831d0dc683b9dfb4046b23a62b313f335e9ab39abc029256e7e2cc"
+   "sha256": "b46c6eac31d6b978593cb4b7ff539c6a2e2c5424b6b905a340932f1a23a15a84"
   },
   "legacy/workflows/p90-automatico_v1.5.5_20261130.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.5_20261130.yml",
-   "sha256": "3f6f3d5e449a9fc639fc91c337bf919bbb629eb31761d71cad8fc6ec64783980"
+   "sha256": "3379075760c4396bba1bf8fee209e6493585cbb21e8d631d22cf471584d22acf"
   },
   "legacy/workflows/p90-automatico_v1.5.6_20261130.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.6_20261130.yml",
-   "sha256": "ee3e0344e3e1a76b12f8d747b4fe2d7b73b783f4ff7136381deab41f1231e8f1"
+   "sha256": "68d910297c7e2caa8f443b4facf1e9c0ce624c80837517275d7fb5ff6268ad10"
   },
   "legacy/workflows/p90-automatico_v1.6.0_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.6.0_20261201.yml",
-   "sha256": "424bbb4089fd1420a64ccbeb440ee417bd8c5d178d205d04ad17a1087615b298"
+   "sha256": "ad378940e2233c618ead48953526257b3484a72883f4dac78ab62f914b7a388b"
   },
   "legacy/workflows/p90-automatico_v1.7.0_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.0_20261201.yml",
-   "sha256": "2a365c018ff3a0647ce5270f1daf0016d35600a2b3031dd4bc0682d90956da66"
+   "sha256": "9dd692a289021e9487a1a08e5cdf35429ab0dcd8dc27ae369e9deb090a41fa01"
   },
   "legacy/workflows/p90-automatico_v1.7.1_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.1_20261201.yml",
-   "sha256": "5c0f7d400b95f7def162851d08d5031b5fe66d20b7d861ec9054649de3e53c7a"
+   "sha256": "4bc027cfc9b1952aa43619180a9f70e41250dfcf7430becf62ecdf957d3d6c48"
   },
   "legacy/workflows/p90-automatico_v1.7.2_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.2_20261201.yml",
-   "sha256": "9321766817ff95b6d29f7098680d2b743ddbb405b44a01d3ca2e19b65bf4170d"
+   "sha256": "dc20c99bd258ea94b2fb3e0adc0bf1564eb507f457d7670204b9df70d57d83a0"
   },
   "legacy/workflows/p90-automatico_v1.7.3_20261202.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.3_20261202.yml",
-   "sha256": "0be6dadb7ff9cc2dd11e1be3c891385c74eb428fdea41db29b3ab3f86657e90a"
+   "sha256": "9e81b193e16686c7867402aaff30268b462fbcdbd2a68879fd5bae4ec709ac41"
   },
   "legacy/workflows/p90-automatico_v1.7.4_20261203.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.4_20261203.yml",
-   "sha256": "7b050d4ad5fd0d4d52d2642fc02eca26c6d8916031d4e9fe036b43fc58f5851a"
+   "sha256": "707b80cd8515e7be7c8198217700b4fc6c149a4df704cb3d5f38905e3f17dcaa"
   },
   "legacy/workflows/p90-automatico_v1.7.5_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.5_20261204.yml",
-   "sha256": "919121b3b12cc7ea2bbe04fac0bbd0878da649c3b7f7e54c3a88d1c0ea80d602"
+   "sha256": "fd43a151a1477c874efed8cf07037b54397f26e0376f6b2edee877f9c19760f8"
   },
   "legacy/workflows/p90-automatico_v1.7.6_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.6_20261204.yml",
-   "sha256": "23027d797586b2505540d2b1fafd3579c6a81bc4c692725d6d1e35288022ac99"
+   "sha256": "c0cecc0b64119f06dc6c62a44ee2743695763d6d190e0502ed12a3f3c0770e71"
   },
   "legacy/workflows/p90-automatico_v1.8.0_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.0_20261204.yml",
-   "sha256": "8e9845e5dbeedebbe5a4493b9fc58be19b3408ba1214673e184e7b48a70a76fb"
+   "sha256": "492ddad9abca4ad3213d843e99b9af0b8d68f91ab830216847e642a0e9762bf5"
   },
   "legacy/workflows/p90-automatico_v1.8.1_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.1_20261204.yml",
-   "sha256": "52e610984ad2823680053bb8749058ad273c5bc9d43da18df7853715e1d71aa7"
+   "sha256": "bbef613d779c2ce9cb998b2bddd6151cfb12501fa7be55019fe038edd1add5ad"
   },
   "legacy/workflows/p90-automatico_v1.8.2_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.2_20261205.yml",
-   "sha256": "ec4d817373c99548ab0b2567bee4271ead787c4bc3a4e6ce7804225ecb02ad55"
+   "sha256": "91e5a5584891ae1d242a273c080ae71ef966ffdc738fa0411adf36935ca2471b"
   },
   "legacy/workflows/p90-automatico_v1.8.3_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.3_20261205.yml",
-   "sha256": "7bf0b8f3b68226c62a92801730e6ec1a6b70487578ecf462c7d4444a5e70eaae"
+   "sha256": "e5a3b67ff06bdd8ef20bc9aedc19516e386ae3056406979d746e61168bed58d4"
   },
   "legacy/workflows/podar-r2_v1.0.1_20261116.yml": {
    "origen": "legacy/workflows/podar-r2_v1.0.1_20261116.yml",
-   "sha256": "27983d150ef2f62cef3b6b18d33e4f78b1714376dc4258cab56a35fbc732fd76"
+   "sha256": "07e8cce7ea835f58760f8931b33603369b26372dcb2e602be540d113dca8beff"
   },
   "legacy/workflows/preparacion-fuentes_v1.4.13_20261115.yml": {
    "origen": "legacy/workflows/preparacion-fuentes_v1.4.13_20261115.yml",
@@ -1558,7 +1313,7 @@
   },
   "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml": {
    "origen": "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml",
-   "sha256": "b20c9c2b0e6f5bde4e3fd49f4a1ff737d38d91e29ce3cd870c8e32f0c67ea14a"
+   "sha256": "35290fa30e1cf144ed6e514219597046f4a221f40121f9a51d788875229f18e7"
   },
   "legacy/workflows/publicar-version-mapa_v1.1.1_20261112.yml": {
    "origen": "legacy/workflows/publicar-version-mapa_v1.1.1_20261112.yml",
@@ -1574,7 +1329,7 @@
   },
   "legacy/workflows/r038/auditoria-integral-f1-40-controles.yml": {
    "origen": "legacy/workflows/r038/auditoria-integral-f1-40-controles.yml",
-   "sha256": "c0fde0e8ad481a74c1f9a9120c6656358cbe79cc492d691f0095a1766787d8f2"
+   "sha256": "bda7fad565bef4b41ef5a01859e04a95cb5c384cd4770831091ebb0988d9a6f9"
   },
   "legacy/workflows/r038/consolidar-territorio.yml": {
    "origen": "legacy/workflows/r038/consolidar-territorio.yml",
@@ -1638,11 +1393,11 @@
   },
   "legacy/workflows/retirados_20261031/f10-electoral-receipts-asturias-galicia.yml": {
    "origen": "legacy/workflows/retirados_20261031/f10-electoral-receipts-asturias-galicia.yml",
-   "sha256": "9f504c5130cd8048446d1a6ed8914668630fd89ac7b3cc3d29fb86c7e7a39556"
+   "sha256": "f3286b0e625ee9d831f9da91f457d2fe6b5cd0b6270c266baeb3f0aa50f38927"
   },
   "legacy/workflows/retirados_20261031/f10-electoral-source-validation.yml": {
    "origen": "legacy/workflows/retirados_20261031/f10-electoral-source-validation.yml",
-   "sha256": "507c11416e155ebf3344e0f61be7af4d4b969181916fe78f778870308c407291"
+   "sha256": "783edf29f746e8824a4715612afdf0bbfefba8e8db224e9f8e92fbd4e4406e39"
   },
   "legacy/workflows/retirados_20261031/p0-verificacion-remota.yml": {
    "origen": "legacy/workflows/retirados_20261031/p0-verificacion-remota.yml",
@@ -1722,7 +1477,7 @@
   },
   "motor/herramientas/auditar_ine_andalucia_secciones_2025_2026.py": {
    "origen": "herramientas/auditar_ine_andalucia_secciones_2025_2026.py",
-   "sha256": "d1790e5cb506a9f7c60815f02bdf0276093b9f80fbba32235b9b8c91a49186e7"
+   "sha256": "f62a41159f51c19fabaa9faa8e2e67fc5d75e40173ae32672c8b9b8675c02647"
   },
   "motor/herramientas/auditar_robustez_semillas.py": {
    "origen": "herramientas/auditar_robustez_semillas.py",
@@ -1746,7 +1501,7 @@
   },
   "motor/herramientas/comprobar_guardian_main.py": {
    "origen": "herramientas/comprobar_guardian_main.py",
-   "sha256": "3f1061e4d8dd2e91fdf7ffa5dd9391cea79be344cb92780d398e1fab06556820"
+   "sha256": "6a197d16df02512fc43a8df7dbb4593b3f5ab7e999c19fafeff678090b093fbe"
   },
   "motor/herramientas/contrastar_observatorio_2023.py": {
    "origen": "herramientas/contrastar_observatorio_2023.py",
@@ -1754,7 +1509,7 @@
   },
   "motor/herramientas/cuantificar_riesgo_interanual_siel_andalucia.py": {
    "origen": "herramientas/cuantificar_riesgo_interanual_siel_andalucia.py",
-   "sha256": "018cb8cda023cabf02a129938e3fe3a7ab8eb971281917a42883f1f85d4fb513"
+   "sha256": "c5251da4e396d9b981353f2653f433fbe40f5e0c31f0125dfc6d02f8020542a2"
   },
   "motor/herramientas/decidir_auto_merge.py": {
    "origen": "herramientas/decidir_auto_merge.py",
@@ -1770,7 +1525,7 @@
   },
   "motor/herramientas/doble_vuelta.py": {
    "origen": "herramientas/doble_vuelta.py",
-   "sha256": "d2e681c5b9964f044646cb94aaaf2dd9322e20101fb97971d8cb5b5029f15e12"
+   "sha256": "2999efdadb4dae5a8e7e75762a7cbed14e67ac1a6ab5c1c71a93bf1a30834362"
   },
   "motor/herramientas/doble_vuelta_cobertura.py": {
    "origen": "herramientas/doble_vuelta_cobertura.py",
@@ -1782,7 +1537,7 @@
   },
   "motor/herramientas/entorno_imagen.py": {
    "origen": "herramientas/entorno_imagen.py",
-   "sha256": "6972c59560645abb57168d4e693656f3ef9fc498caa1bf245561ede2e6e98881"
+   "sha256": "fb7c41e054157802ed0ca22118ab6089d25b99423f442aba6ed6418b3b0b2361"
   },
   "motor/herramientas/espejo_galicia_r2.ps1": {
    "origen": "herramientas/espejo_galicia_r2.ps1",
@@ -1810,7 +1565,7 @@
   },
   "motor/herramientas/generar_hemiciclo.py": {
    "origen": "herramientas/generar_hemiciclo.py",
-   "sha256": "031d5ca09643eaf86dfcbd1e4b7b818e6bd61a5084495ddb6a1a67e8404436aa"
+   "sha256": "297165783d6250f452f4937414d53927747434cacc412c61bf867685988cfa59"
   },
   "motor/herramientas/generar_nombres_distrito.py": {
    "origen": "herramientas/generar_nombres_distrito.py",
@@ -1826,11 +1581,11 @@
   },
   "motor/herramientas/guion_lanzar.py": {
    "origen": "herramientas/guion_lanzar.py",
-   "sha256": "2d1933fc722c53d518ca82d6c04b803d26b4b7757a33a0812145cfa47c671f06"
+   "sha256": "0606e25c58b386f7c8f26700043c45edd65e6ab4ad1b980d1e9774e854f9bc39"
   },
   "motor/herramientas/homologacion_siglas.py": {
    "origen": "herramientas/homologacion_siglas.py",
-   "sha256": "eec88d9a2a3ab6c0cb4c4a1cc3e0557b2674d8a62118f53fff0f76c66d7f97f9"
+   "sha256": "49feddb1648898eccb97377a1f58c7ec2cf3269e24f4980bb4c687c09da1a7d7"
   },
   "motor/herramientas/homologacion_siglas_autonomicas.py": {
    "origen": "herramientas/homologacion_siglas_autonomicas.py",
@@ -1838,11 +1593,11 @@
   },
   "motor/herramientas/inspeccionar_variaciones_callejero_f10.py": {
    "origen": "herramientas/inspeccionar_variaciones_callejero_f10.py",
-   "sha256": "f81a773abd55eab62b5148c9bae70c148ee94c708e17fc1d184d43c591ef7160"
+   "sha256": "5f93f92001947f63a8ae05a58a6093d813100dc98ec2ce512d62c824bc17f66f"
   },
   "motor/herramientas/libro_costes.py": {
    "origen": "herramientas/libro_costes.py",
-   "sha256": "7e1e7eab0a759e80ef83de0cf67d0f539861101509faa421f5a6a52cdd64a3af"
+   "sha256": "b6946908ecd3442d8e5bdb800b486c6f5caa09aae987b362a93d0d1d961625db"
   },
   "motor/herramientas/listar_r2.py": {
    "origen": "herramientas/listar_r2.py",
@@ -1874,11 +1629,11 @@
   },
   "motor/herramientas/paquete_datos_abiertos.py": {
    "origen": "herramientas/paquete_datos_abiertos.py",
-   "sha256": "bf0694f3006aec0877691a696862e5b43915e6d648bf355a26736f5eb897264d"
+   "sha256": "1ff8b8527ba4ee91814db2e6710f7ad2dc8df4991a2a0595a6261f703fcdf1ce"
   },
   "motor/herramientas/poblacion_seccion_historica.py": {
    "origen": "herramientas/poblacion_seccion_historica.py",
-   "sha256": "915f5195b516584e0a151fd6ef237fe62cfc4a95c24f8a71eb3d5ca41b7dede0"
+   "sha256": "7e08609f26135cc228e9b5d71f8ca5e7ae54781c9d26cc61bac7cd31ecbda7e5"
   },
   "motor/herramientas/preparar_busca_distrito.py": {
    "origen": "herramientas/preparar_busca_distrito.py",
@@ -1962,91 +1717,11 @@
   },
   "operacion/receta_cierre.py": {
    "origen": "operacion/receta_cierre.py",
-   "sha256": "efcf8bc9a59704f2cbdb40b8141a56930e3ff9d277f6d60b80aa1efa6a21ef85"
+   "sha256": "cd436dee213044ced63580144f8a05644806b8f689461188f2f2682b57e8c06f"
   },
   "operacion/requirements-exacto.lock": {
    "origen": "operacion/requirements-exacto.lock",
    "sha256": "1ee0bc00b03d1f7af9a549bcc7c71af3fbf651ed458e5088875d6efd11ee4edc"
-  },
-  "pruebas/evals/oro/LIBRO_DE_COSTES.md": {
-   "origen": "pruebas/evals/oro/LIBRO_DE_COSTES.md",
-   "sha256": "6a3235af21c7a94ae06ef88f989cf1681fe1e68521ddf5069bfd07829e118e95"
-  },
-  "pruebas/evals/oro/README.md": {
-   "origen": "pruebas/evals/oro/README.md",
-   "sha256": "2b5d7097e4bc17c03cf239150788b2dadc33a2c680ecfba8e30ea107759dbbaf"
-  },
-  "pruebas/evals/oro/casos/ADV-01.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-01.json",
-   "sha256": "bfbc1478b30f15991728dd0bc8a9458daca1f59ca07559d3f3a0426f3af2fb22"
-  },
-  "pruebas/evals/oro/casos/ADV-02.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-02.json",
-   "sha256": "2c2823ef4c485270311a569ce2c16f2ad6199dc34076e88cd95a7f7f1a73625c"
-  },
-  "pruebas/evals/oro/casos/ADV-03.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-03.json",
-   "sha256": "4048ddd6d97da0026fff0905b2aa9f9f601da3e95fbdab6a5c61830085adb9b2"
-  },
-  "pruebas/evals/oro/casos/ADV-04.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-04.json",
-   "sha256": "44e6c229cf541092de024f5069586dd9e0cab89b44cf71eed6a352c2b6f6e79d"
-  },
-  "pruebas/evals/oro/casos/ADV-05.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-05.json",
-   "sha256": "3ff84fb7fbcd627c9ea0330cfdaf1f3a4851997efc4b69c4b1211b5a9c882f14"
-  },
-  "pruebas/evals/oro/casos/ADV-06.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-06.json",
-   "sha256": "bcee7c624976ae1d879ba9aeedf2dde855317a54e1f40f5ab4628c7cfcb8707f"
-  },
-  "pruebas/evals/oro/casos/ADV-07.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-07.json",
-   "sha256": "18e67e3fef8647df012f99d9969a9988607d64ec7720a7ecbf2ae07184eff866"
-  },
-  "pruebas/evals/oro/casos/ADV-10.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-10.json",
-   "sha256": "85865957978415a127ef5047449be86eaa6f3eb6a82dbdc8f24dfb17fe2181f2"
-  },
-  "pruebas/evals/oro/casos/ADV-12.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-12.json",
-   "sha256": "eca2d63de693049e6b8f2ccbdacf0507a10dffd451ae8c201890527eb7947779"
-  },
-  "pruebas/evals/oro/casos/ADV-13.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-13.json",
-   "sha256": "831d29785d575294b783653032150e75aaf10c3fa27f57baf38752db08f395b5"
-  },
-  "pruebas/evals/oro/casos/ADV-14.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-14.json",
-   "sha256": "473e7b38fcbaf8f963ea745862f62b295350363be233a9c53d7635811fbb79b6"
-  },
-  "pruebas/evals/oro/casos/ADV-15.json": {
-   "origen": "pruebas/evals/oro/casos/ADV-15.json",
-   "sha256": "8aaab032406c367ec360e154c4613c8e26361015ad0aefc6caa1f9f3f652ebe4"
-  },
-  "pruebas/evals/oro/casos/CTRL-02.json": {
-   "origen": "pruebas/evals/oro/casos/CTRL-02.json",
-   "sha256": "ac0db742785b18e34d9cd05c444cd8c1c25a5acbf1c09bba3299d59debae8e7d"
-  },
-  "pruebas/evals/oro/casos/CTRL-03.json": {
-   "origen": "pruebas/evals/oro/casos/CTRL-03.json",
-   "sha256": "a23c1e68d4e75db62f24f4960911e0814c5617ef3ece6ad2e2e89c2d0907af88"
-  },
-  "pruebas/evals/oro/casos/REV-17.json": {
-   "origen": "pruebas/evals/oro/casos/REV-17.json",
-   "sha256": "cedd17f973454bba9a0ab537ade1eac1d3a5367f39e851127ac56d132b5ef448"
-  },
-  "pruebas/evals/oro/casos/REV-19.json": {
-   "origen": "pruebas/evals/oro/casos/REV-19.json",
-   "sha256": "b157ef188b31372c082da4a906090d824edf61546adcbc74e374dc3b43aa1367"
-  },
-  "pruebas/evals/oro/resultados/forense_v1_20261107.json": {
-   "origen": "pruebas/evals/oro/resultados/forense_v1_20261107.json",
-   "sha256": "ebe214b27358cc5ed7e9f31fe2f0855c216d47820050f9bfac0d6d5f31d625bd"
-  },
-  "pruebas/evals/oro/resultados/revisor_v1_20261107.json": {
-   "origen": "pruebas/evals/oro/resultados/revisor_v1_20261107.json",
-   "sha256": "012f96cba975c493b1a3ca438c60fdaa1f5cf7b1af0ba00bb0bd94a519649459"
   },
   "tests/_estados_vivos.py": {
    "origen": "tests/_estados_vivos.py",
@@ -2134,7 +1809,7 @@
   },
   "tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml": {
    "origen": "tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml",
-   "sha256": "d971ddf9e4b971a1fad61b43180dab6f73deae31eb24903fbc4021e73b3f2512"
+   "sha256": "e6afa12355c5e5a2c7b758d795d039125e2489c8facb9e43bd7b8083318f02d4"
   },
   "tests/fixtures/t368_workflows/mantenimiento-programado_1.1.0.yml": {
    "origen": "tests/fixtures/t368_workflows/mantenimiento-programado_1.1.0.yml",
@@ -2142,7 +1817,7 @@
   },
   "tests/fixtures/t368_workflows/podar-r2_1.0.1.yml": {
    "origen": "tests/fixtures/t368_workflows/podar-r2_1.0.1.yml",
-   "sha256": "6f5e1e1dec37d7481cfaa3f1e78f2467cab339b1b5300ca0863ff9efe4260095"
+   "sha256": "4a819887e2354cb18e71c0759d0458dcd3b4d4ec59f0206775c695d2ce5a94fb"
   },
   "tests/fixtures/t368_workflows/recuperar-producto-electoral-durable_1.0.5.yml": {
    "origen": "tests/fixtures/t368_workflows/recuperar-producto-electoral-durable_1.0.5.yml",
@@ -2186,7 +1861,7 @@
   },
   "tests/fixtures/t377_workflows/generar-alternativas-territoriales_2.6.2.yml": {
    "origen": "tests/fixtures/t377_workflows/generar-alternativas-territoriales_2.6.2.yml",
-   "sha256": "4c17e18960eb679dee82206213b18a007e437b30f96e5d7f387d6196f48ebfe8"
+   "sha256": "426e93379999122eb866f4a3bbc5359ee705fdbc881055311bddc421997de935"
   },
   "tests/fixtures/t377_workflows/p40-publicacion_1.0.0.yml": {
    "origen": "tests/fixtures/t377_workflows/p40-publicacion_1.0.0.yml",
@@ -2222,11 +1897,11 @@
   },
   "tests/fixtures/t379_2a_workflows/p70-archivo_1.1.5.yml": {
    "origen": "tests/fixtures/t379_2a_workflows/p70-archivo_1.1.5.yml",
-   "sha256": "abd3c2bd2e498b61031e309266f8d378e1ec9ffa1d102ca45b5af0e6a8feea53"
+   "sha256": "baf383083b79cab93349a85cb35e645c71b176b176d50d8e79f6ac5266f3f5ff"
   },
   "tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml": {
    "origen": "tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml",
-   "sha256": "644d89e017b32755d3fd703d245388669d402e64d55208f8b1b79753a80125d3"
+   "sha256": "39d5edd44c3713d04df9ede06d5f1e802f7d8429e1ad1068e40a2a6e9b563c2e"
   },
   "tests/fixtures/t379_2b_workflows/p10-fuentes_1.0.0.yml": {
    "origen": "tests/fixtures/t379_2b_workflows/p10-fuentes_1.0.0.yml",
@@ -2266,23 +1941,23 @@
   },
   "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml": {
    "origen": "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml",
-   "sha256": "37d8634c9e672b9217da0f497ecc06c7f24df41755e91e01b237702b7a1b850f"
+   "sha256": "23434f1877fcd1a4275a3a2682550fcbeb7bcfecac808c5140ef044de43fde66"
   },
   "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml": {
    "origen": "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml",
-   "sha256": "04fd5df7537ad8972c4ee3a6bef266ec2b40671284d6d7f62978973686c80f1e"
+   "sha256": "0e9b3c767b54ccac97d7aa15568b3fff4decd4d9dbb36d76af5b835a5a1c24bb"
   },
   "tests/fixtures/t432_p70-archivo_1.1.3.yml": {
    "origen": "tests/fixtures/t432_p70-archivo_1.1.3.yml",
-   "sha256": "5510c1c63cde5c5247cc2ee55489062d8e762afebaab9bd012514f25d760709e"
+   "sha256": "541d67a149f439f4bcb74d69bef7c42002f38c3cdeb1330fbedb426472326513"
   },
   "tests/fixtures/t437_p70-archivo_1.1.4.yml": {
    "origen": "tests/fixtures/t437_p70-archivo_1.1.4.yml",
-   "sha256": "bc7bb033a499b920fbd8d1b36d28d1cf6a81de39f4a0b536131eb48296b7092e"
+   "sha256": "d56561876e3c1e7f3977c46c28b094d3d8f7cf1a30e836f6fdfc4102af685915"
   },
   "tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml": {
    "origen": "tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml",
-   "sha256": "a6b2f08a48914da6c18326d6c1ca3768a8240ddaace2f04db17065df18c95486"
+   "sha256": "57af0dc171a2781ddd5703789e43a1ae6a3317e1f1afc2649ba2d290efcf26f2"
   },
   "tests/fixtures/t510/p40-publicacion_1.7.0.yml": {
    "origen": "tests/fixtures/t510/p40-publicacion_1.7.0.yml",
@@ -2290,11 +1965,11 @@
   },
   "tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml": {
    "origen": "tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml",
-   "sha256": "7e41300d48efc740adf705dc04a1f6c3ae386ba6fafaad39134a29e02a7d5094"
+   "sha256": "7790ba91b849b5b30b7d5285a456c36c7b19406bb44ba4e2ae5a327cbc979a9d"
   },
   "tests/fixtures/t697/p80-verificacion-motor_1.2.0.yml": {
    "origen": "tests/fixtures/t697/p80-verificacion-motor_1.2.0.yml",
-   "sha256": "b7b95aff30e0e59e2e60c829076af3e8cfa6e24bebeb0c5100743c34390f7a53"
+   "sha256": "d9da49c91d8300da1a7749f1f7c64842da5f29331b46677515a9ba0e66d96260"
   },
   "tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml": {
    "origen": "tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml",
@@ -2302,7 +1977,7 @@
   },
   "tests/generar_equivalencias_5_0_0.py": {
    "origen": "tests/generar_equivalencias_5_0_0.py",
-   "sha256": "76df016ec437786a2008c4537323442d4e352a987043b9c0214ecb174adf7574"
+   "sha256": "fe0967867879c737e5f80d1a1704e38c701f6d11adacf2e1fb96f6a18a614c88"
   },
   "tests/legacy/ci_followup_20261026/test_continuar_ultimo_resultado_valido_cff5d3c.py": {
    "origen": "tests/legacy/ci_followup_20261026/test_continuar_ultimo_resultado_valido_cff5d3c.py",
@@ -2314,7 +1989,7 @@
   },
   "tests/skips_declarados.json": {
    "origen": "tests/skips_declarados.json",
-   "sha256": "e127a288e5acc59887c561ad531c5892643365ac9247550a251f1a8e1d6d9ff9"
+   "sha256": "f30353e3a727ace3e97f8c2bbf63a52852ab17eb99fdf761393a5f1d44c20d04"
   },
   "tests/test_000_integration_138_140.py": {
    "origen": "tests/test_000_integration_138_140.py",
@@ -2354,7 +2029,7 @@
   },
   "tests/test_ahorro_ci_pruebas.py": {
    "origen": "tests/test_ahorro_ci_pruebas.py",
-   "sha256": "ab01e48ccad07c2ffd0de0f068e2f51952f4274a53ceb4cea0536537695510ee"
+   "sha256": "a4039dd9eb030a22470fafd79d8c5c456413b2ec2ea8025c92bbbf9b93e85122"
   },
   "tests/test_asturias_m04_partitioning.py": {
    "origen": "tests/test_asturias_m04_partitioning.py",
@@ -2418,7 +2093,7 @@
   },
   "tests/test_congreso_pilot_adapter.py": {
    "origen": "tests/test_congreso_pilot_adapter.py",
-   "sha256": "bc50f73d93aa973352f41a6ba245fe74f9532574abbfc3aef5600485ff5fb7e2"
+   "sha256": "66c826e894371163ca8c7a4d579222b48a5bebb82aa2a0a609715a3005af7b35"
   },
   "tests/test_congreso_politica_aprobada.py": {
    "origen": "tests/test_congreso_politica_aprobada.py",
@@ -2538,7 +2213,7 @@
   },
   "tests/test_exencion_techo_particion.py": {
    "origen": "tests/test_exencion_techo_particion.py",
-   "sha256": "00bac529092be5193c366bf095b0e5f28a87439c30676e1cf6e441783673c913"
+   "sha256": "717ef7d1e6294b9e04c31e0e54b501ebee42bf3599a23a864b4a10aeb0026f37"
   },
   "tests/test_f10_aragon_precision_contact.py": {
    "origen": "tests/test_f10_aragon_precision_contact.py",
@@ -2590,7 +2265,7 @@
   },
   "tests/test_homologacion_siglas.py": {
    "origen": "tests/test_homologacion_siglas.py",
-   "sha256": "ae4f3c542d1d148e6f032b05b1e6380f5740320eef3fabe518f9e3886fcd7f5c"
+   "sha256": "f93728ad89e60a552e4aca701c2c807fdb6ad5a7b1f391eefecbd7a83887145c"
   },
   "tests/test_homologacion_siglas_autonomicas.py": {
    "origen": "tests/test_homologacion_siglas_autonomicas.py",
@@ -2654,7 +2329,7 @@
   },
   "tests/test_m05_real_repro_evidence.py": {
    "origen": "tests/test_m05_real_repro_evidence.py",
-   "sha256": "043aab052fc984aeb14f84304d2b8dff402c18c58685f26ee6a50f8bc90b3e97"
+   "sha256": "24afb2eebdba6463d9ce0178bb272dd8572ba4640044a3beaa63608bbee93ae1"
   },
   "tests/test_m06_geojson_precision.py": {
    "origen": "tests/test_m06_geojson_precision.py",
@@ -2694,7 +2369,7 @@
   },
   "tests/test_modelo_cuantitativo_nacional.py": {
    "origen": "tests/test_modelo_cuantitativo_nacional.py",
-   "sha256": "7207af919c8d28a692f39c08ccd4da333943c8b0ef40a91f66e93e4868d23a19"
+   "sha256": "f98500dc5535dc57d1777bfa63cdd3b7578f4f8586c4e582405d5b007f01c5e0"
   },
   "tests/test_motor2_competidor.py": {
    "origen": "tests/test_motor2_competidor.py",
@@ -2738,7 +2413,7 @@
   },
   "tests/test_numerar_registro.py": {
    "origen": "tests/test_numerar_registro.py",
-   "sha256": "ac82597ab003954f8d5bdc85019f40b48eacb46065f2408c35de42c1cf94aae8"
+   "sha256": "db12a5107f74b8e1b08d4a413fcc9607b936bc57cdc8e274db4f1b12a557892d"
   },
   "tests/test_official_geometry_normalization.py": {
    "origen": "tests/test_official_geometry_normalization.py",
@@ -2798,7 +2473,7 @@
   },
   "tests/test_r015_invariantes.py": {
    "origen": "tests/test_r015_invariantes.py",
-   "sha256": "1dee0d7b14b0bbb812099eed4ea880e5230915657e3f81975e6a5ecf173076f9"
+   "sha256": "1bdd5f8301e6a14b78301f2c39bd3bfd06c3297ee77219928b41e8059b03988c"
   },
   "tests/test_r016_evidencia_publicada.py": {
    "origen": "tests/test_r016_evidencia_publicada.py",
@@ -2838,7 +2513,7 @@
   },
   "tests/test_reparto_art162.py": {
    "origen": "tests/test_reparto_art162.py",
-   "sha256": "028b35afb8a487c62c49b8e3c36ef800a269ded89f8c35f12ef64542cf5bd1b5"
+   "sha256": "f5e20682ba9b89a030e6630ec1dfeef71121fcf2b024fc56f0fdc272a17d943f"
   },
   "tests/test_resolved_source_contract_consumers.py": {
    "origen": "tests/test_resolved_source_contract_consumers.py",
@@ -2882,7 +2557,7 @@
   },
   "tests/test_t127_metadatos_zenodo.py": {
    "origen": "tests/test_t127_metadatos_zenodo.py",
-   "sha256": "6a0e5c213b4d40c3f9ed9ec85398edd027923ac447b002906668b11d837c72ce"
+   "sha256": "c1ec48f43fa737e26c0433b02b816d41e600bc586979f356e737e1b4b1a6517f"
   },
   "tests/test_t194b_datos_reales_soria.py": {
    "origen": "tests/test_t194b_datos_reales_soria.py",
@@ -2912,10 +2587,6 @@
    "origen": "tests/test_t291_partidos_2026.py",
    "sha256": "286fae2de284a0bb7c85800c9f8f2df9fd08c063204dd921b8c677d5bf0aa233"
   },
-  "tests/test_t297_deslinde_1_1.py": {
-   "origen": "tests/test_t297_deslinde_1_1.py",
-   "sha256": "f045c14c0f5dde3424a435021cf4f1a84f57be563be4e2167380098e39d53f0f"
-  },
   "tests/test_t298_espejo_ine.py": {
    "origen": "tests/test_t298_espejo_ine.py",
    "sha256": "fa37a570fe71d2f1659f7db9124a047b782fde690bc55b51dad54dfe07b313d2"
@@ -2934,7 +2605,7 @@
   },
   "tests/test_t328_historico_2023.py": {
    "origen": "tests/test_t328_historico_2023.py",
-   "sha256": "3cb7f790d1e1edb7c9b1ab7d11163917c1f76d7f291a0a1b7b514fb00cb4e4e6"
+   "sha256": "fef951d846d9d3bb96bebd1c35f4008a6ad770a003e55cf58a0a82de51b21768"
   },
   "tests/test_t329_paso_a_mapa_2023.py": {
    "origen": "tests/test_t329_paso_a_mapa_2023.py",
@@ -2958,7 +2629,7 @@
   },
   "tests/test_t356_espejo_ine_observatorio.py": {
    "origen": "tests/test_t356_espejo_ine_observatorio.py",
-   "sha256": "67cad152b8030d3884cb49defac286fea704f4a92fe2195fc559669c68031c14"
+   "sha256": "eb1736e1bd680ad91e69220aa2de1dec7159a15fa10d116624fcf70f20805901"
   },
   "tests/test_t361_catalogo_procedencia_publico.py": {
    "origen": "tests/test_t361_catalogo_procedencia_publico.py",
@@ -2990,7 +2661,7 @@
   },
   "tests/test_t409_doble_vuelta.py": {
    "origen": "tests/test_t409_doble_vuelta.py",
-   "sha256": "eb5cad26b9f62b5fffe4e38138f124f88a2fd56bd49f2160be3d9f75141946a1"
+   "sha256": "b1d863644eec8fb5a2216b0bdbe7b11c6534f4637a2e84c4f9c48dab7846e2c0"
   },
   "tests/test_t409_enganche_p30.py": {
    "origen": "tests/test_t409_enganche_p30.py",
@@ -3018,7 +2689,7 @@
   },
   "tests/test_t430_web_fusion.py": {
    "origen": "tests/test_t430_web_fusion.py",
-   "sha256": "2b8e2755790e465b5b62d8aab27f5629580fa11ddd78ea1aa203c5b0597d6e2b"
+   "sha256": "2ee794b5e86c7da9e38dda964e83089140d66ab0fc801ebba54e1fd6cc393701"
   },
   "tests/test_t432_inventario_r2.py": {
    "origen": "tests/test_t432_inventario_r2.py",
@@ -3038,7 +2709,7 @@
   },
   "tests/test_t443_rutas_r2.py": {
    "origen": "tests/test_t443_rutas_r2.py",
-   "sha256": "739fa03263d92289c975f00bdecd37a25e312e51f0cd1062424b6027b3756bb2"
+   "sha256": "e75704dc4c71867644a9686e39a56fd2b804048a574ec892e80a042cd3432883"
   },
   "tests/test_t448_espejo_1mun00.py": {
    "origen": "tests/test_t448_espejo_1mun00.py",
@@ -3066,7 +2737,7 @@
   },
   "tests/test_t502_sevilla_exacto.py": {
    "origen": "tests/test_t502_sevilla_exacto.py",
-   "sha256": "6a485889687d8ee9894d5c467afba994cda251675d062a0cf391fdf583abed06"
+   "sha256": "ff7336be1af534e6325f42447151f9b735d31c1fd51d7aa7355a33ff8ab3fab5"
   },
   "tests/test_t511_presupuesto_ventana.py": {
    "origen": "tests/test_t511_presupuesto_ventana.py",
@@ -3090,7 +2761,7 @@
   },
   "tests/test_t545_legacy.py": {
    "origen": "tests/test_t545_legacy.py",
-   "sha256": "c882218b8f3064986270c46f3e77813ee706b1e319f5cd115ee63d50fde2ee2a"
+   "sha256": "a0841b4685ebe9915ba8e2efd1a9bc90a1336777ceb37d8171782e8dd6cf97c3"
   },
   "tests/test_t546_retirados_arbol.py": {
    "origen": "tests/test_t546_retirados_arbol.py",
@@ -3098,11 +2769,11 @@
   },
   "tests/test_t548_codigo_sin_cita.py": {
    "origen": "tests/test_t548_codigo_sin_cita.py",
-   "sha256": "58fdc05cc05d00833c7a4c7ad95da3e9720be81f11bebe39a10a5a9136a12e5e"
+   "sha256": "3a325c92c2f1d689f716b3c9b7627507ccb071e5765e3ea5f1d9851c10cf824e"
   },
   "tests/test_t550_exigir_revision.py": {
    "origen": "tests/test_t550_exigir_revision.py",
-   "sha256": "79bb569cba3c456307b032c58c5ebd02a581ba208ec009fd5fd0cfcf27995375"
+   "sha256": "ae685e6880f1a706f0744653140ff9dabd3c2a60730d85ed5d8643c13d3d6b41"
   },
   "tests/test_t552_llaves_r2.py": {
    "origen": "tests/test_t552_llaves_r2.py",
@@ -3118,7 +2789,7 @@
   },
   "tests/test_t561_exacto_modelo.py": {
    "origen": "tests/test_t561_exacto_modelo.py",
-   "sha256": "536b3a9a4f71abe09d4c69c7dc855e6e9b3585fbc2f51a529d71e30ecf9f7269"
+   "sha256": "07ae6c463fe87e9b99d1a1fbd909e5482159cbfb730ba52c24eb168cf6796bc8"
   },
   "tests/test_t562_pulido.py": {
    "origen": "tests/test_t562_pulido.py",
@@ -3134,7 +2805,7 @@
   },
   "tests/test_t573_cierre_conserva.py": {
    "origen": "tests/test_t573_cierre_conserva.py",
-   "sha256": "ad1ab1ab5019c2961721fd592d9a69dfdfd438cc07933e894982bfe1e73421d6"
+   "sha256": "7525a49e17dc816be0c1bce59f4bbea99669c43a04b16d9d01420477019d7745"
   },
   "tests/test_t582_publicar_vuelta_atras.py": {
    "origen": "tests/test_t582_publicar_vuelta_atras.py",
@@ -3178,7 +2849,7 @@
   },
   "tests/test_t599_padron_29005.py": {
    "origen": "tests/test_t599_padron_29005.py",
-   "sha256": "059e9ef2526a23e34783002541d985d6304a6943cc0dba76af140e6b25084ce4"
+   "sha256": "321484cf5f5fc516cbb735a1715e4faf40dab246bc7e3df992910dc96cb6fdc5"
   },
   "tests/test_t599_procedencia_historico.py": {
    "origen": "tests/test_t599_procedencia_historico.py",
@@ -3294,7 +2965,7 @@
   },
   "tests/test_t717_aws_con_tope.py": {
    "origen": "tests/test_t717_aws_con_tope.py",
-   "sha256": "0636ecc5b06c53981bfffe746775f26c9240f255909a923d1b3df7bc1aededea"
+   "sha256": "6c471c752f34c45815efbdf29972b5cf0f946dbb6343d925d0edea0399a2e960"
   },
   "tests/test_t718b_nac47_puente_tudela.py": {
    "origen": "tests/test_t718b_nac47_puente_tudela.py",
@@ -3334,7 +3005,7 @@
   },
   "tests/test_t78_rol_herramientas.py": {
    "origen": "tests/test_t78_rol_herramientas.py",
-   "sha256": "1c94052e597a579cc6bd7cefdf738218667bb6657dbd4a4d663f961ff3729958"
+   "sha256": "2eeccb7bf829341b580a2966d7bf158d649885243829ec1840d414349ed77ef4"
   },
   "tests/test_t83a_historico_m07.py": {
    "origen": "tests/test_t83a_historico_m07.py",
@@ -3450,11 +3121,11 @@
   },
   "visor/v2/README.md": {
    "origen": "visor/v2/README.md",
-   "sha256": "b338939435f4974763ca0d7675aa91f145de30ce097597cfe18deba59f574352"
+   "sha256": "81a7f903c7de83c4e80404a45f694089a9f4151f786426c9eb4af0b77d69b293"
   },
   "web/visor/README.md": {
    "origen": "web/visor/README.md",
-   "sha256": "d2109953ac0807b179f9118c79bb4604365ac9cae71cdd26898c796e64212a83"
+   "sha256": "277d0417a3c14051e3157c7085cc292d550cf50fffd488efd1ef3a2ea06e66fc"
   }
  },
  "adaptados": {
@@ -3472,10 +3143,6 @@
   },
   ".github/workflows/p70-archivo.yml": {
    "origen": ".github/workflows/p70-archivo.yml",
-   "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
-  },
-  "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh": {
-   "origen": "docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh",
    "motivo": "D-295: rutas de datos resueltas contra motor/ (raiz_motor)"
   },
   "motor/herramientas/_resolver_ejecucion_completa_core.py": {
