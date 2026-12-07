@@ -11,7 +11,7 @@ on:
   pull_request:
     paths:
       - '.github/workflows/**'
-      - 'procedimiento.sh'
+      - 'operacion/procedimiento.sh'
       - 'herramientas/validar_portfolio_gerrychain50.py'
       - 'tests/test_operational_concurrency_gerrychain50.py'
       - 'tests/test_m05_gerrychain_strategy.py'
@@ -55,7 +55,7 @@ jobs:
         with:
           python-version: '3.11'
       - name: Instalar dependencias reales de ReCom
-        run: python -m pip install --disable-pip-version-check --requirement requirements-gerrychain-m05.lock
+        run: python -m pip install --disable-pip-version-check --requirement operacion/requirements-gerrychain-m05.lock
       - name: Ejecutar y exigir tres regresiones ReCom sin SKIP
         env:
           PYTHONHASHSEED: '0'

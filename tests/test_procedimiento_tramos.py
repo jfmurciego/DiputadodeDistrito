@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 class ProcedimientoTramos(unittest.TestCase):
  def test_guardas_y_etapas_semanticas(self):
-  text=Path("procedimiento.sh").read_text(encoding="utf-8")
+  text=Path("operacion/procedimiento.sh").read_text(encoding="utf-8")
   for token in ("DDD_FROM_STAGE","DDD_TO_STAGE","DDD_CHECKPOINT_MANIFEST","DDD_CHECKPOINT_CACHE_DIR","TERRITORY_PREPARATION","PUBLIC_PRODUCT_PUBLICATION"):
    self.assertIn(token,text)
   self.assertIn("Reenganche requiere DDD_CHECKPOINT_MANIFEST",text)

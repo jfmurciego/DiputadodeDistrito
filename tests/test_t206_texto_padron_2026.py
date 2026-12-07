@@ -17,9 +17,9 @@ class TextoPadron2026(unittest.TestCase):
         self.assertNotIn("padron2026", html + js)
 
     def test_visor_v3_lleva_el_literal(self):
-        html = (RAIZ / "visor/v3/index.html").read_text(encoding="utf-8")
+        html = (RAIZ / "web/visor/v3/index.html").read_text(encoding="utf-8")
         self.assertIn('id="padron-note" class="election-note" hidden>' + LITERAL + "</p>", html)
-        self.assertIn('startsWith("2026")', (RAIZ / "visor/v3/v3.js").read_text(encoding="utf-8"))
+        self.assertIn('startsWith("2026")', (RAIZ / "web/visor/v3/v3.js").read_text(encoding="utf-8"))
     # T-594: la comprobación del visor nacional y de la V4 está en tests/test_visor_v4_texto_padron_2026.py (job web).
 
 

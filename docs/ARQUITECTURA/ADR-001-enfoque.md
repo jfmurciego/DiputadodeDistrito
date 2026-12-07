@@ -47,7 +47,7 @@ Razones:
    (skill `operador` paso 3), ruleset `proteger-main` que exige `pruebas` (cabecera de `revisor-pr.yml`) y hook
    `guardia_git.py`.
 3. Revisor y forense justifican su separación con beneficio medido: 23/24 y 20/20 en el conjunto de oro
-   (`evals/oro/LIBRO_DE_COSTES.md`).
+   (`pruebas/evals/oro/LIBRO_DE_COSTES.md`).
 
 Supuestos: un único propietario humano; repositorio público (minutos de Actions sin coste,
 `CLAUDE.md` «Ejecución 00»); sesiones cloud sin estado entre turnos.
@@ -92,5 +92,5 @@ Se comprueba con `docs/ARQUITECTURA/MADUREZ.md` y las métricas de `orchestracio
 |---|---|---|---|---|---|
 | Humano en lo irreversible | ADR-001 | entorno `produccion`, `no-automerge` | aprobación en GitHub | skill `operador` §3; caso #462 | PASS_WITH_EXCEPTIONS (#462) |
 | Fusión solo con CI verde | ADR-001 | `auto-merge.yml` 1.2.0 | check-run `pruebas` del SHA | #457, #460; prueba #465 | PASS desde 1.2.0 |
-| Quien construye no certifica | ADR-001 | `revisor`, `revisor-pr.yml` | oro 23/24 | `evals/oro/LIBRO_DE_COSTES.md` | PASS (oro); en CI pendiente de secreto (`docs/ESTADO.md`) |
-| Coste medido | ADR-001 | skill `presupuesto`, `metricas-proceso.yml` | libro de costes | `evals/oro/LIBRO_DE_COSTES.md` | parcial: chats sin medir |
+| Quien construye no certifica | ADR-001 | `revisor`, `revisor-pr.yml` | oro 23/24 | `pruebas/evals/oro/LIBRO_DE_COSTES.md` | PASS (oro); en CI pendiente de secreto (`docs/ESTADO.md`) |
+| Coste medido | ADR-001 | skill `presupuesto`, `metricas-proceso.yml` | libro de costes | `pruebas/evals/oro/LIBRO_DE_COSTES.md` | parcial: chats sin medir |

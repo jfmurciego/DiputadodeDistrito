@@ -254,7 +254,7 @@ minúsculas.
 | 8 | **Concurrencia** | Grupos `ddd-full-prod-…`, `ddd-territorial-prod-…`, `ddd-electoral-prod-…`, `ddd-territorial-engine-…`, `ddd-ensemble-…`, `ddd-pages-prod`, `archivar-artefactos-r2` | Corte con ventana congelada (un run viejo y uno nuevo con grupos distintos correrían a la vez); conservar los grupos o renombrarlos solo en esa ventana |
 | 9 | Semilla dependiente del id | `ddd_motor2/semilla.py` | DECISIÓN 6 |
 | 10 | Colisiones AUT/NAC | 9 territorios duplicados (T-170 §7, D-60) | Resolutor por id exacto; `madrid` nunca resuelve a `nac28` |
-| 11 | Enlaces externos y DOI | `datos_abiertos/`, DOI 24093967/24093968 (`docs/ESTADO.md`) | Rutas viejas como puente un ciclo; el DOI publicado no se toca |
+| 11 | Enlaces externos y DOI | `datos/abiertos/`, DOI 24093967/24093968 (`docs/ESTADO.md`) | Rutas viejas como puente un ciclo; el DOI publicado no se toca |
 | 12 | Cadenas automáticas del bot | La 00 encadena legislatura y otra 00 «Reutilizar» como `github-actions[bot]` (`CLAUDE.md`) | En el paso 4, las cadenas de P00 llaman a los ficheros nuevos; identificar runs por territorio |
 
 **DECISIÓN DEL PROPIETARIO 3 — fusión automática y forense.** D-53/D-58 dicen que no se tocan, pero si la 00 pasa a

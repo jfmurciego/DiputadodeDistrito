@@ -267,7 +267,7 @@ class P10DesdeR2(unittest.TestCase):
         self.assertLess(ids.index("r2"), ids.index("acquire"))
         self.assertIn("p10_desde_r2.py preparar", pasos[ids.index("r2")]["run"])
         previo = pasos[ids.index("r2") - 1]
-        self.assertIn("requirements.lock", previo["run"])
+        self.assertIn("operacion/requirements.lock", previo["run"])
         self.assertIn("steps.r2.outputs.desde_r2 != 'true'", pasos[ids.index("acquire")]["if"])
 
     def test_todos_los_pasos_de_adquisicion_llevan_ambas_condiciones(self):

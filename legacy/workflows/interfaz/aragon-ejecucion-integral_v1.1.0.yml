@@ -50,10 +50,10 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          node --check visor/app.js
+          node --check web/visor/app.js
           rm -rf site
           mkdir -p site
-          cp visor/index.html visor/app.js visor/styles.css site/
+          cp web/visor/index.html web/visor/app.js web/visor/styles.css site/
           args=(--site site --static-registry orchestracion/productos_publicos.json)
           if find /tmp/production -type f -name '*_m06_distritos.geojson.zip' -print -quit 2>/dev/null | grep -q .; then
             args+=(--production-root /tmp/production --production-run-id '${{ github.run_id }}')

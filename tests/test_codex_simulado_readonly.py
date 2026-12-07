@@ -6,7 +6,7 @@ import sys
 import tempfile
 import unittest
 
-SIMULATOR = Path(__file__).parents[1] / 'infraestructura/ordenes-manuales/codex_simulado.py'
+SIMULATOR = Path(__file__).parents[1] / 'operacion/infraestructura/ordenes-manuales/codex_simulado.py'
 
 
 class ReadOnlySimulationTests(unittest.TestCase):

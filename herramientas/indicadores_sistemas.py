@@ -10,7 +10,7 @@ CAMBIOS: 1.0.0: fichero nuevo. No toca el motor, el contrato ni la publicación:
 MOTIVO: D-214 (propietario, 26-11): solo los indicadores del paquete H de la auditoría (no es la ficha por mapa, T-470).
 QUÉ HACE: fórmulas puras (gallagher, loosemore_hanby, numero_efectivo, prima_ganador, votos_sin_representacion), escaños reales
   del BOE pasados a partido homologado (`escanos_reales`) y un generador que escribe CSV con sha256 de cada fuente.
-  Mapas: 2023 «publicado» (datos_abiertos/INDEX.json → datos/resultados/MANIFEST.json) o «historico» (datos/resultados/historico/,
+  Mapas: 2023 «publicado» (datos/abiertos/INDEX.json → datos/resultados/MANIFEST.json) o «historico» (datos/resultados/historico/,
   reagregado sobre mapas M06 anteriores: en 2023 difiere del publicado en 42 de 52 provincias). Doble vuelta: `doble_vuelta.resolver`.
   Votos del sistema real = suma de los distritos por provincia (sin CERA); escaños = BOE (con CERA).
 USO: python herramientas/indicadores_sistemas.py --salida docs/ESTUDIOS/T478
@@ -138,7 +138,7 @@ def mapas(eleccion: str, mapa: str) -> list[dict]:
     if mapa == "publicado":
         if eleccion != "202307":
             raise ValueError("Mapas publicados: solo 2023")
-        idx = json.load(open(ROOT / "datos_abiertos/INDEX.json", encoding="utf-8"))["territorios"]
+        idx = json.load(open(ROOT / "datos/abiertos/INDEX.json", encoding="utf-8"))["territorios"]
         man = json.load(open(ROOT / "datos/resultados/MANIFEST.json", encoding="utf-8"))["partidos_runs"]
         for tid, t in sorted(idx.items()):
             ent = man[f"{tid}/{t['resultados']['run_id']}"]
@@ -268,7 +268,7 @@ def generar(salida) -> None:
         for ruta in (_fichero_oficial(e), CONF / "alias_siglas_boe_espejo.csv", CONF / "alias_partidos_generales.csv"):
             fuentes[str(ruta.relative_to(ROOT))] = dv.sha256(ruta)
     for ruta in ("configuracion/bloques_partidos_2026-11-25.csv", "configuracion/poblacion_oficial_provincias_2022-01-01.csv",
-                 "configuracion/poblacion_oficial_provincias_2025-01-01.csv", "datos_abiertos/INDEX.json",
+                 "configuracion/poblacion_oficial_provincias_2025-01-01.csv", "datos/abiertos/INDEX.json",
                  "datos/resultados/MANIFEST.json", "datos/resultados/historico/MANIFEST.json"):
         fuentes[ruta] = dv.sha256(ROOT / ruta)
     _csv(salida / "indicadores.csv", todo["filas"])

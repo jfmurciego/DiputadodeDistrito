@@ -107,7 +107,7 @@ jobs:
         with:
           ref: ${{ inputs.source_ref || github.sha }}
       - name: Validar lanzador común
-        run: bash -n procedimiento.sh
+        run: bash -n operacion/procedimiento.sh
       - id: resolve
         name: Admitir contrato antes de cualquier cálculo
         shell: bash
@@ -467,7 +467,7 @@ jobs:
           -e DDD_OPTIMIZATION_ALGORITHM="${{ inputs.optimization_algorithm }}"
           -e DDD_GERRYCHAIN_ENTRYPOINT="${{ inputs.optimization_algorithm == 'GerryChain 50' && 'gerrychain_50' || inputs.gerrychain_entrypoint }}"
           -e DDD_REQUIRE_UNIQUE_HASHES="${{ inputs.optimization_algorithm == 'GerryChain 50' || inputs.require_unique_hashes }}"
-          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/procedimiento.sh
+          --entrypoint /bin/bash ddd-production:${GITHUB_SHA} /app/operacion/procedimiento.sh
           2>&1 | tee ".ddd-logs/$STAGE.log"
       - name: Publicar final del log de la etapa
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}

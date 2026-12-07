@@ -5,7 +5,7 @@ import struct
 import unittest
 from pathlib import Path
 
-V4 = Path(__file__).resolve().parents[1] / "visor" / "v4"
+V4 = Path(__file__).resolve().parents[1] / "web/visor" / "v4"
 DOM = "https://diputadodedistrito.es/"
 PUBLICAS = ("index.html", "comprender.html", "mapa/index.html")  # las páginas públicas de la V4 (las demás no se publican)
 META = re.compile(r'<meta (?:property|name)="([^"]+)" content="([^"]*)">')

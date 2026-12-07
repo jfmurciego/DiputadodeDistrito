@@ -14,7 +14,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/congreso-piloto-leon.yml'
-      - 'requirements-congreso-piloto.lock'
+      - 'operacion/requirements-congreso-piloto.lock'
       - 'ddd_core/congreso_pilot_adapter.py'
       - 'ddd_core/congreso_bounded_tree_search.py'
       - 'ddd_core/congreso_constructive_witness.py'
@@ -29,7 +29,7 @@ on:
       - 'docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/**'
       - 'inputs/partes/**'
       - 'territorios/congreso/contrato_congreso_2026.json'
-      - 'visor/congreso/**'
+      - 'web/visor/congreso/**'
       - 'tests/test_congreso_pilot_adapter.py'
       - 'tests/test_congreso_bounded_tree_search.py'
       - 'tests/test_congreso_piloto_leon.py'
@@ -59,10 +59,10 @@ jobs:
         with:
           python-version: '3.12.12'
           cache: pip
-          cache-dependency-path: requirements-congreso-piloto.lock
+          cache-dependency-path: operacion/requirements-congreso-piloto.lock
 
       - name: Instalar entorno cartográfico fijado
-        run: python -m pip install --disable-pip-version-check -r requirements-congreso-piloto.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements-congreso-piloto.lock
 
       - name: Pruebas de contrato y regresión analítica
         run: >-
@@ -185,7 +185,7 @@ jobs:
       - name: Construir visor autónomo con ambos pilotos y controles de identidad
         shell: bash
         run: |
-          node --check visor/congreso/congreso.js
+          node --check web/visor/congreso/congreso.js
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -200,9 +200,9 @@ jobs:
           assert len(geo["24"]["features"]) == 4
           assert len(geo["10"]["features"]) == 3
           assert geo["10-split"]["features"]
-          html=Path("visor/congreso/index.html").read_text(encoding="utf-8")
-          css=Path("visor/congreso/styles.css").read_text(encoding="utf-8")
-          js=Path("visor/congreso/congreso.js").read_text(encoding="utf-8")
+          html=Path("web/visor/congreso/index.html").read_text(encoding="utf-8")
+          css=Path("web/visor/congreso/styles.css").read_text(encoding="utf-8")
+          js=Path("web/visor/congreso/congreso.js").read_text(encoding="utf-8")
           payload=json.dumps(geo,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
           html=html.replace('<link href="styles.css" rel="stylesheet">',"<style>"+css+"</style>")
           html=html.replace('<script src="congreso.js"></script>',

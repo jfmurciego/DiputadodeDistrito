@@ -120,7 +120,7 @@ def process_aragon(out: Path) -> dict:
     try:
         import xlrd
     except ImportError as exc:
-        raise RuntimeError("Falta xlrd==2.0.2; instalar requirements-f10-electoral.lock") from exc
+        raise RuntimeError("Falta xlrd==2.0.2; instalar operacion/requirements-f10-electoral.lock") from exc
 
     geography: Counter = Counter()
     cera: Counter = Counter()

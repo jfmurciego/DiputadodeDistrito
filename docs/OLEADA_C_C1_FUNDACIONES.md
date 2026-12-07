@@ -3,7 +3,7 @@
 **Fecha:** 2026-09-21  
 **Estado:** diseño implementado en rama aislada; sin integración productiva.
 
-C1 fija contratos de datos para tres capacidades posteriores: comunidades de interés/comarcas, campañas multi-territorio y dashboard/control plane.
+C1 fija contratos de datos para tres capacidades posteriores: comunidades de interés/comarcas, campañas multi-territorio y web/dashboard/control plane.
 
 ## Seguridad
 

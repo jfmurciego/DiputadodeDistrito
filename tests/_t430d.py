@@ -10,8 +10,8 @@ publicar_web=false
 if [[ "$EVENTO" == "push" && "$files" != "todo" && -n "$files" ]]; then
   rc=0; ajeno="$(grep -vE "$RUTAS_WEB" <<<"$files")" || rc=$?  # 0: hay ajenos; 1: ninguno; >1: error de grep -> no se publica
   if (( rc > 1 )); then echo "::notice::No se pudo clasificar el push como solo web (grep rc=$rc): no se publica la web."
-  elif [[ -z "$ajeno" ]] && grep -qE '^visor/v4/' <<<"$files"; then publicar_web=true
-  elif grep -qE '^visor/v4/' <<<"$files"; then echo "::warning::El push toca visor/v4/ junto con otros ficheros: la web en R2 no se publica sola; queda atrás hasta la siguiente P40."; fi
+  elif [[ -z "$ajeno" ]] && grep -qE '^web/visor/v4/' <<<"$files"; then publicar_web=true
+  elif grep -qE '^web/visor/v4/' <<<"$files"; then echo "::warning::El push toca web/visor/v4/ junto con otros ficheros: la web en R2 no se publica sola; queda atrás hasta la siguiente P40."; fi
 fi
 echo "publicar_web=$publicar_web" >> "$GITHUB_OUTPUT"
 echo "publicar_web=$publicar_web"

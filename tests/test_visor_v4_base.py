@@ -1,12 +1,12 @@
-"""T-415 PR 1: base de visor/v4 (portada). Esperados literales, no recalculados."""
+"""T-415 PR 1: base de web/visor/v4 (portada). Esperados literales, no recalculados."""
 import hashlib
 import json
 import re
 import unittest
 from pathlib import Path
 
-V4 = Path(__file__).resolve().parent.parent / "visor" / "v4"
-DOCS = Path(__file__).resolve().parent.parent / "documentacion_publica" / "docs"
+V4 = Path(__file__).resolve().parent.parent / "web/visor" / "v4"
+DOCS = Path(__file__).resolve().parent.parent / "documentacion/documentacion_publica" / "docs"
 # T-423: páginas para el público general (Metodología y Comprender): ni jerga técnica ni códigos internos
 JERGA = ["commit", "GerryChain", "GeoJSON", "ZIP", "sha256", "SHA-256", "R2", "workflow", "artefacto", "checkpoint", "ensemble",
          "CRS", "JSON", "CSV", "hash", "run", "grafo", "pipeline", "portfolio", "script", "repositorio", "legacy"]
@@ -26,7 +26,7 @@ class PortadaV4(unittest.TestCase):
         for pag in PAGINAS:
             h = _txt(pag)
             for ref in re.findall(r'(?:href|src)="([^"#:?]+)(?:[?#][^"]*)?"', h):
-                if ref.startswith("docs/"):  # T-423: Datos, Metodología y Fuentes las genera P40 (Zensical) de documentacion_publica/docs/*.md (T-428: V4 en la raíz)
+                if ref.startswith("docs/"):  # T-423: Datos, Metodología y Fuentes las genera P40 (Zensical) de documentacion/documentacion_publica/docs/*.md (T-428: V4 en la raíz)
                     self.assertTrue((DOCS / ref[len("docs/"):].replace(".html", ".md")).is_file(), f"{pag}: {ref}")
                     continue
                 destino = (V4 / ref).resolve()
@@ -59,7 +59,7 @@ class PortadaV4(unittest.TestCase):
         self.assertIn('href="mapa/"', _txt("index.html"))
 
     def test_cabecera_identica_en_todas_las_paginas(self):
-        # T-423: una sola plantilla (visor/v4/cabecera.html); cada página la copia con sus rutas; solo cambia aria-current
+        # T-423: una sola plantilla (web/visor/v4/cabecera.html); cada página la copia con sus rutas; solo cambia aria-current
         plantilla = _txt("cabecera.html").split("-->\n", 1)[1].strip()
         self.assertEqual(plantilla.count("<a "), 5)  # marca + 4 del menú; sin botones a la derecha en ninguna página
         quitar = lambda h: re.sub(r'\{% if actual == "[^"]+" %\}|\{% endif %\}| aria-current="page"', "", h)
@@ -195,7 +195,7 @@ class PortadaV4(unittest.TestCase):
         for t in ("Qué cambia", "Tu distrito", "La doble vuelta", "Qué no es", "Para saber más"):
             self.assertIn(t, titulos)
         # 350 escaños y 407 distritos: suma de «escanos» y «k407» de visor/v2/datos/provincias.json (Huesca: 3 → 2)
-        prov = json.loads((V4.parent / "v2/datos/provincias.json").read_text(encoding="utf-8"))["features"]
+        prov = json.loads((V4.parent.parent.parent / "visor/v2/datos/provincias.json").read_text(encoding="utf-8"))["features"]
         self.assertEqual((sum(f["properties"]["escanos"] for f in prov), sum(f["properties"]["k407"] for f in prov)), (350, 407))
         hu = next(f["properties"] for f in prov if f["properties"]["nombre"] == "Huesca")
         self.assertEqual((hu["escanos"], hu["k407"]), (3, 2))
@@ -205,7 +205,7 @@ class PortadaV4(unittest.TestCase):
             self.assertIn(ref, re.search(r'class="routes saber-mas".*?</section>', h, re.S).group(0))
 
     def test_pie_identico_con_reserva_y_sin_auditoria(self):
-        # T-423: un solo pie (visor/v4/pie.html) en todas las páginas, con la reserva de acciones legales visible y sin enlace a la auditoría
+        # T-423: un solo pie (web/visor/v4/pie.html) en todas las páginas, con la reserva de acciones legales visible y sin enlace a la auditoría
         pie = _txt("pie.html").split("-->\n", 1)[1].strip()
         self.assertIn("El autor se reserva el ejercicio de las acciones legales", pie)
         self.assertNotIn("<a ", pie)
@@ -220,7 +220,7 @@ class PortadaV4(unittest.TestCase):
         import shutil, subprocess
         if not shutil.which("node"):
             self.skipTest("sin node")
-        r = subprocess.run(["node", str(V4.parent.parent / "tests/test_visor_v4_video.js")], capture_output=True, text=True)
+        r = subprocess.run(["node", str(V4.parent.parent.parent / "tests/test_visor_v4_video.js")], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_doble_vuelta_en_comprender(self):

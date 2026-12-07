@@ -305,7 +305,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Instalar entorno geoespacial para reutilización
         if: ${{ needs.p11_resolver.outputs.reuse_enabled == 'true' && needs.p11_resolver.outputs.registered_run_id != '' }}
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - name: Verificar entorno geoespacial para reutilización
         if: ${{ needs.p11_resolver.outputs.reuse_enabled == 'true' && needs.p11_resolver.outputs.registered_run_id != '' }}
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
@@ -382,7 +382,7 @@ jobs:
           echo "reused_candidate=true" >> "$GITHUB_OUTPUT"
       - name: Instalar entorno geoespacial para el paquete de R2
         if: ${{ steps.previous.outputs.reused_candidate != 'true' }}
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - id: r2
         name: Paquete P10 desde R2 (consulta al INE sin descargar)
         if: ${{ steps.previous.outputs.reused_candidate != 'true' }}
@@ -501,7 +501,7 @@ jobs:
           git config --local http.https://github.com/.extraheader "AUTHORIZATION: basic $(printf 'x-access-token:%s' "$token" | base64 -w0)"
           echo "Registro con la app propia (exenta en el ruleset proteger-main)."
       - name: Instalar entorno geoespacial de registro
-        run: python -m pip install --disable-pip-version-check -r requirements.lock
+        run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
       - name: Verificar entorno geoespacial de registro
         run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2

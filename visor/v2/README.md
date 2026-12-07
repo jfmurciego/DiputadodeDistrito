@@ -1,7 +1,9 @@
 <!--
 Nombre: Visor v2 (vista previa privada)
-Versión: 1.0.0
-Fecha: 2026-11-08
+Versión: 1.0.1
+CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
+Fecha: 2026-12-07
+Anterior: legacy/visor/v2/README_v1.0.0_20261108.md
 Alcance: visor/v2/ (T-109, D-24)
 Estado: candidato
 Cambios/motivo: fichero nuevo; implementa la especificación docs/ARQUITECTURA/visor_v2/
@@ -10,14 +12,14 @@ Anterior: ninguna (fichero nuevo)
 
 # Visor v2 · vista previa privada
 
-Implementa `docs/ARQUITECTURA/visor_v2/LEEME.md`. **No está enlazado ni publicado**: la v1 (`visor/`, `visor/nacional/`) sigue igual
+Implementa `docs/ARQUITECTURA/visor_v2/LEEME.md`. **No está enlazado ni publicado**: la v1 (`web/visor/`, `web/visor/nacional/`) sigue igual
 hasta que el propietario apruebe esta versión.
 
 ## Verla (Mac, zsh), desde la raíz del repositorio en la rama de la PR
 ```
 python3 -m http.server 8000
 ```
-y abrir `http://localhost:8000/visor/v2/` (con `?edit=1` aparece «Editar textos»). Alternativa, un solo fichero que se abre con doble clic:
+y abrir `http://localhost:8000/visor/v2/` (con `?edit=1` aparece «Editar textos»). `visor/v2/` se queda en la raíz y se agrupará en `web/` en la fase 2 (lo usa `ddd_ensemble`). Alternativa, un solo fichero que se abre con doble clic:
 `python3 visor/v2/construir_vista_previa.py ~/Desktop/visor_v2.html` (necesita internet para MapLibre).
 
 ## Datos

@@ -77,7 +77,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          docker run --rm -v "$PWD:/app" -w /app -e DDD_PARAMS="${{ steps.setup.outputs.params }}" -e DDD_RUN_ID="${{ steps.setup.outputs.run_id }}" -e DDD_FROM_STAGE="${{ inputs.from_stage }}" -e DDD_TO_STAGE="${{ inputs.to_stage }}" -e DDD_CHECKPOINT_MANIFEST="${{ steps.materialize.outputs.manifest }}" -e DDD_CHECKPOINT_CACHE_DIR="${{ steps.setup.outputs.cache_dir }}" --entrypoint /app/procedimiento.sh ddd-g10:${{ github.sha }}
+          docker run --rm -v "$PWD:/app" -w /app -e DDD_PARAMS="${{ steps.setup.outputs.params }}" -e DDD_RUN_ID="${{ steps.setup.outputs.run_id }}" -e DDD_FROM_STAGE="${{ inputs.from_stage }}" -e DDD_TO_STAGE="${{ inputs.to_stage }}" -e DDD_CHECKPOINT_MANIFEST="${{ steps.materialize.outputs.manifest }}" -e DDD_CHECKPOINT_CACHE_DIR="${{ steps.setup.outputs.cache_dir }}" --entrypoint /app/operacion/procedimiento.sh ddd-g10:${{ github.sha }}
       - if: always()
         uses: actions/upload-artifact@v6
         with:

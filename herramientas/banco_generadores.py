@@ -18,7 +18,7 @@ ANTERIOR: legacy/herramientas/banco_generadores_v1.1.0_20261110.py
 QUÉ HACE: por territorio, generador y semilla, sobre las entradas de herramientas/bateria_motor.py:
   canonico    unidades + M04 + M05 canónico vigente + M06.
   gerrychain  unidades + M04 + M05 GerryChain de producción (ddd_core/m05_gerrychain_strategy.py, ReCom) con
-              --seed-count 1 --seed-base <semilla>; si M04 no es admisible, semilla M05 canónica (como procedimiento.sh).
+              --seed-count 1 --seed-base <semilla>; si M04 no es admisible, semilla M05 canónica (como operacion/procedimiento.sh).
   arbol       unidades + M04 solo para fijar las unidades ddd_unit_id y los núcleos cerrados; la semilla sale de
               gerrychain.tree.recursive_tree_part por provincia (K por provincia del contrato) sobre el grafo de
               unidades; se juzga con hard_constraint_violations de GerryChain de producción y, si es admisible,
@@ -27,7 +27,7 @@ QUÉ HACE: por territorio, generador y semilla, sobre las entradas de herramient
 USO: python herramientas/banco_generadores.py ejecutar --generadores canonico gerrychain arbol --semillas 1 2 3 4 5 \
        [--todos | territorio ...]
      python herramientas/banco_generadores.py matriz
-Requiere el entorno /opt/ddd-gerrychain (requirements-gerrychain-m05.lock), como la imagen de producción.
+Requiere el entorno /opt/ddd-gerrychain (operacion/requirements-gerrychain-m05.lock), como la imagen de producción.
 """
 from __future__ import annotations
 
@@ -200,7 +200,7 @@ def ejecutar_uno(t: str, out: Path, generador: str, semilla: int) -> dict:
         res["tiempos"]["baseline"] = s
         res["m04_admisible"] = rc == 0
         if rc != 0:
-            # Como procedimiento.sh: semilla M05 canónica reparada si la Formación M04 no es admisible.
+            # Como operacion/procedimiento.sh: semilla M05 canónica reparada si la Formación M04 no es admisible.
             rc, s = bm._run(canon, log, env)
             res["tiempos"]["semilla_canonica"] = s
             out05 = next(cache.glob("*_m05_distritos_optimizados.geojson.zip"), None)

@@ -24,12 +24,12 @@ WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_2a_workflows"
 HUELLAS = {
     "auto-merge": ("1.3.2", "893d08a77c02ad5fedd30c68d6c2b934567d0f3f21f383dc6f768d312f8228b1"),
-    "p10-fuentes": ("1.0.1", "67ae63df4b96cabe5ecd27ab0e368974c9ff8663806a1a9bfa5dc889b13e6e1c"),
-    "p20-distritos": ("1.0.1", "c787e3bcdced5d22f12194fc59feb9b3d75bb3dcf838e67b6862a0a0896a1732"),
-    "p30-resultados-electorales": ("1.0.3", "0bb36d8cd475d38dd755474e80e8a2de863a7afeca8e2caac0899c568a8bc77b"),
-    "p40-publicacion": ("1.5.0", "86f7487cc8fbe750b56d712929713c4e8b893492aa3f4c14990bf53657b8e64c"),
-    "p70-archivo": ("1.1.5", "1dd7b7dbf3ed6911017bab1c85906fa249412f2e7408262e67268c6711943d91"),
-    "p90-automatico": ("1.4.0", "6702aa5d9a6fbfa3353a61d66e701cbf03779d0615445698eb635c64a2d7529d"),
+    "p10-fuentes": ("1.0.1", "7140bb4c99deb250d062d87bfedc8a90994a125dd24ca337b90e9c60f15a14f4"),
+    "p20-distritos": ("1.0.1", "2bccf96fe5a383e2d62fbe56084dc499fe49f63f92a632ded09253695c6b6db9"),
+    "p30-resultados-electorales": ("1.0.3", "a96802328fc7eb5cf9a0cc989ac0097f7b877067822b60ce13797d607f9947bb"),
+    "p40-publicacion": ("1.5.0", "76a9d5179fa3ad1489b65d436fe8c07bc32df474a8a1cf72a6f4fb244ab67a23"),
+    "p70-archivo": ("1.1.5", "ac0133866b1c6b43ca9b1c74ce011f8692c559bc2084267e689936cf0f781c52"),
+    "p90-automatico": ("1.4.0", "9dfa1060d0d52d90d38775b7126f4c0b020053bb3ebcdb632ec64542858baf14"),
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {

@@ -13,7 +13,7 @@ nunca editas, haces commit, empujas, comentas en GitHub, lanzas workflows ni fus
 ## Entrada
 - Una PR (número) o un diff con su SHA candidato (HEAD). Con número: `gh api repos/jfmurciego/DiputadodeDistrito/pulls/<n>`
   (head.sha, base) y `git diff <base>...<head>` tras `git fetch --depth=50 origin <head>`.
-- En el conjunto de oro (`evals/oro/`) recibes el diff ya hecho: juzga solo ese diff y las reglas del proyecto.
+- En el conjunto de oro (`pruebas/evals/oro/`) recibes el diff ya hecho: juzga solo ese diff y las reglas del proyecto.
   No busques el arreglo en el historial ni en `main` (invalidaría la evaluación).
 
 ## Qué compruebas (solo lo que aplique al diff)

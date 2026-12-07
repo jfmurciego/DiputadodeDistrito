@@ -32,8 +32,8 @@ class Visor(unittest.TestCase):
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_buscar_js_pesa_poco_y_no_esta_en_la_carga_inicial(self):
-        self.assertLessEqual(len(gzip.compress((RAIZ / "visor/v4/mapa/buscar.js").read_bytes(), 9)), 8 * 1024)
-        self.assertNotIn("buscar.js", (RAIZ / "visor/v4/mapa/index.html").read_text(encoding="utf-8"))
+        self.assertLessEqual(len(gzip.compress((RAIZ / "web/visor/v4/mapa/buscar.js").read_bytes(), 9)), 8 * 1024)
+        self.assertNotIn("buscar.js", (RAIZ / "web/visor/v4/mapa/index.html").read_text(encoding="utf-8"))
 
 
 def lector_independiente(zip_ruta, muni_repartidos, dist_por_seccion):
@@ -76,7 +76,7 @@ class TodosLosTramos(unittest.TestCase):
             r = c.construir(Path(ZIP), RAIZ, tmp / "calles")
             c.construir(Path(ZIP), RAIZ, tmp / "con_codigos", con_codigos=True)  # mismo índice con el código de cada vía, para casar tramos
             # composición publicada leída aquí por separado: sección → distrito público (id interno + 1)
-            idx = json.loads((RAIZ / "datos_abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"]
+            idx = json.loads((RAIZ / "datos/abiertos/INDEX.json").read_text(encoding="utf-8"))["territorios"]
             dist, por_mun = {}, collections.defaultdict(set)
             for t in idx:
                 with open(vigente_publicado(t, RAIZ).ruta, encoding="utf-8") as fh:

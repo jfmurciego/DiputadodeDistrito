@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 GAL = ROOT / "visor" / "v2" / "galeria"
-V4 = ROOT / "visor" / "v4" / "mapa"
+V4 = ROOT / "web/visor" / "v4" / "mapa"
 PROV = ["%02d" % i for i in range(1, 53)]
 
 

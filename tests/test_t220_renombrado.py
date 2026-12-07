@@ -27,9 +27,9 @@ SHA_TABLA = "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee"  
 # config/elecciones: contratos electorales con sha256 anclado en evidencias electorales (no cambian de contenido).
 # Rutas donde un id viejo es histórico o trazabilidad (se leen vía ddd_core.territorio_ids.resolver_id).
 EXENTOS = (
-    "legacy/", "docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos_abiertos/",
-    "resultados/", "publicado/", "evals/", "diagnostico/", "fuentes/observatorio_autonomicas/",
-    "dashboard/", "infraestructura/ordenes-manuales/",  # generado (estado operativo) e histórico (órdenes manuales)
+    "legacy/", "docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos/abiertos/",
+    "datos/resultados/", "publicado/", "pruebas/evals/", "diagnostico/", "fuentes/observatorio_autonomicas/",
+    "web/dashboard/", "operacion/infraestructura/ordenes-manuales/",  # generado (estado operativo) e histórico (órdenes manuales)
     "configuracion/notacion_territorial.csv", "configuracion/equivalencias_territorios.csv",
     "configuracion/equivalencia_secciones_congreso_2023.json",  # derivado de datos/ (equivalencia_congreso_2023.py)
     "ddd_core/territorio_ids.py", "tests/test_t220_renombrado.py", "tests/test_resolver_territorio.py",
@@ -69,8 +69,8 @@ EXENTOS = (
     "tests/test_f10_derived_doors.py",
     "tests/test_f10_valencia_2023_durable_receipt.py",
     "tests/test_f10_interannual_correspondence.py",
-    # Visor V3 (T-292): lee datos_abiertos/INDEX.json y las URL públicas, que conservan ids viejos (D-61); convivencia un ciclo.
-    "visor/v3/", "tests/test_visor_v3_ui.js", "tests/test_preparar_portada_v3.py",
+    # Visor V3 (T-292): lee datos/abiertos/INDEX.json y las URL públicas, que conservan ids viejos (D-61); convivencia un ciclo.
+    "web/visor/v3/", "tests/test_visor_v3_ui.js", "tests/test_preparar_portada_v3.py",
 )
 # Ficheros donde la palabra es otra cosa (slug de provincia, clave de un informe de población, zona del mapa).
 NO_ES_ID = {
@@ -81,17 +81,17 @@ NO_ES_ID = {
     "herramientas/resumir_preflight_nacional.py": "nombre de variable",
     "herramientas/procesar_f10_resultados_aragon_cyl.py": "variables y carpetas de originales F10 (evidencia histórica)",
     "herramientas/preflight_caceres_n08.py": "herramienta N08 con su sha256 anclado en la campaña nacional (histórica)",
-    "visor/nacional/nacional.js": "zona del mapa", "visor/nacional/index.html": "zona del mapa",
+    "web/visor/nacional/nacional.js": "zona del mapa", "web/visor/nacional/index.html": "zona del mapa",
     # T-423: copias exactas de la V3 dentro del Explorar de la V4 (mismos datos públicos e ids, D-61). Solo estos tres ficheros:
-    # dv.js, el código nuevo y cualquier fichero que se añada a visor/v4/mapa/ siguen vigilados (test_explorar_v4_solo_copias_de_v3).
-    "visor/v4/mapa/explorar.js": "copia de visor/v3/v3.js (ids públicos de la V3)",
-    "visor/v4/mapa/calendario.json": "copia de visor/v3/calendario.json (ids públicos de la V3)",
-    "visor/v4/mapa/index.html": "copia de visor/v3/index.html (botón «canarias» del encuadre)",
+    # dv.js, el código nuevo y cualquier fichero que se añada a web/visor/v4/mapa/ siguen vigilados (test_explorar_v4_solo_copias_de_v3).
+    "web/visor/v4/mapa/explorar.js": "copia de web/visor/v3/v3.js (ids públicos de la V3)",
+    "web/visor/v4/mapa/calendario.json": "copia de web/visor/v3/calendario.json (ids públicos de la V3)",
+    "web/visor/v4/mapa/index.html": "copia de web/visor/v3/index.html (botón «canarias» del encuadre)",
 }
 EXENTOS_RE = re.compile(r"^territorios/[^/]+/(evidencia|resultados|inputs|docs|config/elecciones)/|^territorios/[^/]+/[^/]+\.md$"
                         r"|^territorios/congreso350_|^territorios/congreso/")
-CODIGO = ("herramientas/", "ddd_core/", "ddd_motor2/", "ddd_ensemble/", "modulos/", ".github/", "procedimiento.sh",
-          "visor/")
+CODIGO = ("herramientas/", "ddd_core/", "ddd_motor2/", "ddd_ensemble/", "modulos/", ".github/", "operacion/procedimiento.sh",
+          "web/visor/")
 
 
 def _ls_files() -> list[str]:
@@ -198,7 +198,7 @@ class SinIdsViejos(unittest.TestCase):
         token = re.compile(rf"(?<![A-Za-z0-9_.\-])({alt})(?![A-Za-z0-9_\-])")
         # URL, rutas públicas o de datos derivados (no se renombran, D-61) y claves R2 `<id>/<run>/…`.
         # y nombres de fichero de datos derivados (`congreso_soria.csv`, `<id>.zip` de un M06 publicado).
-        url = re.compile(r"\w+://\S+|(site/data|resultados/finales|diagnostico/auto)/\w+|\bdatos(_abiertos)?/[\w/.\-]+"
+        url = re.compile(r"\w+://\S+|(site/data|datos/resultados/finales|diagnostico/auto)/\w+|\bdatos(_abiertos)?/[\w/.\-]+"
                          r"|(?<![\w/])(docs|resultados|data)/[\w/.\-]+|\b\w+\.(csv|zip)\b|(?<![\w/])\w+/\d+(?=[/\"'])")
         alias = re.compile(r"\b(aut|nac)\d\d\b")  # una línea que nombra el id viejo y el nuevo documenta el alias
         malos = []
@@ -222,11 +222,11 @@ class SinIdsViejos(unittest.TestCase):
 
 class ExplorarV4(unittest.TestCase):
     def test_explorar_v4_solo_copias_de_v3(self):
-        # control negativo (revisor de #939): la exención no es la carpeta; dv.js y cualquier fichero nuevo de visor/v4/mapa/ se vigilan
-        exentos = sorted(f for f in _ls_files() if f.startswith("visor/v4/mapa/") and _exento(f))
-        self.assertEqual(exentos, ["visor/v4/mapa/calendario.json", "visor/v4/mapa/explorar.js", "visor/v4/mapa/index.html"])
-        for f in ("visor/v4/mapa/dv.js", "visor/v4/mapa/explorar.css", "visor/v4/mapa/nuevo.js", "visor/v4/mapa/datos/INDEX.json",
-                  "visor/v4/mapa/explorar.js.bak", "tests/test_visor_v4_explorar.js"):
+        # control negativo (revisor de #939): la exención no es la carpeta; dv.js y cualquier fichero nuevo de web/visor/v4/mapa/ se vigilan
+        exentos = sorted(f for f in _ls_files() if f.startswith("web/visor/v4/mapa/") and _exento(f))
+        self.assertEqual(exentos, ["web/visor/v4/mapa/calendario.json", "web/visor/v4/mapa/explorar.js", "web/visor/v4/mapa/index.html"])
+        for f in ("web/visor/v4/mapa/dv.js", "web/visor/v4/mapa/explorar.css", "web/visor/v4/mapa/nuevo.js", "web/visor/v4/mapa/datos/INDEX.json",
+                  "web/visor/v4/mapa/explorar.js.bak", "tests/test_visor_v4_explorar.js"):
             self.assertFalse(_exento(f), f)
         alt = "|".join(sorted(map(re.escape, _viejos()), key=len, reverse=True))
         token = re.compile(rf"(?<![A-Za-z0-9_.\-])({alt})(?![A-Za-z0-9_\-])")

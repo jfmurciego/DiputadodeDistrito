@@ -6,7 +6,7 @@ ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: al compartir la web (WhatsApp, X…) no salía imagen ni icono: `og:image` apuntaba a `assets/compartir-1200x630.jpg`, que no existía,
   y la V4 no declaraba icono.
 QUÉ HACE (a mano, en local; no lo usa ningún workflow):
-  - `assets/compartir-1200x630.jpg`: captura con Chromium (Playwright, preinstalado en la sesión) de `visor/v4/compartir-tarjeta.html`
+  - `assets/compartir-1200x630.jpg`: captura con Chromium (Playwright, preinstalado en la sesión) de `web/visor/v4/compartir-tarjeta.html`
     (los textos, ilustraciones y estilos de la portada; no se publica) a 1200×630, JPEG progresivo de calidad 82.
   - Iconos desde `assets/logotipo_espana.webp` (el logotipo de la cabecera), centrado sobre el fondo de la web (#0b0d0e):
     `assets/favicon.ico` (16, 32 y 48 px), `assets/icono-32.png` y `assets/apple-touch-icon.png` (180 px).
@@ -25,7 +25,7 @@ from pathlib import Path
 from PIL import Image
 
 RAIZ = Path(__file__).resolve().parents[1]
-V4 = RAIZ / "visor" / "v4"
+V4 = RAIZ / "web/visor" / "v4"
 FONDO = (11, 13, 14)  # --coal de styles.css
 CAPTURA_JS = """
 const { chromium } = require('playwright');

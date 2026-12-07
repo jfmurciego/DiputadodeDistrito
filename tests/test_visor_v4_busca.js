@@ -6,7 +6,7 @@
 const assert = require("node:assert/strict");
 const fs = require("node:fs"), path = require("node:path");
 const ROOT = path.resolve(__dirname, "..");
-const B = require(path.join(ROOT, "visor/v4/mapa/buscar.js"));
+const B = require(path.join(ROOT, "web/visor/v4/mapa/buscar.js"));
 
 assert.equal(B.normalizar("  Álvarez  de CASTRO, nº 3 "), "alvarez de castro n 3");
 const m = { m: "00000", v: [
@@ -38,11 +38,11 @@ assert.match(B.texto({ estado: "fuera", distritos: [] }, "Madrid"), /no consta/)
 assert.match(B.ATRIBUCION, /Elaboración propia con datos extraídos del sitio web del INE: www\.ine\.es/);
 
 // bandera: encendida (T-605); el HTML del mapa no enlaza buscar.js (no cuenta en la carga inicial)
-const ex = fs.readFileSync(path.join(ROOT, "visor/v4/mapa/explorar.js"), "utf8");
+const ex = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/explorar.js"), "utf8");
 assert.match(ex, /const BUSCA_TU_DISTRITO=true;/);
-assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "visor/v4/mapa/index.html"), "utf8"), /buscar\.js/);
+assert.doesNotMatch(fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/index.html"), "utf8"), /buscar\.js/);
 // privacidad: el módulo solo pide ficheros por código de municipio
-const js = fs.readFileSync(path.join(ROOT, "visor/v4/mapa/buscar.js"), "utf8");
+const js = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/buscar.js"), "utf8");
 assert.deepEqual([...js.matchAll(/cfg\.pedir\(([^)]*)\)/g)].map(x => x[1]).sort(), ['cfg.base + "municipios.json"', 'cfg.base + S.muni[0] + ".json"']);
 assert.doesNotMatch(js, /history\.|location\.|sendBeacon|XMLHttpRequest|\bfetch\(/);
 console.log("busca: ok");

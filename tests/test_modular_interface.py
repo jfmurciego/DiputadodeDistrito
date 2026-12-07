@@ -72,7 +72,7 @@ class ModularWorkflowContractTests(unittest.TestCase):
 
 
     def test_launcher_supports_explicit_chain_state_without_changing_stage_map(self):
-        text = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
+        text = (ROOT / "operacion/procedimiento.sh").read_text(encoding="utf-8")
         self.assertIn('CHAIN_STATE="${DDD_CHAIN_STATE:-}"', text)
         for stage in range(1, 9):
             self.assertIn(f"M{stage:02d}) echo {stage}", text)

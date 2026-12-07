@@ -389,9 +389,9 @@ class WorkflowP40(unittest.TestCase):
     def test_p40_copia_visor_v4_completo_antes_del_paso_de_datos(self):
         n = [s.get("name") for s in self.wf["jobs"]["publicar"]["steps"]]
         construir = next(s for s in self.wf["jobs"]["publicar"]["steps"] if s.get("name") == "Construir sitio candidato completo")
-        self.assertIn("cp -R visor/v4/. /tmp/site-candidate/v4/", construir["run"])
+        self.assertIn("cp -R web/visor/v4/. /tmp/site-candidate/v4/", construir["run"])
         self.assertLess(n.index("Construir sitio candidato completo"), n.index(self.paso["name"]))  # la copia va antes: el paso añade v4/mapa/datos/ encima
-        for intacto in ("cp -R visor/v2/. /tmp/site-candidate/v2/", "cp visor/v3/index.html visor/v3/v3.css visor/v3/v3.js visor/v3/calendario.json /tmp/site-candidate/v3/"):
+        for intacto in ("cp -R visor/v2/. /tmp/site-candidate/v2/", "cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/"):
             self.assertIn(intacto, construir["run"])  # V2 y V3 siguen igual
 
     def test_v4_llega_al_sitio_con_sus_datos(self):
@@ -399,14 +399,14 @@ class WorkflowP40(unittest.TestCase):
         import re
         import subprocess
         construir = next(s for s in self.wf["jobs"]["publicar"]["steps"] if s.get("name") == "Construir sitio candidato completo")
-        lineas = [l.split("  #")[0].strip() for l in construir["run"].splitlines() if "visor/v4/" in l and "site-candidate/v4" in l]
+        lineas = [l.split("  #")[0].strip() for l in construir["run"].splitlines() if "web/visor/v4/" in l and "site-candidate/v4" in l]
         self.assertEqual(len(lineas), 2)  # copia + borrado de lo no público
         linea = " && ".join(lineas[:1]) + "\n" + lineas[1]
         with tempfile.TemporaryDirectory() as site, tempfile.TemporaryDirectory() as t:
             subprocess.run(["bash", "-c", linea.replace("/tmp/site-candidate", site)], cwd=ROOT, check=True)
             for f in ("index.html", "mapa/dv.js"):
                 self.assertTrue((Path(site) / "v4" / f).is_file(), f)
-            excluidas = [l for l in (ROOT / "visor/v4/NO_PUBLICAR.txt").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
+            excluidas = [l for l in (ROOT / "web/visor/v4/NO_PUBLICAR.txt").read_text(encoding="utf-8").splitlines() if l and not l.startswith("#")]
             for e in excluidas:  # lo listado no llega al sitio
                 self.assertFalse((Path(site) / "v4" / e).exists(), e)
             for f in ("index.html", "comprender.html", "styles.css", "tokens-bloques.css", "mapa/index.html", "mapa/dv.js", "mapa/explorar.js", "mapa/explorar.css", "mapa/calendario.json"):
@@ -423,12 +423,12 @@ class WorkflowP40(unittest.TestCase):
             self.assertIsNone(re.search(r"\.\.", linea.replace("*..*", "")))
 
     def test_la_lista_de_no_publicar_es_segura(self):
-        lista = (ROOT / "visor/v4/NO_PUBLICAR.txt").read_text(encoding="utf-8").splitlines()
+        lista = (ROOT / "web/visor/v4/NO_PUBLICAR.txt").read_text(encoding="utf-8").splitlines()
         entradas = [l for l in lista if l and not l.startswith("#")]
         self.assertTrue(entradas)
         for e in entradas:
-            self.assertFalse(e.startswith("/") or ".." in e, e)  # nada fuera de visor/v4/
-            self.assertTrue((ROOT / "visor/v4" / e).exists(), f"{e} no existe en visor/v4/: lista desfasada")
+            self.assertFalse(e.startswith("/") or ".." in e, e)  # nada fuera de web/visor/v4/
+            self.assertTrue((ROOT / "web/visor/v4" / e).exists(), f"{e} no existe en web/visor/v4/: lista desfasada")
 
     def test_va_antes_de_validar_el_sitio_y_sin_entradas_nuevas(self):
         n = [s.get("name") for s in self.wf["jobs"]["publicar"]["steps"]]

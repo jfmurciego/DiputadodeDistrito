@@ -237,17 +237,17 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check pyproj PyYAML==6.0.2
-          node --check visor/app.js
-          node --check visor/escenarios.js
-          node --check visor/nacional/nacional.js
+          node --check web/visor/app.js
+          node --check web/visor/escenarios.js
+          node --check web/visor/nacional/nacional.js
           node --check visor/v2/v2.js
           test -f publicado/dashboard/index.html
           test -f publicado/dashboard/app.js
           test -f publicado/dashboard/styles.css
           test -f publicado/dashboard/status.json
-          test -f dashboard/hemiciclo.html
-          test -f datos_abiertos/INDEX.json
-          python -c "import json,sys; json.load(open('dashboard/hemiciclo.json',encoding='utf-8'))"
+          test -f web/dashboard/hemiciclo.html
+          test -f datos/abiertos/INDEX.json
+          python -c "import json,sys; json.load(open('web/dashboard/hemiciclo.json',encoding='utf-8'))"
           test -f "$PUBLICATION_REGISTRY"
           python -m py_compile herramientas/preparar_visor_ejecucion.py herramientas/evaluar_publicacion_visor.py herramientas/registro_publicaciones_visor.py
           mkdir -p .ddd-publication
@@ -549,19 +549,19 @@ jobs:
         run: |
           set -euo pipefail
           rm -rf /tmp/site-candidate && mkdir -p /tmp/site-candidate/dashboard /tmp/site-candidate/nacional /tmp/site-candidate/docs /tmp/site-candidate/v2 /tmp/site-candidate/v3
-          cp visor/index.html visor/app.js visor/escenarios.js visor/styles.css /tmp/site-candidate/
+          cp web/visor/index.html web/visor/app.js web/visor/escenarios.js web/visor/styles.css /tmp/site-candidate/
           cp -R publicado/dashboard/. /tmp/site-candidate/dashboard/
-          cp dashboard/hemiciclo.html dashboard/hemiciclo.json /tmp/site-candidate/dashboard/
-          cp dashboard/metricas.html dashboard/metricas_proceso.json /tmp/site-candidate/dashboard/
+          cp web/dashboard/hemiciclo.html web/dashboard/hemiciclo.json /tmp/site-candidate/dashboard/
+          cp web/dashboard/metricas.html web/dashboard/metricas_proceso.json /tmp/site-candidate/dashboard/
           grep -q 'href="hemiciclo.html"' /tmp/site-candidate/dashboard/index.html || { echo "::error::El dashboard no enlaza el hemiciclo."; exit 1; }
           python herramientas/resultados_ligeros.py --registro /tmp/publicaciones_visor.candidate.json
           python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json
           python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --comprobar
           python herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
           python herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
-          cp visor/nacional/index.html visor/nacional/nacional.js visor/nacional/styles.css /tmp/site-candidate/nacional/
+          cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
           cp -R visor/v2/. /tmp/site-candidate/v2/
-          cp visor/v3/index.html visor/v3/v3.css visor/v3/v3.js visor/v3/calendario.json /tmp/site-candidate/v3/
+          cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/
           rm -f /tmp/site-candidate/v2/README.md /tmp/site-candidate/v2/construir_vista_previa.py
           cp web/textos.md /tmp/site-candidate/v2/textos.md
           sed -i 's#data-textos="../../web/textos.md"#data-textos="textos.md"#' /tmp/site-candidate/v2/index.html
@@ -569,9 +569,9 @@ jobs:
           python herramientas/generar_rotacion_visor.py --salida /tmp/site-candidate/v2/datos/rotacion.json || echo "::warning::Sin capa de rotación en el v2."
           rm -rf /tmp/site-candidate/v2/datos/secciones
           if (cd inputs/partes && sha256sum -c --ignore-missing MANIFEST_PARTES.sha256 >/dev/null 2>&1) && cat inputs/partes/seccionado_2025.zip.part00 inputs/partes/seccionado_2025.zip.part01 inputs/partes/seccionado_2025.zip.part02 > /tmp/seccionado_2025.zip && echo "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4  /tmp/seccionado_2025.zip" | sha256sum -c - >/dev/null && python -m pip install --disable-pip-version-check -q geopandas pyogrio && python herramientas/generar_secciones_visor.py --seccionado /tmp/seccionado_2025.zip --salida /tmp/site-candidate/v2/datos/secciones; then echo "Capa de secciones del v2 generada."; else rm -rf /tmp/site-candidate/v2/datos/secciones; echo "::warning::Sin capa de secciones en el v2 (seccionado no disponible o generación fallida)."; fi
-          python -m pip install --disable-pip-version-check -r documentacion_publica/requirements.lock
-          zensical build --strict --clean -f documentacion_publica/zensical.toml
-          cp -R documentacion_publica/site/. /tmp/site-candidate/docs/
+          python -m pip install --disable-pip-version-check -r documentacion/documentacion_publica/requirements.lock
+          zensical build --strict --clean -f documentacion/documentacion_publica/zensical.toml
+          cp -R documentacion/documentacion_publica/site/. /tmp/site-candidate/docs/
           python herramientas/preparar_visor_ejecucion.py             --site /tmp/site-candidate             --publication-registry /tmp/publicaciones_visor.candidate.json             --materialized-root /tmp/publications-candidate             --repository-root .
 
       - name: Preparar visor analítico Congreso opt-in
@@ -580,8 +580,8 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p /tmp/site-candidate/congreso/data
-          cp visor/congreso/index.html visor/congreso/congreso.js visor/congreso/styles.css /tmp/site-candidate/congreso/
-          python -m pip install --disable-pip-version-check -r requirements-congreso-piloto.lock
+          cp web/visor/congreso/index.html web/visor/congreso/congreso.js web/visor/congreso/styles.css /tmp/site-candidate/congreso/
+          python -m pip install --disable-pip-version-check -r operacion/requirements-congreso-piloto.lock
           python -m herramientas.preparar_visor_congreso_leon \
             --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json \
             --execution-id "$GITHUB_RUN_ID" \
@@ -717,13 +717,13 @@ jobs:
           }
           cp /tmp/publicaciones_visor.candidate.json "$PUBLICATION_REGISTRY"
           # Registro, resultados ligeros y datos abiertos van juntos: INDEX.json nunca queda desfasado del registro.
-          [[ -z "$(git status --porcelain -- "$PUBLICATION_REGISTRY" datos/resultados datos_abiertos datos/composicion)" ]] && exit 0
+          [[ -z "$(git status --porcelain -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion)" ]] && exit 0
           [[ "$GITHUB_REF_NAME" == "main" ]] || {
             echo "::error::Las promociones publicables sólo pueden persistirse desde main."; exit 45;
           }
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos_abiertos datos/composicion
+          git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion
           git commit -m "chore: registrar activos persistentes del visor"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then

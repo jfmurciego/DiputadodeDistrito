@@ -15,7 +15,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 INDICE = ROOT / "configuracion" / "retirados_del_arbol.tsv"
 MB = 1024 * 1024
-# Medido tras retirar resultados/lotes_autonomos. Solo se bajan. Objetivo del informe T-509: 600 y 50.
+# Medido tras retirar datos/resultados/lotes_autonomos. Solo se bajan. Objetivo del informe T-509: 600 y 50.
 TOPE_ARBOL_MB = 820
 TOPE_COPIAS_EXACTAS_MB = 245
 OBJETIVO_ARBOL_MB = 600

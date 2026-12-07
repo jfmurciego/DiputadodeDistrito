@@ -1,4 +1,4 @@
-"""Versión 1.1.0 — T-557 (D-218): la cláusula de terceros vive ahora en AVISOS_LICENCIA.md (LICENSE es el texto oficial de PolyForm). 1.0.0 — T-325 (D-123, decisión del propietario 2026-11-15): LICENSE recoge el material de terceros de la galería.
+"""Versión 1.1.0 — T-557 (D-218): la cláusula de terceros vive ahora en documentacion/AVISOS_LICENCIA.md (LICENSE es el texto oficial de PolyForm). 1.0.0 — T-325 (D-123, decisión del propietario 2026-11-15): LICENSE recoge el material de terceros de la galería.
 Fecha: 2026-11-15. Estado: candidato. Anterior: ninguna (fichero nuevo).
 El cambio de LICENSE se limita al texto literal acordado en el apartado 3 y a su cabecera; todo lo demás queda byte a byte igual.
 """
@@ -21,7 +21,7 @@ def _plano(t):
 
 class LicenciaTerceros(unittest.TestCase):
     def setUp(self):
-        self.t = (R / "AVISOS_LICENCIA.md").read_text(encoding="utf-8")
+        self.t = (R / "documentacion/AVISOS_LICENCIA.md").read_text(encoding="utf-8")
 
     def test_clausula_literal_una_sola_vez(self):
         self.assertEqual(_plano(self.t).count(CLAUSULA.replace("- ", "")), 1)

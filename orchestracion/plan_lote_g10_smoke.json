@@ -1,5 +1,5 @@
 {
-  "$schema": "../schemas/g10-plan-lote.schema.json",
+  "$schema": "../datos/esquemas/g10-plan-lote.schema.json",
   "schema_version": "1.0",
   "lot_id": "g10-smoke-v1",
   "budget": {"runner_minutes": 30, "max_parallel": 4, "max_agent_cycles_per_fingerprint": 1},

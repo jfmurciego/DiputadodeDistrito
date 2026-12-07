@@ -42,7 +42,7 @@ capaces de expresar el mismo recorrido territorial.
 
 ## Defectos adicionales corregidos
 
-`procedimiento.sh` contenía secuencias literales `\\n` y no superaba
+`operacion/procedimiento.sh` contenía secuencias literales `\\n` y no superaba
 `bash -n`; por tanto, el modo `execute` de R035 era formalmente invocable pero
 no ejecutable. También fijaba `ejecuciones/<run>` aunque el contrato declarase
 otra ruta. R038 corrige ambos defectos y obliga a comprobar el shell antes de

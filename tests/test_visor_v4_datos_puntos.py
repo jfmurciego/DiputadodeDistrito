@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.0 · FECHA: 2026-11-25 · ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
-FUNCIÓN: visor/v4/mapa/puntos_v5_2023.json trae 52 circunscripciones y 350 escaños, con los valores literales del BOE-A-2023-18907 (Madrid 37
+FUNCIÓN: web/visor/v4/mapa/puntos_v5_2023.json trae 52 circunscripciones y 350 escaños, con los valores literales del BOE-A-2023-18907 (Madrid 37
   escaños, PP 1 463 183 votos; 24 487 414 votos a candidaturas), y declara las huellas del CSV y del XML que son las de configuracion/;
   la herramienta para sin escribir si una huella no casa. Si existe el XML del BOE (variable DDD_BOE_2023_XML), regenera el JSON y lo compara byte a byte.
 """
@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "herramientas"))
 import datos_puntos_v5 as h  # noqa: E402
 
-JSON_ = ROOT / "visor/v4/mapa/puntos_v5_2023.json"
+JSON_ = ROOT / "web/visor/v4/mapa/puntos_v5_2023.json"
 
 
 class DatosPuntos(unittest.TestCase):

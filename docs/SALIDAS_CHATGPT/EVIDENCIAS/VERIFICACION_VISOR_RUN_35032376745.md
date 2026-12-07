@@ -8,7 +8,7 @@
 
 ## Resultado
 
-**Visual E2E: FAIL / no certificable como PASS.** El despliegue de Pages es SUCCESS y los artefactos publicados son coherentes, pero este entorno no puede abrir el sitio en un navegador con acceso de red (fallo de resolución DNS), por lo que no se atribuye una observación visual que no se haya realizado. Además, el visor actual no implementa ningún componente `legend`/`leyenda` en `visor/index.html`, `visor/app.js` o `visor/styles.css`; por tanto el requisito de comprobar que la leyenda funciona no puede pasar en el estado actual.
+**Visual E2E: FAIL / no certificable como PASS.** El despliegue de Pages es SUCCESS y los artefactos publicados son coherentes, pero este entorno no puede abrir el sitio en un navegador con acceso de red (fallo de resolución DNS), por lo que no se atribuye una observación visual que no se haya realizado. Además, el visor actual no implementa ningún componente `legend`/`leyenda` en `web/visor/index.html`, `web/visor/app.js` o `web/visor/styles.css`; por tanto el requisito de comprobar que la leyenda funciona no puede pasar en el estado actual.
 
 No se ha lanzado ningún workflow, M01–M08 ni GerryChain durante esta verificación.
 
@@ -25,7 +25,7 @@ No se ha lanzado ningún workflow, M01–M08 ni GerryChain durante esta verifica
 
 1. **Leyenda ausente:** no existe implementación de leyenda en el visor actual. Esto impide un PASS del checklist visual solicitado.
 2. **Limitación de verificación externa:** el entorno de inspección no resuelve `jfmurciego.github.io`, por lo que no se certifican visualmente mapa base, centrado efectivo en navegador, popup ni selector. No es una incidencia demostrada del producto.
-3. **Semántica conservadora existente:** `visor/app.js` considera bloqueado cualquier `technical_status` distinto de `PASS`; por tanto `PASS_WITH_EXCEPTIONS` se muestra en modo diagnóstico. No se modifica.
+3. **Semántica conservadora existente:** `web/visor/app.js` considera bloqueado cualquier `technical_status` distinto de `PASS`; por tanto `PASS_WITH_EXCEPTIONS` se muestra en modo diagnóstico. No se modifica.
 
 ## Inventario de `publication_status: BLOCKED`
 
@@ -38,9 +38,9 @@ No se ha lanzado ningún workflow, M01–M08 ni GerryChain durante esta verifica
 - `orchestracion/productos_publicos.json`
   - Aragón: `publication_status: BLOCKED`.
   - Castilla y León: `publication_status: BLOCKED`.
-- `resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json`
+- `datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json`
   - Aragón, Castilla y León y Extremadura: `publication_status: BLOCKED`.
-- `resultados/fase1/ESTADO_FACTUAL.json`
+- `datos/resultados/fase1/ESTADO_FACTUAL.json`
   - Aragón: `publication_status: BLOCKED`.
   - El mismo fichero usa estados específicos distintos para los otros territorios (`BLOCKED_SHAPE`, `BLOCKED_TECHNICAL`) y un estado global `NO_PUBLICABLE_MAPS`; no se normalizan ni modifican.
 

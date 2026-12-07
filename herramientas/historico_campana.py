@@ -14,7 +14,7 @@ CAMBIOS 1.4.0 (T-342): puerta del histórico por territorio y elección (ficha 2
   Y contraste por provincia y por partido con cobertura total (partido sin homologar → falla) (el CSV solo trae partidos con escaño estatal) con el CSV oficial del BOE (`configuracion/resultados_oficiales_congreso_<año>.csv`) con la TOLERANCIA de
   cuadre_historico_espana.py (0,10; el espejo nunca supera a la oficial). Falla cerrado: sin CSV BOE, sin reconciliación o sin el espejo, sin la provincia
   en el CSV, la puerta NO pasa. `PUERTA_*.json` lleva m07, perdidos, perdidos_pct, contraste_boe e informativo_ganador (no bloquea).
-CAMBIOS 1.3.0 (T-334): `_m06` busca el territorio en datos_abiertos/INDEX.json con `en_mapa` (el Gestor pasa ids nacNN y el INDEX conserva los viejos: KeyError antes);
+CAMBIOS 1.3.0 (T-334): `_m06` busca el territorio en datos/abiertos/INDEX.json con `en_mapa` (el Gestor pasa ids nacNN y el INDEX conserva los viejos: KeyError antes);
   `registro_tabla` verifica el sha256 de la tabla contra el de configuracion/equivalencia_seccionado_ine_<año>_a_2023.json (T-328)
   y falla cerrado (TABLA_SHA256_DISTINTO) si no coincide; la PUERTA vuelca `m07` (PASS o PASS_WITH_DECLARED_EXCEPTIONS, sin reducirlo a PASS) y
   `perdidos` (votos sin asignar) de la reconciliación de M07; pasa `--mapa` a historico_m07m08.py.
@@ -32,7 +32,7 @@ MOTIVO: D-10, D-12 y D-22 del propietario: la opción «histórico» del «0 Ges
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/herramientas/historico_campana_v1.4.0_20261115.py
 QUÉ HACE: `plan(ids, eleccion)` comprueba por territorio lo que el paso A necesita (elección soportada, M06 publicado en
-  datos_abiertos/INDEX.json, composición en datos/composicion/, fichero del espejo T-89 en su manifiesto) y devuelve la
+  datos/abiertos/INDEX.json, composición en datos/composicion/, fichero del espejo T-89 en su manifiesto) y devuelve la
   matriz; lo pedido y no soportado falla con NoDisponible; con «todos» se omite y se informa.
   `ejecutar` (un territorio, en el runner): reconstruye seccionado 2025 y padrón 65034 desde inputs/partes (sha256),
   baja el M06 del blob (sha256 contra INDEX), el fichero del espejo de la elección (sha256 del manifiesto) y los
@@ -65,7 +65,7 @@ CLAVES = {"histórico: generales 2019-11": "201911", "histórico: generales 2019
           "histórico: generales 2016": "201606", "histórico: generales 2015": "201512",
           "histórico: generales 2011": "201111"}
 ESPEJO = "orchestracion/fuente_nazioenbehatokia.json"
-INDEX = "datos_abiertos/INDEX.json"
+INDEX = "datos/abiertos/INDEX.json"
 INE = "https://www.ine.es/prodyser/cartografia/seccionado_{}.zip"
 # Huellas de los seccionados INE históricos usados en T-85/T-83 (datos/resultados/historico/MANIFEST.json).
 # clave de elección del espejo → año del seccionado INE de esa elección (T-306 §3); la tabla año→2023 es de T-328.
@@ -294,7 +294,7 @@ def requisitos(territorio: str, provincia: str, clave: str, root: Path = ROOT) -
     """Lo que falta para el paso A de un territorio (vacío si se puede ejecutar)."""
     falta = []
     if en_mapa(_json(root, INDEX)["territorios"], territorio) is None:
-        falta.append("sin M06 publicado (datos_abiertos/INDEX.json)")
+        falta.append("sin M06 publicado (datos/abiertos/INDEX.json)")
     if not fichero_por_id(root / "datos/composicion", "{}.csv", territorio).is_file():
         falta.append("sin composición (datos/composicion/)")
     if f"data/{clave}/sekzioa/{provincia}.json" not in _json(root, ESPEJO)["ficheros"]:

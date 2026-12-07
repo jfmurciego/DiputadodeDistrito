@@ -22,7 +22,7 @@ PASOS = (
         "with": {"name": "validaciones-contratos-${{ github.run_id }}", "path": "validaciones-contratos", "retention-days": 1}}),
     ("docs", None, {
         "name": "Conservar diagnóstico de la documentación", "if": "failure()", "continue-on-error": True, "uses": UP,
-        "with": {"name": "ddd-documentacion-${{ github.sha }}", "path": "documentacion_publica/site", "if-no-files-found": "warn",
+        "with": {"name": "ddd-documentacion-${{ github.sha }}", "path": "documentacion/documentacion_publica/site", "if-no-files-found": "warn",
                  "retention-days": 1}}),
     ("productos", None, {
         "name": "Conservar diagnóstico del producto", "if": "failure()", "continue-on-error": True, "uses": UP,

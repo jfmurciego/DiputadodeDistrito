@@ -1,11 +1,11 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba del beacon de visitas del mapa V4 (T-665): qué envía el mapa al contador
  * VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
- * Carga /mapa/ de visor/v4 en Chromium, intercepta la petición al contador (no sale a la red) y escribe un JSON con método, URL, cuerpo y cabeceras. */
+ * Carga /mapa/ de web/visor/v4 en Chromium, intercepta la petición al contador (no sale a la red) y escribe un JSON con método, URL, cuerpo y cabeceras. */
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium } = require("playwright");
-const RAIZ = path.resolve(__dirname, "../visor/v4");
+const RAIZ = path.resolve(__dirname, "../web/visor/v4");
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".png": "image/png" };
 
 const srv = http.createServer((req, res) => {

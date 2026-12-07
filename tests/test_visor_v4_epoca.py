@@ -92,7 +92,7 @@ class SinProductosDeEpoca(unittest.TestCase):
     """Con el sitio de hoy (sin `historico_m08`) el botón no existe: el código de la capa no cambia nada si no hay datos de época."""
 
     def test_el_boton_solo_se_crea_con_productos_de_epoca(self):
-        js = (ROOT / "visor/v4/mapa/explorar.js").read_text(encoding="utf-8")
+        js = (ROOT / "web/visor/v4/mapa/explorar.js").read_text(encoding="utf-8")
         self.assertIn('if(!auto&&S.scope==="nacional"&&epocaDisp(S.election))', js)
         self.assertIn("function epocaDisp(id){return id!==\"202307\"&&epocaItems(id).length>0;}", js)
 

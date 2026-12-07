@@ -23,7 +23,7 @@ PORTADA = b"<html><head><title>Diputado de Distrito | Portada</title></head>"
 SITIO = {"index.html": PORTADA + b"vieja", "comprender.html": b"<html>c", "app.js": b"1", "styles.css": b"a{}", "viejo.html": b"<html>v",
          "mapa/index.html": b"<html>m", "mapa/explorar.js": b"2", "v4/index.html": b"r", "v4/viejo.html": b"r",
          "v1/index.html": b'<html><base href="../"><script src="v1/app.js">', "v1/app.js": b"v1", "v2/index.html": b"<html>v2", "v2/vendor/maplibre.js": b"m",
-         "v3/index.html": b"<html>v3", "docs/index.html": b"<html>d", "dashboard/index.html": b"<html>db", "robots.txt": b"x",
+         "v3/index.html": b"<html>v3", "docs/index.html": b"<html>d", "web/dashboard/index.html": b"<html>db", "robots.txt": b"x",
          "datos/INDEX.json": b"{}", "v2/datos/provincias.json": b"[]", "v2/datos/comunidades.json": b"[]"}  # T-674: datos propios (plan B) que ya lleva el bucket tras P40
 # V4 de main tras la fusion: cambia la portada, quita viejo.html, anade nueva.html; lo de NO_PUBLICAR no sale.
 V4 = {"index.html": PORTADA + b"nueva", "comprender.html": b"<html>c", "app.js": b"1", "styles.css": b"a{}", "nueva.html": b"<html>n",
@@ -69,7 +69,7 @@ class Montaje(unittest.TestCase):
         self.t = tempfile.TemporaryDirectory()
         self.raiz = Path(self.t.name) / "repo"
         for r, b in V4.items():
-            p = self.raiz / "visor" / "v4" / r
+            p = self.raiz / "web/visor" / "v4" / r
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_bytes(b)
         self.dest = Path(self.t.name) / "sitio"
@@ -84,7 +84,7 @@ class Montaje(unittest.TestCase):
         self.assertEqual(hay, {"index.html", "comprender.html", "app.js", "styles.css", "nueva.html", "mapa/index.html", "mapa/explorar.js", "mapa/datos.json",
                                "v4/index.html", "v4/comprender.html", "v4/nueva.html", "v4/mapa/index.html",
                                "v1/index.html", "v1/app.js", "v2/index.html", "v2/vendor/maplibre.js", "v3/index.html", "docs/index.html",
-                               "dashboard/index.html", "robots.txt", "datos/INDEX.json", "v2/datos/provincias.json", "v2/datos/comunidades.json"})
+                               "web/dashboard/index.html", "robots.txt", "datos/INDEX.json", "v2/datos/provincias.json", "v2/datos/comunidades.json"})
         self.assertEqual((self.dest / "index.html").read_bytes(), PORTADA + b"nueva")
         self.assertIn('url=../../mapa/"', (self.dest / "v4/mapa/index.html").read_text())
         # y el publicador sube solo lo cambiado y borra lo que salio, con su indice al final
@@ -117,14 +117,14 @@ class Montaje(unittest.TestCase):
         for previos, fichero in (({"docs"}, None), (set(), "v2/x.js")):
             with self.subTest(previos=previos, fichero=fichero):
                 if fichero:
-                    (self.raiz / "visor/v4" / fichero).parent.mkdir(parents=True, exist_ok=True)
-                    (self.raiz / "visor/v4" / fichero).write_text("x")
+                    (self.raiz / "web/visor/v4" / fichero).parent.mkdir(parents=True, exist_ok=True)
+                    (self.raiz / "web/visor/v4" / fichero).write_text("x")
                 with self.assertRaisesRegex(DatosWebError, "V4_PISA_EL_SITIO"):
                     w.montar(self.dest, bucket(SITIO), self.raiz, previos)
 
     def test_nombre_nuevo_de_la_v4_que_ya_esta_en_el_sitio_aborta(self):
         # guarda de choques de preparar_portada_v4.py: robots.txt es del sitio, no de la V4; un robots.txt nuevo en la V4 no lo machaca
-        (self.raiz / "visor/v4/robots.txt").write_text("nuevo")
+        (self.raiz / "web/visor/v4/robots.txt").write_text("nuevo")
         with self.assertRaisesRegex(DatosWebError, "V4_PISA_EL_SITIO: robots.txt"):
             w.montar(self.dest, bucket(SITIO), self.raiz, PREVIOS)
         self.assertFalse(self.dest.exists())
@@ -134,8 +134,8 @@ class Montaje(unittest.TestCase):
             w.montar(self.dest, bucket(SITIO), self.raiz, set())
 
     def test_enlace_simbolico_en_la_v4_aborta(self):
-        (self.raiz / "visor/v4/secreto.txt").symlink_to("/etc/hostname")
-        with self.assertRaisesRegex(DatosWebError, "V4_CON_ENLACE: visor/v4/secreto.txt"):
+        (self.raiz / "web/visor/v4/secreto.txt").symlink_to("/etc/hostname")
+        with self.assertRaisesRegex(DatosWebError, "V4_CON_ENLACE: web/visor/v4/secreto.txt"):
             w.montar(self.dest, bucket(SITIO), self.raiz, PREVIOS)
 
     def test_sitio_sin_otras_versiones_no_se_publica(self):
@@ -171,15 +171,15 @@ class JobPublicarWeb(unittest.TestCase):
             return dict(l.split("=", 1) for l in out.read_text().splitlines() if "=" in l)
 
     def test_publicar_web_solo_en_push_solo_de_la_web(self):
-        for ficheros in (["visor/v4/index.html"], ["visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "docs/registro/2026-11-23_x.md"]):
+        for ficheros in (["web/visor/v4/index.html"], ["web/visor/v4/mapa/explorar.js", "tests/test_visor_v4_mapa.py", "docs/registro/2026-11-23_x.md"]):
             c = self.clasificar("push", ficheros)
             self.assertEqual((c["publicar_web"], c["web"]), ("true", "false"), ficheros)  # en main, batería completa igualmente
         for nombre, (evento, ficheros) in {
-            "PR solo web": ("pull_request", ["visor/v4/index.html"]),
-            "web + código": ("push", ["visor/v4/index.html", "herramientas/x.py"]),
-            "web + workflow": ("push", ["visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
+            "PR solo web": ("pull_request", ["web/visor/v4/index.html"]),
+            "web + código": ("push", ["web/visor/v4/index.html", "herramientas/x.py"]),
+            "web + workflow": ("push", ["web/visor/v4/index.html", ".github/workflows/p90-automatico.yml"]),
             "solo registro": ("push", ["docs/registro/2026-11-23_x.md"]),
-            "visor v3": ("push", ["visor/v3/v3.js"]),
+            "visor v3": ("push", ["web/visor/v3/v3.js"]),
         }.items():
             with self.subTest(nombre):
                 self.assertEqual(self.clasificar(evento, ficheros)["publicar_web"], "false")
@@ -214,7 +214,7 @@ class JobPublicarWeb(unittest.TestCase):
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
             (repo / "base.txt").write_text("0"); run("git", "add", "-A"); run("git", "commit", "-qm", "0")
-            for f in ("visor/v4/index.html", "herramientas/x.py"):
+            for f in ("web/visor/v4/index.html", "herramientas/x.py"):
                 (repo / f).parent.mkdir(parents=True, exist_ok=True); (repo / f).write_text("1")
             run("git", "add", "-A"); run("git", "commit", "-qm", "1")
             out = repo / "salida.txt"; out.write_text("")
@@ -223,7 +223,7 @@ class JobPublicarWeb(unittest.TestCase):
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=repo, env=env, capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("publicar_web=false", r.stdout)
-        self.assertIn("::warning::El push toca visor/v4/ junto con otros ficheros", r.stdout)
+        self.assertIn("::warning::El push toca web/visor/v4/ junto con otros ficheros", r.stdout)
 
     def test_orden_no_depende_de_la_lista_de_compare(self):
         # menor (a) del revisor de #989: `compare` lista como mucho 300 ficheros
@@ -233,7 +233,7 @@ class JobPublicarWeb(unittest.TestCase):
         casos = {
             "igual a main": ({"ahead_by": 0, "files": []}, "0"),
             "robot posterior": ({"ahead_by": 1, "files": [{"filename": "docs/REGISTRO_DE_CAMBIOS.md"}]}, "0"),
-            "V4 posterior": ({"ahead_by": 2, "files": [{"filename": "visor/v4/index.html"}, {"filename": "docs/x.md"}]}, "1"),
+            "V4 posterior": ({"ahead_by": 2, "files": [{"filename": "web/visor/v4/index.html"}, {"filename": "docs/x.md"}]}, "1"),
             "300 ficheros sin V4 en la lista": ({"ahead_by": 40, "files": [{"filename": f"datos/{i}.json"} for i in range(300)]}, "muchos"),
         }
         for nombre, (entrada, esperado) in casos.items():

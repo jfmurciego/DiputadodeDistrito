@@ -6,7 +6,7 @@
 "use strict";
 const http = require("node:http"), fs = require("node:fs"), path = require("node:path");
 const { chromium } = require("playwright");
-const RAIZ = path.resolve(__dirname, "../visor/v4");
+const RAIZ = path.resolve(__dirname, "../web/visor/v4");
 const ANCHOS = process.env.ANCHOS ? process.env.ANCHOS.split(",").map(Number) : [1024, 1100, 1280, 1325, 1366, 1440, 1600, 1920, 390];
 const MARGEN = 8; // px mínimos entre el texto y el mapa cuando comparten franja vertical
 const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".webp": "image/webp", ".json": "application/json", ".png": "image/png" };

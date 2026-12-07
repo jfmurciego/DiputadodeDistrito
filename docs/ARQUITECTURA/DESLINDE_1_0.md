@@ -162,8 +162,8 @@ ganador, la función (si no es A), la semilla (esquema, código y sha256 de la t
 **Entorno**: `competir` falla cerrado sin `PYTHONHASHSEED=0` (`P30_ENTORNO_NO_REPRODUCIBLE`, sale con 6;
 `produccion.py:339-340`); el flujo lo fija (`_reutilizable-generacion-territorial.yml:526`). `P30.json` guarda Python,
 `PYTHONHASHSEED`, versiones de numpy, pandas, shapely, geopandas, pyogrio, pyproj, gerrychain, networkx, rustworkx,
-scipy y GEOS (`produccion.py:71-72, 219-234`). La batería instala `requirements.lock` y gerrychain `--no-deps` con los
-pines de `requirements-ensemble.lock` (`bateria-motor.yml:101-205`; T-181).
+scipy y GEOS (`produccion.py:71-72, 219-234`). La batería instala `operacion/requirements.lock` y gerrychain `--no-deps` con los
+pines de `operacion/requirements-ensemble.lock` (`bateria-motor.yml:101-205`; T-181).
 
 ## 5. Candidatos de la competición
 

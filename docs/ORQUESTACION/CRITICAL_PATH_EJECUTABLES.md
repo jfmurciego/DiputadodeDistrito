@@ -1,7 +1,8 @@
 # Critical path de ejecutables DDD
 
-**Versión:** 1.0.0  
-**Fecha:** 2026-09-20  
+**Versión:** 1.0.1  
+**Cambios 1.0.1:** rutas de la mudanza de la raíz (T-750, D-293).  
+**Fecha:** 2026-12-07  
 **Estado:** vigente
 
 ## Objetivo
@@ -46,7 +47,7 @@ GitHub Pages despliega un artefacto de sitio completo, no una ruta aislada. Por 
 Actualmente:
 
 - raíz de Pages → visor territorial;
-- `/dashboard/` → dashboard operativo.
+- `/web/dashboard/` → dashboard operativo.
 
 Las páginas futuras se añadirán al mismo selector y al mismo paquete de sitio. Cada página no territorial mantiene un snapshot en `publicado/`; cambiar su código fuente no la promueve. El dashboard sólo actualiza `publicado/dashboard/` cuando el usuario ejecuta `Publicar Sitio Web` con `Dashboard operativo` o `Sitio completo`.
 

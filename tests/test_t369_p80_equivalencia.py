@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-369 (D-131/D-132, paso 3): P80 Verificación del motor sustituye a `bateria-motor.yml` sin cambiar comandos, permisos, concurrencia ni artefactos.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t369_p80_equivalencia_v1.0.0_20261116.py (fichero nuevo)
+CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 La equivalencia se calcula contra una COPIA CONGELADA (`tests/fixtures/t369_workflows/`, con sha256; en CI no hay `legacy/`). Si falta o cambia su huella
 el test FALLA (no se salta). Los controles negativos comprueban que un permiso, una concurrencia, un paso, un artefacto o un `if` cambiados se detectan.
 """
@@ -17,7 +18,7 @@ from tests._uses_sin_version import cargar as cargar_sin_version
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t369_workflows" / "bateria-motor_1.3.1.yml"
-SHA = "ef83f41a617f72b73bb535e1a6a0824319f4d88dc5f7c8c5f0cd101bf378dba0"
+SHA = "e83f95a7831b5fe0411e5d188c7152ed5b13d946849469519ff395f6c23d82b9"
 JOBS = ("bateria", "plan", "competicion", "aceptacion")
 FIJOS = {"VERSIONES": "7.4.4", "CADENAS": "10", "FUNCION": "D8"}  # valores que dejan de ser entradas del botón
 

@@ -18,7 +18,7 @@ class EntornoFijo(unittest.TestCase):
         self.entorno = json.loads(LB.read_text(encoding="utf-8"))["entorno"]
 
     def test_el_lock_fija_las_versiones_de_la_linea_base(self):
-        p = pines(RAIZ / "requirements.lock")
+        p = pines(RAIZ / "operacion/requirements.lock")
         for paquete in ("numpy", "shapely", "pandas", "geopandas", "pyogrio", "pyproj"):
             self.assertEqual(p.get(paquete), self.entorno[paquete], paquete)
 

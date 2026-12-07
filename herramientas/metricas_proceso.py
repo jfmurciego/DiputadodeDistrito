@@ -605,7 +605,7 @@ def main(argv=None):
     ap.add_argument("--presupuesto-min", type=float, default=PRESUPUESTO_MIN,
                     help="tiempo máximo de consultas; al agotarse se guarda lo hecho y la semana siguiente continúa")
     ap.add_argument("--salida", default=SALIDA)
-    ap.add_argument("--espejo", help="copia adicional para el dashboard (p. ej. dashboard/metricas_proceso.json)")
+    ap.add_argument("--espejo", help="copia adicional para el dashboard (p. ej. web/dashboard/metricas_proceso.json)")
     a = ap.parse_args(argv)
     out = ROOT / a.salida
     previo = json.loads(out.read_text(encoding="utf-8")) if out.exists() else None

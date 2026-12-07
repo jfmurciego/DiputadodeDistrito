@@ -20,7 +20,7 @@ no lanzas, no publicas; no editas `docs/PLAN.md`.
 ## 2. Chats vivos
 | Chat | Id | Estado |
 |---|---|---|
-| T-430 (sucesora) | `session_01KQDtFvDoEF5a59RZiRWRUh` | En espera: activar `visor/v4/mapa/datos.json` cuando `ddd-web-datos` tenga datos (P40 con `R2_WEB_BUCKET`, Operador) |
+| T-430 (sucesora) | `session_01KQDtFvDoEF5a59RZiRWRUh` | En espera: activar `web/visor/v4/mapa/datos.json` cuando `ddd-web-datos` tenga datos (P40 con `R2_WEB_BUCKET`, Operador) |
 | T-443 (sucesora) | `session_01KQDtFrwVdNFUkpXW11Sofp` | Recién abierta: PR 4/5 «P40 promueve a mapas/» (tras el despliegue, sin reescribir el fijado) y 5/5 `podar_r2` |
 | T-448 | `session_01KQDtFrBZvStBgiNGhgz7vp` | #992 fusionada; siguiente: PR del espejo de `1mun00` en R2 `fuentes/ine/2011/` (D-202) con el espejo de P10 de T-449 |
 | T-449 | `session_01KQDtFr5ZHC7EPeRL9jYsgF` | #986 en cola; tras fusionar, el Operador lanza el espejo (frase del propietario) y luego PR 2 (url y sha de aut08 2023 + cuadre) |

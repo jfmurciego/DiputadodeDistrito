@@ -10,7 +10,7 @@ ANTERIOR: ninguna (fichero nuevo; parte de docs/ESTUDIOS/T499_v5/extraer_datos_v
 QUÉ HACE: lee el XML de BOE-A-2023-18907 tras comprobar su sha256 contra configuracion/resultados_oficiales_congreso_2023.json, suma por
   circunscripción los votos a candidaturas de los cuadros II y III (el cuadro I, votos válidos, es una imagen en el XML: no se usa), los
   junta con los escaños y votos de configuracion/resultados_oficiales_congreso_2023.csv (huella también comprobada) y escribe
-  visor/v4/mapa/puntos_v5_2023.json. Para (sin escribir) si una huella no casa, si no hay 52 circunscripciones, si los escaños no son 350,
+  web/visor/v4/mapa/puntos_v5_2023.json. Para (sin escribir) si una huella no casa, si no hay 52 circunscripciones, si los escaños no son 350,
   si la suma por circunscripción no es la fila «Total estatal» del BOE o si el cuadro II del XML (votos del PP y suma por fila) no coincide con el CSV.
 Uso: python herramientas/datos_puntos_v5.py --documento BOE-A-2023-18907.xml            (comprueba que el JSON vigente es el que sale)
      python herramientas/datos_puntos_v5.py --documento BOE-A-2023-18907.xml --escribir (lo regenera)
@@ -32,7 +32,7 @@ import resultados_oficiales_boe as boe  # noqa: E402  (ORDEN de circunscripcione
 
 META = ROOT / "configuracion/resultados_oficiales_congreso_2023.json"
 CSV = ROOT / "configuracion/resultados_oficiales_congreso_2023.csv"
-SALIDA = ROOT / "visor/v4/mapa/puntos_v5_2023.json"
+SALIDA = ROOT / "web/visor/v4/mapa/puntos_v5_2023.json"
 DENOMINADOR = "votos a candidaturas (suma de los cuadros II y III por circunscripción; sin votos en blanco)"
 
 
@@ -101,7 +101,7 @@ def serializar(d: dict) -> bytes:
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--documento", type=Path, required=True, help="XML de BOE-A-2023-18907 (https://www.boe.es/diario_boe/xml.php?id=BOE-A-2023-18907)")
-    ap.add_argument("--escribir", action="store_true", help="escribe visor/v4/mapa/puntos_v5_2023.json (por defecto solo comprueba)")
+    ap.add_argument("--escribir", action="store_true", help="escribe web/visor/v4/mapa/puntos_v5_2023.json (por defecto solo comprueba)")
     a = ap.parse_args(argv)
     try:
         nuevo = serializar(generar(a.documento.read_bytes(), CSV.read_bytes(), json.loads(META.read_text(encoding="utf-8"))))

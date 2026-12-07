@@ -55,9 +55,9 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
                         step=step_name,
                     ):
                         self.assertIn(
-                            "-r requirements.lock",
+                            "-r operacion/requirements.lock",
                             previous_runs,
-                            "selector host-side sin requirements.lock fijado",
+                            "selector host-side sin operacion/requirements.lock fijado",
                         )
                         self.assertIn(
                             "import geopandas",
@@ -116,7 +116,7 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
 
         self.assertLess(install_index, verify_index)
         self.assertLess(verify_index, gate_index)
-        self.assertIn("-r requirements.lock", steps[install_index]["run"])
+        self.assertIn("-r operacion/requirements.lock", steps[install_index]["run"])
         for module in ("geopandas", "pandas", "shapely", "pyproj", "pyogrio", "yaml"):
             self.assertIn(module, steps[verify_index]["run"])
 
@@ -141,7 +141,7 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
             "python -m pip install --disable-pip-version-check PyYAML==6.0.2",
             gate,
         )
-        self.assertIn("-r requirements.lock", gate)
+        self.assertIn("-r operacion/requirements.lock", gate)
         self.assertIn("import geopandas", gate)
 
     # T-591a-3c: retirado `GeospatialPackageValidationEnvironmentTests.test_all_active_pair_consumers_have_geospatial_runtime` (función retirada con la 00 (T-591a-3c): sin consumidores de `consumir_par_fuentes_legislatura`; los bytes los verifica P20 (T-625, tests.test_t625_p20_bytes_paquete)).
@@ -168,7 +168,7 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
         )
         self.assertLess(install_index, verify_index)
         self.assertLess(verify_index, selector_index)
-        self.assertIn("-r requirements.lock", steps[install_index]["run"])
+        self.assertIn("-r operacion/requirements.lock", steps[install_index]["run"])
         self.assertIn("import geopandas", steps[verify_index]["run"])
 
 

@@ -18,7 +18,7 @@ descargas artefactos de Actions (dan 403 desde la nube y caducan).
    el del job que falla, filtrado (`::error|Traceback|Error|CHECKPOINT_RUN_ID`).
 4. Paquete de diagnóstico: rama `diagnostico/auto/<territorio>/<run>` (`MANIFEST.json`), o `diagnostico/*`.
 5. `CLAUDE.md` y la PR más reciente que tocó el fichero que falla.
-Si te dan solo el síntoma (conjunto de oro, `evals/oro/`), diagnostica con él y la memoria; no busques el arreglo
+Si te dan solo el síntoma (conjunto de oro, `pruebas/evals/oro/`), diagnostica con él y la memoria; no busques el arreglo
 en el historial.
 
 ## Criterio

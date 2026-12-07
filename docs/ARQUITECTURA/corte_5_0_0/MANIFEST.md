@@ -6,7 +6,7 @@ los commits posteriores `606ec07` y `3c02ac5` solo añaden docs/registro y no to
 | Fichero | Origen en `main` | sha256 |
 |---|---|---|
 | publicaciones_visor.json | orchestracion/publicaciones_visor.json | b1704e9ac8466f48f01b8385eede47d6afcb15e46ec0e25ddbdf4aea3f187436 |
-| INDEX.json | datos_abiertos/INDEX.json | 8fd0d9357d6b34986b59b32370ab8e1d78dbd21579560fc9da50cafdbec386d6 |
+| INDEX.json | datos/abiertos/INDEX.json | 8fd0d9357d6b34986b59b32370ab8e1d78dbd21579560fc9da50cafdbec386d6 |
 | catalogo_procedencia.json | orchestracion/catalogo_procedencia.json | 5563603664c919a6a96511d748375e2be737dc72fe30ccee3e5cbfcf461fc5dc |
 | archivo_r2.json | orchestracion/archivo_r2.json | 57be640663e5e677c5337cf018c18e4dee61eb3d751b05a69223e5660f379a6b |
 | inventario_r2_registro.csv | derivado de archivo_r2.json (clave, tamaño, sha256, fecha) | a491f75eab7f3acae7881618043be5ffaa5b38687336e0132a82a262544e4c05 |

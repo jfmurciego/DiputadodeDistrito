@@ -3,7 +3,7 @@
 # ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
 # CAMBIOS 1.5.0 (revisión del Coordinador): `registrar_doi` solo corre con destino `prueba` (lo real exige la frase del propietario) y empuja a main con la app de registro (patrón de P70, exenta en el ruleset `proteger-main`); entorno `registro`.
 # CAMBIOS 1.5.0: T-678 (diseño T-532, D-243, D-271): tras un depósito publicado, el job `zenodo` guarda en R2 el informe y el SHA256SUMS y el job nuevo
-#   `registrar_doi` (contents: write) añade una fila (versión, DOI de versión y de concepto, sha256 de cada paquete) a `visor/v4/doi_versiones.json`
+#   `registrar_doi` (contents: write) añade una fila (versión, DOI de versión y de concepto, sha256 de cada paquete) a `web/visor/v4/doi_versiones.json`
 #   con un commit del bot en main; solo añade. La fila de prueba (sandbox) se registra con entorno `prueba` y la web no la muestra. Sin DOI en el informe no hay fila.
 #   El resto, idéntico; ningún depósito cambia.
 # ANTERIOR (1.4.0): legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
@@ -379,10 +379,10 @@ jobs:
           entorno=prueba
           python3 herramientas/doi_versiones.py anadir --informe informe_zenodo.json --sumas SHA256SUMS --fecha "$(date -u +%F)"
           python3 herramientas/doi_versiones.py comprobar --version "$V" --entorno "$entorno"
-          [[ -z "$(git status --porcelain -- visor/v4/doi_versiones.json)" ]] && { echo "Fila ya registrada."; exit 0; }
+          [[ -z "$(git status --porcelain -- web/visor/v4/doi_versiones.json)" ]] && { echo "Fila ya registrada."; exit 0; }
           git config user.name "ddd-registro"
           git config user.email "ddd-registro@users.noreply.github.com"
-          git add visor/v4/doi_versiones.json
+          git add web/visor/v4/doi_versiones.json
           git commit -m "chore(doi): DOI de la versión $V ($entorno)"
           for i in 1 2 3 4; do
             git fetch origin main

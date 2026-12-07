@@ -120,7 +120,7 @@ class ExtremaduraDeclarativeReadiness(unittest.TestCase):
         common_code = (ROOT / "herramientas/preparar_unidades_internas.py").read_text(encoding="utf-8").lower()
         for forbidden in ("aut11", "badajoz", "cáceres", "caceres"):
             self.assertNotIn(forbidden, common_code)
-        procedure = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
+        procedure = (ROOT / "operacion/procedimiento.sh").read_text(encoding="utf-8")
         self.assertIn("preparar_unidades_internas.py", procedure)
 
     def test_electoral_source_is_automatic_and_fail_closed(self):

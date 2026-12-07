@@ -46,7 +46,7 @@ def main(argv=None) -> int:
     import generar_secciones_visor as gs
     zp = reconstruir(RAIZ / "inputs" / "reconstruido")
     gs.generar(zp, RAIZ / "visor" / "v2" / "datos" / "secciones", RAIZ / "datos" / "composicion",
-               indice=RAIZ / "datos_abiertos" / "INDEX.json")
+               indice=RAIZ / "datos/abiertos" / "INDEX.json")
     gr.generar(RAIZ / "visor" / "v2" / "datos" / "rotacion.json", RAIZ / "datos" / "resultados" / "historico" / "rotacion", RAIZ / "datos" / "composicion")
     if a.sin_servidor:
         return 0

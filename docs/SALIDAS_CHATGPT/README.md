@@ -9,6 +9,6 @@ Este directorio contiene la salida mínima y persistente de la orquestación de 
 
 - `SALIDA_MAESTRA.md`: puntero mutable al estado operativo más reciente.
 - `HITOS/`: una salida inmutable por hito aceptado.
-- Los logs, cálculos y artefactos pesados permanecen en GitHub Actions y `resultados/`; aquí solo se enlazan.
+- Los logs, cálculos y artefactos pesados permanecen en GitHub Actions y `datos/resultados/`; aquí solo se enlazan.
 
 Al cerrar un hito: crear su fichero, preservar la salida maestra anterior en `legacy/salidas_chatgpt/`, incrementar su versión y actualizarla. Un chat nuevo lee primero `SALIDA_MAESTRA.md` y después únicamente el último hito enlazado.

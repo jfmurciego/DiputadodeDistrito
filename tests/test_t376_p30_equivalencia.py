@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-376 (D-137, paso 7): P30 Resultados electorales sustituye a `incorporacion-resultados-electorales.yml` y `_reutilizable-incorporacion-electoral.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-11-30 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t376_p30_equivalencia_v1.0.1_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t376_p30_equivalencia_v1.0.2_20261130.py
+CAMBIOS 1.0.3 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
 CAMBIOS: 1.0.1 (T-573 PR-3): `test_llamada_de_la_00` deshace en la 00 la entrada nueva `territorial_product_artifact_digest`
 (`tests._t573`), igual que en P30. 1.0.0: fichero nuevo.
@@ -28,7 +29,7 @@ WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t376_workflows"
 SHAS = {
     "incorporacion-resultados-electorales_2.0.8.yml": "0c1a54077d9381a23570460c47a29eb05d6734d371d248b7d8a1a2c121351509",
-    "reutilizable-incorporacion-electoral_1.3.0.yml": "af38b29e600687b26a51e28180ae4cc15d3738b3bf0083baafa5797ba7adfbeb",
+    "reutilizable-incorporacion-electoral_1.3.0.yml": "7a52a6092a61f5a99b3813f52cd8eabe0d365783ab504b0f9155f2741cb6cc4d",
 }
 # Únicas sustituciones permitidas: las entradas de los dos workflows viejos pasan a salidas del resolutor, a salidas de pasos o al contexto fijado.
 SUST_PREPARAR = [

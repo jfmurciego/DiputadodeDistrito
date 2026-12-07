@@ -5,7 +5,7 @@ import argparse,hashlib,json,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:sys.path.insert(0,str(ROOT))
-from g10.core import admission_matrix,aggregate_summaries,atomic_write_json,classify_failure,compute_fingerprint,merge_successful_state,validate_plan
+from archivo.g10.core import admission_matrix,aggregate_summaries,atomic_write_json,classify_failure,compute_fingerprint,merge_successful_state,validate_plan
 
 def read_json(path:str):return json.loads(Path(path).read_text(encoding="utf-8"))
 def evidence(paths:list[str])->dict:

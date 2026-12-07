@@ -198,9 +198,9 @@ class HumanTerritoryLabelsTests(unittest.TestCase):
         self.assertEqual(decorated[1]["territory_label"], "Nacional Huesca")
 
     def test_dashboard_and_viewer_consume_central_display_fields(self):
-        dashboard = (ROOT / "dashboard" / "app.js").read_text(encoding="utf-8")
+        dashboard = (ROOT / "web/dashboard" / "app.js").read_text(encoding="utf-8")
         published_dashboard = (ROOT / "publicado" / "dashboard" / "app.js").read_text(encoding="utf-8")
-        viewer = (ROOT / "visor" / "app.js").read_text(encoding="utf-8")
+        viewer = (ROOT / "web/visor" / "app.js").read_text(encoding="utf-8")
         for js in (dashboard, published_dashboard):
             self.assertIn("r.display_name || r.name", js)
             self.assertIn('data.country_display_name || "ES · España"', js)

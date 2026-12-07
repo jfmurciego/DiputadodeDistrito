@@ -189,7 +189,7 @@ class Creditos(unittest.TestCase):
         self.assertIn("se rige por su propia licencia", n.replace("\n", " "))
 
     def test_v3_enlaza_los_creditos(self):
-        self.assertIn('href="../v2/galeria/creditos.html"', (ROOT / "visor" / "v3" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="../v2/galeria/creditos.html"', (ROOT / "web/visor" / "v3" / "index.html").read_text(encoding="utf-8"))
 
 
 class ValidadorFalla(unittest.TestCase):

@@ -3,14 +3,14 @@ import re, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-V4 = ROOT / "visor/v4"
+V4 = ROOT / "web/visor/v4"
 PAGINAS = {"index.html": "/", "comprender.html": "/comprender.html", "mapa/index.html": "/mapa/", "auditoria-registro.html": "/auditoria-registro.html"}
 DOM = "https://diputadodedistrito.es"
 
 
 class TextosV4(unittest.TestCase):
     def test_ninguna_regla_de_hoy_con_mayoria_simple(self):
-        for p in list(V4.rglob("*.html")) + list(V4.rglob("*.js")) + [ROOT / "documentacion_publica/docs/metodo.md"]:
+        for p in list(V4.rglob("*.html")) + list(V4.rglob("*.js")) + [ROOT / "documentacion/documentacion_publica/docs/metodo.md"]:
             t = p.read_text(encoding="utf-8")
             self.assertNotIn("regla de hoy", t.lower(), p.name)
             self.assertNotIn(">Más votado<", t, p.name)
@@ -18,7 +18,7 @@ class TextosV4(unittest.TestCase):
         dv = (V4 / "mapa/dv.js").read_text(encoding="utf-8")
         self.assertIn("No es el sistema actual", dv)
         self.assertIn("Mayoría simple en el distrito", (V4 / "mapa/index.html").read_text(encoding="utf-8"))
-        self.assertIn("No es el sistema actual", (ROOT / "documentacion_publica/docs/metodo.md").read_text(encoding="utf-8"))
+        self.assertIn("No es el sistema actual", (ROOT / "documentacion/documentacion_publica/docs/metodo.md").read_text(encoding="utf-8"))
 
     def test_frase_del_propietario_intacta(self):
         self.assertIn("No sabes qué diputado es el tuyo.", (V4 / "comprender.html").read_text(encoding="utf-8"))
@@ -33,7 +33,7 @@ class TextosV4(unittest.TestCase):
             self.assertIn(f'<link rel="canonical" href="{DOM}{ruta}">', t, rel)
             self.assertIn('<meta name="twitter:card" content="summary_large_image">', t, rel)
             self.assertIn(f'content="{DOM}/assets/compartir-1200x630.jpg"', t, rel)
-        d = (ROOT / "documentacion_publica/overrides/main.html").read_text(encoding="utf-8")
+        d = (ROOT / "documentacion/documentacion_publica/overrides/main.html").read_text(encoding="utf-8")
         for k in ('rel="canonical"', 'property="og:title"', 'property="og:description"', 'property="og:url"', 'property="og:image"', 'twitter:card'):
             self.assertIn(k, d)
 

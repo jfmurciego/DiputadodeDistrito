@@ -1,6 +1,6 @@
 // Pruebas del mapa V4 con doble vuelta (T-413). Esperados: literales a mano (T-409 §7), no recalculados con el código.
 const assert = require("assert"), fs = require("fs"), path = require("path");
-const DV = require("../visor/v4/mapa/dv.js"), dir = path.join(__dirname, "../visor/v4/mapa/ejemplo/");
+const DV = require("../web/visor/v4/mapa/dv.js"), dir = path.join(__dirname, "../web/visor/v4/mapa/ejemplo/");
 const rd = f => fs.readFileSync(dir + f, "utf8"), datos = DV.cargar(rd("resultados_doble_vuelta.csv"), rd("detalle.csv"));
 // 1. Enlace profundo
 assert.deepStrictEqual(DV.leerEnlace("?territorio=nac01&regla=dos"), { territorio: "nac01", regla: "dos" });

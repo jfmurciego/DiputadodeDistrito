@@ -458,7 +458,7 @@ def main(argv=None) -> int:
     ap.add_argument("--extraer-boe", type=Path, help="XML del BOE ya descargado: regenera el CSV oficial y sale")
     ap.add_argument("--extraer-boe-2019", type=Path, help="XML del BOE-A-2019-18147 ya descargado: regenera el CSV 2019-11 y sale")
     ap.add_argument("--salida", type=Path)
-    ap.add_argument("--visor", action="store_true", help="copia también hemiciclo.json a dashboard/")
+    ap.add_argument("--visor", action="store_true", help="copia también hemiciclo.json a web/dashboard/")
     a = ap.parse_args(argv)
     if a.extraer_boe:
         guardar_oficial(a.extraer_boe)
@@ -484,7 +484,7 @@ def main(argv=None) -> int:
                              if not notas else "OK con nota: " + notas[0])
     escribir(res, a.salida)
     if a.visor:
-        escribir(res, ROOT / "dashboard")
+        escribir(res, ROOT / "web/dashboard")
     print(f"{ETIQUETA}: {res['provincias_incluidas']} provincias; faltan "
           f"{[f['provincia'] for f in res['faltan']]}; (b) {res['fuentes']['b']}; (a) {res['verificacion_a']}")
     for n in notas:

@@ -25,7 +25,7 @@ MOTIVO: la procedencia estaba repartida en cinco registros; este índice la junt
   a sus escritores.
 ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
 QUÉ HACE: lee (solo lectura) orchestracion/publicaciones_visor.json, orchestracion/archivo_r2.json,
-  datos_abiertos/INDEX.json, orchestracion/productos_publicos.json, fuentes/catalogo_oficial.yaml,
+  datos/abiertos/INDEX.json, orchestracion/productos_publicos.json, fuentes/catalogo_oficial.yaml,
   configuracion/catalogo_preparacion.yaml, configuracion/publicaciones.yaml (DOI) y los MANIFEST de datos/composicion y
   datos/resultados, y escribe orchestracion/catalogo_procedencia.json: por territorio, la fuente (paquete territorial y
   recibo electoral) y cada producto (M06, M08, estático, ensemble, composición, resultados, datos abiertos) con sha256,
@@ -56,7 +56,7 @@ SCHEMA = "ddd.catalogo-procedencia/1.0"
 ENTRADAS = {
     "visor": "orchestracion/publicaciones_visor.json",
     "r2": "orchestracion/archivo_r2.json",
-    "datos_abiertos": "datos_abiertos/INDEX.json",
+    "datos_abiertos": "datos/abiertos/INDEX.json",
     "productos_publicos": "orchestracion/productos_publicos.json",
     "fuentes_oficiales": "fuentes/catalogo_oficial.yaml",
     "preparacion": "configuracion/catalogo_preparacion.yaml",
@@ -247,7 +247,7 @@ def generar(raiz: Path = ROOT) -> dict:
         ter(tid)["productos"].append({
             "producto": "datos_abiertos", "id": f"datos-abiertos-{tid}", "eleccion": _eleccion(x), "eleccion_declarada": _declarada(x), "run_id": str(x.get("run_id")),
             "vigente": True, "sha256": g.get("sha256"),
-            "copia_git": {"blob_sha": x.get("blob_sha"), "ruta": f"datos_abiertos/{g.get('ruta')}"},
+            "copia_git": {"blob_sha": x.get("blob_sha"), "ruta": f"datos/abiertos/{g.get('ruta')}"},
             "copias_r2": [], "publicacion": "DATOS_ABIERTOS", "origen_sha256": x.get("sha256_origen"),
         })
         if x.get("sha256_origen") not in sha_m06.get((tid, _eleccion(x)), set()):

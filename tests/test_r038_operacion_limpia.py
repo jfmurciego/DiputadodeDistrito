@@ -63,7 +63,7 @@ class R038OperacionLimpia(unittest.TestCase):
 
     def test_lanzador_shell_compila(self):
         result = subprocess.run(
-            ["bash", "-n", str(ROOT / "procedimiento.sh")],
+            ["bash", "-n", str(ROOT / "operacion/procedimiento.sh")],
             text=True, capture_output=True, check=False,
         )
         self.assertEqual(result.returncode, 0, result.stderr)

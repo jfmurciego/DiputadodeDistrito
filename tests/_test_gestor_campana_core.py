@@ -253,7 +253,7 @@ class CampaignManagerTests(unittest.TestCase):
         manager = WORKFLOW.read_text(encoding="utf-8")
         production = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")  # T-377: un fichero
         reusable = production
-        procedure = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
+        procedure = (ROOT / "operacion/procedimiento.sh").read_text(encoding="utf-8")
         # T-591a-2: el Gestor (modo matriz) pasaba la estrategia por fila; se retira esa aserción (función retirada, sin uso en 30 días: modo matriz del Gestor).
         for text in (production, reusable):  # T-591a-3c: sin la 00 (rutas GerryChain*, retiradas sin uso: D-82, D-245 4 (3))
             self.assertIn("gerrychain_entrypoint", text)

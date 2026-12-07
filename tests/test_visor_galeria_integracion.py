@@ -10,7 +10,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-V3 = ROOT / "visor" / "v3"
+V3 = ROOT / "web/visor" / "v3"
 
 
 class Portada(HTMLParser):
@@ -45,7 +45,7 @@ class Integracion(unittest.TestCase):
         self.assertTrue((ROOT / "visor" / "v2" / "galeria" / "galeria.js").is_file())
 
     def test_cabeceras_y_copias_legacy(self):
-        for rel in ("visor/v3/v3.js", "visor/v3/v3.css", "visor/v3/index.html", "visor/v2/galeria/galeria.js"):
+        for rel in ("web/visor/v3/v3.js", "web/visor/v3/v3.css", "web/visor/v3/index.html", "visor/v2/galeria/galeria.js"):
             txt = (ROOT / rel).read_text(encoding="utf-8")[:3000]
             self.assertRegex(txt, r"VERSIÓN: ?\d+\.\d+\.\d+", rel)
             m = re.search(r"ANTERIOR: (\S+?)(?:\s*-->|\s|$)", txt)

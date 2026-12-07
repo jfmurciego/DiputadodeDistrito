@@ -11,10 +11,10 @@ const fs=require("node:fs");
 const path=require("node:path");
 const vm=require("node:vm");
 const ROOT=path.resolve(__dirname,"..");
-const source=fs.readFileSync(path.join(ROOT,"visor/v3/v3.js"),"utf8");
+const source=fs.readFileSync(path.join(ROOT,"web/visor/v3/v3.js"),"utf8");
 const provincias=JSON.parse(fs.readFileSync(path.join(ROOT,"visor/v2/datos/provincias.json"),"utf8"));
 const comunidades=JSON.parse(fs.readFileSync(path.join(ROOT,"visor/v2/datos/comunidades.json"),"utf8"));
-const index=JSON.parse(fs.readFileSync(path.join(ROOT,"datos_abiertos/INDEX.json"),"utf8"));
+const index=JSON.parse(fs.readFileSync(path.join(ROOT,"datos/abiertos/INDEX.json"),"utf8"));
 const catalogo=JSON.parse(fs.readFileSync(path.join(ROOT,"orchestracion/catalogo_procedencia.json"),"utf8"));
 const madrid=provincias.features.find(f=>f.properties.cod==="28");
 const madridEntry=Object.entries(index.territorios).find(([id,v])=>v.provincia==="Madrid");
@@ -169,8 +169,8 @@ async function main(){
   t.S.unit=null;t.renderDetail();
   assert.match(prov(),/Selecciona una provincia/);
   // T-295: accesibilidad.
-  const html=fs.readFileSync(path.join(ROOT,"visor/v3/index.html"),"utf8");
-  const css=fs.readFileSync(path.join(ROOT,"visor/v3/v3.css"),"utf8");
+  const html=fs.readFileSync(path.join(ROOT,"web/visor/v3/index.html"),"utf8");
+  const css=fs.readFileSync(path.join(ROOT,"web/visor/v3/v3.css"),"utf8");
   assert.match(html,/<html lang="es">/);
   assert.match(html,/class="skip" href="#contenido"/,"enlace de salto");
   assert.match(html,/id="sr-status"[^>]*aria-live="polite"/,"región viva única para el anuncio de la selección");

@@ -97,7 +97,7 @@ class GerryChain50WiringTests(unittest.TestCase):
     # T-591a-3c: retirado `GerryChain50WiringTests.test_manual_00_derives_contract_and_preserves_campaign_checks` (función retirada, sin uso en 30 días: rutas GerryChain* de la 00, D-82 y D-245 4 (3)).
 
     def test_gerrychain50_failure_cannot_fall_back_to_canonical(self):
-        script = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
+        script = (ROOT / "operacion/procedimiento.sh").read_text(encoding="utf-8")
         failure = script.index('if [[ "${DDD_OPTIMIZATION_ALGORITHM:-}" == "GerryChain 50" ]]; then', script.index('if (( gerry_rc != 0 ))'))
         fallback = script.index('Canónico como fallback', failure)
         g50_failure_path = script[failure:fallback]
@@ -110,7 +110,7 @@ class GerryChain50WiringTests(unittest.TestCase):
 
     def test_selected_strategy_reuses_m04_and_reports_certification_separately(self):
         resolver = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
-        procedure = (ROOT / "procedimiento.sh").read_text(encoding="utf-8")
+        procedure = (ROOT / "operacion/procedimiento.sh").read_text(encoding="utf-8")
         reusable = (WF / "p20-distritos.yml").read_text(encoding="utf-8")
         self.assertIn("search_from=4", resolver)
         self.assertIn("--validate-baseline-only", procedure)

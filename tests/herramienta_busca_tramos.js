@@ -4,7 +4,7 @@
  * Uso: node herramienta_busca_tramos.js DIR_INDICE FICHERO_TRAMOS (líneas: municipio \t código de vía \t par \t desde \t hasta \t distrito). */
 "use strict";
 const fs = require("node:fs"), path = require("node:path");
-const B = require(path.resolve(__dirname, "../visor/v4/mapa/buscar.js"));
+const B = require(path.resolve(__dirname, "../web/visor/v4/mapa/buscar.js"));
 const [dir, tramos] = process.argv.slice(2);
 const cache = {};
 const vias = m => cache[m] ??= new Map(JSON.parse(fs.readFileSync(path.join(dir, m + ".json"), "utf8")).v.map(v => [v[4], v]));

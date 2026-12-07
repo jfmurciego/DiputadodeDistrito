@@ -25,7 +25,7 @@
 #   comentario fijo de la PR y en el resumen del job. El job «veredicto» falla si el revisor da FAIL (no es un check
 #   obligatorio: el ruleset solo exige `pruebas`). Sin el secreto CLAUDE_CODE_OAUTH_TOKEN se salta limpiamente.
 # CAMBIOS: versión inicial (T-48).
-# MOTIVO: §12 del framework de agentes: revisión independiente sistemática; calibración en evals/oro (T-39).
+# MOTIVO: §12 del framework de agentes: revisión independiente sistemática; calibración en pruebas/evals/oro (T-39).
 # ANTERIOR: ninguna (fichero nuevo)
 name: _P90 Automático — Revisor de PR
 on:

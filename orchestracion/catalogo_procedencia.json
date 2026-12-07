@@ -4,7 +4,7 @@
  "entradas": {
   "composicion": "datos/composicion/MANIFEST.json",
   "contratos_electorales": "configuracion/contratos_infoelectoral.yaml",
-  "datos_abiertos": "datos_abiertos/INDEX.json",
+  "datos_abiertos": "datos/abiertos/INDEX.json",
   "fuente_secundaria": "orchestracion/fuente_nazioenbehatokia.json",
   "fuentes_oficiales": "fuentes/catalogo_oficial.yaml",
   "motor": "paquetes/deslinde/pyproject.toml",
@@ -315,7 +315,7 @@
      "sha256": "902f3b5d79f1cda8bf90c84589612342e393aa9561c572fa8ea8ef2fc9851512",
      "copia_git": {
       "blob_sha": "482a7d6aad81fa78fdac5abde3937d841977b93b",
-      "ruta": "resultados/finales/aragon/distritos.geojson"
+      "ruta": "datos/resultados/finales/aragon/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "BLOCKED"
@@ -2867,7 +2867,7 @@
      "sha256": "493f0d9c09ed2c41562469cb7ad8490667166c3a9d02745ce73fbcb865bccc2f",
      "copia_git": {
       "blob_sha": "a23f0bdd54e9963fc34b9a039b817c46b9435e81",
-      "ruta": "resultados/finales/castilla_y_leon/distritos.geojson"
+      "ruta": "datos/resultados/finales/castilla_y_leon/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "BLOCKED"
@@ -10639,7 +10639,7 @@
      "sha256": "7795bc99e0a10e39a9c6894e39f762a9ccc8add882023532401028aa2634e638",
      "copia_git": {
       "blob_sha": "32dd890a57f54e2aff99836bd358b8c284ad228b",
-      "ruta": "datos_abiertos/nac01/distritos.geojson"
+      "ruta": "datos/abiertos/nac01/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -10742,7 +10742,7 @@
      "sha256": "fe110d1cda04fc7d51d66980b8ae2b0d8d0d40d908b4daeb5fd92e3e6ccd5b1b",
      "copia_git": {
       "blob_sha": "8592b8585ed7f5c2ad6c37b4f2a1ed6fe29dffba",
-      "ruta": "datos_abiertos/nac02/distritos.geojson"
+      "ruta": "datos/abiertos/nac02/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -10845,7 +10845,7 @@
      "sha256": "18333d7ec801a1e50aa6b30819cd648d9ae8a4919425e48e906da6cdbc376758",
      "copia_git": {
       "blob_sha": "aa187a39357bc926e097fd110fb679458c88bdc5",
-      "ruta": "datos_abiertos/nac03/distritos.geojson"
+      "ruta": "datos/abiertos/nac03/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -10948,7 +10948,7 @@
      "sha256": "ded2ef69ec2534eab86b13c8354c5e710e9349becdb3761c0a1dbe1182fa9b07",
      "copia_git": {
       "blob_sha": "ee7dc57f53ee9c6cfe3a2e6fb71795e2dc6815be",
-      "ruta": "datos_abiertos/nac04/distritos.geojson"
+      "ruta": "datos/abiertos/nac04/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11051,7 +11051,7 @@
      "sha256": "82505a7c7899aff153bc2c3ac93710672f3403e2163a77c581361ad292d90ab4",
      "copia_git": {
       "blob_sha": "1978db1cb01360d94d0844f3d271f78fab93dfeb",
-      "ruta": "datos_abiertos/nac05/distritos.geojson"
+      "ruta": "datos/abiertos/nac05/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11154,7 +11154,7 @@
      "sha256": "156f7a70547a98ca85a1ba7eccb73082051f25b35cdf1c8ba9c5b3bbee0daae1",
      "copia_git": {
       "blob_sha": "da237cbc5dc0de3ad77ab83e5c467c7cf9139905",
-      "ruta": "datos_abiertos/nac06/distritos.geojson"
+      "ruta": "datos/abiertos/nac06/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11257,7 +11257,7 @@
      "sha256": "56c2a626cc6b4f510f19d51f55645a3608452b34efe5ef4d801ef0dd1117ef1e",
      "copia_git": {
       "blob_sha": "51dfceb6f054dd8f96086d8952a6f7cb4f01ff09",
-      "ruta": "datos_abiertos/nac07/distritos.geojson"
+      "ruta": "datos/abiertos/nac07/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11360,7 +11360,7 @@
      "sha256": "e6a1918dc94ffbb4eea93e8a0c47e55386a87989e9e80aed298c5872739dc863",
      "copia_git": {
       "blob_sha": "d37268e6a30ffa1f645d03ae62842d3e47b0ae0b",
-      "ruta": "datos_abiertos/nac08/distritos.geojson"
+      "ruta": "datos/abiertos/nac08/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11463,7 +11463,7 @@
      "sha256": "706d17a9dd8f001f0aebc31e6d017a12c588636fe2ae60de43cb3918654456f7",
      "copia_git": {
       "blob_sha": "9bb7d1add13a3e18cc07a77126ac9860b36158b6",
-      "ruta": "datos_abiertos/nac09/distritos.geojson"
+      "ruta": "datos/abiertos/nac09/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11566,7 +11566,7 @@
      "sha256": "a0d553087979efd9c990e6311eda68fb3a1e16fab79bfd3312783c0caa5b9276",
      "copia_git": {
       "blob_sha": "858b4a138ad634f12648a7910799f3f4490529e0",
-      "ruta": "datos_abiertos/nac10/distritos.geojson"
+      "ruta": "datos/abiertos/nac10/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11669,7 +11669,7 @@
      "sha256": "ea8ac936d6f8302bcefe297382e2b4a652580ca8d9bd90b90e0ec4256ce0705d",
      "copia_git": {
       "blob_sha": "07827108ada92f9aeb7e248160977a5cbaca1530",
-      "ruta": "datos_abiertos/nac11/distritos.geojson"
+      "ruta": "datos/abiertos/nac11/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11772,7 +11772,7 @@
      "sha256": "4dd6eeed7510f1561151e81f39f8c183813db4e63cc3462d4f3897d1a3f42176",
      "copia_git": {
       "blob_sha": "d56ca0e1b792c864a9fb57446f0eb38c90f058ab",
-      "ruta": "datos_abiertos/nac12/distritos.geojson"
+      "ruta": "datos/abiertos/nac12/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11875,7 +11875,7 @@
      "sha256": "91819298fa85a247c74251abaa3314e12a187ee5754510853c9c01489a221d56",
      "copia_git": {
       "blob_sha": "ee32bba23167d586bd811de60a257fe18df35e79",
-      "ruta": "datos_abiertos/nac13/distritos.geojson"
+      "ruta": "datos/abiertos/nac13/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -11978,7 +11978,7 @@
      "sha256": "bb4985d392ed41f136c5a97a7ac8347f5746448c9d774670b5435d030f155100",
      "copia_git": {
       "blob_sha": "bf43180727e6835ccad8e922a365be78cac249fa",
-      "ruta": "datos_abiertos/nac14/distritos.geojson"
+      "ruta": "datos/abiertos/nac14/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12081,7 +12081,7 @@
      "sha256": "a8d2f36c882070f392ee62c5c6a5edb5b1a248cb060486494f20a9e29c44610b",
      "copia_git": {
       "blob_sha": "1c3ed789822c54ab39714b8f501f78b3e133264b",
-      "ruta": "datos_abiertos/nac15/distritos.geojson"
+      "ruta": "datos/abiertos/nac15/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12184,7 +12184,7 @@
      "sha256": "0b02281001b6031f45481626bd404ef04f2feefb189b3f83014949fe81157b67",
      "copia_git": {
       "blob_sha": "e7af73991bbd30242893a59d5c762cff1f0c6b5c",
-      "ruta": "datos_abiertos/nac16/distritos.geojson"
+      "ruta": "datos/abiertos/nac16/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12287,7 +12287,7 @@
      "sha256": "2d75e5d380bdbd0f294d5e48f75a6bc5bdde680022781c97d93d234ca2feace5",
      "copia_git": {
       "blob_sha": "95bed6a830d942f68d7fb03ad37b7715930aeafa",
-      "ruta": "datos_abiertos/nac17/distritos.geojson"
+      "ruta": "datos/abiertos/nac17/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12390,7 +12390,7 @@
      "sha256": "ff494f32f5015e9f93ffb11626e11d057324e019615348dbb10265382c648082",
      "copia_git": {
       "blob_sha": "12151cdf214f66113433b4a830fe7b967e300f6a",
-      "ruta": "datos_abiertos/nac18/distritos.geojson"
+      "ruta": "datos/abiertos/nac18/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12493,7 +12493,7 @@
      "sha256": "a0815385aaed0f92ec7d9157c010697a930560c72656ec1a212f46d2f6bab1b4",
      "copia_git": {
       "blob_sha": "d3c3362bd5eb4b8a3731217063ea63d2d8093bcb",
-      "ruta": "datos_abiertos/nac19/distritos.geojson"
+      "ruta": "datos/abiertos/nac19/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12596,7 +12596,7 @@
      "sha256": "426f2da913925bd2be021d2706c19fb3be49695d774d04645048c33b4dd60fff",
      "copia_git": {
       "blob_sha": "73f3bde166ed925b0113c14e3024bc7f82e88e59",
-      "ruta": "datos_abiertos/nac20/distritos.geojson"
+      "ruta": "datos/abiertos/nac20/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12699,7 +12699,7 @@
      "sha256": "5081d55dbe6aab4685da20085e9f963a9ab1ac89c2aa0885f2a3c55481c35d77",
      "copia_git": {
       "blob_sha": "d1d38493b566029233ff4634fec58eab54d10f69",
-      "ruta": "datos_abiertos/nac21/distritos.geojson"
+      "ruta": "datos/abiertos/nac21/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12802,7 +12802,7 @@
      "sha256": "b1c8c56d802eef7d065ba6ce6a3be4e8bc2cad1a4966b8a5a957f67f57283d95",
      "copia_git": {
       "blob_sha": "6ce56ab3d258c54c55713941504f1b53626f8b55",
-      "ruta": "datos_abiertos/nac22/distritos.geojson"
+      "ruta": "datos/abiertos/nac22/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -12905,7 +12905,7 @@
      "sha256": "cd83538a58094d6a2eea9139986907042d0d27be5297472228161ae2beede333",
      "copia_git": {
       "blob_sha": "4f04140d061d9b60bb2e1fa211a6c561aa3b2298",
-      "ruta": "datos_abiertos/nac23/distritos.geojson"
+      "ruta": "datos/abiertos/nac23/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13008,7 +13008,7 @@
      "sha256": "d6687be4a52dbf299088b37e2f91e2fdaed4af28e41c7f5a0f8be788d56b10d4",
      "copia_git": {
       "blob_sha": "3142bea6ad828af00dc3bb6c80cbacaf1a466e07",
-      "ruta": "datos_abiertos/nac24/distritos.geojson"
+      "ruta": "datos/abiertos/nac24/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13111,7 +13111,7 @@
      "sha256": "1ed618ddcbfc31ef97b0b5676d76f626fe2c1ecc5a1efbc4f48a5f9777e82f77",
      "copia_git": {
       "blob_sha": "6b95870c593e872b51ca60d2e06de0e6642866f9",
-      "ruta": "datos_abiertos/nac25/distritos.geojson"
+      "ruta": "datos/abiertos/nac25/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13214,7 +13214,7 @@
      "sha256": "e944149f82ed8f649fa909bf4738e20bd6d17b589368a3bc3b5acac875ab5c48",
      "copia_git": {
       "blob_sha": "03afa140d06b00bd0251a6c2cac13f5a6f11641d",
-      "ruta": "datos_abiertos/nac26/distritos.geojson"
+      "ruta": "datos/abiertos/nac26/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13317,7 +13317,7 @@
      "sha256": "33738fb31730ce7ec8174fe0b2d5f0384378bfb3901df7abce1e59f4d58f48be",
      "copia_git": {
       "blob_sha": "f7c4812ba5db71ed9617e26711d124fb110e0870",
-      "ruta": "datos_abiertos/nac27/distritos.geojson"
+      "ruta": "datos/abiertos/nac27/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13420,7 +13420,7 @@
      "sha256": "5e3ab3ebcdc765fa6186721125103d40bf55376a48878770d24694109f12967c",
      "copia_git": {
       "blob_sha": "43862a33b44e7053182018340066c715727be755",
-      "ruta": "datos_abiertos/nac28/distritos.geojson"
+      "ruta": "datos/abiertos/nac28/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13523,7 +13523,7 @@
      "sha256": "5448f8a0b8425e7ba88019523d336ac3ce1a630c0bec7afaf4d7836dbaa07130",
      "copia_git": {
       "blob_sha": "00ae7ebb328c45073c514fb9f5f0a40dc133c3e4",
-      "ruta": "datos_abiertos/nac29/distritos.geojson"
+      "ruta": "datos/abiertos/nac29/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13626,7 +13626,7 @@
      "sha256": "97c1d1b020c8547cc0b535410b4c0a3af3ac7ce5269a17dd67e5b463edfe158b",
      "copia_git": {
       "blob_sha": "04c2c33af724edee058db14396d6acfb3ad2cada",
-      "ruta": "datos_abiertos/nac30/distritos.geojson"
+      "ruta": "datos/abiertos/nac30/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13729,7 +13729,7 @@
      "sha256": "50350a4283354cd40376296d4e1779e834441578d715cf98686fc0facad9d7c4",
      "copia_git": {
       "blob_sha": "957ba284a11a56071cf2b12c683acfa2f40293f6",
-      "ruta": "datos_abiertos/nac31/distritos.geojson"
+      "ruta": "datos/abiertos/nac31/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13832,7 +13832,7 @@
      "sha256": "e52d6948cad86c3f6666612754d06f0b2332b5c897933d1f1c6c2cacad9de55d",
      "copia_git": {
       "blob_sha": "8ae7a7d6141a7edd36003b166d8c281e89dcd38d",
-      "ruta": "datos_abiertos/nac32/distritos.geojson"
+      "ruta": "datos/abiertos/nac32/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -13935,7 +13935,7 @@
      "sha256": "07202236d31293d4502df74580fca13638ac4491f03d6aef0b7054a5500bf74e",
      "copia_git": {
       "blob_sha": "68586c1627f008b87977abf008ad01a1c5e42e57",
-      "ruta": "datos_abiertos/nac33/distritos.geojson"
+      "ruta": "datos/abiertos/nac33/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14038,7 +14038,7 @@
      "sha256": "6ac62f2508b75bd6a6a72b9c7873cafb0a2a404dd8cc1c3472210f4c5a584819",
      "copia_git": {
       "blob_sha": "96cbdb2721139ffee1e9c377a532efeecd12de47",
-      "ruta": "datos_abiertos/nac34/distritos.geojson"
+      "ruta": "datos/abiertos/nac34/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14141,7 +14141,7 @@
      "sha256": "748e9bd4bec8c50509264858e0f39c009373678340c572fda99cb36304440129",
      "copia_git": {
       "blob_sha": "83a4f316dd211245fb8cbc38f932e4b5dec21fc0",
-      "ruta": "datos_abiertos/nac35/distritos.geojson"
+      "ruta": "datos/abiertos/nac35/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14244,7 +14244,7 @@
      "sha256": "66a9aafdddfb46c1545299e92ec406a44375da55200a5d4f0f0a5f9442448034",
      "copia_git": {
       "blob_sha": "2317e29d20ff2a1734f04ee7947f3a7c79d7dd59",
-      "ruta": "datos_abiertos/nac36/distritos.geojson"
+      "ruta": "datos/abiertos/nac36/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14347,7 +14347,7 @@
      "sha256": "1d8221a25bc15647adbdc72e3b8b7559d13968c0774b134896652ffbc9288334",
      "copia_git": {
       "blob_sha": "93f39f768d180b2f9d36af88d954e0a56568af65",
-      "ruta": "datos_abiertos/nac37/distritos.geojson"
+      "ruta": "datos/abiertos/nac37/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14450,7 +14450,7 @@
      "sha256": "c3fd88282dd591acdbf6716783999507c23e08369f75e4d3784d8dcd3bfe16e3",
      "copia_git": {
       "blob_sha": "fcb76f0b7b0b266c996b58b1de095c0430b7f6bf",
-      "ruta": "datos_abiertos/nac38/distritos.geojson"
+      "ruta": "datos/abiertos/nac38/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14553,7 +14553,7 @@
      "sha256": "7b681c1eff723b128cf50638ff85e3ea4882f1ad36901dcd72ec73705d902bde",
      "copia_git": {
       "blob_sha": "5d207d7f2d329962e5f0b50dd88a764dd0f39eb2",
-      "ruta": "datos_abiertos/nac39/distritos.geojson"
+      "ruta": "datos/abiertos/nac39/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14656,7 +14656,7 @@
      "sha256": "2666254c37ad1ccad96d1d2fc8421d479419f963a46925d604df7ab2ca05c1f0",
      "copia_git": {
       "blob_sha": "9b6b1eecc5ba856a26970ed2987ccb920f60bc33",
-      "ruta": "datos_abiertos/nac40/distritos.geojson"
+      "ruta": "datos/abiertos/nac40/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14759,7 +14759,7 @@
      "sha256": "f2ed76f0bc16d0585f7f97ddcda7778e80e52063ce20b14cf7948e3e6dd01c84",
      "copia_git": {
       "blob_sha": "17ef8fcd3b93e62b0d40124559627cea11d40fde",
-      "ruta": "datos_abiertos/nac41/distritos.geojson"
+      "ruta": "datos/abiertos/nac41/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14862,7 +14862,7 @@
      "sha256": "877be37c71d0d8d41d0f92b9b0adfc68c15bdbb6df39c3e0238792c4a5146082",
      "copia_git": {
       "blob_sha": "8800de5bce988e7ea341067ee79599c6b293c134",
-      "ruta": "datos_abiertos/nac42/distritos.geojson"
+      "ruta": "datos/abiertos/nac42/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -14965,7 +14965,7 @@
      "sha256": "09f7603a4c644144c36aa459c31f6c696cdf20338a6bf049d9cab6fd0d4f759b",
      "copia_git": {
       "blob_sha": "d2c8dbf341f992924cc988d530215048c936efd6",
-      "ruta": "datos_abiertos/nac43/distritos.geojson"
+      "ruta": "datos/abiertos/nac43/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15068,7 +15068,7 @@
      "sha256": "1d6b5f63f17ee7639f69b60b78e60571433e34b3af62fa5086cb951d9417771f",
      "copia_git": {
       "blob_sha": "cce9aaf3c67836a335ca94d161df7551bcea18f2",
-      "ruta": "datos_abiertos/nac44/distritos.geojson"
+      "ruta": "datos/abiertos/nac44/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15171,7 +15171,7 @@
      "sha256": "663c4361462bade9bbddc4e4bee2498074876d84911c537033dbd16d10a2c6fe",
      "copia_git": {
       "blob_sha": "fc05b2e4a0c1b3751b55d6964779cfbb1adf0af8",
-      "ruta": "datos_abiertos/nac45/distritos.geojson"
+      "ruta": "datos/abiertos/nac45/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15274,7 +15274,7 @@
      "sha256": "fff8e8484a45215f6321718fe1f2bf350af15790d9eac9d4e14c3565cc8ae898",
      "copia_git": {
       "blob_sha": "691105791ee4ee534334eb21dfdd2251164a8e29",
-      "ruta": "datos_abiertos/nac46/distritos.geojson"
+      "ruta": "datos/abiertos/nac46/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15377,7 +15377,7 @@
      "sha256": "da1549d03cb21028fc265a95559e072c8022d028c8c120a38018b840f6d3b77c",
      "copia_git": {
       "blob_sha": "f02a2abbf443d49429834637b1350004e1039afa",
-      "ruta": "datos_abiertos/nac47/distritos.geojson"
+      "ruta": "datos/abiertos/nac47/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15480,7 +15480,7 @@
      "sha256": "130635fb665024710168e7eb5eb64e2da02071de948d69d7c8faa650ca29f13b",
      "copia_git": {
       "blob_sha": "501d817eb941bc41d1edefe3900e13fef971c91f",
-      "ruta": "datos_abiertos/nac48/distritos.geojson"
+      "ruta": "datos/abiertos/nac48/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15583,7 +15583,7 @@
      "sha256": "5b1e8c5a57e8c8894bcb8d9870fe28c57537d2bee7463b95c99d206ec7dff076",
      "copia_git": {
       "blob_sha": "44f3979d80fb4dbc38204520d504c85c103601f3",
-      "ruta": "datos_abiertos/nac49/distritos.geojson"
+      "ruta": "datos/abiertos/nac49/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15686,7 +15686,7 @@
      "sha256": "e2ce4b8aecfd63ae3a3ffc056c9e48ed0b3e51fc8ea14ceda1497315bd27c351",
      "copia_git": {
       "blob_sha": "aaab9dfe86fda7763e87055717be545960e810cf",
-      "ruta": "datos_abiertos/nac50/distritos.geojson"
+      "ruta": "datos/abiertos/nac50/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15789,7 +15789,7 @@
      "sha256": "a72659ec5818c59cfce953a632721ab070f0e205b2ab729594a17d02674f57c4",
      "copia_git": {
       "blob_sha": "1595f100ee186d38dd2303d3367841ce9269e8b0",
-      "ruta": "datos_abiertos/nac51/distritos.geojson"
+      "ruta": "datos/abiertos/nac51/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",
@@ -15892,7 +15892,7 @@
      "sha256": "932444bb1215a8e2b5a8f86c6054b2b48d401d76543735c39bd1013cd0c79dbc",
      "copia_git": {
       "blob_sha": "b70985e37442dd969dd9a142b114ec9e420b0d89",
-      "ruta": "datos_abiertos/nac52/distritos.geojson"
+      "ruta": "datos/abiertos/nac52/distritos.geojson"
      },
      "copias_r2": [],
      "publicacion": "DATOS_ABIERTOS",

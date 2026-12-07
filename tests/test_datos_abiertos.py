@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de datos abiertos y fichas por distrito (T-60)
-VERSIÓN: 1.1.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.1.2 · FECHA: 2026-12-07 · ESTADO: candidato
+CAMBIOS 1.1.2 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_datos_abiertos_v1.1.0_20261112.py
+ANTERIOR: legacy/tests/test_datos_abiertos_v1.1.1_20261112.py
 CAMBIOS 1.1.0 (T-249): un M06 nuevo sin M08 de su run no saca el territorio del paquete (par coherente); la guarda
   DATOS_ABIERTOS_REDUCCION falla si el INDEX pierde territorios sin retirada explícita; la retirada sí los borra.
 FUNCIÓN: territorio sintético: paquete, huellas, fichas, nombres opcionales, idempotencia, sha256 erróneo,
@@ -201,8 +202,8 @@ class PaqueteReal(unittest.TestCase):
         self.assertNotIn(-1, posiciones)
         self.assertEqual(sorted(posiciones), posiciones)
         persistir = next(r for r in runs if 'git commit -m "chore: registrar activos persistentes del visor"' in r)
-        self.assertIn('git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos_abiertos', persistir)
-        self.assertTrue(any("test -f datos_abiertos/INDEX.json" in r for r in runs))
+        self.assertIn('git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos', persistir)
+        self.assertTrue(any("test -f datos/abiertos/INDEX.json" in r for r in runs))
 
 
 if __name__ == "__main__":

@@ -90,8 +90,8 @@ class Clasificador(unittest.TestCase):
             "workflow": ("pull_request", ["docs/a.md", ".github/workflows/p90-automatico.yml"]),
             "legacy no md": ("pull_request", ["legacy/docs/a.py"]),
             "README": ("pull_request", ["README.md"]),
-            "documentación pública": ("pull_request", ["documentacion_publica/a.md"]),
-            "visor": ("pull_request", ["visor/v3/v3.js"]),
+            "documentación pública": ("pull_request", ["documentacion/documentacion_publica/a.md"]),
+            "visor": ("pull_request", ["web/visor/v3/v3.js"]),
             "código en docs": ("pull_request", ["docs/ESTUDIOS/x.py"]),
             "script en docs": ("push", ["docs/registro/x.sh"]),
             "js en docs": ("pull_request", ["docs/a.js"]),
@@ -190,7 +190,7 @@ class ControlLectores(Clasificador):
     def test_el_detector_ve_las_rutas_por_partes(self):
         with tempfile.TemporaryDirectory() as raw:
             for texto, lee in (('ROOT / "docs" / "PLAN.md"', True), ("f'{R}/docs/x.md'", True), ('R / ".claude" / "rules"', True),
-                               ('"CLAUDE.md"', True), ('"documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
+                               ('"CLAUDE.md"', True), ('"documentacion/documentacion_publica/a.md"', False), ('"docs_viejos"', False)):
                 f = Path(raw) / "t.py"; f.write_text(f"x = {texto}\n")
                 self.assertEqual(lee_la_documentacion(f), lee, texto)
 

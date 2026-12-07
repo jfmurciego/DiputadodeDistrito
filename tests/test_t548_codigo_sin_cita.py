@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MOTIVOS = ROOT / "docs" / "ESTUDIOS" / "T-548_inventario" / "codigo_sin_cita_motivos.csv"
-FUERA_DE_CODIGO = ("tests/", "legacy/", "docs/", ".claude/", "paquetes/", "visor/", "lanzadores/")
+FUERA_DE_CODIGO = ("tests/", "legacy/", "docs/", ".claude/", "paquetes/", "web/visor/", "lanzadores/")
 FIXTURES = ("fixtures/", "/fixtures")
 CONFIG = (".yml", ".yaml", ".json", ".sh", ".toml", ".cfg", ".ini", ".ps1", ".txt")
 DECISIONES = {"manual", "candidato_retirada"}
@@ -39,7 +39,7 @@ def _es_citador(p):
         return True
     if p.startswith(("tests/", "legacy/", "docs/")) or any(f in p for f in FIXTURES):
         return False
-    return p.endswith(".py") or p.endswith(CONFIG) or Path(p).name.startswith("Dockerfile")
+    return p.endswith(".py") or p.endswith(CONFIG) or Path(p).name.startswith("operacion/Dockerfile")
 
 
 def _leer_motivos():

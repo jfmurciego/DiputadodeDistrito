@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-372 (D-134, paso 5): P40 Publicación sustituye a `desplegar-visor-publico.yml`, `cadena-publicacion.yml` y `_reutilizable-publicar-sitio.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-03 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.2_20261203.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.4 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.3_20261203.py
+CAMBIOS 1.0.4 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.3: T-677 (T-554): los permisos del workflow viejo se comparan con los de `publicar`; el workflow y `preparar` bajan a lo mínimo.
 CAMBIOS 1.0.2: T-708: un run más nuevo con mapa (cualquier status) y sin puerta 04 PARA la P40 (PUERTA_04_PENDIENTE) en vez de caer al viejo; caso real nac01 (46998529785).
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver docs/registro).
@@ -32,7 +33,7 @@ FIX = ROOT / "tests" / "fixtures" / "t372_workflows"
 SHAS = {
     "desplegar-visor-publico_3.6.0.yml": "2fc437f9fd91cc1eedff2e12fa4326ef525c638e727cab1d21128704595f9ae7",
     "cadena-publicacion_1.1.0.yml": "e790d97be0e65fb9966b8d6cc6910a9fb2c815830900ea492e87cac5370c0ca2",
-    "reutilizable-publicar-sitio_3.17.0.yml": "81d9d29499af7c0cda76445bd7d5fe70745e22e86e12f24d13cc4887594a7d04",
+    "reutilizable-publicar-sitio_3.17.0.yml": "bc07f72132e0acec121cf6506906c05eba8472433c0eb113e8992a467ebd628a",
 }
 # Las únicas sustituciones permitidas en el cuerpo del publicador: sus entradas pasan a salidas del job `preparar` (o del propio `inputs` del workflow_call).
 SUSTITUCIONES = [
@@ -77,8 +78,8 @@ def sin_ensemble(job):
 
 
 PASO_DV_T409 = "Doble vuelta de los territorios del Congreso para la V4 (D-172)"
-CP_V4_T409 = ("          mkdir -p /tmp/site-candidate/v4 && cp -R visor/v4/. /tmp/site-candidate/v4/  # T-409: el visor V4 completo (el paso de la doble vuelta añade v4/mapa/datos/ después)\n"
-              "          while IFS= read -r f; do [[ -z \"$f\" || \"$f\" == \\#* || \"$f\" == /* || \"$f\" == *..* ]] || rm -rf \"/tmp/site-candidate/v4/$f\"; done < visor/v4/NO_PUBLICAR.txt  # lo ficticio o interno no se publica\n")
+CP_V4_T409 = ("          mkdir -p /tmp/site-candidate/v4 && cp -R web/visor/v4/. /tmp/site-candidate/v4/  # T-409: el visor V4 completo (el paso de la doble vuelta añade v4/mapa/datos/ después)\n"
+              "          while IFS= read -r f; do [[ -z \"$f\" || \"$f\" == \\#* || \"$f\" == /* || \"$f\" == *..* ]] || rm -rf \"/tmp/site-candidate/v4/$f\"; done < web/visor/v4/NO_PUBLICAR.txt  # lo ficticio o interno no se publica\n")
 
 LINEAS_V4_T409 = {l.strip() for l in CP_V4_T409.splitlines()}
 
@@ -97,7 +98,7 @@ def diferencias(viejo, nuevo):
     if a["runs-on"] != b["runs-on"]:
         d.append("runs-on")
     # T-409 (P40 1.2.0): el paso de la doble vuelta de la V4 no existía en el publicador viejo; lo demás tiene que ser idéntico
-    # y la copia de visor/v4/ son DOS líneas añadidas junto al cp de V3: quitadas esas líneas, el resto del paso es idéntico (V2 y V3 no cambian)
+    # y la copia de web/visor/v4/ son DOS líneas añadidas junto al cp de V3: quitadas esas líneas, el resto del paso es idéntico (V2 y V3 no cambian)
     pasos_nuevo = [{**s, "run": "\n".join(l for l in s["run"].split("\n") if l.strip() not in LINEAS_V4_T409)} if "run" in s else s for s in b["steps"] if s.get("name") != PASO_DV_T409]
     if json.loads(normalizar(json.dumps(a["steps"]))) != pasos_nuevo:
         d.append("pasos")

@@ -1,6 +1,7 @@
 """T-510 (P40 1.8.0, «solución B»): las subidas a R2 de la web salen del job de Pages a `subir_r2`, con `environment: publicacion`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t510_p40_r2_publicacion_v1.0.0_20261206.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t510_p40_r2_publicacion_v1.0.1_20261206.py
+CAMBIOS 1.0.2 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.1 (T-746b): el resumen de la subida a R2 sale 1 (no 0) cuando algún paso falla: el job no queda en verde con la subida rota. Pages sigue sin verse afectada.
 
 (1) Todo paso de P40 que usa secrets/vars de los buckets de la web (R2_WEB_*, R2_SITIO_*) está en un job con `environment: publicacion`, y todo
@@ -27,7 +28,7 @@ from tests import _t510, _t598a, _t677_p40  # T-598a; T-677
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
 FIX = ROOT / "tests" / "fixtures" / "t510" / "p40-publicacion_1.7.0.yml"
-SHA_FIX = "99f8188dd0c41d790ca4eda60d41956774c6b21025abb562b66eca81085893eb"
+SHA_FIX = "08dca1d3aa833a5d757626c2fa7a440bbf4b6b5abfe1588a6ca579d69150f1e1"
 WEB = re.compile(r"\b(?:secrets|vars)\.R2_(?:WEB|SITIO)_\w+")
 R2_SECRETO = re.compile(r"\bsecrets\.R2_\w+")
 
