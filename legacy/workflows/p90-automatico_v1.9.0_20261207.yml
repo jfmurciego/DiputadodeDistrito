@@ -226,8 +226,8 @@ jobs:
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
           RUTAS_WEB: '^(web/visor/v4/.+|tests/test_visor_v4[^/]*\.(py|js)|tests/test_t621_portada_solape\.(py|js)|documentacion/registro/[^/]+\.md)$'
-          RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
-          LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
+          RUTAS_DOC: '^((docs|documentacion|archivo/docs)/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
+          LECTORES_DOC: 'docs/|documentacion/|archivo/docs/|["'']docs["'']|["'']documentacion["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
           RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml)$'
           RUTAS_ROBOT_CON_PRUEBAS: '^motor/territorios/[^/]+/config/|(^|/)fuentes_oficiales\.yaml$'  # T-637: contrato y declaración de fuentes: batería completa aunque sean de robot
