@@ -3,18 +3,21 @@
 """Herramienta de mudanza del repositorio (T-750, D-293, fase 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
 NOMBRE DE VERSIÓN: Mudanza por mapa origen→destino
 FECHA: 2026-12-07
 ESTADO: candidato
-CAMBIOS: 1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y lo juzga la regla
+CAMBIOS: 1.0.2 (T-754 paso 2): `huellas --ref` compara por NOMBRE LÓGICO: cada fichero de huella de la rama destino se busca
+  en el árbol en su ruta movida según el mapa (`mover`), no en la de la rama destino; así la mudanza del motor a motor/ no
+  cuenta como cambio de huella y cualquier cambio de contenido, sí.
+  1.0.1: la excepción R015 deja de ser un candado: un fichero de la lista cuyo sha256 ya no es el registrado (o que ya no existe) sale de la excepción y lo juzga la regla
   normal (VERSIÓN + legacy: test_r015/t545), sin fallar `comprobar_lista`; esta solo falla si un fichero sigue registrado con su sha y no es reproducible, o si la lista y la base son
   incoherentes. El control de huellas contra la base pasa a `mudanza.py huellas [--ref REF]` (compara el árbol con la rama destino; lo corren las PR de mudanza), porque el sha fijo
   bloquearía cualquier cambio legítimo posterior del motor (T-754, fase 2).
   1.0.0: fichero nuevo.
 MOTIVO: reorganizar la raíz en carpetas temáticas sin dejar rutas viejas y sin tocar lo que entra en las huellas
   M05/N08/motor2 ni las claves de R2 (`.claude/rules/huellas.md`).
-ANTERIOR: legacy/herramientas/mudanza_v1.0.0_20261206.py
+ANTERIOR: legacy/herramientas/mudanza_v1.0.1_20261207.py
 USO:
   python herramientas/mudanza.py seco [--informe FICHERO]   informe de lo que cambiaría; no escribe nada
   python herramientas/mudanza.py aplicar                     `git mv` + reescritura de referencias (un solo commit lo hace quien llama)
@@ -503,11 +506,12 @@ def huellas_distintas(ref: str = "origin/main") -> list[str]:
     import hashlib
     mapa = cargar_mapa()
     en_ref = _ficheros_de_huella(ref, mapa["huellas"])
+    movido = dict(movimientos(mapa, list(en_ref)))  # T-754: nombre lógico (ruta en `ref`) → ruta física en el árbol
     malas = []
     for ruta, sha in sorted(en_ref.items()):
-        f = RAIZ / ruta
+        f = RAIZ / movido.get(ruta, ruta)
         if not f.is_file():
-            malas.append(f"huella: {ruta} ya no está en su ruta")
+            malas.append(f"huella: {ruta} ya no está en {movido.get(ruta, ruta)}")
         elif hashlib.sha256(f.read_bytes()).hexdigest() != sha:
             malas.append(f"huella: {ruta} cambia respecto a {ref}")
     return malas
