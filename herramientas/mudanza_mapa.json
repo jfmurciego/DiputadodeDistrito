@@ -165,7 +165,8 @@
     "tests/test_mudanza.py"
   ],
   "no_reescribir_excepto": [
-    "legacy/workflows/**"
+    "legacy/workflows/**",
+    "docs/ESTUDIOS/T-548_inventario/codigo_sin_cita_motivos.csv"
   ],
   "contenido_sitio": [
     "web/visor/**/*.html",
