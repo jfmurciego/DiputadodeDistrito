@@ -1,5 +1,5 @@
 {
- "commit_base": "d139e8f26ce28fe5831d9b5cdb5236c2425e678d",
+ "commit_base": "898a715a55cb7ff60b96f2bc3d1cdd62500fc986",
  "huellas": {
   "configuracion/m04_engine.json": "3bcf39dc6602aa131d964ada9489e52d9c9a055547260aa611e8577a7cb80384",
   "configuracion/notacion_territorial.csv": "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee",
@@ -1794,7 +1794,7 @@
   },
   "web/dashboard/metricas_proceso.json": {
    "origen": "web/dashboard/metricas_proceso.json",
-   "sha256": "ced54d4cbb57c8e2832e1498eefe7cd624a860c268021b9396b4feff568f024f"
+   "sha256": "9ab514c979f3c1f64834ddd4c8db7713b047bbef7a1efee120729db69675a682"
   },
   "web/visor/README.md": {
    "origen": "web/visor/README.md",
