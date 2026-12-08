@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.996
+Versión: 1.0.997
 Fecha: 2026-12-08
-Alcance: T-747h — Fuentes oficiales por mesa de Baleares, Cantabria, Valencia, Navarra y País Vasco, con lector y control
+Alcance: T-756 — Árbol por debajo del tope de 820 MB: 42 copias retiradas y t546 con git
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t747h-fuentes-oficiales-autonomicas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:70d313b2e6809f8b40186daa444ece0840f9f48f
+Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t756-poda-arbol.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:17a34259b1978d49d918e18c4c21b83ace82c5b0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:70d313b2e6809f8b40186daa444ece0840f9f48f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.997 · [2026-12-08 — T-756 — Árbol por debajo del tope de 820 MB: 42 copias retiradas y t546 con git](registro/2026-12-08_claude-t756-poda-arbol.md)
 - 1.0.996 · [2026-12-08 — T-747h — Fuentes oficiales por mesa de Baleares, Cantabria, Valencia, Navarra y País Vasco, con lector y control](registro/2026-12-08_t747h-fuentes-oficiales-autonomicas.md)
 - 1.0.995 · [2026-12-08 — T-758 — P40 no publica un territorio aut sin los votos reagregados de su run (D-292)](registro/2026-12-08_t758-p40-votos-aut.md)
 - 1.0.994 · [2026-12-08 — T-747g — Homologación de siglas autonómicas: 11 comunidades (143 + 37 filas) y estado de las fuentes oficiales](registro/2026-12-08_t747g-homologacion-autonomicas.md)
