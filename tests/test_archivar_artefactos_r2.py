@@ -1,8 +1,9 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: archivista R2 (T-47) con catálogo sintético y R2 simulado
-VERSIÓN: 1.1.0
-FECHA: 2026-11-07
+VERSIÓN: 1.1.1
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 CAMBIOS: 1.1.0 (T-72): solo productos finales M06/M08 y auditorías; M06 omitido si vive su M08.
 ANTERIOR: ninguna (fichero nuevo; 1.0.0 sin copia en legacy)
 """
@@ -15,7 +16,7 @@ from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-spec = importlib.util.spec_from_file_location("arc", ROOT / "herramientas/archivar_artefactos_r2.py")
+spec = importlib.util.spec_from_file_location("arc", ROOT / "motor/herramientas/archivar_artefactos_r2.py")
 arc = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(arc)
 

@@ -13,11 +13,11 @@ CAMBIOS: 1.2.0 (T-503, Deslinde 1.2) — el exacto (§5, `exacto.py` 1.1.0) se a
   También el recargo de frontera corta del ponderado deja de ser uniforme. (H1) candidato nuevo «exacto» (§5):
   `exacto.py` 1.0.0, OR-Tools CP-SAT determinista sobre la clave D8 con las reglas del núcleo, si K ≤ 4 y una sola
   circunscripción. (H3) desempate por desvío máximo escrito explícitamente en §3 (término 7, sin cambio de orden). La aceptación no cambia, salvo el recuento de candidatos (+1 exacto). Cambian los mapas.
-  1.0.2 (T-257, D-88) — §8 nuevo: el núcleo está en el paquete independiente `paquetes/deslinde` (fuente única;
+  1.0.2 (T-257, D-88) — §8 nuevo: el núcleo está en el paquete independiente `motor/paquetes/deslinde` (fuente única;
   `ddd_motor2` lo importa). La definición (reglas, D8, semilla, candidatos) no cambia: mismos mapas bit a bit. Las rutas
-  `ddd_motor2/<módulo>.py` citadas abajo son hoy `paquetes/deslinde/src/deslinde/<módulo>.py` (tabla en §8).
+  `motor/ddd_motor2/<módulo>.py` citadas abajo son hoy `motor/paquetes/deslinde/src/deslinde/<módulo>.py` (tabla en §8).
   1.0.1 (T-265, D-90) — la semilla pública sale del código oficial del territorio en la tabla maestra
-  (`configuracion/notacion_territorial.csv`, con su sha256), no del nombre de la carpeta: deja de ser «candidato a
+  (`motor/configuracion/notacion_territorial.csv`, con su sha256), no del nombre de la carpeta: deja de ser «candidato a
   1.1» y entra en la definición 1.0.1 (§4, punto abierto 2 cerrado). Cambio único y deliberado de los mapas; su
   salida es la nueva referencia de «bit a bit». Reglas, elección D8 y candidatos no cambian.
   1.0.0 — fichero nuevo (T-255).
@@ -29,19 +29,19 @@ ANTERIOR: legacy/docs/ARQUITECTURA/DESLINDE_1_0_v1.1.0_20261114.md
 # Deslinde 1.2 — delimitación reproducible de distritos uninominales
 
 **Qué es (D-84, `documentacion/PLAN.md:121`).** Deslinde 1.0 = trazado canónico + 10 cadenas ReCom + elección D8 + mapa vigente
-como candidato. En el código, las «10 cadenas ReCom» son 10 cadenas ReCom **ponderado** de GerryChain (§5). Hoy está implementado como «motor 2» en `ddd_motor2/` (motor nuevo de D-48); el código **no se
+como candidato. En el código, las «10 cadenas ReCom» son 10 cadenas ReCom **ponderado** de GerryChain (§5). Hoy está implementado como «motor 2» en `motor/ddd_motor2/` (motor nuevo de D-48); el código **no se
 renombra antes del corte 5.0.0** (D-84). Tras el corte vienen la optimización (D-85) y el paquete independiente (D-86).
 
 Todas las citas son a `main` en `ee8e776`. Versiones de los ficheros citados: `reglas/modelo.py` 1.0.0,
 `reglas/evaluar.py` 1.0.0, `reglas/metodo.py` 1.0.0, `naturalidad_clave.py` 1.1.0, `semilla.py` 1.1.0 (T-265),
 `competicion.py` 1.4.0, `competir.py` 1.2.0, `generadores.py` 1.2.1, `produccion.py` 1.1.0, `adaptadores.py` 1.2.0,
-`exhaustivo.py` y `calidad.py` 1.0.0, `herramientas/bateria_motor.py` 1.2.4, `documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md`
-1.1.0, `configuracion/politica_generacion_territorial_2025.yaml` 1.7.4.
+`exhaustivo.py` y `calidad.py` 1.0.0, `motor/herramientas/bateria_motor.py` 1.2.4, `documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md`
+1.1.0, `motor/configuracion/politica_generacion_territorial_2025.yaml` 1.7.4.
 
 ## 1. Entradas y salidas
 
 **Entradas** (por territorio y edición):
-- Contrato del territorio (`territorios/<t>/config/<t>_<edición>.yaml`), con los umbrales que el materializador copia de
+- Contrato del territorio (`motor/territorios/<t>/config/<t>_<edición>.yaml`), con los umbrales que el materializador copia de
   la política (`.claude/rules/contratos.md`). Bloque `validation` (K, suelo, techo, tolerancia, exenciones, provincia
   única, disciplina municipal, núcleos cerrados, contigüidad) y `generation_state.source_inputs` (sha256 del padrón y
   del seccionado, ancla de la semilla).
@@ -50,9 +50,9 @@ Todas las citas son a `main` en `ee8e776`. Versiones de los ficheros citados: `r
   aparte como `puentes` (`adaptadores.py`, cabecera «ENTRADA ÚNICA»).
 - Composición M06 del canónico (CSV: `CUSEC_KEY`, `district_id`, `section_pop`, `ddd_unit_id`, `ddd_closed_urban`) y su
   GeoJSON de secciones; en producción es el M06 que acaba de producir el run (`produccion.py`, «QUÉ HACE · competir»).
-- Mapa vigente publicado `datos/composicion/<t>.csv` (`generadores.py:273-300`, clase `Vigente`).
-- Tablas de naturalidad: `configuracion/partidos_judiciales.csv`, `docs/ESTUDIOS/T64_*/comarcas_agrarias.csv`,
-  `datos/movilidad/**` (`produccion.py:67-69`, `DATOS_NATURALIDAD`).
+- Mapa vigente publicado `motor/datos/composicion/<t>.csv` (`generadores.py:273-300`, clase `Vigente`).
+- Tablas de naturalidad: `motor/configuracion/partidos_judiciales.csv`, `docs/ESTUDIOS/T64_*/comarcas_agrarias.csv`,
+  `motor/datos/movilidad/**` (`produccion.py:67-69`, `DATOS_NATURALIDAD`).
 
 **Salidas** (`produccion.py:246-300`): en `<run>/p30_motor2/`, `COMPETICION.{json,md}` (todos los candidatos juzgados)
 y `P30.json` (ganador, generador, validez, `huella_resultado`, `semilla_publica`, huella `motor2`, entorno, bloque
@@ -63,7 +63,7 @@ restaura byte a byte la salida M05 (si no, 5).
 
 ## 2. Reglas núcleo: «plan válido»
 
-Una sola definición ejecutable: `ddd_motor2/reglas/` (solo stdlib; diseño en `documentacion/ARQUITECTURA/NUCLEO_REGLAS.md`).
+Una sola definición ejecutable: `motor/ddd_motor2/reglas/` (solo stdlib; diseño en `documentacion/ARQUITECTURA/NUCLEO_REGLAS.md`).
 Entrada única de las reglas: `Reglas.desde_contrato(cfg, criterio)` (`reglas/modelo.py:239-295`), que **falla**
 (`ErrorContrato`) si el contrato no declara K, suelo, techo o tolerancia: no hay valores por defecto ocultos
 (`modelo.py:205-211`). Comparaciones exactas: poblaciones enteras y límites como fracciones (`modelo.py:297-300`).
@@ -133,9 +133,9 @@ Ganador: `min(candidatos, key=Candidato.clave)` (`competicion.py:355`).
 
 ## 4. Semilla pública y reproducibilidad
 
-**Semilla** (D-50, `documentacion/PLAN.md:87`; D-61/6 y D-90; `ddd_motor2/semilla.py` 1.1.0, esquema `ddd-semilla-publica/2`):
+**Semilla** (D-50, `documentacion/PLAN.md:87`; D-61/6 y D-90; `motor/ddd_motor2/semilla.py` 1.1.0, esquema `ddd-semilla-publica/2`):
 
-    código    = codigo_semilla(<territorio>)   (ddd_core/territorio_ids.py sobre configuracion/notacion_territorial.csv)
+    código    = codigo_semilla(<territorio>)   (motor/ddd_core/territorio_ids.py sobre motor/configuracion/notacion_territorial.csv)
     semilla_i = int(sha256("ddd-semilla-publica/2|<sha padrón>|<sha seccionado>|<código>|<i>")[:16], 16) mod (2^31 − 2) + 1,  i = 1..N
 
 Ancla: sha256 de los roles `population` y `target_sectioning` de `generation_state.source_inputs`; si falta alguno o no
@@ -154,8 +154,8 @@ referencia de «bit a bit».
 ganador, la función (si no es A), la semilla (esquema, código y sha256 de la tabla maestra, 1.0.1) y, por candidato, id, semilla, estado, huella del plan y sha256 de su composición. Misma entrada ⇒ misma huella (criterio (a) de
 `ACEPTACION_MOTOR2.md`).
 
-**Huella del motor `motor2`** (`produccion.py:79-87`): sha256 de `ddd_motor2/**/*.py`, de las tablas de
-`DATOS_NATURALIDAD` (incluido `datos/composicion/*.csv`, T-223, y la tabla maestra con `ddd_core/territorio_ids.py`, T-265), de la función (`FUNCION="D8"`) y de N
+**Huella del motor `motor2`** (`produccion.py:79-87`): sha256 de `motor/ddd_motor2/**/*.py`, de las tablas de
+`DATOS_NATURALIDAD` (incluido `motor/datos/composicion/*.csv`, T-223, y la tabla maestra con `motor/ddd_core/territorio_ids.py`, T-265), de la función (`FUNCION="D8"`) y de N
 (`CADENAS=10`), fijados en el código sin opción en la línea de órdenes (`produccion.py:63-64`). Va a la capa `motor2` de
 `compatibility/motor.json`: un M06 de otra configuración no se reutiliza.
 
@@ -172,14 +172,14 @@ pines de `operacion/requirements-ensemble.lock` (`bateria-motor.yml:101-205`; T-
 | Orden | Candidato | Qué es |
 |---|---|---|
 | 0 | **canónico** | P30: el M06 del propio run (`CanonicoDelRun`); batería: M04 + M05 canónico 7.4.4 + M06 (`generadores.Canonico`) |
-| 1 | **vigente** | `datos/composicion/<t>.csv` sobre las filas del canónico (con piezas finas). Solo compite si es representable, tiene **exactamente** las secciones de la entrada (si no, `VIGENTE_OTRO_SECCIONADO`, 1.2.1) y es válido. Si incumple el núcleo, **vigente reparado** (D-66): `reparar` solo sabe arreglar R-NUCLEO y R-MUN-MIXTOS (con otra infracción no se repara y no compite): reparación mínima y determinista, máx. 20 pasos, sin crear infracciones nuevas, y se juzga de nuevo (`generadores.py:194-269, 329-347`). No compite con la función A |
+| 1 | **vigente** | `motor/datos/composicion/<t>.csv` sobre las filas del canónico (con piezas finas). Solo compite si es representable, tiene **exactamente** las secciones de la entrada (si no, `VIGENTE_OTRO_SECCIONADO`, 1.2.1) y es válido. Si incumple el núcleo, **vigente reparado** (D-66): `reparar` solo sabe arreglar R-NUCLEO y R-MUN-MIXTOS (con otra infracción no se repara y no compite): reparación mínima y determinista, máx. 20 pasos, sin crear infracciones nuevas, y se juzga de nuevo (`generadores.py:194-269, 329-347`). No compite con la función A |
 | 2..N+1 | **ponderado** ×N (N=10, D-67) | Cadena ReCom ponderado de GerryChain (`naturalidad_competicion.cadena`, l. 300-350): 300 pasos, `epsilon = t`, árbol de expansión ponderado con recargos 0,5 (partido judicial) / 0,3 (comarca agraria) / 0,2 (área de movilidad) / 0,3 (frontera corta) (`generadores.py:356-357`), el núcleo como restricción en cada paso y `rng = semilla_i`; devuelve el mejor estado por D8. Si el vigente compite, la mitad final de las semillas parte de él y el resto del canónico (`competicion.py:329-331`) |
 | último | **exacto** (1.1; solo D8, si aplica y aporta plan) | `exacto.resolver` 1.1.0, modelo 1.0.0 (OR-Tools CP-SAT 9.14.6206): modelo entero de las reglas del núcleo (asignación, suelo/techo, R-NUCLEO, contigüidad por árbol, R012 con máx. de mixtos) sobre las unidades del canónico, con los términos 3-7 de la clave D8 resueltos por etapas lexicográficas (cada óptimo se fija). Aplica con 2 ≤ K ≤ 4 o, desde T-503, con K ≥ 5 si átomos × K ≤ 2.000; además, una circunscripción y sin exenciones de suelo ni techo. Determinista: 4 hilos fijos con `interleave_search`, `random_seed=0` y tope de 60 unidades de tiempo determinista por etapa. Pista: el mejor candidato ya juzgado. Si una etapa no prueba el óptimo, aporta su mejor plan válido; si no hay ninguno, no compite. La decisión (`estado`, etapas con valor y cota) va a COMPETICION.json («exacto») y a `huella_resultado`, salvo la cota de las etapas que no cierran (no es reproducible en CP-SAT) |
 | penúltimo | **exhaustivo** (si aplica) | Enumeración exacta de todos los planes válidos sobre las unidades del canónico si termina dentro de `presupuesto_nodos=200 000` (`Criterio.metodo="presupuesto"`, `modelo.py:177-178`; `exhaustivo.py:41-70`) |
 
-Diferencia con el ReCom de producción (`ddd_core/m05_gerrychain_strategy.py`, generador `GerryChain`, que solo compite
+Diferencia con el ReCom de producción (`motor/ddd_core/m05_gerrychain_strategy.py`, generador `GerryChain`, que solo compite
 con la función A): el ponderado usa un árbol de expansión con recargos por demarcación y frontera, juzga cada paso con el
-núcleo de `ddd_motor2/reglas`, trabaja con piezas finas fuera del Congreso, parte del canónico o del vigente y devuelve
+núcleo de `motor/ddd_motor2/reglas`, trabaja con piezas finas fuera del Congreso, parte del canónico o del vigente y devuelve
 el mejor estado por D8; el de producción parte del M04/M05 y optimiza con la función A. El código no cambia en 1.0.
 
 Ganador: el primero por la clave D8 (§3) entre todos. Como el canónico (y el vigente válido) compiten, la clave del
@@ -187,7 +187,7 @@ ganador nunca es peor que la suya (aserción `competicion.py:356`). Sin ningún 
 
 ## 6. Criterios de aceptación
 
-`documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md` 1.1.0 (T-194, T-212) y `herramientas/bateria_motor.py`
+`documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md` 1.1.0 (T-194, T-212) y `motor/herramientas/bateria_motor.py`
 (`criterio_aceptacion`, l. 1007-1041; `aceptacion`, l. 1044). Aceptación = todos a la vez:
 - todos los territorios presentes y con ganador válido;
 - **comprobación 1**: clave de elección del ganador nunca peor que la del canónico (`frente_al_canonico != "empeora"`,
@@ -201,7 +201,7 @@ ganador nunca es peor que la suya (aserción `competicion.py:356`). Sin ningún 
 - N=10 es la definición (D-67); el N=5 de `tests/test_motor2_aceptacion.py:37` es solo un atajo de CI, no una regla;
 - huella real igual en dos ejecuciones en `congreso_soria`, `congreso_alava` y `melilla` (`HUELLA_REAL`, l. 726);
 - en CI (`tests/test_motor2_aceptacion.py`): huellas fijas (a), ganador certificado por
-  `herramientas/certificador_exacto` (b), `COMPETIDOR.csv` sin empeoras (c) y casos adversos rechazados (d).
+  `motor/herramientas/certificador_exacto` (b), `COMPETIDOR.csv` sin empeoras (c) y casos adversos rechazados (d).
 
 ## 7. Límites conocidos: qué NO garantiza Deslinde 1.0
 
@@ -233,20 +233,20 @@ ganador nunca es peor que la suya (aserción `competicion.py:356`). Sin ningún 
 
 ## 8. Paquete independiente (T-257, D-88)
 
-Desde T-257 el núcleo de Deslinde es el paquete Python `deslinde` 1.0.0 en `paquetes/deslinde/` (pyproject propio,
+Desde T-257 el núcleo de Deslinde es el paquete Python `deslinde` 1.0.0 en `motor/paquetes/deslinde/` (pyproject propio,
 `requirements-deslinde.lock`, `MAPAS.json`; privado, D-94: la licencia la fija #744). Es la **fuente única**: `ddd_motor2.<módulo>` de
-los módulos movidos es el mismo objeto que `deslinde.<módulo>` (`ddd_motor2/__init__.py`, `MOVIDOS`).
+los módulos movidos es el mismo objeto que `deslinde.<módulo>` (`motor/ddd_motor2/__init__.py`, `MOVIDOS`).
 
-| Antes (`ddd_motor2/`) | Ahora (`paquetes/deslinde/src/deslinde/`) |
+| Antes (`motor/ddd_motor2/`) | Ahora (`motor/paquetes/deslinde/src/deslinde/`) |
 |---|---|
 | `reglas/*`, `adaptadores`, `calidad`, `exhaustivo`, `excepcion_d66`, `competicion`, `naturalidad_clave`, `informe` | mismos nombres |
 | `semilla` (fórmula) | `semilla` (+ `territorio`: resolutor del código oficial) |
 | `naturalidad_competicion.cadena`, `arbol_ponderado`, `huella_plan` | `ponderado` |
 | `generadores.piezas_finas`, `reparar`, `Ponderado`, lógica de `Vigente`; `produccion.CanonicoDelRun` | `candidatos` |
-| `ddd_core/population_cap_exemptions.py` (leído) | `exenciones` (copia literal vigilada por test) |
+| `motor/ddd_core/population_cap_exemptions.py` (leído) | `exenciones` (copia literal vigilada por test) |
 | — | `tablas`, `contrato`, `api`, `__main__` |
 
-Siguen en `ddd_motor2/`: lo que depende del repo — `produccion` (P30 de la 00), `vigente` (mapa del visor),
+Siguen en `motor/ddd_motor2/`: lo que depende del repo — `produccion` (P30 de la 00), `vigente` (mapa del visor),
 `generadores` (Canonico/GerryChain de la batería y el Vigente del visor como subclase), `competir`, `competidor`, el
 laboratorio y los informes de naturalidad, y los registros del repo: `semilla.py` (resolutor con la tabla maestra,
 `ddd_core.territorio_ids`) y `tablas_repo.py` (las tres tablas de naturalidad versionadas).
@@ -264,7 +264,7 @@ planes y sha256 de las composiciones de todos los candidatos). El paquete aislad
 cargados) da en nac26 los mismos 12 candidatos. En CI: `tests/test_t257_paquete_deslinde.py` y `HUELLAS_FIJAS` de
 `tests/test_motor2_aceptacion.py`.
 
-**Mapas (D-88, D-94).** `paquetes/deslinde/MAPAS.json` lista los mapas regenerados con Deslinde 1.0.0 (composición
+**Mapas (D-88, D-94).** `motor/paquetes/deslinde/MAPAS.json` lista los mapas regenerados con Deslinde 1.0.0 (composición
 y GeoJSON con sha256, `huella_resultado`, semilla pública); vacío hasta que se regeneren. Zenodo publica solo los mapas (D-94);
 sus metadatos de depósito van en T-276.
 
@@ -281,8 +281,8 @@ hace el código en `ee8e776`; OBJETIVO = la decisión, todavía no implementada.
 3. **N.** HOY: `produccion.py:64` y `competir.py` usan 10; `tests/test_motor2_aceptacion.py:37` usa 5 y
    `competir_publico` tiene 5 por defecto (`competicion.py:367`). OBJETIVO: la definición es N=10 (D-67); el 5 es solo
    un atajo de CI.
-4. **Un único vigente.** HOY: el candidato vigente de la competición lee `datos/composicion/<t>.csv`
-   (`generadores.py:279, 286`); la comprobación 2 lee `composicion_publicada`: `datos/composicion/runs/<t>_<run>.csv`
+4. **Un único vigente.** HOY: el candidato vigente de la competición lee `motor/datos/composicion/<t>.csv`
+   (`generadores.py:279, 286`); la comprobación 2 lee `composicion_publicada`: `motor/datos/composicion/runs/<t>_<run>.csv`
    del `canonical_m06` del visor si existe y, si no, el mismo `<t>.csv` (`bateria_motor.py:473-476`). Pueden diferir.
    OBJETIVO: un solo vigente, el mapa publicado en el visor (registro de publicaciones, `runs/<t>_<run>.csv`), también
    en la competición: tarea T-258 (convergencia).

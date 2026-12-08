@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-690, la acreditación P24 de la P20 en modo campaña (ruta «acreditar» de la P00) liga la evidencia al
   commit del código (SOURCE_REF) y no al commit local del «Registro en ensayo».
-VERSIÓN: 1.0.0
-FECHA: 2026-12-02
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t690_acreditar_campana_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS 1.0.0: fichero nuevo.
 MOTIVO: run 46930295861 (nac08), job 143646195905, exit 57 «PRE_M04_HANDOFF_IDENTITY: source_commit no coincide». El
   primer paso del job (`campana_registro.py ensayo`) re-aplica las capturas de la campaña y deja HEAD en un commit local
@@ -48,7 +50,7 @@ def git(root: Path, *args: str) -> str:
 
 
 def _python(root: Path, *args: str) -> subprocess.CompletedProcess:
-    env = dict(os.environ, PYTHONPATH=str(ROOT))
+    env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT / "motor"), str(ROOT)]))
     return subprocess.run([sys.executable, *args], cwd=root, capture_output=True, text=True, env=env)
 
 
@@ -61,12 +63,12 @@ def _repositorio(base: Path) -> tuple[Path, Path, str, Path, Path]:
     aux.mkdir()
     m03 = Path(shutil.move(str(m03), aux / "m03"))
     job = Path(shutil.move(str(job), aux / "job.json"))
-    (seed / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+    (seed / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
         "territories:\n  - {territory_id: demo, name: Demo}\n", encoding="utf-8")
     robot = re.search(r"RUTAS_ROBOT: '[^']+'", P90.read_text(encoding="utf-8")).group(0)
     (seed / ".github/workflows").mkdir(parents=True)
     (seed / ".github/workflows/p90-automatico.yml").write_text(f"env:\n  {robot}\n", encoding="utf-8")
-    (seed / "territorios/demo/config/fuentes_oficiales.yaml").write_text(
+    (seed / "motor/territorios/demo/config/fuentes_oficiales.yaml").write_text(
         yaml.safe_dump({"territory": {"id": "demo", "edition": "2025"}}), encoding="utf-8")
     (seed / "codigo.txt").write_text("motor\n", encoding="utf-8")
     git(seed, "init", "-q", "-b", "main")
@@ -81,7 +83,7 @@ def _repositorio(base: Path) -> tuple[Path, Path, str, Path, Path]:
     return remoto, runner, source_ref, m03, job
 
 
-def _ensayo(base: Path, runner: Path, ruta: str = "orchestracion/estado_demo.json") -> str:
+def _ensayo(base: Path, runner: Path, ruta: str = "motor/orchestracion/estado_demo.json") -> str:
     """`campana_registro.py ensayo` real con una captura anterior (orden 10 < 20) de una ruta de registro."""
     almacen = base / "almacen"
     captura = almacen / f"campanas/{CAMPANA}/registro/{TERRITORIO_CAMPANA}/10-p21/1.json"
@@ -89,7 +91,7 @@ def _ensayo(base: Path, runner: Path, ruta: str = "orchestracion/estado_demo.jso
     contenido = base64.b64encode(b'{"p21": "hecho"}\n').decode()
     captura.write_text(json.dumps({"entradas": [{"ruta": ruta, "tipo": "nuevo", "contenido": contenido}]}),
                        encoding="utf-8")
-    r = _python(runner, str(ROOT / "herramientas/campana_registro.py"), "ensayo", "--almacen", f"dir:{almacen}",
+    r = _python(runner, str(ROOT / "motor/herramientas/campana_registro.py"), "ensayo", "--almacen", f"dir:{almacen}",
                 "--campana", CAMPANA, "--territorio", TERRITORIO_CAMPANA, "--destino", str(base / "ensayo.git"),
                 "--rama", "main", "--antes", "20")
     if r.returncode != 0:
@@ -162,7 +164,7 @@ class AcreditarEnCampanaTests(unittest.TestCase):
             # El push va al origin del ensayo, nunca al remoto de GitHub.
             self.assertEqual(git(remoto, "rev-parse", "refs/heads/main"), source_ref)
             self.assertEqual(git(base / "ensayo.git", "rev-parse", "refs/heads/main"), habilitado)
-            contrato = yaml.safe_load(git(runner, "show", f"{habilitado}:territorios/demo/config/demo_2025.yaml"))
+            contrato = yaml.safe_load(git(runner, "show", f"{habilitado}:motor/territorios/demo/config/demo_2025.yaml"))
             self.assertEqual(contrato["generation_state"]["pre_m04_source_commit"], source_ref)
 
     def test_sin_campana_no_hay_base_de_ensayo(self):
@@ -214,10 +216,10 @@ class DiagnosticoUsaCommitDeCodigoTests(unittest.TestCase):
         return next(l for l in run.splitlines() if l.startswith("code_commit="))
 
     def _ejecutar(self, runner: Path, source_ref: str) -> subprocess.CompletedProcess:
-        (runner / "herramientas").mkdir(exist_ok=True)
+        (runner / "motor/herramientas").mkdir(parents=True, exist_ok=True)
         for f in ("checkout_inmovil.py", "campana_estado.py"):
-            shutil.copy(ROOT / "herramientas" / f, runner / "herramientas" / f)
-        env = dict(os.environ, SOURCE_REF=source_ref, PYTHONPATH=str(ROOT))
+            shutil.copy(ROOT / "motor/herramientas" / f, runner / "motor/herramientas" / f)
+        env = dict(os.environ, SOURCE_REF=source_ref, PYTHONPATH=os.pathsep.join([str(ROOT / "motor"), str(ROOT)]))
         return subprocess.run(["bash", "-eo", "pipefail", "-c", self._linea() + '\necho "$code_commit"'],
                               cwd=runner, capture_output=True, text=True, env=env)
 

@@ -30,7 +30,7 @@ def arbol_par(d_, ident_par, zip_par, ident_cadena, zip_cadena, campo="territori
     Path(d_, ".ddd-pair-plan.json").write_text(json.dumps(
         {"plans": [{"territorial_candidate": {campo: ident_par, "artifact_sha256": "sha256:" + zip_par}}]}))
     if recibo:
-        r = Path(d_, "territorios/aut11/evidencia/fuentes_territoriales/2025", ident_cadena, "900")
+        r = Path(d_, "motor/territorios/aut11/evidencia/fuentes_territoriales/2025", ident_cadena, "900")
         r.mkdir(parents=True)
         (r / "receipt.json").write_text(json.dumps({"kind": "territorial_source", "run_id": 900, "artifact_name": "pkg",
                                                     campo: ident_cadena, "artifact_sha256": zip_cadena}))

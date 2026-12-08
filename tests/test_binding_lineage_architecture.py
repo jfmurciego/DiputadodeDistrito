@@ -14,7 +14,7 @@ from herramientas.materializar_contrato_generacion import _apply_source_contract
 from herramientas.resolver_preparacion_legislatura import resolve
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
+CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
 
 
 def final_contract_from_plan(plan: dict) -> tuple[dict, list[dict]]:
@@ -104,7 +104,7 @@ class BindingLineageArchitectureTests(unittest.TestCase):
     def test_all_19_current_territories_have_explicit_binding_lineage(self):
         plans = resolve(ROOT, "Todos")["plans"]
         # 19 autonómicas y, aparte, los territorios piloto (Congreso Huesca).
-        self.assertEqual(len(plans), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(plans), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
         catalog = yaml.safe_load(CATALOG.read_text(encoding="utf-8"))
         states = {
             row["territory_id"]: row["editions"]["2025"]
@@ -116,7 +116,7 @@ class BindingLineageArchitectureTests(unittest.TestCase):
             territory_id = plan["territory_id"]
             with self.subTest(territory_id=territory_id):
                 cfg = yaml.safe_load(
-                    (ROOT / states[territory_id]["contract_path"]).read_text(
+                    (ROOT / "motor" / states[territory_id]["contract_path"]).read_text(
                         encoding="utf-8"
                     )
                 )
@@ -139,7 +139,7 @@ class BindingLineageArchitectureTests(unittest.TestCase):
                     for row in lineage
                 }
 
-        self.assertEqual(len(audited), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(audited), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
         for territory_id, lineage in audited.items():
             self.assertEqual(
                 lineage["modulos.modulo_03_construir_grafo.pop_field"],

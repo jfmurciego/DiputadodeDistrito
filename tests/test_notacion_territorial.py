@@ -3,14 +3,14 @@
 # FECHA: 2026-11-12
 # CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 # ANTERIOR: legacy/tests/test_notacion_territorial_v1.0.0_20261112.py
-"""T-148: la tabla maestra AUT/NAC cuadra con el INE (fuente con sha256), el catálogo y territorios/."""
+"""T-148: la tabla maestra AUT/NAC cuadra con el INE (fuente con sha256), el catálogo y motor/territorios/."""
 import csv, hashlib, html, re, unittest
 from pathlib import Path
 
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-TABLA = ROOT / "configuracion" / "notacion_territorial.csv"
+TABLA = ROOT / "motor/configuracion" / "notacion_territorial.csv"
 INE = ROOT / "datos/fuentes" / "ine_codigos_territoriales_2026-11-10"
 # sha256 de las páginas del INE descargadas el 2026-11-10 (literal fijado a mano, no recalculado).
 SHA_INE = {
@@ -74,7 +74,7 @@ class NotacionTerritorial(unittest.TestCase):
             self.assertNotIn("A Coruña", n)
 
     def test_correspondencia_con_catalogo_y_territorios(self):
-        cat = yaml.safe_load((ROOT / "configuracion" / "catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
+        cat = yaml.safe_load((ROOT / "motor/configuracion" / "catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8"))
         por = {f["codigo"]: f for f in _tabla()}
         for t in cat["territories"]:
             f = por["AUT" + t["autonomous_community_code_ine"]]
@@ -89,7 +89,7 @@ class NotacionTerritorial(unittest.TestCase):
         ids = [f["codigo"].lower() for f in por.values()]  # T-220: carpetas con el id nuevo
         self.assertEqual(len(ids), len(set(ids)))
         for i in ids:
-            self.assertTrue((ROOT / "territorios" / i).is_dir(), i)
+            self.assertTrue((ROOT / "motor/territorios" / i).is_dir(), i)
 
 
 if __name__ == "__main__":

@@ -12,7 +12,12 @@ from ddd_core.territorio_ids import ruta_existente  # noqa: E402  (T-220: eviden
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json"
-REGISTRY = ROOT / "orchestracion/productos_publicos.json"
+REGISTRY = ROOT / "motor/orchestracion/productos_publicos.json"
+
+
+def _fuente(rel: str) -> Path:
+    """T-754: la evidencia (fuera de motor/) cita `motor/territorios/...`; el resolutor de ids trabaja bajo motor/."""
+    return ruta_existente(ROOT / "motor", rel.removeprefix("motor/"))
 
 
 class PublicationPolicy(unittest.TestCase):
@@ -25,7 +30,7 @@ class PublicationPolicy(unittest.TestCase):
 
     def test_shape_statistics_recompute_from_existing_catalogues(self):
         for territory, record in self.evidence["territories"].items():
-            frame = pd.read_csv(ruta_existente(ROOT, record["source"]))
+            frame = pd.read_csv(_fuente(record["source"]))
             field = "compactness_polsby_popper" if territory == "aragon" else "polsby_popper"
             compactness = frame[field].astype(float)
             expected = record["polsby_popper"]
@@ -36,7 +41,7 @@ class PublicationPolicy(unittest.TestCase):
 
     def test_c03_direction_is_not_misstated(self):
         record = self.evidence["territories"]["castilla_y_leon"]
-        frame = pd.read_csv(ruta_existente(ROOT, record["source"]))
+        frame = pd.read_csv(_fuente(record["source"]))
         correlation = frame["relative_deviation"].abs().corr(frame["polsby_popper"])
         self.assertAlmostEqual(correlation, record["pearson_abs_population_deviation_vs_shape"], places=11)
         quartiles = record["population_deviation_quartiles"]

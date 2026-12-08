@@ -2,7 +2,7 @@
 
 VERSIÓN: 1.0.0 · FECHA: 2026-12-03
 ANTERIOR: — (nuevo; test, sin copia en legacy/)
-CAMBIOS 1.0.0: un módulo nuevo sin peso hace caer este test; se arregla regenerando con `herramientas/tiempos_ci.py`
+CAMBIOS 1.0.0: un módulo nuevo sin peso hace caer este test; se arregla regenerando con `motor/herramientas/tiempos_ci.py`
 (o, en una PR, añadiendo a mano una estimación en segundos).
 """
 from __future__ import annotations

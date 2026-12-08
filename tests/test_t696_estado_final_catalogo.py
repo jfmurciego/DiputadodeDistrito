@@ -4,7 +4,7 @@ VERSIÓN: 1.1.1 · FECHA: 2026-12-03
 ANTERIOR: legacy/tests/test_t696_estado_final_catalogo_v1.1.0_20261203.py
 CAMBIOS 1.1.1 (T-706c): el fallo de la clasificación nombra cada módulo desfasado y el comando exacto que lo arregla.
 CAMBIOS 1.1.0 (T-706): la repetición pasa a 5 ficheros `test_t706_estado_final_<k>.py` (reparto por la CI); la lista de módulos a repetir ya no sale de buscar el texto «catalogo_preparacion» (63 módulos, ~516 s):
-es `leen` de `tests/catalogo_vivo_modulos.json`, obtenida con `herramientas/modulos_catalogo_vivo.py` a partir de las aperturas
+es `leen` de `tests/catalogo_vivo_modulos.json`, obtenida con `motor/herramientas/modulos_catalogo_vivo.py` a partir de las aperturas
 reales del fichero. Un test nuevo falla si un módulo no está clasificado, cambió desde el trazado (sha256) o si cita el catálogo y no figura en `leen` ni en
 `mencionan_sin_leer`.
 CAMBIOS 1.0.0: cada módulo de tests que lee `catalogo_preparacion` se ejecuta en una copia de la raíz donde nac01..nac52
@@ -62,7 +62,7 @@ class Clasificacion(unittest.TestCase):
     def test_todo_modulo_esta_clasificado(self):
         mal = sin_clasificar()
         self.assertEqual(mal, [], "Módulos desfasados en tests/catalogo_vivo_modulos.json:\n  " + "\n  ".join(mal)
-                         + "\nArreglo: `python herramientas/modulos_catalogo_vivo.py --nuevos` (retraza solo esos módulos) y sube el JSON.")
+                         + "\nArreglo: `python motor/herramientas/modulos_catalogo_vivo.py --nuevos` (retraza solo esos módulos) y sube el JSON.")
 
     def test_los_clasificados_existen(self):
         c = clasificacion()
@@ -81,7 +81,7 @@ class EstadoFinal(unittest.TestCase):
     def test_52_planifican_sin_bloqueo(self):
         sys.path.insert(0, str(self.copia))
         from herramientas.resolver_ejecucion_completa import build_plan
-        cat = self.copia / "configuracion/catalogo_preparacion.yaml"
+        cat = self.copia / "motor/configuracion/catalogo_preparacion.yaml"
         for i in range(1, 53):
             with self.subTest(territorio=f"nac{i:02d}"):
                 build_plan(territory=f"nac{i:02d}", edition="2025", execution_mode="reuse", catalog=cat, root_dir=self.copia)

@@ -1,7 +1,7 @@
 """T-546 (D1): binarios y copias fuera del árbol, con índice sha256 de lo retirado y topes que solo bajan.
 
 Criterio de T-546 (informe T-509, apartado 4): árbol < 600 MB, copias exactas < 50 MB y cada fichero retirado en un índice
-con sha256. Este test cuida el índice (`configuracion/retirados_del_arbol.tsv`) y fija dos topes que solo se bajan:
+con sha256. Este test cuida el índice (`motor/configuracion/retirados_del_arbol.tsv`) y fija dos topes que solo se bajan:
 bytes de los ficheros versionados y bytes de copias exactas (mismo sha256 en más de una ruta, ficheros de 100 KB o más).
 Lee el árbol versionado con git: sin git (imagen de la suite) se salta lo que lo necesita.
 """
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-INDICE = ROOT / "configuracion" / "retirados_del_arbol.tsv"
+INDICE = ROOT / "motor/configuracion" / "retirados_del_arbol.tsv"
 MB = 1024 * 1024
 # Medido tras retirar datos/resultados/lotes_autonomos. Solo se bajan. Objetivo del informe T-509: 600 y 50.
 TOPE_ARBOL_MB = 820

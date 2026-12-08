@@ -17,7 +17,7 @@ No se ejecutó ni recalculó M01–M06. No se abrió ningún territorio. Aragón
 
 - Política: `documentacion/POLITICA_K_LIMITES_Y_ESQUEMA.md`.
 - Contrato: `documentacion/CONTRATO_TERRITORIO.md` v1.2.0.
-- Puerta: `ddd_core/territory_contract.py` v1.1.0.
+- Puerta: `motor/ddd_core/territory_contract.py` v1.1.0.
 - CI: commit `3d1337c`; cinco workflows SUCCESS: contratos `34756687089`, suite general `34756687115`, G10 `34756687096`, Aragón `34756687111` y Castilla y León `34756687113`.
 - Pruebas: 11 controles locales PASS en admisión, interfaz común y catálogo.
 

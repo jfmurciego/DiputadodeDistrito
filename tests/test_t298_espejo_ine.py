@@ -18,7 +18,7 @@ from ddd_core.territorio_ids import id_legacy
 from herramientas import podar_r2
 
 ROOT = Path(__file__).resolve().parents[1]
-# Valores independientes: medidos sobre la descarga real del INE (2026-11-14) y de inputs/partes/reconstruir_fuentes.sh.
+# Valores independientes: medidos sobre la descarga real del INE (2026-11-14) y de motor/inputs/partes/reconstruir_fuentes.sh.
 SHA = {
     "seccionado_2023.zip": "7a15e700a4592d793230441cfcb4b72e40979998aef019ca644389271886bf1f",
     "seccionado_2024.zip": "df931fa0d372808eb81abb2f2645ed5ecccbd6ed397b85db656980748ddd6bf7",
@@ -30,7 +30,7 @@ SHA = {
 class EspejoIne(unittest.TestCase):
     # foto: 2026-12-05 huellas y bytes oficiales de cuatro fuentes INE históricas en el índice R2: inmutables mientras la fuente no cambie
     def test_ficha_de_las_cuatro_fuentes(self):
-        f = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+        f = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
         f = {k: v for k, v in f.items() if k in SHA}  # T-299 añade el ZIP de Interior al mismo índice
         self.assertEqual({k: v["sha256"] for k, v in f.items()}, SHA)
         for k, v in f.items():
@@ -302,7 +302,7 @@ class EspejoIne(unittest.TestCase):
             adq = [c for c in vistos if "herramientas.ejecutar_fuentes_workflow" in c][0]
             self.assertIn("--checkpoint-in", adq)          # el paquete entra como checkpoint de fuentes (REUSE), igual que la 00
             self.assertNotIn("-c", adq)                    # ni el OGC ni la copia nacional
-            modulos = [Path(c[1]).name for c in vistos if len(c) > 1 and c[1].startswith("modulos/")]
+            modulos = [Path(c[1]).name for c in vistos if len(c) > 1 and c[1].startswith("motor/modulos/")]
             self.assertEqual(modulos, ["01_preparar_base_territorial.py", "02_construir_adyacencias.py", "03_construir_grafo.py"])
 
     def test_si_la_politica_de_fuentes_adquiere_en_vez_de_reutilizar_falla(self):
@@ -310,7 +310,7 @@ class EspejoIne(unittest.TestCase):
             vistos = []
             r = self._uno_con_paquete(Path(td), False, vistos)
             self.assertEqual(r["estado"], "FALLO_ADQUISICION")
-            self.assertEqual([c for c in vistos if len(c) > 1 and str(c[1]).startswith("modulos/")], [])
+            self.assertEqual([c for c in vistos if len(c) > 1 and str(c[1]).startswith("motor/modulos/")], [])
 
     def test_no_queda_ningun_m03_archivado_que_usar(self):
         import inspect
@@ -334,7 +334,7 @@ class EspejoIne(unittest.TestCase):
     def test_poda_protege_m01_m03_con_el_paquete_p10_del_contrato(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            cfg = root / "territorios" / "nac42" / "config"
+            cfg = root / "motor/territorios" / "nac42" / "config"
             cfg.mkdir(parents=True)
             (cfg / "nac42_2025.yaml").write_text("generation_state:\n  package_sha256: " + "ab" * 32 + "\n", encoding="utf-8")
             esperada = "arc-e/paquetes-p10/" + "ab" * 32 + ".zip"

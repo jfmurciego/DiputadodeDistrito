@@ -19,7 +19,7 @@ from ddd_core.congreso_candidate_certifier import (
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CONTRACT_PATH = ROOT / "territorios/congreso/contrato_congreso_2026.json"
+CONTRACT_PATH = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
 
 
 def _fixture(*, populations=None):
@@ -206,7 +206,7 @@ class CongressCandidateCertifierTests(unittest.TestCase):
 
     def test_trusted_evidence_is_pinned_and_candidate_fields_are_compared_exactly(self):
         contract = json.loads(CONTRACT_PATH.read_text(encoding="utf-8"))
-        trusted = _trusted_evidence(ROOT, contract)
+        trusted = _trusted_evidence(ROOT / "motor", contract)
         self.assertEqual(trusted["topology_gate"], "BLOCKED")
         self.assertEqual(len(trusted["units"]), 52)
 

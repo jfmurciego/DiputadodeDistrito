@@ -1,6 +1,7 @@
 """T-105: Gestor de Campañas 2.0 (D-22), entradas en español → plan en seco; lo no disponible falla al planificar.
 
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12
+VERSIÓN: 1.0.2 · FECHA: 2026-11-12
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: legacy/tests/test_gestor_campanas_2_v1.0.0_20261112.py
 Valores esperados de fuentes independientes: provincias por comunidad del INE (Aragón 22, 44, 50) y los 49 gemelos
@@ -15,7 +16,7 @@ import yaml
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import gestor_campanas_2 as g  # noqa: E402
 import legislatura_vigente as lv  # noqa: E402
 
@@ -72,7 +73,7 @@ class NoDisponible(unittest.TestCase):
         self.assertNotIn("ensemble", g.resolve({**BASE, "territorios": "Salamanca"}, ROOT))
 
     def test_cli_falla_sin_lanzar(self):
-        p = subprocess.run([sys.executable, "herramientas/gestor_campanas_2.py", "plan", "--sin-api",
+        p = subprocess.run([sys.executable, "motor/herramientas/gestor_campanas_2.py", "plan", "--sin-api",
                             *[f"--{k}={v}" for k, v in {**BASE, "ensemble": "25"}.items()],
                             "--salida", "/dev/null"], cwd=ROOT, capture_output=True, text=True)
         self.assertEqual(p.returncode, 2)
@@ -172,7 +173,7 @@ class PlanSoloConPyYAML(unittest.TestCase):
     """T-134 (run 42705439861): el job «Legislatura vigente» solo instala PyYAML; planificar no puede importar shapely."""
     BLOQUEO = ("import sys\nfor m in ('shapely', 'geopandas', 'pandas', 'numpy', 'pyproj', 'networkx', 'gerrychain'):\n"
                "    sys.modules[m] = None\nsys.argv = ['gestor_campanas_2.py'] + sys.argv[1:]\n"
-               "sys.path.insert(0, 'herramientas')\nimport gestor_campanas_2 as g\nraise SystemExit(g.main())\n")
+               "sys.path.insert(0, 'motor/herramientas')\nimport gestor_campanas_2 as g\nraise SystemExit(g.main())\n")
 
     def plan(self, *args):
         return subprocess.run([sys.executable, "-c", self.BLOQUEO, "plan", "--sin-api", *args], cwd=ROOT,

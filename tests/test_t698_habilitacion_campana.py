@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-698, la puerta de generación de P20 en campaña lee la habilitación derivada de la evidencia de ESTE run.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-03
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t698_habilitacion_campana_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: P00 47049380663 (nac28, nac29 y nac43, «Desde el principio», main f013a295) cayó en «P20 Preparar contrato y
   reanudación» con GENERATION_CONTRACT_BLOCK / CAP_PRE_M04_EVIDENCE. En campaña, P11 (orden 10-11) rematerializa el
   contrato con el paquete de este run y P24 (orden 20) lo habilita con la evidencia de este run, pero en el ensayo, que
@@ -56,7 +58,7 @@ ESTADOS = ("habilitado_anterior", "pendiente", "sin_preparar")
 
 
 def contrato_de(t: str) -> str:
-    return f"territorios/{t}/config/{t}_2025.yaml"
+    return f"territorios/{t}/config/{t}_2025.yaml"  # valor de datos (relativo a motor/); en el árbol: MOTOR / contrato_de(t)
 
 
 def _sustituir(obj, t: str):
@@ -154,19 +156,19 @@ class EscenarioLote(Escenario):
         for t, estado in self.territorios.items():
             c = contrato_en_main(t, estado)
             if c is not None:
-                (seed / contrato_de(t)).parent.mkdir(parents=True, exist_ok=True)
-                (seed / contrato_de(t)).write_text(_yaml(c), encoding="utf-8")
+                (seed / "motor" / contrato_de(t)).parent.mkdir(parents=True, exist_ok=True)
+                (seed / "motor" / contrato_de(t)).write_text(_yaml(c), encoding="utf-8")
             if c is not None and estado != "al_dia":
-                (seed / evidencia_de(t)).parent.mkdir(parents=True, exist_ok=True)
-                (seed / evidencia_de(t)).write_text(json.dumps(evidencia_en_main(t, estado), indent=2) + "\n",
+                (seed / "motor" / evidencia_de(t)).parent.mkdir(parents=True, exist_ok=True)
+                (seed / "motor" / evidencia_de(t)).write_text(json.dumps(evidencia_en_main(t, estado), indent=2) + "\n",
                                                     encoding="utf-8")
-            (seed / f"territorios/{t}/config").mkdir(parents=True, exist_ok=True)
-            (seed / f"territorios/{t}/config/fuentes_oficiales.yaml").write_text(
+            (seed / f"motor/territorios/{t}/config").mkdir(parents=True, exist_ok=True)
+            (seed / f"motor/territorios/{t}/config/fuentes_oficiales.yaml").write_text(
                 yaml.safe_dump({"territory": {"id": t, "edition": EDICION}}), encoding="utf-8")
         self.catalogo_main = _yaml(self._catalogo([fila_en_main(t, s) for t, s in self.territorios.items()]))
-        (seed / "configuracion").mkdir()
+        (seed / "motor/configuracion").mkdir(parents=True)
         (seed / CATALOGO).write_text(self.catalogo_main, encoding="utf-8")
-        (seed / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+        (seed / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
             "territories:\n" + "".join(f"  - {{territory_id: {t}, name: {t.upper()}}}\n" for t in self.territorios),
             encoding="utf-8")
         import re
@@ -187,10 +189,10 @@ class EscenarioLote(Escenario):
         nuevo = _yaml(contrato_fresco(t))
         viejo = contrato_en_main(t, estado)
         if viejo is None:
-            entradas.append({"ruta": contrato_de(t), "tipo": "nuevo",
+            entradas.append({"ruta": "motor/" + contrato_de(t), "tipo": "nuevo",
                              "contenido": base64.b64encode(nuevo.encode()).decode()})
         else:
-            entradas.append({"ruta": contrato_de(t), "tipo": "texto", "base": _yaml(viejo), "nuevo": nuevo})
+            entradas.append({"ruta": "motor/" + contrato_de(t), "tipo": "texto", "base": _yaml(viejo), "nuevo": nuevo})
         filas = [fila_fresca(x) if x == t else fila_en_main(x, s) for x, s in self.territorios.items()]
         entradas.append({"ruta": CATALOGO, "tipo": "texto", "base": self.catalogo_main,
                          "nuevo": _yaml(self._catalogo(filas))})
@@ -225,7 +227,8 @@ class EscenarioLote(Escenario):
             self.subir_artefacto(nombre, ficheros, digest)
         co = self.checkout(f"pre_m04_evidence-{t}")
         temp = self.temp(f"p24-{t}")
-        job = dict(PARAMS=contrato_de(t), TERRITORY_ID=t, SOURCE_REF=self.source_ref, GITHUB_RUN_ID=RUN,
+        job = dict(PARAMS="motor/" + contrato_de(t), TERRITORY_ID=t,  # T-754: en P20, PARAMS es la ruta desde la raíz
+                   SOURCE_REF=self.source_ref, GITHUB_RUN_ID=RUN,
                    ARTIFACT_NAMESPACE=ns, SOURCE_EVIDENCE_RUN_ID="", SOURCE_EVIDENCE_ARTIFACT_NAME="",
                    SOURCE_EVIDENCE_ARTIFACT_SHA256="", SOURCE_EVIDENCE_PACKAGE_SHA256="", CAMPANA_TERRITORIO=t,
                    RUNNER_TEMP=str(temp))
@@ -245,7 +248,7 @@ class EscenarioLote(Escenario):
         shutil.copytree(self.artefactos / preflight, co / ".ddd-generation-preflight")
         from tests.test_t690_ensayo_campana import paso
         bloque = run if run is not None else paso("p20-distritos.yml", "resolver_interfaz", PUERTA)
-        entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT),
+        entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))),
                        RUNNER_TEMP=str(self.temp(f"puerta-{t}")), GITHUB_OUTPUT=str(self.base / f"out-puerta-{t}"),
                        ALMACEN=f"dir:{self.almacen}", CAMPANA=campana, TERRITORY_ID=t, EDITION=EDICION,
                        GENERATION_PREFLIGHT_ARTIFACT_NAME=preflight, SOURCE_PACKAGE_RUN_ID=RUN,
@@ -265,10 +268,14 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def _puerta_anterior() -> str:
     """El bloque `run:` de la puerta en la 1.0.11 (main del run 47049380663), por la equivalencia de T-698."""
-    doc = _t698.deshacer("p20-distritos", _t686.deshacer("p20-distritos", yaml.safe_load((WF / "p20-distritos.yml").read_text(encoding="utf-8"))))
+    from tests import _t754  # T-754: sin las adaptaciones posteriores a la mudanza (la primera capa)
+    doc = _t698.deshacer("p20-distritos", _t686.deshacer("p20-distritos", _t754.deshacer(yaml.safe_load((WF / "p20-distritos.yml").read_text(encoding="utf-8")))))
     paso = next(s for s in doc["jobs"]["resolver_interfaz"]["steps"] if s.get("name") == PUERTA)
     assert "VISTA_CAMPANA" not in paso["run"] and "campana" not in str(paso.get("env"))
-    return paso["run"]
+    viejo = 'json.loads((root / evidence_path).read_text(encoding="utf-8"))'
+    assert paso["run"].count(viejo) == 1
+    # T-754: la evidencia del catálogo es relativa a motor/; la 1.0.11 se ejecuta aquí en el árbol con motor/.
+    return paso["run"].replace(viejo, 'json.loads((root / "motor" / evidence_path).read_text(encoding="utf-8"))')
 
 
 MENSAJE_REAL = {  # P00 47049380663
@@ -299,7 +306,7 @@ class TresTerritoriosEnLaMismaP00(unittest.TestCase):
                 self.assertEqual(git(co, "status", "--porcelain", "--untracked-files=no"), "", t)
                 self.assertEqual(git(co, "rev-parse", "HEAD"), e.source_ref, t)
                 en_main = contrato_en_main(t, estado)
-                ruta = co / contrato_de(t)
+                ruta = co / "motor" / contrato_de(t)
                 if en_main is None:
                     self.assertFalse(ruta.exists(), t)
                 else:

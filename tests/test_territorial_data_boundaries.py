@@ -32,7 +32,7 @@ from herramientas.seleccionar_paquete_fuentes import validate_prepared_package
 from herramientas.validar_puerta_ejecucion import validate_gate
 
 ROOT = Path(__file__).resolve().parents[1]
-M01_PATH = ROOT / "modulos/01_preparar_base_territorial.py"
+M01_PATH = ROOT / "motor/modulos/01_preparar_base_territorial.py"
 spec = importlib.util.spec_from_file_location("m01_strict_boundaries", M01_PATH)
 m01 = importlib.util.module_from_spec(spec)
 assert spec and spec.loader

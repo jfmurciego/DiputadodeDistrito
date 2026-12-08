@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-690 (ampliada), ensayo completo del recorrido en campaña con la identidad del código.
-VERSIÓN: 1.2.0
-FECHA: 2026-12-04
+VERSIÓN: 1.2.1
+CAMBIOS: 1.2.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t690_ensayo_campana_v1.2.0_20261207.py
+FECHA: 2026-12-07
 ANTERIOR (1.1.1): legacy/tests/test_t690_ensayo_campana_v1.1.1_20261204.py
-CAMBIOS 1.2.0: T-598b: los productos de la cadena van a R2 (`herramientas/producto_r2.py`), no a Actions. El escenario trae una
+CAMBIOS 1.2.0: T-598b: los productos de la cadena van a R2 (`motor/herramientas/producto_r2.py`), no a Actions. El escenario trae una
   `aws` de prueba sobre una carpeta (bucket); cada artefacto simulado se sube también a R2 (el primero de cada nombre, como el
   `gh` de prueba entrega el primero), los nombres se leen también de los pasos `producto_r2.py subir|bajar --nombre "$PRODUCTO"`
   y el manifiesto M06 lleva la identidad de R2; la auditoría de nombres con run_id mira también esos pasos (sin ellos era
@@ -71,7 +73,7 @@ CAMPANA = "c-t690-ensayo"
 RUN = "123"  # el run del paquete de fuentes de la fixture
 RUN_P10 = RUN_P20 = RUN_P30 = RUN
 PAQUETE = f"ddd-source-package-{TID}-2025-{RUN}"
-CONTRATO = f"territorios/{TID}/config/{TID}_2025.yaml"
+CONTRATO = f"motor/territorios/{TID}/config/{TID}_2025.yaml"
 CLAVES_COMMIT = ("source_commit", "pre_m04_source_commit", "checkout_sha", "head_sha")
 
 
@@ -156,7 +158,7 @@ class Escenario:
         gh = self.bin / "gh"
         gh.write_text(GH_FALSO.format(python=sys.executable), encoding="utf-8")
         gh.chmod(gh.stat().st_mode | stat.S_IEXEC)
-        # T-598b: los productos van a R2 (`herramientas/producto_r2.py`): `aws` de prueba sobre una carpeta que hace de bucket.
+        # T-598b: los productos van a R2 (`motor/herramientas/producto_r2.py`): `aws` de prueba sobre una carpeta que hace de bucket.
         self.r2, self.identidades = _t598b.r2_simulado(base), {}
         os.symlink(Path(self.r2["PATH_R2"]) / "aws", self.bin / "aws")
         self._semilla()
@@ -167,14 +169,14 @@ class Escenario:
         _, m03, job = write_fixture(seed, partitioned=False)
         shutil.move(str(m03), self.base / "m03")
         shutil.move(str(job), self.base / "job.json")
-        os.rename(seed / "territorios/demo", seed / f"territorios/{TID}")
-        os.rename(seed / f"territorios/{TID}/config/demo_2025.yaml", seed / CONTRATO)
-        for rel in ("configuracion/catalogo_preparacion.yaml", CONTRATO):
+        os.rename(seed / "motor/territorios/demo", seed / f"motor/territorios/{TID}")
+        os.rename(seed / f"motor/territorios/{TID}/config/demo_2025.yaml", seed / CONTRATO)
+        for rel in ("motor/configuracion/catalogo_preparacion.yaml", CONTRATO):
             p = seed / rel
             p.write_text(p.read_text(encoding="utf-8").replace("demo", TID), encoding="utf-8")
-        (seed / f"territorios/{TID}/config/fuentes_oficiales.yaml").write_text(
+        (seed / f"motor/territorios/{TID}/config/fuentes_oficiales.yaml").write_text(
             yaml.safe_dump({"territory": {"id": TID, "edition": EDICION}}), encoding="utf-8")
-        (seed / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+        (seed / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
             f"territories:\n  - {{territory_id: {TID}, name: Demo}}\n", encoding="utf-8")
         robot = re.search(r"RUTAS_ROBOT: '[^']+'", (WF / "p90-automatico.yml").read_text(encoding="utf-8")).group(0)
         (seed / ".github/workflows").mkdir(parents=True)
@@ -190,8 +192,8 @@ class Escenario:
         """Otro commit llega a main en GitHub entre dos jobs (un robot de registro y un cambio ajeno)."""
         tmp = self.base / f"avance-{n}"
         git(self.base, "clone", "-q", "--branch", "main", str(self.github), str(tmp))
-        (tmp / "orchestracion").mkdir(exist_ok=True)
-        (tmp / f"orchestracion/robot_{n}.json").write_text(json.dumps({"avance": n}) + "\n", encoding="utf-8")
+        (tmp / "motor/orchestracion").mkdir(parents=True, exist_ok=True)
+        (tmp / f"motor/orchestracion/robot_{n}.json").write_text(json.dumps({"avance": n}) + "\n", encoding="utf-8")
         (tmp / f"ajeno_{n}.txt").write_text(f"{n}\n", encoding="utf-8")
         git(tmp, "add", ".")
         git(tmp, "commit", "-q", "-m", f"main avanza {n}")
@@ -205,10 +207,11 @@ class Escenario:
         co = self.base / nombre
         git(self.base, "clone", "-q", str(self.github), str(co))
         git(co, "checkout", "-q", "--detach", self.source_ref)
+        (co / "motor").mkdir(exist_ok=True)
         for d in ("herramientas", "ddd_core"):
-            os.symlink(ROOT / d, co / d)
+            os.symlink(ROOT / "motor" / d, co / "motor" / d)
         with (co / ".git/info/exclude").open("a", encoding="utf-8") as f:
-            f.write("/herramientas\n/ddd_core\n/.ddd-*\n")
+            f.write("/motor/herramientas\n/motor/ddd_core\n/.ddd-*\n")
         return co
 
     def ejecutar(self, co: Path, workflow: str, job: str, nombre: str, env: dict,
@@ -219,7 +222,7 @@ class Escenario:
         temp = self.base / f"runner_temp-{job}"
         temp.mkdir(exist_ok=True)
         entorno = dict(os.environ, PATH=f"{self.bin}{os.pathsep}{os.environ.get('PATH', '')}",
-                       PYTHONPATH=str(ROOT), GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(temp),
+                       PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))), GITHUB_OUTPUT=str(out), RUNNER_TEMP=str(temp),
                        GITHUB_REF_NAME="main", GITHUB_REPOSITORY="propietario/ddd", GITHUB_RUN_ATTEMPT="1",
                        GITHUB_SHA=self.source_ref, GH_FALSO_DIR=str(self.artefactos), GH_TOKEN="x",
                        ALMACEN=f"dir:{self.almacen}", CAMPANA=CAMPANA, CAMPANA_TERRITORIO=TID,
@@ -266,14 +269,14 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
     def test_recorrido_en_campana_con_la_identidad_del_codigo(self):
         with tempfile.TemporaryDirectory() as td:
             e = Escenario(Path(td))
-            evidencia = f"territorios/{TID}/evidencia/catalogo/generation_preflight_{EDICION}.json"
+            evidencia = f"motor/territorios/{TID}/evidencia/catalogo/generation_preflight_{EDICION}.json"
             avances = []
 
             # P11 registrar (orden 10), simulado: su captura, con una ruta de registro.
             captura = e.almacen / f"campanas/{CAMPANA}/registro/{TID}/10-p11_registrar/1.json"
             captura.parent.mkdir(parents=True)
             contenido = base64.b64encode(b'{"registro": "P11"}\n').decode()
-            captura.write_text(json.dumps({"entradas": [{"ruta": f"territorios/{TID}/evidencia/p11_registro.json",
+            captura.write_text(json.dumps({"entradas": [{"ruta": f"motor/territorios/{TID}/evidencia/p11_registro.json",
                                                          "tipo": "nuevo", "contenido": contenido}]}), encoding="utf-8")
 
             # P11 PENDING (orden 11): ensayo, evaluación PENDING, persistencia y captura.
@@ -338,7 +341,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             e.ejecutar(co, "p20-distritos.yml", "registrar", "Registrar producto territorial certificado",
                        dict(job, CHECKOUT_ORIGINAL=salida["checkout_original"]),
                        {"needs.entrada.outputs.source_ref || github.sha": e.source_ref})
-            recibo = f"territorios/{TID}/evidencia/catalogo/territorial_product_{EDICION}.json"
+            recibo = f"motor/territorios/{TID}/evidencia/catalogo/territorial_product_{EDICION}.json"
             self.assertIdentidad("P26 producto territorial", json.loads((co / recibo).read_text(encoding="utf-8")), e)
             # «Archivo en origen» (M06 a R2) no lee identidad de git y exige R2: no se ejecuta.
             e.ejecutar(co, "p20-distritos.yml", "registrar", "Capturar el registro (campaña)",
@@ -367,7 +370,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
                        "Registrar disponibilidad del producto electoral",
                        dict(job, PRODUCT_DIGEST=f"sha256:{'e' * 64}"),
                        {"steps.capture_source.outputs.source_commit": sha_p30})
-            recibo = f"territorios/{TID}/evidencia/catalogo/electoral_product_{EDICION}.json"
+            recibo = f"motor/territorios/{TID}/evidencia/catalogo/electoral_product_{EDICION}.json"
             self.assertIdentidad("P30 producto electoral", json.loads((per / recibo).read_text(encoding="utf-8")), e)
             e.ejecutar(per, "p30-resultados-electorales.yml", "incorporar", "Capturar el registro (campaña)",
                        dict(job, BASE=base))
@@ -377,10 +380,10 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             # `componer`, su re-aplicación, sobre el main que ha avanzado, y el commit se empuja a GitHub.
             destino = e.base / "destino"
             git(e.base, "clone", "-q", "--branch", "main", str(e.github), str(destino))
-            r = subprocess.run([sys.executable, str(ROOT / "herramientas/campana_registro.py"), "componer",
+            r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/campana_registro.py"), "componer",
                                 "--almacen", f"dir:{e.almacen}", "--campana", CAMPANA, "--territorios", TID,
                                 "--root-dir", str(destino)], capture_output=True, text=True,
-                               env=dict(os.environ, PYTHONPATH=str(ROOT)))
+                               env=dict(os.environ, PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT)))))
             self.assertEqual(r.returncode, 0, r.stderr)
             git(destino, "add", "-A")
             git(destino, "commit", "-q", "-m", f"P00 campaña {CAMPANA}: cierre")
@@ -391,15 +394,15 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
                                  .returncode, 0, f"el avance {n} de main no está en la historia del cierre")
             self.assertIdentidad("cierre (evidencia pre-M04)",
                                  json.loads((destino / evidencia).read_text(encoding="utf-8")), e)
-            for rel in (f"territorios/{TID}/evidencia/catalogo/territorial_product_{EDICION}.json",
-                        f"territorios/{TID}/evidencia/catalogo/electoral_product_{EDICION}.json"):
+            for rel in (f"motor/territorios/{TID}/evidencia/catalogo/territorial_product_{EDICION}.json",
+                        f"motor/territorios/{TID}/evidencia/catalogo/electoral_product_{EDICION}.json"):
                 self.assertIdentidad(f"cierre ({rel})", json.loads((destino / rel).read_text(encoding="utf-8")), e)
             contrato = yaml.safe_load((destino / CONTRATO).read_text(encoding="utf-8"))
             self.assertEqual(contrato["generation_state"]["pre_m04_source_commit"], e.source_ref)
-            for rel in ("configuracion/catalogo_preparacion.yaml", CONTRATO):
+            for rel in ("motor/configuracion/catalogo_preparacion.yaml", CONTRATO):
                 for sha in commits_citados(yaml.safe_load((destino / rel).read_text(encoding="utf-8"))):
                     self.assertTrue(e.existe_en_github(sha), f"cierre: {rel} cita {sha}, que no existe en GitHub")
-            for f in (destino / "territorios").rglob("*.json"):
+            for f in (destino / "motor/territorios").rglob("*.json"):
                 for sha in commits_citados(json.loads(f.read_text(encoding="utf-8"))):
                     self.assertTrue(e.existe_en_github(sha), f"cierre: {f.relative_to(destino)} cita {sha}")
 
@@ -444,7 +447,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             "certification": {"decision": "PASS"},
         }
         manifiesto["manifest_sha256"] = manifest_sha256(manifiesto)
-        ruta = co / f"territorios/{TID}/evidencia/generaciones_m06/{RUN}.json"
+        ruta = co / f"motor/territorios/{TID}/evidencia/generaciones_m06/{RUN}.json"
         ruta.parent.mkdir(parents=True, exist_ok=True)
         ruta.write_text(json.dumps(manifiesto, indent=2) + "\n", encoding="utf-8")
 
@@ -512,7 +515,7 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
         out = e.base / f"entrada-{territorio}-{abs(hash(ns))}"
         out.write_text("", encoding="utf-8")
         env = dict(os.environ, GITHUB_OUTPUT=str(out), GITHUB_RUN_ID=RUN, RUTA="acreditar",
-                   IN_PARAMS=f"territorios/{territorio}/config/{territorio}_2025.yaml", IN_MODE="execute",
+                   IN_PARAMS=f"motor/territorios/{territorio}/config/{territorio}_2025.yaml", IN_MODE="execute",
                    IN_ARTIFACT_NAMESPACE=ns, IN_CAMPANA=campana, IN_PERSIST_STATE="true", IN_PREFLIGHT_ONLY="true",
                    IN_REQUIRE_UNIQUE_HASHES="false", IN_MOTOR="")
         for k in ("FROM_STAGE", "TO_STAGE", "CHECKPOINT_RUN_ID", "SOURCE_PACKAGE_RUN_ID", "SOURCE_PACKAGE_ARTIFACT_NAME",

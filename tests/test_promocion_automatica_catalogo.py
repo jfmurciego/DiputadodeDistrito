@@ -24,9 +24,9 @@ ROOT = Path(__file__).resolve().parents[1]
 from tests._estados_vivos import ESTADOS_PREPARADO  # noqa: E402
 PREP = ROOT / "tests/fixtures/p10_vistas/_p11-territoriales.yml"
 GEN = ROOT / ".github/workflows/p20-distritos.yml"
-CAT = ROOT / "configuracion/catalogo_preparacion.yaml"
-MASTER = ROOT / "configuracion/catalogo_territorios_espana_2025.yaml"
-EXT = ROOT / "territorios/aut11/config/aut11_2025.yaml"
+CAT = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
+MASTER = ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
+EXT = ROOT / "motor/territorios/aut11/config/aut11_2025.yaml"
 
 
 class AutomaticCatalogPromotionTests(unittest.TestCase):
@@ -49,7 +49,7 @@ class AutomaticCatalogPromotionTests(unittest.TestCase):
         self.assertIn("import geopandas", verify_steps[0]["run"])
         self.assertNotIn("PyYAML==6.0.2", "\n".join(step.get("run", "") for step in register["steps"]))
         self.assertIn("python -m herramientas.promover_catalogo_tras_preparacion", run)
-        self.assertNotIn("python herramientas/promover_catalogo_tras_preparacion.py", run)
+        self.assertNotIn("python motor/herramientas/promover_catalogo_tras_preparacion.py", run)
         self.assertIn("--run-id",run)
         self.assertIn("--artifact-name",run)
         self.assertIn("--artifact-sha256",run)
@@ -95,8 +95,8 @@ class AutomaticCatalogPromotionTests(unittest.TestCase):
         triggers = data.get("on") or data.get(True)
         # T-377 (D-139): P20 recibe códigos; el catálogo decide (p20_territorios.py → catalogo_preparacion resolve).
         self.assertEqual(triggers["workflow_dispatch"]["inputs"]["territorio"]["type"], "string")
-        self.assertIn("python3 herramientas/p20_territorios.py territorio", GEN.read_text(encoding="utf-8"))
-        promoter = (ROOT / "herramientas/promover_catalogo_tras_preparacion.py").read_text(encoding="utf-8")
+        self.assertIn("python3 motor/herramientas/p20_territorios.py territorio", GEN.read_text(encoding="utf-8"))
+        promoter = (ROOT / "motor/herramientas/promover_catalogo_tras_preparacion.py").read_text(encoding="utf-8")
         self.assertNotIn(".github/workflows/p20-distritos.yml", promoter)
 
     def test_catalog_state_bounds_accept_current_catalog_indentation(self):

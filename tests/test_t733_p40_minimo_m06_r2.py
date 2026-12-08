@@ -3,11 +3,13 @@
 """T-733: la P40 de una campaña restaura de R2 el mínimo M06 (`ddd-minimo-<run>-M06-<espacio>`) cuando el artefacto caducó en Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.1_20261207.py
 NOMBRE DE VERSIÓN: Mínimo M06 de R2 en la P40 de campaña
-FECHA: 2026-12-04
+FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.0_20261204.py
+ANTERIOR (1.0.1): legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.0_20261204.py
 CAMBIOS 1.0.1: T-598b (P40 1.14.0): la descarga de campaña mira antes los productos de R2 (`producto_r2.py`, ruta absoluta en el
   ensayo); la `aws` de prueba contesta «no existe» a sus consultas (una campaña anterior a T-598b no tiene nada en
   `ci-productos/`), y el control «antes» deshace primero T-598b. El resto del ensayo, igual.
@@ -38,7 +40,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from tests import _t733  # noqa: E402
 from tests import _t598b  # noqa: E402  T-598b
 import archivar_artefactos_r2 as arc  # noqa: E402
@@ -94,10 +96,10 @@ class _Entorno:
                  digest_git: str | None = None, alterar_minimo: bool = False):
         self.tmp = t = Path(tempfile.mkdtemp())
         test.addCleanup(shutil.rmtree, t, True)
-        for sub in ("herramientas", "orchestracion", ".ddd-publication", "bin", "cfg", "fuente"):
+        for sub in ("motor/herramientas", "motor/orchestracion", ".ddd-publication", "bin", "cfg", "fuente"):
             (t / sub).mkdir(parents=True, exist_ok=True)
         for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py"):
-            shutil.copy(ROOT / "herramientas" / f, t / "herramientas" / f)
+            shutil.copy(ROOT / "motor/herramientas" / f, t / "motor/herramientas" / f)
         (t / "cfg" / "nac08.yaml").write_text("meta: {territory_id: nac08, territory: Barcelona}\nvalidation: {expected_districts: 2}\n", encoding="utf-8")
         _arbol(t / "fuente")
         estado_zip = _zip_dir(t / "fuente" / "estado", t / "estado.zip")
@@ -121,8 +123,8 @@ class _Entorno:
                 "artefacto": f"ddd-minimo-{RUN}-M06-{NS}", "artefacto_origen": ORIGEN, "run_id": RUN, "territorio": T,
                 "sha256": sha_indice or _sha(datos), "sha256_estado_original": sha_estado,
                 "url": "r2://cubo/interno/estados/nacionales/barcelona/ultimo/minimo-m06.zip"}
-        (t / "orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
-        d = t / "territorios" / T / "evidencia" / "ejecuciones_completas"
+        (t / "motor/orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
+        d = t / "motor/territorios" / T / "evidencia" / "ejecuciones_completas"
         d.mkdir(parents=True)
         (d / f"{RUN}.json").write_text(json.dumps({"territory_id": T, "phases": [
             {"artifact": ORIGEN, "artifact_digest": f"sha256:{digest_git or sha_estado}"}]}), encoding="utf-8")
@@ -184,9 +186,9 @@ cp "{t}/minimo.zip" "$4"
 
     def describir(self) -> list[dict]:
         out = self.tmp / "desc.json"
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas" / "registro_publicaciones_visor.py"), "describe-production",
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "registro_publicaciones_visor.py"), "describe-production",
                             "--production-root", str(self.tmp / "production"), "--run-id", RUN, "--output", str(out)],
-                           cwd=self.tmp, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
+                           cwd=self.tmp, capture_output=True, text=True, env={**os.environ, "PYTHONPATH": os.pathsep.join((str(ROOT / "motor"), str(ROOT)))})
         if p.returncode != 0:
             raise AssertionError(p.stdout + p.stderr)
         d = json.loads(out.read_text(encoding="utf-8"))
@@ -225,7 +227,7 @@ class Aceptacion(unittest.TestCase):
                          Path(con_actions[0]["local_source"]).relative_to(e.tmp / "production").as_posix())
         # el manifiesto viene de git, como con Actions
         man = e2.tmp / "production" / f"ddd-full-run-manifest-{RUN}-{NS}" / "manifest.json"
-        self.assertEqual(man.read_bytes(), (e2.tmp / "territorios" / T / "evidencia" / "ejecuciones_completas" / f"{RUN}.json").read_bytes())
+        self.assertEqual(man.read_bytes(), (e2.tmp / "motor/territorios" / T / "evidencia" / "ejecuciones_completas" / f"{RUN}.json").read_bytes())
 
     def test_con_el_texto_anterior_el_caducado_se_rechaza_sin_mirar_r2(self):
         e = _Entorno(self)
@@ -267,12 +269,24 @@ class FallaCerrada(unittest.TestCase):
         self.assertIn(f"name={ORIGEN}", e.llamadas())  # se pregunta por ESE artefacto, no por el run compartido
 
 
+def _deshacer_pythonpath_t754(o):
+    """T-754 (paso 2): el PYTHONPATH del workflow pasó de la raíz a `motor:raíz`; se deshace solo ese valor exacto."""
+    if isinstance(o, dict):
+        return {k: _deshacer_pythonpath_t754(v) for k, v in o.items()}
+    if isinstance(o, list):
+        return [_deshacer_pythonpath_t754(v) for v in o]
+    return "${{ github.workspace }}" if o == "${{ github.workspace }}/motor:${{ github.workspace }}" else o
+
+
 class Cabeceras(unittest.TestCase):
     def test_deshacer_devuelve_la_1_12_1(self):
         cur = yaml.safe_load(WF.read_text(encoding="utf-8"))
         old = yaml.safe_load((ROOT / "legacy" / "workflows" / "p40-publicacion_v1.12.1_20261204.yml").read_text(encoding="utf-8"))
         self.assertNotEqual(cur["jobs"], old["jobs"])
         from tests import _t746b  # T-746b (P40 1.15.0): sin el `exit 1` del resumen de la subida a R2
+        cur = _deshacer_pythonpath_t754(cur)  # T-754: la copia legacy ya lleva las rutas de motor/, no el PYTHONPATH nuevo
+        from tests import _t754
+        cur = _t754.deshacer(cur)  # T-754: sin las adaptaciones posteriores a la mudanza (motor/datos/composicion)
         self.assertEqual(_t733.deshacer(_t746b.deshacer(_t598b.deshacer("p40-publicacion", cur)["jobs"])), old["jobs"])  # T-598b se deshace antes
 
 

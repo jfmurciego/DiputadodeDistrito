@@ -1,4 +1,4 @@
-"""T-430 paso 2 (D-193/D-194): `herramientas/publicar_sitio_r2.py` sube la web y sus datos propios (plan B del mapa, T-674; no `datos/calles/`) al bucket
+"""T-430 paso 2 (D-193/D-194): `motor/herramientas/publicar_sitio_r2.py` sube la web y sus datos propios (plan B del mapa, T-674; no `datos/calles/`) al bucket
 del sitio, páginas al final, índice al final y borrado con guarda."""
 import contextlib
 import io

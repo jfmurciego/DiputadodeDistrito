@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(RAIZ / "herramientas"))
+sys.path.insert(0, str(RAIZ / "motor/herramientas"))
 import espejo_fuente_oficial as ef  # noqa: E402
 
 T = "capitalidad-partidos-judiciales"

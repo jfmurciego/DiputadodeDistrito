@@ -17,7 +17,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import fuente_r2  # noqa: E402
 import publicar_doble_vuelta as pdv  # noqa: E402
 import restaurar_estado_r2 as rr  # noqa: E402

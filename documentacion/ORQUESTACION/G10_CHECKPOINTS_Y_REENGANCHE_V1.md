@@ -25,7 +25,7 @@ Ante un cambio en una etapa, G10 reinicia desde el último checkpoint canónico 
 
 ## Inventario histórico
 
-`orchestracion/checkpoints_fase1.json` es un índice de referencias, no una copia de evidencia. Aragón aporta M01–M06. Castilla y León tiene M03, M05 y M06; sus huecos se declaran. Extremadura mantiene M03–M06 bloqueados experimentalmente y, por diseño, no es origen de reanudación.
+`motor/orchestracion/checkpoints_fase1.json` es un índice de referencias, no una copia de evidencia. Aragón aporta M01–M06. Castilla y León tiene M03, M05 y M06; sus huecos se declaran. Extremadura mantiene M03–M06 bloqueados experimentalmente y, por diseño, no es origen de reanudación.
 
 ## Próxima integración
 

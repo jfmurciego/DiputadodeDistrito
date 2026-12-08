@@ -9,7 +9,7 @@
 
 El nombre canónico de la métrica es `polsby_popper`. El contrato completo de
 fila se publica en `datos/esquemas/m06-district-catalog.schema.json` y se resuelve en
-`ddd_core/m06_schema.py`. Ningún consumidor debe volver a elegir campos por
+`motor/ddd_core/m06_schema.py`. Ningún consumidor debe volver a elegir campos por
 territorio.
 
 Los catálogos certificados no se reescriben: forman parte de runs históricos

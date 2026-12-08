@@ -1,6 +1,7 @@
 """T-86: legislatura vigente (71 territorios con fuente) y plan/lanzamiento del Gestor de Campañas.
 
-VERSIÓN: 1.2.5 · FECHA: 2026-12-01
+VERSIÓN: 1.2.6 · FECHA: 2026-12-01
+CAMBIOS: 1.2.6 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.2.4: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 CAMBIOS 1.2.3: T-586, la vigente del Congreso es la elección del 29-11-2026; el plan del Gestor se prueba sobre la vigente
   de 2023 congelada (tests/fixtures/t568_2023), cuyos estados y runs son conocidos.
@@ -23,8 +24,9 @@ from unittest import mock
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import legislatura_vigente as lv  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402
 
 WF = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: antes gestor-campanas.yml
 
@@ -36,7 +38,7 @@ class Configuracion(unittest.TestCase):
     def test_coincide_con_las_fuentes(self):
         self.assertEqual((ROOT / lv.CONFIG).read_text(encoding="utf-8"), lv.dump_config(lv.build_config(ROOT)))
         for path, sha in self.cfg["fuentes"].items():
-            self.assertEqual(lv._sha(ROOT / path), sha, path)
+            self.assertEqual(lv._sha(raiz_motor(ROOT) / path), sha, path)
 
     def test_71_territorios_52_nacionales_19_autonomicas(self):
         rows = [r for r in self.cfg["territorios"] if r["ambito"] != lv.VARIANT]
@@ -48,9 +50,9 @@ class Configuracion(unittest.TestCase):
                          [f"{i:02d}" for i in range(1, 20)])
 
     def test_fechas_y_claves_de_los_ficheros_con_fuente(self):
-        registry = yaml.safe_load((ROOT / lv.REGISTRY).read_text(encoding="utf-8"))["territories"]
+        registry = yaml.safe_load((raiz_motor(ROOT) / lv.REGISTRY).read_text(encoding="utf-8"))["territories"]
         prep = {t["territory_id"]: t for t in
-                yaml.safe_load((ROOT / lv.PREPARATION).read_text(encoding="utf-8"))["territories"]}
+                yaml.safe_load((raiz_motor(ROOT) / lv.PREPARATION).read_text(encoding="utf-8"))["territories"]}
         for r in self.cfg["territorios"]:
             self.assertEqual(r["fecha"], str(registry[r["territory_id"]]["election_date"]), r["territory_id"])
             self.assertEqual(r["fecha"], str(prep[r["territory_id"]]["election_date"]), r["territory_id"])
@@ -102,7 +104,7 @@ class Plan(unittest.TestCase):
     def test_estado_desde_manifiestos(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            d = root / "territorios/x/evidencia/ejecuciones_completas"
+            d = root / "motor/territorios/x/evidencia/ejecuciones_completas"
             d.mkdir(parents=True)
             today = date(2026, 11, 7)
             self.assertEqual(lv.territory_state(root, "x", {}, today)["estado"], "SIN_PRODUCTO")
@@ -142,7 +144,7 @@ class Workflow(unittest.TestCase):
 
     def test_generar_comprobar_coincide_con_sus_fuentes(self):
         # Antes lo ejecutaba el job «legislatura» del Gestor en cada campaña y en cada PR; ahora, la suite.
-        r = subprocess.run([sys.executable, "herramientas/legislatura_vigente.py", "generar", "--comprobar"], cwd=ROOT,
+        r = subprocess.run([sys.executable, "motor/herramientas/legislatura_vigente.py", "generar", "--comprobar"], cwd=ROOT,
                            capture_output=True, text=True, timeout=300)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
         self.assertIn("coincide con sus fuentes", r.stdout)

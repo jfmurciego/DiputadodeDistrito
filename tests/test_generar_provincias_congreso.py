@@ -47,10 +47,10 @@ class CongressProvincesTests(unittest.TestCase):
                 self.assertEqual(province["plate"], pilot["plate_code"])
 
     def test_every_declaration_agrees_with_the_approved_k(self):
-        policy = _load("configuracion/politica_generacion_territorial_2025.yaml")["territories"]
-        matrix = {row["territory_id"]: row for row in _load("configuracion/preparacion_legislatura_vigente.yaml")["territories"]}
-        registry = _load("configuracion/registro_electoral.yaml")["territories"]
-        contracts = _load("configuracion/contratos_infoelectoral.yaml")["contracts"]
+        policy = _load("motor/configuracion/politica_generacion_territorial_2025.yaml")["territories"]
+        matrix = {row["territory_id"]: row for row in _load("motor/configuracion/preparacion_legislatura_vigente.yaml")["territories"]}
+        registry = _load("motor/configuracion/registro_electoral.yaml")["territories"]
+        contracts = _load("motor/configuracion/contratos_infoelectoral.yaml")["contracts"]
         # T-594: la vigente pasa a 2026 con los datos oficiales pendientes; la de 2023 se comprueba en el registro congelado.
         matrix_2023 = {row["territory_id"]: row for row in _load("tests/fixtures/t568_2023/preparacion_legislatura_vigente.yaml")["territories"]}
         registry_2023 = _load("tests/fixtures/t568_2023/registro_electoral.yaml")["territories"]
@@ -70,7 +70,7 @@ class CongressProvincesTests(unittest.TestCase):
                 self.assertNotIn(election_2026, contracts)  # sin contrato mientras los datos estén pendientes
                 self.assertEqual(self.reparto[tid]["code"], contracts[election_id]["province"])  # la declaración de 2023 sigue válida
                 self.assertIn(pilot["name"], labels)
-                contract = _load(f"territorios/{tid}/config/{tid}_2025.yaml")
+                contract = _load(f"motor/territorios/{tid}/config/{tid}_2025.yaml")
                 self.assertEqual(k, contract["validation"]["expected_districts"])
                 if self.reparto[tid]["code"] in INSULAR:
                     self.assertEqual(k, sum(contract["validation"]["province_districts"].values()))
@@ -84,7 +84,7 @@ class CongressProvincesTests(unittest.TestCase):
         for bridge in partition["bridges"]:
             self.assertEqual("38-G01", groups[bridge["u"][:5]])
             self.assertEqual("38-G01", groups[bridge["v"][:5]])
-        contract = _load("territorios/nac38/config/nac38_2025.yaml")
+        contract = _load("motor/territorios/nac38/config/nac38_2025.yaml")
         self.assertEqual({"38-C01": 8, "38-G01": 1}, contract["validation"]["province_districts"])
         self.assertEqual(partition["bridges"], contract["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"])
 
@@ -94,21 +94,21 @@ class CongressProvincesTests(unittest.TestCase):
         expected = {"nac07": {"07-C01": 7, "07-C02": 1, "07-G01": 2},
                     "nac35": {"35-C01": 7, "35-C02": 1, "35-G01": 2}}
         for tid, quota in expected.items():
-            contract = _load(f"territorios/{tid}/config/{tid}_2025.yaml")
+            contract = _load(f"motor/territorios/{tid}/config/{tid}_2025.yaml")
             self.assertEqual(quota, contract["validation"]["province_districts"])
             bridges = _partition(ROOT, tid)["bridges"]
             self.assertEqual(bridges, contract["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"])
-        baleares = _load("territorios/nac07/config/nac07_2025.yaml")["validation"]
+        baleares = _load("motor/territorios/nac07/config/nac07_2025.yaml")["validation"]
         self.assertEqual(["07-C02", "07-G01"], baleares["population_floor_exempt_partitions"])
         # P08 retirado en T-666c (D-268: nunca umbrales por territorio): Las Palmas con el techo general del Congreso.
-        self.assertEqual(1.15, _load("territorios/nac35/config/nac35_2025.yaml")["validation"]["population_cap_ratio"])
+        self.assertEqual(1.15, _load("motor/territorios/nac35/config/nac35_2025.yaml")["validation"]["population_cap_ratio"])
 
     def test_enclaves_inherit_governed_regional_bridges(self):
         # Palencia (run 41235453115) falló sin ellos: «grafo territorial no supera conectividad administrativa».
         for tid, scope in (("nac34", "province:34"), ("nac09", "province:09"),
                            ("nac46", "province:46"), ("nac17", "province:17"),
                            ("nac31", "province:31")):
-            bridges = _load(f"territorios/{tid}/config/{tid}_2025.yaml")["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"]
+            bridges = _load(f"motor/territorios/{tid}/config/{tid}_2025.yaml")["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"]
             self.assertIn(scope, {b["admin_scope"] for b in bridges}, tid)
             self.assertTrue(all(b["admin_scope"].split(":")[1].startswith(scope.split(":")[1]) for b in bridges))
 

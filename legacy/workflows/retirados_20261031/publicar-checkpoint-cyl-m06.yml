@@ -107,7 +107,7 @@ jobs:
               production_authorized: true,
               territory_id: "castilla_y_leon",
               run_name: "castilla_y_leon_2025",
-              params: "territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml"
+              params: "motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml"
             }' > publish/decision/decision.json
 
       - name: Publicar checkpoint M06 compuesto

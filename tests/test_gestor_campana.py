@@ -50,7 +50,7 @@ def _expected_current_generation_route(state: dict, territory_id: str) -> str:
 
 
 def _test_generation_gate_real_territories_and_both_entry_paths(self):
-    catalog_path = ROOT / "configuracion/catalogo_preparacion.yaml"
+    catalog_path = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
     catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
     rows = {row["territory_id"]: row["editions"]["2025"] for row in catalog["territories"]}
 
@@ -103,7 +103,7 @@ def _test_generation_gate_real_territories_and_both_entry_paths(self):
     with tempfile.TemporaryDirectory() as raw:
         root = Path(raw)
         write_fixture(root, partitioned=False)
-        controlled_catalog = root / "configuracion/catalogo_preparacion.yaml"
+        controlled_catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
         controlled = yaml.safe_load(controlled_catalog.read_text(encoding="utf-8")) or {}
         state = controlled["territories"][0]["editions"]["2025"]
         state["generation_enabled"] = True

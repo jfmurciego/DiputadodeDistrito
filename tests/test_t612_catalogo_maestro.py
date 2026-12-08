@@ -1,11 +1,12 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-612, la preparación no escribe el catálogo territorial maestro y el 56 no tapa un fallo de registro.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-01
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: ninguna (fichero nuevo)
-MOTIVO: run 46637207433 (nac43, campaña): CAPTURA_RUTA_NO_ROBOT sobre configuracion/catalogo_territorios_espana_2025.yaml
+MOTIVO: run 46637207433 (nac43, campaña): CAPTURA_RUTA_NO_ROBOT sobre motor/configuracion/catalogo_territorios_espana_2025.yaml
   (la preparación cambiaba su `status`) y, en cascada, código 56 en «Verificar resultado durable de preparación».
-Todo en directorios temporales: no escribe en territorios/ ni en configuracion/ reales.
+Todo en directorios temporales: no escribe en motor/territorios/ ni en motor/configuracion/ reales.
 """
 from __future__ import annotations
 
@@ -20,7 +21,7 @@ from unittest import mock
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-MASTER_REL = "configuracion/catalogo_territorios_espana_2025.yaml"
+MASTER_REL = "motor/configuracion/catalogo_territorios_espana_2025.yaml"
 MASTER_TXT = (
     "territories:\n"
     "  - {territory_id: demo, name: Demo, status: generation_ready, contract_level: production_m01_m06, "
@@ -45,14 +46,14 @@ class MaestroSoloLectura(unittest.TestCase):
                         status=status, stage="TEST", reason="T-612",
                     )
                 rel = "territorios/demo/evidencia/catalogo/generation_preflight_2025.json"
-                (root / rel).parent.mkdir(parents=True, exist_ok=True)
-                (root / rel).write_text(json.dumps(evaluation) + "\n", encoding="utf-8")
+                (root / "motor" / rel).parent.mkdir(parents=True, exist_ok=True)  # T-754: rel es relativa a motor/
+                (root / "motor" / rel).write_text(json.dumps(evaluation) + "\n", encoding="utf-8")
                 register_evidence_path(
                     root_dir=root, territory_id="demo", edition="2025", evidence_path=rel,
                     contract_path="territorios/demo/config/demo_2025.yaml", evidence=evaluation,
                 )
                 self.assertEqual(master.read_text(encoding="utf-8"), MASTER_TXT)
-                catalog = yaml.safe_load((root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+                catalog = yaml.safe_load((root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
                 self.assertFalse(catalog["territories"][0]["editions"]["2025"]["generation_enabled"])
 
     def test_materializar_contrato_solo_comprueba_el_maestro(self):

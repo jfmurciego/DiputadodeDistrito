@@ -78,7 +78,7 @@ class Reglas(unittest.TestCase):
 
 class Datos49Provincias(unittest.TestCase):
     def test_csv_de_las_49_provincias(self):
-        registro = json.loads((RAIZ / g.REGISTRO).read_text(encoding="utf-8"))
+        registro = json.loads((RAIZ / "motor" / g.REGISTRO).read_text(encoding="utf-8"))
         territorios = {p["territory_id"] for p in registro["products"]
                        if p.get("kind") == "canonical_m06" and p["territory_id"].startswith("congreso_")}
         # Todas las provincias con M06 publicado (49 hasta el 08-11; 52 con Alicante, Barcelona y Málaga) tienen
@@ -121,7 +121,7 @@ class Datos49Provincias(unittest.TestCase):
             m06 = RAIZ / "datos" / "distritos"  # los M06 viven como blobs; sin red, se salta si no hay caché
             cache = Path("/tmp/ddd_m06_t59/congreso_huesca.zip")
             if not cache.exists():
-                self.skipTest("sin M06 en caché local (python herramientas/... --descargar)")
+                self.skipTest("sin M06 en caché local (python motor/herramientas/... --descargar)")
             g.procesar_territorio("nac22", cache, pob, nom, tabla, comarca, cub, d)
             a = (Path(d) / "nombres_congreso_huesca.csv").read_bytes()
             self.assertEqual(a, (m06 / "nombres_congreso_huesca.csv").read_bytes())

@@ -9,7 +9,7 @@ import functools, hashlib, http.server, json, os, shutil, sys, tempfile, threadi
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
-sys.path.insert(0, str(RAIZ / "herramientas"))
+sys.path.insert(0, str(RAIZ / "motor/herramientas"))
 import generar_territorial_visor as gt  # noqa: E402
 import generar_rotacion_visor as gr  # noqa: E402
 
@@ -84,7 +84,7 @@ class Repaso(unittest.TestCase):
         d = json.loads((v2 / "datos" / "territorial.json").read_text("utf-8"))
         d["provincias"]["01"] = d["provincias"].pop("07")
         (v2 / "datos" / "territorial.json").write_text(json.dumps(d, ensure_ascii=False), "utf-8")
-        gr.generar(v2 / "datos" / "rotacion.json", RAIZ / "datos/resultados/historico/rotacion", RAIZ / "datos/composicion")
+        gr.generar(v2 / "datos" / "rotacion.json", RAIZ / "datos/resultados/historico/rotacion", RAIZ / "motor/datos/composicion")
         s = v2 / "datos" / "secciones"; s.mkdir()
         (s / "INDEX.json").write_text(json.dumps({"provincias": {"01": {"secciones": 1}}}), "utf-8")
         (s / "01.geojson").write_text(json.dumps({"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"s": "0100101001", "m": "Vitoria-Gasteiz", "p": 1390, "d": 1, "t": "nac01"},

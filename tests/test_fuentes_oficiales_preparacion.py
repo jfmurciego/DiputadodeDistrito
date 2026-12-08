@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: pruebas de fuentes oficiales y preparación territorial
-VERSIÓN: 1.2.2
+VERSIÓN: 1.2.3
+CAMBIOS: 1.2.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Inmutabilidad nacional y aislamiento territorial
-FECHA: 2026-11-12
+FECHA: 2026-12-07
 ESTADO: candidato
 FUNCIÓN: demostrar que las copias oficiales nacionales son inmutables y los recortes territoriales quedan aislados y consumibles.
 CAMBIOS: añade regresiones origen/destino, huellas nacionales, preparación consecutiva Aragón-Extremadura y consumo desde ddd-official-inputs.
@@ -42,7 +43,7 @@ SYNTHETIC_EXPECTED_SECTIONS = {
 
 
 def declaration(territory: str) -> dict:
-    return yaml.safe_load(ruta_existente(ROOT, f"territorios/{territory}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))  # T-220
+    return yaml.safe_load(ruta_existente(ROOT / "motor", f"territorios/{territory}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))  # T-220
 
 
 def sha256(path: Path) -> str:
@@ -664,7 +665,7 @@ class OfficialSourcesTests(unittest.TestCase):
         (evidence / "decision_preparacion.json").write_text(json.dumps(decision, ensure_ascii=False, indent=2), encoding="utf-8")
         (evidence / "informe_preparacion.md").write_text(readable_report(decision), encoding="utf-8")
 
-        spec = importlib.util.spec_from_file_location("ddd_m01_test", ROOT / "modulos/01_preparar_base_territorial.py")
+        spec = importlib.util.spec_from_file_location("ddd_m01_test", ROOT / "motor/modulos/01_preparar_base_territorial.py")
         module = importlib.util.module_from_spec(spec)
         assert spec and spec.loader
         spec.loader.exec_module(module)

@@ -1,11 +1,12 @@
 """T-660: la vigilancia de fuentes para con código propio si el paquete nuevo del INE cambia sin declarar.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-FECHA: 2026-12-02
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ESTADO: candidato
-QUÉ PRUEBA: `herramientas/vigilancia_fuentes.py` por su interfaz pública (`vigilar`, `main`) con paquetes que tienen la
-  estructura exacta que escribe `herramientas/adquirir_fuentes_oficiales.py`: `inventario_fuentes.json` con las fuentes
+QUÉ PRUEBA: `motor/herramientas/vigilancia_fuentes.py` por su interfaz pública (`vigilar`, `main`) con paquetes que tienen la
+  estructura exacta que escribe `motor/herramientas/adquirir_fuentes_oficiales.py`: `inventario_fuentes.json` con las fuentes
   `target_sectioning` (ZIP con `seccionado.shp/.dbf/.shx/.prj/.cpg`, escrito con geopandas como la adquisición) y
   `population` (ZIP de un CSV 65034 hecho con su `_zip_single`, con dos periodos y filas nacionales/provinciales), cada una
   con su `consumer_contract`, y los ficheros bajo `materialized/`. Las secciones son cuadrados de 1000 m en EPSG:25830
@@ -17,7 +18,7 @@ QUÉ PRUEBA: `herramientas/vigilancia_fuentes.py` por su interfaz pública (`vig
      `--umbral-area` 0,02 pasa; un `working_crs` en grados se rechaza; un seccionado sin CRS sale 56;
   10. paquete sin una fuente, sin población del año o con dos seccionados → 56; informe legible y JSON;
   11. el emparejamiento de recodificados no depende del orden y elige el mejor solape.
-  Nada toca R2 ni territorios/: todo va a directorios temporales.
+  Nada toca R2 ni motor/territorios/: todo va a directorios temporales.
 ANTERIOR: ninguna (fichero nuevo)
 """
 from __future__ import annotations

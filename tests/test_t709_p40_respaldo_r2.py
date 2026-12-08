@@ -3,11 +3,13 @@
 """T-709: la descarga de P40 usa el producto archivado en R2 cuando el run caducó en Actions; si no está, PARA con P40_PRODUCTO_CADUCADO.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2
+VERSIÓN: 1.0.3
+CAMBIOS: 1.0.3 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t709_p40_respaldo_r2_v1.0.2_20261207.py
 NOMBRE DE VERSIÓN: Respaldo de R2 de P40 Publicación
-FECHA: 2026-12-04
+FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/tests/test_t709_p40_respaldo_r2_v1.0.1_20261204.py
+ANTERIOR (1.0.2): legacy/tests/test_t709_p40_respaldo_r2_v1.0.1_20261204.py
 CAMBIOS 1.0.2: T-598b (P40 1.14.0): la rama «completa» baja por el envoltorio de T-721 (`python3 -m herramientas.descargar_artefacto`):
   la copia aislada de herramientas incluye `descargar_artefacto.py` y `localizar_artefacto_durable.py`, y `bin/` un `python3` real.
 CAMBIOS 1.0.1: T-717: la copia aislada de herramientas incluye `aws_r2.py`, que `fuente_r2.py` importa.
@@ -22,6 +24,7 @@ from __future__ import annotations
 import hashlib
 import io
 import json
+import re
 import os
 import shutil
 import stat
@@ -36,7 +39,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from tests import _t709  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p40-publicacion.yml"
@@ -49,7 +52,7 @@ def _paquete(contiguedad: bool = True, params: bool = True) -> bytes:
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w") as z:
         z.writestr("estado/aut18_m08_distritos_resultados.geojson.zip", b"geo")
-        z.writestr("estado/production_status.json", '{"territory_id": "aut18", "params": "territorios/aut18/config/aut18_2025.yaml"}' if params
+        z.writestr("estado/production_status.json", '{"territory_id": "aut18", "params": "motor/territorios/aut18/config/aut18_2025.yaml"}' if params
                    else '{"territory_id": "aut18"}')
         z.writestr("estado/manifest.json", "{}")
         z.writestr("estado/aut18_m06_composicion_distritos.csv", "CUSEC_KEY,district_id,section_pop\n")  # M08 acumulativo: lleva el M06 (`incluye_m06_run`)
@@ -72,6 +75,12 @@ def _heredoc(run: str, destino: str) -> str:
     return run[ini:run.index("\nSH\n", ini) + 1]
 
 
+def _a_motor(texto: str) -> str:
+    """T-754: un texto congelado (árbol plano) con las rutas del motor movidas a motor/, para compararlo con el vigente."""
+    return re.sub(r"(^|[^A-Za-z0-9_/.$-])(herramientas|territorios|configuracion|orchestracion|modulos|ddd_core|paquetes|inputs)/",
+                  r"\1motor/\2/", texto, flags=re.M)
+
+
 class _Entorno:
     """Directorio de trabajo simulado: copia del helper, `gh` y `aws` falsos, manifiesto de R2 y lote."""
 
@@ -80,20 +89,20 @@ class _Entorno:
         self.tmp = Path(tempfile.mkdtemp())
         test.addCleanup(shutil.rmtree, self.tmp, True)
         t = self.tmp
-        for sub in ("herramientas", "orchestracion", ".ddd-publication", "bin", "territorios"):
+        for sub in ("motor/herramientas", "motor/orchestracion", ".ddd-publication", "bin", "motor/territorios"):
             (t / sub).mkdir(parents=True, exist_ok=True)
         for f in ("p40_respaldo_r2.py", "restaurar_estado_r2.py", "fuente_r2.py", "aws_r2.py",
                   "descargar_artefacto.py", "localizar_artefacto_durable.py"):  # T-598b: la rama «completa» baja por el envoltorio de T-721
-            shutil.copy(ROOT / "herramientas" / f, t / "herramientas" / f)
+            shutil.copy(ROOT / "motor/herramientas" / f, t / "motor/herramientas" / f)
         self.paquete = paquete or _paquete()
         sha = hashlib.sha256(self.paquete).hexdigest()
         arts = {}
         for run in en_r2:
             arts[f"aut18/{run}/ddd-minimo-{run}-M08.zip"] = {"run_id": run, "artefacto": f"ddd-minimo-{run}-M08", "sha256": sha,
                                                               "territorio": "aut18" if run == AUT18 else "aut19"}
-        (t / "orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
+        (t / "motor/orchestracion" / "archivo_r2.json").write_text(json.dumps({"artefactos": arts}), encoding="utf-8")
         for run, terr in ((AUT18, "aut18"), (AUT19, "aut19")):
-            d = t / "territorios" / terr / "evidencia" / "ejecuciones_completas"
+            d = t / "motor/territorios" / terr / "evidencia" / "ejecuciones_completas"
             d.mkdir(parents=True, exist_ok=True)
             (d / f"{run}.json").write_text("{}", encoding="utf-8")
         (t / "paquete.zip").write_bytes(self.paquete)
@@ -284,7 +293,7 @@ class UnaSolaLista(unittest.TestCase):
         import re
         out: set[str] = set()
         for fichero, funciones in cls.LECTORES:
-            src = (fuentes or {}).get(fichero) or (ROOT / "herramientas" / fichero).read_text(encoding="utf-8")
+            src = (fuentes or {}).get(fichero) or (ROOT / "motor/herramientas" / fichero).read_text(encoding="utf-8")
             for f in funciones:
                 cuerpo = cls._funcion(src, f)
                 out |= set(re.findall(r"_?first\(\s*(?:production_root|root),\s*\"([^\"]+)\"", cuerpo))
@@ -311,7 +320,7 @@ class UnaSolaLista(unittest.TestCase):
         self.assertEqual(self._norm(self.en_lista(self._paso())), self._norm(leidos))
 
     def test_un_lector_que_lee_un_fichero_nuevo_rompe_la_igualdad(self):  # mutación sobre el código del lector
-        fuente = (ROOT / "herramientas" / "registro_publicaciones_visor.py").read_text(encoding="utf-8")
+        fuente = (ROOT / "motor/herramientas" / "registro_publicaciones_visor.py").read_text(encoding="utf-8")
         mutada = fuente.replace('    metadata = production_metadata(production_root)\n',
                                 '    metadata = production_metadata(production_root)\n    extra = first(production_root, "nuevo_fichero.json")\n', 1)
         self.assertNotEqual(mutada, fuente)
@@ -325,13 +334,13 @@ class UnaSolaLista(unittest.TestCase):
         self.assertNotEqual(self._norm(self.en_lista(paso)), self._norm(self.leidos()))
 
     def test_composicion_queda_fuera_con_su_propio_fallo(self):
-        src = (ROOT / "herramientas" / "composicion_m06.py").read_text(encoding="utf-8")
+        src = (ROOT / "motor/herramientas" / "composicion_m06.py").read_text(encoding="utf-8")
         self.assertIn('d.get("kind") == "canonical_m06"', src)  # solo los descriptores del M06 que se publica
         self.assertIn("COMPOSICION_NO_RECUPERADA", src)
         self.assertIn("return 44 if r[\"no_recuperados\"] else 0", src)  # el paso «Validar descriptores» rechaza el lote con el territorio
 
     def test_el_helper_de_r2_no_tiene_lista_propia(self):
-        src = (ROOT / "herramientas" / "p40_respaldo_r2.py").read_text(encoding="utf-8")
+        src = (ROOT / "motor/herramientas" / "p40_respaldo_r2.py").read_text(encoding="utf-8")
         for nombre in ("production_status.json", "decision.json", "contiguedad", "manifest.json", "composicion"):
             self.assertNotIn(nombre, src.split('"""', 2)[2], nombre)  # fuera de la cabecera
 
@@ -339,7 +348,7 @@ class UnaSolaLista(unittest.TestCase):
 class Cabeceras(unittest.TestCase):
     def test_el_workflow_nombra_el_helper_y_el_codigo_de_parada(self):
         t = WF.read_text(encoding="utf-8")
-        self.assertIn("herramientas/p40_respaldo_r2.py", t)
+        self.assertIn("motor/herramientas/p40_respaldo_r2.py", t)
         self.assertIn("P40_PRODUCTO_CADUCADO", t)
         self.assertRegex(t, r"# VERSIÓN: 1\.1[2-9]\.")  # T-677: 1.12.0 o posterior
 
@@ -349,7 +358,7 @@ class Cabeceras(unittest.TestCase):
         self.assertEqual(hashlib.sha256(antes.encode()).hexdigest(), "6ac18b98be0f3222d99c890c622bbf0ffb150e84ef3dc8146586d97ea4f61984")
         ahora = _pasos()["Recuperar ejecución solicitada como fuente transitoria"]["run"]
         self.assertNotEqual(ahora, antes)  # control negativo: el paso actual no es el viejo
-        self.assertEqual(_t709.texto(ahora), antes)
+        self.assertEqual(_t709.texto(ahora), _a_motor(antes))  # T-754: la 1.11.1 con las rutas del motor en motor/
         self.assertEqual(_t709.texto(antes), antes)  # idempotente
 
 

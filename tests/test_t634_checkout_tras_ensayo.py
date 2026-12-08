@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-634, el registro de P26 en campaña no confunde el commit de ensayo con un cambio de código.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-02
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t634_checkout_tras_ensayo_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado» (48). El paso
   «Registro en ensayo (campaña)» confirma las capturas re-aplicadas encima del commit autorizado.
 Ejecuta seguidos, bajo `bash -eo pipefail`, los bloques `run` REALES del job `registrar` de p20-distritos: el ensayo (con
@@ -50,11 +52,12 @@ class CheckoutTrasEnsayo(unittest.TestCase):
         repo = td / "repo"
         (repo / ".github/workflows").mkdir(parents=True)
         shutil.copy2(ROOT / ".github/workflows/p90-automatico.yml", repo / ".github/workflows/p90-automatico.yml")
-        (repo / "herramientas").symlink_to(ROOT / "herramientas")
-        (repo / "configuracion").mkdir()
-        (repo / "configuracion/catalogo_preparacion.yaml").write_text("territories: []\n", encoding="utf-8")
-        (repo / "modulos").mkdir()
-        (repo / "modulos/m.py").write_text("x = 1\n", encoding="utf-8")
+        (repo / "motor").mkdir()
+        (repo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
+        (repo / "motor/configuracion").mkdir(parents=True)
+        (repo / "motor/configuracion/catalogo_preparacion.yaml").write_text("territories: []\n", encoding="utf-8")
+        (repo / "motor/modulos").mkdir(parents=True)
+        (repo / "motor/modulos/m.py").write_text("x = 1\n", encoding="utf-8")
         _git(repo, "init", "-q")
         _git(repo, "add", "-A")
         _git(repo, "commit", "-q", "-m", "autorizado")
@@ -68,7 +71,7 @@ class CheckoutTrasEnsayo(unittest.TestCase):
         env = dict(os.environ, CAMPANA=CAMPANA, CAMPANA_TERRITORIO="nac43", ALMACEN=f"dir:{td / 'almacen'}",
                    RUNNER_TEMP=str(td / "tmp"), GITHUB_REF_NAME="main", GITHUB_OUTPUT=str(td / "out.txt"),
                    GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@t", GIT_COMMITTER_NAME="t", GIT_COMMITTER_EMAIL="t@t",
-                   PYTHONPATH=str(ROOT))
+                   PYTHONPATH=os.pathsep.join([str(ROOT / "motor"), str(ROOT)]))
         (td / "tmp").mkdir()
         return repo, esperado, env
 
@@ -87,20 +90,20 @@ class CheckoutTrasEnsayo(unittest.TestCase):
             return movido, r2
 
     def test_la_1_0_6_reproduce_el_48(self):
-        movido, r = self._cadena(V106, "configuracion/catalogo_preparacion.yaml")
+        movido, r = self._cadena(V106, "motor/configuracion/catalogo_preparacion.yaml")
         self.assertTrue(movido, "el ensayo debe dejar un commit encima del autorizado")
         self.assertEqual(r.returncode, 48)
         self.assertIn("SHA de checkout distinto del commit inmóvil autorizado", r.stdout + r.stderr)
 
     def test_la_vigente_acepta_el_commit_de_ensayo_con_rutas_de_registro(self):
-        for ruta in ("configuracion/catalogo_preparacion.yaml", "territorios/nac43/evidencia/catalogo/x.json"):
+        for ruta in ("motor/configuracion/catalogo_preparacion.yaml", "motor/territorios/nac43/evidencia/catalogo/x.json"):
             with self.subTest(ruta=ruta):
                 movido, r = self._cadena(VIGENTE, ruta)
                 self.assertTrue(movido)
                 self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_la_vigente_sigue_saliendo_48_si_el_ensayo_toca_codigo(self):
-        movido, r = self._cadena(VIGENTE, "modulos/m.py")
+        movido, r = self._cadena(VIGENTE, "motor/modulos/m.py")
         self.assertTrue(movido)
         self.assertEqual(r.returncode, 48)
 

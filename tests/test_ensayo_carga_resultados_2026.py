@@ -1,8 +1,10 @@
 """Ensayo en CI de la ruta de carga de los resultados del 29-11-2026 (tema 3 de documentacion/ESTADO.md), con un ZIP sintético.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_ensayo_carga_resultados_2026_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 QUÉ PRUEBA: cuando Interior publique, el propietario suelta `02202611_MESA.zip` en el release
   `fuente-infoelectoral-02202611` y la carga sigue estos pasos (archivo/docs/NOCHE_29-11_HOJA_OPERADOR.md B-D). Aquí se ensayan
   con un ZIP sintético de las 52 provincias, byte a byte reproducible (fecha fija en cada ZipInfo, sin compresión) y con
@@ -35,11 +37,12 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from herramientas import fuente_infoelectoral_mesas as fim  # noqa: E402
 from herramientas import generar_contratos_infoelectoral_2026 as g  # noqa: E402
 from herramientas import homologacion_candidaturas_2026 as hc  # noqa: E402
 from herramientas import vigente_congreso_2026 as v  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402
 from herramientas.resolver_eleccion_vigente import datos_oficiales_pendientes, errores_ruta_03  # noqa: E402
 
 URL = "https://ejemplo.invalid/02202611_MESA.zip"  # no es de Interior: la URL oficial la da el propietario
@@ -74,7 +77,7 @@ def _l10(prov, ccaa, muni, sec, mesa, code, votos) -> str:
 
 
 def circunscripciones() -> list[dict]:
-    return yaml.safe_load((ROOT / g.UNIVERSO).read_text(encoding="utf-8"))["circunscripciones"]
+    return yaml.safe_load((raiz_motor(ROOT) / g.UNIVERSO).read_text(encoding="utf-8"))["circunscripciones"]
 
 
 def zip_sintetico(destino: Path, *, sin: set[str] = frozenset(), prefijo_miembros: str = "022611", voto_extra: int = 0,
@@ -115,20 +118,23 @@ def sha256(p: Path) -> str:
 
 
 def raiz_temporal(td: Path) -> Path:
-    """Enlaces al repositorio salvo `configuracion/` (copias de lo que se reescribe) y `legacy/` (vacío)."""
+    """Enlaces al repositorio salvo `motor/configuracion/` (copias de lo que se reescribe) y `legacy/` (vacío)."""
     r = td / "r"
-    (r / "configuracion").mkdir(parents=True)
+    (r / "motor/configuracion").mkdir(parents=True)
     (r / "legacy").mkdir()
     for p in ROOT.iterdir():
-        if p.name not in {"configuracion", "legacy", ".git"}:
+        if p.name not in {"motor", "legacy", ".git"}:
             os.symlink(p, r / p.name)
-    for p in (ROOT / "configuracion").iterdir():
-        (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "configuracion" / p.name)
+    for p in (ROOT / "motor").iterdir():
+        if p.name != "configuracion":
+            os.symlink(p, r / "motor" / p.name)
+    for p in (ROOT / "motor/configuracion").iterdir():
+        (shutil.copyfile if p.name in COPIAS else os.symlink)(p, r / "motor/configuracion" / p.name)
     return r
 
 
 def filas_registro(raiz: Path) -> list[tuple]:
-    reg = yaml.safe_load((raiz / v.REGISTRO).read_text(encoding="utf-8"))["territories"]
+    reg = yaml.safe_load((raiz_motor(raiz) / v.REGISTRO).read_text(encoding="utf-8"))["territories"]
     return [(tid, e["election_id"], "registered_identity_pending_source", datos_oficiales_pendientes(e))
             for tid, e in reg.items() if tid.startswith("nac")]
 
@@ -159,7 +165,7 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
 
     def test_paso_0_antes_de_cargar_la_03_se_para_con_4_sin_escribir(self):
         out = self.raiz / "c.json"
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas/fuente_infoelectoral_mesas.py"), "resolve",
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/fuente_infoelectoral_mesas.py"), "resolve",
                             "--root-dir", str(self.raiz), "--election-id", "congreso_soria_2026-11-29", "--territory-id", "nac42",
                             "--election-date", "2026-11-29", "--output", str(out)], capture_output=True, text=True)
         self.assertEqual(p.returncode, 4, p.stderr)
@@ -168,13 +174,13 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
     def test_pasos_1_a_3_contratos_marca_y_carga_de_las_52(self):
         raiz, z = self.raiz, self.zip
         # Paso 1: generar + escribir (CLI, como en la hoja del Operador); la CI no baja nada ni toca el repositorio.
-        antes = (raiz / g.CONTRATOS).read_text(encoding="utf-8")
+        antes = (raiz_motor(raiz) / g.CONTRATOS).read_text(encoding="utf-8")
         buf = io.StringIO()
         from contextlib import redirect_stdout
         with redirect_stdout(buf):
             self.assertEqual(g.main(["generar", "--zip", str(z), "--source-url", URL, "--root-dir", str(raiz), "--escribir"]), 0)
         self.assertIn("52 contratos válidos", buf.getvalue())
-        despues = (raiz / g.CONTRATOS).read_text(encoding="utf-8")
+        despues = (raiz_motor(raiz) / g.CONTRATOS).read_text(encoding="utf-8")
         self.assertIn("# VERSIÓN: 1.3.0 · FECHA: 2026-11-29", despues)
         self.assertEqual(next((raiz / "legacy/configuracion").glob("contratos_infoelectoral_v*.yaml")).read_text(encoding="utf-8"), antes)
         contratos = yaml.safe_load(despues)["contracts"]
@@ -191,11 +197,11 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
         self.assertEqual(len([e for e in errores if e[1].endswith("_2026-11-29")]), 52)
         # Paso 3: quitar las marcas (vigente_congreso_2026 --escribir) y cargar.
         self.assertEqual(v.main(["--escribir", "--root-dir", str(raiz)]), 0)
-        self.assertNotIn("PENDIENTES", (raiz / v.REGISTRO).read_text(encoding="utf-8"))
+        self.assertNotIn("PENDIENTES", (raiz_motor(raiz) / v.REGISTRO).read_text(encoding="utf-8"))
         self.assertEqual(errores_ruta_03(filas_registro(raiz), set(contratos)), [])
         # La 03 por línea de órdenes (como P12) en una provincia, y en proceso las 52 con los totales de la especificación.
         csv_soria = raiz / "soria.csv"
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas/fuente_infoelectoral_mesas.py"), "convert",
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/fuente_infoelectoral_mesas.py"), "convert",
                             "--root-dir", str(raiz), "--election-id", "congreso_soria_2026-11-29", "--territory-id", "nac42",
                             "--election-date", "2026-11-29", "--zip", str(z), "--csv", str(csv_soria)], capture_output=True, text=True)
         self.assertEqual(p.returncode, 0, p.stdout[-300:] + p.stderr[-300:])
@@ -212,10 +218,10 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
             self.assertEqual(len(filas_csv), 3, c["codigo"])  # mesa A: 2 candidaturas; mesa U: 1
             self.assertEqual({f["codigo_provincia"] for f in filas_csv}, {c["codigo"]})
         # No pisa: una segunda escritura falla y deja el fichero como está.
-        antes2 = (raiz / g.CONTRATOS).read_bytes()
+        antes2 = (raiz_motor(raiz) / g.CONTRATOS).read_bytes()
         with self.assertRaises(ValueError):
             g.escribir(g.contratos(z, source_url=URL, root=raiz), raiz)
-        self.assertEqual((raiz / g.CONTRATOS).read_bytes(), antes2)
+        self.assertEqual((raiz_motor(raiz) / g.CONTRATOS).read_bytes(), antes2)
 
 
 class FallosQueParanSinEscribir(unittest.TestCase):
@@ -226,11 +232,11 @@ class FallosQueParanSinEscribir(unittest.TestCase):
 
     def _generar(self, z: Path, url: str = URL) -> int:
         raiz = raiz_temporal(self.td / "x")
-        antes = (raiz / g.CONTRATOS).read_bytes()
+        antes = (raiz_motor(raiz) / g.CONTRATOS).read_bytes()
         from contextlib import redirect_stdout
         with redirect_stdout(io.StringIO()):
             rc = g.main(["generar", "--zip", str(z), "--source-url", url, "--root-dir", str(raiz), "--escribir"])
-        self.assertEqual((raiz / g.CONTRATOS).read_bytes(), antes, "no debe escribir tras un fallo")
+        self.assertEqual((raiz_motor(raiz) / g.CONTRATOS).read_bytes(), antes, "no debe escribir tras un fallo")
         self.assertEqual(list((raiz / "legacy").rglob("*.yaml")), [])
         return rc
 

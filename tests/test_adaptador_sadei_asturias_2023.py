@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import adaptador_sadei_asturias_2023 as a  # noqa: E402
 
 F = ROOT / "datos/fuentes/sadei_asturias_2023/190426_votos_2023.csv"

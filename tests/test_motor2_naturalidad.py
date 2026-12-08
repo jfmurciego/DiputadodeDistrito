@@ -208,12 +208,12 @@ class Vigentes(unittest.TestCase):
     """Los indicadores de los mapas vigentes están en el repo con su manifiesto y cubren toda datos/composicion."""
 
     def test_manifiesto_y_cobertura(self):
-        d = ROOT / "datos" / "naturalidad"
+        d = ROOT / "motor" / "datos" / "naturalidad"
         man = json.loads((d / "MANIFEST.json").read_text(encoding="utf-8"))
         self.assertEqual(man["salida"]["vigentes.csv"], hashlib.sha256((d / "vigentes.csv").read_bytes()).hexdigest())
         self.assertEqual(man["errores"], {})
         filas = list(csv.DictReader(open(d / "vigentes.csv", encoding="utf-8")))
-        comp = json.loads((ROOT / "datos" / "composicion" / "MANIFEST.json").read_text(encoding="utf-8"))["territorios"]
+        comp = json.loads((ROOT / "motor" / "datos" / "composicion" / "MANIFEST.json").read_text(encoding="utf-8"))["territorios"]
         self.assertEqual(sorted(r["territorio"] for r in filas), sorted(comp))
         bad = next(r for r in filas if mismo_territorio(r["territorio"], "nac06"))  # T-220: datos derivados con el id viejo
         self.assertEqual((bad["pj_n"], bad["pj_partidos"]), ("14", "13"))  # dato conocido del indicador C13

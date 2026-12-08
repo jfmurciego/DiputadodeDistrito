@@ -43,7 +43,7 @@ FROM_START_PRE_M04_TARGETS = {
     "aut06", "aut07", "aut08", "aut09",
     "aut10", "aut11", "aut12", "aut13", "aut14",
     "aut15", "aut16", "aut17", "aut18", "aut19",
-} | {row["territory_id"] for row in load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")}
+} | {row["territory_id"] for row in load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")}
 
 
 def contract(*, partitioned: bool) -> dict:
@@ -146,11 +146,11 @@ def contract(*, partitioned: bool) -> dict:
 
 
 def write_fixture(root: Path, *, partitioned: bool):
-    contract_path = root / "territorios/demo/config/demo_2025.yaml"
+    contract_path = root / "motor/territorios/demo/config/demo_2025.yaml"
     contract_path.parent.mkdir(parents=True, exist_ok=True)
     contract_path.write_text(yaml.safe_dump(contract(partitioned=partitioned), sort_keys=False), encoding="utf-8")
 
-    catalog_path = root / "configuracion/catalogo_preparacion.yaml"
+    catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
     catalog_path.parent.mkdir(parents=True, exist_ok=True)
     catalog_path.write_text(
         yaml.safe_dump(
@@ -241,7 +241,7 @@ class PreM04EntrypointTests(unittest.TestCase):
     def test_workflow_invokes_materializer_as_module(self):
         workflow = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
         self.assertIn("python -m herramientas.materializar_evidencia_pre_m04", workflow)
-        self.assertNotIn("python herramientas/materializar_evidencia_pre_m04.py", workflow)
+        self.assertNotIn("python motor/herramientas/materializar_evidencia_pre_m04.py", workflow)
 
 
 class DurablePreM04EvidenceTests(unittest.TestCase):
@@ -330,7 +330,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
                     territory_id="demo",
                     edition="2025",
                     run_id=124,
-                    contract_path=str(contract_path.relative_to(root)),
+                    contract_path=str(contract_path.relative_to(root / "motor")),
                     m03_state_dir=m03,
                     partition_job=job,
                     m03_artifact_sha256=SHA_C,
@@ -343,7 +343,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
             self.assertEqual(evidence["source"]["artifact_name"], prepared["artifact_name"])
             gate = generation_enablement(
                 root_dir=root,
-                contract_path=str(contract_path.relative_to(root)),
+                contract_path=str(contract_path.relative_to(root / "motor")),
                 territory_id="demo",
                 first_generation_evidence=evidence,
                 preparation_evidence=prepared,
@@ -398,7 +398,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
             root = Path(td)
             contract_path, evidence = self.build(root, partitioned=False)
             evidence_rel = "territorios/demo/evidencia/catalogo/generation_preflight_2025.json"
-            evidence_path = root / evidence_rel
+            evidence_path = root / "motor" / evidence_rel  # T-754: evidence_rel es relativa a motor/
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             evidence_path.write_text(
                 json.dumps(evidence, ensure_ascii=False, indent=2) + "\n",
@@ -406,7 +406,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
             )
 
             catalog = yaml.safe_load(
-                (root / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
+                (root / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")
             )
             state = catalog["territories"][0]["editions"]["2025"]
             state["generation_enabled"] = True
@@ -463,8 +463,8 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
 
 
     def test_generation_enablement_has_single_material_validation_chain(self):
-        public = (ROOT / "herramientas/resolver_ejecucion_completa.py").read_text(encoding="utf-8")
-        core = (ROOT / "herramientas/_resolver_ejecucion_completa_core.py").read_text(encoding="utf-8")
+        public = (ROOT / "motor/herramientas/resolver_ejecucion_completa.py").read_text(encoding="utf-8")
+        core = (ROOT / "motor/herramientas/_resolver_ejecucion_completa_core.py").read_text(encoding="utf-8")
         public_block = public[
             public.index("def generation_enablement"):
             public.index("def generation_ready_contract")
@@ -518,7 +518,7 @@ class PreM04EvidenceHandoffRegressionTests(unittest.TestCase):
                 workspace = temp / "workspace"
                 persisted = (
                     workspace
-                    / "territorios"
+                    / "motor/territorios"
                     / territory_id
                     / "evidencia"
                     / "catalogo"
@@ -651,12 +651,12 @@ class PreM04EvidenceHandoffRegressionTests(unittest.TestCase):
 
 class RealTerritoryPreM04ContractTests(unittest.TestCase):
     def _state_and_contract(self, territory_id: str):
-        catalog = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+        catalog = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
         row = next(r for r in catalog.get("territories") or [] if r.get("territory_id") == territory_id)
         state = (row.get("editions") or {}).get("2025") or {}
         contract_path = state.get("contract_path")
         self.assertTrue(contract_path, territory_id)
-        contract = yaml.safe_load((ROOT / contract_path).read_text(encoding="utf-8")) or {}
+        contract = yaml.safe_load((ROOT / "motor" / contract_path).read_text(encoding="utf-8")) or {}
         return state, contract_path, contract
 
     def _build_real_evidence(self, territory_id: str):
@@ -775,11 +775,11 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
             # Fingerprint de implementación real dentro del fixture para poder
             # demostrar una evidencia presente que queda obsoleta después.
             implementation_files = {
-                "modulos/01_preparar_base_territorial.py": "m01-current\n",
-                "modulos/02_construir_adyacencias.py": "m02-current\n",
-                "modulos/03_construir_grafo.py": "m03-current\n",
-                "herramientas/preparar_unidades_internas.py": "partition-current\n",
-                "herramientas/construir_unidades_internas_m04.py": "builder-current\n",
+                "motor/modulos/01_preparar_base_territorial.py": "m01-current\n",
+                "motor/modulos/02_construir_adyacencias.py": "m02-current\n",
+                "motor/modulos/03_construir_grafo.py": "m03-current\n",
+                "motor/herramientas/preparar_unidades_internas.py": "partition-current\n",
+                "motor/herramientas/construir_unidades_internas_m04.py": "builder-current\n",
             }
             for rel, payload in implementation_files.items():
                 path = root / rel
@@ -795,7 +795,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
                     territory_id="demo",
                     edition="2025",
                     run_id=123,
-                    contract_path=str(contract_path.relative_to(root)),
+                    contract_path=str(contract_path.relative_to(root / "motor")),
                     m03_state_dir=m03,
                     partition_job=job,
                     m03_artifact_sha256=SHA_C,
@@ -814,14 +814,14 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
                 "territorios/demo/evidencia/catalogo/"
                 "generation_preflight_2025.json"
             )
-            evidence_path = root / evidence_rel
+            evidence_path = root / "motor" / evidence_rel
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             evidence_path.write_text(
                 json.dumps(evidence, indent=2),
                 encoding="utf-8",
             )
 
-            catalog_path = root / "configuracion/catalogo_preparacion.yaml"
+            catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8")) or {}
             state = catalog["territories"][0]["editions"]["2025"]
             state["generation_enabled"] = True
@@ -855,7 +855,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
 
             direct = generation_enablement(
                 root_dir=root,
-                contract_path=str(contract_path.relative_to(root)),
+                contract_path=str(contract_path.relative_to(root / "motor")),
                 territory_id="demo",
                 certified_product_ready=False,
                 first_generation_evidence=stale,
@@ -902,11 +902,11 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
                 "territorios/demo/evidencia/catalogo/"
                 "generation_preflight_2025.json"
             )
-            evidence_path = root / evidence_rel
+            evidence_path = root / "motor" / evidence_rel
             evidence_path.parent.mkdir(parents=True, exist_ok=True)
             evidence_path.write_text("{not-json", encoding="utf-8")
 
-            catalog_path = root / "configuracion/catalogo_preparacion.yaml"
+            catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8")) or {}
             state = catalog["territories"][0]["editions"]["2025"]
             state["generation_enabled"] = True
@@ -939,7 +939,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
 
     def test_00_reuse_reaccredits_valid_source_when_pre_m04_is_missing(self):
         root = raiz_previo_r3(canonico=True)  # T-322: aut19 previo a r3; T-349: con ids canónicos (la fuente con id viejo ya no se reutiliza)
-        source_catalog = root / "configuracion/catalogo_preparacion.yaml"
+        source_catalog = root / "configuracion/catalogo_preparacion.yaml"  # raíz congelada plana
         data = yaml.safe_load(source_catalog.read_text(encoding="utf-8")) or {}
         row = next(
             item for item in data["territories"]
@@ -984,13 +984,13 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         )
 
     def test_00_from_start_national_matrix_plans_required_pre_m04_accreditation(self):
-        catalog_path = ROOT / "configuracion/catalogo_preparacion.yaml"
+        catalog_path = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
         catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8")) or {}
         rows = {
             row["territory_id"]: (row.get("editions") or {}).get("2025") or {}
             for row in catalog.get("territories") or []
         }
-        self.assertEqual(19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")), len(rows))
+        self.assertEqual(19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")), len(rows))
         authoritative = {
             item["territory_id"]: item
             for item in resolve_current_legislature(ROOT, "Todos")["plans"]
@@ -1031,7 +1031,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         self.assertEqual(FROM_START_PRE_M04_TARGETS, planned)
 
     def test_00_from_start_archipelagos_and_continental_pre_m04_family_use_01_then_generation(self):
-        catalog = ROOT / "configuracion/catalogo_preparacion.yaml"
+        catalog = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
         families = {
             "physical_components": ("aut04", "aut05"),
             "continental_pre_m04": (
@@ -1081,7 +1081,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
                     territory="demo",
                     edition="2025",
                     execution_mode="from_start",
-                    catalog=root / "configuracion/catalogo_preparacion.yaml",
+                    catalog=root / "motor/configuracion/catalogo_preparacion.yaml",
                     root_dir=root,
                 )
 
@@ -1308,7 +1308,7 @@ class AccreditedMunicipalDiscontinuityGateTests(unittest.TestCase):
         ROOT = frozen_root()  # caso real congelado en aee8215e
         from herramientas._resolver_ejecucion_completa_core import _accredited_municipal_disconnections_match
 
-        contract_path = ROOT / "territorios/cataluna/config/cataluna_2025.yaml"
+        contract_path = ROOT / "territorios/cataluna/config/cataluna_2025.yaml"  # raíz congelada plana
         cfg = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
         declarations = cfg["validation"]["topology_accreditation"]["administrative_components"]
         self.assertEqual(["municipality:25234"], [row["admin_scope"] for row in declarations])

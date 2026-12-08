@@ -29,9 +29,9 @@ OPCION_T449 = "Espejo de fuente oficial"
 CASO_T449 = '|"Espejo de fuente oficial") ;;'
 # T-448 (P10 1.0.4): la clave del espejo en la entrada (lo que se quita deja el `if [[ -z "$TERRITORIO_LLAMADA" ]]` de antes).
 ENTRADA_T448 = ('if [[ "$TIPO" == "Espejo de fuente oficial" ]]; then\n'
-                '  # Espejo (T-448): una clave de configuracion/espejos_fuentes_oficiales.json; la herramienta comprueba que esté declarada.\n'
+                '  # Espejo (T-448): una clave de motor/configuracion/espejos_fuentes_oficiales.json; la herramienta comprueba que esté declarada.\n'
                 '  [[ "$TERRITORIO" =~ ^[a-z0-9]+(-[a-z0-9]+)*$ ]] || {\n'
-                '    echo "::error::Espejo inválido: «$TERRITORIO» (una clave de configuracion/espejos_fuentes_oficiales.json, p. ej. ine-censo2011-1mun00)."; exit 2\n'
+                '    echo "::error::Espejo inválido: «$TERRITORIO» (una clave de motor/configuracion/espejos_fuentes_oficiales.json, p. ej. ine-censo2011-1mun00)."; exit 2\n'
                 '  }\n'
                 'el')  # texto del `run:` ya cargado (sin la sangría del YAML)
 

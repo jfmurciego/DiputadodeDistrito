@@ -17,7 +17,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import reagregar_votos_aut as rv  # noqa: E402
 
 PUBLICADO_PARTIDOS = "distrito,partido,votos,porcentaje\n0,PP,100,50\n0,PSOE,60,30\n0,SALF,40,20\n"
@@ -30,8 +30,8 @@ class Base(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.raiz = Path(self.tmp.name) / "raiz"
-        (self.raiz / "configuracion").mkdir(parents=True)
-        (self.raiz / "configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
+        (self.raiz / "motor/configuracion").mkdir(parents=True)
+        (self.raiz / "motor/configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
         (self.raiz / "datos/fuentes/observatorio_autonomicas").mkdir(parents=True)
         (self.raiz / "datos/fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"02-202602": 2024, "07-202603": 2024, "09-202404": 2024}}), encoding="utf-8")
         # copia FIJADA del Observatorio (D-198): bytes literales; el MANIFEST vigente lista su sha256 y R2 (simulado) los tiene
@@ -157,15 +157,15 @@ class Regenerar(Base):
         with self.assertRaises(rv.VotosError) as e:
             self.regenerar_primera_vez(csv_nuevo)
         sha = str(e.exception).split("informe_sha256=")[1].split(";")[0].split(",")[0].strip()
-        (self.raiz / "configuracion").mkdir(exist_ok=True)
-        (self.raiz / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": sha, "decision": "aceptado por el Planificador (prueba)"}]}), encoding="utf-8")
+        (self.raiz / "motor/configuracion").mkdir(parents=True, exist_ok=True)
+        (self.raiz / "motor" / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": sha, "decision": "aceptado por el Planificador (prueba)"}]}), encoding="utf-8")
         self.regenerar_primera_vez(csv_nuevo)
         self.assertEqual([r for r, _ in self.subidas], ["sekzioa/02-202602/22.json"])
         self.assertEqual((self.dest / "aut02_partidos.csv").read_text(), csv_nuevo)
 
     def test_decision_registrada_de_otro_informe_no_vale(self):
-        (self.raiz / "configuracion").mkdir(exist_ok=True)
-        (self.raiz / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": "0" * 64, "decision": "x"}]}), encoding="utf-8")
+        (self.raiz / "motor/configuracion").mkdir(parents=True, exist_ok=True)
+        (self.raiz / "motor" / rv.ACEPTADOS).write_text(json.dumps({"aceptados": [{"aut": "aut02", "eleccion": "202602", "informe_sha256": "0" * 64, "decision": "x"}]}), encoding="utf-8")
         with self.assertRaises(rv.VotosError):
             self.regenerar_primera_vez("distrito,partido,votos\n0,PP,100\n0,PSOE,60\n0,SALF,55\n")
         self.assertEqual(self.subidas, [])
@@ -295,7 +295,7 @@ class Regenerar(Base):
         d = self.raiz / rv.SALIDA / "aut12" / "202402"
         d.mkdir(parents=True)
         (d / "MANIFEST.json").write_text(json.dumps({"procedencia": "oficial"}), encoding="utf-8")
-        (self.raiz / "configuracion/calendario_autonomicas.csv").write_text(CAL + "aut12,12,2024-02,si,si\n", encoding="utf-8")
+        (self.raiz / "motor/configuracion/calendario_autonomicas.csv").write_text(CAL + "aut12,12,2024-02,si,si\n", encoding="utf-8")
         (self.raiz / "datos/fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"12-202402": 2024}}), encoding="utf-8")
 
         def correr(cmd):

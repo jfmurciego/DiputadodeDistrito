@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""T-368: resolutores de P70 Archivo (`herramientas/p70_resolver.py`) y listado de R2 (`herramientas/listar_r2.py`).
+"""T-368: resolutores de P70 Archivo (`motor/herramientas/p70_resolver.py`) y listado de R2 (`motor/herramientas/listar_r2.py`).
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 Los valores esperados son literales; los datos de entrada son sintéticos (sin estado vivo del repositorio salvo la lista de poda aprobada).
@@ -13,7 +13,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import listar_r2 as lr  # noqa: E402
 import p70_resolver as pr  # noqa: E402

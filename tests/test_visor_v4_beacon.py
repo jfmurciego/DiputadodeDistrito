@@ -4,7 +4,7 @@ PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO
 CAMBIOS: 1.0.0: sustituye la comprobación que #1210 (T-661) quitó de test_contador_worker (corría fuera del job `web`). Lo recoge el patrón
   `test_visor_v4*` del job `web` de P90 con DDD_EXIGE_PLAYWRIGHT=1 (sin node o playwright falla, no se omite).
 Esperados literales. (1) tests/test_visor_v4_beacon.js carga /mapa/ en Chromium y captura la petición al contador; (2) el Worker real
-(herramientas/contador_worker/worker.js, con una D1 simulada) cuenta esa ruta. Si el beacon cambia de ruta, (1) o (2) fallan.
+(motor/herramientas/contador_worker/worker.js, con una D1 simulada) cuenta esa ruta. Si el beacon cambia de ruta, (1) o (2) fallan.
 """
 import json
 import os
@@ -56,7 +56,7 @@ class BeaconMapaV4(unittest.TestCase):
         self.assertNotIn("cookie", b["cabeceras"])
         self.assertNotIn("authorization", b["cabeceras"])
         # (2) el Worker real cuenta esa ruta
-        w = _node(["--input-type=module", "-e", WORKER % (ROOT / "herramientas/contador_worker/worker.js").as_uri(), b["cuerpo"]])
+        w = _node(["--input-type=module", "-e", WORKER % (ROOT / "motor/herramientas/contador_worker/worker.js").as_uri(), b["cuerpo"]])
         self.assertEqual(w.returncode, 0, w.stderr[-2000:])
         res = json.loads(w.stdout.strip().splitlines()[-1])
         self.assertIn("/mapa/", res["rutas"])

@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la poda de R2 (T-145)
-VERSIÓN: 1.1.0 · FECHA: 2026-11-23 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-11-23 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo; 1.1.0, T-443: árbol nuevo protegido y paquetes P10 de arc-e/ con su copia por edición)
 FUNCIÓN: la poda verifica antes de borrar, no borra nada ante un desajuste, simula por defecto y se detiene al primer error.
 """
@@ -16,8 +17,9 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import podar_r2 as pr  # noqa: E402
+from herramientas.rutas_logicas import raiz_motor  # noqa: E402
 
 CAB = ["clave", "territorio", "run_id", "etapa", "tamano_bytes", "sha256", "motivo", "copia_que_conserva", "copia_clave", "copia_sha256"]
 K1, K2, TOP = "x/1/ddd-state-1-M01.zip", "x/1/ddd-state-1-M07.zip", "x/1/ddd-state-1-M08.zip"
@@ -110,8 +112,8 @@ class Principal(Base):
         from unittest import mock
         (self.td / "archivo/docs/ESTUDIOS/T145_PODA_R2").mkdir(parents=True)
         (self.td / pr.LISTA).write_bytes(self.lista.read_bytes())
-        (self.td / "orchestracion").mkdir()
-        (self.td / pr.ar.MANIFIESTO).write_bytes(self.man.read_bytes())
+        (self.td / "motor/orchestracion").mkdir(parents=True)
+        (raiz_motor(self.td) / pr.ar.MANIFIESTO).write_bytes(self.man.read_bytes())
         self.r2[TOP] = "otro"
         sha = hashlib.sha256(self.lista.read_bytes()).hexdigest()
         env = {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}
@@ -219,9 +221,9 @@ class ArbolNuevo(unittest.TestCase):
 
     def catalogo(self, ediciones):
         td = Path(tempfile.mkdtemp())
-        (td / "configuracion").mkdir()
+        (td / "motor/configuracion").mkdir(parents=True)
         import yaml
-        (td / pr.CATALOGO).write_text(yaml.safe_dump({"territories": [{"territory_id": "nac42", "editions": ediciones}]}), encoding="utf-8")
+        (raiz_motor(td) / pr.CATALOGO).write_text(yaml.safe_dump({"territories": [{"territory_id": "nac42", "editions": ediciones}]}), encoding="utf-8")
         return td
 
     def test_edicion_sin_sha_o_catalogo_vacio_falla_cerrado(self):
@@ -239,8 +241,8 @@ class ArbolNuevo(unittest.TestCase):
             w = csv.writer(fh)
             w.writerow(CAB)
             w.writerow([P10_B, "", "", "P10", 5, "zb", "m", "", "", ""])
-        (td / "orchestracion").mkdir()
-        (td / pr.ar.MANIFIESTO).write_text(json.dumps({"schema": "s", "artefactos": {}}))
+        (td / "motor/orchestracion").mkdir(parents=True)
+        (raiz_motor(td) / pr.ar.MANIFIESTO).write_text(json.dumps({"schema": "s", "artefactos": {}}))
         borradas = []
         with mock.patch.dict(os.environ, {"R2_BUCKET": "b", "R2_ACCOUNT_ID": "a"}), mock.patch.object(
                 pr, "clientes_r2", return_value=({P10_B: "zb"}.get, lambda t: True, borradas.append, lambda k: None)):
@@ -259,7 +261,7 @@ class ArbolNuevo(unittest.TestCase):
 
     def test_catalogo_real_cita_un_paquete_por_territorio_y_edicion(self):
         c = pr.paquetes_citados()
-        self.assertEqual(len(c), 120)  # 120 ediciones en configuracion/catalogo_preparacion.yaml (23-11); cambia si se añade una
+        self.assertEqual(len(c), 120)  # 120 ediciones en motor/configuracion/catalogo_preparacion.yaml (23-11); cambia si se añade una
         self.assertEqual(len({(x["territorio"], x["edicion"]) for x in c}), len(c))
         self.assertTrue(all(x["clave"] and x["clave"].endswith("/paquete.zip") for x in c))
         aut01 = next(x for x in c if x["territorio"] == "aut01")

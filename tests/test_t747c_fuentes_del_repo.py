@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 
-(1) Con las partes reales de `inputs/partes/`: la unión mide 75 489 355 bytes y sha256 `91d3ff9a…57f3` (valores del encargo y de la tabla 65034 del INE, literales de esta prueba).
+(1) Con las partes reales de `motor/inputs/partes/`: la unión mide 75 489 355 bytes y sha256 `91d3ff9a…57f3` (valores del encargo y de la tabla 65034 del INE, literales de esta prueba).
 (2) Con partes sintéticas y un R2 simulado: la pieza se sube desde el repositorio sin ir al INE; con una parte alterada o una unión distinta del índice, NO se sube; sin partes se
 vuelve al INE como antes. (3) Una pieza que falla (red, huella, D-198) no impide subir las demás y el código es el de su fallo. Sin red ni llaves.
 """
@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import subir_fuentes_r2 as S  # noqa: E402
 
 SHA_65034 = "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3"
@@ -46,17 +46,17 @@ class R2Falso:
 class PartesReales(unittest.TestCase):
     def test_la_union_de_las_partes_del_repositorio_es_la_del_indice_y_la_del_encargo(self):
         # foto: 2026-12-06 sha256 y bytes del ZIP 65034 del INE: contenido inmutable de una fuente (D-198), no un cierre del proyecto; los fija el encargo
-        ficha = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["65034.csv.zip"]
+        ficha = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["65034.csv.zip"]
         self.assertEqual((ficha["sha256"], ficha["bytes"]), (SHA_65034, BYTES_65034))
         p = S.Pieza("65034.csv.zip", ficha["clave"], ficha["sha256"], ficha["bytes"], ficha["origen_url"])
         with tempfile.TemporaryDirectory() as t:
-            if (ROOT / S.PARTES_DIR).is_dir():  # la imagen Docker de CI no lleva inputs/ (.dockerignore): allí `bajar_del_repo` no encuentra partes y devuelve None
+            if (ROOT / "motor" / S.PARTES_DIR).is_dir():  # la imagen Docker de CI no lleva motor/inputs/ (.dockerignore): allí `bajar_del_repo` no encuentra partes y devuelve None
                 self.assertEqual(S.bajar_del_repo(p, Path(t) / "x"), (SHA_65034, BYTES_65034))
             else:
                 self.assertIsNone(S.bajar_del_repo(p, Path(t) / "x"))
 
     def test_65034_es_pieza_opcional_del_grupo_padron(self):
-        idx = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))
+        idx = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))
         self.assertIn("65034.csv.zip", {p.nombre for p in S.seleccionar_piezas(idx)})
 
 

@@ -19,7 +19,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import adaptador_infoelectoral_asambleas_2023 as a  # noqa: E402
 import calendario_autonomicas as cal  # noqa: E402
 

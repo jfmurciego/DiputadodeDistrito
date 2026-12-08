@@ -19,7 +19,7 @@ def load_module(name: str, relative: str):
     return module
 
 
-COMARCAS = load_module("ddd_comarcas", "ddd_core/comarcas.py")
+COMARCAS = load_module("ddd_comarcas", "motor/ddd_core/comarcas.py")
 
 
 def sections():
@@ -87,12 +87,12 @@ class ComarcasLocalFirst(unittest.TestCase):
             "COMARCA_CODIGO": ["C01", "C02"],
             "COMARCA_NOMBRE": ["Norte", "Sur"],
         })
-        text = (ROOT / "modulos/03_construir_grafo.py").read_text(encoding="utf-8")
+        text = (ROOT / "motor/modulos/03_construir_grafo.py").read_text(encoding="utf-8")
         self.assertIn('optional_fields=[c for c in ("COMARCA_CODIGO","COMARCA_NOMBRE")', text)
         self.assertIn("nodes=build_nodes", text)
 
     def test_m06_declara_comarcas_en_catalogo_y_composicion(self):
-        text = (ROOT / "modulos/06_consolidar_distritos.py").read_text(encoding="utf-8")
+        text = (ROOT / "motor/modulos/06_consolidar_distritos.py").read_text(encoding="utf-8")
         self.assertIn('row["community_codes"]', text)
         self.assertIn('row["community_names"]', text)
         self.assertIn("community_code_field, community_name_field", text)

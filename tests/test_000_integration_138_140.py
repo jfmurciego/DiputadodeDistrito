@@ -11,7 +11,7 @@ from herramientas.resolver_ejecucion_completa import build_plan
 
 
 def _write_contract(root: Path) -> None:
-    path = root / "territorios/demo/config/demo_2025.yaml"
+    path = root / "motor/territorios/demo/config/demo_2025.yaml"
     path.parent.mkdir(parents=True)
     path.write_text(yaml.safe_dump({
         "meta": {"territory_id": "demo", "status": "generation_ready", "contract_level": "production_m01_m06"},
@@ -31,8 +31,8 @@ def _write_contract(root: Path) -> None:
 def _catalog(root: Path, *, digest: str, with_evidence: bool) -> Path:
     evidence = {}
     if with_evidence:
-        edir = root / "evidence"
-        edir.mkdir()
+        edir = root / "motor/evidence"  # T-754: las rutas de evidencia del catálogo son relativas a motor/
+        edir.mkdir(parents=True)
         (edir / "territorial.json").write_text(json.dumps({"run_id": 101, "artifact_name": "m06", "artifact_sha256": digest, "decision": "PASS"}), encoding="utf-8")
         (edir / "source.json").write_text(json.dumps({"run_id": 102, "artifact_name": "electoral-source", "artifact_sha256": digest}), encoding="utf-8")
         (edir / "electoral.json").write_text(json.dumps({"run_id": 103, "artifact_name": "m08", "artifact_sha256": digest}), encoding="utf-8")

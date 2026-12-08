@@ -22,7 +22,7 @@ CONTRACT = FIX / "territorios/aut12/config/elecciones/galicia_parlamento_2024.js
 
 
 def load_m07():
-    spec = importlib.util.spec_from_file_location("ddd_m07_galicia", ROOT / "modulos/07_agregar_resultados_electorales.py")
+    spec = importlib.util.spec_from_file_location("ddd_m07_galicia", ROOT / "motor/modulos/07_agregar_resultados_electorales.py")
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(module)
@@ -133,7 +133,7 @@ class GaliciaElectoralApplication(unittest.TestCase):
         )
 
     def test_electoral_schema_requires_sidecar_for_party_applicability(self):
-        schema_path = ROOT / "configuracion/esquemas/contrato_electoral.schema.json"
+        schema_path = ROOT / "motor/configuracion/esquemas/contrato_electoral.schema.json"
         schema = json.loads(schema_path.read_text(encoding="utf-8"))
         adapter = schema["properties"]["sources"]["items"][
             "properties"

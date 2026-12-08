@@ -11,7 +11,7 @@ from pathlib import Path
 import yaml
 
 FIX = Path(__file__).resolve().parent / "fixtures" / "t697" / "p80-verificacion-motor_1.2.0.yml"
-SHA = "8af5412bfdb0bb57d08f18dfba91d7657eb04dfe781872da92419b7c2dfe154f"
+SHA = "d9da49c91d8300da1a7749f1f7c64842da5f29331b46677515a9ba0e66d96260"
 JOBS = ("bateria", "competicion", "aceptacion")
 
 

@@ -3,8 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del archivo en origen (T-72)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-11-07 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_archivo_origen_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 FUNCIÓN: subida simulada a R2 con sha256 y anotación en el manifiesto (y fallo claro); composición del run validada
   contra su GeoJSON M06 (y rechazo si no cuadra); votos por partido del run M08; check rojo/verde de los M06 publicados
   sin copia en R2 ni composición, y el check real sobre el repositorio con la lista de excepciones de T-71.
@@ -20,7 +22,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import archivo_origen as ao  # noqa: E402
 import archivar_artefactos_r2 as ar  # noqa: E402
@@ -112,9 +114,9 @@ class Composicion(unittest.TestCase):
     def test_escribe_composicion_del_run(self):
         est = _estado(self.root / "est", trp.COMP, {0: (2, 500), 1: (2, 400)})
         e = ao.escribir_composicion(est, "congreso_huesca", "77", self.root)
-        ruta = self.root / "datos/composicion/runs/congreso_huesca_77.csv"
+        ruta = ao.raiz_motor(self.root) / "datos/composicion/runs/congreso_huesca_77.csv"
         self.assertEqual(ruta.read_text().splitlines()[:2], ["seccion,distrito,poblacion", "2200101001,0,300"])
-        man = json.loads((self.root / "datos/composicion/MANIFEST.json").read_text())
+        man = json.loads((ao.raiz_motor(self.root) / "datos/composicion/MANIFEST.json").read_text())
         self.assertEqual(man["runs"]["congreso_huesca/77"], e)
         self.assertEqual(e["secciones"], 4)
         self.assertEqual(e["sha256_csv"], ao.cm.sha256(ruta.read_bytes()))
@@ -129,9 +131,9 @@ class Composicion(unittest.TestCase):
         self._registro("77")
         est = _estado(self.root / "est", trp.COMP, {0: (2, 500), 1: (2, 400)})
         e = ao.escribir_composicion(est, "congreso_huesca", "77", self.root)
-        canon = self.root / "datos/composicion/congreso_huesca.csv"
-        self.assertEqual(canon.read_bytes(), (self.root / e["ruta"]).read_bytes())
-        t = json.loads((self.root / "datos/composicion/MANIFEST.json").read_text())["territorios"]["congreso_huesca"]
+        canon = ao.raiz_motor(self.root) / "datos/composicion/congreso_huesca.csv"
+        self.assertEqual(canon.read_bytes(), (ao.raiz_motor(self.root) / e["ruta"]).read_bytes())
+        t = json.loads((ao.raiz_motor(self.root) / "datos/composicion/MANIFEST.json").read_text())["territorios"]["congreso_huesca"]
         self.assertEqual(t, {"run_id": "77", "blob_sha": "b" * 40, "sha256_m06": "c" * 64, "secciones": 4, "sha256_csv": e["sha256_csv"]})
         self.assertFalse(ao.promover_canonica("congreso_huesca", "77", self.root))  # idempotente
 
@@ -139,23 +141,23 @@ class Composicion(unittest.TestCase):
         self._registro("99")
         est = _estado(self.root / "est", trp.COMP, {0: (2, 500), 1: (2, 400)})
         ao.escribir_composicion(est, "congreso_huesca", "77", self.root)
-        self.assertFalse((self.root / "datos/composicion/congreso_huesca.csv").exists())
+        self.assertFalse((ao.raiz_motor(self.root) / "datos/composicion/congreso_huesca.csv").exists())
 
     def test_csv_archivado_alterado_no_se_promueve(self):
         self._registro("77")
         est = _estado(self.root / "est", trp.COMP, {0: (2, 500), 1: (2, 400)})
         e = ao.escribir_composicion(est, "congreso_huesca", "77", self.root)
-        (self.root / "datos/composicion/congreso_huesca.csv").unlink()
-        (self.root / e["ruta"]).write_text("seccion,distrito,poblacion\n2200101001,0,1\n")
+        (ao.raiz_motor(self.root) / "datos/composicion/congreso_huesca.csv").unlink()
+        (ao.raiz_motor(self.root) / e["ruta"]).write_text("seccion,distrito,poblacion\n2200101001,0,1\n")
         with self.assertRaises(ValueError):
             ao.promover_canonica("congreso_huesca", "77", self.root)
-        self.assertFalse((self.root / "datos/composicion/congreso_huesca.csv").exists())
+        self.assertFalse((ao.raiz_motor(self.root) / "datos/composicion/congreso_huesca.csv").exists())
 
     def test_no_cuadra_no_escribe(self):
         est = _estado(self.root / "est", trp.COMP, {0: (2, 500), 1: (3, 400)})
         with self.assertRaises(ValueError):
             ao.escribir_composicion(est, "congreso_huesca", "77", self.root)
-        self.assertFalse((self.root / "datos/composicion").exists())
+        self.assertFalse((ao.raiz_motor(self.root) / "datos/composicion").exists())
 
 
 class Partidos(trp.Base):
@@ -184,24 +186,24 @@ class Comprobar(unittest.TestCase):
     def setUp(self):
         self.root = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.root)
-        (self.root / "orchestracion").mkdir()
+        (self.root / "motor/orchestracion").mkdir(parents=True)
         prods = [{"kind": "canonical_m06", "territory_id": t, "run_id": r, "blob_sha": "b", "sha256": "s"}
                  for t, r in (("a", "10"), ("b", "20"), ("c", "30"), ("c", "5"), ("d", "40"))]
-        (self.root / "orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}))
-        (self.root / "orchestracion/archivo_r2.json").write_text(json.dumps({"artefactos": {
+        (self.root / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}))
+        (self.root / "motor/orchestracion/archivo_r2.json").write_text(json.dumps({"artefactos": {
             "a/10/ddd-state-10-M06.zip": {"artefacto": "ddd-state-10-M06", "territorio": "a", "run_id": "10"},
             "c/5/ddd-state-5-M06.zip": {"artefacto": "ddd-state-5-M06", "territorio": "c", "run_id": "5"},
             "d/41/ddd-state-41-M08.zip": {"artefacto": "ddd-state-41-M08", "territorio": "d", "run_id": "41",
                                           "incluye_m06_run": "40"}}}))
-        (self.root / "datos/composicion/runs").mkdir(parents=True)
-        (self.root / "datos/composicion/runs/b_20.csv").write_text("x")
-        (self.root / "datos/composicion/MANIFEST.json").write_text(json.dumps({"territorios": {}, "runs": {
+        (ao.raiz_motor(self.root) / "datos/composicion/runs").mkdir(parents=True)
+        (ao.raiz_motor(self.root) / "datos/composicion/runs/b_20.csv").write_text("x")
+        (ao.raiz_motor(self.root) / "datos/composicion/MANIFEST.json").write_text(json.dumps({"territorios": {}, "runs": {
             "b/20": {"territorio": "b", "run_id": "20", "ruta": "datos/composicion/runs/b_20.csv"}}}))
 
     def test_rojo_si_falta_y_verde_con_excepcion(self):
         self.assertEqual(ao.comprobar(self.root)["faltan"], ["c"])  # c publica el run 30; R2 solo tiene el 5
-        (self.root / "configuracion").mkdir()
-        (self.root / ao.EXCEPCIONES).write_text(json.dumps({"territorios": ["c", "a"]}))
+        (self.root / "motor/configuracion").mkdir(parents=True)
+        (ao.raiz_motor(self.root) / ao.EXCEPCIONES).write_text(json.dumps({"territorios": ["c", "a"]}))
         r = ao.comprobar(self.root)
         self.assertEqual(r, {"faltan": [], "sobran_excepciones": ["a"]})
 

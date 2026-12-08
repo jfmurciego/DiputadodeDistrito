@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""T-257 (D-88) · paquete independiente Deslinde (paquetes/deslinde): fuente única, aislamiento y equivalencia.
-VERSIÓN: 1.0.0
+"""T-257 (D-88) · paquete independiente Deslinde (motor/paquetes/deslinde): fuente única, aislamiento y equivalencia.
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
-(a) ddd_motor2.<módulo movido> ES deslinde.<módulo> (mismo objeto) y no queda copia en ddd_motor2/;
+(a) ddd_motor2.<módulo movido> ES deslinde.<módulo> (mismo objeto) y no queda copia en motor/ddd_motor2/;
 (b) el paquete no importa ddd_core, ddd_motor2 ni herramientas (salvo la lectura de contrato del repo, en diferido) y
     se carga sin el repo en sys.path;
-(c) deslinde/exenciones.py es copia literal de ddd_core/population_cap_exemptions.py (desde «from __future__»);
+(c) deslinde/exenciones.py es copia literal de motor/ddd_core/population_cap_exemptions.py (desde «from __future__»);
 (d) equivalencia en 3 territorios (Soria, Álava, La Rioja como aut19 de prueba): el paquete solo, sin repo (código
     oficial dado y tablas de naturalidad desde ficheros), da los mismos candidatos, planes, composiciones y ganador
     que ddd_motor2 con la tabla maestra del repo. Las huellas fijas de la competición siguen en
@@ -25,15 +26,15 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "paquetes" / "deslinde" / "src"
+SRC = ROOT / "motor/paquetes" / "deslinde" / "src"
 PAQ = SRC / "deslinde"
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 import ddd_motor2  # noqa: E402  (registra en Deslinde la tabla maestra y las tablas del repo)
 
-TABLAS = (ROOT / "configuracion/partidos_judiciales.csv", ROOT / "docs/ESTUDIOS/T64_comarcas_partidos/comarcas_agrarias.csv",
-          ROOT / "datos/movilidad/areas_movilidad_2019.csv")
+TABLAS = (ROOT / "motor/configuracion/partidos_judiciales.csv", ROOT / "motor/docs/ESTUDIOS/T64_comarcas_partidos/comarcas_agrarias.csv",
+          ROOT / "motor/datos/movilidad/areas_movilidad_2019.csv")
 
 # Fixture compartido (lo ejecutan el test y el subproceso sin repo): solo importa deslinde y stdlib.
 FIXTURE = r'''
@@ -107,7 +108,7 @@ class FuenteUnica(unittest.TestCase):
         for n in ddd_motor2.MOVIDOS:
             with self.subTest(n=n):
                 self.assertIs(importlib.import_module(f"ddd_motor2.{n}"), importlib.import_module(f"deslinde.{n}"))
-                self.assertFalse((ROOT / "ddd_motor2" / (n.replace(".", "/") + ".py")).exists(), f"copia de {n}")
+                self.assertFalse((ROOT / "motor/ddd_motor2" / (n.replace(".", "/") + ".py")).exists(), f"copia de {n}")
         from ddd_motor2.reglas import ErrorContrato
         from deslinde.reglas.modelo import ErrorContrato as E2
         self.assertIs(ErrorContrato, E2)
@@ -166,7 +167,7 @@ class CopiaVigiladaExenciones(unittest.TestCase):
         def cuerpo(p):
             t = p.read_text(encoding="utf-8")
             return t[t.index("from __future__ import annotations"):]
-        self.assertEqual(cuerpo(PAQ / "exenciones.py"), cuerpo(ROOT / "ddd_core" / "population_cap_exemptions.py"),
+        self.assertEqual(cuerpo(PAQ / "exenciones.py"), cuerpo(ROOT / "motor/ddd_core" / "population_cap_exemptions.py"),
                          "la regla común de exención de techo cambió en ddd_core: copia el cambio a deslinde/exenciones.py")
 
 

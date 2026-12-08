@@ -1,9 +1,11 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.4
+# VERSIÓN: 1.0.5
+# CAMBIOS: 1.0.5 (T-754, D-295): trae motor/herramientas/espejo_unico.py y fija su sha256 nuevo (por el de espejo_ine_ogc.py y la mudanza del motor a motor/). D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR: legacy/espejo_unico_mac_t711_v1.0.4_20261207.sh
 # FECHA: 2026-12-07
 # ESTADO: candidato
-# ANTERIOR: legacy/espejo_unico_mac_t711_v1.0.3_20261207.sh
+# ANTERIOR (1.0.4): legacy/espejo_unico_mac_t711_v1.0.3_20261207.sh
 # CAMBIOS: 1.0.4 (T-750b): solo el sha256 de herramientas/espejo_unico.py (1.0.4, por el de espejo_ine_ogc.py: su ruta al catálogo pasa a datos/fuentes/). 1.0.3 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.3, por el de subir_fuentes_r2.py 1.3.1). 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo (T-711). Un único guion para el Mac del propietario (zsh o sh) que sustituye a docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh y a docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh:
 #   baja SOLO lo que falte, de cualquier edición o fuente que declaren orchestracion/espejo_ine_ogc_secciones.json y orchestracion/fuentes_r2.json (sin listas escritas a mano). Todo el trabajo lo hace
 #   herramientas/espejo_unico.py (que reutiliza espejo_ine_ogc.py y subir_fuentes_r2.py); este guion solo lo trae de main, comprueba su sha256 (el de abajo) y lo ejecuta.
@@ -23,7 +25,7 @@ export PATH
 LC_ALL=C
 export LC_ALL
 REPO="jfmurciego/DiputadodeDistrito"
-UNICO_SHA256="b7d5077d7d9bb330bf7d24af99b4e86a904e7957678760c3eb9b03bf76fde245"
+UNICO_SHA256="6151f94d1e17c054f6ccbbb15d33d005f7be03cc5110f8f0754735217867a1d6"
 TRABAJO="${DDD_TRABAJO:-$HOME/ddd-espejo}"
 
 fallo() { echo "ERROR: $1" >&2; exit 1; }
@@ -37,8 +39,8 @@ PY="$(command -v python3)"
 gh auth status > /dev/null 2>&1 || fallo "gh no tiene sesión: ejecuta 'gh auth login'"
 mkdir -p "$TRABAJO/codigo/herramientas" || fallo "no puedo crear $TRABAJO"
 
-gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/herramientas/espejo_unico.py?ref=main" > "$TRABAJO/codigo/herramientas/espejo_unico.py" || fallo "no pude traer herramientas/espejo_unico.py de main"
+gh api -H "Accept: application/vnd.github.raw" "repos/$REPO/contents/motor/herramientas/espejo_unico.py?ref=main" > "$TRABAJO/codigo/herramientas/espejo_unico.py" || fallo "no pude traer motor/herramientas/espejo_unico.py de main"
 [ "$(shasum -a 256 "$TRABAJO/codigo/herramientas/espejo_unico.py" | cut -d' ' -f1)" = "$UNICO_SHA256" ] \
-  || fallo "UNICO_CAMBIADO: herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo"
+  || fallo "UNICO_CAMBIADO: motor/herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo"
 
 exec "$PY" -I "$TRABAJO/codigo/herramientas/espejo_unico.py" --fuera-del-repositorio --trabajo "$TRABAJO" "$@"

@@ -1,4 +1,4 @@
-"""T-670: subir a R2 las fuentes del índice que faltan (herramientas/subir_fuentes_r2.py 1.0.0 y P70 1.3.0).
+"""T-670: subir a R2 las fuentes del índice que faltan (motor/herramientas/subir_fuentes_r2.py 1.0.0 y P70 1.3.0).
 
 Un índice y un R2 simulados (sin red ni credenciales). Los valores esperados son literales (las huellas de la prueba), no
 recalculados con el código bajo prueba, salvo la huella de unos bytes de prueba, que sale de hashlib.
@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import subir_fuentes_r2 as S  # noqa: E402
 
 CONT_A = b"PK\x03\x04 censo por seccion de prueba"
@@ -223,7 +223,7 @@ class CliAws(unittest.TestCase):
     def test_sin_claves_de_entorno_sale_con_2(self):
         previo = {k: os.environ.pop(k, None) for k in ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUCKET")}
         try:
-            rc = S.main(["--indice", str(ROOT / "orchestracion/fuentes_r2.json")])
+            rc = S.main(["--indice", str(ROOT / "motor/orchestracion/fuentes_r2.json")])
         finally:
             os.environ.update({k: v for k, v in previo.items() if v is not None})
         self.assertEqual(rc, S.SALIDA_CONFIG)
@@ -233,7 +233,7 @@ class IndiceReal(unittest.TestCase):
     """El índice versionado trae las piezas esperadas: las dos que faltan, con los bytes del encargo."""
 
     def test_las_dos_piezas_que_faltan_tienen_clave_y_bytes_del_encargo(self):
-        piezas = {p.nombre: p for p in S.seleccionar_piezas(json.loads((ROOT / S.INDICE).read_text(encoding="utf-8")))}
+        piezas = {p.nombre: p for p in S.seleccionar_piezas(json.loads((ROOT / "motor" / S.INDICE).read_text(encoding="utf-8")))}
         self.assertEqual(len(piezas), 5)  # T-599: más el padrón municipal 29005; T-747c: y 65034.csv.zip (opcionales del grupo)
         c = piezas["29005.csv"]
         self.assertEqual((c.bytes, c.clave, c.sha256), (28262006, "arc-e/fuentes/ine/29005_82ec11d6a428.csv", "82ec11d6a428cd6605e57f4e3580e5b2940edce6a2317d11fd1f78538382dd3a"))
@@ -278,10 +278,10 @@ class WorkflowP70(unittest.TestCase):
         paso = next(s for s in self.wf["jobs"]["subir_fuentes_r2"]["steps"] if "subir_fuentes_r2.py" in s.get("run", ""))
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
-            (d / "herramientas").mkdir()
-            (d / "orchestracion").mkdir()
+            (d / "motor/herramientas").mkdir(parents=True)
+            (d / "motor/orchestracion").mkdir(parents=True)
             for rc in (0, 1, 3):
-                (d / "herramientas/subir_fuentes_r2.py").write_text(f"import sys\nsys.exit({rc})\n", encoding="utf-8")
+                (d / "motor/herramientas/subir_fuentes_r2.py").write_text(f"import sys\nsys.exit({rc})\n", encoding="utf-8")
                 p = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=d, env=dict(os.environ, RUNNER_TEMP=str(d)), capture_output=True, text=True)
                 self.assertEqual(p.returncode, rc)
 

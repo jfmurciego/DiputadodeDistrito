@@ -6,7 +6,7 @@ import unittest
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
-SPEC=importlib.util.spec_from_file_location("m03",ROOT/"modulos"/"03_construir_grafo.py")
+SPEC=importlib.util.spec_from_file_location("m03",ROOT/"motor/modulos"/"03_construir_grafo.py")
 M03=importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M03)
 

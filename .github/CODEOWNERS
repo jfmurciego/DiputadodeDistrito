@@ -5,6 +5,10 @@
 /modulos/                                  @jfmurciego
 /configuracion/controles_obligatorios.yaml @jfmurciego
 /territorios/*/config/                     @jfmurciego
+/motor/ddd_core/                           @jfmurciego
+/motor/modulos/                            @jfmurciego
+/motor/configuracion/controles_obligatorios.yaml @jfmurciego
+/motor/territorios/*/config/               @jfmurciego
 /.github/workflows/                        @jfmurciego
 /tests/test_controles_obligatorios.py      @jfmurciego
 /CITATION.cff                              @jfmurciego

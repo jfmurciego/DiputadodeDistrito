@@ -18,7 +18,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import espejo_registro_productos as esp  # noqa: E402
 
 # `printf 'uno\n' | git hash-object --stdin` y equivalentes (salida del git de la sesión, no calculada con el código bajo prueba).
@@ -32,7 +32,7 @@ def _git(repo, *a, **k):
 
 def _productos_del_registro():
     """Los productos tal como están en el fichero del registro (lectura directa, sin pasar por el espejo)."""
-    return json.loads((ROOT / "orchestracion" / "publicaciones_visor.json").read_text(encoding="utf-8"))["products"]
+    return json.loads((ROOT / "motor/orchestracion" / "publicaciones_visor.json").read_text(encoding="utf-8"))["products"]
 
 
 class RegistroReal(unittest.TestCase):

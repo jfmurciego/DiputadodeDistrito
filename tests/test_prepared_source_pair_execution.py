@@ -35,9 +35,11 @@ def build_source_fixture(
     include_pair: bool,
     include_electoral: bool,
 ) -> tuple[Path, dict | None, dict]:
-    (root / "configuracion").mkdir(parents=True, exist_ok=True)
-    (root / "evidence").mkdir(parents=True, exist_ok=True)
-    temporal = root / "evidence/temporal.json"
+    # T-754: el catálogo vive en motor/configuracion y sus rutas son relativas a motor/: todo el árbol, bajo motor/.
+    motor = root / "motor"
+    (motor / "configuracion").mkdir(parents=True, exist_ok=True)
+    (motor / "evidence").mkdir(parents=True, exist_ok=True)
+    temporal = motor / "evidence/temporal.json"
     temporal.write_text('{"provider":"demo"}\n', encoding="utf-8")
     temporal_sha = hashlib.sha256(temporal.read_bytes()).hexdigest()
 
@@ -74,7 +76,7 @@ def build_source_fixture(
         "compatibility_identity_sha256": compatibility_identity,
     }
     territorial_rel = "evidence/territorial.json"
-    (root / territorial_rel).write_text(
+    (motor / territorial_rel).write_text(
         json.dumps(territorial_receipt, indent=2) + "\n", encoding="utf-8"
     )
 
@@ -100,7 +102,7 @@ def build_source_fixture(
             "election_id": "demo_2026",
             "election_date": "2026-05-17",
         }
-        (root / electoral_rel).write_text(
+        (motor / electoral_rel).write_text(
             json.dumps(electoral_receipt, indent=2) + "\n", encoding="utf-8"
         )
 
@@ -188,7 +190,7 @@ def build_source_fixture(
             "pair_sha256": canonical_sha256(canonical),
         }
         pair_rel = "evidence/pair.json"
-        (root / pair_rel).write_text(
+        (motor / pair_rel).write_text(
             json.dumps(pair, indent=2) + "\n", encoding="utf-8"
         )
 
@@ -240,10 +242,10 @@ def build_source_fixture(
             }},
         }],
     }
-    (root / "configuracion/catalogo_preparacion.yaml").write_text(
+    (motor / "configuracion/catalogo_preparacion.yaml").write_text(
         yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8"
     )
-    return root / territorial_rel, pair, territorial_receipt
+    return motor / territorial_rel, pair, territorial_receipt
 
 
 class EffectiveModeSourceTests(unittest.TestCase):
@@ -328,7 +330,7 @@ class EffectiveModeSourceTests(unittest.TestCase):
                 root, include_pair=True, include_electoral=True
             )
             resolved = resolve_pair(root_dir=root, territory="Demo", edition="2025")
-            pair_path = root / resolved["receipt_path"]
+            pair_path = root / "motor" / resolved["receipt_path"]
             territorial_package = root / "territorial"
             electoral_package = root / "electoral"
             territorial_package.mkdir()
@@ -337,7 +339,7 @@ class EffectiveModeSourceTests(unittest.TestCase):
                 json.dumps({"sha256": receipt["package_sha256"]}) + "\n",
                 encoding="utf-8",
             )
-            params = root / "demo.yaml"
+            params = root / "motor" / "demo.yaml"
             params.write_text("{}\n", encoding="utf-8")
             with mock.patch(
                 "herramientas.consumir_par_fuentes_legislatura.validate_prepared_package",
@@ -376,7 +378,7 @@ class GeometricReuseTests(unittest.TestCase):
     def test_adopted_m06_does_not_inherit_historical_source_lineage(self):
         # Aragón adoptó el M06 40656036271; el linaje de 36321736287 no puede acreditarlo.
         old_receipt = json.loads((ROOT / (
-            "territorios/aut02/evidencia/fuentes_territoriales/2025/"
+            "motor/territorios/aut02/evidencia/fuentes_territoriales/2025/"
             "4ec21d6470c2dd934d4785e1a6e906d49a230a82dc7078218f224c91159afce0/"
             "35728613828/receipt.json")).read_text(encoding="utf-8"))
         reuse = resolve_geometric_reuse(

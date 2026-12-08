@@ -20,7 +20,7 @@ from herramientas.resolver_ejecucion_completa import generation_enablement
 
 from herramientas.catalogo_territorios import load_pilot_territories  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
-MATRIX = ROOT / "configuracion/preparacion_legislatura_vigente.yaml"
+MATRIX = ROOT / "motor/configuracion/preparacion_legislatura_vigente.yaml"
 
 
 def source_baseline(population_year: int = 2023, section_year: int = 2023) -> dict:
@@ -130,9 +130,9 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
     def test_current_matrix_has_19_codauto_ordered_temporal_combinations(self):
         # T-594: la matriz viva lleva las 52 provincias del Congreso con 2025/2025 (D-236); la de 2023, congelada en
         # tests/fixtures/t568_2023, se comprueba con los mismos literales de antes.
-        frozen = MATRIX.parents[1] / "tests/fixtures/t568_2023/preparacion_legislatura_vigente.yaml"
+        frozen = ROOT / "tests/fixtures/t568_2023/preparacion_legislatura_vigente.yaml"
         for path, nac_pair, n_2025 in ((frozen, (2023, 2023), 4), (MATRIX, (2025, 2025), 56)):
-            with self.subTest(matrix=str(path.relative_to(MATRIX.parents[1]))):
+            with self.subTest(matrix=str(path.relative_to(ROOT))):
                 self._check_matrix(path, nac_pair, n_2025)
 
     def _check_matrix(self, path, nac_pair, n_2025):
@@ -166,7 +166,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
             ("aut18", 2023, 2023),
             ("aut19", 2023, 2023),
         ] + [(row["territory_id"], *(nac_pair if str(row["territory_id"]).startswith("nac") else (2023, 2023)))
-             for row in load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")]
+             for row in load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")]
         self.assertEqual(observed, expected)
         self.assertEqual(sum(pair[1:] == (2025, 2025) for pair in observed), n_2025)
 
@@ -616,8 +616,8 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
     def test_failed_enablement_does_not_flip_catalog_or_master(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            catalog = root / "configuracion/catalogo_preparacion.yaml"
+            (root / "motor/configuracion").mkdir(parents=True)
+            catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog.write_text(
                 "schema: ddd-preparation-catalog/1.1\n"
                 "territories:\n"
@@ -629,12 +629,12 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
                 "        evidence: {}\n",
                 encoding="utf-8",
             )
-            master = root / "configuracion/catalogo_territorios_espana_2025.yaml"
+            master = root / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
             master.write_text(
                 "territories:\n  - {territory_id: demo, name: Demo, status: source_prepared_pending_pre_m04}\n",
                 encoding="utf-8",
             )
-            contract_path = root / "contract.yaml"
+            contract_path = root / "motor/contract.yaml"  # contract_path="contract.yaml" es relativo a motor/
             contract_path.write_text(
                 yaml.safe_dump(contract(), sort_keys=False),
                 encoding="utf-8",
@@ -674,8 +674,8 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
     def test_missing_master_blocks_before_contract_enablement(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            catalog = root / "configuracion/catalogo_preparacion.yaml"
+            (root / "motor/configuracion").mkdir(parents=True)
+            catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog.write_text(
                 "schema: ddd-preparation-catalog/1.1\n"
                 "territories:\n"
@@ -687,7 +687,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
                 "        evidence: {}\n",
                 encoding="utf-8",
             )
-            contract_path = root / "contract.yaml"
+            contract_path = root / "motor/contract.yaml"  # contract_path="contract.yaml" es relativo a motor/
             contract_path.write_text(
                 yaml.safe_dump(contract(), sort_keys=False),
                 encoding="utf-8",
@@ -721,7 +721,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
         preparation = (ROOT / "tests/fixtures/p10_vistas/_p11-territoriales.yml").read_text(encoding="utf-8")
         reusable = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
         production = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
-        resolver = (ROOT / "herramientas/resolver_ejecucion_completa.py").read_text(encoding="utf-8")
+        resolver = (ROOT / "motor/herramientas/resolver_ejecucion_completa.py").read_text(encoding="utf-8")
 
         self.assertIn("promotion_sha", preparation)
         self.assertIn("prepared_source_ref", preparation)

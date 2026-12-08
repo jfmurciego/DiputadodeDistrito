@@ -54,9 +54,9 @@ class EscritoresDeMain(unittest.TestCase):
     def test_rutas_de_cada_escritor_y_sin_base_corren_todos(self):
         paso = next(s for s in cargar()["jobs"]["cambios"]["steps"] if s.get("id") == "f")["run"]
         esperado = {
-            "catalogo": ["orchestracion/publicaciones_visor", "orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)",
-                         "datos/abiertos/INDEX", "datos/(composicion|resultados)/MANIFEST"],
-            "resultados": ["orchestracion/publicaciones_visor", "datos/composicion/MANIFEST"],
+            "catalogo": ["motor/orchestracion/publicaciones_visor", "motor/orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)",
+                         "datos/abiertos/INDEX", "(motor/datos/composicion|datos/resultados)/MANIFEST"],
+            "resultados": ["motor/orchestracion/publicaciones_visor", "motor/datos/composicion/MANIFEST"],
             "numeracion": ["documentacion/registro/"],
         }
         for nombre, trozos in esperado.items():

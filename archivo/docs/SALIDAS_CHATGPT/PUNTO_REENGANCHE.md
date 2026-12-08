@@ -9,7 +9,7 @@ Anterior: versión 1.35.0 en historial Git
 
 - Lista canónica de cierre: `archivo/docs/CIERRE_INGENIERIA_PRODUCCION.md`.
 - Continuidad de auditoría: `archivo/docs/CONTINUIDAD_AUDITORIA_PLATAFORMA.md`.
-- Estado de máquina: `orchestracion/estado_operativo_g10.json`.
+- Estado de máquina: `motor/orchestracion/estado_operativo_g10.json`.
 - Estado legible: `archivo/docs/SALIDAS_CHATGPT/ESTADO_OPERATIVO_G10.md`.
 - Interfaz humana principal: `.github/workflows/ejecucion-generacion-distritos.yml`.
 
@@ -41,4 +41,4 @@ Mientras R040 siga bloqueado, sólo avanzar en deuda no territorial: documentaci
 
 ## Regla de falsabilidad de R040
 
-Cuando se autorice, el territorio nuevo debe entrar sin cambios en `.github/workflows/`, `modulos/` ni `ddd_core`. Un fallo se registra como hallazgo; no se introduce un parche territorial específico para convertirlo en PASS.
+Cuando se autorice, el territorio nuevo debe entrar sin cambios en `.github/workflows/`, `motor/modulos/` ni `ddd_core`. Un fallo se registra como hallazgo; no se introduce un parche territorial específico para convertirlo en PASS.

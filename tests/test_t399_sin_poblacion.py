@@ -2,7 +2,8 @@
 """T-399 (D-126/D-128): secciones del seccionado sin población en la tabla → rellenadas con el Atlas del año más cercano y ajuste municipal.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0 · FECHA: 2026-11-23 · ESTADO: candidato
+VERSIÓN: 1.3.1 · FECHA: 2026-11-23 · ESTADO: candidato
+CAMBIOS: 1.3.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/tests/test_t399_sin_poblacion_v1.2.0_20261123.py
 CAMBIOS: 1.3.0: T-448 (D-200): Barcelona (08) LISTA: 0804703001 recibe los 270 hab. del Censo de 0804702003 (contenida al 100 %); Las Palmas (35):
   3501603042 recibe los 730 de 3501602060 en lugar del relleno (1.681); D-201 (b): sin ajuste al total municipal, declarado (67 y 951). 1.2.0: T-448 (D-197): Ceuta (51, un diputado) exenta del 1 % y LISTA; clase ExencionRelleno con controles negativos. 1.1.0: T-400 (D-185): total municipal del Censo 2011: residuo para la única sección sin dato de un municipio (36059: 0) y 36 pasa a LISTA. 1.0.0: fichero nuevo.
@@ -20,7 +21,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import contrato_historico_epoca as che  # noqa: E402
 from test_t365_historico_epoca import BASE, _contrato_sintetico, _sha  # noqa: E402
@@ -104,9 +105,9 @@ class MaterializarConRelleno(unittest.TestCase):
     def _arbol(self, d: Path, declarar: bool, estado: str = "LISTA"):
         import yaml
         root, fuentes = d / "root", d / "fuentes"
-        (root / "territorios/nac22/config").mkdir(parents=True)
+        (root / "motor/territorios/nac22/config").mkdir(parents=True)
         fuentes.mkdir()
-        base = root / "territorios/nac22/config/nac22_2025.yaml"
+        base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
         base.write_text(yaml.safe_dump(BASE), encoding="utf-8")
         (fuentes / "seccionado_2020.zip").write_bytes(b"zip")
         (fuentes / "tabla.csv").write_text("elección,sección,población,origen,año_fuente_relleno\n"
@@ -133,7 +134,7 @@ class MaterializarConRelleno(unittest.TestCase):
                 out = che.materializar("2019-11", "nac22", fuentes, root, cpath)
             import yaml
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
-            pob = root / cfg["io"]["input"]["population_cip"]["paths"][0]
+            pob = root / "motor" / cfg["io"]["input"]["population_cip"]["paths"][0]
             self.assertEqual(pob.read_text(encoding="utf-8").splitlines()[1:],
                              ["2020,2200101001,100,dato", "2020,2200101002,200,dato", "2020,2200101003,90,rellenada_año_cercano"])
 
@@ -150,7 +151,7 @@ class MaterializarConRelleno(unittest.TestCase):
                 out = che.materializar("2019-11", "nac22", fuentes, root, cpath)
             import yaml
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
-            filas = (root / cfg["io"]["input"]["population_cip"]["paths"][0]).read_text(encoding="utf-8").splitlines()[1:]
+            filas = (root / "motor" / cfg["io"]["input"]["population_cip"]["paths"][0]).read_text(encoding="utf-8").splitlines()[1:]
             self.assertEqual(filas, ["2020,2200101001,100,dato", "2020,2200101002,120,repartida_madre", "2020,2200101003,80,repartida_hija"])
             self.assertEqual(120 + 80, 200)  # el total de la madre (200) se conserva
             # control negativo: si la tabla ya no trae esa población en la madre, falla cerrado
@@ -354,7 +355,7 @@ class SemaforoNoLeeContratosHistoricos(unittest.TestCase):
     """`campana_estado` aún no lee el estado de los contratos históricos (T-378 lo hará): cuando lo haga, `APARTADA_VOTOS` debe ser rojo (no LISTA → no declarable, D-154)."""
 
     def test_campana_estado_no_lee_estados_de_contratos_historicos(self):
-        src = (ROOT / "herramientas/campana_estado.py").read_text(encoding="utf-8")
+        src = (ROOT / "motor/herramientas/campana_estado.py").read_text(encoding="utf-8")
         for palabra in ("historico_epoca", "APARTADA_VOTOS", "BLOQUEADA_RELLENO"):
             self.assertNotIn(palabra, src, "campana_estado ya lee contratos históricos: añade APARTADA_VOTOS como causa roja")
 
@@ -383,7 +384,7 @@ class ContratoDe2011(unittest.TestCase):
         self.assertEqual(c["provincias"]["36"]["poblacion"]["secciones_sin_dato"], [])  # D-185: residuo del total municipal (6.073 − 6.075 < 0 → 0)
         r36 = {x["seccion"]: x for x in c["provincias"]["36"]["poblacion"]["sin_poblacion_resuelto"]["rellenadas"]}["3605901003"]
         self.assertEqual((r36["poblacion"], r36["ajuste"]), (0, "residuo_municipal_censo"))
-        decl = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
+        decl = json.loads((ROOT / "motor/configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))
         self.assertEqual(c["poblacion"]["total_municipal_oficial"]["sha256"], decl["fuente"]["sha256"])
         self.assertEqual(sum(len(p["poblacion"].get("sin_poblacion_resuelto", {}).get("rellenadas", [])) for p in c["provincias"].values()), 42)  # 41 con Atlas + 3605901003 con el residuo municipal (D-200: 3501603042 ya no se rellena)
 

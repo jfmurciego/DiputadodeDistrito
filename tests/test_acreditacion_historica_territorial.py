@@ -21,9 +21,10 @@ from herramientas.acreditar_producto_territorial_historico import (
 )
 from herramientas.resolver_activos_durables import DurableAssetBlock, validate_durable_assets
 from herramientas.resolver_ejecucion_completa import build_plan
+from herramientas.rutas_logicas import raiz_motor
 
 ROOT = Path(__file__).resolve().parents[1]
-CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
+CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
 EXPECTED = {
     "aut02": {
         "run_id": 36321736287,
@@ -81,9 +82,14 @@ def _planner_root(case_dir: Path, entry: dict, td: Path) -> Path:
     root = td / "raiz"
     root.mkdir()
     for item in ROOT.iterdir():
-        if item.name not in {".git", "configuracion", "territorios", "orchestracion"}:
+        if item.name not in {".git", "motor"}:
             (root / item.name).symlink_to(item)
-    shutil.copytree(case_dir / "raiz", root, dirs_exist_ok=True)
+    motor = root / "motor"
+    motor.mkdir()
+    for item in (ROOT / "motor").iterdir():
+        if item.name not in {"configuracion", "territorios", "orchestracion"}:
+            (motor / item.name).symlink_to(item)
+    shutil.copytree(case_dir / "raiz", motor, dirs_exist_ok=True)
     return root
 
 
@@ -104,7 +110,7 @@ def _receipt_rel(territory_id: str) -> str:
 def _receipt(territory_id: str, root: Path = ROOT) -> dict:
     if territory_id in FIXTURE_CASES and root == ROOT:
         return json.loads(FIXTURE_CASES[territory_id][1].read_text(encoding="utf-8"))
-    return json.loads((root / _receipt_rel(territory_id)).read_text(encoding="utf-8"))
+    return json.loads((raiz_motor(root) / _receipt_rel(territory_id)).read_text(encoding="utf-8"))
 
 
 def _accreditation_rel(territory_id: str, run_id: int) -> str:
@@ -304,7 +310,7 @@ class HistoricalTerritorialAccreditationTests(unittest.TestCase):
                 )
                 self.assertFalse(plan["run_generate"])
                 receipt = json.loads(
-                    (root / f"territorios/{territory_id}/evidencia/catalogo/territorial_product_2025.json")
+                    (root / f"motor/territorios/{territory_id}/evidencia/catalogo/territorial_product_2025.json")
                     .read_text(encoding="utf-8")
                 )
                 self.assertEqual(entry["m06_run_id"], int(receipt["run_id"]))

@@ -59,7 +59,7 @@ class AsturiasElectoralReconciliationTests(unittest.TestCase):
         self.assertEqual(cfg["reconciliation"]["allowed_map_only_sections"], [])
 
     def test_runtime_map_only_is_disabled_by_default(self):
-        text = (ROOT / "herramientas/materializar_contrato_electoral_runtime.py").read_text(encoding="utf-8")
+        text = (ROOT / "motor/herramientas/materializar_contrato_electoral_runtime.py").read_text(encoding="utf-8")
         self.assertIn('"allow_declared_map_only_districts": False', text)
         self.assertNotIn('"allow_declared_map_only_districts": True', text)
 

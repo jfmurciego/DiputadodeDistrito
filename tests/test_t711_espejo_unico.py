@@ -1,7 +1,8 @@
-# VERSIÓN: 1.0.0
+# VERSIÓN: 1.0.1
+# CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS: 1.0.0: fichero nuevo (T-711): espejo único con un índice falso (faltan unas piezas y otras no; una huella no coincide), ensayo en seco con los índices reales y el guion del Mac ejecutado con `gh` falso.
 # ANTERIOR: ninguna (fichero nuevo)
-"""T-711: herramientas/espejo_unico.py y los guiones de docs/ESTUDIOS/T711_ESPEJO_UNICO.
+"""T-711: motor/herramientas/espejo_unico.py y los guiones de docs/ESTUDIOS/T711_ESPEJO_UNICO.
 
 Los valores esperados salen de literales de la prueba (cuerpos y sha256 calculados aquí con hashlib sobre texto escrito a mano), no del código bajo prueba.
 """
@@ -107,7 +108,7 @@ class Mundo:
 
     def __init__(self, tmp: Path, sha_carto: str = None, origen_02=None, release_23_manifiesto=None, release_c_manifiesto=None):
         self.raiz = tmp / "raiz"
-        (self.raiz / "orchestracion").mkdir(parents=True)
+        (self.raiz / "motor/orchestracion").mkdir(parents=True)
         p01_25, p02_25, p01_23 = prov("01", "t25"), prov("02", "t25"), prov("01")
         ogc = {"schema": "ddd-espejo-ine-ogc/1.3", "repositorio": "o/r", "release_tag": TAG25, "edicion": 2025, "piezas": [
             {"cpro": "01", "asset": "secciones_2025_01.geojson", "url": url_ogc(2025, "01"), "sha256": sha(p01_25), "bytes": len(p01_25), "sha256_normalizado": None},
@@ -119,8 +120,8 @@ class Mundo:
             "tabla30832.csv": {"clave": "arc-e/fuentes/ine/t.csv", "sha256": "a" * 64, "bytes": 3, "origen_url": S.URLS_PADRON[0]},
             A_IND: {"clave": "arc-e/fuentes/ine/i.zip", "sha256": sha(IND), "bytes": len(IND), "origen_url": URL_IND},
             A_CAR: {"clave": "fuentes/ine/2011/c.zip", "sha256": sha_carto or sha(CAR), "bytes": len(CAR), "origen_url": URL_CAR}}}
-        (self.raiz / "orchestracion" / "espejo_ine_ogc_secciones.json").write_text(json.dumps(ogc), encoding="utf-8")
-        (self.raiz / "orchestracion" / "fuentes_r2.json").write_text(json.dumps(fuentes), encoding="utf-8")
+        (self.raiz / "motor/orchestracion" / "espejo_ine_ogc_secciones.json").write_text(json.dumps(ogc), encoding="utf-8")
+        (self.raiz / "motor/orchestracion" / "fuentes_r2.json").write_text(json.dumps(fuentes), encoding="utf-8")
         releases = {
             TAG25: {"id": 1, "assets": {"secciones_2025_01.geojson": asset(p01_25, 11), "secciones_2025_02.geojson": asset(p02_25, 12)}},
             TAG23: {"id": 2, "assets": {"secciones_2023_01.geojson": asset(p01_23, 21)}},
@@ -295,13 +296,13 @@ class Paradas(Base):
 
     def test_asset_ya_subido_sin_huella_en_el_indice_ni_manifiesto_se_compara_con_el_origen_o_para(self):
         m = Mundo(self.tmp)
-        idx = json.loads((m.raiz / "orchestracion" / "espejo_ine_ogc_secciones.json").read_text())
+        idx = json.loads((m.raiz / "motor/orchestracion" / "espejo_ine_ogc_secciones.json").read_text())
         idx["ediciones_adicionales"][0]["piezas"][0]["sha256"] = None
-        (m.raiz / "orchestracion" / "espejo_ine_ogc_secciones.json").write_text(json.dumps(idx))
+        (m.raiz / "motor/orchestracion" / "espejo_ine_ogc_secciones.json").write_text(json.dumps(idx))
         m.env.origen[url_ogc(2023, "01")] = [prov("01")]
         self.assertEqual(m.correr("--solo-bajar", "--solo", TAG23)[0], 0)  # igual a lo publicado
         m = Mundo(self.tmp / "b")
-        (m.raiz / "orchestracion" / "espejo_ine_ogc_secciones.json").write_text(json.dumps(idx))
+        (m.raiz / "motor/orchestracion" / "espejo_ine_ogc_secciones.json").write_text(json.dumps(idx))
         m.env.origen[url_ogc(2023, "01")] = [prov("01", extra=',"NOMBRE":"distinto"')]
         codigo, _, err = m.correr("--solo-bajar", "--solo", TAG23)
         self.assertEqual(codigo, 1)
@@ -393,7 +394,7 @@ class Guiones(unittest.TestCase):
     def test_los_ayudantes_y_los_guiones_fijan_los_sha256_de_los_ficheros_del_repositorio(self):
         for ruta, valor in U.AYUDANTES.items():
             self.assertEqual(valor, hashlib.sha256((ROOT / ruta).read_bytes()).hexdigest(), ruta)
-        unico = hashlib.sha256((ROOT / "herramientas" / "espejo_unico.py").read_bytes()).hexdigest()
+        unico = hashlib.sha256((ROOT / "motor/herramientas" / "espejo_unico.py").read_bytes()).hexdigest()
         self.assertIn(f'UNICO_SHA256="{unico}"', MAC.read_text(encoding="utf-8"))
         self.assertIn(f"$UNICO_SHA256 = '{unico}'", WIN.read_text(encoding="utf-8"))
 
@@ -420,11 +421,11 @@ class Guiones(unittest.TestCase):
         self.addCleanup(shutil.rmtree, tmp, True)
         stub = tmp / "bin"
         stub.mkdir()
-        unico = gh_unico or str(ROOT / "herramientas" / "espejo_unico.py")
+        unico = gh_unico or str(ROOT / "motor/herramientas" / "espejo_unico.py")
         (stub / "gh").write_text(f"""#!/bin/sh
 case "$*" in
   "auth status"*) exit 0 ;;
-  *contents/herramientas/espejo_unico.py*) cat "{unico}"; exit 0 ;;
+  *contents/motor/herramientas/espejo_unico.py*) cat "{unico}"; exit 0 ;;
   *contents/*) f="$(printf '%s' "$*" | sed 's/.*contents\\/\\([^?]*\\)?ref=main.*/\\1/')"; cat "{ROOT}/$f"; exit 0 ;;
   *releases/tags/*) echo "gh: Not Found (HTTP 404)" >&2; exit 1 ;;
 esac

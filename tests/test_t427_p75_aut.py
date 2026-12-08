@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 de los aut (T-427): autonómica vigente sobre el mapa del run M08 vigente, con R2 simulado y repositorio sintético
-VERSIÓN: 1.0.2 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.0.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.2 (T-682): aut18 y aut19 salen de NO_APLICA (P75 por comunidad; Ceuta y Melilla cuadran con su CERA derivado): solo aut11 sigue; un cuadre roto da CUADRE_NO_OK y `procesar_aut` la deja apartada.
   1.0.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 es «excluida a propósito hasta T-682»; `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023, con CERA derivado, cuadre ok) y los dos siguen en `NO_APLICA` de P75 hasta T-682; un MANIFEST con `cuadre.ok` falso da CUADRE_NO_OK.
 ANTERIOR: legacy/tests/test_t427_p75_aut_v1.0.1_20261202.py
@@ -27,7 +28,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import p75_doble_vuelta_r2 as p75  # noqa: E402
 
 from ddd_core import territorio_ids  # noqa: E402
@@ -58,19 +59,19 @@ def paquete(ids=("0", "1")) -> bytes:
 
 
 def montar(td: Path, paq: bytes, votos=True, run_manifiesto=RUN, comp_extra="") -> Path:
-    for d in ("orchestracion", "configuracion", "datos/composicion/runs"):
+    for d in ("motor/orchestracion", "motor/configuracion", "motor/datos/composicion/runs"):
         (td / d).mkdir(parents=True)
     leg = territorio_ids.id_legacy("aut01")
     prods = [{"kind": "canonical_m08", "territory_id": t, "run_id": r} for t, r in ((leg, RUN), ("aut02", "2002"), ("aut18", "2018"), ("nac01", "1"))]
-    (td / "orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
+    (td / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": prods}), encoding="utf-8")
     arts = {f"{leg}/{RUN}/ddd-minimo-{RUN}-M08.zip": {"run_id": RUN, "artefacto": f"ddd-minimo-{RUN}-M08", "sha256": sha(paq)}}
-    (td / "orchestracion/archivo_r2.json").write_text(json.dumps({"schema": "ddd.archivo-r2/1.0", "artefactos": arts}), encoding="utf-8")
-    (td / "configuracion/bloques_partidos_autonomicas_2026-11-25.csv").write_text(BLOQUES, encoding="utf-8")
-    (td / "configuracion/alias_partidos_autonomicas.csv").write_text(ALIAS, encoding="utf-8")
-    (td / "configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
+    (td / "motor/orchestracion/archivo_r2.json").write_text(json.dumps({"schema": "ddd.archivo-r2/1.0", "artefactos": arts}), encoding="utf-8")
+    (td / "motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv").write_text(BLOQUES, encoding="utf-8")
+    (td / "motor/configuracion/alias_partidos_autonomicas.csv").write_text(ALIAS, encoding="utf-8")
+    (td / "motor/configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
     comp = (COMP + comp_extra).encode()
-    (td / f"datos/composicion/runs/aut01_{RUN}.csv").write_bytes(comp)
-    (td / "datos/composicion/MANIFEST_RUNS.json").write_text(json.dumps({"ficheros": {f"runs/aut01_{RUN}.csv": {
+    (td / f"motor/datos/composicion/runs/aut01_{RUN}.csv").write_bytes(comp)
+    (td / "motor/datos/composicion/MANIFEST_RUNS.json").write_text(json.dumps({"ficheros": {f"runs/aut01_{RUN}.csv": {
         "territorio": "aut01", "run_id": RUN, "sha256_csv": sha(COMP.encode())}}}), encoding="utf-8")
     if votos:
         c = td / "datos/resultados/doble_vuelta_autonomicas/aut01/202605"
@@ -187,7 +188,7 @@ class DatosReales(unittest.TestCase):
         import reagregacion_autonomicas as ra
         ruta, run = ra.composicion_vigente("aut17")
         self.assertEqual(run, dict(p75.territorios_aut(ROOT))["aut17"])
-        self.assertEqual(ruta, ROOT / f"datos/composicion/runs/aut17_{run}.csv")
+        self.assertEqual(ruta, ROOT / f"motor/datos/composicion/runs/aut17_{run}.csv")
         with self.assertRaises(SystemExit):
             ra.composicion_vigente("aut99")
 

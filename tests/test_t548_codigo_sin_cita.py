@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 MOTIVOS = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T-548_inventario" / "codigo_sin_cita_motivos.csv"
-FUERA_DE_CODIGO = ("tests/", "legacy/", "docs/", "archivo/docs/", ".claude/", "paquetes/", "web/visor/", "lanzadores/")
+FUERA_DE_CODIGO = ("tests/", "legacy/", "docs/", "archivo/docs/", ".claude/", "motor/paquetes/", "web/visor/", "lanzadores/")
 FIXTURES = ("fixtures/", "/fixtures")
 CONFIG = (".yml", ".yaml", ".json", ".sh", ".toml", ".cfg", ".ini", ".ps1", ".txt")
 DECISIONES = {"manual", "candidato_retirada"}
@@ -33,7 +33,7 @@ def _es_codigo(p):
 
 
 def _es_citador(p):
-    if p == "configuracion/catalogo_preparacion.yaml":
+    if p == "motor/configuracion/catalogo_preparacion.yaml":
         return False  # estado vivo que regeneran las campañas; un test que lo abre entra en la repetición de T-696
     if p.startswith((".github/",)):
         return True

@@ -12,6 +12,8 @@ import hashlib
 import json
 from pathlib import Path
 
+from tests import _t754
+
 FIXTURE = Path(__file__).resolve().parent / "fixtures/t625/cambios_1.0.4.json"
 FIXTURE_SHA256 = "395fee3aafe6bd59bb08e29fbf296195bee1479ff6be99fb5b9021d2c160a260"
 
@@ -41,4 +43,6 @@ def deshacer(nombre, doc):
             continue
         if _sha(actual) == c["despues_sha256"]:
             nodo[clave] = copy.deepcopy(c["antes"])
+        elif _sha(_t754.sin_motor_valor(actual)) == c["despues_sha256"]:  # T-754: el valor de antes de la mudanza, con motor/
+            nodo[clave] = _t754.a_motor(c["antes"])
     return d

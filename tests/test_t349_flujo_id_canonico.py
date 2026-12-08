@@ -44,7 +44,7 @@ def _raiz_temporal() -> Path:
     raiz = td / "r"
     shutil.copytree(FIX, raiz)
     for d in ("modulos", "herramientas", "ddd_core"):  # solo código; el estado es el de la fixture
-        os.symlink(ROOT / d, raiz / d)
+        os.symlink(ROOT / "motor" / d, raiz / d)  # T-754: el código vive en motor/; la fixture es plana
     return raiz
 
 

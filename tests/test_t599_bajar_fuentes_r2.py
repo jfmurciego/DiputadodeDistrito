@@ -70,8 +70,8 @@ class BajarFuentes(unittest.TestCase):
         self.addCleanup(self._t.cleanup)
         self.raiz = Path(self._t.name) / "raiz"
         (self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA").mkdir(parents=True)
-        (self.raiz / "configuracion/historico_epoca").mkdir(parents=True)
-        (self.raiz / "herramientas").mkdir()
+        (self.raiz / "motor/configuracion/historico_epoca").mkdir(parents=True)
+        (self.raiz / "motor/herramientas").mkdir(parents=True)
         shutil.copy(SCRIPT, self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
         contrato = {
             "seccionado": {"origen_url": "https://www.ine.es/prodyser/cartografia/seccionado_2020.zip", "fichero": "seccionado_2020.zip",
@@ -80,9 +80,9 @@ class BajarFuentes(unittest.TestCase):
             "poblacion": {"fuentes": {"30832.csv": _sha(CONTENIDO["30832.csv"]),
                                       "indicadores_seccion_censal_csv.zip": _sha(CONTENIDO["indicadores_seccion_censal_csv.zip"])},
                           "fichero": "poblacion_seccion_2019-11.csv", "sha256": _sha(TABLA), "origen": "T-358 (stub)"}}
-        (self.raiz / "configuracion/historico_epoca/contrato_2019_11.json").write_text(json.dumps(contrato), encoding="utf-8")
-        (self.raiz / "herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
-        (self.raiz / "herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLA, encoding="utf-8")
+        (self.raiz / "motor/configuracion/historico_epoca/contrato_2019_11.json").write_text(json.dumps(contrato), encoding="utf-8")
+        (self.raiz / "motor/herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
+        (self.raiz / "motor/herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLA, encoding="utf-8")
         self.bin = Path(self._t.name) / "bin"
         self.bin.mkdir()
         (self.bin / "curl").write_text(STUB_CURL, encoding="utf-8")
@@ -164,7 +164,7 @@ class BajarFuentes(unittest.TestCase):
         self.assertIn("['fuentes']['29005.csv']['sha256']", texto)
         self.assertRegex(texto, r'29005\.csv "\$D/29005\.csv" "\$SHA29005" 29005\.csv')
         self.assertIn("D-198: PARAR e informar", texto)
-        self.assertIn("VERSIÓN: 1.3.6", texto)
+        self.assertIn("VERSIÓN: 1.3.7", texto)
         self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.5_20261207.sh", texto)
 
 

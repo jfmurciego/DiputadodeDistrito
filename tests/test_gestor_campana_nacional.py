@@ -27,18 +27,18 @@ def generation_fixture(root, mode="territorial_only", with_receipt=True):
  # Local evidence uses the common validator with current implementation bytes.
  # No live catalog entry is assumed to authorize a new generation.
  from herramientas._resolver_ejecucion_completa_core import _contract_generation_binding, _pre_m04_implementation_binding
- catalog=yaml.safe_load((ROOT/"configuracion/catalogo_preparacion.yaml").read_text())
+ catalog=yaml.safe_load((ROOT/"motor/configuracion/catalogo_preparacion.yaml").read_text())
  row=copy.deepcopy(next(r for r in catalog["territories"] if r["territory_id"]=="aut06"))
  state=row["editions"]["2025"]
- contract=yaml.safe_load((ROOT/state["contract_path"]).read_text())
+ contract=yaml.safe_load((ROOT/"motor"/state["contract_path"]).read_text())
  evidence=json.loads((ROOT/"tests/fixtures/gestor_campana/cantabria_generation_preflight_2025.json").read_text())
  (root/"configuracion").mkdir()
- shutil.copy(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml", root/"configuracion")
+ shutil.copy(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml", root/"configuracion")
  for rel in ("modulos/01_preparar_base_territorial.py", "modulos/02_construir_adyacencias.py",
              "modulos/03_construir_grafo.py", "herramientas/preparar_unidades_internas.py",
              "herramientas/construir_unidades_internas_m04.py"):
   (root/rel).parent.mkdir(exist_ok=True)
-  shutil.copy(ROOT/rel,root/rel)
+  shutil.copy(ROOT/"motor"/rel,root/rel)
  prep={"run_id":7,"artifact_name":"ddd-source-package-aut06-2025-7",
        "artifact_sha256":"a"*64,"package_sha256":"b"*64,
        "compatibility_identity_sha256":"c"*64,"population_year":2023,
@@ -389,7 +389,7 @@ class NationalCampaignTests(unittest.TestCase):
  def test_common_resolver_decision_is_authoritative_for_every_territory(self):
   from herramientas.catalogo_territorios import load_master
   from herramientas.gestor_campana_nacional import campaign_execution_plan, execution_route
-  ids=[r["territory_id"] for r in load_master(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")]
+  ids=[r["territory_id"] for r in load_master(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")]
   for strategy in ("Canónico","GerryChain 50"):
    m=build_manifest(selected=ids,publication_mode="territorial_only",source_sha="a"*40,
                     strategy=strategy,campaign_instance="regression",root=ROOT)

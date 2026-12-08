@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 trata cada comunidad por separado (T-682, D-266/D-270)
-VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.1.1 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: legacy/tests/test_t682_p75_apartadas_v1.0.0_20261202.py
 FUNCIÓN: con una comunidad que no cuadra (aut02, cuadre.ok=false) y otra que sí (aut01), la buena sale publicable, la mala apartada con su motivo
   y el run no falla entero; sin ningún publicable, o con un fallo de infraestructura, el run sale rojo.
@@ -20,7 +21,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import p75_doble_vuelta_r2 as p75  # noqa: E402
 import test_t427_p75_aut as t427  # noqa: E402
@@ -29,8 +30,8 @@ import test_t427_p75_aut as t427  # noqa: E402
 def aut02_cuadre_roto(td: Path, ok: bool = False):
     """aut02 con votos y composición propios del run 2002, pero con cuadre.ok = false (el caso de Melilla en #1233)."""
     comp = t427.COMP
-    (td / "datos/composicion/runs/aut02_2002.csv").write_bytes(comp.encode())
-    mr = td / "datos/composicion/MANIFEST_RUNS.json"
+    (td / "motor/datos/composicion/runs/aut02_2002.csv").write_bytes(comp.encode())
+    mr = td / "motor/datos/composicion/MANIFEST_RUNS.json"
     j = json.loads(mr.read_text(encoding="utf-8"))
     j["ficheros"]["runs/aut02_2002.csv"] = {"territorio": "aut02", "run_id": "2002", "sha256_csv": t427.sha(comp.encode())}
     mr.write_text(json.dumps(j), encoding="utf-8")

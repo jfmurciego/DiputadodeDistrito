@@ -16,7 +16,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import datos_abiertos_votos as dav  # noqa: E402
 
 NAC_CON_HISTORICO = ["nac01", "nac05", "nac07", "nac34", "nac40", "nac42", "nac44", "nac49", "nac50", "nac51", "nac52"]

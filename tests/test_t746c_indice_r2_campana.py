@@ -4,14 +4,14 @@
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
 
-Los nombres son literales del índice real (orchestracion/archivo_r2.json): el de aut03 (run 47542153579) y uno de nac, más un nombre sin etapa.
+Los nombres son literales del índice real (motor/orchestracion/archivo_r2.json): el de aut03 (run 47542153579) y uno de nac, más un nombre sin etapa.
 Control negativo: un artefacto sin `-M06|-M08` (`ddd-audit-…-campaign-…`) no entra en el índice.
 """
 import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "herramientas"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor/herramientas"))
 import catalogo_procedencia as cp  # noqa: E402
 
 M08_AUT03 = {"artefacto": "ddd-minimo-47542153579-M08-campaign-47542153579-1--01--aut03", "run_id": "47542153579",

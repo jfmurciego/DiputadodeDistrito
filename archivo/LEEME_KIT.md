@@ -6,9 +6,9 @@ Todos los ficheros están probados contra el repositorio en `a2a15b3`.
 
 | Fichero | Destino en el repo | Qué hace |
 |---|---|---|
-| `configuracion/controles_obligatorios.yaml` | igual | Registro cerrado de controles del motor M05 |
+| `motor/configuracion/controles_obligatorios.yaml` | igual | Registro cerrado de controles del motor M05 |
 | `tests/test_controles_obligatorios.py` | igual | Falla si el motor pierde un control registrado |
-| `herramientas/fijar_acciones_por_sha.sh` | igual | Fija las 156 referencias de acciones a SHA inmutable |
+| `motor/herramientas/fijar_acciones_por_sha.sh` | igual | Fija las 156 referencias de acciones a SHA inmutable |
 | `.github/CODEOWNERS` | igual | Exige revisión en núcleo, módulos y configuración |
 | `.github/dependabot.yml` | igual | Mantiene al día SHA y dependencias |
 | `.github/workflows/p50-publicacion-academica.yml` | sustituye a publicar-version-mapa.yml (T-370) | Mapa → manifiesto → atestación firmada → Release → DOI |
@@ -44,7 +44,7 @@ cp -r kit/{configuracion,tests,herramientas,docs} DiputadodeDistrito/
 cp -r kit/.github/* DiputadodeDistrito/.github/
 cp kit/CITATION.cff kit/.zenodo.json DiputadodeDistrito/
 cd DiputadodeDistrito
-bash herramientas/fijar_acciones_por_sha.sh
+bash motor/herramientas/fijar_acciones_por_sha.sh
 ```
 
 El test de controles **fallará**, por diseño. Dos opciones: commitearlo junto con la corrección del motor (recomendado), o provisionalmente quitar del registro los tres controles con un comentario que diga por qué y cuándo vuelven.

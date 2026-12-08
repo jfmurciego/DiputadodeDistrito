@@ -34,6 +34,7 @@ from herramientas.materializar_contrato_generacion import (
 from herramientas.resolver_ejecucion_completa import build_plan, generation_enablement
 from herramientas.preparar_particiones_fisicas_m04 import prepare as prepare_physical_m04_input
 from tests.test_pre_m04_evidence_pipeline import write_fixture
+from herramientas.rutas_logicas import raiz_motor
 from herramientas._resolver_ejecucion_completa_core import (
     _bridge_signature,
     _contract_generation_binding,
@@ -42,9 +43,9 @@ from herramientas._resolver_ejecucion_completa_core import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-POLICY = ROOT / "configuracion/politica_generacion_territorial_2025.yaml"
-MASTER = ROOT / "configuracion/catalogo_territorios_espana_2025.yaml"
-PARTITIONS = ROOT / "configuracion/particiones_insulares_2025.json"
+POLICY = ROOT / "motor/configuracion/politica_generacion_territorial_2025.yaml"
+MASTER = ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
+PARTITIONS = ROOT / "motor/configuracion/particiones_insulares_2025.json"
 
 
 def _cusec_fingerprint(values: list[str]) -> str:
@@ -226,7 +227,7 @@ def population_package(
         zf.writestr("65034.csv", payload.getvalue().encode("utf-8-sig"))
 
     master = yaml.safe_load(
-        (root / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")
+        (raiz_motor(root) / "configuracion/catalogo_territorios_espana_2025.yaml").read_text(encoding="utf-8")
     )
     territory_id = master["territories"][0]["territory_id"]
 
@@ -491,16 +492,16 @@ def rewrite_prepared_bundle(package: Path, mutator) -> None:
 def temp_root(territory_id: str, name: str, provinces: list[str]) -> tempfile.TemporaryDirectory:
     td = tempfile.TemporaryDirectory()
     root = Path(td.name)
-    (root / "configuracion").mkdir(parents=True)
-    (root / "inputs").mkdir(parents=True)
-    shutil.copy2(POLICY, root / "configuracion/politica_generacion_territorial_2025.yaml")
-    shutil.copy2(PARTITIONS, root / "configuracion/particiones_insulares_2025.json")
-    (root / "configuracion/catalogo_territorios_espana_2025.yaml").write_text(
+    (root / "motor/configuracion").mkdir(parents=True)  # T-754: árbol temporal entero bajo motor/
+    (root / "motor/inputs").mkdir(parents=True)
+    shutil.copy2(POLICY, root / "motor/configuracion/politica_generacion_territorial_2025.yaml")
+    shutil.copy2(PARTITIONS, root / "motor/configuracion/particiones_insulares_2025.json")
+    (root / "motor/configuracion/catalogo_territorios_espana_2025.yaml").write_text(
         "territories:\n"
         f"  - {{territory_id: {territory_id}, name: {name}, province_codes: {provinces!r}, batch: test, status: bootstrap, contract_level: bootstrap_m01_m03}}\n",
         encoding="utf-8",
     )
-    (root / "inputs/MANIFEST.sha256").write_text(
+    (root / "motor/inputs/MANIFEST.sha256").write_text(
         "0"*64 + "  inputs/seccionado_2025.zip\n" +
         "1"*64 + "  inputs/65034.csv.zip\n",
         encoding="utf-8",
@@ -533,7 +534,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             package = population_package(root, [("1112501001", 1_245_000)], population_year=2023, section_year=2023)
             first = materialize(root, "nac11", "2025", package, population_year="2023", section_year="2023")
             self.assertNotEqual(first.get("partition_mode"), "existing_contract")
-            path = root / first["contract_path"]
+            path = raiz_motor(root) / first["contract_path"]
             cfg = yaml.safe_load(path.read_text(encoding="utf-8"))
             for section in (cfg["territory_contract"], cfg["validation"]):
                 section["population_cap_ratio"] = 1.15
@@ -718,7 +719,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             )
             result = materialize(root, "aut03", "2025", package, population_year="2025", section_year="2025")
             self.assertEqual(result["status"], "SOURCE_PREPARED_PENDING_PRE_M04")
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["validation"]["province_districts"], {"33": 45})
         finally:
             td.cleanup()
@@ -745,7 +746,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                         population_year=str(population_year),
                         section_year=str(section_year),
                     )
-                    contract_path = root / result["contract_path"]
+                    contract_path = raiz_motor(root) / result["contract_path"]
                     cfg = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
                     self.assertEqual(
                         cfg["io"]["input"]["seccionado"]["path"],
@@ -806,7 +807,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                 population_year="2023",
                 section_year="2023",
             )
-            contract_path = root / result["contract_path"]
+            contract_path = raiz_motor(root) / result["contract_path"]
             cfg = yaml.safe_load(contract_path.read_text(encoding="utf-8"))
             cfg["generation_state"]["source_inputs"][0]["sha256"] = "bad"
             contract_path.write_text(
@@ -833,7 +834,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             result = materialize(root, "aut03", "2025", package, population_year="2025", section_year="2025")
             self.assertEqual(result["status"], "SOURCE_PREPARED_PENDING_PRE_M04")
             self.assertEqual(result["k"], 45)
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["meta"]["contract_level"], "production_m01_m06")
             self.assertEqual(cfg["meta"]["production_authorization"], "AUTHORIZED")
             self.assertEqual(cfg["validation"]["province_districts"], {"33":45})
@@ -864,7 +865,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                 result = materialize(root, territory_id, "2025", package, population_year="2025", section_year="2025")
                 self.assertEqual(result["status"], "SOURCE_PREPARED_PENDING_PRE_M04", territory_id)
                 self.assertEqual(result["k"], int(entry["k"]), territory_id)
-                cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+                cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
                 self.assertEqual(cfg["meta"]["production_authorization"], "AUTHORIZED", territory_id)
                 self.assertEqual(sum(cfg["validation"]["province_districts"].values()), int(entry["k"]), territory_id)
             finally:
@@ -1036,7 +1037,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
 
     def test_archipelago_physical_input_rejects_missing_lookup_and_inconsistent_apportionment(self):
         contract = yaml.safe_load(
-            (ROOT/"territorios/aut04/config/aut04_2025.yaml").read_text(encoding="utf-8")
+            (ROOT/"motor/territorios/aut04/config/aut04_2025.yaml").read_text(encoding="utf-8")
         )
         missing = copy.deepcopy(contract)
         missing["validation"]["hard_partition_lookup"] = "configuracion/no-existe.json"
@@ -1059,7 +1060,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             (root/"modulos").mkdir()
             (root/"configuracion").mkdir()
             (root/"modulos/04_generar_semillas.py").symlink_to(
-                ROOT/"modulos/04_generar_semillas.py"
+                ROOT/"motor/modulos/04_generar_semillas.py"
             )
 
             source = root/"source.geojson.zip"
@@ -1127,7 +1128,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             workflow,
         )
         self.assertNotIn(
-            "/app/herramientas/preparar_particiones_fisicas_m04.py",
+            "/app/motor/herramientas/preparar_particiones_fisicas_m04.py",
             workflow,
         )
 
@@ -1180,7 +1181,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                         "--job-report",
                         str(report),
                     ],
-                    cwd=ROOT,
+                    cwd=ROOT / "motor",  # T-754: como P20 (`docker run -w /app/motor`): la herramienta toma cwd como raíz del motor
                     text=True,
                     capture_output=True,
                     check=False,
@@ -1200,7 +1201,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
         for territory_id in ("aut04", "aut05"):
             with self.subTest(territory=territory_id):
                 contract = yaml.safe_load(
-                    (ROOT / f"territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(
+                    (ROOT / f"motor/territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(
                         encoding="utf-8"
                     )
                 )
@@ -1214,7 +1215,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
                 self.assertNotEqual(hard["source_geojson"], hard["input_geojson"])
 
     def test_m03_uses_source_admin_fields_before_physical_partitions_exist(self):
-        source = (ROOT/"modulos/03_construir_grafo.py").read_text(encoding="utf-8")
+        source = (ROOT/"motor/modulos/03_construir_grafo.py").read_text(encoding="utf-8")
         tree = ast.parse(source)
         function = next(
             node for node in tree.body
@@ -1245,7 +1246,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
             write_fixture(root, partitioned=False)
-            catalog = root/"configuracion/catalogo_preparacion.yaml"
+            catalog = raiz_motor(root)/"configuracion/catalogo_preparacion.yaml"  # T-754: write_fixture decide la disposición
             payload = yaml.safe_load(catalog.read_text(encoding="utf-8")) or {}
             state = payload["territories"][0]["editions"]["2025"]
             state["generation_enabled"] = True
@@ -1375,7 +1376,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             self.assertEqual(["35-C02","35-C04","38-C01","38-C02","38-C04"], result["population_floor_exempt_partitions"])
             self.assertTrue(all(x["floor_exception_governed"] for x in result["partition_apportionment_audit"].values()))
             self.assertIn("38-C04", result["population_floor_exempt_partitions"])
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["validation"]["hard_partition_mode"], "physical_components")
             self.assertEqual(cfg["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"], [])
             self.assertEqual(cfg["modulos"]["modulo_02_construir_adyacencias"]["bridge_admin_level_1_field"], "CPRO")
@@ -1409,7 +1410,7 @@ class NationalGenerationMaterializationTests(unittest.TestCase):
             self.assertEqual(["07-C02", "07-C03", "07-C04"], result["population_floor_exempt_partitions"])
             self.assertTrue(result["partition_apportionment_audit"]["07-C02"]["floor_exception_required"])
             self.assertTrue(all(x["floor_exception_governed"] for x in result["partition_apportionment_audit"].values()))
-            cfg = yaml.safe_load((root / result["contract_path"]).read_text(encoding="utf-8"))
+            cfg = yaml.safe_load((raiz_motor(root) / result["contract_path"]).read_text(encoding="utf-8"))
             self.assertEqual(cfg["modulos"]["modulo_04_generar_semillas"]["province_field"], "DDD_PARTITION")
             self.assertEqual(cfg["validation"]["hard_partition_mode"], "physical_components")
             self.assertEqual(cfg["modulos"]["modulo_02_construir_adyacencias"]["bridge_admin_level_1_field"], "CPRO")
@@ -1425,7 +1426,7 @@ if __name__ == "__main__":
 class TerritoryPopulationLimitsTests(unittest.TestCase):
     def test_melilla_exceptional_limits_and_national_defaults_elsewhere(self):
         from herramientas.materializar_contrato_generacion import territory_population_limits
-        policy = yaml.safe_load((ROOT / "configuracion/politica_generacion_territorial_2025.yaml").read_text(encoding="utf-8"))
+        policy = yaml.safe_load((ROOT / "motor/configuracion/politica_generacion_territorial_2025.yaml").read_text(encoding="utf-8"))
         melilla = territory_population_limits(policy["defaults"], policy["territories"]["aut19"], "aut19")
         self.assertEqual((0.50, 1.75, 0.50), (melilla["population_floor_ratio"], melilla["population_cap_ratio"], melilla["target_tolerance_ratio"]))
         for territory_id, entry in policy["territories"].items():
@@ -1434,14 +1435,14 @@ class TerritoryPopulationLimitsTests(unittest.TestCase):
 
     def test_atomicity_limit_override_for_peninsular_m05_group(self):
         from herramientas.materializar_contrato_generacion import territory_population_limits
-        policy = yaml.safe_load((ROOT / "configuracion/politica_generacion_territorial_2025.yaml").read_text(encoding="utf-8"))
+        policy = yaml.safe_load((ROOT / "motor/configuracion/politica_generacion_territorial_2025.yaml").read_text(encoding="utf-8"))
         for territory_id in ("aut01", "aut16", "aut09"):
             with self.subTest(territory=territory_id):
                 limits = territory_population_limits(policy["defaults"], policy["territories"][territory_id], territory_id)
                 self.assertEqual(1.25, limits["municipality_atomicity_limit_ratio"])
                 self.assertEqual((0.8, 1.75, 0.12), (limits["population_floor_ratio"], limits["population_cap_ratio"], limits["target_tolerance_ratio"]))
                 self.assertNotIn("limits_exception", limits)
-                cfg = yaml.safe_load((ROOT / f"territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(encoding="utf-8"))
+                cfg = yaml.safe_load((ROOT / f"motor/territorios/{territory_id}/config/{territory_id}_2025.yaml").read_text(encoding="utf-8"))
                 self.assertEqual(1.25, cfg["territory_contract"]["municipality_atomicity_limit_ratio"])
                 self.assertEqual(1.25, cfg["modulos"]["modulo_04_generar_semillas"]["municipality_atomicity_limit_ratio"])
                 self.assertEqual(1.25, cfg["validation"]["municipality_atomicity_limit_ratio"])
@@ -1468,7 +1469,7 @@ class StructuralFloorExemptionTests(unittest.TestCase):
         from herramientas.materializar_contrato_generacion import (
             component_apportionment_audit, structural_floor_exemptions,
         )
-        policy = yaml.safe_load((ROOT / "configuracion/politica_generacion_territorial_2025.yaml").read_text(encoding="utf-8"))
+        policy = yaml.safe_load((ROOT / "motor/configuracion/politica_generacion_territorial_2025.yaml").read_text(encoding="utf-8"))
         structural = structural_floor_exemptions(policy["territories"]["aut04"], "aut04")
         self.assertIn("07-C02", structural)
         self.assertIn("07-C04", structural)
@@ -1486,7 +1487,7 @@ class StructuralFloorExemptionTests(unittest.TestCase):
             structural_floor_exemptions({"structural_floor_exemptions": {"07-C02": {"rationale": "x"}}}, "t")
 
     def test_live_baleares_contract_keeps_menorca_exempt(self):
-        cfg = yaml.safe_load((ROOT / "territorios/aut04/config/aut04_2025.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "motor/territorios/aut04/config/aut04_2025.yaml").read_text(encoding="utf-8"))
         self.assertIn("07-C02", cfg["validation"]["population_floor_exempt_partitions"])
         self.assertIn("07-C04", cfg["validation"]["population_floor_exempt_partitions"])
         self.assertTrue(cfg["validation"]["partition_apportionment_audit"]["07-C02"]["floor_exception_required"])

@@ -228,13 +228,13 @@ jobs:
           root=Path(".")
           def load_json(path):
               return json.loads(Path(path).read_text(encoding="utf-8"))
-          territorial=load_json(root/f"territorios/{territory}/evidencia/catalogo/territorial_product_{edition}.json")
+          territorial=load_json(root/f"motor/territorios/{territory}/evidencia/catalogo/territorial_product_{edition}.json")
           from herramientas.detectar_producto_electoral_huerfano import _receipt
           electoral_source=_receipt(root,territory,edition,"electoral_source")
           report=load_json(os.environ["REPORT"])
           validation=load_json(os.environ["VALIDATION"])
           audit=load_json(os.environ["AUDIT_STATUS"])
-          registry=yaml.safe_load((root/"configuracion/registro_electoral.yaml").read_text(encoding="utf-8")) or {}
+          registry=yaml.safe_load((root/"motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8")) or {}
           election=((registry.get("territories") or {}).get(territory) or {}).get("election_id")
           checks={
               "audit territory": audit.get("territory_id")==territory,

@@ -1,6 +1,8 @@
-# VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · CAMBIOS: T-230b, idempotencia del registro del par ante campos derivados.
+# VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · CAMBIOS: T-230b, idempotencia del registro del par ante campos derivados.
+# CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR: legacy/tests/test_t230b_par_idempotente_v1.0.1_20261207.py
 # CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/tests/test_t230b_par_idempotente_v1.0.0_20261112.py
+# ANTERIOR (1.0.1): legacy/tests/test_t230b_par_idempotente_v1.0.0_20261112.py
 from __future__ import annotations
 
 import json
@@ -33,8 +35,9 @@ NEW = {"available": True, "geometric_reuse_compatible": True, "reason": "SOURCE_
 class RegistroParIdempotente(unittest.TestCase):
     def _run(self, stored: dict | None, rebuilt: dict, *, verify_only: bool = False):
         tmp = Path(tempfile.mkdtemp())
+        (tmp / "motor").mkdir()  # árbol temporal con motor/: la herramienta resuelve los datos bajo tmp/motor
         path = (
-            tmp / "territorios" / rebuilt["territory_id"] / "evidencia/pares_fuentes"
+            tmp / "motor/territorios" / rebuilt["territory_id"] / "evidencia/pares_fuentes"
             / rebuilt["edition"] / f"{rebuilt['pair_sha256']}.json"
         )
         if stored is not None:
@@ -60,7 +63,7 @@ class RegistroParIdempotente(unittest.TestCase):
 
     def test_receipt_real_de_alava(self):
         root = Path(__file__).resolve().parents[1]
-        real = root / "territorios/nac01/evidencia/pares_fuentes/2025" / f"{SHA}.json"
+        real = root / "motor/territorios/nac01/evidencia/pares_fuentes/2025" / f"{SHA}.json"
         if not real.is_file():
             self.skipTest("receipt de Álava no presente")
         stored = json.loads(real.read_text(encoding="utf-8"))

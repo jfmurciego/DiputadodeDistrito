@@ -13,9 +13,9 @@ import yaml
 from shapely.geometry import box
 
 ROOT = Path(__file__).resolve().parents[1]
-M06 = ROOT / "modulos" / "06_consolidar_distritos.py"
-STATUS = ROOT / "herramientas" / "estado_produccion.py"
-CERTIFY = ROOT / "herramientas" / "certificar_ejecucion.py"
+M06 = ROOT / "motor/modulos" / "06_consolidar_distritos.py"
+STATUS = ROOT / "motor/herramientas" / "estado_produccion.py"
+CERTIFY = ROOT / "motor/herramientas" / "certificar_ejecucion.py"
 
 
 def write_zip_input(path: Path, populations):

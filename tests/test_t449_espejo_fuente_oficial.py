@@ -23,7 +23,7 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import espejo_fuente_oficial as ef  # noqa: E402
 
 API = {"result": {"items": [{"distribution": [
@@ -773,14 +773,14 @@ class JobP10(unittest.TestCase):
         subir = next(s for s in self.j["steps"] if s.get("name") == "Subir a R2 sin sobrescribir")
         self.assertEqual(set(bajar["env"]), {"TERRITORIO"})
         self.assertNotIn("secrets.", json.dumps(bajar))
-        self.assertIn('herramientas/espejo_fuente_oficial.py espejar --territorio "$TERRITORIO"', bajar["run"])
+        self.assertIn('motor/herramientas/espejo_fuente_oficial.py espejar --territorio "$TERRITORIO"', bajar["run"])
         self.assertEqual(subir["env"]["AWS_SECRET_ACCESS_KEY"], "${{ secrets.R2_SECRET_ACCESS_KEY }}")
-        self.assertIn('herramientas/espejo_fuente_oficial.py subir --territorio "$TERRITORIO"', subir["run"])
+        self.assertIn('motor/herramientas/espejo_fuente_oficial.py subir --territorio "$TERRITORIO"', subir["run"])
         self.assertLess(self.j["steps"].index(bajar), self.j["steps"].index(subir))
         # T-598b: además, el paso que guarda el diagnóstico en R2 (solo producto_r2.py, sin código de la fuente)
         r2 = [s for s in self.j["steps"] if "producto_r2.py" in str(s.get("run", ""))]
         self.assertEqual(len(r2), 1)
-        self.assertEqual(r2[0]["run"].split()[:3], ["python3", "herramientas/producto_r2.py", "subir"])
+        self.assertEqual(r2[0]["run"].split()[:3], ["python3", "motor/herramientas/producto_r2.py", "subir"])
         self.assertEqual(sum("secrets." in json.dumps(s) for s in self.j["steps"] if s not in r2), 1)
         texto = json.dumps(self.j)
         for prohibido in ("git push", "DDD_REGISTRO_APP", "contents: write"):

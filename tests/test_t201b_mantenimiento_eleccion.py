@@ -29,8 +29,8 @@ def script() -> str:
 class Candidatos(unittest.TestCase):
     def run_con(self, products, sel="todos"):
         with tempfile.TemporaryDirectory() as d:
-            (Path(d) / "orchestracion").mkdir()
-            (Path(d) / "orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": products}))
+            (Path(d) / "motor/orchestracion").mkdir(parents=True)
+            (Path(d) / "motor/orchestracion/publicaciones_visor.json").write_text(json.dumps({"products": products}))
             r = subprocess.run([sys.executable, "-c", script(), sel], cwd=d, capture_output=True, text=True, check=True)
             return r.stdout.split("\n")[:-1]
 

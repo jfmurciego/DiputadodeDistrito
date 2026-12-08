@@ -1,7 +1,8 @@
 """T-586 — provincias del Congreso con población y seccionado INE 2025 fijados por la decisión registrada (vía b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ PRUEBA: la comprobación de años lee las decisiones registradas (sin territorios en el código); las 52 filas validan
   con 2025/2025 y la elección de 2026; el plan «desde el principio» de Soria, Cádiz y Madrid no se bloquea; cada
@@ -25,9 +26,9 @@ sys.path.insert(0, str(ROOT / "tests"))
 from herramientas.resolver_preparacion_legislatura import validate_matrix  # noqa: E402
 from test_t568_vigente_2026 import raiz_temporal  # noqa: E402
 
-DECISION = "configuracion/decisiones/congreso_referencia_territorial_2025_2026.json"
-MATRIZ = "configuracion/preparacion_legislatura_vigente.yaml"
-EVIDENCIA = "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
+DECISION = "motor/configuracion/decisiones/congreso_referencia_territorial_2025_2026.json"
+MATRIZ = "motor/configuracion/preparacion_legislatura_vigente.yaml"
+EVIDENCIA = "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
 NAC = [f"nac{i:02d}" for i in range(1, 53)]
 
 
@@ -35,7 +36,7 @@ def plan(root: Path, tid: str) -> dict:
     p = subprocess.run(
         [sys.executable, "-m", "herramientas.resolver_ejecucion_completa", "--territory", tid, "--edition", "2025",
          "--execution-mode", "from_start", "--root-dir", str(root),
-         "--catalog", str(root / "configuracion/catalogo_preparacion.yaml")],
+         "--catalog", str(root / "motor/configuracion/catalogo_preparacion.yaml")],
         capture_output=True, text=True, cwd=ROOT)
     assert p.returncode == 0, p.stderr[-400:]
     return json.loads(p.stdout)
@@ -60,7 +61,7 @@ class Configuracion(unittest.TestCase):
 
     def test_fuentes_de_las_52_en_2025(self):
         for tid in NAC:
-            f = yaml.safe_load((ROOT / f"territorios/{tid}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))
+            f = yaml.safe_load((ROOT / f"motor/territorios/{tid}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))
             self.assertEqual((f["territory"]["population_year"], f["territory"]["section_year"]), (2025, 2025), tid)
             self.assertIn("inputs/seccionado_2025.zip", yaml.safe_dump(f), tid)
 
@@ -69,7 +70,7 @@ class Configuracion(unittest.TestCase):
         preparación lo rematerializa con las fuentes 2025. Los `nacNN_2026.yaml` de T-225 no los lee la ejecución."""
         matriz = yaml.safe_load((ROOT / MATRIZ).read_text(encoding="utf-8"))
         self.assertEqual(str(matriz["project_edition"]), "2025")
-        cat = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        cat = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         rutas = {t["territory_id"]: t["editions"]["2025"]["contract_path"] for t in cat["territories"]
                  if t["territory_id"] in NAC}
         self.assertEqual(rutas, {tid: f"territorios/{tid}/config/{tid}_2025.yaml" for tid in NAC})
@@ -112,13 +113,13 @@ class Temporal(unittest.TestCase):
             validate_matrix(self.r)
 
     def test_escribir_sigue_exigiendo_los_contratos_2026(self):
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas/vigente_congreso_2026.py"), "--escribir",
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/vigente_congreso_2026.py"), "--escribir",
                             "--root-dir", str(self.r)], capture_output=True, text=True, cwd=ROOT)
         # T-594: con las filas en 2026 marcadas como pendientes, `--escribir` quitaría la marca y exige los contratos 2026:
         # sin ellos sale con código 3. Además, las dos opciones son excluyentes.
         self.assertEqual(p.returncode, 3, p.stderr)
         self.assertIn("faltan 52 contratos 2026", p.stderr + p.stdout)
-        q = subprocess.run([sys.executable, str(ROOT / "herramientas/vigente_congreso_2026.py"), "--escribir",
+        q = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/vigente_congreso_2026.py"), "--escribir",
                             "--solo-filas", "--root-dir", str(self.r)], capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(q.returncode, 2)
 
@@ -128,10 +129,10 @@ class ElectoralSinContratos(unittest.TestCase):
         from herramientas import fuente_infoelectoral_mesas as fim
         with tempfile.TemporaryDirectory() as td:  # sin la marca de pendiente (T-594) y sin contrato
             r = Path(td)
-            (r / "configuracion").mkdir()
-            (r / "configuracion/contratos_infoelectoral.yaml").write_bytes((ROOT / "configuracion/contratos_infoelectoral.yaml").read_bytes())
-            (r / "configuracion/registro_electoral.yaml").write_text(
-                (ROOT / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
+            (r / "motor/configuracion").mkdir(parents=True)
+            (r / "motor/configuracion/contratos_infoelectoral.yaml").write_bytes((ROOT / "motor/configuracion/contratos_infoelectoral.yaml").read_bytes())
+            (r / "motor/configuracion/registro_electoral.yaml").write_text(
+                (ROOT / "motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
                 encoding="utf-8")
             with self.assertRaises(fim.ContratoAusente) as cm:
                 fim.resolve(election_id="congreso_soria_2026-11-29", territory_id="nac42",

@@ -13,8 +13,8 @@ IF_ANTES = {
 }
 R2_IF = "${{ !cancelled() && github.ref == 'refs/heads/main' && needs.publicar.outputs.registro_persistido == 'success' }}"
 RUNS_R2 = {  # nuevo → antes
-    'python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"': "python3 herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate",
-    'python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"': "python3 herramientas/publicar_datos_web.py --sitio /tmp/site-candidate",
+    'python3 motor/herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"': "python3 motor/herramientas/publicar_sitio_r2.py --sitio /tmp/site-candidate",
+    'python3 motor/herramientas/publicar_datos_web.py --sitio /tmp/site-candidate --p40-run "$P40_RUN_SITIO"': "python3 motor/herramientas/publicar_datos_web.py --sitio /tmp/site-candidate",
 }
 
 

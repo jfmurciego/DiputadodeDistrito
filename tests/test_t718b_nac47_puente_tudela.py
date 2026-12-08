@@ -35,9 +35,9 @@ def _el_de_tudela(ruta):
 
 class PuenteTudela(unittest.TestCase):
     def test_nac47_2025_y_2026_llevan_el_mismo_puente_que_aut07(self):
-        ref = _el_de_tudela("territorios/aut07/config/aut07_2025.yaml")
+        ref = _el_de_tudela("motor/territorios/aut07/config/aut07_2025.yaml")
         self.assertEqual(len(ref), 1)
-        for ruta in ("territorios/nac47/config/nac47_2025.yaml", "territorios/nac47/config/nac47_2026.yaml"):
+        for ruta in ("motor/territorios/nac47/config/nac47_2025.yaml", "motor/territorios/nac47/config/nac47_2026.yaml"):
             b = _el_de_tudela(ruta)
             self.assertEqual(len(b), 1, ruta)
             self.assertEqual(b[0]["admin_scope"], "municipality:47175")
@@ -47,12 +47,12 @@ class PuenteTudela(unittest.TestCase):
                              {k: ref[0][k] for k in ("u", "v", "admin_scope", "edge_type", "reason")}, ruta)
 
     def test_conserva_el_puente_de_roales(self):
-        for ruta in ("territorios/nac47/config/nac47_2025.yaml", "territorios/nac47/config/nac47_2026.yaml"):
+        for ruta in ("motor/territorios/nac47/config/nac47_2025.yaml", "motor/territorios/nac47/config/nac47_2026.yaml"):
             self.assertIn(("4713401001", "4718301001"), [(str(b["u"]), str(b["v"])) for b in _puentes(ruta)])
 
 
 def _cargar(nombre, fichero):
-    spec = importlib.util.spec_from_file_location(nombre, ROOT / "modulos" / fichero)
+    spec = importlib.util.spec_from_file_location(nombre, ROOT / "motor/modulos" / fichero)
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -72,7 +72,7 @@ class GeometriaNac47(unittest.TestCase):
         for nombre in [n for n in sys.modules if n == "ddd_core" or n.startswith("ddd_core.")]:
             if not str(getattr(sys.modules[nombre], "__file__", "") or "").startswith(str(ROOT)):
                 del sys.modules[nombre]
-        indice = json.loads((ROOT / "orchestracion/espejo_ine_ogc_secciones.json").read_text(encoding="utf-8"))
+        indice = json.loads((ROOT / "motor/orchestracion/espejo_ine_ogc_secciones.json").read_text(encoding="utf-8"))
         pieza = next(p for p in indice["piezas"] if p["cpro"] == "47" and p["asset"].startswith("secciones_2025_"))
         repo = indice["repositorio"]
         r = subprocess.run(["gh", "api", f"repos/{repo}/releases/tags/{indice['release_tag']}", "--jq",
@@ -114,19 +114,19 @@ class GeometriaNac47(unittest.TestCase):
         return [m["key"] for m in malos], len(self.m3.component_sets(set(adj), adj))
 
     def test_nac47_2025_sin_discontinuidades_con_su_contrato(self):
-        malos, global_ = self._discontinuos("territorios/nac47/config/nac47_2025.yaml")
+        malos, global_ = self._discontinuos("motor/territorios/nac47/config/nac47_2025.yaml")
         self.assertEqual(malos, [])
         self.assertEqual(global_, 1)
 
     def test_sin_el_puente_47175_sigue_discontinuo(self):
         # Control negativo: el contrato sin el puente de Tudela deja a Tudela de Duero en dos componentes.
-        cfg = yaml.safe_load((ROOT / "territorios/nac47/config/nac47_2025.yaml").read_text(encoding="utf-8"))
+        cfg = yaml.safe_load((ROOT / "motor/territorios/nac47/config/nac47_2025.yaml").read_text(encoding="utf-8"))
         cfg["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"] = [
             b for b in cfg["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"] if (str(b["u"]), str(b["v"])) != PUENTE]
-        tmp = ROOT / "territorios/nac47/config/_t718b_sin_puente.yaml"
+        tmp = ROOT / "motor/territorios/nac47/config/_t718b_sin_puente.yaml"
         tmp.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
         try:
-            malos, _ = self._discontinuos("territorios/nac47/config/_t718b_sin_puente.yaml")
+            malos, _ = self._discontinuos("motor/territorios/nac47/config/_t718b_sin_puente.yaml")
         finally:
             tmp.unlink()
         self.assertEqual(malos, ["47/47175"])

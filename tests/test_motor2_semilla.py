@@ -95,7 +95,7 @@ class CodigoOficial(unittest.TestCase):
 
     def test_descripcion_registra_codigo_y_tabla(self):
         d = descripcion(cfg(), "congreso_alava", 3)
-        tabla = ROOT / "configuracion" / "notacion_territorial.csv"
+        tabla = ROOT / "motor/configuracion" / "notacion_territorial.csv"
         self.assertEqual((d["esquema"], d["codigo"]), ("ddd-semilla-publica/2", "NAC01"))
         self.assertEqual(d["tabla_maestra"], {"ruta": "configuracion/notacion_territorial.csv",
                                               "sha256": hashlib.sha256(tabla.read_bytes()).hexdigest()})

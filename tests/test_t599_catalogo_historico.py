@@ -13,6 +13,7 @@ import yaml
 
 from herramientas import catalogo_historico_epoca as ch
 from herramientas import catalogo_preparacion as cp
+from herramientas.rutas_logicas import raiz_motor
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -57,12 +58,12 @@ class Base(unittest.TestCase):
         self._t = tempfile.TemporaryDirectory()
         self.addCleanup(self._t.cleanup)
         self.root = Path(self._t.name)
-        (self.root / "configuracion/historico_epoca").mkdir(parents=True)
-        (self.root / ch.MAESTRO).write_text(MAESTRO, encoding="utf-8")
+        (self.root / "motor/configuracion/historico_epoca").mkdir(parents=True)
+        (raiz_motor(self.root) / ch.MAESTRO).write_text(MAESTRO, encoding="utf-8")
         (self.root / cp.CATALOG).write_text(BASE, encoding="utf-8")
         # contratos vigentes de cada provincia: la autorización la fija el contrato, nunca el estado de la fila (decisión del Planificador, 05-12)
         for nac, auth in (("nac01", "AUTHORIZED"), ("nac02", "NONE"), ("nac03", "AUTHORIZED")):
-            f = self.root / f"territorios/{nac}/config/{nac}_2025.yaml"
+            f = self.root / f"motor/territorios/{nac}/config/{nac}_2025.yaml"
             f.parent.mkdir(parents=True)
             f.write_text(f"meta:\n  territory_id: {nac}\n  production_authorization: {auth}\n", encoding="utf-8")
         self.contrato = {"eleccion": "2019-11", "provincias": {
@@ -72,11 +73,11 @@ class Base(unittest.TestCase):
         self._escribir_contrato()
 
     def _escribir_contrato(self):
-        (self.root / "configuracion/historico_epoca/contrato_2019_11.json").write_text(
+        (self.root / "motor/configuracion/historico_epoca/contrato_2019_11.json").write_text(
             json.dumps(self.contrato, sort_keys=True), encoding="utf-8")
 
     def sha(self):
-        return hashlib.sha256((self.root / "configuracion/historico_epoca/contrato_2019_11.json").read_bytes()).hexdigest()
+        return hashlib.sha256((self.root / "motor/configuracion/historico_epoca/contrato_2019_11.json").read_bytes()).hexdigest()
 
     def filas(self):
         return {f["territory_id"]: f["editions"]["2019-11"] for f in ch.filas(self.root)}
@@ -109,7 +110,7 @@ class Filas(Base):
                          ["AUTHORIZED", "NONE", "AUTHORIZED"])
 
     def test_sin_contrato_vigente_falla_cerrado(self):
-        (self.root / "territorios/nac01/config/nac01_2025.yaml").unlink()
+        (self.root / "motor/territorios/nac01/config/nac01_2025.yaml").unlink()
         with self.assertRaisesRegex(ValueError, "contrato base"):
             ch.filas(self.root)
 
@@ -136,9 +137,9 @@ class Generacion(Base):
     def test_generar_es_idempotente_y_no_toca_el_catalogo_vivo(self):
         self.assertTrue(ch.generar(self.root))
         self.assertEqual((self.root / cp.CATALOG).read_text(encoding="utf-8"), BASE)  # el catálogo vivo queda como estaba
-        lateral = (self.root / ch.CATALOGO).read_text(encoding="utf-8")
+        lateral = (raiz_motor(self.root) / ch.CATALOGO).read_text(encoding="utf-8")
         self.assertFalse(ch.generar(self.root))
-        self.assertEqual((self.root / ch.CATALOGO).read_text(encoding="utf-8"), lateral)
+        self.assertEqual((raiz_motor(self.root) / ch.CATALOGO).read_text(encoding="utf-8"), lateral)
         ids = [r["territory_id"] for r in yaml.safe_load(lateral)["territories"]]
         self.assertEqual(ids, ["nac01_h2019_11", "nac02_h2019_11", "nac03_h2019_11"])
 
@@ -155,7 +156,7 @@ class Generacion(Base):
         self.contrato["provincias"]["02"]["estado"] = "LISTA"
         self._escribir_contrato()
         self.assertTrue(ch.generar(self.root))
-        filas = yaml.safe_load((self.root / ch.CATALOGO).read_text(encoding="utf-8"))["territories"]
+        filas = yaml.safe_load((raiz_motor(self.root) / ch.CATALOGO).read_text(encoding="utf-8"))["territories"]
         self.assertEqual([r["territory_id"] for r in filas].count("nac02_h2019_11"), 1)
         self.assertTrue(next(r for r in filas if r["territory_id"] == "nac02_h2019_11")["editions"]["2019-11"]["territory_declared"])
 
@@ -169,13 +170,13 @@ class Validacion(Base):
         return cp.validate_repository(cp.CATALOG, self.root)
 
     def _editar(self, fn):
-        ruta = self.root / ch.CATALOGO  # el fichero lateral
+        ruta = raiz_motor(self.root) / ch.CATALOGO  # el fichero lateral
         d = yaml.safe_load(ruta.read_text(encoding="utf-8"))
         fn(next(r for r in d["territories"] if r["territory_id"] == "nac01_h2019_11"))
         ruta.write_text(yaml.safe_dump(d, sort_keys=False, allow_unicode=True), encoding="utf-8")
 
     def test_valida_sin_yaml_materializado(self):
-        self.assertEqual(self._validar(), [])  # el YAML de territorios/ no está en el repositorio (T-393 §4)
+        self.assertEqual(self._validar(), [])  # el YAML de motor/territorios/ no está en el repositorio (T-393 §4)
 
     def test_rojo_con_contrato_alterado(self):
         self.contrato["provincias"]["01"]["K"] = 9
@@ -211,7 +212,7 @@ class Validacion(Base):
             self._validar()
 
     def test_rojo_con_id_sin_contrato(self):
-        (self.root / "configuracion/historico_epoca/contrato_2019_11.json").unlink()
+        (self.root / "motor/configuracion/historico_epoca/contrato_2019_11.json").unlink()
         with self.assertRaisesRegex(ValueError, "contrato por elección inexistente"):
             self._validar()
 
@@ -222,11 +223,11 @@ class ArbolReal(unittest.TestCase):
 
     def test_cada_fila_historica_tiene_la_autorizacion_de_su_contrato_vigente(self):
         # fuente independiente del generador: el YAML vigente de la provincia, leído aquí
-        filas = yaml.safe_load((ROOT / ch.CATALOGO).read_text(encoding="utf-8"))["territories"]
+        filas = yaml.safe_load((raiz_motor(ROOT) / ch.CATALOGO).read_text(encoding="utf-8"))["territories"]
         self.assertTrue(filas)
         for r in filas:
             base = r["territory_id"].split("_h")[0]
-            vigente = yaml.safe_load((ROOT / f"territorios/{base}/config/{base}_2025.yaml").read_text(encoding="utf-8"))["meta"]
+            vigente = yaml.safe_load((ROOT / f"motor/territorios/{base}/config/{base}_2025.yaml").read_text(encoding="utf-8"))["meta"]
             estado = next(iter(r["editions"].values()))
             with self.subTest(fila=r["territory_id"]):
                 self.assertEqual(estado["production_authorization"], str(vigente["production_authorization"]))

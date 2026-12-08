@@ -15,12 +15,12 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import campana_estado as ce  # noqa: E402
 import campana_registro as cr  # noqa: E402
 
-CATALOGO = "configuracion/catalogo_preparacion.yaml"
+CATALOGO = "motor/configuracion/catalogo_preparacion.yaml"
 SHA = "a" * 40
 
 
@@ -38,7 +38,7 @@ def huellas_cadena(t):
         "P30": {"puerta_03": puerta(f"ddd-electoral-package-900-{t}", "sha256:" + "3" * 64),
                 "puerta_04": puerta(f"ddd-state-900-M08-{ns}", "sha256:" + "4" * 64)},
     }
-ARCHIVO = "orchestracion/archivo_r2.json"
+ARCHIVO = "motor/orchestracion/archivo_r2.json"
 
 
 def git(cwd, *args):
@@ -116,7 +116,7 @@ class Captura(Base):
             ARCHIVO: json.dumps({"artefactos": {"viejo": {"run_id": "1"}, "nuevo": {"run_id": "900"}}}, indent=1) + "\n",
             "datos/resultados/runs/aut11_900.csv": "a,b\n",
             CATALOGO: "territories:\n  aut11:\n    estado: nuevo\n\n  nac22:\n    estado: viejo\n",
-            "orchestracion/catalogo_procedencia.json": "{}\n",
+            "motor/orchestracion/catalogo_procedencia.json": "{}\n",
         })
         tipos = {e["ruta"]: e["tipo"] for e in cap["entradas"]}
         self.assertEqual(tipos, {ARCHIVO: "json", "datos/resultados/runs/aut11_900.csv": "nuevo", CATALOGO: "texto"})
@@ -124,7 +124,7 @@ class Captura(Base):
 
     def test_ruta_fuera_de_robot_falla_cerrado(self):
         with self.assertRaises(cr.RegistroError) as e:
-            self.registrar_en_ensayo("aut11", 10, {"herramientas/intruso.py": "x\n"})
+            self.registrar_en_ensayo("aut11", 10, {"motor/herramientas/intruso.py": "x\n"})
         self.assertIn("CAPTURA_RUTA_NO_ROBOT", str(e.exception))
 
 
@@ -212,7 +212,7 @@ class Cerrar(BaseCierre):
         self.assertEqual((r["rama"], r["sanos"], r["commit"]), ("main", ["aut11"], True))
         self.assertEqual(int(git(self.remoto, "rev-list", "--count", "main")), antes + 1)
         ficheros = git(self.remoto, "show", "--name-only", "--format=", "main").split()
-        self.assertEqual(ficheros, ["datos/a.json", "territorios/aut11/evidencia/ejecuciones_completas/900.json"])
+        self.assertEqual(ficheros, ["datos/a.json", "motor/territorios/aut11/evidencia/ejecuciones_completas/900.json"])
         self.assertIsNotNone(self.alm.leer("campanas/900/cierre.json"))
         # idempotente: otro cierre no añade commit
         self.assertEqual(self.cierre()["sha"], r["sha"])
@@ -274,7 +274,7 @@ class ManifiestoEnElCierre(BaseCierre):
         ce.empezar(self.alm, "900", "nac22", "P10", 1)
         ce.registrar(self.alm, "900", "nac22", "P10", 1, "apartado", "CONTRATO_ROTO")
         self.cierre()
-        m = json.loads(git(self.remoto, "show", "main:territorios/aut11/evidencia/ejecuciones_completas/900.json"))
+        m = json.loads(git(self.remoto, "show", "main:motor/territorios/aut11/evidencia/ejecuciones_completas/900.json"))
         self.assertEqual((m["territory_id"], m["workflow_run_id"], m["source_sha"], m["status"]), ("aut11", 900, SHA, "SUCCESS"))
         self.assertEqual(m["optimization_algorithm_effective"], "Canónico")
         fases = {f["name"][:2]: f for f in m["phases"]}
@@ -283,7 +283,7 @@ class ManifiestoEnElCierre(BaseCierre):
         self.assertEqual((fases["04"]["artifact"], fases["04"]["artifact_digest"], fases["04"]["run_id"]),
                          ("ddd-state-900-M08-campaign-900-1--01--aut11", "sha256:" + "4" * 64, 900))
         self.assertFalse(fases["05"]["executed"])  # la publicación es de P40, no de la cadena
-        self.assertNotIn("territorios/nac22/", git(self.remoto, "show", "--name-only", "--format=", "main"))
+        self.assertNotIn("motor/territorios/nac22/", git(self.remoto, "show", "--name-only", "--format=", "main"))
         # El resolutor de P40 lo da por publicable (un solo territorio en el run; varios: 3c-ii).
         import resolver_cadena_publicacion as rcp
         d = self.tmp / "vista"
@@ -364,7 +364,7 @@ class CatalogoEnElCierre(unittest.TestCase):
             plan = ce.plan_cierre(alm, "900", "refs/heads/main", "900", False, [CATALOGO, ARCHIVO])
             self.assertEqual(plan["ficheros"], [CATALOGO, ARCHIVO])
             with self.assertRaises(ce.EstadoError):
-                ce.plan_cierre(alm, "900", "refs/heads/main", "900", False, [CATALOGO, "configuracion/otro.yaml"])
+                ce.plan_cierre(alm, "900", "refs/heads/main", "900", False, [CATALOGO, "motor/configuracion/otro.yaml"])
 
 
 if __name__ == "__main__":

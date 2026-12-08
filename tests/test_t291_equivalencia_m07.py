@@ -12,14 +12,14 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
-MODULE = ROOT / "modulos/07_agregar_resultados_electorales.py"
+MODULE = ROOT / "motor/modulos/07_agregar_resultados_electorales.py"
 spec = importlib.util.spec_from_file_location("m07_t291", MODULE)
 m07 = importlib.util.module_from_spec(spec)
 assert spec and spec.loader
 spec.loader.exec_module(m07)
 
-TABLA = ROOT / "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
-META = ROOT / "configuracion/equivalencia_seccionado_ine_2026_a_2023.json"
+TABLA = ROOT / "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
+META = ROOT / "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.json"
 
 CSV_LITERAL = (
     "seccion_2026,seccion_2023,tipo,peso_area,peso_poblacion\n"
@@ -165,7 +165,7 @@ class TablaVersionada(unittest.TestCase):
                          "7a15e700a4592d793230441cfcb4b72e40979998aef019ca644389271886bf1f")
         self.assertEqual(meta["fuentes"]["padron_65034"]["periodo"], "2023")
         tabla, _ = m07.load_section_equivalence(
-            {"path": "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv", "sha256": meta["csv"]["sha256"],
+            {"path": "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv", "sha256": meta["csv"]["sha256"],
              "source_column": "seccion_2026", "target_column": "seccion_2023"}, project_root=ROOT)
         for s, e in tabla.items():
             if e["tipo"] == "partida":

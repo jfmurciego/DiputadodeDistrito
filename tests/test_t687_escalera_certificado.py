@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 TEST: T-687 — M05, M06 y el validador aceptan los peldaños ②, ③ y ④ de la escalera D-268 solo con certificado
-VERSIÓN: 1.0.1
-FECHA: 2026-12-04
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: legacy/tests/test_t687_escalera_certificado_v1.0.0_20261204.py
 CAMBIOS 1.0.1: el test de empaquetado ya no fija cuántos contratos de producción hay (era > 50 sobre contratos vivos):
   exige al menos uno y que el certificado quede dentro del checkpoint en todos.
@@ -109,18 +110,18 @@ class Territorio:
 
     def correr(self, guion):
         return subprocess.run([sys.executable, str(ROOT / guion), "--params", str(self.params), "--run-id",
-                               f"t687-{id(self)}"] if guion.startswith("herramientas") else
+                               f"t687-{id(self)}"] if guion.startswith("motor/herramientas") else
                               [sys.executable, str(ROOT / guion), "--params", str(self.params)],
                               cwd=str(ROOT), capture_output=True, text=True, timeout=300,
                               env={**__import__("os").environ, "PYTHONHASHSEED": "0"})
 
     def cadena(self):
         """M05 → M06 → validador. Devuelve (código del validador, informe, salida)."""
-        for guion in ("modulos/05_optimizar_distritos.py", "modulos/06_consolidar_distritos.py"):
+        for guion in ("motor/modulos/05_optimizar_distritos.py", "motor/modulos/06_consolidar_distritos.py"):
             r = self.correr(guion)
             if r.returncode:
                 return r.returncode, None, r.stdout + r.stderr
-        r = self.correr("herramientas/validar_ejecucion.py")
+        r = self.correr("motor/herramientas/validar_ejecucion.py")
         carpeta = ROOT / "ejecuciones" / f"t687-{id(self)}"
         informe = json.loads((carpeta / "VALIDACION.json").read_text(encoding="utf-8"))
         shutil.rmtree(carpeta, ignore_errors=True)
@@ -252,7 +253,7 @@ class Empaquetado(unittest.TestCase):
         from ddd_core.config import load_params_yaml
         vistos, fuera = 0, []
         os.environ.setdefault("DDD_RUN_ID", "t687")
-        for params in sorted((ROOT / "territorios").glob("*/config/*.yaml")):
+        for params in sorted((ROOT / "motor/territorios").glob("*/config/*.yaml")):
             raw = yaml.safe_load(params.read_text(encoding="utf-8")) or {}
             io = raw.get("io") or {}
             s4 = ((raw.get("modulos") or {}).get("modulo_04_generar_semillas") or {})
@@ -313,7 +314,7 @@ class AdaptadorM04(unittest.TestCase):
             from shapely.geometry import box
         except ImportError:
             self.skipTest("sin geopandas u OR-Tools")
-        sys.path.insert(0, str(ROOT / "paquetes" / "deslinde" / "src"))
+        sys.path.insert(0, str(ROOT / "motor/paquetes" / "deslinde" / "src"))
         from deslinde import formacion as F
         from ddd_core import m04_formacion_global as G
         from tests.test_t666b_escalera import _cfg, _formar

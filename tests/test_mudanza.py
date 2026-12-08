@@ -20,7 +20,7 @@ import unittest
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
-_spec = importlib.util.spec_from_file_location("mudanza", RAIZ / "herramientas" / "mudanza.py")
+_spec = importlib.util.spec_from_file_location("mudanza", RAIZ / "motor" / "herramientas" / "mudanza.py")
 mudanza = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(mudanza)
 
@@ -90,10 +90,12 @@ class Mudanza(unittest.TestCase):
         deja de estar exento y pasa a la regla normal (VERSIÓN + `legacy/`), que hace cumplir la revisión: ningún test la comprueba fichero a fichero. Los de `no_mecanicos` siguen esa regla normal."""
         mapa = mudanza.cargar_mapa()
         self.assertEqual(mudanza.comprobar_lista(), [])
-        lista = (RAIZ / "herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
+        lista = (RAIZ / "motor/herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
         self.assertEqual(lista, sorted(set(lista)))
         self.assertEqual(sorted(set(lista) & set(mapa["no_mecanicos"])), [])
-        for f in ("operacion/Dockerfile", "operacion/procedimiento.sh", "operacion/ddd-local.sh", "tests/test_t297_deslinde_1_1.py"):
+        # T-754 (paso 2): la base se rehízo desde main con las reglas del paso 2; Dockerfile, ddd-local.sh y test_t297 son ya pura
+        # reescritura (PYTHONPATH con motor/ por `_pythonpath_motor`). procedimiento.sh lleva cambios a mano (PYTHONPATH y PARAMS).
+        for f in ("operacion/procedimiento.sh",):
             self.assertNotIn(f, lista)
 
     def test_control_negativo_de_la_excepcion(self):
@@ -158,7 +160,7 @@ class Mudanza(unittest.TestCase):
     def test_la_base_fija_las_huellas(self):
         """D-293 fase 1: la base fija las huellas (M04, M05, motor2, N08, `ddd_core`, `modulos`, `ddd_motor2`, `ddd_ensemble`, paquete Deslinde);
         `mudanza.py base` se niega a generarla si la mudanza cambia alguna y `mudanza.py huellas --ref` compara el árbol con la rama destino."""
-        base = json.loads((RAIZ / "herramientas/mudanza_base.json").read_text(encoding="utf-8"))
+        base = json.loads((RAIZ / "motor/herramientas/mudanza_base.json").read_text(encoding="utf-8"))
         for esperado in ("modulos/05_optimizar_distritos.py", "ddd_core/config.py", "paquetes/deslinde/src/deslinde/formacion.py",
                          "configuracion/m04_engine.json", "herramientas/huella_checkpoint_motor.py"):
             self.assertIn(esperado, base["huellas"])
@@ -176,7 +178,7 @@ class Mudanza(unittest.TestCase):
         if ok.returncode != 0:
             return
         diff = subprocess.run(["git", "diff", "--name-only", "origin/main...HEAD"], cwd=RAIZ, capture_output=True, text=True).stdout.split()
-        if not {"herramientas/mudanza_mapa.json", "herramientas/mudanza_base.json"} & set(diff):
+        if not {"motor/herramientas/mudanza_mapa.json", "motor/herramientas/mudanza_base.json"} & set(diff):
             return
         self.assertEqual(mudanza.huellas_distintas("origin/main"), [])
 
@@ -221,7 +223,7 @@ class Mudanza(unittest.TestCase):
         mapa = mudanza.cargar_mapa()
         for carpeta in ("modulos", "ddd_core", "ddd_motor2", "paquetes", "configuracion", "territorios"):
             self.assertIn(carpeta, mapa["se_quedan"])
-            self.assertTrue((RAIZ / carpeta).is_dir(), carpeta)
+            self.assertTrue((RAIZ / "motor" / carpeta).is_dir(), carpeta)  # T-754 paso 2: se quedan dentro de motor/
         self.assertEqual(sorted(p.name for p in RAIZ.glob("*.md")), ["CLAUDE.md", "README.md"])
 
 

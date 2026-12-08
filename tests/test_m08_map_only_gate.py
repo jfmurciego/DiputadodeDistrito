@@ -9,7 +9,7 @@ import pandas as pd
 from shapely.geometry import Point
 
 ROOT=Path(__file__).resolve().parents[1]
-MODULE=ROOT/"modulos/08_integrar_resultados.py"
+MODULE=ROOT/"motor/modulos/08_integrar_resultados.py"
 spec=importlib.util.spec_from_file_location("m08_integrar_resultados",MODULE)
 m08=importlib.util.module_from_spec(spec)
 assert spec and spec.loader
@@ -81,7 +81,7 @@ class MapOnlyPopulationGateTests(unittest.TestCase):
         )
 
     def test_runtime_materializer_does_not_enable_map_only_by_default(self):
-        text=(ROOT/"herramientas/materializar_contrato_electoral_runtime.py").read_text(encoding="utf-8")
+        text=(ROOT/"motor/herramientas/materializar_contrato_electoral_runtime.py").read_text(encoding="utf-8")
         self.assertIn('"allow_declared_map_only_districts": False',text)
         self.assertNotIn('"allow_declared_map_only_districts": True',text)
 

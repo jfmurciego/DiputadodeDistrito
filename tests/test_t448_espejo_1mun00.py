@@ -20,7 +20,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import espejo_fuente_oficial as ef  # noqa: E402
 
 CLAVE = "ine-censo2011-1mun00"
@@ -30,7 +30,7 @@ BYTES = 105319154
 
 def _decl(d: Path, datos: bytes) -> Path:
     """Copia de la declaración real con la huella de `datos` (los 105 MB no se generan en el test)."""
-    real = json.loads((ROOT / "configuracion/espejos_fuentes_oficiales.json").read_text(encoding="utf-8"))
+    real = json.loads((ROOT / "motor/configuracion/espejos_fuentes_oficiales.json").read_text(encoding="utf-8"))
     e = dict(real["espejos"][CLAVE], sha256_esperado=hashlib.sha256(datos).hexdigest(), bytes_esperados=len(datos))
     ruta = d / "espejos.json"
     ruta.write_text(json.dumps({"espejos": {CLAVE: e}}), encoding="utf-8")
@@ -41,7 +41,7 @@ class Declaracion(unittest.TestCase):
     # foto: 2026-12-05 huella y bytes oficiales de 1mun00.csv (INE, censo 2011); fuente histórica inmutable
     def test_entrada_real_coincide_con_d185_y_el_indice(self):
         e = ef.declaracion(CLAVE)
-        tm = json.loads((ROOT / "configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))["fuente"]
+        tm = json.loads((ROOT / "motor/configuracion/historico_epoca/total_municipal_censo_2011.json").read_text(encoding="utf-8"))["fuente"]
         self.assertEqual((e["sha256_esperado"], e["bytes_esperados"], e["url"]), (SHA, BYTES, tm["url"]))
         self.assertEqual((tm["sha256"], tm["bytes"]), (SHA, BYTES))
         self.assertEqual(e["hosts_permitidos"], ["www.ine.es"])
@@ -49,7 +49,7 @@ class Declaracion(unittest.TestCase):
         self.assertNotIn("api_url", e)
         clave = ef.clave_r2(e["organismo"], e["anyo"], f"{e['fichero']}.{e['extension']}")
         self.assertEqual(clave, "fuentes/ine/2011/1mun00.csv")
-        idx = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["1mun00.csv"]
+        idx = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]["1mun00.csv"]
         self.assertEqual((idx["clave"], idx["sha256"], idx["bytes"]), (clave, SHA, BYTES))
 
 
