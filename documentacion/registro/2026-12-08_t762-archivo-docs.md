@@ -20,7 +20,7 @@ cinco evidencias N08 (`N08_M05_TOPOLOGIA`, `N08_PILOTO_PROVINCIAL`, `N08_POLITIC
   `espejo_so`, que pasa a `^(archivo/docs/ESTUDIOS/(.+/)?espejo_mac\.sh|…)`), `legacy/workflows` (≡ main + reescritura), el
   deshacer de T-724c y sus tests, 5 copias de workflows en fixtures, tests del espejo y del piloto N08. `.claude/rules/
   fuentes-oficiales.md`: `paths:` a `archivo/docs/ESTUDIOS/T683_*/**` y `T691_*/**` (solo ruta).
-- Tamaño: la copia de `contrato_historico_epoca` 1.6.1 (92 KB) se compensa retirando 4 copias de `legacy/herramientas` y
+- Tamaño: la copia de `contrato_historico_epoca` 1.6.1 (92 KB) se compensan (junto con la de `test_t399` 1.3.1) retirando 6 copias de `legacy/herramientas` y
   `legacy/tests` que ningún fichero fuera de `legacy/` cita (filas T-762 3/4 en `INDICE_RETIRADOS`).
 
 **Comprobado.** `mudanza.py verificar`, `huellas` y `blobs` = 0; árbol por debajo de main; tests del espejo, del piloto N08,
