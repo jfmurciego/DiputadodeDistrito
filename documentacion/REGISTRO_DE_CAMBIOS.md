@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.995
+Versión: 1.0.996
 Fecha: 2026-12-08
-Alcance: T-758 — P40 no publica un territorio aut sin los votos reagregados de su run (D-292)
+Alcance: T-747h — Fuentes oficiales por mesa de Baleares, Cantabria, Valencia, Navarra y País Vasco, con lector y control
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t758-p40-votos-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5075528c5554bd9a98d28c7a8b87f26b82e1ff33
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t747h-fuentes-oficiales-autonomicas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:70d313b2e6809f8b40186daa444ece0840f9f48f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:5075528c5554bd9a98d28c7a8b87f26b82e1ff33
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.996 · [2026-12-08 — T-747h — Fuentes oficiales por mesa de Baleares, Cantabria, Valencia, Navarra y País Vasco, con lector y control](registro/2026-12-08_t747h-fuentes-oficiales-autonomicas.md)
 - 1.0.995 · [2026-12-08 — T-758 — P40 no publica un territorio aut sin los votos reagregados de su run (D-292)](registro/2026-12-08_t758-p40-votos-aut.md)
 - 1.0.994 · [2026-12-08 — T-747g — Homologación de siglas autonómicas: 11 comunidades (143 + 37 filas) y estado de las fuentes oficiales](registro/2026-12-08_t747g-homologacion-autonomicas.md)
 - 1.0.993 · [2026-12-08 — T-757 — Congelar por contenido la base de los contratos de época](registro/2026-12-08_t757-congelar-base-epoca.md)
