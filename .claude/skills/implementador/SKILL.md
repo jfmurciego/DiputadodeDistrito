@@ -25,6 +25,8 @@ description: Rol de implementador de DDD. Úsala cuando el chat tenga asignada u
    El sha7 se copia de `git rev-parse --short=7 HEAD` tras el push, nunca de memoria. En cambios visuales ambiguos (p. ej. el
    sentido de un giro), saca variantes con captura antes de iterar.
 
+Títulos de PR y de squash (orden del propietario): en español claro, con el código de tarea AL FINAL entre paréntesis y no delante (p. ej. «Guía de carpetas en lenguaje claro (T-765)»).
+
 PR que no debe fusionarse sola: créala en borrador, pon `no-automerge` y pásala a lista con
 `POST pulls/<n>/ccr/ready_for_review`.
 

@@ -3,11 +3,12 @@
 """Fuente secundaria del histórico de generales por sección: Observatorio Electoral de las Naciones (T-89).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
-CAMBIOS: 1.0.0: fichero nuevo.
+VERSIÓN: 1.1.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.1.0 (T-771): `espejar` sigue generando el manifiesto desde el sitio (por diseño), pero si algún sha256 del sitio difiere del manifiesto vigente
+  (`huellas_distintas`) imprime AVISO_HUELLAS_DISTINTAS con las rutas y NO sobrescribe el manifiesto (rc 2) salvo `--aceptar-huellas-nuevas`. 1.0.0: fichero nuevo.
 MOTIVO: decisión D-8 del propietario: histórico de generales 2011-2023 por sección con una segunda fuente y contraste
   con la oficial.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/fuente_nazioenbehatokia_v1.0.0_20261107.py
 QUÉ HACE: (1) lector del formato compacto: data/index.json, data/<elección>/sekzioa/<cpro>.json con s=siglas, k=colores,
   f=familia, b=bloque y r={sección: [censo, votantes, votos a candidaturas, [[índice de partido, votos]…]]}, y
   geo/sekzioak/<año de seccionado>/<cpro>.json; (2) espejo: descarga, calcula sha256 y escribe el manifiesto
@@ -110,6 +111,12 @@ def espejar(destino: Path, descargar=_get) -> dict:
     }
 
 
+def huellas_distintas(nuevo: dict, vigente: dict) -> list[str]:
+    """T-771: rutas con sha256 distinto entre el espejo recién bajado y el manifiesto vigente (las ausentes en el vigente no cuentan)."""
+    v = vigente.get("ficheros", {})
+    return sorted(r for r, f in nuevo["ficheros"].items() if r in v and v[r]["sha256"] != f["sha256"])
+
+
 def subir_r2(manifiesto: dict, destino: Path) -> int:
     from archivar_artefactos_r2 import r2_cliente
     sha, subir = r2_cliente(os.environ["R2_BUCKET"], os.environ["R2_ACCOUNT_ID"])
@@ -165,9 +172,16 @@ def main(argv=None) -> int:
     ap.add_argument("orden", choices=["espejar", "contrastar"])
     ap.add_argument("--destino", type=Path, required=True)
     ap.add_argument("--subir", action="store_true")
+    ap.add_argument("--aceptar-huellas-nuevas", action="store_true", help="T-771: escribe el manifiesto aunque algún sha256 del sitio difiera del vigente")
     a = ap.parse_args(argv)
     if a.orden == "espejar":
         m = espejar(a.destino)
+        vigente = ROOT / SALIDA
+        dif = huellas_distintas(m, json.loads(vigente.read_text(encoding="utf-8"))) if vigente.is_file() else []
+        if dif and not a.aceptar_huellas_nuevas:
+            print(f"AVISO_HUELLAS_DISTINTAS {len(dif)} ficheros del sitio difieren del manifiesto vigente (no se sobrescribe; usa "
+                  f"--aceptar-huellas-nuevas con decisión del propietario): {', '.join(dif[:10])}{' …' if len(dif) > 10 else ''}")
+            return 2
         m["contraste"] = contrastar(a.destino)
         if a.subir:
             sys.path.insert(0, str(Path(__file__).parent))

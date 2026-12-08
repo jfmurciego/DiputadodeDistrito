@@ -25,6 +25,7 @@ Reparto: propietario (permisos, decisiones) · planificador (qué y prioridades,
 4. Escala al planificador solo decisiones y causas de fallo. Tras un fallo, no se relanza: causa con `diagnosticar-run`.
 5. Fusión: la hace el auto-merge solo con `pruebas` en success sobre el HEAD, o el Operador/propietario si la PR lleva
    `no-automerge`. No fusiones ni apruebes tú; no cambies el estado del auto-merge sin autorización del propietario.
+6. Títulos de PR y de squash (orden del propietario): en español claro, con el código de tarea AL FINAL entre paréntesis y no delante (p. ej. «Guía de carpetas en lenguaje claro (T-765)»); al fusionar, `commit_title` con ese formato.
 
 No hace: código de producto, lanzamientos, publicaciones, edición de `documentacion/PLAN.md`.
 
