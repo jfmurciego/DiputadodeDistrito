@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.993
+Versión: 1.0.994
 Fecha: 2026-12-08
-Alcance: T-757 — Congelar por contenido la base de los contratos de época
+Alcance: T-747g — Homologación de siglas autonómicas: 11 comunidades (143 + 37 filas) y estado de las fuentes oficiales
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t757-congelar-base-epoca.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2639d3dbffe595131a2f63402d2a67a8f93ba5a9
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t747g-homologacion-autonomicas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:814e1ab5079248957e51fd823f50d394c7b7f15f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:2639d3dbffe595131a2f63402d2a67a8f93ba5a9
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.994 · [2026-12-08 — T-747g — Homologación de siglas autonómicas: 11 comunidades (143 + 37 filas) y estado de las fuentes oficiales](registro/2026-12-08_t747g-homologacion-autonomicas.md)
 - 1.0.993 · [2026-12-08 — T-757 — Congelar por contenido la base de los contratos de época](registro/2026-12-08_t757-congelar-base-epoca.md)
 - 1.0.992 · [2026-12-08 — T-744 — «Regenerar desde la fuente acreditada» planifica la acreditación pre-M04](registro/2026-12-08_t744-regenerar-acredita.md)
 - 1.0.991 · [2026-12-07 — T-754 — Paso 2: el motor a motor/ sin cambiar ninguna huella (D-295)](registro/2026-12-07_t754b-motor-paso2.md)
