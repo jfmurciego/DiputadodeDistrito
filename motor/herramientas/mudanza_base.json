@@ -1,5 +1,5 @@
 {
- "commit_base": "70a1e00362f063ddf2bdfdf2415adf0c0eea3a77",
+ "commit_base": "9fd209313a0020f7c0a593060bc53432da3e15fa",
  "huellas": {
   "docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013/INFORME.md": "f4c0d7f5d60e9766bb52dff35af8b498b69e28967e18824957d903917d3a2058",
   "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/AUDITORIA_GEOMETRICA_20261026.md": "267ffdcce09fb6029405dbd0d7bb95a188a1ae2d6698740087987d3122d3f7c4",
@@ -329,7 +329,7 @@
   },
   ".github/workflows/p90-automatico.yml": {
    "origen": ".github/workflows/p90-automatico.yml",
-   "sha256": "5c5fbe3d79862c19736fac43ca33d0c3f1d877443c45117df44ee617728260c1"
+   "sha256": "b51fcd0a663b7e9b6df403edf11bd4a113542f230be7f180a86966bd5687f575"
   },
   ".ignore": {
    "origen": ".ignore",
@@ -606,6 +606,10 @@
   "legacy/workflows/p70-archivo_v1.6.0_20261206.yml": {
    "origen": "legacy/workflows/p70-archivo_v1.6.0_20261206.yml",
    "sha256": "e31a35411d6b9c5d7b1f6b99b66b1303b51ed65d6d8047d043928fd8e9052123"
+  },
+  "legacy/workflows/p90-automatico_v1.10.0_20261208.yml": {
+   "origen": "legacy/workflows/p90-automatico_v1.10.0_20261208.yml",
+   "sha256": "e97810634fccd865d2ad28ee378d5673de0bb318e04fbeb284b3273634dcf447"
   },
   "legacy/workflows/p90-automatico_v1.3.0_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.3.0_20261123.yml",
@@ -941,7 +945,7 @@
   },
   "pruebas/tests/_t754.py": {
    "origen": "tests/_t754.py",
-   "sha256": "87c5486630016c7468bc3e42265df97e85022754505a38e42d6c5015c776878f"
+   "sha256": "df562274737db34586a42ed4da529e842dbaf47549e1451e73483d64c65c235a"
   },
   "pruebas/tests/_test_gestor_campana_core.py": {
    "origen": "tests/_test_gestor_campana_core.py",
@@ -2769,7 +2773,7 @@
   },
   "pruebas/tests/test_t546_retirados_arbol.py": {
    "origen": "tests/test_t546_retirados_arbol.py",
-   "sha256": "f07348206c189a953f28a2036c72cbe0b9c4f2d4f9cf400e0fcdba427431766f"
+   "sha256": "c5ec212a685a9ed2390df7cd66a001299bc0884176ecfb02c4eb0e11ea4b5eeb"
   },
   "pruebas/tests/test_t548_aserciones_texto.py": {
    "origen": "tests/test_t548_aserciones_texto.py",
@@ -2925,7 +2929,7 @@
   },
   "pruebas/tests/test_t599_p00_epoca.py": {
    "origen": "tests/test_t599_p00_epoca.py",
-   "sha256": "41576f077f2ffef1af6cc8d47613ffc035da447dfbf90673c715db44dd2bd181"
+   "sha256": "c2cd7a8210750641fe9d122a86b1331d0bf12e2d9343a0f9b1c4988f93be6199"
   },
   "pruebas/tests/test_t599_padron_29005.py": {
    "origen": "tests/test_t599_padron_29005.py",
