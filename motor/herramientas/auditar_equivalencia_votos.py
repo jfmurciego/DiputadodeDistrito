@@ -8,7 +8,7 @@ CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: 2019-11 falló en 6 provincias porque 8 secciones con votos no estaban en la tabla 2020 ni en el mapa 2023.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ HACE: por época y provincia lista las secciones con votos que no están ni en la tabla de su época ni en el mapa 2023
-  (la tabla solo lista lo que cambia: lo ausente es identidad y debe existir en `datos/composicion/congreso_*.csv`).
+  (la tabla solo lista lo que cambia: lo ausente es identidad y debe existir en la composición nacional de motor/datos/composicion).
   Con `--verificar` exige que cada fichero del Observatorio tenga el sha256 fijado en orchestracion/fuente_nazioenbehatokia.json
   (sin él el resultado es solo indicativo). Salida: TSV (epoca, provincia, seccion, votos_candidaturas, estado).
 Uso: python motor/herramientas/auditar_equivalencia_votos.py --votos DIR [--verificar] [--salida TSV]
@@ -22,12 +22,16 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]  # motor/
+if str(RAIZ) not in sys.path:
+    sys.path.insert(0, str(RAIZ))
+from ddd_core.territorio_ids import fichero_por_id, ids_nuevos  # noqa: E402  (T-220: ámbito por resolutor)
 ANIO = {"201111": "2012", "201512": "2015", "201606": "2016", "201904": "2019", "201911": "2020"}
 
 
 def mapa_2023(raiz: Path = RAIZ) -> set:
     out = set()
-    for f in sorted((raiz / "datos/composicion").glob("congreso_*.csv")):
+    for t in ids_nuevos("NAC"):
+        f = fichero_por_id(raiz / "datos/composicion", "{}.csv", t)
         with f.open(encoding="utf-8", newline="") as fh:
             out.update(r["seccion"] for r in csv.DictReader(fh))
     return out
