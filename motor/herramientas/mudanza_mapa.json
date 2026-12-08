@@ -1770,7 +1770,8 @@
   "no_mover": [],
   "no_mover_prefijos": [],
   "no_mecanicos": [
-    "motor/herramientas/ver_visor_v2_local.py"
+    "motor/herramientas/ver_visor_v2_local.py",
+    "pruebas/tests/test_skills_coherencia.py"
   ],
   "generados": [
     "orchestracion/*.json",

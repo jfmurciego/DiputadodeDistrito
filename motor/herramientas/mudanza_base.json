@@ -581,7 +581,7 @@
   },
   "pruebas/tests/test_visor_sin_terceros.py": {
    "origen": "pruebas/tests/test_visor_sin_terceros.py",
-   "sha256": "1244e14da4974c8ae0d8fd2b68b3339a14fd9254ef89306662ff083701856d7c"
+   "sha256": "a5d00ce9ce213fff4c755a284e7d84bf736c53d1c757c64c5f9dd846b9ec675a"
   },
   "pruebas/tests/test_visor_v2_botones.py": {
    "origen": "pruebas/tests/test_visor_v2_botones.py",
@@ -609,7 +609,7 @@
   },
   "pruebas/tests/test_visor_v4_datos_caidos.js": {
    "origen": "pruebas/tests/test_visor_v4_datos_caidos.js",
-   "sha256": "b47c0df65512bcda45c306aacf77d2cba022097aeb11a2cb535fa0a598fa2b7c"
+   "sha256": "95eefee472257b89d114adf6949f7a822173279737f9ac053a16a0000bf92809"
   },
   "pruebas/tests/test_visor_v4_datos_caidos_sitio_r2.py": {
    "origen": "pruebas/tests/test_visor_v4_datos_caidos_sitio_r2.py",
@@ -617,7 +617,7 @@
   },
   "pruebas/tests/test_visor_v4_epoca.js": {
    "origen": "pruebas/tests/test_visor_v4_epoca.js",
-   "sha256": "684310344f0e0286f38cbd330b2ed95ad52c6140ab191be23e7bc1605423a0b3"
+   "sha256": "2957dd78c038badfcedfae01373e285c2d1faa858af12c2b0653df8dcc947bfe"
   },
   "pruebas/tests/test_visor_v4_explorar.js": {
    "origen": "pruebas/tests/test_visor_v4_explorar.js",
@@ -641,11 +641,11 @@
   },
   "pruebas/tests/test_visor_v4_fuente_no_oficial.js": {
    "origen": "pruebas/tests/test_visor_v4_fuente_no_oficial.js",
-   "sha256": "b1ed8bab63ba60843dc25b7d7636322ca7f9598dc1d8043363bbad1fac3d13f8"
+   "sha256": "6e1e81c4aa84acc9032848370940a1c385f89992e50b9c43c607119098030bea"
   },
   "pruebas/tests/test_visor_v4_historico.js": {
    "origen": "pruebas/tests/test_visor_v4_historico.js",
-   "sha256": "3079eb7773c685a4997a6f489c6b659aa7f87bb74a3f6744a303d056106c11ac"
+   "sha256": "4d0be0db31122ae2c418fb7a260739d3f0a3bc54a595209ba4a1a9d85312200c"
   },
   "pruebas/tests/test_visor_v4_peso.py": {
    "origen": "pruebas/tests/test_visor_v4_peso.py",
