@@ -1902,5 +1902,8 @@
   "sin_profundidad": [
     "tests/fixtures/**",
     "tests/test_preflight_caceres_n08.py"
+  ],
+  "refijar_origenes": [
+    "tests"
   ]
 }

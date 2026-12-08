@@ -13,7 +13,7 @@ CAMBIOS: 1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_
   cambian un byte: fixtures, la huella N08 de Cáceres); con `pruebas/tests` en el mapa, el PYTHONPATH de workflows, `docker
   run` y Dockerfile lleva también `pruebas/` (el paquete sigue llamándose `tests`); `reescribir --solo GLOB` (acotado: tras
   fusionar, no reescribe todo el árbol); la marca `mudanza:vieja` en una línea conserva una ruta vieja a propósito (p. ej.
-  RUTAS_PROTEGIDAS con la ruta vieja y la nueva). `refijar` solo toca copias de workflows (`jobs:`) y los sha256 que refija cuentan como mecánicos (`shas_refijados`). `reescribir` no añade `motor/` en `relativas_al_motor` (como `rutas_viejas`).
+  RUTAS_PROTEGIDAS con la ruta vieja y la nueva). `refijar` solo toca copias de workflows (`jobs:`), solo con la mudanza en curso (`refijar_origenes`), y los sha256 que refija cuentan como mecánicos (`shas_refijados`). `reescribir` no añade `motor/` en `relativas_al_motor` (como `rutas_viejas`).
   1.3.0 (T-754 + T-750b2): une las dos 1.2.0 que salieron de la 1.1.0. De T-750b2 (docs/ → documentacion/ y archivo/docs/):
   `ajuste_profundidad` (scripts que suben a la raíz con `parents[k]`/`dirname`/`..` suben una más al pasar a `archivo/docs/`), cadenas
   `ROOT / "docs" / …` reescritas trozo a trozo, `RAIZ` entre las raíces conocidas, `.py`/`.sh` de docs con rutas reescritas,
@@ -237,7 +237,7 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             if r["buscar"] in res:
                 res = res.replace(r["buscar"], r["por"])
                 cuenta["reemplazo: " + r["buscar"][:30]] += 1
-    if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/")):
+    if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/")) and not mapa.get("_refijar"):
         # RUTAS_ROBOT de P90: la carpeta local `publicado/` (no la clave de R2) pasa a `datos/publicado/`
         res, k = re.subn(r"(\|)(?<!datos/)publicado/\.\+\\\.json", r"\1datos/publicado/.+\\.json", res)
         if k:
@@ -246,7 +246,7 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
         res, k = re.subn(r"(productos='\^\(web/visor/\|)(?!visor/v2/)", r"\1visor/v2/|", res)
         if k:
             cuenta["filtro productos (+visor/v2/)"] += k
-    if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")) and "Dockerfile" in orig:
+    if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")) and "Dockerfile" in orig and not mapa.get("_refijar"):
         res, k = re.subn(r"(?m)^(\s*)context: \.\n(?!\s*file:)", lambda m: f"{m.group(1)}context: .\n{m.group(1)}file: {orig['Dockerfile']}\n", res)
         res, k2 = re.subn(r"docker build (?!-f)(--pull )?", lambda m: f"docker build -f {orig['Dockerfile']} " + (m.group(1) or ""), res)
         if k + k2:
@@ -467,10 +467,23 @@ def cmd_seco(args) -> int:
     return 0
 
 
+def mapa_refijar(mapa: dict, orig: dict[str, str]) -> tuple[dict, dict[str, str]]:
+    """T-762: las copias congeladas de workflows solo reciben la mudanza EN CURSO (`refijar_origenes`): las reglas de fases
+    anteriores (motor/, PYTHONPATH, filtros de P90) no se les aplicaron en main y no se les aplican ahora."""
+    solo = mapa.get("refijar_origenes")
+    if solo is None:
+        return mapa, orig
+    m = dict(mapa)
+    m["mover"] = [e for e in mapa["mover"] if e["origen"] in solo]
+    m["reemplazos_workflows"] = [r for r in mapa.get("reemplazos_workflows", []) if r.get("tambien_legacy")]
+    m["_refijar"] = True
+    return m, {k: v for k, v in orig.items() if k in solo}
+
+
 def refijar_fixtures(mapa: dict) -> int:
     """Copias congeladas de workflows de `tests/fixtures`: se reescriben y se actualiza el sha256 que las fija en los tests."""
     import hashlib
-    orig = origenes(mapa, ficheros_versionados())
+    mapa, orig = mapa_refijar(mapa, origenes(mapa, ficheros_versionados()))
     cambios: dict[str, str] = {}
     for f in ficheros_versionados():
         if not (f.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and f.endswith((".yml", ".yaml"))) or "/raiz_congelada" in f:
@@ -524,6 +537,7 @@ def shas_refijados(commit: str, mapa: dict, orig: dict[str, str], raiz: Path = R
     """T-762: sha256 viejo → nuevo de las copias de workflows de las fixtures que `refijar` reescribe a partir de `commit`
     (los tests que las fijan cambian solo en esos sha256: reescritura mecánica)."""
     import hashlib
+    mapa, orig = mapa_refijar(mapa, orig)
     res = {}
     for ruta in subprocess.check_output(["git", "ls-tree", "-r", "--name-only", commit], cwd=raiz, text=True).split("\n"):
         if not (ruta.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and ruta.endswith((".yml", ".yaml"))) or "/raiz_congelada" in ruta:
@@ -554,7 +568,7 @@ def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: di
 def _reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: dict[str, str]) -> str:
     if "/raiz_congelada" not in ruta_nueva and ruta_nueva.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and ruta_nueva.endswith((".yml", ".yaml")) \
             and re.search(r"(?m)^jobs:", viejo):
-        return reescribir(viejo, ".github/workflows/" + Path(ruta_nueva).name, mapa, orig)[0]  # `refijar`
+        return reescribir(viejo, ".github/workflows/" + Path(ruta_nueva).name, *mapa_refijar(mapa, orig))[0]  # `refijar`
     texto = viejo if _exento(ruta_vieja, mapa) else reescribir(viejo, ruta_nueva, mapa, orig)[0]
     if _exento(ruta_vieja, mapa):
         if ruta_vieja == ruta_nueva or _coincide(ruta_vieja, mapa.get("sin_profundidad", [])):

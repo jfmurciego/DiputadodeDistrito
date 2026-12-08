@@ -38,7 +38,7 @@ import zenodo_deposito as z  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p50-publicacion-academica.yml"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t434_workflows" / "p50-publicacion-academica_1.1.0.yml"
-SHA_FIX = "09e21442683ecdf70fb0ea59e8de1f60f85e936d45761af8afee29c716b3c1d4"
+SHA_FIX = "b9ecf4db96cfde2b0eda9ad0f481285659482cdf328932876f2e86dfa8bac380"
 RETOMAR = "Retomar el depósito en Zenodo de la última versión"
 NUEVA = "Publicar una versión nueva"
 H = {t: hashlib.sha256(t.encode()).hexdigest() for t in ("aut01", "aut02", "nac42")}
