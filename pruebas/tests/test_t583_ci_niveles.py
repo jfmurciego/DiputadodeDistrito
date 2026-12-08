@@ -3,9 +3,12 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test de la CI por niveles (T-583, D-232; diseño T-547) en «P90 Automático» 1.6.0
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-770): el job `documentacion` reparte en 3 grupos (`doc_grupo_3`, matriz [1, 2, 3]); las comprobaciones leen los tres. El resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_t583_ci_niveles_v1.0.1_20261208.py
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t583_ci_niveles_v1.0.0_20261207.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t583_ci_niveles_v1.0.1_20261208.py
+ANTERIOR (1.0.0): archivo/legacy/tests/test_t583_ci_niveles_v1.0.0_20261207.py
 FECHA: 2026-12-07
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
@@ -76,10 +79,10 @@ class Clasificador(unittest.TestCase):
             with self.subTest(ficheros=ficheros):
                 o = self.clasificar("pull_request", ficheros)
                 self.assertEqual((o["documentacion"], o["robot"], o["web"]), ("true", "false", "false"))
-                grupos = [o["doc_grupo_1"].split(), o["doc_grupo_2"].split()]
-                todos = sorted(grupos[0] + grupos[1])
+                grupos = [o["doc_grupo_1"].split(), o["doc_grupo_2"].split(), o["doc_grupo_3"].split()]
+                todos = sorted(grupos[0] + grupos[1] + grupos[2])
                 self.assertEqual(todos, ["test_lee_claude", "test_lee_docs", "test_partes", "test_r015_invariantes", "test_t220_renombrado", "test_usa_ayudante"])
-                self.assertTrue(all(grupos))  # dos grupos, ninguno vacío, sin repetidos
+                self.assertTrue(all(grupos))  # tres grupos, ninguno vacío, sin repetidos
                 self.assertNotIn("test_codigo", todos)
 
     def test_control_negativo_todo_lo_demas_bateria_completa(self):
@@ -190,7 +193,7 @@ class ControlLectores(Clasificador):
             self.assertEqual(r.returncode, 0, r.stderr)
             o = dict(l.split("=", 1) for l in out.read_text().splitlines() if "=" in l)
         self.assertEqual(o["documentacion"], "true")
-        elegidos = set(o["doc_grupo_1"].split()) | set(o["doc_grupo_2"].split())
+        elegidos = set(o["doc_grupo_1"].split()) | set(o["doc_grupo_2"].split()) | set(o["doc_grupo_3"].split())
         self.assertEqual(sorted(esperados - elegidos), [], "lectores de la documentación fuera del nivel 1")
 
     def test_el_detector_ve_las_rutas_por_partes(self):
@@ -209,7 +212,7 @@ class Jobs(unittest.TestCase):
         self.assertEqual(j["documentacion"]["if"],
                          "${{ github.event_name == 'pull_request' && needs.cambios.outputs.documentacion == 'true' }}")
         self.assertEqual(j["documentacion"]["permissions"], {"contents": "read"})
-        self.assertEqual(j["documentacion"]["strategy"]["matrix"]["grupo"], [1, 2])
+        self.assertEqual(j["documentacion"]["strategy"]["matrix"]["grupo"], [1, 2, 3])
         self.assertIn("documentacion", j["pruebas"]["needs"])
         self.assertTrue(j["pruebas"]["if"].startswith("${{ always() && "))
 

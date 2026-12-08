@@ -1,6 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.9.0
+# VERSIÓN: 1.12.0
+# CAMBIOS: 1.12.0 (T-766): en el job `cambios`, el cálculo de los grupos de `documentacion` pasa a `repartir_tests.grupos_documentacion`, que descarta los módulos de EXCLUIDOS_DESCUBRIMIENTO (`test_preflight_caceres_n08`, que lee la disposición plana y fallaba en toda PR de solo documentación). Nada más cambia.
+# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.11.0_20261208.yml
+# CAMBIOS 1.11.0 (T-756): el guardián (con git y checkout, no la imagen de la suite) ejecuta `tests.test_t546_retirados_arbol` para que los topes de tamaño del árbol (820 MB, sin subirlo) dejen de saltarse «sin git».
+# CAMBIOS 1.10.0 (T-754, D-295): paso nuevo del guardián «Guardián de la mudanza del motor» (condición d: si la PR mueve ficheros a motor/ o toca el mapa, `mudanza.py huellas` y `blobs` contra la base); rutas de datos y PYTHONPATH con motor/; `revisor_comprobar` usa `exigir_revision.py` de main en motor/herramientas/ o, si main es anterior a la mudanza, en la raíz (`${E#motor/}`). D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR (1.10.0): archivo/legacy/workflows/p90-automatico_v1.10.0_20261208.yml
 # CAMBIOS 1.9.0: T-550 (D-287, propietario 05-12; excepción a T-293): la revisión independiente es obligatoria en toda PR que toque una ruta protegida,
 #   con o sin la etiqueta `revisar-ia`. `revisor_comprobar` decide con motor/herramientas/exigir_revision.py (código de `main`, sobre GET pulls/<n>/files; lista
 #   ausente, ilegible o de 3.000 ficheros = obligatoria) y da `listo` si hay etiqueta u obligación; sin `CLAUDE_CODE_OAUTH_TOKEN` o desde un fork, con
@@ -189,6 +194,9 @@ concurrency:
   group: ${{ github.event_name == 'pull_request' && contains(fromJSON('["opened","synchronize","reopened"]'), github.event.action) && format('ddd-pr-{0}-ci', github.event.pull_request.number) || format('ddd-run-{0}', github.run_id) }}
   cancel-in-progress: true
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+
 jobs:
   cambios:
     permissions: {contents: read}
@@ -229,7 +237,7 @@ jobs:
           RUTAS_DOC: '^((docs|documentacion|archivo/docs)/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|archivo/legacy/docs/.+\.md)$'
           LECTORES_DOC: 'docs/|documentacion/|archivo/docs/|["'']docs["'']|["'']documentacion["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'pruebas/tests/test_t220_renombrado.py pruebas/tests/test_r015_invariantes.py'
-          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|archivo/legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml)$'
+          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|archivo/legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/datos/.+\.(json|csv|md))$'
           RUTAS_ROBOT_CON_PRUEBAS: '^motor/territorios/[^/]+/config/|(^|/)fuentes_oficiales\.yaml$'  # T-637: contrato y declaración de fuentes: batería completa aunque sean de robot
         run: |
           set -uo pipefail
@@ -251,7 +259,7 @@ jobs:
           escribe() { # nombre regex
             if [[ "$EVENTO" == "push" ]] && { [[ "$files" == "todo" ]] || grep -qE "$2" <<<"$files"; }; then echo "$1=true" >> "$GITHUB_OUTPUT"; else echo "$1=false" >> "$GITHUB_OUTPUT"; fi
           }
-          escribe catalogo '^(motor/orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)\.json|datos/abiertos/INDEX\.json|datos/fuentes/catalogo_oficial\.yaml|motor/configuracion/(catalogo_preparacion|publicaciones)\.yaml|datos/(composicion|resultados)/MANIFEST\.json)$'
+          escribe catalogo '^(motor/orchestracion/(publicaciones_visor|archivo_r2|productos_publicos)\.json|datos/abiertos/INDEX\.json|datos/fuentes/catalogo_oficial\.yaml|motor/configuracion/(catalogo_preparacion|publicaciones)\.yaml|(motor/datos/composicion|datos/resultados)/MANIFEST\.json)$'
           escribe resultados '^(motor/orchestracion/publicaciones_visor\.json|motor/datos/composicion/MANIFEST\.json)$'
           escribe numeracion '^documentacion/registro/'
           # Push de un robot que solo registra datos o numera el registro: basta la comprobación de integridad (guardian).
@@ -277,19 +285,11 @@ jobs:
               grupos=""
               if (( rc == 0 )) && [[ -n "$lectores" ]]; then
                 rc=0; grupos="$(python3 - $lectores $BARRIDOS_DOC <<'PY'
-          import json, re, sys
-          from pathlib import Path
-          sys.path.insert(0, "herramientas")
-          from repartir_tests import pesos_de, repartir
-          leen = [Path(a) for a in sys.argv[1:]]
-          mods = {p.stem for p in leen if p.name.startswith("test_")}
-          ayudantes = sorted(p.stem for p in leen if not p.name.startswith("test_"))
-          if ayudantes:  # un test que importa o cita un ayudante que lee la documentación también entra
-              patron = re.compile(r"\b(" + "|".join(map(re.escape, ayudantes)) + r")\b")
-              mods |= {p.stem for p in Path("pruebas/tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
-          mods = sorted(mods)
+          import json, sys
+          sys.path.insert(0, "motor/herramientas")
+          from repartir_tests import grupos_documentacion  # T-766: sin EXCLUIDOS_DESCUBRIMIENTO
           tiempos = json.load(open("pruebas/tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
-          for g in repartir(pesos_de(mods, tiempos), 2):
+          for g in grupos_documentacion(sys.argv[1:], tiempos, 2):
               print(" ".join(g))
           PY
                 )" || rc=$?
@@ -410,6 +410,23 @@ jobs:
           # Profundidad 1000: una rama con más commits propios daría un falso positivo (falla en seguro, no deja pasar nada).
           git fetch --no-tags --depth=1000 origin "$BASE_SHA" "$HEAD_SHA"
           python motor/herramientas/comprobar_guardian_main.py coautores --base "$BASE_SHA" --head "$HEAD_SHA"
+      - name: Guardián de la mudanza del motor — huellas y blobs por nombre lógico (T-754)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Solo si la PR mueve ficheros a motor/ o toca el mapa de la mudanza o el de rutas lógicas (fetch del paso anterior).
+          cambios="$(git diff --name-status -M "$BASE_SHA" "$HEAD_SHA")"
+          # Un movido con más de un 50 % cambiado sale como borrado + añadido: X borrado y motor/X añadido también cuenta.
+          movidos="$(comm -12 <(git diff --name-only --no-renames --diff-filter=D "$BASE_SHA" "$HEAD_SHA" | sed 's#^#motor/#' | sort) \
+            <(git diff --name-only --no-renames --diff-filter=A "$BASE_SHA" "$HEAD_SHA" | sort))"
+          if [[ -n "$movidos" ]] || grep -qE '^R[0-9]*[[:space:]].*[[:space:]]motor/|[[:space:]]motor/herramientas/(mudanza_mapa\.json|rutas_logicas\.py)$' <<<"$cambios"; then
+            python motor/herramientas/mudanza.py huellas --ref "$BASE_SHA"
+            python motor/herramientas/mudanza.py blobs --ref "$BASE_SHA" --arbol "$HEAD_SHA"
+          else
+            echo "La PR no mueve ficheros a motor/ ni toca el mapa: sin comprobación de mudanza."
+          fi
       - name: Auditar cabeceras y legacy en checkout
         run: python -m unittest tests.test_r015_invariantes.GovernanceHeaders -v
       - name: Probar SHA inmutable frente a avance de main
@@ -428,6 +445,8 @@ jobs:
         run: |
           python -m pip install --disable-pip-version-check PyYAML==6.0.2
           python -m unittest tests.test_t585_poda_legacy_workflows tests.test_t545_legacy tests.test_workflow_safety tests.test_r038_operacion_limpia -v
+      - name: Topes de tamaño del árbol versionado (T-756; este job trae git, la imagen de la suite no)
+        run: python -m unittest tests.test_t546_retirados_arbol -v
 
   suite:
     permissions: {contents: read}
@@ -521,7 +540,7 @@ jobs:
 
           root = Path('.')
           configs = []
-          for path in sorted((root / 'territorios').glob('*/config/*_2025.yaml')):
+          for path in sorted((root / 'motor' / 'territorios').glob('*/config/*_2025.yaml')):
               data = yaml.safe_load(path.read_text(encoding='utf-8')) or {}
               meta = data.get('meta') or {}
               if meta.get('contract_level') != 'production_m01_m06':
@@ -719,7 +738,7 @@ jobs:
           read -r -a modulos <<<"$MODULOS"
           if (( ${#modulos[@]} == 0 )); then echo "::error::Grupo sin módulos: falla cerrado."; exit 1; fi
           echo "${#modulos[@]} módulos: $MODULOS"
-          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=1 -e PYTHONPATH=/app/tests --entrypoint python \
+          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=1 -e PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests --entrypoint python \
             "ddd-tests:${GITHUB_SHA}" -m unittest -v "${modulos[@]}" 2>&1 | tee ci-documentacion.log
 
   catalogo:
@@ -1252,13 +1271,14 @@ jobs:
           R2_WEB_BUCKET: ${{ vars.R2_WEB_BUCKET }}
           R2_SITIO_BUCKET: ${{ vars.R2_SITIO_BUCKET }}
           DATOS_WEB_ACTUAL: ${{ vars.DATOS_WEB_ACTUAL }}
+          PYTHONPATH: ${{ github.workspace }}/_main/motor
         run: |
           set -euo pipefail
           if [[ -z "${R2_PRUEBAS_BUCKET:-}" ]]; then echo "Sin R2_PRUEBAS_BUCKET: sin vista de pruebas."; exit 0; fi
           ficheros="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate --jq '.[].filename')"
           if ! grep -q '^web/visor/v4/' <<<"$ficheros"; then echo "La PR no toca web/visor/v4/: sin vista de pruebas."; exit 0; fi
-          python3 _main/herramientas/pruebas_web_r2.py montar --raiz . --destino /tmp/pruebas-web
-          python3 _main/herramientas/pruebas_web_r2.py subir --origen /tmp/pruebas-web --rama "$RAMA"
+          python3 _main/motor/herramientas/pruebas_web_r2.py montar --raiz . --destino /tmp/pruebas-web
+          python3 _main/motor/herramientas/pruebas_web_r2.py subir --origen /tmp/pruebas-web --rama "$RAMA"
 
   limpiar_pruebas:
     # T-430 paso 3a: en cada push a main, borra las vistas de pruebas de ramas sin PR abierta (sin calendario ni vigilante).
@@ -1319,7 +1339,7 @@ jobs:
         env:
           ANTES: ${{ github.event.before }}
           GH_TOKEN: ${{ github.token }}
-          PYTHONPATH: ${{ github.workspace }}
+          PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_SITIO_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SITIO_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
@@ -1476,7 +1496,8 @@ jobs:
           # Lista completa de ficheros de la PR; si falla la API o llega al tope de 3.000, `exigir_revision.py` la trata como ilegible (obligatoria).
           if ! gh api "repos/$GITHUB_REPOSITORY/pulls/$PR/files?per_page=100" --paginate | jq -s 'add' > ficheros.json; then echo null > ficheros.json; fi
           if [[ "$(jq 'if type == "array" then length else 0 end' ficheros.json)" -ge 3000 ]]; then echo null > ficheros.json; fi
-          decision="$(python3 motor/herramientas/exigir_revision.py --ficheros ficheros.json)"
+          E=motor/herramientas/exigir_revision.py; [[ -f "$E" ]] || E="${E#motor/}"  # T-754: main anterior a la mudanza
+          decision="$(python3 "$E" --ficheros ficheros.json)"
           echo "$decision"
           obligatoria="$(jq -r 'if .revision_obligatoria == false then "false" else "true" end' <<<"$decision")"
           echo "obligatoria=$obligatoria" >> "$GITHUB_OUTPUT"
