@@ -34,6 +34,15 @@ class DocumentacionExcluidos(unittest.TestCase):
         with mock.patch.object(repartir_tests, "EXCLUIDOS_DESCUBRIMIENTO", {}):
             self.assertIn(EXCLUIDO, _aplanar(repartir_tests.grupos_documentacion(leen, {}, 2)))
 
+    def test_la_capa_deshacer_restaura_el_snippet_y_falla_sin_el_nuevo(self):
+        sys.path.insert(0, str(ROOT / "pruebas"))
+        from tests import _t766
+        paso = {"id": "f", "run": "a\n" + _t766.NUEVO + "b"}
+        p = {"jobs": {"cambios": {"steps": [paso]}}}
+        self.assertEqual(_t766.deshacer(p)["jobs"]["cambios"]["steps"][0]["run"], "a\n" + _t766.VIEJO + "b")
+        with self.assertRaises(AssertionError):
+            _t766.deshacer({"jobs": {"cambios": {"steps": [{"id": "f", "run": "a"}]}}})
+
     def test_el_workflow_usa_la_funcion(self):
         y = (ROOT / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
         self.assertIn("grupos_documentacion", y)
