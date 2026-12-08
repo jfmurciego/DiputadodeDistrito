@@ -1,0 +1,110 @@
+"""T-769: el histórico toma el fichero del Observatorio del espejo de R2 (clave y sha256 de fuentes_r2.json) antes que del sitio vivo.
+Run 48128077444: el Observatorio cambió 201911/sekzioa/01.json y el histórico cayó con HUELLA_DISTINTA. Sin credenciales de R2: `cp` simulado."""
+import hashlib
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "motor"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
+import historico_campana as hc  # noqa: E402
+
+RUTA = "data/201911/sekzioa/01.json"
+BUENO = b'{"fichero": "el original fijado"}'
+CAMBIADO = b'{"fichero": "el sitio vivo lo ha cambiado"}'
+SHA = hashlib.sha256(BUENO).hexdigest()
+ENV = {"R2_BUCKET": "cubo", "R2_ACCOUNT_ID": "cuenta"}
+
+
+def sha(b):
+    return hashlib.sha256(b).hexdigest()
+
+
+class EspejoR2Primero(unittest.TestCase):
+    def setUp(self):
+        self.td = Path(tempfile.mkdtemp())
+        self.indice = self.td / "fuentes_r2.json"
+        self.escribir_indice(SHA)
+        self.destino = self.td / "trabajo" / RUTA
+        self.sitio = []
+
+    def escribir_indice(self, huella):
+        self.indice.write_text(json.dumps({"fuentes": {f"nazioenbehatokia/{RUTA}": {
+            "clave": f"arc-e/fuentes/nazioenbehatokia/data/201911/sekzioa/01_{SHA[:12]}.json", "sha256": huella}}}), encoding="utf-8")
+
+    def cp_con(self, contenido):
+        def cp(origen, destino, extra=None):
+            if contenido is None:
+                raise OSError("NoSuchKey")
+            Path(destino).write_bytes(contenido)
+        return cp
+
+    def sitio_con(self, contenido):
+        """Simula el sitio vivo en `_bajar` (la descarga real no existe en el test)."""
+        def bajar(url, destino, esperado, headers=None):
+            self.sitio.append(url)
+            Path(destino).parent.mkdir(parents=True, exist_ok=True)
+            Path(destino).write_bytes(contenido)
+            if sha(contenido) != esperado:
+                raise SystemExit(f"HUELLA_DISTINTA {url}: {sha(contenido)} != {esperado}")
+            return Path(destino)
+        return mock.patch.object(hc, "_bajar", bajar)
+
+    def llamar(self, cp):
+        with mock.patch.dict(os.environ, ENV):
+            return hc._bajar_espejo(RUTA, self.destino, SHA, cp=cp, indice=self.indice)
+
+    def test_sitio_cambiado_y_espejo_bueno_usa_el_espejo(self):
+        with self.sitio_con(CAMBIADO):
+            r = self.llamar(self.cp_con(BUENO))
+        self.assertEqual(r.read_bytes(), BUENO)
+        self.assertEqual(self.sitio, [], "con el espejo bueno no se toca el sitio vivo")
+
+    def test_espejo_ausente_y_sitio_cambiado_falla_cerrado_con_mensaje(self):
+        with self.sitio_con(CAMBIADO), self.assertRaises(SystemExit) as c:
+            self.llamar(self.cp_con(None))
+        m = str(c.exception)
+        for parte in ("ESPEJO_SIN_COPIA_VALIDA", "nazioenbehatokia/" + RUTA, "arc-e/fuentes/nazioenbehatokia/data/201911/sekzioa/01_" + SHA[:12],
+                      SHA, sha(CAMBIADO)):
+            self.assertIn(parte, m)
+
+    def test_espejo_con_otro_sha_falla_cerrado_sin_probar_el_sitio(self):
+        with self.sitio_con(BUENO), self.assertRaises(SystemExit) as c:
+            self.llamar(self.cp_con(CAMBIADO))
+        self.assertIn("ESPEJO_R2_HUELLA_DISTINTA", str(c.exception))
+        self.assertIn(SHA, str(c.exception))
+        self.assertEqual(self.sitio, [])
+        self.assertFalse(self.destino.exists())
+
+    def test_espejo_ausente_y_sitio_igual_al_fijado_sigue_permitido(self):
+        with self.sitio_con(BUENO):
+            r = self.llamar(self.cp_con(None))
+        self.assertEqual(r.read_bytes(), BUENO)
+        self.assertEqual(len(self.sitio), 1)
+
+    def test_sin_credenciales_de_r2_se_comporta_como_espejo_ausente(self):
+        with self.sitio_con(BUENO), mock.patch.dict(os.environ, {}, clear=True):
+            r = hc._bajar_espejo(RUTA, self.destino, SHA, cp=self.cp_con(CAMBIADO), indice=self.indice)
+        self.assertEqual(r.read_bytes(), BUENO)
+
+    def test_indice_de_r2_distinto_del_manifiesto_falla_cerrado(self):
+        self.escribir_indice(sha(CAMBIADO))
+        with self.sitio_con(BUENO), self.assertRaises(SystemExit) as c:
+            self.llamar(self.cp_con(CAMBIADO))
+        self.assertIn("ESPEJO_R2_INDICE_DISTINTO", str(c.exception))
+        self.assertEqual(self.sitio, [])
+
+    def test_ejecutar_usa_el_espejo_primero_y_los_sha_fijados_no_cambian(self):
+        fuente = (ROOT / "motor/herramientas/historico_campana.py").read_text(encoding="utf-8")
+        self.assertIn('_bajar_espejo(ruta, trabajo / "espejo" / ruta', fuente)
+        manifiesto = json.loads((ROOT / "motor/orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))
+        self.assertTrue(manifiesto["ficheros"]["data/201911/sekzioa/01.json"]["sha256"].startswith("922d77186460"))
+
+
+if __name__ == "__main__":
+    unittest.main()

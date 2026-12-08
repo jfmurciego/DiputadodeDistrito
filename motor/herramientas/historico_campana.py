@@ -3,7 +3,12 @@
 """Histórico de generales en el Gestor 2.0: plan y ejecución del paso A por provincia y elección (T-113).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.1 · FECHA: 2026-11-15 · ESTADO: candidato
+VERSIÓN: 1.6.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS 1.6.0 (T-769, run 48128077444: nac01 cayó con HUELLA_DISTINTA porque el Observatorio cambió 201911/sekzioa/01.json): el fichero del espejo se toma
+  de R2 por su clave y su sha256 de motor/orchestracion/fuentes_r2.json ANTES que del sitio vivo (`_bajar_espejo`, vía fuente_r2.bajar). Sin objeto en R2 o sin
+  credenciales, sigue el sitio vivo como hasta ahora, y solo vale si su sha256 es el fijado (política sin cambios). Objeto de R2 con otro sha256, o índice de R2 que no
+  coincide con el manifiesto: falla cerrado sin probar el sitio (ESPEJO_R2_HUELLA_DISTINTA / ESPEJO_R2_INDICE_DISTINTO). Sitio con otro sha256 y sin espejo: falla con
+  ESPEJO_SIN_COPIA_VALIDA (fuente, clave R2, sha esperado y obtenido). Ningún sha fijado cambia. El resto, idéntico.
 CAMBIOS: 1.5.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.5.0 (T-343): el contraste con el BOE acepta el mapa espejo→sigla BOE acreditado con ficheros
   (motor/configuracion/alias_siglas_boe_espejo.csv, generado por motor/herramientas/alias_boe_espejo.py con sha256 del espejo, del documento y del CSV
@@ -31,7 +36,7 @@ MOTIVO: D-10, D-12 y D-22 del propietario: la opción «histórico» del «0 Ges
   (reagregacion_historico.py --paquete + historico_m07m08.py) en las 52 provincias, una elección por campaña,
   empezando por 2019-11. Motor repetible: cada ejecución regenera desde fuentes con huella, nada se reutiliza.
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/historico_campana_v1.4.0_20261115.py
+ANTERIOR: archivo/legacy/herramientas/historico_campana_v1.5.1_20261115.py
 QUÉ HACE: `plan(ids, eleccion)` comprueba por territorio lo que el paso A necesita (elección soportada, M06 publicado en
   datos/abiertos/INDEX.json, composición en motor/datos/composicion/, fichero del espejo T-89 en su manifiesto) y devuelve la
   matriz; lo pedido y no soportado falla con NoDisponible; con «todos» se omite y se informa.
@@ -359,6 +364,38 @@ def _bajar(url: str, destino: Path, esperado: str, headers: dict | None = None) 
     return destino
 
 
+def _bajar_espejo(ruta: str, destino: Path, esperado: str, cp=None, indice: Path | None = None) -> Path:
+    """T-769: fichero del espejo del Observatorio. Primero R2 (clave y sha256 de fuentes_r2.json), después el sitio vivo.
+
+    Falla cerrado: el índice de R2 debe coincidir con el manifiesto; un objeto de R2 con otro sha256 no se sustituye por el
+    sitio; el sitio solo vale con el sha256 fijado. Sin objeto o sin credenciales sigue el sitio (política anterior)."""
+    from herramientas import fuente_r2
+    espejo = _json(raiz_motor(ROOT), ESPEJO)
+    nombre = f"{espejo['id']}/{ruta}"
+    kw = {k: v for k, v in (("cp", cp), ("indice", indice)) if v is not None}
+    try:
+        ficha = fuente_r2.ficha(nombre, **({"indice": indice} if indice is not None else {}))
+    except KeyError:
+        ficha = {}
+    if ficha.get("sha256") and ficha["sha256"] != esperado:
+        raise SystemExit(f"ESPEJO_R2_INDICE_DISTINTO {nombre}: fuentes_r2.json {ficha['sha256']} != manifiesto {esperado}")
+    clave = ficha.get("clave", "(sin entrada en fuentes_r2.json)")
+    if destino.exists() and sha256(destino) == esperado:
+        return destino
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    rc = fuente_r2.bajar(nombre, destino, **kw) if ficha else 3
+    if rc == 0 and sha256(destino) == esperado:
+        return destino
+    if rc not in (0, 3):  # 53: el objeto de R2 existe con otra huella; no se sustituye por el sitio
+        raise SystemExit(f"ESPEJO_R2_HUELLA_DISTINTA {nombre} (R2 {clave}): sha256 esperado {esperado}")
+    destino.unlink(missing_ok=True)
+    try:
+        return _bajar(espejo["url"] + ruta, destino, esperado)
+    except SystemExit as exc:
+        raise SystemExit(f"ESPEJO_SIN_COPIA_VALIDA {nombre}: R2 {clave} no disponible (sin objeto o sin credenciales) y el sitio vivo no cuadra "
+                         f"con el sha256 esperado {esperado} ({exc})")
+
+
 def _m06(territorio: str, destino: Path) -> Path:
     e = en_mapa(_json(ROOT, INDEX)["territorios"], territorio)  # INDEX sigue con ids viejos; el Gestor pasa nacNN
     if e is None:
@@ -388,7 +425,7 @@ def ejecutar(territorio: str, provincia: str, clave: str, trabajo: Path, salida:
     seccionado, padron = ROOT / "motor/inputs/seccionado_2025.zip", ROOT / "motor/inputs/65034.csv.zip"
     espejo = _json(raiz_motor(ROOT), ESPEJO)
     ruta = f"data/{clave}/sekzioa/{provincia}.json"
-    _bajar(espejo["url"] + ruta, trabajo / "espejo" / ruta, espejo["ficheros"][ruta]["sha256"])
+    _bajar_espejo(ruta, trabajo / "espejo" / ruta, espejo["ficheros"][ruta]["sha256"])  # T-769: R2 antes que el sitio
     hist = trabajo / "historicos"
     for año, h in (HISTORICOS if mapa == "2025" else {}).items():  # con 2023 basta la tabla versionada (T-328)
         _bajar(INE.format(año), hist / f"seccionado_{año}.zip", h)
