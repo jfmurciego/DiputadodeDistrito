@@ -195,7 +195,7 @@ def a_motor(valor):
 
 def a_motor_texto(texto: str, rel: str) -> str:
     """La mudanza aplicada a un workflow entero (`rel`, p. ej. `.github/workflows/auto-merge.yml`): como `refijar`, con el
-    PYTHONPATH de workflow. Para una copia de legacy/ que la mudanza no reescribió y se compara con una congelada refijada."""
+    PYTHONPATH de workflow. Para una copia de archivo/legacy/ que la mudanza no reescribió y se compara con una congelada refijada."""
     a_motor("")  # carga la mudanza
     mudanza, mapa, orig = _MUDANZA
     return mudanza.reescribir(texto, rel, mapa, orig)[0]
@@ -203,7 +203,7 @@ def a_motor_texto(texto: str, rel: str) -> str:
 
 def aplicar_texto(s: str) -> str:
     """Las adaptaciones de T-754 aplicadas a un texto de la mudanza (el inverso de `texto`): para ejecutar un paso de una
-    versión anterior congelada en legacy/ en el árbol con motor/."""
+    versión anterior congelada en archivo/legacy/ en el árbol con motor/."""
     for nuevo, viejo in PARES:
         if viejo and nuevo not in s:
             s = s.replace(viejo, nuevo)

@@ -8,7 +8,7 @@ CAMBIOS: 1.1.2 (T-763): `main()` registra el subcomando `desde-cadena` que ya ll
 NOMBRE DE VERSIÓN: Producto histórico por época en R2
 FECHA: 2026-12-08
 ESTADO: candidato (ensayo: no publica)
-ANTERIOR: legacy/herramientas/historico_epoca_r2_v1.1.1_20261207.py
+ANTERIOR: archivo/legacy/herramientas/historico_epoca_r2_v1.1.1_20261207.py
 CAMBIOS: 1.1.0 (T-599 PR 2b): `ids` (el campo «Territorios» de P00 con ids nacNN_hAAAA_MM pide los distritos de su época), `desde-cadena` (localiza lo que deja `contrato_historico_epoca.py cadena` y empaqueta), `filtrar` (deja en la matriz solo las provincias declaradas del catálogo lateral y lista las apartadas con su causa) y `eleccion-de-clave`. 1.0.0: fichero nuevo (T-599 PR 2a; revisor de #1399: subir con captura real, head-object que distingue «no existe», clave recompuesta y AwsFallo con mensaje de Actions).
 MOTIVO: la cadena `contrato_historico_epoca.py cadena` deja M06, M07/M08 y la PUERTA en carpetas locales del runner; P40 «Histórico» (PR 4)
   necesita leerlos de R2 con un manifiesto que acredite cada fichero, el linaje M06→M08 y el semáforo de D-154.

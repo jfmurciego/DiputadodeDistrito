@@ -10,8 +10,8 @@
 #   P40 NO exige un artefacto M06 vivo (el M06 sale del blob del registro, D-133): se quitan la comprobación de M06 vivo de la cadena y los outputs del M06 que nadie consumía.
 #   `simular` llega VACÍO por workflow_call (la 00): vacío = no simulado (solo el valor `true` simula).
 #   El M08 caducado en Actions solo avisa (el publicador lo recupera de R2, 3.16.0 del publicador).
-# ANTERIOR: ninguna (fichero nuevo); sustituye a legacy/workflows/desplegar-visor-publico_v3.6.0_20261116.yml, legacy/workflows/cadena-publicacion_v1.1.0_20261116.yml
-#   y legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml
+# ANTERIOR: ninguna (fichero nuevo); sustituye a archivo/legacy/workflows/desplegar-visor-publico_v3.6.0_20261116.yml, archivo/legacy/workflows/cadena-publicacion_v1.1.0_20261116.yml
+#   y archivo/legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml
 # workflow_call (entradas técnicas ocultas): la 00 (`publicar`), generar-alternativas-territoriales.yml (con ensemble; ese workflow se retira en T-377/D-138) y el Gestor por dispatch.
 # P43 (histórico por fecha) queda fuera: tarea aparte.
 name: P40 Publicación

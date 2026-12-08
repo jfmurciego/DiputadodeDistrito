@@ -13,7 +13,7 @@ MOTIVO: orden del propietario (09-11): el Gestor lanza TODO el histórico, tambi
   comunidad con sus propias fechas (motor/configuracion/calendario_autonomicas.csv, sin calendario común). Reproduce para
   las comunidades el paso A de las generales (historico_campana.py + historico_m07m08.py).
 CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/historico_autonomico_v1.0.1_20261112.py
+ANTERIOR: archivo/legacy/herramientas/historico_autonomico_v1.0.1_20261112.py
   historico_m07m08.py sin modificarlas)
 QUÉ HACE: `plan(comunidades, explicito)` devuelve, por comunidad, las elecciones del calendario (en alcance, no vigentes,
   con dato por sección en el Observatorio) y lo que falta (M06 publicado en motor/orchestracion/publicaciones_visor.json con

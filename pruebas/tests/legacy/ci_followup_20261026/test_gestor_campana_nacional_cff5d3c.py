@@ -1,7 +1,7 @@
 """Regresiones del gestor nacional, versión 0.0.1, 2026-10-10.
 Alcance: planificación pura y cierre de acreditación; estado: candidato.
 Cambio/motivo: coherencia con el resolver común, Ceuta y Extremadura.
-Anterior: legacy/tests/test_gestor_campana_nacional_v0.0.0.py (sin versión declarada).
+Anterior: archivo/legacy/tests/test_gestor_campana_nacional_v0.0.0.py (sin versión declarada).
 """
 import copy, json, os, re, shutil, subprocess, sys, tempfile, unittest
 import yaml

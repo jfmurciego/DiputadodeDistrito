@@ -7,7 +7,7 @@ Cambio/motivo: 0.3.0 (T-27 fase c) las campañas con algoritmo distinto de Canó
   hasta 52 territorios; nombre visible «Nacional …» en el manifiesto y el resumen.
   0.1.0 parse_selection acepta «todos», números o nombres (sin tildes ni mayúsculas);
   0.0.1 consumir el plan común y distinguir reuso, generación y preparación.
-Anterior: legacy/herramientas/gestor_campana_nacional_v0.2.0_20261102.py
+Anterior: archivo/legacy/herramientas/gestor_campana_nacional_v0.2.0_20261102.py
 """
 from __future__ import annotations
 import argparse, hashlib, json

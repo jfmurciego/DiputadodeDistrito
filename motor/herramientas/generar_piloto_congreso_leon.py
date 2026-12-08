@@ -2,7 +2,7 @@
 """Materialize source-bound analytical candidates for one Congress province.
 
 Version: 1.1.0 (León audit-first repair and reusable province parameter; 2026-10-26)
-Predecessor: legacy/nac_piloto_20261026/herramientas/generar_piloto_congreso_leon.py
+Predecessor: archivo/legacy/nac_piloto_20261026/herramientas/generar_piloto_congreso_leon.py
 Analytical only: does not run M04-M06, certify a product, authorize production,
 or publish geometry. Existing candidates are audited before any repair.
 """

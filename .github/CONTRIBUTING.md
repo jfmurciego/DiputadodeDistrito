@@ -11,7 +11,7 @@ licencia [PolyForm Strict 1.0.0](LICENSE) para el código (no permite distribuir
 ## Flujo
 1. Abre una incidencia describiendo el problema o la mejora.
 2. Rama desde `main`, un cambio por causa, con su prueba.
-3. Los ficheros versionados suben su cabecera VERSIÓN y dejan copia en `legacy/` (ver `documentacion/POLITICA_DE_VERSIONES.md`).
+3. Los ficheros versionados suben su cabecera VERSIÓN y dejan copia en `archivo/legacy/` (ver `documentacion/POLITICA_DE_VERSIONES.md`).
 4. Cada PR añade su entrada en `documentacion/registro/AAAA-MM-DD_<rama>.md` (formato en `documentacion/registro/README.md`).
 5. La PR se fusiona con la CI «pruebas» en verde.
 

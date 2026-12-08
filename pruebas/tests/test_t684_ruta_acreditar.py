@@ -2,7 +2,7 @@
 PRUEBA: T-684, la ruta «acreditar» de la P00 llega a la evidencia pre-M04 y la P20 principal la recibe.
 VERSIÓN: 1.0.1
 FECHA: 2026-12-02
-ANTERIOR: legacy/tests/test_t684_ruta_acreditar_v1.0.0_20261202.py
+ANTERIOR: archivo/legacy/tests/test_t684_ruta_acreditar_v1.0.0_20261202.py
 CAMBIOS 1.0.1: T-598b: P24 sube la evidencia a R2 con producto_r2.py; el nombre está en `env.PRODUCTO` (antes `with.name`).
 CAMBIOS 1.0.0: fichero nuevo (D-273).
 MOTIVO: run 46907855327 (nac08). Tras una P10 separada, el catálogo tenía la evidencia de pre-generación PENDING y el

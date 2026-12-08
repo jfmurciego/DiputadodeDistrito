@@ -2,7 +2,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t78_rol_herramientas_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/tests/test_t78_rol_herramientas_v1.0.0_20261130.py
 CAMBIOS: T-518, cuatro tests de los límites de rol: lanzar workflows solo el operador; editar documentacion/PLAN.md solo el planificador.
 """
 from __future__ import annotations

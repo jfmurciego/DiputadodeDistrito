@@ -1,6 +1,6 @@
 # VERSIÓN: 1.1.2
 # CAMBIOS: 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): el test de mayúsculas mira también los nombres USADOS (no solo los asignados) y el asset ya subido sin MANIFIESTO publicado se compara o para. 1.1.0 (T-683c): -Edicion (2023, 2024, 2025), release/colección/assets por edición, padrón solo con 2025 y pasada completa, URL de las tres ediciones, variables de PowerShell que solo difieren en mayúsculas (no distingue) y el MANIFIESTO con dos espacios de ConvertTo-Json. 1.0.0 (revisión de #1249: patrones de completitud probados contra respuestas simuladas; token sin CRLF, prueba de cabecera previa): fichero nuevo (T-683): comprobaciones estáticas del guion de Windows y su equivalencia con el del Mac (PowerShell no está en la nube: no se ejecuta aquí).
-# ANTERIOR: legacy/tests/test_t683_espejo_windows_v1.1.1_20261203.py
+# ANTERIOR: archivo/legacy/tests/test_t683_espejo_windows_v1.1.1_20261203.py
 """T-683: espejo_windows.ps1 declara lo mismo que espejo_mac.sh (release, URL, assets, esquema del manifiesto) y respeta las reglas de Windows del propietario."""
 import json
 import re

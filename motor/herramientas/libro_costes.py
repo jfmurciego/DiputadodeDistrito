@@ -9,7 +9,7 @@ CAMBIOS 1.1.0 (T-513, D-217): límites de chat. Una fila nueva con `tokens` > 20
 CAMBIOS 1.0.0 (T-512, D-217): fichero nuevo. `documentacion/costes/libro.jsonl` con las 97 partidas del 14 al 28-11 (862,13 USD)
   copiadas a mano en ESTADO.md, TRASPASO_*, archivo/docs/traspasos/ y documentacion/registro/, importadas como `origen=historico`
   (sin id de sesión; cada fila lleva `fuente` fichero:línea) y el guion `--resumen`, `--comprobar`, `--anotar`.
-ANTERIOR: legacy/herramientas/libro_costes_v1.0.0_20261128.py
+ANTERIOR: archivo/legacy/herramientas/libro_costes_v1.0.0_20261128.py
 QUÉ HACE: solo biblioteca estándar, sin red ni modelo. Filas JSON, una por línea:
   fecha (AAAA-MM-DD), sesion (id `session_…`), rol, tarea, cost_usd, origen (`historico`|`nuevo`), fuente (histórica) o
   modelo/pr/tokens/linaje (opcionales, nuevas). Una fila nueva exige sesión y rol; las históricas están exentas.

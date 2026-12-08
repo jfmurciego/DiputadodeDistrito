@@ -20,9 +20,9 @@ from ddd_motor2.reglas import Criterio, Reglas  # noqa: E402
 from test_motor2_reglas import _contrato_aleatorio, _rejilla  # noqa: E402
 
 
-# Copia de la 1.1.0 dentro de pruebas/tests/: la imagen Docker de la CI excluye legacy/ (.dockerignore).
+# Copia de la 1.1.0 dentro de pruebas/tests/: la imagen Docker de la CI excluye archivo/legacy/ (.dockerignore).
 FIXTURE = ROOT / "pruebas/tests/fixtures/motor2_enumerar_v1_1_0/enumerar_v1_1_0.py"
-LEGACY = ROOT / "legacy/ddd_motor2/reglas/enumerar_v1.1.0_20261110.py"
+LEGACY = ROOT / "archivo/legacy/ddd_motor2/reglas/enumerar_v1.1.0_20261110.py"
 
 
 def _cargar_anterior():
@@ -66,7 +66,7 @@ def _traza(mod, p, r, presupuesto):
 class PodaConstantes(unittest.TestCase):
     def test_fixture_es_la_copia_legacy(self):
         if not LEGACY.is_file():
-            self.skipTest("legacy/ no está en la imagen")
+            self.skipTest("archivo/legacy/ no está en la imagen")
         cuerpo = FIXTURE.read_text(encoding="utf-8").split("\n", 1)[1]
         self.assertEqual(cuerpo, LEGACY.read_text(encoding="utf-8"))
 

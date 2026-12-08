@@ -40,7 +40,7 @@ CAMBIOS: 1.2.1 (T-443, 3.ª revisión de #988): con dos destinos (`ultimo/` y `p
   1.0.0: fichero nuevo (T-47).
 MOTIVO: los artefactos caducan a los 14 días y con ellos productos registrados en el catálogo (p. ej. M05 de
   Cantabria, run 41037133327).
-ANTERIOR: legacy/herramientas/archivar_artefactos_r2_v1.2.1_20261123.py
+ANTERIOR: archivo/legacy/herramientas/archivar_artefactos_r2_v1.2.1_20261123.py
 Uso: python motor/herramientas/archivar_artefactos_r2.py [--root-dir .] [--caduca-antes AAAA-MM-DD] [--max N] [--simular]
 Entorno: GITHUB_TOKEN, GITHUB_REPOSITORY; R2_BUCKET, R2_ACCOUNT_ID y credenciales AWS_* (aws cli) salvo --simular.
 Salida: 0 si todo lo archivable quedó archivado; 1 si hubo errores de copia.

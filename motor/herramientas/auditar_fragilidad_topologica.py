@@ -14,7 +14,7 @@ CAMBIOS: si OGR descarta `ddd_unit_id` por su representación GeoJSON, recupera 
 crudo y la vuelve a asociar de forma determinista por `id_field` antes del análisis.
 MOTIVO DEL CAMBIO: EXT-11 Run 34647064888 construyó M04 correctamente pero OGR omitió `ddd_unit_id`
 (`unsupported OGR type: 10`), bloqueando el auditor. Es el mismo fenómeno ya tratado por M05 wrapper 7.5.2.
-ANTERIOR: legacy/herramientas/auditar_fragilidad_topologica_v1.0.0.py
+ANTERIOR: archivo/legacy/herramientas/auditar_fragilidad_topologica_v1.0.0.py
 """
 from __future__ import annotations
 import argparse, io, json, sys, zipfile

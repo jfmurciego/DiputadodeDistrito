@@ -3,7 +3,7 @@ Scope: deterministic failure-closed validation of F10 receipts and task cards.
 Status: candidate. Change/reason: a newer same-year re-download inherits the F10 closure
 (estado_derivado_f10 1.1.4); another year still requires a new audit.
 CAMBIOS 1.1.7 (T-730): marca «# foto» / copia congelada.
-Previous: legacy/tests/test_f10_derived_doors_v1.1.6_20261205.py.
+Previous: archivo/legacy/tests/test_f10_derived_doors_v1.1.6_20261205.py.
 """
 from __future__ import annotations
 

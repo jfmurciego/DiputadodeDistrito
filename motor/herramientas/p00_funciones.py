@@ -4,7 +4,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0
 FECHA: 2026-12-08
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/p00_funciones_v1.0.0_20261201.py
+ANTERIOR: archivo/legacy/herramientas/p00_funciones_v1.0.0_20261201.py
 CAMBIOS 1.1.0: T-744: con «Regenerar desde la fuente acreditada» (`catalog_source`) el plan marca `acreditar` y
   `pre_m04_accreditation_planned` en true. Solo cambia CUÁNDO se planifica la acreditación existente; no toca la
   acreditación, el motor ni las huellas. «Desde el principio» y «Reutilizar» planifican igual que en la 1.0.0.

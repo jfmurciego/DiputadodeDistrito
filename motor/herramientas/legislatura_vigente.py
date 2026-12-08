@@ -4,37 +4,37 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.8.1 · FECHA: 2026-12-01 · ESTADO: candidato
 CAMBIOS: 1.8.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/legislatura_vigente_v1.8.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/legislatura_vigente_v1.8.0_20261207.py
 CAMBIOS 1.8.0: T-591a-3c: la 00 (`ejecucion-completa-proyecto.yml`) se retira y con ella `lanzar`, que solo ejecutaba el Gestor
   (retirado en T-591a-2): su sustituto es «Comprobar y lanzar» de P00 Campaña. Fuera `Territorio`, `run_campaign`, el
   relevo, `dispatch`, `registro_00` y la consulta de 00 en curso (`running_00`): `plan` ya no busca ejecuciones de la 00
   (no puede haber ninguna) y `--sin-api` se acepta sin efecto. `generar` y `plan`, idénticos.
-ANTERIOR (1.7.1): legacy/herramientas/legislatura_vigente_v1.7.1_20261201.py
+ANTERIOR (1.7.1): archivo/legacy/herramientas/legislatura_vigente_v1.7.1_20261201.py
 CAMBIOS 1.7.1: T-614: la 00 antigua pasa a llamarse «_P00 en retirada · 00 antigua»; TITLE_00 nuevo y los dos títulos anteriores siguen contando como en curso. El nombre nuevo contiene « · », así que `running_00` ya no parte el título: busca el prefijo. El resto, idéntico.
-ANTERIOR (1.7.0): legacy/herramientas/legislatura_vigente_v1.7.0_20261201.py
+ANTERIOR (1.7.0): archivo/legacy/herramientas/legislatura_vigente_v1.7.0_20261201.py
 CAMBIOS 1.7.0: T-591a-2: el Gestor (gestor-campanas.yml) se retira. Sin él no hay relevo `continuar`: al llegar al límite
   del job, `_relay` ya no lanza nada; anota los territorios sin terminar como «FALLO_SIN_RELEVO» (salida 1) para que el
   Operador los relance con la P00 nueva. Se retira `WF_GESTOR`. El resto, idéntico.
-ANTERIOR (1.6.0): legacy/herramientas/legislatura_vigente_v1.6.0_20261130.py
+ANTERIOR (1.6.0): archivo/legacy/herramientas/legislatura_vigente_v1.6.0_20261130.py
 CAMBIOS 1.6.0: T-594 (D-237), estado «datos oficiales pendientes»: `generar` copia del registro electoral `datos_oficiales: PENDIENTES`
   a la fila; `build_plan` da a esas filas el estado PENDIENTE_DATOS_OFICIALES y una única acción, `solo_mapas`, con publicar en «no»
   (ni `reutilizar`, ni `publicar`, ni incorporar resultados, aunque se pida publicar o forzar). `solo_mapas` lanza la 00 con
   `publication_mode=territorial_only`, `publish_result=false`, sin cadena electoral y «Ejecutar desde el principio»: la fuente
   territorial cambia de año (2025) y ni «Reutilizar» ni la fuente acreditada del catálogo (2023) sirven (D-236).
-ANTERIOR (1.5.3): legacy/herramientas/legislatura_vigente_v1.5.3_20261130.py
+ANTERIOR (1.5.3): archivo/legacy/herramientas/legislatura_vigente_v1.5.3_20261130.py
 CAMBIOS 1.5.3: T-586, un manifiesto de la 00 sin `election_date` cuenta siempre como de la elección por defecto (2023-07-23), no como de la fila: con
   una vigente en otra fecha (nacional 2026, autonómica con fecha propia) ya no da COMPLETO_SIN_PUBLICAR ni «publicar» (caso Huesca, run 43783149315).
-ANTERIOR (1.5.2): legacy/herramientas/legislatura_vigente_v1.5.2_20261130.py
+ANTERIOR (1.5.2): archivo/legacy/herramientas/legislatura_vigente_v1.5.2_20261130.py
 CAMBIOS 1.5.2: T-576, `territory_state` filtra los manifiestos de la 00 (COMPLETO_SIN_PUBLICAR/CADUCADO) por la elección (`election_date` del manifiesto = `fecha` de la fila);
   sin `election_date` (manifiestos anteriores) no se filtra. Un manifiesto 2023 ya no da «publicar» con la vigente 2026.
-ANTERIOR (1.5.1): legacy/herramientas/legislatura_vigente_v1.5.1_20261130.py
+ANTERIOR (1.5.1): archivo/legacy/herramientas/legislatura_vigente_v1.5.1_20261130.py
 CAMBIOS 1.5.1: T-572, `build_plan` pasa a `territory_state` la fecha vigente de cada territorio nacional (`fecha` de la fila), no la 2023-07-23 por
   defecto: con el registro en 2026 un M08 de 2023 ya no marca PUBLICADO. El M06 territorial de la elección por defecto (población 2023) cuenta también
   para la vigente (TERRITORIAL_CERTIFICADO → «reutilizar», que incorpora la electoral). Autonómicas y gemelos: igual que antes (M08 sin `election_date` = 2023).
-ANTERIOR (1.5.0): legacy/herramientas/legislatura_vigente_v1.5.0_20261116.py
+ANTERIOR (1.5.0): archivo/legacy/herramientas/legislatura_vigente_v1.5.0_20261116.py
 CAMBIOS 1.5.0: T-377 (D-138, D-139): se retira el ensemble del Gestor: sin WF_06 (`generar-alternativas-territoriales.yml`, a legacy sin sustituto), sin lanzar
   ni seguir la 06 (fases `cola_06`/`06`) y sin la columna «Ensemble» del plan; `build_plan` ya no acepta `ensemble`. Lo demás, idéntico.
-ANTERIOR (1.4.0): legacy/herramientas/legislatura_vigente_v1.4.0_20261116.py
+ANTERIOR (1.4.0): archivo/legacy/herramientas/legislatura_vigente_v1.4.0_20261116.py
 CAMBIOS 1.4.0: T-372 (D-134), WF_05 es p40-publicacion.yml («P40 Publicación»): el Gestor la lanza con `que_publicar=Territorios`, `territorios=<id>` y `simular=false` (P40 toma la última 00 válida del registro) y lista los runs del fichero nuevo.
 CAMBIOS 1.3.0: T-234 (relevo formal, D-82): la 00 del Gestor se lanza con `motor=motor2` (Deslinde 1.0) de forma explícita
   (`motor_00`; con `--estrategia` GerryChain, la ruta retirada m05, como el modo matriz del Gestor).
@@ -52,7 +52,7 @@ CAMBIOS 1.1.0: T-102, ámbito «congreso 350» (49 gemelos `congreso350_*`, K = 
   «legislatura completa» y «nacional» no los incluyen salvo que se pidan por territory_id (relevo `continuar`).
   Los gemelos nunca publican (D-18): 00 con publish_result=false y sin 05; «COMPLETO_SIN_PUBLICAR» → `nada`.
 CAMBIOS 1.3.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR (1.8.0): legacy/herramientas/legislatura_vigente_v1.3.1_20261116.py
+ANTERIOR (1.8.0): archivo/legacy/herramientas/legislatura_vigente_v1.3.1_20261116.py
 QUÉ HACE: T-86.
   - `generar` escribe `motor/configuracion/legislatura_vigente.yaml` desde los ficheros con fuente del repo
     (registro electoral, preparación de la legislatura y escaños oficiales del BOE), con su sha256; nada de memoria.

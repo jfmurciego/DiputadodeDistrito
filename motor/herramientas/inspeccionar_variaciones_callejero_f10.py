@@ -6,7 +6,7 @@
 # Status: active; never promotes a crosswalk or changes a door.
 # Changes: decode A/B/M destination/source semantics and retain exact record references.
 # Reason: the previous parser discarded A records and could not classify election-date scope.
-# Predecessor: legacy/herramientas/inspeccionar_variaciones_callejero_f10_v1.0.py
+# Predecessor: archivo/legacy/herramientas/inspeccionar_variaciones_callejero_f10_v1.0.py
 from __future__ import annotations
 import argparse, hashlib, io, json, urllib.request, zipfile
 from pathlib import Path

@@ -20,7 +20,7 @@ CAMBIOS: 1.2.0 (T-573, PR-1): subcomando ``conservar``: baja de Actions el estad
 CAMBIOS: 1.1.0 (T-302): también archiva los MANIFIESTO-*.tsv de cada release (índice de sus assets) y añade `listar` (BORRAR solo si todos
   los assets están en el índice con su sha256; si no, CONSERVAR). 1.0.0: fichero nuevo (T-302).
 MOTIVO: los seis ``almacen-m06-*`` (1,11 GB) son la única copia durable de sus artefactos (T-299).
-ANTERIOR: legacy/herramientas/almacen_m06_r2_v1.2.0_20261130.py
+ANTERIOR: archivo/legacy/herramientas/almacen_m06_r2_v1.2.0_20261130.py
 Entorno de ``archivar`` y ``conservar``: GH_TOKEN, R2_BUCKET, R2_ACCOUNT_ID y credenciales AWS_*.
 """
 from __future__ import annotations

@@ -2,7 +2,7 @@
 PRUEBA: T-598b, ensayo de una campaña con todos los territorios de la tabla maestra en UNA sola run (revisión de #1205).
 VERSIÓN: 1.0.1
 FECHA: 2026-12-05
-ANTERIOR: legacy/tests/test_t598b_ensayo_campana_v1.0.0_20261204.py (fichero nuevo)
+ANTERIOR: archivo/legacy/tests/test_t598b_ensayo_campana_v1.0.0_20261204.py (fichero nuevo)
 CAMBIOS: 1.0.1 (T-739): la CLI simulada entiende `s3api copy-object` (lo que usa ahora `producto_r2.py conservar`). 1.0.0: fichero nuevo.
 MOTIVO: revisión del Coordinador de #1205 (bloqueante 2): las rutas nuevas de R2 no se estrenan en real sin un ensayo con el
   número real de territorios en una run (claves sin colisión, volumen y tiempo acotados).

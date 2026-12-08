@@ -5,8 +5,8 @@ CAMBIOS 1.1.0: T-594 (D-237), sin borrar casos: el plan con la elección de 2026
   (`pruebas/tests/fixtures/t568_2023`) y lo pasa a 2026 sin la marca de pendiente; `PlanConRegistro2023` se comprueba sobre ese registro
   congelado (las elecciones con datos, igual que hoy); el repositorio vivo (52 con los datos oficiales pendientes) espera literales:
   52 PENDIENTE_DATOS_OFICIALES, solo los mapas y sin publicar.
-ANTERIOR (1.0.1): legacy/tests/test_t572_plan_vigente_v1.0.1_20261130.py
-ANTERIOR (1.0.0): legacy/tests/test_t572_plan_vigente_v1.0.0_20261130.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t572_plan_vigente_v1.0.1_20261130.py
+ANTERIOR (1.0.0): archivo/legacy/tests/test_t572_plan_vigente_v1.0.0_20261130.py
 Raíz temporal de T-568 (`raiz_temporal` + `a_2026`: registro y preparación en 2026-11-29, M08/M06 publicados de 2023).
 Los valores esperados son literales: 52 provincias del Congreso, vigente 2026-11-29 (BOE-A-2026-20742) y 2023-07-23.
 """

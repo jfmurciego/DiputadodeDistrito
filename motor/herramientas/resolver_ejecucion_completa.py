@@ -13,7 +13,7 @@ CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac
 CAMBIOS 1.1.2 (T-349): el artefacto territorial registrado se compara con igualdad exacta con el id canónico (sin alias del id viejo);
   descartar_registros_no_canonicos: en TODOS los modos, la fuente territorial, el M06, la fuente electoral y el M08 registrados
   con id no canónico se descartan antes de planificar (catalog_state.non_canonical_discarded) y se preparan/generan de nuevo.
-ANTERIOR: legacy/herramientas/resolver_ejecucion_completa_v1.1.1_20261115.py
+ANTERIOR: archivo/legacy/herramientas/resolver_ejecucion_completa_v1.1.1_20261115.py
 """
 from __future__ import annotations
 

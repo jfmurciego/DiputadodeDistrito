@@ -3,7 +3,7 @@
 # VERSIÓN: 1.15.1
 # CAMBIOS: 1.15.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.15.0: T-746b: el resumen de la subida a R2 (`Resumen de la subida a R2 (T-510)`) sale con 1 cuando algún paso no terminó bien (antes solo avisaba con `::error::R2_SUBIDA_FALLIDA` y el job quedaba en `success`: run con TERRITORIOS_DESAPARECEN en `datos_web` dado por bueno). Pages ya está desplegada y no se ve afectada: solo cambia el color del job. Los pasos de la subida siguen con `continue-on-error` (el resumen necesita su resultado y `web_r2` depende de `datos_web`). El resto, idéntico.
-# ANTERIOR: legacy/workflows/p40-publicacion_v1.14.0_20261206.yml
+# ANTERIOR: archivo/legacy/workflows/p40-publicacion_v1.14.0_20261206.yml
 # CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -14,27 +14,27 @@
 #   (campaña anterior a T-598b), Actions y, si caducó, el mínimo M06 de T-733 (si tampoco está, la misma línea). En la rama
 #   «completa» (un run que no es de campaña), la selectiva y la completa de Actions pasan por el envoltorio de T-721
 #   (`descargar_artefacto`, un patrón por llamada). El resto, idéntico.
-# ANTERIOR (1.13.0): legacy/workflows/p40-publicacion_v1.13.0_20261204.yml
+# ANTERIOR (1.13.0): archivo/legacy/workflows/p40-publicacion_v1.13.0_20261204.yml
 # CAMBIOS 1.13.0: T-733: en la descarga de una campaña (`<run>:<espacio>`), si `gh run download` falla, `motor/herramientas/p40_respaldo_r2.py
 #   --campana` comprueba por la API que el `ddd-state-<run>-M06-<espacio>` caducó y restaura de R2 `ddd-minimo-<run>-M06-<espacio>`
 #   (sha256 del índice `motor/orchestracion/archivo_r2.json`, MANIFEST_MINIMO y `artifact_digest` del manifiesto de la campaña en git); el
 #   manifiesto se sigue tomando de git y se aplica la misma `lista_completa`. Solo el mapa (sin M08). Cualquier desajuste: el territorio PARA
 #   con P40_PRODUCTO_CADUCADO; un artefacto no caducado conserva el error de siempre. El resto, idéntico.
 # MOTIVO 1.13.0: las 52 provincias nacionales de 2026 tienen su M06 solo en Actions (caduca desde el 16-12, run 46941228328) y su mínimo en R2.
-# ANTERIOR (1.12.1): legacy/workflows/p40-publicacion_v1.12.1_20261204.yml
+# ANTERIOR (1.12.1): archivo/legacy/workflows/p40-publicacion_v1.12.1_20261204.yml
 # CAMBIOS 1.12.1: T-677 (T-554): permisos por job. El bloque del workflow baja a `contents: read`, `actions: read`; `publicar` declara
 #   los cuatro que heredaba (contents y pages de escritura, actions de lectura, id-token) y `preparar` solo `contents: write` y
 #   `actions: read` (pierde Pages e id-token, que no usa). `resolver` y `subir_r2` ya declaraban los suyos. El resto, idéntico.
 # MOTIVO 1.12.1: revisión de las operaciones irreversibles (revisión de seguridad T-677): mínimo privilegio en la publicación.
-# ANTERIOR (1.12.0): legacy/workflows/p40-publicacion_v1.12.0_20261203.yml
-# ANTERIOR (1.11.1): legacy/workflows/p40-publicacion_v1.11.1_20261203.yml
+# ANTERIOR (1.12.0): archivo/legacy/workflows/p40-publicacion_v1.12.0_20261203.yml
+# ANTERIOR (1.11.1): archivo/legacy/workflows/p40-publicacion_v1.11.1_20261203.yml
 # CAMBIOS 1.12.0: T-709 (urgente, aprobado por el propietario; decisión del Planificador 03-12: una sola `lista_completa`, la de lo que leen los pasos siguientes: `decision.json` solo se pide si `production_status.json` no trae `params` (production_metadata lee `params` de una u otra), la contigüidad se pide como hasta ahora; tras restaurar de R2 se aplica esa misma lista y, si falta algo, el territorio PARA con `P40_PRODUCTO_CADUCADO`; R2 solo guarda `ddd-minimo` y `ddd-audit-electoral`, no la auditoría ni la decisión): la P40 de Ceuta y Melilla (run 47074766323) dio LOTE_RECHAZADO porque los runs vigentes de aut18 y aut19 (43755466122 y 43755885850) caducaron en Actions (404) y la descarga completa salía con error sin mirar R2. Si `gh run download` falla en la rama «completa», `motor/herramientas/p40_respaldo_r2.py` comprueba por la API que el run caducó y toma de R2 el paquete `ddd-minimo-<run>-M08` (D-179) con su sha256 contra `motor/orchestracion/archivo_r2.json`; si no está, PARA con `P40_PRODUCTO_CADUCADO` (territorio y run) y nunca elige otro run. Un run no caducado (5xx, red) conserva el error de siempre. La rama de campaña no cambia. Sin otros cambios.
-# ANTERIOR (1.11.0): legacy/workflows/p40-publicacion_v1.11.0_20261201.yml
+# ANTERIOR (1.11.0): archivo/legacy/workflows/p40-publicacion_v1.11.0_20261201.yml
 # CAMBIOS 1.11.1: T-695: la comprobación de M08 vivo (`vivo()`) y la espera de `github-pages-<intento>` piden el artefacto por nombre (`artifacts?name=`) y no las 100 primeras del run; con más de 100 artefactos daban «caducado»/«no visible» falsos. Sin otros cambios.
 # CAMBIOS 1.11.0: T-605 (D-243, revisión D-233): paso «Datos de «Busca tu distrito» (T-605)» tras promocionar la V4: `preparar_busca_distrito.py` toma de R2 (espejo único, sha256 comprobado; credenciales de R2 que ya usa la doble vuelta) el callejero del INE y deja `datos/calles/`, solo si la bandera de explorar.js está encendida; si algo falla degrada (buscador apagado en el sitio y `::warning::`), no bloquea; sin dependencia de www.ine.es en cada P40. Sin cambios en orden, concurrencias ni entornos.
-# ANTERIOR (1.10.0): legacy/workflows/p40-publicacion_v1.10.0_20261201.yml
+# ANTERIOR (1.10.0): archivo/legacy/workflows/p40-publicacion_v1.10.0_20261201.yml
 # CAMBIOS 1.10.0: T-598a (D-233, D-242): sin subir artefactos de Actions: la evidencia de la publicación (`.ddd-publication`) se guarda en R2. La descarga del sitio de Pages en `subir_r2` no cambia. El producto va a R2 con su sha256 en el mismo job (`motor/herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
-# ANTERIOR (1.9.0): legacy/workflows/p40-publicacion_v1.9.0_20261116.yml
+# ANTERIOR (1.9.0): archivo/legacy/workflows/p40-publicacion_v1.9.0_20261116.yml
 # CAMBIOS 1.9.0: T-582 (diseño T-535 aprobado, D-232): publicar con comprobación y vuelta atrás. (1) «Comprobar la promoción antes de desplegar (T-535)»:
 #   `publicar_doble_vuelta.py promover --comprobar` (valida sin escribir) antes de `upload-pages-artifact`: el caso del 26-11 (INFORME_SHA256_DISTINTO)
 #   para antes de lo público. (2) «Huella del sitio (T-535)»: `motor/herramientas/version_sitio.py escribir` deja `version.json` y `_sitio/ficheros.sha256`
@@ -47,7 +47,7 @@
 #   publicaciones (D-232). (5) Retención de las versiones en R2: `RETENCION_VERSIONES_WEB_DIAS` del job `publicar` (único sitio; 14 días, D-232);
 #   el artefacto de Pages sigue con su retención por defecto. Orden despliegue → registro → promover, concurrencias, entornos y un solo job de
 #   Pages, sin cambios.
-# ANTERIOR (1.8.2): legacy/workflows/p40-publicacion_v1.8.2_20261130.yml
+# ANTERIOR (1.8.2): archivo/legacy/workflows/p40-publicacion_v1.8.2_20261130.yml
 # CAMBIOS 1.8.2: T-379 3c-ii (opción A del Planificador, 20-11; puesto al día sobre la 1.8.1 el 29-11): en una campaña de P00 todos los territorios comparten run. Entradas ocultas
 #   `workflow_call` `que_publicar`, `territorios` y `ref` (vacías = como hasta ahora): P00 llama con «Territorios», los sanos y el
 #   sha del commit de cierre (`resolver` lo saca con ese ref para ver los manifiestos que escribió el cierre). El lote admite
@@ -60,11 +60,11 @@
 # CAMBIOS 1.4.0: T-430 fase 1 (D-186): paso «Datos de la web en R2 (T-430)» tras persistir el registro: `motor/herramientas/publicar_datos_web.py` sube los datos del
 #   sitio candidato (datos/, mapa/datos/, v2/datos/, data/) al bucket público de la web en `web/actual/` (solo la vigente, D-188: sube lo que cambió, verifica su sha256,
 #   reescribe `web/actual/actual.json` y borra lo que salió del índice, con tope: un candidato truncado o sin territorios aborta sin borrar). Solo desde `main` (otra rama no toca el índice de producción). Sin la variable `R2_WEB_BUCKET` no hace nada; `continue-on-error` mientras dure el ensayo en paralelo a Pages. El resto, idéntico.
-# ANTERIOR (1.8.1): legacy/workflows/p40-publicacion_v1.8.1_20261129.yml
+# ANTERIOR (1.8.1): archivo/legacy/workflows/p40-publicacion_v1.8.1_20261129.yml
 # CAMBIOS 1.8.1: T-379 PR 3b (G4, Planificador 19-11): `preparar` pide también `produccion` cuando lo llama P00 Campaña nueva (en vez de `registro`)
 #   (`github.workflow_ref` con `p00-campana.yml`; llamado, `github.workflow` es «P00 Campaña» y la condición de la 1.8.0 no la pedía).
 #   La 00 vieja, que también se llama «P00 Campaña», no cambia. Una frase de campaña D-52 no aprueba `produccion`. El resto, idéntico.
-# ANTERIOR (1.8.0): legacy/workflows/p40-publicacion_v1.8.0_20261129.yml
+# ANTERIOR (1.8.0): archivo/legacy/workflows/p40-publicacion_v1.8.0_20261129.yml
 # CAMBIOS 1.8.0: T-510 («solución B»): las dos subidas a R2 de la web («Datos de la web en R2 (T-430)» y «Web en R2 (T-430)») salen del job de Pages
 #   (`publicar`, entorno github-pages) a un job propio, `subir_r2`, con `environment: publicacion`, donde están R2_WEB_*, R2_SITIO_*, R2_WEB_BUCKET y
 #   R2_SITIO_BUCKET (en github-pages no llegaban: run 45900288067, «sin R2_WEB_BUCKET: no se sube nada», 0 objetos). `subir_r2` recibe el artefacto
@@ -72,34 +72,34 @@
 #   tras el despliegue (salidas `registro_persistido` y `artefacto_pages` de `publicar`, paso con `id: persistir`). Concurrencia propia `ddd-r2-web-prod`
 #   (en orden, sin cancelar). Un fallo de la subida no toca Pages: pasos con `continue-on-error`, ::error:: R2_SUBIDA_FALLIDA y una línea en el resumen del
 #   run. El job de Pages (entorno, concurrencia ddd-pages-prod, deploy-pages, registro y promover) no cambia de comportamiento.
-# ANTERIOR (1.7.0): legacy/workflows/p40-publicacion_v1.7.0_20261127.yml
+# ANTERIOR (1.7.0): archivo/legacy/workflows/p40-publicacion_v1.7.0_20261127.yml
 # CAMBIOS 1.7.0: T-454: paso «Esperar a que el artefacto github-pages sea visible (T-454)» entre `upload-pages-artifact` y `deploy-pages`. `deploy-pages` fallaba en 1 s con
 #   «No artifacts named "github-pages" were found» (runs 45362250945 y 45382628274): carrera con la visibilidad del artefacto recién subido. El paso consulta
 #   `actions/runs/<run>/artifacts` con espera creciente y tope (~90 s), artefacto con nombre único por intento (`github-pages-<intento>` en `upload-pages-artifact` y `artifact_name` de `deploy-pages`: al repetir el job `deploy-pages` veía dos «github-pages», run 45382628274 intento 2), margen de 10 s tras verlo y, si no aparece, solo avisa (::warning::) y deja que `deploy-pages` decida; no cambia ningún
 #   otro paso, orden ni condición (registro, R2 y promover, idénticos). Sin entradas ni secretos nuevos.
-# ANTERIOR (1.6.0): legacy/workflows/p40-publicacion_v1.6.0_20261124.yml
+# ANTERIOR (1.6.0): archivo/legacy/workflows/p40-publicacion_v1.6.0_20261124.yml
 # CAMBIOS 1.6.0: T-443 (D-198: `mapas/` solo lo escribe la publicación): paso «Promover la doble vuelta a mapas/ (T-443)» al final, DESPUÉS del
 #   despliegue en success (lo de `mapas/` es lo publicado): `motor/herramientas/publicar_doble_vuelta.py promover` copia tal cual (mismo sha256, comprobado
 #   en R2 tras subir) los ZIP y el informe del P75 fijado a `mapas/` y rehace sus `manifiesto.json`; no reescribe el fijado. Solo desde `main` y sin
 #   simulación; secretos R2 solo en el env del paso; un fallo da ::error y el job en rojo (la web ya está desplegada y lee la clave fijada). El resto, idéntico.
-# ANTERIOR (1.5.1): legacy/workflows/p40-publicacion_v1.5.1_20261123.yml
+# ANTERIOR (1.5.1): archivo/legacy/workflows/p40-publicacion_v1.5.1_20261123.yml
 # CAMBIOS 1.5.1: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.5.0): legacy/workflows/p40-publicacion_v1.5.0_20261123.yml
+# ANTERIOR (1.5.0): archivo/legacy/workflows/p40-publicacion_v1.5.0_20261123.yml
 # CAMBIOS 1.5.0: T-430 paso 2 (D-193/D-194, REDISENO_R2 §9): paso «Web en R2 (T-430)» tras el de los datos: `motor/herramientas/publicar_sitio_r2.py` sube el
 #   sitio candidato SIN los árboles de datos al bucket del sitio (raíz, ruta de hoy), páginas HTML al final, sha256 comprobado, índice `_sitio/actual.json`
 #   al final y borrado de lo que sale con la misma guarda que los datos. Solo desde `main`; sin la variable `R2_SITIO_BUCKET` no hace nada; secretos
 #   propios del bucket del sitio; solo si el paso de los datos terminó bien (id `datos_web`): nunca una web nueva sobre datos que no se
 #   subieron; `continue-on-error` mientras dure el ensayo en paralelo a Pages. Pages, registro y el resto, idénticos.
-# ANTERIOR: legacy/workflows/p40-publicacion_v1.4.0_20261122.yml
+# ANTERIOR: archivo/legacy/workflows/p40-publicacion_v1.4.0_20261122.yml
 # CAMBIOS 1.4.0: T-430 fase 1 (D-186): paso «Datos de la web en R2 (T-430)» tras persistir el registro: `motor/herramientas/publicar_datos_web.py` sube los datos del
 #   sitio candidato (datos/, mapa/datos/, v2/datos/, data/) al bucket público de la web en `web/actual/` (solo la vigente, D-188: sube lo que cambió, verifica su sha256,
 #   reescribe `web/actual/actual.json` y borra lo que salió del índice, con tope: un candidato truncado o sin territorios aborta sin borrar). Solo desde `main` (otra rama no toca el índice de producción). Sin la variable `R2_WEB_BUCKET` no hace nada; `continue-on-error` mientras dure el ensayo en paralelo a Pages. El resto, idéntico.
-# ANTERIOR (1.4.0): legacy/workflows/p40-publicacion_v1.3.0_20261120.yml
+# ANTERIOR (1.4.0): archivo/legacy/workflows/p40-publicacion_v1.3.0_20261120.yml
 # CAMBIOS 1.3.0: T-428 (D-184): la V4 es la versión OFICIAL. Paso nuevo «Promocionar la V4 como portada oficial» tras el de la V3
 #   (`motor/herramientas/preparar_portada_v4.py`): la V4 pasa de /v4/ a la raíz del sitio, /v4/ queda con redirecciones a la raíz y los
 #   recursos de la V1 se mueven a /v1/; la doble vuelta se escribe en `mapa/datos/` de la raíz; la validación comprueba la portada V4
 #   (antes `url=v3/`), Explorar, la V1 y las redirecciones. /v2/, /v3/, /docs/, /datos/ y /data/ no cambian. El resto, idéntico.
-# ANTERIOR (1.3.0): legacy/workflows/p40-publicacion_v1.2.0_20261120.yml
+# ANTERIOR (1.3.0): archivo/legacy/workflows/p40-publicacion_v1.2.0_20261120.yml
 # CAMBIOS 1.2.0: T-409 (D-172): paso «Doble vuelta de los territorios del Congreso para la V4»: `motor/herramientas/publicar_doble_vuelta.py` baja de R2 el resultado de P75 FIJADO en
 #   motor/configuracion/doble_vuelta_publicada.json (sin ese fichero no hace nada), verifica sha256 y escribe `v4/mapa/datos/` en el sitio candidato (datos de la doble vuelta y la geometría de los distritos, que sale del GeoJSON que este mismo P40 materializa en `datos/`, simplificada con tolerancia fija); mismas credenciales R2 que el resto, `contents: read`,
 #   sin datos en git, sin entradas nuevas. Además P40 copia `web/visor/v4/` completo al sitio candidato (dos líneas, junto al `cp` de V3: copia y borrado de lo listado en web/visor/v4/NO_PUBLICAR.txt; V2 y V3 no cambian) para que el visor V4 y su
@@ -109,8 +109,8 @@
 # CAMBIOS 1.1.0: T-377 (D-138, P28 Alternativas retirada sin sustituto): se quitan las entradas `workflow_call` `ensemble_release_tag`, `ensemble_sha256`,
 #   `scenario_id` y `scenario_strategy`, la ruta del ensemble (`resolver` ya no se salta; `publicar` corre si `preparar` terminó bien) y el paso
 #   «Resolver ensemble persistente solicitado»; los pasos `parse-run-ids` y `describe-production` ya no pasan escenario. El resto, idéntico.
-# ANTERIOR (1.2.0): legacy/workflows/p40-publicacion_v1.1.0_20261119.yml
-# ANTERIOR (1.0.0): legacy/workflows/p40-publicacion_v1.0.0_20261116.yml
+# ANTERIOR (1.2.0): archivo/legacy/workflows/p40-publicacion_v1.1.0_20261119.yml
+# ANTERIOR (1.0.0): archivo/legacy/workflows/p40-publicacion_v1.0.0_20261116.yml
 # CAMBIOS: T-372 (D-134, migración paso 5): fichero nuevo; sustituye a desplegar-visor-publico.yml 3.6.0 («P50 Publicación»), cadena-publicacion.yml 1.1.0 y
 #   _reutilizable-publicar-sitio.yml 3.17.0 (el publicador va dentro como el job `publicar`; mismos pasos, mismo entorno `github-pages`, mismos permisos y concurrencias).
 # MOTIVO: un solo botón sin parámetros técnicos: «qué publicar» (solo el sitio | territorios), `territorios` (códigos) y `simular` (marcado por defecto).
@@ -118,8 +118,8 @@
 #   P40 NO exige un artefacto M06 vivo (el M06 sale del blob del registro, D-133): se quitan la comprobación de M06 vivo de la cadena y los outputs del M06 que nadie consumía.
 #   `simular` llega VACÍO por workflow_call (la 00): vacío = no simulado (solo el valor `true` simula).
 #   El M08 caducado en Actions solo avisa (el publicador lo recupera de R2, 3.16.0 del publicador).
-# ANTERIOR: ninguna (fichero nuevo); sustituye a legacy/workflows/desplegar-visor-publico_v3.6.0_20261116.yml, legacy/workflows/cadena-publicacion_v1.1.0_20261116.yml
-#   y legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml
+# ANTERIOR: ninguna (fichero nuevo); sustituye a archivo/legacy/workflows/desplegar-visor-publico_v3.6.0_20261116.yml, archivo/legacy/workflows/cadena-publicacion_v1.1.0_20261116.yml
+#   y archivo/legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml
 # workflow_call (entradas técnicas ocultas): la 00 (`publicar`); el Gestor la lanza por dispatch.
 # P43 (histórico por fecha) queda fuera: tarea aparte.
 name: P40 Publicación

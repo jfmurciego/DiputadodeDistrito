@@ -2,8 +2,8 @@
 """T-434: P50 1.2.0 — paquete de Deslinde fuera del lote, «Retomar el depósito en Zenodo» y prueba sin Release pública.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t434_p50_retomar_v1.0.1_20261201.py
-ANTERIOR (1.0.0): legacy/tests/test_t434_p50_retomar_v1.0.0_20261201.py
+ANTERIOR: archivo/legacy/tests/test_t434_p50_retomar_v1.0.1_20261201.py
+ANTERIOR (1.0.0): archivo/legacy/tests/test_t434_p50_retomar_v1.0.0_20261201.py
 CAMBIOS 1.0.2 (T-678): el job `registrar_doi` y el paso «Guardar informe y sumas…» son nuevos de P50 1.5.0; las equivalencias los dejan fuera y solo ellos pueden hacer `git push`.
 CAMBIOS 1.0.1 (T-632): `_arbol` fija la fecha del commit de cada árbol temporal (GIT_AUTHOR_DATE/GIT_COMMITTER_DATE). Los dos
   árboles se comparan miembro a miembro y el hash del commit entra en LINAJE.json: si los commits caían en segundos
@@ -38,7 +38,7 @@ import zenodo_deposito as z  # noqa: E402
 
 WF = ROOT / ".github" / "workflows" / "p50-publicacion-academica.yml"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t434_workflows" / "p50-publicacion-academica_1.1.0.yml"
-SHA_FIX = "b9ecf4db96cfde2b0eda9ad0f481285659482cdf328932876f2e86dfa8bac380"
+SHA_FIX = "fb2533d3b789709610d1031cd0b4d882604942b6df40a24cba49f45033915e93"
 RETOMAR = "Retomar el depósito en Zenodo de la última versión"
 NUEVA = "Publicar una versión nueva"
 H = {t: hashlib.sha256(t.encode()).hexdigest() for t in ("aut01", "aut02", "nac42")}

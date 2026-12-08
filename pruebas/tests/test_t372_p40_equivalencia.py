@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """T-372 (D-134, paso 5): P40 Publicación sustituye a `desplegar-visor-publico.yml`, `cadena-publicacion.yml` y `_reutilizable-publicar-sitio.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.4 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t372_p40_equivalencia_v1.0.3_20261203.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.4 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t372_p40_equivalencia_v1.0.3_20261203.py
 CAMBIOS 1.0.4 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.3: T-677 (T-554): los permisos del workflow viejo se comparan con los de `publicar`; el workflow y `preparar` bajan a lo mínimo.
 CAMBIOS 1.0.2: T-708: un run más nuevo con mapa (cualquier status) y sin puerta 04 PARA la P40 (PUERTA_04_PENDIENTE) en vez de caer al viejo; caso real nac01 (46998529785).
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
-La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t372_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el
+La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t372_workflows/`, con sha256; en CI no hay `archivo/legacy/`). Si falta una o cambia su huella el
 test FALLA (no se salta). Controles negativos: un permiso, entorno, concurrencia, paso o comando cambiados se detectan.
 """
 import copy
@@ -31,9 +31,9 @@ ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t372_workflows"
 SHAS = {
-    "desplegar-visor-publico_3.6.0.yml": "73a32eceb4b2c54fc5b4e0cf572d48ddb9547d485869dfbb407b39cab1ff9b99",
-    "cadena-publicacion_1.1.0.yml": "a71649bdb03c4e48ea27d06ba9e28260b3f2ff0a8d1e7325ab83ca4955d225ab",
-    "reutilizable-publicar-sitio_3.17.0.yml": "b66b7f0d68b8688a520742afdb8a71191d46cd33c350e4a2f3eaf38ccc0483e2",
+    "desplegar-visor-publico_3.6.0.yml": "78bbb4a10e3bc989927a0d4d9d0326ca398e8564a1e4c70dd9979d3bd9b7c179",
+    "cadena-publicacion_1.1.0.yml": "3cb9286567d50aff0f7e5daf40765e2c1ee64228c75cadc3464f9e9145cc913e",
+    "reutilizable-publicar-sitio_3.17.0.yml": "b43ca90a7cc83759896e9a64f5b5049de3aec942f552a02bf030e4fa7c2e85d3",
 }
 # Las únicas sustituciones permitidas en el cuerpo del publicador: sus entradas pasan a salidas del job `preparar` (o del propio `inputs` del workflow_call).
 SUSTITUCIONES = [

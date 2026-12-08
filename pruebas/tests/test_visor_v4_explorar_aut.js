@@ -1,6 +1,6 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de interacción del Explorar de la V4 en el ámbito «Autonómico» (T-427)
- * VERSIÓN: 1.2.0 · FECHA: 2026-11-26 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_explorar_aut_v1.1.0_20261124.js
+ * VERSIÓN: 1.2.0 · FECHA: 2026-11-26 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_explorar_aut_v1.1.0_20261124.js
  * CAMBIOS: 1.2.0 (T-501): `flush` espera a que no haya fetch ni sha256 pendientes (10 vueltas seguidas, tope 15 s) en vez de 60 vueltas fijas: arregla el fallo intermitente de «Castilla-La Mancha» (línea 146). 1.1.0 (T-456): el mapa y la doble vuelta salen del mismo run (el del índice); Andalucía (aut01), Castilla y León (aut07) y Castilla-La Mancha (aut08) con el M08 publicado solo bajo autNN y otro más viejo bajo la clave legacy:
  *   gana el más reciente y la doble vuelta se pinta; ningún cartel «sin valor oficial» ni «no disponible».
  *   1.0.0: navegador simulado (mismo arnés que test_visor_v4_explorar.js) con un índice 1.1 sintético: Andalucía con doble vuelta (run 500),

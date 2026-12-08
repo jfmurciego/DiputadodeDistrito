@@ -2,10 +2,10 @@
 """T-377 (D-138, D-139, paso 8): P20 Distritos sustituye a `produccion-distritos.yml` y `_reutilizable-generacion-territorial.yml`;
 `generar-alternativas-territoriales.yml` (P28) se retira sin sustituto, con su rama en P40, el ensemble del Gestor y `motor/configuracion/ensemble/`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t377_p20_equivalencia_v1.0.1_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t377_p20_equivalencia_v1.0.1_20261201.py
 CAMBIOS 1.0.2 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
-La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t377_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su
+La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t377_workflows/`, con sha256; en CI no hay `archivo/legacy/`). Si falta una o cambia su
 huella el test FALLA (no se salta). Controles negativos: un permiso, paso, comando, `needs`, `if`, entorno o artefacto cambiados se detectan.
 """
 import copy
@@ -31,10 +31,10 @@ ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t377_workflows"
 SHAS = {
-    "produccion-distritos_8.3.0.yml": "e46d5dbff55e8fe75bf6f9c308f18aa9ee5d24c8f661e2ee5437daa579c7a2cb",
-    "reutilizable-generacion-territorial_1.6.0.yml": "eea92feb250e5c2144ae7f90e35e80a064734402d97162792ba167660aa591fd",
-    "generar-alternativas-territoriales_2.6.2.yml": "c1d706f856f76c2ef3177daa66fe022c853a0266686fc99afee1cae67a28fc5a",
-    "p40-publicacion_1.0.0.yml": "e9d45416571aca57ae88413a6e2a4fed1dfe7ddf23026204ecbbfa5e3abb4c24",
+    "produccion-distritos_8.3.0.yml": "2aca99d434fbc127204ccccbf43c42b91194a21a302e93183ff705759ddc81cf",
+    "reutilizable-generacion-territorial_1.6.0.yml": "15c20a1d318c50b212610e25d2c0aac2c4b26c3bba27c6261ca7443ecce7dc89",
+    "generar-alternativas-territoriales_2.6.2.yml": "d426c39b9ff8496e4e95817c165cdea517a0609919f8a723431fc49c87002a6e",
+    "p40-publicacion_1.0.0.yml": "d30979eadf7aa1e2ded45ee7956a26af6b8fe9f3747d4fe0d400212864bb6fb5",
 }
 # Rótulos del log (D-129; con espacio, sin «·»): P21 base y población, P22 adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto, P27 auditoría.
 ETIQUETAS = {"resolve": "P20", "official_sources": "P21", "m01": "P21", "m02": "P22", "m03": "P23", "internal_units": "P24",

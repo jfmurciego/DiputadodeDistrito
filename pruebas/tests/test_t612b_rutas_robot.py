@@ -2,7 +2,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t612b_rutas_robot_v1.0.0_20261205.py
+ANTERIOR: archivo/legacy/tests/test_t612b_rutas_robot_v1.0.0_20261205.py
 CAMBIOS 1.1.0: T-735: aut09 deja de ser ruta rechazada (RUTAS_ROBOT admite aut01..aut19 desde P90 1.8.3); el control negativo pasa a aut20.
 QUÉ PRUEBA: con P90 1.7.1 (D-249, orden del propietario), la lista que leen la captura y el cierre de «P00 Campaña»
   (`campana_estado.rutas_robot`) y el `grep -E` del job `cambios` admiten `motor/territorios/nacNN/config/nacNN_2025.yaml`,

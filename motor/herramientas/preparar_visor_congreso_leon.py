@@ -3,7 +3,7 @@
 
 Fecha: 2026-10-27. Alcance: materializar previsualización de candidatos N08.
 Estado: no productivo. Cambios/motivo: añadir SHA del archivo fuente y run ID.
-Predecesor: legacy/n08_pilot_pages_gate_20261027/current/herramientas/preparar_visor_congreso_leon.py.
+Predecesor: archivo/legacy/n08_pilot_pages_gate_20261027/current/herramientas/preparar_visor_congreso_leon.py.
 No certifica ni publica producto territorial. No altera geometrías originales;
 la unión disuelve secciones exclusivamente para representación cartográfica.
 """

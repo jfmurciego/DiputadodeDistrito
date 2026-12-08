@@ -5,7 +5,7 @@ VERSIÓN: 1.4.0
 FECHA: 2026-12-03
 CAMBIO: T-707: la comprobación de legacy ausente (DDD_SKIP_LEGACY_CHECK=1) deja de salir en verde sin
 comprobar nada: va en tests propios que se marcan skip con su motivo.
-ANTERIOR: legacy/tests/test_workflow_safety_v1.3.0_20261203.py
+ANTERIOR: archivo/legacy/tests/test_workflow_safety_v1.3.0_20261203.py
 """
 import os
 from pathlib import Path
@@ -31,7 +31,7 @@ class WorkflowSafety(unittest.TestCase):
     }
 
     def test_pesados_archivados_y_ci_sin_boton_manual(self):
-        archived=ROOT/"legacy/workflows/consolidacion-interfaz"
+        archived=ROOT/"archivo/legacy/workflows/consolidacion-interfaz"
         for active in self.ARCHIVED_MANUAL:
             self.assertFalse((WORKFLOWS/active).exists(),active)
 
@@ -55,7 +55,7 @@ class WorkflowSafety(unittest.TestCase):
         self.assertFalse({"scenario_id","scenario_strategy"}&set(viewer_triggers["workflow_call"]["inputs"]))  # T-377 (D-138): sin escenarios
 
     def test_retired_diagnostics_are_not_active_workflows(self):
-        # 2026-10-31: diagnósticos, F10, pruebas y smokes retirados a legacy/workflows/retirados_20261031/.
+        # 2026-10-31: diagnósticos, F10, pruebas y smokes retirados a archivo/legacy/workflows/retirados_20261031/.
         for name in (
             "diagnostico-eleccionesdb-grupo-a.yml",
             "diagnostico-fuentes-electorales-pendientes.yml",
@@ -63,7 +63,7 @@ class WorkflowSafety(unittest.TestCase):
             "adquirir-siel-andalucia-2026.yml",
         ):
             self.assertFalse((WORKFLOWS/name).exists(),name)
-            self.assertTrue((ROOT/"legacy/workflows/retirados_20261031"/name).exists(),name)
+            self.assertTrue((ROOT/"archivo/legacy/workflows/retirados_20261031"/name).exists(),name)
         self.assertFalse(
             (WORKFLOWS/"verificar-registro-eleccionesdb.yml").exists(),
             "El registro de las doce elecciones se valida dentro del productor del snapshot; no mantener polling cruzado.",
@@ -87,16 +87,16 @@ class WorkflowSafety(unittest.TestCase):
             return
         if os.environ.get("DDD_SKIP_LEGACY_CHECK")!="1":
             self.fail("legacy ausente fuera del entorno reproducible autorizado")
-        self.skipTest("legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
+        self.skipTest("archivo/legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
 
     def test_pesados_archivados_estan_en_legacy(self):
-        archived=ROOT/"legacy/workflows/consolidacion-interfaz"
+        archived=ROOT/"archivo/legacy/workflows/consolidacion-interfaz"
         self._exigir_legacy(archived)
         for historical in self.ARCHIVED_MANUAL.values():
             self.assertTrue((archived/historical).is_file(),historical)
 
     def test_workflows_sustituidos_estan_en_legacy(self):
-        archived=ROOT/"legacy/workflows/cleanup_2026-09-14"
+        archived=ROOT/"archivo/legacy/workflows/cleanup_2026-09-14"
         self._exigir_legacy(archived)
         for historical in self.SUSTITUIDOS.values():
             self.assertTrue((archived/historical).is_file(),historical)

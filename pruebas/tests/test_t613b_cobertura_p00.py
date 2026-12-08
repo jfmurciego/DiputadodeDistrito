@@ -3,17 +3,17 @@
 # VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ESTADO: candidato
 # CAMBIOS 1.0.3: T-598b: el paso de P10 baja el paquete registrado con producto_r2.py (sin R2, de Actions); la guarda del
 #   caducado es `[[ "$bajada" == 0 ]] ||`.
-# ANTERIOR (1.0.2): legacy/tests/test_t613b_cobertura_p00_v1.0.2_20261202.py
+# ANTERIOR (1.0.2): archivo/legacy/tests/test_t613b_cobertura_p00_v1.0.2_20261202.py
 # CAMBIOS 1.0.2: T-591a-3c PR 2 (D-245 4, decisión 1 del Planificador): `SinPaqueteElectoral` demuestra que sin paquete
 #   electoral el territorio se aparta en el cierre de P10 y P20 no corre (gemelo de `WorkflowPlanificar`); el paquete
 #   caducado se prueba ejecutando el paso real de P10 con `gh` simulado (revisión de #1168: la frase estaba en un comentario).
-# ANTERIOR: legacy/tests/test_t613b_cobertura_p00_v1.0.1_20261201.py
+# ANTERIOR: archivo/legacy/tests/test_t613b_cobertura_p00_v1.0.1_20261201.py
 # CAMBIO 1.0.1 (T-625): el bloque explícito se busca al nivel superior del script («\nif»), no en el `if` anidado
 #   de la rama de checkpoint (con su propio exit 46), y acaba en `validate_candidate "$PREPARED…` (ya sin `if`): si no,
 #   el trozo llegaba al exit 46 final y ocultaba la mutación del control negativo.
 # MOTIVO: D-251 (Planificador). Al borrar la 00 (`ejecucion-completa-proyecto.yml`) se quedan sin llamador
 #   `herramientas.consumir_par_fuentes_legislatura` («Verificar bytes de la fuente territorial acreditada») y
-#   la puerta temprana del paquete electoral (retirada en T-633, copia en legacy/herramientas).
+#   la puerta temprana del paquete electoral (retirada en T-633, copia en archivo/legacy/herramientas).
 #   - Bytes de la fuente territorial: HUECO ABIERTO (revisión de #1168). Nada en la cadena compara el sha256 de los
 #     bytes que P20 descarga con el digest acreditado: P20 solo valida el paquete con `seleccionar_paquete_fuentes` y el
 #     job `par` compara el digest de la API con el del recibo. Aquí no se da por cubierto; lo decide el Planificador.

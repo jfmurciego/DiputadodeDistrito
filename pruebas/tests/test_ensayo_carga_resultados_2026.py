@@ -3,13 +3,13 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_ensayo_carga_resultados_2026_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_ensayo_carga_resultados_2026_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 QUÉ PRUEBA: cuando Interior publique, el propietario suelta `02202611_MESA.zip` en el release
   `fuente-infoelectoral-02202611` y la carga sigue estos pasos (archivo/docs/NOCHE_29-11_HOJA_OPERADOR.md B-D). Aquí se ensayan
   con un ZIP sintético de las 52 provincias, byte a byte reproducible (fecha fija en cada ZipInfo, sin compresión) y con
   su sha256 fijado en el test:
-    1. `generar_contratos_infoelectoral_2026 generar --escribir`: 52 contratos, versión nueva y copia en legacy/.
+    1. `generar_contratos_infoelectoral_2026 generar --escribir`: 52 contratos, versión nueva y copia en archivo/legacy/.
     2. Con contratos y la marca `datos_oficiales: PENDIENTES` aún puesta, el registro es inválido (`MARCA_PENDIENTE_CON_CONTRATO`).
     3. `vigente_congreso_2026 --escribir` quita las 52 marcas; entonces el registro es válido y la 03 (resolve + convert,
        también por línea de órdenes) carga las 52 provincias con los totales esperados.
@@ -118,13 +118,16 @@ def sha256(p: Path) -> str:
 
 
 def raiz_temporal(td: Path) -> Path:
-    """Enlaces al repositorio salvo `motor/configuracion/` (copias de lo que se reescribe) y `legacy/` (vacío)."""
+    """Enlaces al repositorio salvo `motor/configuracion/` (copias de lo que se reescribe) y `archivo/legacy/` (vacío)."""
     r = td / "r"
     (r / "motor/configuracion").mkdir(parents=True)
-    (r / "legacy").mkdir()
+    (r / "archivo/legacy").mkdir(parents=True)
     for p in ROOT.iterdir():
-        if p.name not in {"motor", "legacy", ".git"}:
+        if p.name not in {"motor", "archivo", ".git"}:
             os.symlink(p, r / p.name)
+    for p in (ROOT / "archivo").iterdir():  # T-762: archivo/legacy real y vacío; el resto de archivo/, enlazado
+        if p.name != "legacy":
+            os.symlink(p, r / "archivo" / p.name)
     for p in (ROOT / "motor").iterdir():
         if p.name != "configuracion":
             os.symlink(p, r / "motor" / p.name)
@@ -182,7 +185,7 @@ class RutaDeCargaDeExtremoAExtremo(unittest.TestCase):
         self.assertIn("52 contratos válidos", buf.getvalue())
         despues = (raiz_motor(raiz) / g.CONTRATOS).read_text(encoding="utf-8")
         self.assertIn("# VERSIÓN: 1.3.0 · FECHA: 2026-11-29", despues)
-        self.assertEqual(next((raiz / "legacy/configuracion").glob("contratos_infoelectoral_v*.yaml")).read_text(encoding="utf-8"), antes)
+        self.assertEqual(next((raiz / "archivo/legacy/configuracion").glob("contratos_infoelectoral_v*.yaml")).read_text(encoding="utf-8"), antes)
         contratos = yaml.safe_load(despues)["contracts"]
         nuevos = {k: c for k, c in contratos.items() if k.endswith("_2026-11-29")}
         self.assertEqual(len(nuevos), 52)
@@ -237,7 +240,7 @@ class FallosQueParanSinEscribir(unittest.TestCase):
         with redirect_stdout(io.StringIO()):
             rc = g.main(["generar", "--zip", str(z), "--source-url", url, "--root-dir", str(raiz), "--escribir"])
         self.assertEqual((raiz_motor(raiz) / g.CONTRATOS).read_bytes(), antes, "no debe escribir tras un fallo")
-        self.assertEqual(list((raiz / "legacy").rglob("*.yaml")), [])
+        self.assertEqual(list((raiz / "archivo/legacy").rglob("*.yaml")), [])
         return rc
 
     def test_provincia_ausente_es_formato_no_encaja(self):

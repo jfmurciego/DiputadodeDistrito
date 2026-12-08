@@ -6,7 +6,7 @@ sigue exigiendo exactamente las 19 con CODAUTO 01–19.
 CAMBIOS 2026-11-01 (T-05): ``visible_name`` y ``visible_label`` dan el nombre público («Nacional Huesca»);
 ``format_territory_label`` conserva el nombre interno («Congreso Huesca»), que es el valor de los selectores.
 CAMBIOS 2026-11-08 (T-102): los gemelos «Congreso 350» (scope congreso_350) se muestran como «Nacional 350 …».
-ANTERIOR: legacy/herramientas/catalogo_territorios_pre_t102_20261108.py
+ANTERIOR: archivo/legacy/herramientas/catalogo_territorios_pre_t102_20261108.py
 """
 from __future__ import annotations
 

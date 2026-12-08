@@ -26,7 +26,7 @@ import archivar_artefactos_r2 as ar  # noqa: E402
 import doble_vuelta_cobertura as cob  # noqa: E402
 
 WF = ROOT / ".github/workflows/p30-resultados-electorales.yml"
-WF_ANTES = ROOT / "pruebas/tests/fixtures/t409_workflows/p30-resultados-electorales_1.0.1.yml"  # copia congelada (en CI no hay legacy/)
+WF_ANTES = ROOT / "pruebas/tests/fixtures/t409_workflows/p30-resultados-electorales_1.0.1.yml"  # copia congelada (en CI no hay archivo/legacy/)
 PASO_DV = "Doble vuelta con coaliciones (D-171; no fatal)"
 PASO_ARCHIVO = "Archivo en origen — M08 a R2 y votos por partido a git"
 EXTRA = '''          extra=(); [[ -d "$GITHUB_WORKSPACE/doble_vuelta" ]] && extra=(--extra "$GITHUB_WORKSPACE/doble_vuelta")\n'''

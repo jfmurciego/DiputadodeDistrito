@@ -9,7 +9,7 @@ MOTIVO: separar producción territorial de la generación de alternativas sin
 modificar el contrato ni la ejecución interna de GerryChain.
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.2.2 (T-730): marca «# foto» / copia congelada.
-ANTERIOR: legacy/tests/test_ensemble_integration_v1.2.1_20261205.py
+ANTERIOR: archivo/legacy/tests/test_ensemble_integration_v1.2.1_20261205.py
 """
 from __future__ import annotations
 
@@ -166,7 +166,7 @@ class IntegratedRunnerTests(unittest.TestCase):
             manifest = (ROOT / "motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
             self.assertIn(f"{EXPECTED_COMARCA_HASH}  inputs/COMARCAS.csv", manifest)
 
-        # T-377 (D-141 d): motor/configuracion/ensemble/aut02.json se retiró a legacy/ con P28; queda la fuente comarcal.
+        # T-377 (D-141 d): motor/configuracion/ensemble/aut02.json se retiró a archivo/legacy/ con P28; queda la fuente comarcal.
         self.assertTrue(
             (ROOT / "motor/territorios/aut02/config/continuidad_geometrica_2025.json").is_file()
         )
@@ -231,7 +231,7 @@ class IntegratedRunnerTests(unittest.TestCase):
             resumed = invoke(config, "--mode", "run", "--profile", "balanced")
             self.assertEqual(resumed["run"], {"executed": 1, "skipped": 0, "failed": 0})
 
-    def test_alternativas_retiradas_sin_sustituto(self):  # T-377 (D-138): P28 a legacy/; ddd_ensemble se queda
+    def test_alternativas_retiradas_sin_sustituto(self):  # T-377 (D-138): P28 a archivo/legacy/; ddd_ensemble se queda
         self.assertFalse((ROOT / ".github/workflows/generar-alternativas-territoriales.yml").exists())
         interface = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
         self.assertNotIn("generar_alternativas_gerrychain", interface)

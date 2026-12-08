@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: P75 trata cada comunidad por separado (T-682, D-266/D-270)
 VERSIÓN: 1.1.1 · FECHA: 2026-12-02 · ESTADO: candidato
 CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t682_p75_apartadas_v1.0.0_20261202.py
+ANTERIOR: archivo/legacy/tests/test_t682_p75_apartadas_v1.0.0_20261202.py
 FUNCIÓN: con una comunidad que no cuadra (aut02, cuadre.ok=false) y otra que sí (aut01), la buena sale publicable, la mala apartada con su motivo
   y el run no falla entero; sin ningún publicable, o con un fallo de infraestructura, el run sale rojo.
 """

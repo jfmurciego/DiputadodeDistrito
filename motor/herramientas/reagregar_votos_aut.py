@@ -10,7 +10,7 @@ CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada (también ante una excepción 
 CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: legacy/herramientas/reagregar_votos_aut_v1.0.3_20261206.py
+ANTERIOR: archivo/legacy/herramientas/reagregar_votos_aut_v1.0.3_20261206.py
 MOTIVO: tras cada P00 que cambia el run M08 vigente de una autonómica, los votos de `datos/resultados/doble_vuelta_autonomicas/<aut>/` quedan
   sobre el mapa anterior (`VOTOS_DE_OTRO_MAPA`, T-746). Reagregar exige el seccionado INE (2025 y el de la elección) y el padrón 65034, que la nube
   no puede bajar del INE (falta el intermedio FNMT): salen de R2 con el sha256 de `motor/orchestracion/fuentes_r2.json`, nunca del INE directo.

@@ -3,7 +3,7 @@
 # FICHERO: operacion/procedimiento.sh
 # VERSIÓN: 2.9.6
 # CAMBIOS: 2.9.6 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: legacy/procedimiento.sh/procedimiento_v2.9.5_20261207.sh
+# ANTERIOR: archivo/legacy/procedimiento.sh/procedimiento_v2.9.5_20261207.sh
 # NOMBRE DE VERSIÓN: Semilla M05 canónica reparada para GerryChain
 # FECHA: 2026-12-07
 # ESTADO: candidato
@@ -15,7 +15,7 @@
 #   semilla y se revalida; GerryChain arranca de ella (--initial). Sin semilla admisible falla cerrado.
 #   La inviabilidad de cardinalidad (una unidad por distrito) falla sin intentar la semilla canónica.
 # CAMBIOS 2.9.4 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR (2.9.5): legacy/procedimiento.sh/procedimiento_v2.9.4_20261207.sh
+# ANTERIOR (2.9.5): archivo/legacy/procedimiento.sh/procedimiento_v2.9.4_20261207.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
 export PYTHONPATH="$ROOT/motor${PYTHONPATH:+:$PYTHONPATH}"  # T-754: los paquetes del motor (herramientas, ddd_core) viven en motor/

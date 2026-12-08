@@ -8,23 +8,23 @@ CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_moto
 CAMBIOS 1.6.0 (T-599 PR 3b, diseño T-395 C15): `generar(..., kind="historico_m08")` y `--kind historico`: resultados ligeros de una elección
   histórica desde los `historico_m08` del registro, con salida propia datos/resultados/epoca/<AAAA-MM>/ (nunca pisa lo vigente); una elección sin
   entradas falla cerrado (RESULTADOS_SIN_ENTRADAS). Sin `--kind`, idéntico a 1.5.0.
-ANTERIOR (1.5.0): legacy/herramientas/resultados_ligeros_v1.5.0_20261114.py
+ANTERIOR (1.5.0): archivo/legacy/herramientas/resultados_ligeros_v1.5.0_20261114.py
 CAMBIOS 1.5.0 (T-291, D-65): `generar(..., eleccion)` y `--eleccion`; con una elección distinta de la por defecto la
   salida es datos/resultados/<elección>/ (salvo --salida explícita): nunca pisa la de 2023.
-ANTERIOR: legacy/herramientas/resultados_ligeros_v1.4.2_20261114.py
+ANTERIOR: archivo/legacy/herramientas/resultados_ligeros_v1.4.2_20261114.py
 CAMBIOS: 1.4.1: T-203, la constante viene de eleccion_por_defecto (ligero), no del registro (pyproj).
 CAMBIOS 1.4.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/resultados_ligeros_v1.4.1_20261112.py
+ANTERIOR: archivo/legacy/herramientas/resultados_ligeros_v1.4.1_20261112.py
 CAMBIOS: 1.4.0: T-203, ELECCION_POR_DEFECTO se importa de registro_publicaciones_visor en vez de repetir el literal.
-ANTERIOR: legacy/herramientas/resultados_ligeros_v1.3.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/resultados_ligeros_v1.3.0_20261110.py
 CAMBIOS: 1.3.0: T-201, `vigentes(registro, eleccion)` y `vigente_por_eleccion`: la vigente es la de (territorio, elección), nunca solo el run_id
   mayor; sin elección explícita, 2023-07-23 (entradas sin `election_date` incluidas). Salida idéntica si el registro no trae elecciones.
-ANTERIOR: legacy/herramientas/resultados_ligeros_v1.2.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/resultados_ligeros_v1.2.0_20261110.py
 CAMBIOS: 1.2.0: conserva todas las claves ajenas del MANIFEST (p. ej. «partidos_runs») y solo borra los CSV de territorios
   que su MANIFEST anterior listaba (no contraste_2023.csv ni otros ficheros ajenos) (T-114).
 CAMBIOS: 1.1.0: conserva la clave «partidos» del MANIFEST y no borra <territorio>_partidos.csv (T-67).
 MOTIVO: los votos por partido los escribe motor/herramientas/resultados_partidos.py en el mismo directorio.
-ANTERIOR: legacy/herramientas/resultados_ligeros_v1.1.0_20261108.py
+ANTERIOR: archivo/legacy/herramientas/resultados_ligeros_v1.1.0_20261108.py
 QUÉ HACE: por cada territorio con canonical_m08 vigente (el run más reciente) en motor/orchestracion/publicaciones_visor.json,
   lee el M08 (blob inmutable de git, verificado con su sha256) y escribe datos/resultados/<territorio>.csv con una fila por
   distrito: distrito, poblacion, votos_totales, ganador, votos_ganador, porcentaje_ganador (el M08 solo trae el ganador, no

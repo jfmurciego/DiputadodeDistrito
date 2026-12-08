@@ -5,9 +5,9 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: la P12 de aut17 (La Rioja, Parlamento 2023) sale del CSV oficial por mesa del Gobierno de La Rioja, no del snapshot de EleccionesDB (T-745)
 VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t745_larioja_p12_v1.0.1_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t745_larioja_p12_v1.0.1_20261207.py
 CAMBIOS 1.0.1 (T-745, revisor): la lista de secciones ordinarias va fijada en el contrato y `convert` exige igualdad exacta (pruebas con sección de más, de menos y cambiada).
-ANTERIOR (1.0.1): legacy/tests/test_t745_larioja_p12_v1.0.0_20261205.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t745_larioja_p12_v1.0.0_20261205.py
 FUNCIÓN: (1) el contrato real: URL, sha256 y bytes de los dos ficheros (literales medidos por el Planificador, 05-12), reparto oficial coherente y
   «reparto − CERA = suma sin CERA de bloques_partidos_autonomicas» (otra tabla gobernada, con su sha256); (2) conversión con un CSV sintético del MISMO formato
   (ISO-8859-1, «;», CRLF, varios años, pseudo-sección del CERA) con los valores esperados puestos a mano: votos por sección y partido, CERA fuera, años

@@ -2,11 +2,11 @@
 
 **Versión:** 1.3.0 — Multi-territorio y compatibilidad controlada
 **Fecha:** 2026-09-11
-**Anterior:** `legacy/docs/POLITICA_DE_VERSIONES_v1.2.2.md`
+**Anterior:** `archivo/legacy/docs/POLITICA_DE_VERSIONES_v1.2.2.md`
 
 ## Regla inviolable
 
-Ningún fichero funcional/versionado existente se sustituye sin conservar previamente su contenido anterior en `legacy/`. Las copias históricas son evidencia y no se reescriben para satisfacer reglas posteriores.
+Ningún fichero funcional/versionado existente se sustituye sin conservar previamente su contenido anterior en `archivo/legacy/`. Las copias históricas son evidencia y no se reescriben para satisfacer reglas posteriores.
 
 ## Versionado
 
@@ -52,7 +52,7 @@ Todo cambio funcional exige:
 
 ## Ramas
 
-`main` es la única rama permanente. Cualquier rama técnica temporal debe integrarse y eliminarse. Las versiones históricas viven en `legacy/`.
+`main` es la única rama permanente. Cualquier rama técnica temporal debe integrarse y eliminarse. Las versiones históricas viven en `archivo/legacy/`.
 
 ## Resultados
 

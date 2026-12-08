@@ -9,7 +9,7 @@ CAMBIOS 1.3.0 (T-736): `cuadre.excepcion_cera` {condiciones, referencia}: excepc
 CAMBIOS 1.2.0 (T-699b, D-266): `manifest_comunidad` con esquema cerrado de `fuera_de_distritos` (CERA/ausentes, `otros_votos`, y `votos_a_candidaturas` solo como referencia que debe cuadrar; cualquier otra clave es un error) y un único cálculo de `ok`: D-17 (0,5 %) sobre lo geolocalizable frente al total oficial SIN CERA, y el CERA, oficial o derivado, con las cuatro condiciones de D-274 (no negativo, ≤ 2 % del total oficial, participación menor que la de las mesas, exclusión documentada con sha256); sin esa evidencia, o sin total oficial independiente con fuente y sha256 verificados contra el fichero, la comunidad queda apartada con su motivo. `otros_votos` cuenta para D-17 (solo el CERA queda exento) hasta decisión del propietario.
 CAMBIOS 1.1.0 (T-645): `ok` sigue cuadre_autonomico (defecto y pérdida ≤ TOPE_D17); `manifest_comunidad` y `--comunidad-manifest DIR` derivan el MANIFEST de comunidad (forma de reagregacion_autonomicas) de los MANIFEST por elección, sin escribir cifras a mano.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: legacy/herramientas/doble_vuelta_votos_aut_v1.2.0_20261205.py
+ANTERIOR: archivo/legacy/herramientas/doble_vuelta_votos_aut_v1.2.0_20261205.py
 MOTIVO: T-426/T-427 (D-183). aut03 (Asturias) solo publica por municipio; aut14 (Murcia), por sección.
 QUÉ HACE: lleva `secciones.csv` (section_id, party, votes; Murcia, nivel sección) o `municipios.csv` (municipio, partido, votos;
   Asturias, nivel municipio) al formato de T-427: `<aut>_partidos.csv` (distrito, partido, votos; distrito = el de la composición

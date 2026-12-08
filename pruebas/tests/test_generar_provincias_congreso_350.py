@@ -1,4 +1,4 @@
-"""Versión 1.0.3; 2026-12-05; candidato. Anterior: legacy/tests/test_generar_provincias_congreso_350_v1.0.2_20261205.py
+"""Versión 1.0.3; 2026-12-05; candidato. Anterior: archivo/legacy/tests/test_generar_provincias_congreso_350_v1.0.2_20261205.py
 Cambio 1.0.3 (T-730): marca «# foto» en test_contract_changes_only_identity_paths_and_k (guardián T-728).
 Cambio 1.0.2 (T-637): el gemelo se compara con su 407 solo mientras los dos están en la misma referencia temporal. Cuando la
   campaña regenera el 407 con 2025 (D-236; nac43, P00 46776024414), el gemelo (K de los escaños de 2023, D-19) conserva su

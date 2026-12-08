@@ -3,7 +3,7 @@ las copias congeladas de P90 (`test_t366`, `test_t379_2a`, `test_t556`). Indepen
 Si algo no está, falla.
 
 VERSIÓN: 1.0.0 · FECHA: 2026-12-04
-ANTERIOR: — (nuevo; test auxiliar, sin copia en legacy/)
+ANTERIOR: — (nuevo; test auxiliar, sin copia en archivo/legacy/)
 """
 import copy
 

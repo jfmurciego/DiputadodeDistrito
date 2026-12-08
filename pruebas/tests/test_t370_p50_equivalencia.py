@@ -1,9 +1,9 @@
 # -*- coding: utf-8 -*-
 """T-370 (D-133, paso 4): P50 Publicación académica sustituye a `publicar-version-mapa.yml` sin cambiar paquete, SHA256SUMS, atestación ni entorno.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t370_p50_equivalencia_v1.0.0_20261116.py (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t370_p50_equivalencia_v1.0.0_20261116.py (fichero nuevo)
 CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
-La equivalencia se calcula contra una COPIA CONGELADA (`pruebas/tests/fixtures/t370_workflows/`, con sha256; en CI no hay `legacy/`). Si falta o cambia su
+La equivalencia se calcula contra una COPIA CONGELADA (`pruebas/tests/fixtures/t370_workflows/`, con sha256; en CI no hay `archivo/legacy/`). Si falta o cambia su
 huella el test FALLA (no se salta). Controles negativos: un permiso, entorno, acción, comando o `needs` cambiados se detectan.
 """
 import copy
@@ -22,7 +22,7 @@ from tests._uses_sin_version import cargar as cargar_sin_version
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t370_workflows" / "publicar-version-mapa_1.1.2.yml"
-SHA = "e945c56f4c24f35a4128f26b1de63490ed46941736e2bf2cf6ad61dc3c2e6939"
+SHA = "cdf862ed3168461bee5bb30e00063523751901e045b1be963e0b1028d6aedade"
 TAR = "tar --sort=name --mtime='1980-01-01 00:00Z' --owner=0 --group=0 --numeric-owner"
 FIND = "find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS"
 
@@ -153,7 +153,7 @@ class Equivalencia(Congelado):
     def test_cadena_ya_no_lanza_p50(self):
         self.assertFalse((WF / "cadena-publicacion.yml").exists())  # T-372: la cadena se funde en P40
         p40 = (WF / "p40-publicacion.yml").read_text(encoding="utf-8")
-        self.assertNotIn("p50-publicacion-academica", p40.replace("legacy/", ""))
+        self.assertNotIn("p50-publicacion-academica", p40.replace("archivo/legacy/", ""))
         self.assertNotIn("version_mapa", p40)
 
 

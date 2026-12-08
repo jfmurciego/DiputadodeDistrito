@@ -1,6 +1,6 @@
 """T-621: el texto de la portada no pisa el mapa de España a ningún ancho de escritorio ni a 390 px.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t621_portada_solape_v1.0.0_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t621_portada_solape_v1.0.0_20261201.py
 CAMBIOS 1.1.0: T-623: con DDD_EXIGE_PLAYWRIGHT=1 (job `web` de P90) la falta de node o playwright FALLA en vez de omitir el test.
 Lanza pruebas/tests/test_t621_portada_solape.js (Chromium de Playwright; se omite si no hay node o playwright). Con el styles.css
 de antes (D-246, #1159) falla de 1024 a 1440; con el arreglo, ningún ancho cruza.

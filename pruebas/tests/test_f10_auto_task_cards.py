@@ -1,7 +1,7 @@
 """Versión: 1.0.1; nombre: Regresiones de fichas autónomas F10; fecha: 2026-10-13.
 Alcance: hashes, identidad, READ_ONLY, informes y materialización del controlador.
 Estado: candidato. Motivo: rechazar informes que omitan el bloqueo contractual exacto.
-Anterior: legacy/tests/test_f10_auto_task_cards_v1.0.0_20261013.py.
+Anterior: archivo/legacy/tests/test_f10_auto_task_cards_v1.0.0_20261013.py.
 """
 import json
 from pathlib import Path

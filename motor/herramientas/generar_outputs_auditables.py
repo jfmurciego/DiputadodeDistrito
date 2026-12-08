@@ -14,7 +14,7 @@ RAZÓN DE EXISTENCIA: ningún módulo debe quedar representado solo por un conta
 ESTADO: vigente — R015 de gobernanza; lógica funcional heredada sin cambios.
 CAMBIOS: normaliza cabecera y predecesor legacy; no modifica algoritmo ni contrato funcional.
 MOTIVO: cerrar la deuda de auditoría y hacer verificable la disciplina de versiones.
-ANTERIOR: legacy/herramientas/generar_outputs_auditables_v1.0.0.py
+ANTERIOR: archivo/legacy/herramientas/generar_outputs_auditables_v1.0.0.py
 """
 from __future__ import annotations
 import argparse, hashlib, io, json, shutil, sys, zipfile

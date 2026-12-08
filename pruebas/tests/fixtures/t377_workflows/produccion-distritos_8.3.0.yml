@@ -18,7 +18,7 @@
 # CAMBIOS 8.1.4: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 8.1.5: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 8.1.6: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
-# ANTERIOR: legacy/workflows/produccion-distritos_v8.2.1_20261111.yml
+# ANTERIOR: archivo/legacy/workflows/produccion-distritos_v8.2.1_20261111.yml
 # MOTIVO: la Comunidad Valenciana acredita su declaración en evidencia versionada; la ruta fija leía config/fuentes_oficiales.yaml sin años y bloqueaba el run 40784680666.
 name: P20 Base territorial — P30 Distritos
 

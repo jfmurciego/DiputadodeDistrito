@@ -6,10 +6,10 @@ VERSIÓN: 1.5.1 · FECHA: 2026-12-01 · ESTADO: candidato
 CAMBIOS: 1.5.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.5.0 (T-591a-3c): se retira `lanzar` (solo lo usaba el Gestor, retirado en T-591a-2; el lanzamiento es «Comprobar y
   lanzar» de P00 Campaña) y la consulta de 00 en curso: `plan` (el «Plan del histórico» de la P00) queda idéntico.
-ANTERIOR (1.4.0): legacy/herramientas/gestor_campanas_2_v1.4.0_20261116.py
+ANTERIOR (1.4.0): archivo/legacy/herramientas/gestor_campanas_2_v1.4.0_20261116.py
 CAMBIOS: 1.4.0 (T-377, D-138): el ensemble se retira (P28 Alternativas, sin sustituto): «ensemble» distinto de «ninguno» falla al
-  planificar (NoDisponible, sin lanzar) en toda elección; ya no se leen las configuraciones de ensemble (retiradas a legacy/) ni se pasa a `build_plan`.
-ANTERIOR (1.3.1): legacy/herramientas/gestor_campanas_2_v1.3.1_20261116.py
+  planificar (NoDisponible, sin lanzar) en toda elección; ya no se leen las configuraciones de ensemble (retiradas a archivo/legacy/) ni se pasa a `build_plan`.
+ANTERIOR (1.3.1): archivo/legacy/herramientas/gestor_campanas_2_v1.3.1_20261116.py
 CAMBIOS: 1.3.0 (T-133): la campaña completa con tipo autonómico planifica también el histórico autonómico desde 2011
   (motor/herramientas/historico_autonomico.py: paso A por comunidad, cada una con su calendario); filas con `tipo`
   («general» o «autonomico») y una prueba de cada tipo. Las comunidades sin paso B se omiten con su motivo.
@@ -22,7 +22,7 @@ CAMBIOS: 1.1.0 (T-113): «histórico: generales 2019-11» planifica el paso A de
   elecciones históricas, el tipo autonómico, el mapa 350, el ensemble y publicar siguen fallando con mensaje claro.
   1.0.0: fichero nuevo.
 CAMBIOS 1.3.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/gestor_campanas_2_v1.3.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/gestor_campanas_2_v1.3.0_20261112.py
 QUÉ HACE: traduce las entradas del formulario «0 Gestor de Campañas», en el orden de D-22, a un plan de
   `legislatura_vigente.py` y, si «solo plan» está desactivado, lo lanza: 00 (con su cadena par → 00 electoral)
   → 05 si «publicar» = sí. «ensemble» solo admite «ninguno» (D-138).

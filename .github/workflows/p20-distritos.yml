@@ -2,7 +2,7 @@
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
 # VERSIÓN: 1.1.1
 # CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: legacy/workflows/p20-distritos_v1.1.0_20261207.yml
+# ANTERIOR: archivo/legacy/workflows/p20-distritos_v1.1.0_20261207.yml
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -10,13 +10,13 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Reanudación, paquete de fuentes, checkpoint,
 #   pre-M04, diagnósticos y registro leen de R2; el registro usa la ficha del producto (id = 13 primeros hex de la identidad).
 #   Archivo en origen desde el estado bajado de R2 (archivo_origen 1.0.9 `--estado-dir`).
-# ANTERIOR (1.0.17): legacy/workflows/p20-distritos_v1.0.17_20261204.yml
+# ANTERIOR (1.0.17): archivo/legacy/workflows/p20-distritos_v1.0.17_20261204.yml
 # CAMBIOS 1.0.17: T-686: «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz), sin artefacto de
 #   evidencia explícito, compara la fuente del catálogo con SOURCE_PACKAGE_RUN_ID/ARTIFACT_NAME/ARTIFACT_SHA256
 #   (motor/herramientas/puerta_paquete_p20.py); sin paquete o sin coincidencia en run, artefacto o sha256 para cerrada con
 #   GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE. Con artefacto explícito, como la 1.0.16.
 # MOTIVO 1.0.17: nac43 (catálogo con evidencia 2023 frente a paquete 2025): la puerta validaba el catálogo contra sí mismo.
-# ANTERIOR (1.0.16): legacy/workflows/p20-distritos_v1.0.16_20261204.yml
+# ANTERIOR (1.0.16): archivo/legacy/workflows/p20-distritos_v1.0.16_20261204.yml
 # CAMBIOS 1.0.16: T-716: en campaña, «Resolver territorio, edición y recorrido necesario» (resolver_interfaz) lee el catálogo
 #   del estado de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24, orden 20) y no el de main:
 #   `resolve --mode generation` exige generación habilitada o producto previo, y un territorio sin producto previo cuyo
@@ -26,7 +26,7 @@
 #   campaña, como la 1.0.15; en campaña sin capturas del territorio (orden <21): 26 «P20_VISTA_CAMPANA_VACIA».
 # MOTIVO 1.0.16: ensayo de cadena de T-715 (sin run real: en la campaña real todas las provincias tenían producto);
 #   puede afectar a Toledo (nac45) y Las Palmas (nac35) en la ronda final.
-# ANTERIOR (1.0.15): legacy/workflows/p20-distritos_v1.0.15_20261204.yml
+# ANTERIOR (1.0.15): archivo/legacy/workflows/p20-distritos_v1.0.15_20261204.yml
 # CAMBIOS 1.0.15: T-721: toda descarga de artefactos de este workflow pasa por `motor/herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
@@ -36,7 +36,7 @@
 #   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.0.15: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
 #   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
-# ANTERIOR (1.0.14): legacy/workflows/p20-distritos_v1.0.14_20261204.yml
+# ANTERIOR (1.0.14): archivo/legacy/workflows/p20-distritos_v1.0.14_20261204.yml
 # CAMBIOS 1.0.14: T-726: en campaña, M01-M03 (paso compartido `*module_steps`, solo STAGE M01/M02/M03) y «Preparar
 #   unidades internas» leen el contrato registrado en ESTA campaña: `campana_registro.py superponer --antes 20` re-aplica
 #   en el checkout, sin git, las capturas del territorio anteriores a P24 (P11 rematerializa ahí el contrato con el
@@ -46,13 +46,13 @@
 # MOTIVO 1.0.14: P00 47259703909, job 144810148661 (nac35, Las Palmas): «particionado físico materializado no coincide
 #   con contrato, lookup y reparto DDD». La partición se selló con el contrato de SOURCE_REF (paquete b8af7854…) y se
 #   acreditó con el de la campaña (identidad 5eaf4aaa…): solo difería `source_identity`.
-# ANTERIOR (1.0.13): legacy/workflows/p20-distritos_v1.0.13_20261204.yml
+# ANTERIOR (1.0.13): archivo/legacy/workflows/p20-distritos_v1.0.13_20261204.yml
 # CAMBIOS 1.0.13: T-704 (PR A, contención; no cambia ningún resultado): el paso «P26 entorno del motor 2» fija setup-python
 #   al parche exacto que usa hoy (3.13.18) en vez del flotante '3.13', que toma el último parche disponible y cambia las
 #   huellas de P26 a mitad de campaña sin que nadie lo decida. Nada más cambia.
 # MOTIVO 1.0.13: P00 46998529785, job 143904624432 (nac13, «P26 Consolidación territorial»): «Successfully set up CPython
 #   (3.13.18)» (igual en los jobs 143904675317 y 143904894752).
-# ANTERIOR (1.0.12): legacy/workflows/p20-distritos_v1.0.12_20261203.yml
+# ANTERIOR (1.0.12): archivo/legacy/workflows/p20-distritos_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
 #   contrato y evidencia del estado de ESTA campaña (motor/herramientas/campana_registro.py vista: main + capturas del territorio
 #   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
@@ -62,12 +62,12 @@
 #   «run/revisión/digest pre-M04 no coinciden con la habilitación registrada» (habilitación de un run anterior en main) y
 #   nac43 (job 144069446196) con «el contrato de generación cambió respecto a la evidencia» (contrato de main ligado al
 #   paquete anterior).
-# ANTERIOR (1.0.11): legacy/workflows/p20-distritos_v1.0.11_20261203.yml
+# ANTERIOR (1.0.11): archivo/legacy/workflows/p20-distritos_v1.0.11_20261203.yml
 # CAMBIOS 1.0.11: T-653: los dos pasos «Publicar diagnóstico automático» (M04/M05 y certificación) ya no empujan a
 #   `diagnostico/auto` con `github.token` (el fichero tiene `contents: read` y GitHub devolvía 403): empaquetan con
 #   `--dry-run --stage-dir` y suben el paquete como artefacto `ddd-diagnostico-auto-<run>-<etapa>`. Sin ampliar permisos.
 # MOTIVO 1.0.11: run 46834486074 (Madrid), job 143337962518: «push fallido: Permission to … denied to github-actions[bot]».
-# ANTERIOR (1.0.10): legacy/workflows/p20-distritos_v1.0.10_20261203.yml
+# ANTERIOR (1.0.10): archivo/legacy/workflows/p20-distritos_v1.0.10_20261203.yml
 # CAMBIOS 1.0.10: T-694: nombres de artefacto por territorio en la P00. (a) `entrada`: con `campana`, el espacio de artefactos
 #   debe ser `campaign-<este run>-<intento>--<ranura>--<territorio del contrato>`; si no, para cerrado con 23
 #   «P20_ARTIFACT_NAMESPACE_SIN_TERRITORIO» antes de subir nada (la P00 pasa la ranura 00 a «acreditar» y la 01 a P20).
@@ -77,34 +77,34 @@
 #   P24, P26 registrar (digest del M06 y referencias inmutables) y la búsqueda de punto de control de `resolver_interfaz`.
 # MOTIVO 1.0.10: run 46961719612 (15 territorios), job 143760763159: «PAQUETE_OTRO_TERRITORIO: el paquete es de nac02 y el
 #   contrato de nac05»: en «acreditar» los artefactos se llamaban `ddd-source-package-<run>` en los 15 territorios.
-# ANTERIOR (1.0.9): legacy/workflows/p20-distritos_v1.0.9_20261202.yml
+# ANTERIOR (1.0.9): archivo/legacy/workflows/p20-distritos_v1.0.9_20261202.yml
 # CAMBIOS 1.0.9: T-690: P24 «Acreditar evidencia durable…» pasa `--source-commit "$SOURCE_REF"` a
 #   materializar_evidencia_pre_m04 (la evidencia guardaba HEAD, el commit local del «Registro en ensayo», y el handoff lo
 #   compara con SOURCE_REF); la base del ensayo queda en `campaign_state_base`, fuera de la identidad. persistir acepta
 #   el único commit del ensayo encima de SOURCE_REF (criterio de checkout_inmovil.py, T-634). La evaluación no
 #   habilitante (`pre_m04_diagnostic`) toma también el commit de código con checkout_inmovil.py y no HEAD.
 # MOTIVO 1.0.9: run 46930295861 (nac08), job 143646195905: exit 57 «PRE_M04_HANDOFF_IDENTITY: source_commit no coincide».
-# ANTERIOR (1.0.8): legacy/workflows/p20-distritos_v1.0.8_20261202.yml
+# ANTERIOR (1.0.8): archivo/legacy/workflows/p20-distritos_v1.0.8_20261202.yml
 # CAMBIOS 1.0.8: T-684 (D-273): ruta «acreditar» (la 00 llama con `params` y sin `territory_id`): `resolve` lleva
 #   `if: !cancelled() && needs.entrada.result == 'success'` y `official_sources` y `m01` anteponen `!cancelled() &&`.
 #   En esa ruta `interfaz` y `resolver_interfaz` se saltan, y GitHub salta en cadena todo job sin función de estado
 #   cuyo antecesor (aunque sea indirecto) se saltó: `entrada` corría y `resolve`, P21 y pre_m04_evidence salían saltados.
 # MOTIVO 1.0.8: run 46907855327 (nac08), job 143560636474: la P20 no recibió evidencia M03U y la puerta rechazó la PENDING.
-# ANTERIOR (1.0.7): legacy/workflows/p20-distritos_v1.0.7_20261202.yml
+# ANTERIOR (1.0.7): archivo/legacy/workflows/p20-distritos_v1.0.7_20261202.yml
 # CAMBIOS 1.0.7: T-634: el «Registro en ensayo» de `registrar` guarda el SHA del checkout antes del ensayo
 #   (`checkout_original`), y el manifiesto M06 y el registro del producto lo comparan con el commit autorizado y
 #   obtienen el commit de código con motor/herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
 #   re-aplicadas; ese único commit, con el asunto del ensayo y solo rutas de registro (RUTAS_ROBOT o el catálogo de
 #   preparación), no cuenta como código. Cualquier otro cambio sigue saliendo con 48.
 # MOTIVO 1.0.7: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado».
-# ANTERIOR (1.0.6): legacy/workflows/p20-distritos_v1.0.6_20261202.yml
+# ANTERIOR (1.0.6): archivo/legacy/workflows/p20-distritos_v1.0.6_20261202.yml
 # CAMBIOS 1.0.6: T-632: (a) P27 («Restaurar estado M06») alinea el contrato con el paquete durable del estado M06
 #   (motor/herramientas/contrato_m01_desde_paquete.py), como M01-M06: el informe geométrico guarda el contract_sha256 de 2025.
 #   (b) La puerta de generación avisa (::warning::, no bloquea) si la evidencia del catálogo es de otro año que el producto
 #   (motor/herramientas/anios_evidencia_generacion.py); acreditar con la de 2025 queda acotado en el registro de T-632.
 # MOTIVO 1.0.6: ensayo local de la cadena nac43 (T-629): P27 auditaba con el contrato de 2023 y la puerta acreditaba con
 #   la evidencia pre-M04 de 2023 (run 43788811870).
-# ANTERIOR (1.0.5): legacy/workflows/p20-distritos_v1.0.5_20261201.yml
+# ANTERIOR (1.0.5): archivo/legacy/workflows/p20-distritos_v1.0.5_20261201.yml
 # CAMBIOS 1.0.5: T-629: «Instalar fuentes en sus rutas contractuales» corre en cada etapa (y P24 unidades internas al restaurar):
 #   motor/herramientas/contrato_m01_desde_paquete.py rematerializa en el runner el contrato si sus años no son los del paquete durable
 #   (en campaña, main conserva el contrato de 2023 hasta el cierre y el paquete es de 2025); en M01, además, comprueba las rutas.
@@ -141,8 +141,8 @@
 #   D-148 (propietario, 16-11; corrige la matriz de D-139): GitHub no repite en matriz una cadena de jobs sin un reutilizable y no admite que un workflow
 #   se llame a sí mismo («Loops in the workflow tree are not permitted», docs de GitHub, reuse-workflows.md). Varios territorios a la vez: P00 llama a
 #   P20 por workflow_call desde su matriz (cadena de un territorio, D-143/D-145, T-379).
-# ANTERIOR: ninguna (fichero nuevo); sustituye a legacy/workflows/produccion-distritos_v8.3.0_20261116.yml,
-#   legacy/workflows/_reutilizable-generacion-territorial_v1.6.0_20261116.yml y legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml
+# ANTERIOR: ninguna (fichero nuevo); sustituye a archivo/legacy/workflows/produccion-distritos_v8.3.0_20261116.yml,
+#   archivo/legacy/workflows/_reutilizable-generacion-territorial_v1.6.0_20261116.yml y archivo/legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml
 # RUTAS (todas acaban en el mismo motor; el job `entrada` las normaliza a las entradas que tenía el reutilizable):
 #   - «generar» (job `generar` de la 00, y cada fila del botón): llega `territory_id` → `resolver_interfaz` (el de produccion-distritos) resuelve contrato,
 #     tramo, punto de control y paquete; el motor recibe lo que antes le pasaba el job `ruta`. Aquí `source_package_*` son la fuente que impone la 00.

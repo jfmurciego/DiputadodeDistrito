@@ -14,7 +14,7 @@ CAMBIOS: 1.2.0 (T-426): aut03 (Asturias) y aut14 (Murcia) entran con sus votos p
 CAMBIOS: 1.1.0 (T-421, lista cerrada del propietario 19-11): ALIANÇA.CAT, UXGC, ANDALUCISTAS y ALHORA → Nacionalistas; SALF → Patriotas; DVC → Izquierdas; el resto de menores, sin bloque; la tabla pasa a motor/configuracion/bloques_partidos_autonomicas_2026-11-19.csv (aprobada, sin PROPUESTA).
 CAMBIOS: 1.0.1 (T-421, Planificador y revisor): CONTIGO-ZUREKIN, DO y 100x100 → Nacionalistas (propietario, 19-11); JUNTS+ → Nacionalistas (no es el JXC de D-170); la tabla va por partido tras el alias (como en el nacional) y el alias lleva una fila por sigla; una regla sin socio aprobado conserva la sigla como id.
 CAMBIOS: 1.0.0 (T-421): fichero nuevo.
-ANTERIOR: legacy/herramientas/bloques_autonomicas_v1.4.0_20261125.py
+ANTERIOR: archivo/legacy/herramientas/bloques_autonomicas_v1.4.0_20261125.py
 MOTIVO: la segunda tanda de la V4 (D-179) lleva los territorios `aut`; sus partidos deben tener bloque con las mismas reglas que las generales.
 QUÉ HACE: lee los votos por partido de la elección vigente de cada comunidad (datos/resultados/historico/autonomicas/<c>/<AAAAMM>/<c>_partidos.csv,
   sha256 en la tabla) y escribe motor/configuracion/bloques_partidos_autonomicas_2026-11-25.csv y motor/configuracion/alias_partidos_autonomicas.csv.

@@ -145,7 +145,7 @@ El cubo (`ddd-research-archive`) no cambia. Las claves viejas se conservan hasta
 **Workflows**: ver la tabla de (b) (fichero y nombre de hoy → flujo v5). Ficheros v5 recomendados:
 `p00-campana.yml`, `p10-fuentes.yml`, `p20-base-territorial.yml`, `p30-distritos.yml`, `p40-resultados.yml`, `p50-publicacion.yml`,
 `p60-publicacion-academica.yml`, `arc-archivo.yml`; los automáticos conservan fichero y nombre. Los ficheros viejos
-pasan a `legacy/workflows/` (como hizo T-149 con `mantenimiento-programado.yml`).
+pasan a `archivo/legacy/workflows/` (como hizo T-149 con `mantenimiento-programado.yml`).
 
 **Productos y claves**: tablas de arriba.
 
@@ -197,7 +197,7 @@ minúsculas.
 | 1 | Catálogo con `id_legacy` y `notacion`; resolutor único `resolver_id`; carpetas `motor/territorios/` con `git mv` | 1 | Sí |
 | 2 | Contratos y políticas leen ambos ids y escriben el nuevo; semilla por código (DECISIÓN 6) | 2 | Sí |
 | 3 | Motor nuevo como P30 (relevo); huella nueva | — | Sí, antes del paso 6 |
-| 4 | **Workflows v5 en una sola PR atómica**: ficheros nuevos, viejos a `legacy/`, y a la vez todo lo que depende de nombres (riesgo f4); requiere revisión independiente y autorización expresa para fusión automática y forense | 3 | Sí, antes del paso 6 |
+| 4 | **Workflows v5 en una sola PR atómica**: ficheros nuevos, viejos a `archivo/legacy/`, y a la vez todo lo que depende de nombres (riesgo f4); requiere revisión independiente y autorización expresa para fusión automática y forense | 3 | Sí, antes del paso 6 |
 | 5 | Pruebas A, D, E, F de T-170 §4 y batería 71/71 (aceptación de motor) | — | — |
 | 6 | **Regeneración** (abajo) — primer punto de no retorno práctico | — | Solo regenerando con lo viejo |
 | 7 | Copia verificada de ARC-E y ARC-P a claves nuevas; `archivo_r2.json` con el par nueva/vieja | 5 | Sí, hasta borrar las viejas |
@@ -270,7 +270,7 @@ uno completo sin lecturas por id viejo, medido por el contador del resolutor, T-
 
 ## (g) Lo que NO cambia
 
-- La historia conserva sus nombres: `legacy/`, `documentacion/REGISTRO_DE_CAMBIOS.md` y su numeración, `documentacion/registro/` ya
+- La historia conserva sus nombres: `archivo/legacy/`, `documentacion/REGISTRO_DE_CAMBIOS.md` y su numeración, `documentacion/registro/` ya
   fusionado, `docs/AUDITORIAS/`, `docs/ESTUDIOS/`, los runs de Actions y sus nombres, issues y PR (D-45).
 - Los 197 productos ya registrados y sus ids `m06-…`/`m08-…` (solo adición).
 - Las fuentes oficiales y sus sha256 (Interior `fuente-infoelectoral-02202307`, BOE-A-2023-18907, INE `datos/fuentes/ine_codigos_territoriales_2026-11-10/`).

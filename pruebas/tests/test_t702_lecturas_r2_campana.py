@@ -2,7 +2,7 @@
 PRUEBA: T-702, las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed.
 VERSIÓN: 1.0.1
 FECHA: 2026-12-03
-ANTERIOR: legacy/tests/test_t702_lecturas_r2_campana_v1.0.0_20261203.py
+ANTERIOR: archivo/legacy/tests/test_t702_lecturas_r2_campana_v1.0.0_20261203.py
 CAMBIOS 1.0.1: T-717: los `run` falsos aceptan `timeout` y el argv esperado lleva los timeouts de la CLI (envoltorio `aws_r2`); mismas reglas.
 MOTIVO: P00 47056274691 (lote de 15), nac26 cayó en «Cerrar P10 y empezar P20» (job 144082597401): `campana_estado.py empezar`
   leyó campanas/47056274691/pasos/nac12/P10/1.json y el CLI de aws devolvió PreconditionFailed en GetObject (descarga con

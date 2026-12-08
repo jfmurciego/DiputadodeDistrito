@@ -5,7 +5,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-11-28 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/datos_abiertos_votos_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/datos_abiertos_votos_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: T-476. Las fichas de datos abiertos solo traen el ganador por distrito; este paquete añade los votos por partido,
   la doble vuelta (dv_base, dv_A, dv_B) y la composición por distrito, con sha256 de entradas y salidas y cuadre con el BOE.

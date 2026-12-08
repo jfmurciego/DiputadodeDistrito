@@ -8,13 +8,13 @@ CAMBIOS 1.1.0 (T-586, vía b): opción `--solo-filas`: escribe las 104 filas y l
   contratos 2026 (la parte electoral sigue sin poder prepararse hasta que existan); `--escribir` sigue fallando sin ellos.
   T-594: `--solo-filas` marca las 52 filas del registro con `datos_oficiales: PENDIENTES`; `--escribir` (con contratos) la quita
   en el mismo cambio (marca y contrato a la vez son un error).
-ANTERIOR: legacy/herramientas/vigente_congreso_2026_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/herramientas/vigente_congreso_2026_v1.0.0_20261130.py
 QUÉ HACE: reescribe las 52 filas nacNN de `motor/configuracion/registro_electoral.yaml` y las 52 de
   `motor/configuracion/preparacion_legislatura_vigente.yaml` (104 filas: election_id, election_date, título y fuente electoral)
   con los datos de `motor/configuracion/elecciones_generales_2026.yaml` (BOE-A-2026-20742, con sha256), y regenera
   `motor/configuracion/legislatura_vigente.yaml`. Nada de memoria.
   - `comprobar` (por defecto): dice cuántas filas cambiarían y si faltan contratos 2026; no escribe.
-  - `--escribir`: aplica, sube la cabecera de la preparación (copia en legacy/) y regenera la legislatura vigente.
+  - `--escribir`: aplica, sube la cabecera de la preparación (copia en archivo/legacy/) y regenera la legislatura vigente.
     Exige los 52 contratos 2026 (election_id de `elecciones_generales_2026.yaml`) en `motor/configuracion/contratos_infoelectoral.yaml` (T-564, con el
     ZIP real); sin ellos sale con código 3 y no toca nada.
 NO HACE: tocar los gemelos `congreso350_*` (K de 2023), las autonómicas, lo territorial (M06 vigentes) ni el visor.
@@ -141,7 +141,7 @@ def aplicar(root: Path = ROOT, *, escribir: bool = False, solo_filas: bool = Fal
     if faltan and not solo_filas:
         raise VigenteError(f"faltan {len(faltan)} contratos 2026 en {CONTRATOS} (p. ej. {faltan[0]}): genera antes con T-564")
     m = re.search(r"^# VERSIÓN: (\d+\.\d+\.\d+)", prep_txt, re.M)
-    legacy_rel = f"legacy/configuracion/preparacion_legislatura_vigente_v{m.group(1) if m else 'x'}_{FECHA.replace('-', '')}.yaml"
+    legacy_rel = f"archivo/legacy/configuracion/preparacion_legislatura_vigente_v{m.group(1) if m else 'x'}_{FECHA.replace('-', '')}.yaml"
     if n_prep:
         (root / legacy_rel).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(raiz_motor(root) / PREPARACION, root / legacy_rel)

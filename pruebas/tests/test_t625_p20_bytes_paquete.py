@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2
 CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t625_p20_bytes_paquete_v1.0.1_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t625_p20_bytes_paquete_v1.0.1_20261207.py
 FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de p20-distritos.yml bajo `bash -eo pipefail`
@@ -18,7 +18,7 @@ QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de 
   Nada escribe en motor/territorios/: todo va a directorios temporales.
 CAMBIOS 1.0.1: T-598b: los pasos leen el paquete con `motor/herramientas/producto_r2.py` (R2 primero; un run anterior, de Actions con
   el digest de su ZIP): se ejecutan con la herramienta por ruta absoluta (el directorio de trabajo es temporal).
-ANTERIOR (1.0.0): legacy/tests/test_t625_p20_bytes_paquete_v1.0.0_20261204.py
+ANTERIOR (1.0.0): archivo/legacy/tests/test_t625_p20_bytes_paquete_v1.0.0_20261204.py
 ANTERIOR (1.0.1): ninguna (fichero nuevo)
 """
 from __future__ import annotations

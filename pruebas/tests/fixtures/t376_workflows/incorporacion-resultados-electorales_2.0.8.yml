@@ -11,7 +11,7 @@
 # CAMBIOS 2.0.4: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 2.0.5: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 2.0.6: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
-# ANTERIOR: legacy/workflows/incorporacion-resultados-electorales_v2.0.7_20261110.yml
+# ANTERIOR: archivo/legacy/workflows/incorporacion-resultados-electorales_v2.0.7_20261110.yml
 # CAMBIOS: 2.0.2: el M06 certificado se localiza con --consume-certified-product; un cambio del motor
 #   M05 (#343) ya no invalida productos cerrados. 2.0.1: exclusión mutua con queue: max.
 # MOTIVO: Castilla y León y Extremadura fallaban con «No existe un producto territorial certificado».

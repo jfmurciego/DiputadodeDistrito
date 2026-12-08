@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Version 1.0.3; 2026-10-10; C3 reproducción local; revisión pendiente; nuevo.
 Uso: python operacion/receta_cierre.py DIRECTORIO_NUEVO [--proj-data DIRECTORIO].
-ANTERIOR: legacy/receta_cierre_v1.0.2.py. CAMBIOS: rutas relativas y redacción de localizadores privados.
+ANTERIOR: archivo/legacy/receta_cierre_v1.0.2.py. CAMBIOS: rutas relativas y redacción de localizadores privados.
 No red, generación ni macros.
 """
 import argparse,gzip,hashlib,json,sys,platform

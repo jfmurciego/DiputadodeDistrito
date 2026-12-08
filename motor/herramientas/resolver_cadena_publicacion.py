@@ -6,7 +6,7 @@
 # ESTADO: candidato
 # CAMBIOS 1.1.0 (T-379 3c-ii): `resolver(root, run, territorio)` acepta el territorio y solo busca su registro: en una campaña de
 #   P00 todos los territorios comparten run (sin territorio, igual que la 1.0.0: dos registros del run → REGISTRO_00_DUPLICADO).
-# ANTERIOR (1.0.0): legacy/herramientas/resolver_cadena_publicacion_v1.0.0_20261121.py
+# ANTERIOR (1.0.0): archivo/legacy/herramientas/resolver_cadena_publicacion_v1.0.0_20261121.py
 # CAMBIOS 1.0.0: T-87, fichero nuevo.
 # MOTIVO: la cadena de publicación debe resolver el run origen de una 00 «Reutilizar» antes de publicar.
 # ANTERIOR: ninguna (fichero nuevo)

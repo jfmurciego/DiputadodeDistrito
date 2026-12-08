@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta con los aut (T-427), con el montaje de test_t419 (R2 simulado)
 VERSIÓN: 1.5.0 · FECHA: 2026-12-06 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t427_publicar_aut_v1.4.0_20261206.py
+ANTERIOR: archivo/legacy/tests/test_t427_publicar_aut_v1.4.0_20261206.py
 CAMBIOS: 1.5.0 (T-742c, PR 2): `test_valores_fijados` espera el pin completo 18/19 (P75 47595174772-1, sha256 `4a2c9525…` del log del job, sin `intermedio` ni nota); el control negativo sigue falla-cerrado.
 CAMBIOS: 1.4.0 (T-742c): `test_valores_fijados` espera el pin intermedio 17/19 (P75 47576125121-1, sha256 `ef074dfb…` del log del job 145849732016, `intermedio: true`); el control negativo usa el pin sin la marca para seguir probando `INFORME_SHA256_DISTINTO`.
 CAMBIOS: 1.3.0 (T-742): `test_valores_fijados` espera el pin del P75 47049146822 (03-12, 2/2 OK: aut18 y aut19), sha256 `94e14514…` copiado del log del job.

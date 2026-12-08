@@ -4,16 +4,16 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.4.0 · FECHA: 2026-12-07 · ESTADO: candidato
 CAMBIOS 1.4.0 (T-750b2): el registro vive en documentacion/REGISTRO_DE_CAMBIOS.md; al leer el predecesor «git:<sha>» se prueba también la ruta anterior (bajo docs/, sin el prefijo nuevo; un commit previo a la mudanza lo tiene allí).
-CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de legacy/; el commit debe existir (si falta, se pide a origin con fetch --depth=1; si no aparece, falla) y la Versión actual ser mayor que la del predecesor; sin git, falla. Solo rige para el registro. El registro ya no se copia a legacy/ (motor/herramientas/numerar_registro.py 1.1.0).
+CAMBIOS 1.3.0 (T-545): `registro` acepta «Anterior: git:<sha>» (40 hex) además de archivo/legacy/; el commit debe existir (si falta, se pide a origin con fetch --depth=1; si no aparece, falla) y la Versión actual ser mayor que la del predecesor; sin git, falla. Solo rige para el registro. El registro ya no se copia a archivo/legacy/ (motor/herramientas/numerar_registro.py 1.1.0).
 CAMBIOS 1.2.0 (T-505): comprobación `coautores`: ningún commit de la PR (base..head), y por tanto ningún cuerpo de squash que GitHub
   prevea a partir de ellos, lleva líneas «Co-authored-by:» ni «Claude-Session:» (orden del propietario, 24-11). Solo en PR; `todo` no la incluye.
 CAMBIOS 1.1.0 (T-46): `registro` comprueba también las entradas por fichero de documentacion/registro/ (nombre, título con
   la fecha del nombre, sin número ni cabecera, con cuerpo) y que el índice del registro solo apunte a entradas
   existentes, con números únicos y no mayores que la Versión de la cabecera.
-ANTERIOR: legacy/herramientas/comprobar_guardian_main_v1.3.0_20261202.py
-ANTERIOR (1.3.0): legacy/herramientas/comprobar_guardian_main_v1.2.0_20261126.py
-ANTERIOR (1.2.0): legacy/herramientas/comprobar_guardian_main_v1.1.0_20261126.py
-ANTERIOR (1.1.0): legacy/herramientas/comprobar_guardian_main_v1.0.0_20261107.py
+ANTERIOR: archivo/legacy/herramientas/comprobar_guardian_main_v1.3.0_20261202.py
+ANTERIOR (1.3.0): archivo/legacy/herramientas/comprobar_guardian_main_v1.2.0_20261126.py
+ANTERIOR (1.2.0): archivo/legacy/herramientas/comprobar_guardian_main_v1.1.0_20261126.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/comprobar_guardian_main_v1.0.0_20261107.py
 QUÉ HACE: dos comprobaciones deterministas, sin modelo y solo con la biblioteca estándar:
   - marcas: ningún fichero versionado (git ls-files) contiene marcas de conflicto de Git
     (líneas que empiezan por «<<<<<<<», «|||||||» o «>>>>>>>», o «=======» dentro de un bloque abierto).
@@ -150,8 +150,8 @@ def comprobar_registro(raiz: Path) -> list[str]:
         if tuple(map(int, actual.split("."))) <= tuple(map(int, previa.split("."))):
             return [f"::error file={REGISTRO}::Versión {actual} no es posterior a la del predecesor {previa}"]
         return []
-    if not anterior_rel.startswith("legacy/"):
-        return [f"::error file={REGISTRO}::Anterior debe apuntar a legacy/: {anterior_rel}"]
+    if not anterior_rel.startswith("archivo/legacy/"):
+        return [f"::error file={REGISTRO}::Anterior debe apuntar a archivo/legacy/: {anterior_rel}"]
     anterior = raiz / anterior_rel
     if not anterior.is_file():
         return [f"::error file={REGISTRO}::falta la copia legacy del predecesor: {anterior_rel}"]

@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t638_ci_main_preflight_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t638_ci_main_preflight_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 QUÉ PRUEBA (lógica real de `motor/herramientas/campana_estado.py` 1.4.0 y los pasos reales de `p00-campana.yml` 1.4.0):
   `pruebas` de «P90 Automático» sobre main en ROJO → la campaña se para (CI_MAIN_ROJO, rc 3); en VERDE → sigue; EN CURSO →

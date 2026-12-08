@@ -5,7 +5,7 @@
 # CAMBIOS 1.1.0: T-215 (paso 4 del corte), nombres v5: la 05 es «P50 Publicación» y la 06 «P30 Distritos — P33 Alternativas»
 #   (siguen exigiendo `produccion`); el forense dispara con «P00 Campaña» (D-61/D-78), sin tolerancia al nombre viejo.
 # FECHA: 2026-11-10
-# ANTERIOR: legacy/tests/test_corte_5_0_0_equivalencias_v1.1.1_20261201.py
+# ANTERIOR: archivo/legacy/tests/test_corte_5_0_0_equivalencias_v1.1.1_20261201.py
 """T-198: guardas previas al corte 5.0.0 (D-61): referencias entre flujos y entornos de producción."""
 import re
 import sys

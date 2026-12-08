@@ -2,7 +2,7 @@
 
 VERSIÓN: 1.2.1 · FECHA: 2026-12-02
 CAMBIOS: 1.2.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t568_vigente_2026_v1.2.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t568_vigente_2026_v1.2.0_20261207.py
 CAMBIOS 1.2.0 (T-637): `raiz_2023` superpone en `motor/territorios/` las 222 evidencias de catálogo que cita el catálogo de 2023
   congelado y lo que el cierre de una campaña puede reescribir (RUTAS_ROBOT): los 52 `nacNN_2025.yaml` y sus
   `fuentes_oficiales.yaml` (pruebas/tests/fixtures/t568_2023_evidencia, copias de main antes del cierre de nac43, 592d78b3^). Antes enlazaba la
@@ -12,9 +12,9 @@ CAMBIOS 1.1.0 (T-586): la configuración ya está en 2026 (vía b, `--solo-filas
   del estado de 2023 congelado en pruebas/tests/fixtures/t568_2023 (copias de main antes de T-586).
   T-594: el registro de 2023 congelado incluye el catálogo anterior (con la evidencia electoral de 2023); se restituye
   la aserción `run_generate=False` (reutiliza el M06 vigente) sobre ese catálogo.
-ANTERIOR (1.2.0): legacy/tests/test_t568_vigente_2026_v1.1.0_20261202.py
-ANTERIOR (1.1.0): legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
-Raíz temporal: enlaces al repositorio salvo `motor/configuracion/` (copias de los ficheros que se reescriben) y `legacy/`.
+ANTERIOR (1.2.0): archivo/legacy/tests/test_t568_vigente_2026_v1.1.0_20261202.py
+ANTERIOR (1.1.0): archivo/legacy/tests/test_t568_vigente_2026_v1.0.0_20261130.py
+Raíz temporal: enlaces al repositorio salvo `motor/configuracion/` (copias de los ficheros que se reescriben) y `archivo/legacy/`.
 Los valores esperados son literales del BOE-A-2026-20742 (`elecciones_generales_2026.yaml`) y del registro 2023.
 """
 from __future__ import annotations
@@ -42,10 +42,13 @@ COPIAS = {"registro_electoral.yaml", "preparacion_legislatura_vigente.yaml", "le
 def raiz_temporal(td: Path) -> Path:
     r = td / "r"
     (r / "motor/configuracion").mkdir(parents=True)
-    (r / "legacy").mkdir()
+    (r / "archivo/legacy").mkdir(parents=True)
     for p in ROOT.iterdir():
-        if p.name not in {"motor", "legacy", ".git"}:
+        if p.name not in {"motor", "archivo", ".git"}:
             os.symlink(p, r / p.name)
+    for p in (ROOT / "archivo").iterdir():  # T-762: archivo/legacy real y vacío; el resto de archivo/, enlazado
+        if p.name != "legacy":
+            os.symlink(p, r / "archivo" / p.name)
     for p in (ROOT / "motor").iterdir():  # T-754: motor/ es un directorio real; dentro, todo enlazado salvo configuracion/
         if p.name != "configuracion":
             os.symlink(p, r / "motor" / p.name)

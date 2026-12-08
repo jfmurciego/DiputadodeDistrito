@@ -1,5 +1,5 @@
 <#
-PROYECTO: Diputado de Distrito - T-356 - VERSION 1.2.0 - 2026-12-02 - ANTERIOR: legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1
+PROYECTO: Diputado de Distrito - T-356 - VERSION 1.2.0 - 2026-12-02 - ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1
 CAMBIOS 1.2.0 (T-664): grupo padron de 2 a 3 piezas (todo 645): se anade la cartografia del Censo 2011 (cartografia_censo2011_nacional.zip, INE), que exige contrato_2011_11.json; clave fuentes/ine/2011/ y sha256 del indice verificado al bajar.
 CAMBIOS 1.1.0 (T-443, D-188): una pieza SIN clave en el indice se sube al arbol nuevo de R2, sin sha12 en el nombre:
 fuentes/ine/<ano>/<nombre> (ano del nombre o del campo anio de la ficha; sin ano, falla la pieza) y fuentes/gobierno-vasco/<ruta>.

@@ -2,7 +2,7 @@
 «Mantenimiento» sin perder disparadores, jobs, condiciones ni permisos.
 
 La equivalencia antes → después se calcula contra COPIAS CONGELADAS de las versiones sustituidas, en `pruebas/tests/fixtures/t366_workflows/`
-(con su sha256; la imagen de CI las trae, no dependen de `legacy/`). Si falta un fichero o cambia su huella el test FALLA (no se salta).
+(con su sha256; la imagen de CI las trae, no dependen de `archivo/legacy/`). Si falta un fichero o cambia su huella el test FALLA (no se salta).
 Cada comparación lleva un control negativo: cambiar un permiso, un `if`, un paso o una concurrencia hace fallar la comparación.
 
 No entran en P90 (decisión pendiente del propietario, ver la cabecera del workflow): `revisor-pr.yml` y `auto-merge.yml`, que siguen
@@ -22,11 +22,11 @@ from tests._uses_sin_version import cargar as cargar_sin_version
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t366_workflows"
-HUELLAS = {  # sha256 de las versiones sustituidas (las mismas que `legacy/workflows/*_20261116.yml`)
-    "pruebas": ("pruebas-plataforma_1.10.4.yml", "f529a369c34342e474b7e4c0770c5b4d699008bdffe3450fb4358c9c289accaa"),
-    "forense": ("forense-00_1.0.2.yml", "13d79b3d8bae795afd2cc823c7e741732b845c791770608dbf0489166e4e0393"),
-    "mant": ("mantenimiento-programado_1.0.3.yml", "41f9a31c43c16979d2d70320c761243ec8af795b1566c97bd54e7d259c18623d"),
-    "merge": ("auto-merge_1.2.1.yml", "9e126a37cd853ddef0f05cea916b5f7f76e43012d2442989f4a2e7d368ea15a3"),
+HUELLAS = {  # sha256 de las versiones sustituidas (las mismas que `archivo/legacy/workflows/*_20261116.yml`)
+    "pruebas": ("pruebas-plataforma_1.10.4.yml", "464afac69d051b97501b2a58ad2c0af6615c8c84a45e8233728236b7a2453efa"),
+    "forense": ("forense-00_1.0.2.yml", "4a51b8d4ccb2c461640673e54a8641f503a7c977ab40a42ff3c0acc294bbdac9"),
+    "mant": ("mantenimiento-programado_1.0.3.yml", "ce1003bf83eead663ca4e5e02401eceb8d5c9043787f8051516a7c1456bf494c"),
+    "merge": ("auto-merge_1.2.1.yml", "682cb99d24ae72b61f1e8ba887d2a46afff2f2af8ad7d415c5ab2b427da698de"),
 }
 # (workflow viejo, job viejo) -> job nuevo en P90
 MAPA = {
@@ -152,7 +152,7 @@ class Disparadores(Fixtures):
 
     def test_fusion_sigue_aparte_y_mantenimiento_ya_no_existe(self):
         self.assertFalse((WF / "mantenimiento-programado.yml").exists())  # T-368: lo recoge P70 Archivo (test_t368_p70_equivalencia)
-        am = cargar_texto((WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))  # T-596: retirado
+        am = cargar_texto((WF.parents[1] / "archivo/legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))  # T-596: retirado
         self.assertEqual(on(am), {"workflow_run": {"workflows": ["P90 Automático"], "types": ["completed"]}})
         f, v = am["jobs"]["fusionar"], self.viejos["merge"]["jobs"]["fusionar"]
         self.assertIn("github.event.workflow_run.path == '.github/workflows/p90-automatico.yml'", f["if"])

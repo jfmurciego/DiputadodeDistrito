@@ -13,7 +13,7 @@ CAMBIOS 1.1.0 (T-334): busca el M06 en datos/abiertos/INDEX.json con `en_mapa` (
   añade `mapa` (`--mapa`, por defecto 2025 como hasta ahora) y `tabla` (sha256 de la tabla de equivalencia declarada en el contrato de cada
   elección, o null); `huella_seccionado()` lee también `seccionado_2025` de las entradas ya escritas, que no se reescriben.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/historico_m07m08_v1.0.1_20261112.py
+ANTERIOR: archivo/legacy/herramientas/historico_m07m08_v1.0.1_20261112.py
 QUÉ HACE: fuera de línea (no lanza ni publica; no toca M01-M06). Por territorio y elección: (1) secciones M06 desde la
   composición publicada (`motor/datos/composicion/<t>.csv`, sección→distrito exacto del M06) y la geometría del seccionado
   INE 2025 (las secciones 2025 recodificadas frente al M06, p. ej. 6 en Badajoz, van al distrito de mayor solape); (2) params temporal con el contrato del paquete de `reagregacion_historico.py --paquete`; (3) ejecuta

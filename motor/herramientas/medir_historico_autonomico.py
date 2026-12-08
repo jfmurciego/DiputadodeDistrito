@@ -5,7 +5,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/medir_historico_autonomico_v1.0.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/medir_historico_autonomico_v1.0.0_20261112.py
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: medir qué elecciones autonómicas existen por comunidad, cuáles tienen dato en el repositorio y cuáles cuadran

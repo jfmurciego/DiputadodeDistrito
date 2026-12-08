@@ -104,8 +104,8 @@ def _mirror(srcs: list[Path], dst: Path, files: dict[str, str], root: Path, rel_
 # T-297 (Deslinde 1.1): la evidencia pre-M04 de aee8215e se acreditó con M02 7.3.3 y M03 7.5.0; desde M02 7.4.0 /
 # M03 7.6.0 (shared_border_m) su binding ya no casa con el código vivo. La raíz congelada monta esas dos versiones
 # archivadas (como herramientas/verificar_evidencia_n08_readonly con las suyas), salvo con codigo_vivo=True.
-MODULOS_DE_LA_EPOCA = {"02_construir_adyacencias.py": "legacy/modulo02/02_construir_adyacencias_v7.3.3.py",
-                       "03_construir_grafo.py": "legacy/modulo03/03_construir_grafo_v7.5.0.py"}
+MODULOS_DE_LA_EPOCA = {"02_construir_adyacencias.py": "archivo/legacy/modulo02/02_construir_adyacencias_v7.3.3.py",
+                       "03_construir_grafo.py": "archivo/legacy/modulo03/03_construir_grafo_v7.5.0.py"}
 
 
 def _modulos_de_la_epoca(tmp: Path) -> None:

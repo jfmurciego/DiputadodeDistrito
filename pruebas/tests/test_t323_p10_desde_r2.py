@@ -1,7 +1,7 @@
 # VERSIÓN: 1.4.1
 # CAMBIOS: 1.4.0: padrón por sha256 del EXTRACTO filtrado (D-119): extracto igual+crudo distinto sigue, extracto distinto para. 1.3.0: padrón 65034 descargado y comparado por sha256 (D-112). 1.2.0: id no canónico (T-336) → ACQUIRE; canónico → REUSE. 1.1.0: años pedidos ≠ contrato, Last-Modified solo avisa (cabeceras reales de 65034.csv), 200 sin cabeceras, BadZipFile. 1.0.0: fichero nuevo (T-323, D-112).
 # CAMBIOS 1.4.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
-# ANTERIOR: legacy/tests/test_t323_p10_desde_r2_v1.4.0_20261205.py
+# ANTERIOR: archivo/legacy/tests/test_t323_p10_desde_r2_v1.4.0_20261205.py
 """T-323: P10 usa el paquete de R2 y solo consulta el INE (HEAD): sin cambios usa R2, cambiado para y avisa, sin red degrada con aviso."""
 import hashlib
 import io

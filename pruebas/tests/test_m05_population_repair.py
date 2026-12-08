@@ -1,4 +1,4 @@
-"""Versión 1.1.0; 2026-11-02; candidato. T-15: anclaje de municipios exentos. Anterior: legacy/tests/test_m05_population_repair_v1.0.0_20261102.py"""
+"""Versión 1.1.0; 2026-11-02; candidato. T-15: anclaje de municipios exentos. Anterior: archivo/legacy/tests/test_m05_population_repair_v1.0.0_20261102.py"""
 import unittest
 from unittest.mock import patch
 from pathlib import Path

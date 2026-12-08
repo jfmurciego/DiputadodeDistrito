@@ -1,5 +1,5 @@
 """Version 1.0.4, 2026-11-14: T-322 the CLM lineage case reads the frozen pre-r3 root (pruebas/tests/fixtures/previo_r3), not live state.
-Previous bytes: legacy/tests/test_continuar_ultimo_resultado_valido_v1.0.3.py.
+Previous bytes: archivo/legacy/tests/test_continuar_ultimo_resultado_valido_v1.0.3.py.
 """
 from __future__ import annotations
 

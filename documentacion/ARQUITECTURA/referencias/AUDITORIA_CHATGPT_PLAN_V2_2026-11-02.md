@@ -812,7 +812,7 @@ TICKET APROBADO
 ```
 
 - Registrar `base_sha`, `head_sha` y `main_sha` después del merge. Si cambia HEAD tras dictamen, revisar el delta o repetir revisión.
-- CI verde no significa validación del producto. Si un test de CI omite archivos `legacy/` porque la imagen Docker los excluye, la PR debe explicitarlo.
+- CI verde no significa validación del producto. Si un test de CI omite archivos `archivo/legacy/` porque la imagen Docker los excluye, la PR debe explicitarlo.
 - No fusionar una PR por velocidad si contiene cambios de política escondidos bajo el rótulo de «fix».
 - Evitar una nueva 00 para reproducir un problema que puede localizarse en un validador aislado o en M05 con sus checkpoints.
 - Tras un cambio de motor, usar la política real de huellas para decidir reanudación. «Reutilizar» sin verificar contrato puede reinstalar un estado anterior incompatible.

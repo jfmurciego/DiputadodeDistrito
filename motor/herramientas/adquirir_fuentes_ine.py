@@ -11,7 +11,7 @@ FUNCIÓN: mantener el punto de entrada histórico delegando en la adquisición g
 CAMBIOS: adopta evidencia estructurada, tres modos y salida fail-closed de la implementación genérica.
 MOTIVO: evitar una segunda lógica de adquisición específica de Aragón.
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/adquirir_fuentes_ine_v1.2.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/adquirir_fuentes_ine_v1.2.0_20261112.py
 """
 from __future__ import annotations
 

@@ -12,7 +12,7 @@ CAMBIOS: migra las comparaciones R016 a la evidencia territorial canónica únic
 MOTIVO: convertir la mejora de R016 en una regresión automática y evitar volver al máximo desvío de Run #8.
 ORIGEN: R016 / GitHub Run #9 34599224954
 CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_r016_evidencia_publicada_v1.0.1_20261112.py
+ANTERIOR: archivo/legacy/tests/test_r016_evidencia_publicada_v1.0.1_20261112.py
 """
 from __future__ import annotations
 

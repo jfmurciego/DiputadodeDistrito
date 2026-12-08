@@ -6,7 +6,7 @@ FECHA: 2026-11-28
 ESTADO: VIGENTE
 CAMBIOS: 1.0.0 — fichero nuevo (T-557, D-218); PolyForm se aplica desde el 28-11-2026 (confirmado por el propietario). Recoge los apartados 3 a 5 de la antigua LICENSE 1.1.0, que deja de ser propia.
 MOTIVO: LICENSE pasa a ser el texto oficial de PolyForm Strict 1.0.0, que no admite añadidos (byte a byte con el oficial).
-ANTERIOR: legacy/licencias/LICENSE_pre_t557_20261128.txt
+ANTERIOR: archivo/legacy/licencias/LICENSE_pre_t557_20261128.txt
 -->
 # Avisos de licencia
 
@@ -30,10 +30,10 @@ comprobación; no se puede distribuir ni modificar. Para otros usos, pide autori
 
 ## Versiones anteriores
 
-- **Hasta el 14 de noviembre de 2026** el repositorio se distribuyó bajo la Licencia Apache 2.0 (texto en `legacy/licencias/`).
+- **Hasta el 14 de noviembre de 2026** el repositorio se distribuyó bajo la Licencia Apache 2.0 (texto en `archivo/legacy/licencias/`).
   Quien recibió versiones, commits, releases o depósitos publicados antes de esa fecha conserva sobre ellos los derechos de
   la Apache-2.0, que no pueden retirarse con efecto retroactivo.
-- **Del 14 al 28 de noviembre de 2026** rigió la licencia propia 1.1.0 (texto en `legacy/licencias/LICENSE_pre_t557_20261128.txt`).
+- **Del 14 al 28 de noviembre de 2026** rigió la licencia propia 1.1.0 (texto en `archivo/legacy/licencias/LICENSE_pre_t557_20261128.txt`).
 - **Desde el 28 de noviembre de 2026**, PolyForm Strict 1.0.0 se aplica al contenido y a todo cambio posterior.
 
 ## Sin garantía

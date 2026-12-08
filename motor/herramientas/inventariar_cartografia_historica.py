@@ -3,7 +3,7 @@
 FECHA: 2026-10-10; ALCANCE: sólo archivos locales nombrados, sin red ni macros.
 ESTADO: CI_PENDIENTE; CAMBIOS: conserva bytes, inventario y diagnósticos comparables.
 MOTIVO: no confundir descubrimiento de archivos con acreditación de edición.
-ANTERIOR: legacy/herramientas/inventariar_cartografia_historica_v1.0.3.py; CAMBIOS: C3, rutas relativas sin datos privados; C1/C2 conservados.
+ANTERIOR: archivo/legacy/herramientas/inventariar_cartografia_historica_v1.0.3.py; CAMBIOS: C3, rutas relativas sin datos privados; C1/C2 conservados.
 """
 from __future__ import annotations
 import argparse

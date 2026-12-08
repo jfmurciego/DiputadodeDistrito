@@ -59,7 +59,7 @@ class MultipartSalamancaTests(unittest.TestCase):
         self.assertNotIn("geometric_contiguity:1", self.violations(True))
         self.assertEqual([v for v in self.violations(True) if v.startswith("geometric_contiguity")], [])
 
-    # T-377 (D-141 d): la comprobación de la configuración de motor/configuracion/ensemble/ se retira con ella (a legacy/).
+    # T-377 (D-141 d): la comprobación de la configuración de motor/configuracion/ensemble/ se retira con ella (a archivo/legacy/).
 
 
 if __name__ == "__main__":

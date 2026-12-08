@@ -14,7 +14,7 @@ REGLAS: no ejecuta M01-M04/M06-M08; no lee resultados electorales; no cambia
 parámetros salvo la semilla efectiva y las rutas de salida M05.
 CAMBIOS: mantiene la evaluación de estrategias soportadas y emite UNSUPPORTED antes de ejecutar procesos si private_annealing está seleccionado.
 MOTIVO: C-01 sólo varía la semilla M05 superior, no la semilla anidada de private_annealing; impedir una certificación de robustez inválida.
-ANTERIOR: legacy/herramientas/auditar_robustez_semillas_v1.1.0.py
+ANTERIOR: archivo/legacy/herramientas/auditar_robustez_semillas_v1.1.0.py
 """
 from __future__ import annotations
 

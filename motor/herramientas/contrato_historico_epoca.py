@@ -7,9 +7,9 @@ VERSIÓN: 1.6.2 · FECHA: 2026-12-08 · ESTADO: candidato
 CAMBIOS: 1.6.2 (T-762 3/4, D-293): el CSV de T399 vive en archivo/docs/ESTUDIOS/; se lee de ahí (VOTOS_FUERA_FICHERO) y la
   `fuente` que se escribe en el contrato 2011-11 sigue siendo la de siempre (VOTOS_FUERA_CSV): el contrato regenerado no cambia.
 CAMBIOS 1.6.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/contrato_historico_epoca_v1.6.1_20261208.py
-ANTERIOR (1.6.1): legacy/herramientas/contrato_historico_epoca_v1.6.0_20261207.py
-ANTERIOR (1.6.0): legacy/herramientas/contrato_historico_epoca_v1.5.0_20261123.py
+ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.1_20261208.py
+ANTERIOR (1.6.1): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.0_20261207.py
+ANTERIOR (1.6.0): archivo/legacy/herramientas/contrato_historico_epoca_v1.5.0_20261123.py
 CAMBIOS: 1.6.0: T-448 (D-200, propietario, 23-11): una sección con población sin geometría en el seccionado del año cuya sucesora NO tiene
   fila en la tabla ya no se excluye si su geometría (del donante) cae al 100 % dentro de la sucesora (≥ CONTENCION_SUCESORA de su área),
   con el centroide dentro y en el mismo municipio: se ASIGNA a la sucesora, que recibe esa población como `reasignada` (cuenta como

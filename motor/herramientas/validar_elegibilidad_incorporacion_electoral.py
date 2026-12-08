@@ -5,7 +5,7 @@
 # FECHA: 2026-12-07
 # CAMBIOS 1.0.1 (T-349, D-102): el paquete electoral se acepta solo con el nombre exacto del id canónico; contrato, puerta 03→04 y manifiesto del paquete con territory_id exacto.
 # MOTIVO: la r4 se paró en aut11 al reutilizar un registro con id viejo.
-# ANTERIOR: legacy/herramientas/validar_elegibilidad_incorporacion_electoral_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
+# ANTERIOR: archivo/legacy/herramientas/validar_elegibilidad_incorporacion_electoral_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
 from __future__ import annotations
 
 import argparse

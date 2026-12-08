@@ -1,5 +1,5 @@
 """Version: 1.0.2; candidate durable M06 manifest, source lineage, and M08 isolation.
-Previous: legacy/tests/test_m06_durable_manifest_v1.0.1_20261202.py.
+Previous: archivo/legacy/tests/test_m06_durable_manifest_v1.0.1_20261202.py.
 Changes 1.0.2 (T-634): the real checkout SHA now comes from motor/herramientas/checkout_inmovil.py (HEAD, or the authorized
 commit under exactly one campaign-rehearsal data commit); the comparison with the authorized commit is still required.
 """

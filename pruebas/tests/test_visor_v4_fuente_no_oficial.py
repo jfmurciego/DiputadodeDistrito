@@ -1,6 +1,6 @@
 """T-646/T-649 (D-257, D-259): el Explorar de la V4 avisa según la `procedencia` de la comunidad en el INDEX de P40: archivo → aviso fuerte, secundaria → aviso suave, oficial o sin campo → nada.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.1.0_20261205.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_fuente_no_oficial_v1.1.0_20261205.py
 CAMBIOS 1.2.0 (T-736): Asturias (oficial con `excepcion` cera_sin_evidencia) muestra el aviso suave del voto del extranjero.
 Lanza pruebas/tests/test_visor_v4_fuente_no_oficial.js (Chromium de Playwright). Con DDD_EXIGE_PLAYWRIGHT=1 (job `web` de P90) la falta de node o playwright FALLA.
 Esperado literal, en escritorio y móvil: Castilla-La Mancha (archivo) con el aviso fuerte; Castilla y León (secundaria) con el suave; Andalucía (oficial) y Canarias (sin campo), sin aviso.

@@ -7,7 +7,7 @@
 #   1.3.0 (T-297, Deslinde 1.1) — instala ortools y sus dependencias (operacion/requirements-exacto.lock, con hashes)
 #   SIN dependencias en el entorno principal, para el candidato exacto de la competición: la CI juzga lo mismo que la
 #   batería y el P30 (sin ortools, el exacto daría SIN_ORTOOLS y otra huella). El resto del entorno no cambia.
-# ANTERIOR: legacy/Dockerfile_v1.3.0
+# ANTERIOR: archivo/legacy/Dockerfile_v1.3.0
 FROM python:3.11.13-slim-bookworm
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_DISABLE_PIP_VERSION_CHECK=1 PYTHONPATH=/app/motor:/app/pruebas
 WORKDIR /app

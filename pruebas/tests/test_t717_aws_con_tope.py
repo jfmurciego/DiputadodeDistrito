@@ -2,7 +2,7 @@
 PRUEBA: T-717, toda llamada `aws` de la cadena lleva tope y el cierre de campaña se puede repetir.
 VERSIÓN: 1.0.1
 FECHA: 2026-12-04
-ANTERIOR: legacy/tests/test_t717_aws_con_tope_v1.0.0_20261204.py
+ANTERIOR: archivo/legacy/tests/test_t717_aws_con_tope_v1.0.0_20261204.py
 CAMBIOS: test_mata_tambien_a_los_nietos espera hasta 5 s (sondeo 0,05 s) a que el nieto muera tras el killpg (T-725).
 MOTIVO: P00 del lote 2 (run 47096278205): «Cierre en main» agotó sus 30 min con un `aws s3` de R2 colgado y no registró los 13 sanos.
 QUÉ HACE: (1) un `aws` falso que se cuelga de verdad (proceso `sleep`): con el envoltorio falla cerrado con AWS_TIMEOUT en segundos

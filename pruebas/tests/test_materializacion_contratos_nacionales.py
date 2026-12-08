@@ -1,6 +1,6 @@
 """Version 1.0.6, 2026-10-31: el registro de archipiélagos admite el grupo de islas del Congreso (Santa Cruz de Tenerife).
 CAMBIOS 1.0.6 (T-730): marca «# foto» / copia congelada.
-Previous bytes: legacy/tests/test_materializacion_contratos_nacionales_v1.0.5_20261205.py.
+Previous bytes: archivo/legacy/tests/test_materializacion_contratos_nacionales_v1.0.5_20261205.py.
 """
 from __future__ import annotations
 

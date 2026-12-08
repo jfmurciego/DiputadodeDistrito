@@ -15,25 +15,25 @@ CAMBIOS 1.4.0 (T-745): lectura del CSV oficial de resultados por mesa del Gobier
   `resolve` comprueba el sha256 de la tabla y la fila, y `convert` aplica solo los pares declarados en el contrato (`equivalencias_seccion`). La lista de
   secciones ordinarias del CSV (344 CUSEC, antes de llevar ninguna) va fijada en el contrato (`secciones_ordinarias`: n y sha256 de la lista ordenada, una por
   línea con salto final) y `convert` exige igualdad exacta: una sección de más, de menos o cambiada falla cerrado aunque los totales cuadren. El CSV no trae blancos, nulos ni censo: en este formato no se exigen. Sin `formato`, igual que antes.
-ANTERIOR (1.3.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.3.0_20261205.py
+ANTERIOR (1.3.0): archivo/legacy/herramientas/fuente_infoelectoral_mesas_v1.3.0_20261205.py
 CAMBIOS 1.3.0 (T-741): `resolve` valida el CERA DERIVADO de un contrato (`official_totals.cera.origen: derivado`; elecciones locales, cuyo
   fichero por mesa no trae CERA: Asambleas de Ceuta y Melilla 2023). Solo se acepta con las cuatro condiciones de D-274, que se recalculan
   de las cifras del contrato y del fichero guardado, no se toman de un campo declarado: (1) no negativo, (2) ≤ 2 % de los votos oficiales
   a candidaturas, (3) participación del CERA menor que la de las mesas, (4) exclusión documentada en un fichero oficial del repositorio
   (ruta, sha256 y cita). Si falla alguna, ValueError CERA_DERIVADO_NO_VALIDO y la P12 se para (no rellena nada). Sin `origen: derivado`
   el comportamiento no cambia.
-ANTERIOR (1.2.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.2.0_20261203.py
+ANTERIOR (1.2.0): archivo/legacy/herramientas/fuente_infoelectoral_mesas_v1.2.0_20261203.py
 CAMBIOS 1.2.0 (T-712): la parada por datos pendientes (salida 4) imprime ELECCION_SIN_DATOS_OFICIALES con territorio y
   election_id en la salida estándar y como ::error::; antes solo el ::error:: y el paso de la P12 lo mandaba a /dev/null
   (P00 lote A, run 47090607867: exit 4 mudo en nac01, nac02, nac06, nac08, nac09 y nac13). Sigue fail-closed.
-ANTERIOR (1.1.0): legacy/herramientas/fuente_infoelectoral_mesas_v1.1.0_20261130.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/fuente_infoelectoral_mesas_v1.1.0_20261130.py
 CAMBIOS 1.1.0 (T-586): sin contrato para la elección, la 03 se para con ContratoAusente (subclase de KeyError) y un
   mensaje claro, antes de descargar o escribir nada.
   T-594: una elección marcada en el registro electoral con `datos_oficiales: PENDIENTES` se para antes, con
   DatosOficialesPendientes (código de salida 4, que la 03 no confunde con «sin contrato»), sin leer contratos, descargar
   ni escribir nada; la marca y un contrato a la vez son un error. Con ENSAYO=true (paso de la 03) sale con 3 («no es este
   adaptador») para que el ensayo siga con su contrato de ensayo, que nunca se publica.
-ANTERIOR: legacy/herramientas/fuente_infoelectoral_mesas_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/herramientas/fuente_infoelectoral_mesas_v1.0.0_20261130.py
 QUÉ HACE: resuelve el contrato gobernado de ``motor/configuracion/contratos_infoelectoral.yaml`` y convierte
   el ZIP oficial ``{tipo}{AAAA}{MM}_MESA.zip`` (ficheros 09 de mesa, 10 de votos por candidatura y 03 de
   candidaturas, ancho fijo ISO-8859-1) en el CSV largo por mesa que consume el adaptador común

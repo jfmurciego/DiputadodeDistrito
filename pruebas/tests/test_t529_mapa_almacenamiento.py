@@ -3,10 +3,10 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t529_mapa_almacenamiento_v1.1.1_20261205.py
+ANTERIOR: archivo/legacy/tests/test_t529_mapa_almacenamiento_v1.1.1_20261205.py
 CAMBIOS: 1.2.0 (tarea B, tema 6): ya no sube artefactos ningún workflow; el control negativo del detector usa un nombre sintético
   (`ddd-historico-x`) en lugar de leer los workflows, y un test fija que el repositorio no sube ninguno.
-ANTERIOR (1.1.1): legacy/tests/test_t529_mapa_almacenamiento_v1.1.0_20261202.py
+ANTERIOR (1.1.1): archivo/legacy/tests/test_t529_mapa_almacenamiento_v1.1.0_20261202.py
 CAMBIOS: 1.1.1 (T-598b): el control negativo del detector usa `ddd-historico-` (P00 Campaña): `ddd-audit-` ya no se sube.
 CAMBIOS: 1.1.0 (T-598b): los dos sentidos: además de «lo que se sube está en el mapa», «lo que lista el mapa se sube»
   (un prefijo de `artefactos` sin ningún `upload-artifact` que empiece por él falla), con su control negativo.

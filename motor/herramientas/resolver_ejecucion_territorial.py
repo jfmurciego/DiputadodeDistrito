@@ -11,7 +11,7 @@ ESTADO: vigente — R038
 QUÉ HACE: transforma un YAML admitido en una decisión neutral e incluye su autorización independiente de producción.
 CAMBIOS: propaga production_authorization y production_authorized al workflow modular.
 MOTIVO: permitir verificar contratos bloqueados sin permitir su ejecución accidental.
-ANTERIOR: legacy/herramientas/resolver_ejecucion_territorial_v1.1.0.py
+ANTERIOR: archivo/legacy/herramientas/resolver_ejecucion_territorial_v1.1.0.py
 """
 from __future__ import annotations
 

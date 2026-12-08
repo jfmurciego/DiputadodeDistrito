@@ -1,7 +1,7 @@
 """Contrato F10 v1.0.1 (2026-10-11), candidato local; origen: #179.
 
 Cambios: regresión de Extremadura separa receipt auténtico del linaje activo del producto.
-Motivo: prevenir sustitución implícita; predecesor: legacy/tests/test_f10_receipt_contract_v1.0.0.py.
+Motivo: prevenir sustitución implícita; predecesor: archivo/legacy/tests/test_f10_receipt_contract_v1.0.0.py.
 """
 from __future__ import annotations
 
@@ -32,7 +32,7 @@ TERRITORIES = ('andalucia', 'comunidad_valenciana', 'extremadura', 'aragon', 'ca
 # Sólo para demostrar la regresión con el contenido exacto de la base preservada.
 if os.environ.get('DDD_F10_BASELINE') == '1':
     spec = importlib.util.spec_from_file_location(
-        'f10_baseline', ROOT / 'legacy/herramientas/consumir_par_fuentes_legislatura_pre_F10.py')
+        'f10_baseline', ROOT / 'archivo/legacy/herramientas/consumir_par_fuentes_legislatura_pre_F10.py')
     consumer = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(consumer)
 

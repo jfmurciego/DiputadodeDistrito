@@ -47,7 +47,7 @@ CAMBIOS 1.4.0 (T-303): la batería parte de la FUENTE, no de un M03 archivado (D
   Se retiran `archivar` y las entradas mínimas (arc-e/entradas-minimas, M01+M03) de T-298. Sin paquete: BATERIA_FALTA_PAQUETE_P10;
   paquete de otro contrato o alterado: BATERIA_PAQUETE_P10_CORRUPTO. `--desde-fuente` (diagnóstico local, sin red salvo
   --permitir-red-ine) reconstruye desde las fuentes nacionales verificadas (motor/orchestracion/fuentes_r2.json).
-CAMBIOS 1.3.0 (T-298): ver legacy/herramientas/bateria_motor_v1.3.0_20261114.py (R2 por identidad, sin INE por defecto).
+CAMBIOS 1.3.0 (T-298): ver archivo/legacy/herramientas/bateria_motor_v1.3.0_20261114.py (R2 por identidad, sin INE por defecto).
 CAMBIOS 1.2.5 (T-258): un único vigente. `composicion_publicada` delega en ddd_motor2.vigente.vigente_publicado, el
   mismo que usa la competición (generadores 1.2.2); si el run publicado no tiene composición versionada ya no cae en
   motor/datos/composicion/<t>.csv de otro run (Canarias). `indicadores`: si el bloque «vigente» del COMPETICION.json no es
@@ -91,7 +91,7 @@ MOTIVO: responder en minutos y sin lanzar nada si el motor vigente produce distr
   (52 circunscripciones del Congreso + 19 comunidades) y qué cambia entre versiones del motor (decisión del
   propietario: opción B, batería primero).
 CAMBIOS 1.2.6 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/bateria_motor_v1.5.1_20261201.py
+ANTERIOR: archivo/legacy/herramientas/bateria_motor_v1.5.1_20261201.py
 QUÉ HACE: subcomandos
   nacionales  copias nacionales oficiales con sha256 en motor/inputs/_nacional/: seccionado INE 2023/2024/2025 (shapefile
               nacional; el 2025 sale de motor/inputs/partes) y la tabla INE 65034 (de motor/inputs/partes, convertida a «;» como
@@ -157,8 +157,8 @@ EDICIONES = (2023, 2024, 2025)
 REGLAS = ("K", "atomicidad", "poblacion", "contiguidad", "provincia", "municipal", "otras")
 M05_BASE = {
     "7.4.4": ROOT / "motor/ddd_core" / "m05_opt_engine_v741.py",
-    "7.4.3": ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.3_20261108.py",
-    "7.4.2": ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.2_20261108.py",
+    "7.4.3": ROOT / "archivo/legacy" / "ddd_core" / "m05_opt_engine_v7.4.3_20261108.py",
+    "7.4.2": ROOT / "archivo/legacy" / "ddd_core" / "m05_opt_engine_v7.4.2_20261108.py",
 }
 FECHA_ZIP = (2025, 1, 1, 0, 0, 0)
 # Entrada mínima de M04 (orden del propietario, 10-11): M01 secciones con población y grafo M03; con ellas M04-M06 dan la

@@ -7,7 +7,7 @@
 
 > Nota T-383 (17-11): los workflows de este documento se migraron a P10-P90 (D-129); equivalencias en `documentacion/ARQUITECTURA/EQUIVALENCIAS_D129.md`. Lo que sigue es histórico (2026-09).
 
-> Nota T-149 (10-11): `_reutilizable-operacion-territorial`, `producir-territorio-por-contrato`, `_reutilizable-auditoria-topologica`, `orquestacion-control` y `orquestacion-durable` se retiraron (sin llamador en `main`); copias en `legacy/workflows/`. Inventario vigente: `archivo/docs/ESTUDIOS/T149_LISTA_ACTIONS/INVENTARIO.md`.
+> Nota T-149 (10-11): `_reutilizable-operacion-territorial`, `producir-territorio-por-contrato`, `_reutilizable-auditoria-topologica`, `orquestacion-control` y `orquestacion-durable` se retiraron (sin llamador en `main`); copias en `archivo/legacy/workflows/`. Inventario vigente: `archivo/docs/ESTUDIOS/T149_LISTA_ACTIONS/INVENTARIO.md`.
 
 - `.github/workflows/ejecucion-generacion-distritos.yml`: única interfaz humana
   para contratos, producción, visor, ensembles y orquestación. El formulario
@@ -21,7 +21,7 @@
 
 `_reutilizable-bootstrap-territorio.yml` ya no forma parte del árbol operativo:
 su predecesor se conserva en
-`legacy/workflows/consolidacion-interfaz/_reutilizable-bootstrap-territorio_v1.0.0.yml`.
+`archivo/legacy/workflows/consolidacion-interfaz/_reutilizable-bootstrap-territorio_v1.0.0.yml`.
 
 Las interfaces humanas vigentes incluyen las operaciones de preparación, generación,
 incorporación electoral y publicación web. Las puertas CI conservan sus disparadores
@@ -51,15 +51,15 @@ motores por esta actualización documental.
 
 ## Archivado en esta limpieza
 
-Se conservaron sin pérdida en `legacy/`:
+Se conservaron sin pérdida en `archivo/legacy/`:
 
-- `legacy/workflows/cleanup_2026-09-14/`: promoción M01–M03 sustituida,
+- `archivo/legacy/workflows/cleanup_2026-09-14/`: promoción M01–M03 sustituida,
   exportador Flourish de una sola finalidad y antiguo publicador de sitio.
-- `legacy/workflows/interfaz/`: interfaces humanas sustituidas.
-- `legacy/workflows/consolidacion-interfaz/`: reutilizables y regresiones
+- `archivo/legacy/workflows/interfaz/`: interfaces humanas sustituidas.
+- `archivo/legacy/workflows/consolidacion-interfaz/`: reutilizables y regresiones
   retirados del árbol operativo durante la consolidación.
-- `legacy/workflows/g10/`: workflows G10 sustituidos por la cadena actual.
-- `legacy/publication/sitio_geometria/`: copias de publicación que duplicaban
+- `archivo/legacy/workflows/g10/`: workflows G10 sustituidos por la cadena actual.
+- `archivo/legacy/publication/sitio_geometria/`: copias de publicación que duplicaban
   la fuente canónica de `datos/resultados/finales/`.
 
 El archivado no cambia resultados certificados ni ejecuta territorios.

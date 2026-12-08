@@ -11,7 +11,7 @@ CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: fija las salidas 2 (ficha caducada o petición fuera de su alcance) y 3 (falta la frase) con las dos fichas 1.1.0 de la
   #1075 (copias en `pruebas/tests/fixtures/guion_lanzar/`), y que el comando impreso es el que se enviaría. El valor esperado sale
   de las fichas, no del código. Ninguna prueba ejecuta `gh`: el envío se simula con una función.
-ANTERIOR: legacy/tests/test_t516_guion_lanzar_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/tests/test_t516_guion_lanzar_v1.0.0_20261130.py
 """
 from __future__ import annotations
 

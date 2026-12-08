@@ -3,11 +3,13 @@
 """Herramienta de mudanza del repositorio (T-750, D-293, fase 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.0
+VERSIÓN: 1.6.0
 NOMBRE DE VERSIÓN: Mudanza por mapa origen→destino
 FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.5.0 (T-762 2/4: visor/v2 → web/visor/v2): el filtro `productos` de P90 solo añade `visor/v2/` y las reglas de
+CAMBIOS: 1.6.0 (T-762 4/4: legacy/ → archivo/legacy/): las reglas de `legacy/workflows/` valen también para
+  `archivo/legacy/workflows/` (la ruta nueva de esas copias).
+  1.5.0 (T-762 2/4: visor/v2 → web/visor/v2): el filtro `productos` de P90 solo añade `visor/v2/` y las reglas de
   literales solo respetan `"visor", "v2"` mientras `visor/v2` siga en `no_mover_prefijos`; con visor/v2 movido se reescriben
   como cualquier otra ruta; los reemplazos del mapa valen también para los `.js` de pruebas/tests (las líneas
   `mudanza:sitio` que suponían visor/v2 en la raíz). `sin_profundidad` vale también para ficheros movidos fuera de `profundidad_raiz`.
@@ -40,7 +42,8 @@ CAMBIOS: 1.5.0 (T-762 2/4: visor/v2 → web/visor/v2): el filtro `productos` de 
   1.0.0: fichero nuevo.
 MOTIVO: reorganizar la raíz en carpetas temáticas sin dejar rutas viejas y sin tocar lo que entra en las huellas
   M05/N08/motor2 ni las claves de R2 (`.claude/rules/huellas.md`).
-ANTERIOR: legacy/herramientas/mudanza_v1.4.0_20261208.py
+ANTERIOR: legacy/herramientas/mudanza_v1.5.0_20261208.py
+ANTERIOR (1.5.0): legacy/herramientas/mudanza_v1.4.0_20261208.py
 ANTERIOR (1.4.0): legacy/herramientas/mudanza_v1.3.0_20261208.py
 ANTERIOR (1.2.0 T-750b2): legacy/herramientas/mudanza_v1.2.0_t750b2_20261207.py
 ANTERIOR (1.2.0 T-754): legacy/herramientas/mudanza_v1.2.0_t754_20261207.py
@@ -236,10 +239,11 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             sig = r"""(?=\s*[/,]\s*["'](?:""" + hs + r""")["'/.])"""
             res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_barra, res)
             res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_path, res)
-    if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/", "legacy/workflows/")) or (
+    if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/", "legacy/workflows/",
+                        "archivo/legacy/workflows/")) or (
             rel.startswith("pruebas/tests/") and rel.endswith((".py", ".js"))):  # T-762: legacy/workflows (≡ main + reescritura) y los tests que citan el workflow
         for r in mapa.get("reemplazos_workflows", []):
-            if rel.startswith(("legacy/workflows/", "pruebas/tests/")) and not rel.startswith("pruebas/tests/fixtures/") \
+            if rel.startswith(("legacy/workflows/", "archivo/legacy/workflows/", "pruebas/tests/")) and not rel.startswith("pruebas/tests/fixtures/") \
                     and not r.get("tambien_legacy"):
                 continue  # solo los reemplazos marcados `tambien_legacy` (T-762); los anteriores nunca se aplicaron allí
             # filtros de rutas con regex que la reescritura por prefijos no alcanza (docs/ ya no es una sola carpeta)

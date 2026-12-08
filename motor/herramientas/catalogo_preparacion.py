@@ -6,7 +6,7 @@ CAMBIOS 2026-12-05 (T-599 PR 1, diseño T-393 §2-§5): las filas del histórico
 campo `historico_epoca`) se validan contra su contrato por elección (`motor/configuracion/historico_epoca/contrato_AAAA_MM.json`: sha256,
 provincia, K y estado) en lugar de exigir el YAML materializado ni la declaración territorial de las ediciones vigentes; el nombre
 del catálogo maestro es el de la provincia más « (AAAA-MM)». Las filas vigentes se validan igual que antes.
-ANTERIOR: legacy/herramientas/catalogo_preparacion_pre_t599_20261205.py (y antes: catalogo_preparacion_pre_pilotos_20261030.py)
+ANTERIOR: archivo/legacy/herramientas/catalogo_preparacion_pre_t599_20261205.py (y antes: catalogo_preparacion_pre_pilotos_20261030.py)
 """
 from __future__ import annotations
 import argparse, hashlib, json, re

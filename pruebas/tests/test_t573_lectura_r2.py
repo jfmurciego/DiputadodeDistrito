@@ -4,13 +4,13 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.4 · FECHA: 2026-12-04 · ESTADO: candidato
 CAMBIOS: 1.0.4 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t573_lectura_r2_v1.0.3_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t573_lectura_r2_v1.0.3_20261207.py
 CAMBIOS 1.0.3: T-598b: la puerta y P30 leen primero R2 con `python3 motor/herramientas/producto_r2.py`; el entorno de los pasos trae
   `python3` (el intérprete real; en la imagen de CI no está en /usr/bin) y la herramienta por ruta absoluta. Sin claves de R2
   (rc 2) siguen el camino de siempre.
-ANTERIOR (1.0.2): legacy/tests/test_t573_lectura_r2_v1.0.2_20261204.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t573_lectura_r2_v1.0.2_20261204.py
 CAMBIOS 1.0.1: T-591a-3c PR 2: se retira la aserción sobre la 00 (CadenaTests); gemelos en test_t591b_cadena_huecos (d) y P30Tests.
-ANTERIOR (1.0.3): legacy/tests/test_t573_lectura_r2_v1.0.1_20261204.py
+ANTERIOR (1.0.3): archivo/legacy/tests/test_t573_lectura_r2_v1.0.1_20261204.py
 CAMBIOS 1.0.2: T-721: las descargas de P30 pasan por `herramientas.descargar_artefacto` (con el `gh` de prueba debajo): el entorno lleva PYTHONPATH a la raíz del repositorio y el PATH incluye el directorio del Python real (en la imagen de CI `python3` no está en /usr/bin) y el directorio de trabajo un enlace `herramientas` (el paso hace `source motor/herramientas/descargar_candidato.sh`). Nada más cambia.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: criterio de PR-3 de T-573: un producto territorial de más de 14 días (artefacto de Actions borrado) se reutiliza y se

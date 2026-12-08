@@ -18,12 +18,12 @@ CAMBIOS 1.0.1: D-2 confirmada (INE canónico); solo matrículas en español, las
 CAMBIOS 1.1.0: T-102, producto paralelo «Congreso 350» (pilot_code Rnn, variant congreso_350): clave
   `ES-NAC-R<CPRO>-AAAAMMDD`; la elección entera (`ES-NAC-AAAAMMDD`) no incluye las variantes.
 CAMBIOS 1.2.0: T-375 (D-136): la fase `electoral` lanza `p10-fuentes.yml` (tipo «P12 electorales», `territorio` = código canónico, `regenerar` en lugar de `reutilizar_si_ya_preparada`; sin `data_edition`).
-CAMBIOS 1.2.1: T-589, solo el docstring: el workflow `activacion-por-eleccion.yml` está retirado (su última versión, en legacy/workflows). Código intacto.
+CAMBIOS 1.2.1: T-589, solo el docstring: el workflow `activacion-por-eleccion.yml` está retirado (su última versión, en archivo/legacy/workflows). Código intacto.
 CAMBIOS 1.3.0: T-591a-3a: la 00 (`ejecucion-completa-proyecto.yml`) y la Legislatura (`preparacion-legislatura-vigente.yml`)
   se retiran. `completa` compone UNA «P00 Campaña» (`p00-campana.yml`, D-130: una campaña = una ejecución) con los códigos
   canónicos de la elección en `territorios`, «legislatura vigente», «Solo comprobar» y sin publicar (las `inputs` pueden
   cambiar `inicio` y `modo`); `activar` prepara el electoral con P10 como `electoral` (lo que hacía `prepare_one`).
-ANTERIOR: legacy/herramientas/clave_eleccion_v1.2.1_20261130.py
+ANTERIOR: archivo/legacy/herramientas/clave_eleccion_v1.2.1_20261130.py
 """
 from __future__ import annotations
 

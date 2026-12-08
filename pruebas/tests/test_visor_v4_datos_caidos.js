@@ -1,6 +1,6 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de navegador (Playwright) del Explorar de la V4 con el servidor de datos caído (T-671; se llama test_visor_v4_* para que RUTAS_WEB y el job `web` de P90 la recojan)
- * VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_datos_caidos_v1.0.0_20261202.js
+ * VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_datos_caidos_v1.0.0_20261202.js
  * CAMBIOS 1.1.0 (T-674): con DDD_SITIO_R2=<directorio> sirve ESE árbol tal cual (el que recibiría el bucket ddd-web-sitio: lo que escribe publicar_sitio_r2.py), en la raíz y sin
  *   ayudas del repo; así la prueba demuestra que el plan B vive solo de lo que sube esa herramienta. Sin la variable, igual que en 1.0.0.
  * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2/ = web/visor/v2, datos/ de datos/abiertos/INDEX.json) con mapa/datos.json apuntando a

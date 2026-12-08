@@ -7,8 +7,8 @@
 #   electoral vigente desde el catálogo). Edición fijada en el código (2025). Entradas técnicas solo por workflow_call (la 00, job `incorporar`).
 # D-148 (aplicado): el botón admite UN territorio por ejecución, sin condición; varios en paralelo los da P00 (cada llamada por `workflow_call` es un territorio,
 #   con su propio `artifact_namespace` si la 00 lo pasa). Sin matriz, sin `fromJSON`, sin reutilizable interno.
-# ANTERIOR: ninguna (fichero nuevo); sustituye a legacy/workflows/incorporacion-resultados-electorales_v2.0.8_20261116.yml
-#   y legacy/workflows/_reutilizable-incorporacion-electoral_v1.3.0_20261116.yml
+# ANTERIOR: ninguna (fichero nuevo); sustituye a archivo/legacy/workflows/incorporacion-resultados-electorales_v2.0.8_20261116.yml
+#   y archivo/legacy/workflows/_reutilizable-incorporacion-electoral_v1.3.0_20261116.yml
 # NOMBRE DE VERSIÓN: P30 Resultados electorales
 # ESTADO: candidato
 # QUÉ HACE: consume un producto territorial certificado y resultados electorales preparados, agrega los resultados por distrito, genera el producto

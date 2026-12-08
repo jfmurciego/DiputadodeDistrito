@@ -19,7 +19,7 @@ CAMBIOS: 1.0.1 (T-695): el nombre va codificado en la URL de `?name=` (antes sin
 CAMBIOS: 1.1.0 (T-721): el ZIP se baja con `descargar_artefacto.descargar_zip` (cuota de Actions reintentada con tope y, agotada, copia de R2
   verificada contra el digest de Actions); antes un 503 de cuota salía con 75 al primer intento (P00 47186701552, nac43, job 144557629411).
   Un objeto de R2 con sha256 distinto = 52. La comparación con `--expected` sigue igual.
-ANTERIOR: legacy/herramientas/verificar_bytes_paquete_v1.0.1_20261204.py
+ANTERIOR: archivo/legacy/herramientas/verificar_bytes_paquete_v1.0.1_20261204.py
 """
 from __future__ import annotations
 

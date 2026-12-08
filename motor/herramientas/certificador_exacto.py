@@ -36,7 +36,7 @@ MOTIVO: 1.4.0 — que el certificador elija entre los planes enumerados con la m
   1.2.0 — Madrid (K=59, 3.603 átomos) no resuelve en el modelo monolítico (T-136); hace falta un modelo que
   escale y, donde el exacto no llegue, una cota de calidad. 1.1.0 — fallos F1 (Canarias: infactibilidad falsa por leer la provincia del M01, sin DDD_PARTITION ni exenciones por
   partición) y F2 (Cádiz: unidades M04 partidas) que vio T-132; y acuerdo con T-160 de usar el núcleo único.
-ANTERIOR: legacy/herramientas/certificador_exacto_v1.3.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/certificador_exacto_v1.3.0_20261110.py
 QUÉ HACE: lee el contrato, las secciones de M04 y el grafo M03, y plantea en OR-Tools CP-SAT las reglas del núcleo:
   K, población en [suelo, techo] (exenciones), tolerancia dura si el criterio lo pide, contigüidad (árbol padre/nivel
   por átomo), provincia única y cuotas, disciplina municipal R012 con el campo y max_mixed del núcleo. Átomos:

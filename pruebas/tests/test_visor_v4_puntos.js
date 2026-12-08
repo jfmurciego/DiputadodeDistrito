@@ -1,6 +1,6 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de la capa «Situación actual · puntos» del Explorar de la V4 (T-500, diseño T-499 1.0.1)
- * VERSIÓN: 1.1.0 · FECHA: 2026-11-26 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_puntos_v1.0.0_20261125.js
+ * VERSIÓN: 1.1.0 · FECHA: 2026-11-26 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_puntos_v1.0.0_20261125.js
  * CAMBIOS: 1.1.0 (T-501): `flush` y el arranque esperan a que no haya fetch pendientes (10 vueltas seguidas, tope 15 s) en vez de un número fijo de vueltas. 1.0.0: fichero nuevo.
  * FUNCIÓN: (A) la disposición de puntos.js con la geometría real de provincias y el JSON real de escaños: 350 puntos (348 + Ceuta y Melilla en recuadro),
  *   cada provincia con sus escaños, agrupados por partido, placa solo en Madrid, Barcelona, Vizcaya y Tenerife, línea guía solo en Barcelona, nada

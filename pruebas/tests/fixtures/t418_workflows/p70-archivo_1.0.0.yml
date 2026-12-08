@@ -15,10 +15,10 @@
 #   un test fija el literal. Sin revisor en `produccion` (D-127) ni sha tecleado, `simular` desmarcado borra sin paso humano: la barrera real es
 #   la frase de campaña del propietario en el chat del Operador (D-52).
 # CAMBIOS: 1.0.0 (T-368): fichero nuevo; sustituye a podar-r2.yml 1.0.1, recuperar-producto-electoral-durable.yml 1.0.5 y
-#   mantenimiento-programado.yml 1.1.0 (copias en legacy/workflows/podar-r2_v1.0.1, recuperar-producto-electoral-durable_v1.0.5 y mantenimiento-programado_v1.1.0, _20261116). P71 sin «caduca antes»; P71 suma `archivar_p10` (de
+#   mantenimiento-programado.yml 1.1.0 (copias en archivo/legacy/workflows/podar-r2_v1.0.1, recuperar-producto-electoral-durable_v1.0.5 y mantenimiento-programado_v1.1.0, _20261116). P71 sin «caduca antes»; P71 suma `archivar_p10` (de
 #   bateria-motor.yml, que lo conserva hasta T-369); P74 listar es nuevo.
 # MOTIVO: D-129 a D-132: un workflow por familia, sin parámetros técnicos visibles.
-# ANTERIOR: legacy/workflows/mantenimiento-programado_v1.1.0_20261116.yml
+# ANTERIOR: archivo/legacy/workflows/mantenimiento-programado_v1.1.0_20261116.yml
 name: P70 Archivo
 run-name: "P70 Archivo · ${{ inputs.accion || 'P71 archivo diario' }}"
 

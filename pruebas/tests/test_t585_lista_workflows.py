@@ -39,7 +39,7 @@ SIN_BOTON_SIN_GUION = {"PAUT Automáticos", "P20 Distritos", "P30 Resultados ele
 # Transición: lo que existe hoy y el diseño retira, funde o cambia. fichero -> {nombre, boton, pr, que}.
 # `pr` es la PR de la secuencia del diseño (§B6) que lo quita de aquí.
 TRANSICION_RETIRADOS = {}  # T-591a-3c: la 00 y la Legislatura ya están en RETIRADOS
-# Retirados: ya no existen en `.github/workflows/`; su última versión está en `legacy/workflows/`.
+# Retirados: ya no existen en `.github/workflows/`; su última versión está en `archivo/legacy/workflows/`.
 # fichero -> {pr, legacy}. Si reaparece uno, `comprobar` lo marca como fuera de la lista.
 RETIRADOS = {
     "auto-merge.yml": {"pr": "T-596 PR 2 (D-239: dentro de PAUT)", "legacy": "auto-merge_v1.3.5_20261201.yml"},
@@ -130,7 +130,7 @@ class ListaWorkflows(unittest.TestCase):
         self.assertFalse(set(RETIRADOS) & (set(APROBADOS) | set(TRANSICION_RETIRADOS)))
         for f, r in RETIRADOS.items():
             self.assertFalse((WF / f).exists(), f)
-            self.assertTrue((WF.parents[1] / "legacy" / "workflows" / r["legacy"]).is_file(), r["legacy"])
+            self.assertTrue((WF.parents[1] / "archivo/legacy" / "workflows" / r["legacy"]).is_file(), r["legacy"])
 
     # Controles negativos: el test debe ponerse en rojo.
     def test_negativo_workflow_fuera_de_lista(self):

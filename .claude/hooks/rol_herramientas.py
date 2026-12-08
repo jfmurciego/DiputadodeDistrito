@@ -3,7 +3,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: legacy/hooks/rol_herramientas_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/hooks/rol_herramientas_v1.0.0_20261130.py
 CAMBIOS: T-518. Solo restringe: lanzar workflows exige rol operador y editar documentacion/PLAN.md exige rol planificador.
 QUÉ HACE: lee el JSON del hook por stdin y decide según el rol: `--rol X`; si no, el `agent_type` del subagente que
   llama (revisor y forense → solo-lectura); si no, la variable DDD_ROL del entorno de la sesión.

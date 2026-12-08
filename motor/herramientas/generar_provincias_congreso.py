@@ -5,9 +5,9 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.7 · FECHA: 2026-12-01 · ESTADO: candidato
 CAMBIOS: 1.2.7 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.2.6 (T-591a-3a): `ejecucion-completa-proyecto.yml` y `preparacion-legislatura-vigente.yml` salen de WORKFLOWS: se retiran (T-591a-3) y la P00 nueva (`p00-campana.yml`) recibe códigos, sin selector de territorios.
-ANTERIOR (1.2.5): legacy/herramientas/generar_provincias_congreso_v1.2.5_20261117.py
+ANTERIOR (1.2.5): archivo/legacy/herramientas/generar_provincias_congreso_v1.2.5_20261117.py
 CAMBIOS 1.2.5 (T-377, D-139): `produccion-distritos.yml` sale de WORKFLOWS: P20 Distritos (`p20-distritos.yml`) no tiene selector de territorios (códigos).
-ANTERIOR (1.2.4): legacy/herramientas/generar_provincias_congreso_v1.2.4_20261117.py
+ANTERIOR (1.2.4): archivo/legacy/herramientas/generar_provincias_congreso_v1.2.4_20261117.py
 QUÉ HACE: para cada provincia del reparto N06 (K aprobado, 407 escaños) que aún no exista, añade la
   entrada en el catálogo maestro (pilot_territories, con número INE y letras de matrícula), la política,
   la matriz de legislatura, el registro electoral, las fuentes territoriales, el catálogo de preparación,
@@ -24,7 +24,7 @@ CAMBIOS 1.2.2: T-102, la ordenación de los selectores ignora las opciones «Con
   generar_provincias_congreso_350.py), que van detrás de las 52 provincias.
 CAMBIOS 1.2.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.2.4: T-375 (D-136): deja de escribir la lista de territorios en P10 (preparacion-fuentes.yml y preparacion-resultados-electorales.yml ya no tienen selector).
-ANTERIOR: legacy/herramientas/generar_provincias_congreso_v1.2.3_20261116.py
+ANTERIOR: archivo/legacy/herramientas/generar_provincias_congreso_v1.2.3_20261116.py
 """
 from __future__ import annotations
 

@@ -11,7 +11,7 @@ QUÉ HACE: registra commit, configuración, módulos, entradas y salidas dentro 
 ESTADO: vigente — R015 de gobernanza; lógica funcional heredada sin cambios.
 CAMBIOS: normaliza cabecera y predecesor legacy; no modifica algoritmo ni contrato funcional.
 MOTIVO: cerrar la deuda de auditoría y hacer verificable la disciplina de versiones.
-ANTERIOR: legacy/herramientas/registrar_ejecucion_v1.1.0.py
+ANTERIOR: archivo/legacy/herramientas/registrar_ejecucion_v1.1.0.py
 """
 from __future__ import annotations
 import argparse,datetime as dt,hashlib,json,os,platform,subprocess,sys

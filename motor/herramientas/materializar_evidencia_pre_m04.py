@@ -19,9 +19,9 @@ CAMBIOS 1.0.4 (T-690): `--source-commit` (el SOURCE_REF del workflow): la eviden
   trazabilidad y fuera de la identidad; cualquier otro HEAD distinto sale con PRE_M04_SOURCE_CHECKOUT_MISMATCH. Sin
   `--source-commit`, como antes (HEAD).
 MOTIVO 1.0.4: run 46930295861 (nac08), job 143646195905, exit 57 «PRE_M04_HANDOFF_IDENTITY: source_commit no coincide».
-ANTERIOR: legacy/herramientas/materializar_evidencia_pre_m04_v1.0.3_20261202.py
-ANTERIOR (1.0.2): legacy/herramientas/materializar_evidencia_pre_m04_v1.0.2_20261201.py
-ANTERIOR (1.0.1): legacy/herramientas/materializar_evidencia_pre_m04_v1.0.1_20261112.py
+ANTERIOR: archivo/legacy/herramientas/materializar_evidencia_pre_m04_v1.0.3_20261202.py
+ANTERIOR (1.0.2): archivo/legacy/herramientas/materializar_evidencia_pre_m04_v1.0.2_20261201.py
+ANTERIOR (1.0.1): archivo/legacy/herramientas/materializar_evidencia_pre_m04_v1.0.1_20261112.py
 PREDECESOR: copia exacta del archivo de main antes de la primera versión integrada.
 """
 from __future__ import annotations

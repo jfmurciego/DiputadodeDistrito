@@ -7,7 +7,7 @@ VERSIÓN: 1.0.1
 FECHA: 2026-09-12
 FUNCIÓN: ejecutar los seis módulos sobre cuatro secciones artificiales contiguas y verificar conservación, K, cuotas, contigüidad y tolerancia.
 ESTADO: vigente F1.5
-CAMBIOS: corrige la composición del Path del ejecutable; no cambia el caso sintético.\nANTERIOR: legacy/tests/test_pipeline_sintetico_m01_m06_v1.0.0.py
+CAMBIOS: corrige la composición del Path del ejecutable; no cambia el caso sintético.\nANTERIOR: archivo/legacy/tests/test_pipeline_sintetico_m01_m06_v1.0.0.py
 """
 from __future__ import annotations
 import csv, json, os, subprocess, sys, tempfile, unittest, zipfile

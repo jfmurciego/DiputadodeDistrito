@@ -12,7 +12,7 @@ CAMBIOS 1.1.0 (T-16, T14-01..05): los ficheros salen de las rutas que declara el
   modificación); si falta alguno el paquete se marca PARTIAL; MANIFEST.json con sha256, tamaño, etapa y linaje
   (run y checkpoint); se comprueba el resultado del rebase; un fallo de publicación se anuncia como
   DIAG_PUBLISH_FAILED (anotación y resumen del paso).
-ANTERIOR: legacy/herramientas/publicar_diagnostico_auto_v1.0.0_20261102.py
+ANTERIOR: archivo/legacy/herramientas/publicar_diagnostico_auto_v1.0.0_20261102.py
 Uso: publicar_diagnostico_auto.py --params P --run-id N [--stage M05 --checkpoint-run-id C] [--repo R --branch B] (token en GH_TOKEN).
 Con --dry-run solo empaqueta en --stage-dir.
 """

@@ -1,6 +1,6 @@
 """T-605 (D-243): el paso de la P40 que sube los datos de «Busca tu distrito».
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_busca_encendido_v1.0.0_20261205.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_busca_encendido_v1.0.0_20261205.py
 CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 Esperados literales: la bandera está encendida, el paso existe en la P40 tras la V4 y antes de la doble vuelta, y la cita del INE es la fórmula del aviso legal.
 """

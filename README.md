@@ -1,7 +1,7 @@
 # Diputado de Distrito
 
 **README rev. 5.0.0-r4** (T-751: reescrito para el público; la licencia del código es PolyForm Strict 1.0.0, T-557)  
-**Anterior:** `legacy/docs/README_v5.0.0-r3.md`
+**Anterior:** `archivo/legacy/docs/README_v5.0.0-r3.md`
 
 [![DOI de concepto](https://zenodo.org/badge/DOI/10.5281/zenodo.24448721.svg)](https://doi.org/10.5281/zenodo.24448721)
 
@@ -110,6 +110,6 @@ Lo que sigue en la raíz hasta la siguiente fase, para no invalidar las huellas 
 | `motor/herramientas/`, `motor/orchestracion/` | Herramientas de operación y campañas | `operacion/` |
 | `pruebas/tests/` | Las pruebas que vigilan que todo siga funcionando | `pruebas/` |
 | `web/visor/v2/` | Una versión anterior del visor que aún usa la publicación | `web/` |
-| `docs/`, `legacy/` | Arquitectura, guías, registro de cambios y versiones anteriores | `documentacion/` y `archivo/` |
+| `docs/`, `archivo/legacy/` | Arquitectura, guías, registro de cambios y versiones anteriores | `documentacion/` y `archivo/` |
 
 En la raíz quedan además `README.md`, `LICENSE`, `CITATION.cff` y el `CLAUDE.md` de las sesiones de trabajo.

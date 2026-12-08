@@ -12,31 +12,31 @@ CAMBIOS 2026-12-01 (h): T-612, el catálogo territorial maestro es dato de refer
   bootstrap sin K) recibe esos datos.
 MOTIVO (h): run 46637207433 (nac43, campaña) cayó con CAPTURA_RUTA_NO_ROBOT porque la preparación reescribía el
   `status` del maestro (generation_ready → source_prepared_pending_pre_m04), fuera de RUTAS_ROBOT (D-147).
-ANTERIOR (h): legacy/herramientas/materializar_contrato_generacion_pre_maestro_solo_lectura_20261201.py
+ANTERIOR (h): archivo/legacy/herramientas/materializar_contrato_generacion_pre_maestro_solo_lectura_20261201.py
 CAMBIOS 2026-11-14 (g): T-311, el resolved_source_contract que se copia al contrato lleva siempre el id canónico
   (aut01…nac52, D-61) en territory.territory_id aunque el paquete P10 reutilizado traiga el legacy (andalucia);
   se recalcula contract_sha256 y el SHA del paquete queda en package_contract_sha256.
 MOTIVO (g): la campaña r3 reutilizó paquetes anteriores a T-307 y escribió ids legacy en aut0N_2025.yaml.
-ANTERIOR (g): legacy/herramientas/materializar_contrato_generacion_pre_id_canonico_20261114.py
+ANTERIOR (g): archivo/legacy/herramientas/materializar_contrato_generacion_pre_id_canonico_20261114.py
 CAMBIOS 2026-11-02 (f): T-20, un contrato ya completo recibe de nuevo los límites de población que la política declara
   para su territorio (techo, tolerancia, atomicidad, perfil de excepción); antes conservaba los de su creación.
-ANTERIOR (f): legacy/herramientas/materializar_contrato_generacion_pre_limites_politica_20261102.py
+ANTERIOR (f): archivo/legacy/herramientas/materializar_contrato_generacion_pre_limites_politica_20261102.py
 CAMBIOS 2026-10-31 (e): component_districts en la política fija el reparto por componentes decidido por
   el propietario (Baleares: Mallorca 7, Menorca 1, Ibiza y Formentera 2) en lugar de Hamilton.
-ANTERIOR (e): legacy/herramientas/materializar_contrato_generacion_pre_reparto_fijo_20261031.py
+ANTERIOR (e): archivo/legacy/herramientas/materializar_contrato_generacion_pre_reparto_fijo_20261031.py
 CAMBIOS 2026-10-31: en componentes físicos, M02 recibe los puentes declarados en el lookup del territorio
   (grupo de islas en un mismo distrito del Congreso; Santa Cruz de Tenerife).
-ANTERIOR (d): legacy/herramientas/materializar_contrato_generacion_pre_puentes_grupo_20261031.py
+ANTERIOR (d): archivo/legacy/herramientas/materializar_contrato_generacion_pre_puentes_grupo_20261031.py
 CAMBIOS 2026-10-30: la entrada del catálogo maestro se busca también en pilot_territories (piloto Congreso).
-ANTERIOR (c): legacy/herramientas/materializar_contrato_generacion_pre_pilotos_20261030.py
+ANTERIOR (c): archivo/legacy/herramientas/materializar_contrato_generacion_pre_pilotos_20261030.py
 CAMBIOS 2026-10-29 (b): population_limits admite municipality_atomicity_limit_ratio por territorio
 (1 < ratio <= techo), con rationale/evidence/decided_at; sin otras claves el perfil sigue siendo estándar.
-ANTERIOR (b): legacy/herramientas/materializar_contrato_generacion_pre_atomicidad_territorial_20261029.py
+ANTERIOR (b): archivo/legacy/herramientas/materializar_contrato_generacion_pre_atomicidad_territorial_20261029.py
 CAMBIOS 2026-10-29: conserva las exenciones de suelo estructurales declaradas en la política
 (territories.<id>.structural_floor_exemptions, con rationale, evidence y decided_at). Antes cada
 preparación territorial recalculaba las exenciones y sólo eximía componentes de un único distrito,
 y borró la de Menorca (07-C02) que había introducido #313.
-ANTERIOR: legacy/herramientas/materializar_contrato_generacion_pre_exenciones_estructurales_20261029.py
+ANTERIOR: archivo/legacy/herramientas/materializar_contrato_generacion_pre_exenciones_estructurales_20261029.py
 """
 from __future__ import annotations
 

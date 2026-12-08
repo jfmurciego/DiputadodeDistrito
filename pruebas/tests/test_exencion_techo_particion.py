@@ -4,7 +4,7 @@
 VERSIÓN: 1.1.0 · FECHA: 2026-12-03 · CAMBIOS: 1.1.0 (T-666c, D-268, D-275) — D-268 deroga D-83 en Las Palmas: el
 contrato 2026 ya no exime del techo a Lanzarote y La Graciosa (35-G01); reparte 7/1/2 y la exime de suelo con 2
 distritos (peldaño ①) y vuelve al techo general 1,15 (P08). El mecanismo de exención de techo se sigue probando con contratos sintéticos.
-ANTERIOR: legacy/tests/test_exencion_techo_particion_v1.0.0_20261203.py"""
+ANTERIOR: archivo/legacy/tests/test_exencion_techo_particion_v1.0.0_20261203.py"""
 from __future__ import annotations
 
 import copy

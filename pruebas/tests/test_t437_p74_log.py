@@ -9,7 +9,7 @@ from tests import _t598a  # T-598a
 
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github/workflows/p70-archivo.yml"
-ANT = ROOT / "pruebas/tests/fixtures/t437_p70-archivo_1.1.4.yml"  # copia congelada (en CI no hay legacy/)
+ANT = ROOT / "pruebas/tests/fixtures/t437_p70-archivo_1.1.4.yml"  # copia congelada (en CI no hay archivo/legacy/)
 
 
 def carga(p):

@@ -12,7 +12,7 @@ POR QUÉ EXISTE: cambiar M04/M05 o parámetros electorales no debe invalidar una
 ESTADO: vigente — R015 de gobernanza; lógica funcional heredada sin cambios.
 CAMBIOS: normaliza cabecera y predecesor legacy; no modifica algoritmo ni contrato funcional.
 MOTIVO: cerrar la deuda de auditoría y hacer verificable la disciplina de versiones.
-ANTERIOR: legacy/herramientas/calcular_clave_preparacion_v1.0.0.py
+ANTERIOR: archivo/legacy/herramientas/calcular_clave_preparacion_v1.0.0.py
 """
 import argparse,hashlib,json
 from pathlib import Path

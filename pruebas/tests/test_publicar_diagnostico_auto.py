@@ -3,7 +3,7 @@ Cambios 1.3.0 (T-598b): la subida del paquete va a R2 con motor/herramientas/pro
 14 días de ci-productos/territorial/ en vez de `retention-days`. El resto de la comprobación (dry-run, sin token, solo si falla) igual.
 Cambios 1.2.0 (T-653): el workflow no empuja a git con un token de solo lectura; el diagnóstico sale como artefacto del job.
 Cambios 1.1.0: linaje por rutas del contrato, PARTIAL, manifiesto con hashes, rebase y DIAG_PUBLISH_FAILED.
-Anterior: legacy/tests/test_publicar_diagnostico_auto_v1.2.0_20261204.py
+Anterior: archivo/legacy/tests/test_publicar_diagnostico_auto_v1.2.0_20261204.py
 """
 from __future__ import annotations
 

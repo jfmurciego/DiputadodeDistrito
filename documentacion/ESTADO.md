@@ -1,6 +1,6 @@
 # Estado por temas
 
-Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
+Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `archivo/legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
 
 **Semáforo.** 🟢 cerrado: hay una comprobación real que se puede enseñar. 🟡 a medias: hay trabajo hecho y queda algo concreto. 🔴 abierto: sin empezar o parado sin motivo. ⚪ espera algo externo. Ningún tema pasa a verde solo porque esté hecho el código.
 

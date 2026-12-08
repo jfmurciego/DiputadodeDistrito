@@ -1,4 +1,4 @@
-# PROYECTO: Diputado de Distrito · VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ANTERIOR: legacy/tests/test_t666_formacion_global_v1.1.0.py
+# PROYECTO: Diputado de Distrito · VERSIÓN: 1.2.0 · FECHA: 2026-12-02 · ANTERIOR: archivo/legacy/tests/test_t666_formacion_global_v1.1.0.py
 # CAMBIOS 1.2.0 (T-666b, PR-3): el modelo 2.0 admite dos mixtos por municipio partido; fuera de alcance queda > 2.
 # CAMBIOS 1.1.0 (T-666b): las islas (exenciones por partición) ya entran en la formación global (Deslinde 1.6); el test
 #   que exigía FormacionError pasa a comprobar que las exenciones llegan a las reglas, y la exención de techo con más de

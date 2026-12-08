@@ -10,7 +10,7 @@ ORCID = "0009-0002-4434-959X"
 
 class MetadatosZenodo(unittest.TestCase):
     def test_metadatos_de_la_herramienta_y_zenodo_json_archivado(self):
-        # T-388 (D-146): los metadatos viven en la herramienta; `.zenodo.json` ya no está en la raíz (copia en legacy/)
+        # T-388 (D-146): los metadatos viven en la herramienta; `.zenodo.json` ya no está en la raíz (copia en archivo/legacy/)
         self.assertFalse((R / ".zenodo.json").exists())
         import sys
         sys.path.insert(0, str(R / "motor/herramientas"))
@@ -63,9 +63,9 @@ class LicenciaPropietaria(unittest.TestCase):
         self.assertIn("CC BY-NC 4.0", t)
         self.assertNotIn("PENDIENTE", t)
         self.assertNotIn("PROPUESTA TÉCNICA", t)
-        # La copia Apache en legacy/licencias/ no entra en la imagen de CI (.dockerignore excluye legacy/*): se comprueba en el árbol.
-        if (R / "legacy").is_dir() and (R / ".git").exists():
-            self.assertTrue((R / "legacy/licencias/LICENSE_apache-2.0_hasta_2026-11-14.txt").is_file())
+        # La copia Apache en archivo/legacy/licencias/ no entra en la imagen de CI (.dockerignore excluye archivo/legacy/*): se comprueba en el árbol.
+        if (R / "archivo/legacy").is_dir() and (R / ".git").exists():
+            self.assertTrue((R / "archivo/legacy/licencias/LICENSE_apache-2.0_hasta_2026-11-14.txt").is_file())
 
     def test_readme_sin_apache_como_licencia_vigente(self):
         readme = (R / "README.md").read_text(encoding="utf-8")

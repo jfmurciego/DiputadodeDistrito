@@ -4,7 +4,7 @@
 # CAMBIOS: sólo propone parches (semver-patch); se ignoran las versiones menores y mayores.
 # MOTIVO: la #293 (checkout 4→7, upload-artifact 4→7, setup-python 5→7 en 34 workflows) llegó con
 #   la CI en rojo y sin gobernanza; esos saltos se harán en PR propia validada con una ejecución completa.
-# ANTERIOR: legacy/github/dependabot_v1.1.0_20261029.yml
+# ANTERIOR: archivo/legacy/github/dependabot_v1.1.0_20261029.yml
 version: 2
 updates:
   - package-ecosystem: github-actions

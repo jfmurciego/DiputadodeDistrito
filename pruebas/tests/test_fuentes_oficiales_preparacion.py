@@ -13,7 +13,7 @@ CAMBIOS: añade regresiones origen/destino, huellas nacionales, preparación con
 MOTIVO: impedir que preparar un territorio mutile la fuente nacional compartida o contamine la preparación del siguiente.
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.2.2 (T-730): marca «# foto» / copia congelada.
-ANTERIOR: legacy/tests/test_fuentes_oficiales_preparacion_v1.2.1_20261205.py
+ANTERIOR: archivo/legacy/tests/test_fuentes_oficiales_preparacion_v1.2.1_20261205.py
 """
 from __future__ import annotations
 

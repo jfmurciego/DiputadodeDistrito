@@ -1,7 +1,7 @@
 """T-570: el catálogo vivo de las 52 circunscripciones del Congreso no bloquea la 00 «Reutilizar» por linaje.
 
 VERSIÓN: 1.4.0 · FECHA: 2026-12-02
-ANTERIOR: 1.3.0 (git:origin/main; sin copia en legacy/ por ser test)
+ANTERIOR: 1.3.0 (git:origin/main; sin copia en archivo/legacy/ por ser test)
 CAMBIOS 1.4.0 (T-696): el test de nac22 ya no fija el run del paquete (cambia con cada P10): comprueba paquete↔manifiesto.
 CAMBIOS 1.3.0 (T-693): la aserción «nac08 pendiente» usa catálogo sintético, no el estado vivo del catálogo real.
 CAMBIOS 1.2.0 (T-672b): la exención se limita al bloqueo «territorial_source→territorial_product» y la pendiente exige

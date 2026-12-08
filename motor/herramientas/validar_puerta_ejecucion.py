@@ -5,10 +5,10 @@
 # CAMBIOS 1.0.2 (T-379 3c-i): la fase electoral_product acepta `ddd-state-<run>-M08-<espacio>` con el mismo espacio de campaña
 #   que ya admitía territorial_product (`campaign-<run>-<intento>--<hueco>--<territorio>`, del mismo run y territorio); sin espacio,
 #   solo el nombre canónico, como hasta ahora. Lo necesita la puerta 04 de la cadena de P00 Campaña.
-# ANTERIOR (1.0.1): legacy/herramientas/validar_puerta_ejecucion_v1.0.1_20261120.py
+# ANTERIOR (1.0.1): archivo/legacy/herramientas/validar_puerta_ejecucion_v1.0.1_20261120.py
 # CAMBIOS 1.0.1 (T-349, D-102): los nombres de artefacto de fuente territorial y electoral se comparan con igualdad exacta con el id canónico (sin alias).
 # MOTIVO: la r4 se paró en aut11 al reutilizar un registro con id viejo.
-# ANTERIOR: legacy/herramientas/validar_puerta_ejecucion_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
+# ANTERIOR: archivo/legacy/herramientas/validar_puerta_ejecucion_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
 from __future__ import annotations
 
 import argparse

@@ -41,4 +41,4 @@ Empezar con el archivo privado. Publicar únicamente una selección con metadato
 
 [Inicio R2](https://developers.cloudflare.com/r2/get-started/) · [Autenticación S3](https://developers.cloudflare.com/r2/api/tokens/) · [Bucket locks](https://developers.cloudflare.com/r2/buckets/bucket-locks/) · [Tarifas](https://developers.cloudflare.com/r2/pricing/)
 
-*Versión 1.1.0 · 2026-11-19 · T-423: nomenclatura P de D-165 en el texto. Anterior: `legacy/documentacion_publica/docs/archivo-r2_pre_t423_20261119.md`.*
+*Versión 1.1.0 · 2026-11-19 · T-423: nomenclatura P de D-165 en el texto. Anterior: `archivo/legacy/documentacion_publica/docs/archivo-r2_pre_t423_20261119.md`.*

@@ -2,7 +2,7 @@
 para comparar con las copias congeladas.
 
 Cada paso que toca T-598b (lleva `producto_r2.py` o lee una salida `identidad`) vuelve a ser el paso de la versión anterior en la
-misma posición del job (la copia de `legacy/workflows/` de la raíz, que está en la imagen de CI): T-598b sustituye pasos uno a
+misma posición del job (la copia de `archivo/legacy/workflows/` de la raíz, que está en la imagen de CI): T-598b sustituye pasos uno a
 uno, sin añadir ni quitar ninguno. Las salidas de job que leen `outputs.identidad` vuelven a `outputs.artifact-digest`. Idempotente y
 sin efecto en un documento sin pasos de T-598b. `pruebas/tests/test_t598b_producto_r2.py` lee los workflows reales, sin deshacer nada.
 P70: la anterior (1.3.1) se lee sin T-695 (`pruebas/tests/_t695.texto`): T-598b reescribe ese listado por nombre y quienes comparan P70 ya
@@ -36,7 +36,7 @@ def _clave(nombre: str) -> str | None:
 
 @lru_cache(maxsize=None)
 def _anterior(clave: str) -> dict:
-    texto = (ROOT / "legacy" / "workflows" / ANTERIOR[clave]).read_text(encoding="utf-8")
+    texto = (ROOT / "archivo/legacy" / "workflows" / ANTERIOR[clave]).read_text(encoding="utf-8")
     if clave == "p70-archivo":
         from tests import _t695
         texto = _t695.texto(texto)
@@ -61,7 +61,7 @@ def _vistas_anteriores(tipo: str) -> dict:
     import sys
     sys.path.insert(0, str(ROOT / "pruebas/tests"))
     import generar_vistas_p10 as vistas
-    return yaml.safe_load(vistas.vista(tipo, (ROOT / "legacy" / "workflows" / ANTERIOR["p10-fuentes"]).read_text(encoding="utf-8")))
+    return yaml.safe_load(vistas.vista(tipo, (ROOT / "archivo/legacy" / "workflows" / ANTERIOR["p10-fuentes"]).read_text(encoding="utf-8")))
 
 
 def deshacer(nombre, doc):
@@ -126,7 +126,7 @@ def subir_producto(env: dict, run: str, nombre: str, directorio: Path) -> str:
     return next(t.split("=", 1)[1] for t in p.stdout.split() if t.startswith("identidad="))
 
 
-# ---- P40 1.14.0: el único cambio es la descarga de una campaña (`descargar_run.sh`). Literal, sin depender de legacy/ (lo usa
+# ---- P40 1.14.0: el único cambio es la descarga de una campaña (`descargar_run.sh`). Literal, sin depender de archivo/legacy/ (lo usa
 # `pruebas/tests/_t709.texto`, que devuelve el paso a la 1.11.1 sin leer copias). Con la sangría del `run:` ya quitada, como llega del YAML.
 P40_NUEVO = r'''  # T-598b: la cadena de P00 escribe estos productos en R2 (identidad del índice canónico verificada al bajarlos);
   # una campaña anterior a T-598b, de Actions como antes.

@@ -1,7 +1,7 @@
 # VERSIÓN: 2.0.1
 # FECHA: 2026-11-26
 # CAMBIOS: 2.0.1 (T-463): DOI de concepto vigente de la serie. 2.0.0 · T-388 (D-146): flujo por la API de Zenodo, solo mapas, CC BY 4.0; se retira la integración GitHub–Zenodo. Antes: plan A/B de D-74 (1.2.0)
-# ANTERIOR: legacy/docs/PUBLICACION_ZENODO_v2.0.0.md
+# ANTERIOR: archivo/legacy/docs/PUBLICACION_ZENODO_v2.0.0.md
 # Guía: publicar los mapas de Deslinde con DOI en Zenodo
 
 ## Qué es
@@ -14,7 +14,7 @@ el workflow **P50 Publicación académica** (job `zenodo`) por la API de Zenodo;
 - **No:** motor, código del proyecto ni ZIP del repositorio (la herramienta rechaza cualquier otro nombre de fichero).
 - Licencia de los mapas: **CC BY 4.0**. Metadatos: tipo dataset, creador «Murciego, Jesus» (ORCID 0009-0002-4434-959X,
   «Independent researcher»), enlaces a la Release de GitHub y al visor, y la nota «sin valor oficial».
-- Metadatos definidos en `motor/herramientas/zenodo_deposito.py` (la copia del antiguo `.zenodo.json` está en `legacy/`).
+- Metadatos definidos en `motor/herramientas/zenodo_deposito.py` (la copia del antiguo `.zenodo.json` está en `archivo/legacy/`).
 
 ## El botón (P50 Publicación académica)
 - `territorios`: códigos o `todos`. `destino`: **prueba** (sandbox.zenodo.org, por defecto) o **Zenodo** (el real).

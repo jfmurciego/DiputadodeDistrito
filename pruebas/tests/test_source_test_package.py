@@ -25,7 +25,7 @@ from herramientas.adquirir_fuentes_oficiales import (
 from herramientas.resolver_fuentes_territorio import build_declaration, matrix, territories
 
 ROOT = Path(__file__).resolve().parents[2]
-WORKFLOW = ROOT / "legacy/workflows/retirados_20261031/prueba-fuentes-oficiales.yml"
+WORKFLOW = ROOT / "archivo/legacy/workflows/retirados_20261031/prueba-fuentes-oficiales.yml"
 
 
 class FakeResponse:

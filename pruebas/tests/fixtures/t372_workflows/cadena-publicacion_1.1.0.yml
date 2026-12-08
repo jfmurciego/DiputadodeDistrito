@@ -11,7 +11,7 @@
 #   (desde 1.1.0 la versión del mapa va aparte, en P50 Publicación académica). Por defecto solo simula: no publica nada.
 # CAMBIOS: fichero nuevo.
 # MOTIVO: D-14, la puerta humana es el permiso del propietario en el chat del Operador; una sola orden por lanzamiento.
-# ANTERIOR: legacy/workflows/cadena-publicacion_v1.0.1_20261116.yml
+# ANTERIOR: archivo/legacy/workflows/cadena-publicacion_v1.0.1_20261116.yml
 name: P50 Publicación — Cadena
 
 on:

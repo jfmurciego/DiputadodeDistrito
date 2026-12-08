@@ -4,7 +4,7 @@ from __future__ import annotations
 import json,tempfile,unittest
 from pathlib import Path
 from herramientas.g10_informe_operativo import build,main
-# ANTERIOR: legacy/tests/test_g10_informe_operativo_v1.0.0.py
+# ANTERIOR: archivo/legacy/tests/test_g10_informe_operativo_v1.0.0.py
 
 class InformeOperativoG10(unittest.TestCase):
  def factual(self): return {"phase":"Fase 1","status":"CLOSED","territories":{"aut02":{"status":"PASS","districts":67},"aut11":{"status":"EXPERIMENTAL_BLOCKED","promotion":False,"districts":65}}}

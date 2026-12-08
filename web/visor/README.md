@@ -1,7 +1,7 @@
 # Visor público MapLibre
 
 Versión: 1.2.0
-Anterior: legacy/visor/README_v1.1.0.md
+Anterior: archivo/legacy/visor/README_v1.1.0.md
 
 El visor consume un registro declarativo en motor/orchestracion/productos_publicos.json. Cada producto indica fuente canónica, cardinalidad, ruta y estado de publicabilidad. El navegador transforma EPSG:25830 a WGS84 sólo para dibujar. No recalcula M01–M06 ni modifica geometrías.
 

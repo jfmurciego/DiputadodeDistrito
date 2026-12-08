@@ -11,22 +11,22 @@ QUÉ HACE: valida cardinalidad, unicidad, población, contigüidad, integridad p
 ESTADO: vigente — R015 de gobernanza; lógica funcional heredada sin cambios.
 CAMBIOS: normaliza cabecera y predecesor legacy; no modifica algoritmo ni contrato funcional.
 MOTIVO: cerrar la deuda de auditoría y hacer verificable la disciplina de versiones.
-ANTERIOR: legacy/herramientas/validar_ejecucion_v1.3.6_20261203.py
+ANTERIOR: archivo/legacy/herramientas/validar_ejecucion_v1.3.6_20261203.py
 CAMBIO 1.3.7 (T-687, D-268): acepta las relajaciones de la escalera de Deslinde solo con el certificado que M04 deja
   junto a su salida (ddd_core.escalera_d268) y solo en sus municipios: ② sin techo en el distrito del municipio y sin
   R-MUN-MIN; ③ el municipio se puede partir (máx.); ④ dos distritos mixtos. Sin certificado, nada cambia (rojo); un
   certificado mal formado o ligado a otra salida M04 es un fallo. El informe lleva `escalera_d268` si lo hay.
 CAMBIO 1.3.6 (T-235, D-83): techo por distrito con ddd_core.population_cap_exemptions, recalculado sobre las secciones:
   solo el distrito de una partición exenta con K=1 queda sin techo; sin la clave nada cambia.
-ANTERIOR 1.3.5: legacy/herramientas/validar_ejecucion_v1.3.5_20261112.py
+ANTERIOR 1.3.5: archivo/legacy/herramientas/validar_ejecucion_v1.3.5_20261112.py
 CAMBIO 1.3.5 (T-24): districts_below_floor extrae la comprobación de suelo por distrito (sin cambiar el criterio) para probarla con exención y sin ella.
-ANTERIOR 1.3.4: legacy/herramientas/validar_ejecucion_v1.3.4_20261102.py
+ANTERIOR 1.3.4: archivo/legacy/herramientas/validar_ejecucion_v1.3.4_20261102.py
 CAMBIO 1.3.4 (T-13): si las secciones M06 no traen el campo municipal del contrato (Las Palmas: sin
 DDD_MUNICIPALITY_PARTITION, run 41358199178), el municipio sale de CUMUN o de las 5 primeras cifras del CUSEC.
-ANTERIOR 1.3.3: legacy/herramientas/validar_ejecucion_v1.3.3_20261102.py
+ANTERIOR 1.3.3: archivo/legacy/herramientas/validar_ejecucion_v1.3.3_20261102.py
 CAMBIO 1.3.3 (T-13): el suelo por distrito aplica también las exenciones del contrato sobre las secciones
 (municipio «35012» o «35012:35-C01» y partición), aunque el resumen M06 se generase sin reconocerlas.
-ANTERIOR 1.3.2: legacy/herramientas/validar_ejecucion_v1.3.2_20261101.py
+ANTERIOR 1.3.2: archivo/legacy/herramientas/validar_ejecucion_v1.3.2_20261101.py
 CAMBIO 1.3.2: el suelo por distrito sale de la columna population_floor del resumen M06 cuando existe (exenciones por partición o municipio).
 """
 from __future__ import annotations

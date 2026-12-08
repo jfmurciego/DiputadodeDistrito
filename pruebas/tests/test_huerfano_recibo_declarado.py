@@ -1,6 +1,6 @@
 """Versión 1.0.1; 2026-12-05; candidato. El detector de M08 huérfano lee los receipts donde el catálogo los declara.
 Cambio 1.0.1 (T-730): marca «# foto» en las dos funciones (guardián T-728).
-Anterior: legacy/tests/test_huerfano_recibo_declarado_v1.0.0_20261205.py
+Anterior: archivo/legacy/tests/test_huerfano_recibo_declarado_v1.0.0_20261205.py
 """
 from __future__ import annotations
 

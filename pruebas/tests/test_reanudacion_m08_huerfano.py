@@ -2,7 +2,7 @@
 CAMBIOS 1.0.6: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 Scope: fail-closed recovery and exact durable M06/M08 lineage.
 Status: candidate. Change/reason: T-322 the Castilla-La Mancha regression reads a frozen fixture of aut08 before campaign r3 (pruebas/tests/fixtures/previo_r3, sha256 in MANIFEST.json) instead of the live state, and asserts that a new P10 gives DURABLE_LINEAGE_INCOMPATIBLE.
-Previous: legacy/tests/test_reanudacion_m08_huerfano_v1.0.5_20261201.py.
+Previous: archivo/legacy/tests/test_reanudacion_m08_huerfano_v1.0.5_20261201.py.
 """
 from __future__ import annotations
 

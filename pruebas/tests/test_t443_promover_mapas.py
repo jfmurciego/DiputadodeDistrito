@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: P40 promueve a `mapas/` la doble vuelta fijada (T-443, D-198) y el lector la busca primero allí
 VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t443_promover_mapas_v1.0.0_20261123.py
+ANTERIOR: archivo/legacy/tests/test_t443_promover_mapas_v1.0.0_20261123.py
 CAMBIOS: 1.0.1 (T-682c): una fila OK con `apartada_en` no se promueve a `mapas/` (simetría con el publicador).
 FUNCIÓN: R2 simulado en memoria (objetos con metadatos y ETag). Claves esperadas escritas a mano (`mapas/nacionales/congreso-2023/alava/…`,
   `mapas/autonomicas/andalucia-2026/…`). Controles negativos: sha256 de origen distinto (nada se escribe), objeto que no queda con su sha256

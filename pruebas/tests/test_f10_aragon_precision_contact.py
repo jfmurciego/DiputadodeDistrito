@@ -15,7 +15,7 @@ from ddd_core.official_geometry import _source_admissibility
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "motor/territorios/aut02/config/aut02_2025.yaml"
-LEGACY = ROOT / "legacy/configuracion/aragon_2025_v7.14.0.yaml"
+LEGACY = ROOT / "archivo/legacy/configuracion/aragon_2025_v7.14.0.yaml"
 M02 = runpy.run_path(str(ROOT / "motor/modulos/02_construir_adyacencias.py"))["_relation_ok"]
 
 

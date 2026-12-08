@@ -26,7 +26,7 @@ nunca editas, haces commit, empujas, comentas en GitHub, lanzas workflows ni fus
    unidad ni «municipio:partición»), con respaldo `CUMUN`/CUSEC[:5] si el campo del contrato no llega a M06.
 4. **Huellas**: `motor/modulos/04*`, `motor/modulos/05*`, ficheros con hash N08 y `motor/ddd_core/m04*`/`m05*` invalidan checkpoints;
    la PR debe decir qué modo de 00 hará falta.
-5. **Gobernanza**: fichero versionado cambiado ⇒ VERSIÓN sube y copia en `legacy/` con ANTERIOR existente;
+5. **Gobernanza**: fichero versionado cambiado ⇒ VERSIÓN sube y copia en `archivo/legacy/` con ANTERIOR existente;
    `documentacion/MODULOS/*.md` con la versión activa; entrada de registro en `documentacion/registro/` sin número
    y sin editar `documentacion/REGISTRO_DE_CAMBIOS.md` (lo numera un job de `main`); sin marcas de conflicto
    (`<<<<<<<`, `=======`, `>>>>>>>`) en ningún fichero.

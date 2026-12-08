@@ -1,5 +1,5 @@
 <#
-PROYECTO: Diputado de Distrito · T-354 · VERSIÓN 1.1.0 · 2026-11-23 · ANTERIOR: legacy/herramientas/espejo_galicia_r2_v1.0.0_20261123.ps1
+PROYECTO: Diputado de Distrito · T-354 · VERSIÓN 1.1.0 · 2026-11-23 · ANTERIOR: archivo/legacy/herramientas/espejo_galicia_r2_v1.0.0_20261123.ps1
 CAMBIOS 1.1.0 (T-443, D-188/D-198): sube al árbol nuevo de R2, fuentes/xunta/2024/<nombre>.csv (sin sha12; el sha256 va en el índice), y anota
 la clave vieja (arc-e/fuentes/xunta/<nombre>_<sha12>.csv, donde ya está) en clave_anterior para la transición. Fuentes inmutables: si la clave ya
 existe con el mismo sha256 no se resube; con otro sha256, falla esa fuente y no se sube. Con las 4 bien, sube fuentes/xunta/2024/manifiesto.json

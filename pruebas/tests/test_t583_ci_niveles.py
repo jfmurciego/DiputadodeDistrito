@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: test de la CI por niveles (T-583, D-232; diseño T-547) en «P90 Automático» 1.6.0
 VERSIÓN: 1.0.1
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t583_ci_niveles_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t583_ci_niveles_v1.0.0_20261207.py
 FECHA: 2026-12-07
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
@@ -71,7 +71,7 @@ class Clasificador(unittest.TestCase):
 
     def test_pr_solo_de_documentacion_nivel_1_con_lectores_y_barridos(self):
         for ficheros in (["docs/ESTUDIOS/a.md"], ["CLAUDE.md"], [".claude/rules/workflows.md", ".claude/skills/x/SKILL.md"],
-                         ["legacy/docs/a.md", "documentacion/registro/2026-11-30_x.md"], ["docs/datos.json"]):
+                         ["archivo/legacy/docs/a.md", "documentacion/registro/2026-11-30_x.md"], ["docs/datos.json"]):
             with self.subTest(ficheros=ficheros):
                 o = self.clasificar("pull_request", ficheros)
                 self.assertEqual((o["documentacion"], o["robot"], o["web"]), ("true", "false", "false"))
@@ -90,7 +90,7 @@ class Clasificador(unittest.TestCase):
             "agente": ("pull_request", [".claude/agents/revisor.md"]),
             "script en reglas": ("pull_request", [".claude/rules/x.py"]),
             "workflow": ("pull_request", ["docs/a.md", ".github/workflows/p90-automatico.yml"]),
-            "legacy no md": ("pull_request", ["legacy/docs/a.py"]),
+            "legacy no md": ("pull_request", ["archivo/legacy/docs/a.py"]),
             "README": ("pull_request", ["README.md"]),
             "visor": ("pull_request", ["web/visor/v3/v3.js"]),
             "código en docs": ("pull_request", ["docs/ESTUDIOS/x.py"]),

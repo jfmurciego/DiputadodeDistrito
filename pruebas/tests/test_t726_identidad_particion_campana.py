@@ -3,7 +3,7 @@ PRUEBA: T-726, en campaña la partición física de P24 se sella y se acredita c
 VERSIÓN: 1.0.2
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 FECHA: 2026-12-07
-ANTERIOR: legacy/tests/test_t726_identidad_particion_campana_v1.0.0_20261204.py
+ANTERIOR: archivo/legacy/tests/test_t726_identidad_particion_campana_v1.0.0_20261204.py
 CAMBIOS 1.0.1 (T-727): el test de datos reales ya no fija el `package_sha256` vivo de nac35 (b8af7854…): el cierre
   de Las Palmas (b787fcca) lo cambió y puso main en rojo. Ahora se compara con el paquete del propio contrato.
 MOTIVO: P00 47259703909, job 144810148661 (nac35): «particionado físico materializado no coincide con contrato, lookup
@@ -38,7 +38,7 @@ from herramientas._resolver_ejecucion_completa_core import _hard_partition_spec
 
 ROOT = Path(__file__).resolve().parents[2]
 VIGENTE = ROOT / ".github/workflows/p20-distritos.yml"
-V1013 = ROOT / "legacy/workflows/p20-distritos_v1.0.13_20261204.yml"
+V1013 = ROOT / "archivo/legacy/workflows/p20-distritos_v1.0.13_20261204.yml"
 LOOKUP = "motor/configuracion/particiones_insulares_2025.json"
 CAMPANA = "47259703909"
 PAQUETE_P11 = "c" * 64

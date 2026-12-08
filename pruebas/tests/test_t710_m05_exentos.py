@@ -35,10 +35,10 @@ import pandas as pd
 from ddd_core import m05_opt_engine_v741 as m05
 
 ROOT = Path(__file__).resolve().parents[2]
-# Motor anterior (7.4.6, T-687), copia en legacy/. La imagen de CI excluye legacy/ddd_core (.dockerignore): los
+# Motor anterior (7.4.6, T-687), copia en archivo/legacy/. La imagen de CI excluye archivo/legacy/ddd_core (.dockerignore): los
 # controles comparan con REFERENCIA, generada con él (`python pruebas/tests/test_t710_m05_exentos.py --referencia`); sin la
 # copia solo se salta la regeneración de la referencia (skip declarado), que corre en local.
-ANTERIOR = ROOT / "legacy" / "ddd_core" / "m05_opt_engine_v7.4.6_20261204.py"
+ANTERIOR = ROOT / "archivo/legacy" / "ddd_core" / "m05_opt_engine_v7.4.6_20261204.py"
 REFERENCIA = ROOT / "pruebas/tests" / "fixtures" / "t710_referencia_m05_746.json"
 
 PARTES = ROOT / "motor/inputs" / "partes"
@@ -249,10 +249,10 @@ def _referencia():
 
 class ReferenciaMotorAnterior(unittest.TestCase):
     def test_referencia_es_la_del_motor_anterior(self):
-        """La referencia declara el sha256 del motor con que se generó; con su copia en legacy/ se recalcula igual."""
+        """La referencia declara el sha256 del motor con que se generó; con su copia en archivo/legacy/ se recalcula igual."""
         datos = json.loads(REFERENCIA.read_text(encoding="utf-8"))
         if not ANTERIOR.is_file():
-            self.skipTest("sin legacy/ddd_core en esta imagen (.dockerignore): la regeneración de la referencia corre en local")
+            self.skipTest("sin archivo/legacy/ddd_core en esta imagen (.dockerignore): la regeneración de la referencia corre en local")
         self.assertEqual(hashlib.sha256(ANTERIOR.read_bytes()).hexdigest(), datos["motor_sha256"])
         self.assertEqual(json.loads(json.dumps(_calcular_referencia(_cargar_anterior()))), datos["casos"])
 

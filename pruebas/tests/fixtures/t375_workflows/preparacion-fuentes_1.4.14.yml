@@ -21,7 +21,7 @@
 # CAMBIOS 1.4.9: T-94, el paso «Persistir diagnóstico» ya no esconde el error del escritor (stderr al log y volcado del result-json).
 # CAMBIOS 1.4.10: T-96, el job generation_pending (persistencia PENDING en main) usa la «Credencial de registro» tras el checkout;
 #   con github.token el ruleset proteger-main rechazaba el push (GH013, "veredicto" esperado; run 42463443610, Ceuta).
-# ANTERIOR: legacy/workflows/preparacion-fuentes_v1.4.13_20261115.yml
+# ANTERIOR: archivo/legacy/workflows/preparacion-fuentes_v1.4.13_20261115.yml
 name: P10 Fuentes — P11 Territoriales
 
 on:

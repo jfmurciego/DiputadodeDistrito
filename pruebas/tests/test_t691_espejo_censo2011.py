@@ -1,6 +1,6 @@
 # VERSIÓN: 1.0.4
-# CAMBIOS: 1.0.4 (T-747c): con `subir_fuentes_r2.py` 1.3.0 una pieza que choca con D-198 (manifiesto o fichero del release con otra huella) falla ella sola con código 3 y las demás se procesan; antes paraba todo. 1.0.3 (T-599): la copia legacy 1.1.0 solo se exige donde legacy/herramientas existe (la imagen Docker de CI no la incluye; cayó suite (1) en #1405). 1.0.2 (T-599): la lectura del release sigue en subir_fuentes_r2.py 1.2.0 (la cabecera se comprueba en test_t599_padron_29005; aquí solo la constante RELEASE_TAG). 1.0.1 (T-711): el guion del Mac pasa a 1.0.1 (id del release solo si es numérico; ANTERIOR en legacy). 1.0.0: fichero nuevo (T-691; tras la revisión independiente: variables de PowerShell que solo difieren en mayúsculas, `for` sin división de palabras en zsh, manifiesto con dos espacios, parada D-198 completa): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
-# ANTERIOR: legacy/tests/test_t691_espejo_censo2011_v1.0.3_20261206.py
+# CAMBIOS: 1.0.4 (T-747c): con `subir_fuentes_r2.py` 1.3.0 una pieza que choca con D-198 (manifiesto o fichero del release con otra huella) falla ella sola con código 3 y las demás se procesan; antes paraba todo. 1.0.3 (T-599): la copia legacy 1.1.0 solo se exige donde archivo/legacy/herramientas existe (la imagen Docker de CI no la incluye; cayó suite (1) en #1405). 1.0.2 (T-599): la lectura del release sigue en subir_fuentes_r2.py 1.2.0 (la cabecera se comprueba en test_t599_padron_29005; aquí solo la constante RELEASE_TAG). 1.0.1 (T-711): el guion del Mac pasa a 1.0.1 (id del release solo si es numérico; ANTERIOR en legacy). 1.0.0: fichero nuevo (T-691; tras la revisión independiente: variables de PowerShell que solo difieren en mayúsculas, `for` sin división de palabras en zsh, manifiesto con dos espacios, parada D-198 completa): guiones del espejo del Censo 2011 (Mac ejecutado con curl/gh falsos; Windows solo estático, PowerShell no está en la nube) y P76 leyendo el release (ensayo en seco con release y R2 simulados).
+# ANTERIOR: archivo/legacy/tests/test_t691_espejo_censo2011_v1.0.3_20261206.py
 """T-691: espejo_mac.sh / espejo_windows.ps1 de archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011 y la lectura del release en motor/herramientas/subir_fuentes_r2.py 1.1.0.
 
 Los valores esperados de las huellas vienen del índice real (motor/orchestracion/fuentes_r2.json) o de literales de la prueba, no del código bajo prueba.
@@ -322,8 +322,8 @@ class P76DesdeElRelease(unittest.TestCase):
         self.assertIn(URL_C, self.ine.pedidas)  # sin entrada en el manifiesto: INE
 
     def test_el_release_del_censo_2011_sigue_siendo_el_mismo_y_la_copia_1_1_0_existe(self):
-        if (ROOT / "legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva legacy/herramientas
-            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py").is_file())
+        if (ROOT / "archivo/legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva archivo/legacy/herramientas
+            self.assertTrue((ROOT / "archivo/legacy/herramientas/subir_fuentes_r2_v1.1.0_20261202.py").is_file())
         self.assertEqual(S.RELEASE_TAG, "fuente-ine-censo2011-2011")
 
 

@@ -13,7 +13,7 @@ CAMBIOS 1.1.0 (T-449, decisión del propietario 24-11): `SUSTITUCIONES` fija, pa
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: orden del propietario (09-11): histórico autonómico desde 2011; cada comunidad tiene legislaturas de duración propia.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/calendario_autonomicas_v1.1.0_20261124.py
+ANTERIOR: archivo/legacy/herramientas/calendario_autonomicas_v1.1.0_20261124.py
 QUÉ HACE: lee dos instantáneas con sha256 del Observatorio Electoral de las Naciones (datos/fuentes/observatorio_autonomicas/):
   index.json (calendario por comunidad, código INE 01-17, mes AAAAMM) e iturriak.html (proveedor, URL, granularidad,
   completitud y verificación oficial de cada elección). Escribe motor/configuracion/calendario_autonomicas.csv.

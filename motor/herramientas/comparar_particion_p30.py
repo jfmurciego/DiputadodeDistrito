@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/comparar_particion_p30_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/comparar_particion_p30_v1.0.0_20261207.py
 NOMBRE DE VERSIÓN: Comparación de particiones P30 frente al publicado
 FECHA: 2026-12-07
 ESTADO: candidato

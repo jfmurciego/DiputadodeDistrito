@@ -235,7 +235,7 @@ class Script(unittest.TestCase):
 
     def test_cabecera_y_sin_ids_viejos(self):
         self.assertIn("VERSION 1.2.0", PS1.splitlines()[1])  # T-443: árbol nuevo de R2
-        self.assertIn("ANTERIOR: legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1", PS1)
+        self.assertIn("ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1", PS1)
         self.assertNotRegex(PS1, r"motor/territorios/(?!aut|nac)[a-z_]+/")
 
 

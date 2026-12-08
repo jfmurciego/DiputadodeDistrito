@@ -5,8 +5,8 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.1 · FECHA: 2026-11-09 · ESTADO: candidato
 CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/generar_territorial_visor_v1.1.0_20261207.py
-ANTERIOR (1.1.0): legacy/herramientas/generar_territorial_visor_v1.0.0_20261109b.py
+ANTERIOR: archivo/legacy/herramientas/generar_territorial_visor_v1.1.0_20261207.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/generar_territorial_visor_v1.0.0_20261109b.py
 CAMBIOS 1.1.0 (T-135): lee el GeoJSON público de datos abiertos (propiedad `distrito` 1..K); los nombres (internos) se buscan con id_interno.
 QUÉ HACE: por provincia, copia del M06 publicado (distritos.geojson del paquete de datos abiertos, con el sha256 de INDEX.json
   verificado) lo que describe el reparto territorial: población, objetivo, desviación, suelo, techo, exención de suelo

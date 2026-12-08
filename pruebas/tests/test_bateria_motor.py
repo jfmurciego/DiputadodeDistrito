@@ -34,10 +34,10 @@ class BateriaMotor(unittest.TestCase):
         self.assertTrue(r["provincia"] and r["atomicidad"])
 
     def test_versiones_del_motor_m05_existen(self):
-        # La imagen de CI excluye legacy/ (.dockerignore): allí solo se exige el motor vigente; las legacy, en el árbol.
+        # La imagen de CI excluye archivo/legacy/ (.dockerignore): allí solo se exige el motor vigente; las legacy, en el árbol.
         self.assertTrue(b.M05_BASE["7.4.4"].is_file())
         for v, p in b.M05_BASE.items():
-            if (ROOT / ".git").exists():  # árbol completo (la imagen de CI no lleva .git ni todo legacy/)
+            if (ROOT / ".git").exists():  # árbol completo (la imagen de CI no lleva .git ni todo archivo/legacy/)
                 self.assertTrue(p.is_file(), v)
 
     def test_comparacion_con_publicado_ignora_etiquetas(self):

@@ -3,11 +3,11 @@
 
 CAMBIOS 2026-10-30: un territorio piloto (pilot_code, p. ej. Congreso Huesca) se identifica por su
 pilot_code en lugar de CODAUTO.
-ANTERIOR: legacy/herramientas/resolver_eleccion_vigente_pre_pilotos_20261030.py
+ANTERIOR: archivo/legacy/herramientas/resolver_eleccion_vigente_pre_pilotos_20261030.py
 CAMBIOS 2026-11-30 (T-594): estado «datos oficiales pendientes» (`datos_oficiales: PENDIENTES` en el registro electoral
   común). `resolve_for_preparation` lo devuelve en la fila (`datos_oficiales_pendientes`) y `errores_ruta_03` fija la regla:
   toda elección con datos tiene ruta técnica a la 03; sin ruta solo pasa si está marcada; marca y ruta a la vez = fallo.
-ANTERIOR (T-594): legacy/herramientas/resolver_eleccion_vigente_pre_t594_20261130.py
+ANTERIOR (T-594): archivo/legacy/herramientas/resolver_eleccion_vigente_pre_t594_20261130.py
 """
 from __future__ import annotations
 

@@ -18,7 +18,7 @@ CAMBIOS 2026-11-07 (T-51): un checkpoint M04/M05/M06 se compara con la huella de
 CHECKPOINT_ENGINE_MISMATCH y el selector baja de etapa (rehace desde M04); si solo cambia la capa M05 se deriva M04
 y se rehace desde M05. Sin huella (checkpoint anterior) se avisa con CHECKPOINT_ENGINE_UNVERIFIED. Antes se
 reutilizaba en silencio un M04 de otro motor (Las Palmas 41432561787).
-ANTERIOR: legacy/herramientas/seleccionar_checkpoint_productivo_pre_huella_motor_20261107.py
+ANTERIOR: archivo/legacy/herramientas/seleccionar_checkpoint_productivo_pre_huella_motor_20261107.py
 """
 from __future__ import annotations
 

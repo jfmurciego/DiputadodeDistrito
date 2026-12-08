@@ -3,7 +3,7 @@
 
 CAMBIOS 1.3.0: el perfil declarativo admite también private_annealing (M05), el de Madrid,
   que adoptan Andalucía, Castilla y León, Navarra, País Vasco y La Rioja.
-ANTERIOR: legacy/tests/test_territory_contract_admission_v1.2.0.py
+ANTERIOR: archivo/legacy/tests/test_territory_contract_admission_v1.2.0.py
 """
 from __future__ import annotations
 import copy

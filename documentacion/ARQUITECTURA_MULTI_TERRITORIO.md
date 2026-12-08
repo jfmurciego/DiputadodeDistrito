@@ -15,7 +15,7 @@ DDD es un **producto único** con múltiples implantaciones territoriales. El mo
 3. **Fuentes territoriales** — geometría, población, divisiones administrativas y, opcionalmente, resultados electorales.
 4. **Tests territoriales** — invariantes propias y regresiones de baselines aceptados.
 5. **Resultados** — ejecuciones inmutables y artefactos GitHub.
-6. **Gobernanza** — `docs/`, `legacy/`, bitácora y registros.
+6. **Gobernanza** — `docs/`, `archivo/legacy/`, bitácora y registros.
 
 ## Estructura canónica
 

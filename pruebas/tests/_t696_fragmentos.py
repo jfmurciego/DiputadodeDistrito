@@ -3,9 +3,9 @@
 VERSIÓN: 1.0.2 · FECHA: 2026-12-08
 CAMBIOS: 1.0.2 (T-762, D-293 fase 3): la copia ejecuta `tests.<m>` con pruebas/ en PYTHONPATH (el paquete vive en pruebas/tests).
 CAMBIOS 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/_t696_fragmentos_v1.0.1_20261208.py
-ANTERIOR (1.0.1): legacy/tests/_t696_fragmentos_v1.0.0_20261207.py
-ANTERIOR (1.0.0): — (nuevo; test auxiliar, sin copia en legacy/)
+ANTERIOR: archivo/legacy/tests/_t696_fragmentos_v1.0.1_20261208.py
+ANTERIOR (1.0.1): archivo/legacy/tests/_t696_fragmentos_v1.0.0_20261207.py
+ANTERIOR (1.0.0): — (nuevo; test auxiliar, sin copia en archivo/legacy/)
 CAMBIOS 1.0.0: antes un solo módulo (`test_t696_estado_final_catalogo`, ~516 s) repetía los 62 módulos y el reparto LPT de la CI
 no podía dividirlo. Ahora hay N ficheros `test_t706_estado_final_<k>.py`, cada uno con su parte (partición LPT determinista
 con los pesos de `pruebas/tests/tiempos_ci.json`; sin peso, la mediana), y la CI los reparte entre grupos como cualquier otro módulo.

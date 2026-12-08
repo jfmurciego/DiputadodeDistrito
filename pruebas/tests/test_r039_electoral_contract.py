@@ -9,7 +9,7 @@ CAMBIOS: añade regresión para IDs de distrito leídos por pandas como float en
 MOTIVO: impedir que una representación de tipo convierta una cobertura electoral completa en un falso faltante 67/67.
 CAMBIOS 1.0.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.0.4 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
-ANTERIOR: legacy/tests/test_r039_electoral_contract_v1.0.3_20261205.py
+ANTERIOR: archivo/legacy/tests/test_r039_electoral_contract_v1.0.3_20261205.py
 """
 from __future__ import annotations
 

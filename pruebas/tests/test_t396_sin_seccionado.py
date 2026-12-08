@@ -4,8 +4,8 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.1 · FECHA: 2026-11-23 · ESTADO: candidato
 CAMBIOS: 1.2.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t396_sin_seccionado_v1.2.0_20261207.py
-ANTERIOR (1.2.0): legacy/tests/test_t396_sin_seccionado_v1.1.0_20261123.py
+ANTERIOR: archivo/legacy/tests/test_t396_sin_seccionado_v1.2.0_20261207.py
+ANTERIOR (1.2.0): archivo/legacy/tests/test_t396_sin_seccionado_v1.1.0_20261123.py
 CAMBIOS: 1.2.0: T-448 (D-200): sucesora sin fila que contiene la sección al 100 % con el centroide y en el mismo municipio → asignada y
   la sucesora nace `reasignada`; controles negativos (contención parcial, otro municipio, punto representativo). 1.1.0: T-402: `materializar` normaliza la geometría; con zip falso se parchea `_normalizar_seccionado`. 1.0.0: fichero nuevo.
 MOTIVO: T-396. Geometrías y tabla sintéticas (valores esperados escritos a mano, no recalculados); sin red.

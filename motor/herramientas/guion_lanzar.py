@@ -7,7 +7,7 @@ VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Guion de lanzar
 FECHA: 2026-12-01
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/guion_lanzar_v1.2.0_20261201.py
+ANTERIOR: archivo/legacy/herramientas/guion_lanzar_v1.2.0_20261201.py
 CAMBIOS: 1.3.0: T-591a-3c: la 00 (`ejecucion-completa-proyecto.yml`) se retira; `--workflow 00` sale 64 (uso) con el motivo,
   como el Gestor. Desaparecen `inputs_00` y las opciones de modo de la 00. El modo p00, idéntico.
 CAMBIOS: 1.2.0: T-591a-3a: modo `--workflow p00` para «P00 Campaña» (`p00-campana.yml`). Lee de «Qué se lanza» la frase

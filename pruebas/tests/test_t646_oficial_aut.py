@@ -1,6 +1,6 @@
 """T-646/T-649 (D-257, D-259): cada entrada AUT del INDEX de la doble vuelta lleva `procedencia` del MANIFEST de la comunidad; sin ella, la publicación falla cerrado.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.5.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t646_oficial_aut_v1.4.0_20261205.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.5.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t646_oficial_aut_v1.4.0_20261205.py
 CAMBIOS: 1.5.0 (T-736): `excepcion` {tipo, referencia} en el INDEX cuando el MANIFEST de la elección trae `cuadre.excepcion_cera`; sin ella, la clave no está; mal formada, EXCEPCION_INVALIDA; la aut03 real la lleva.
 CAMBIOS: 1.4.0 (T-676): aut18 y aut19 (Asambleas 2023, Interior) en la tabla como `oficial`.
 CAMBIOS: 1.3.0 (T-651): aut09 (Cataluña) pasa a `oficial` en la tabla (CSV de resultados definitivos de la Generalitat con la huella del original; test_t651_cataluna_oficial).

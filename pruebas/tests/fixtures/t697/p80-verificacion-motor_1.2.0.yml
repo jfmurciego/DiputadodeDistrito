@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p80-verificacion-motor.yml
 # VERSIÓN: 1.2.0
-# ANTERIOR: legacy/workflows/p80-verificacion-motor_v1.1.0_20261130.yml
+# ANTERIOR: archivo/legacy/workflows/p80-verificacion-motor_v1.1.0_20261130.yml
 # CAMBIOS 1.2.0: T-598a (D-233, D-242): sin subir artefactos de Actions: los cuatro pasos de subida y la descarga de la aceptación pasan a R2 (`bateria-motor`, `competicion/<territorio>`, `aceptacion`); la aceptación exige tantas competiciones como filas tiene la matriz. El producto va a R2 con su sha256 en el mismo job (`motor/herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
 # ANTERIOR: p80-verificacion-motor 1.0.1 (copia podada en T-697; sigue en la historia de git, sha256 de la copia en documentacion/registro/2026-12-03_t697-p80-imagen.md)
 # CAMBIOS 1.1.0: T-590 (D-235): la opción del botón que nombraba el motor antiguo por código de módulo pasa a «motor anterior» y la ayuda deja de llevar
@@ -16,13 +16,13 @@
 #   | «motor anterior» (job `bateria`; versión 7.4.4 fijada) y `territorios` (códigos separados por comas; vacío = los 71).
 #   Misma concurrencia (`bateria-motor`, con cola), mismos permisos (contents: read), instalaciones y comprobación de `pip freeze` que la batería.
 #   Sin cambios en motor/herramientas/bateria_motor.py ni en ddd_motor2. No publica ni escribe en main.
-# CAMBIOS: 1.0.0 (T-369): fichero nuevo; sustituye a bateria-motor.yml 1.3.1 (copia en legacy/workflows/bateria-motor_v1.3.1_20261116.yml).
+# CAMBIOS: 1.0.0 (T-369): fichero nuevo; sustituye a bateria-motor.yml 1.3.1 (copia en archivo/legacy/workflows/bateria-motor_v1.3.1_20261116.yml).
 #   Fuera del botón: `funcion` (D8), `cadenas` (10) y `versiones_m05` (7.4.4), ahora fijas en el código. Fuera del todo: `archivar_almacen_m06`
 #   (de un solo uso, hecho en T-302/T-302d) y `archivar_p10`, que cubre P71 «paquete de fuentes de un territorio» en P70 (mismo comando
 #   `bateria_motor.py archivar-p10`, mismos permisos; el run del paquete lo resuelve el código). Las comas de `territorios` se pasan a espacios
 #   en cada paso antes de invocar la herramienta.
 # MOTIVO: D-129 a D-132: un workflow por familia, sin parámetros técnicos visibles.
-# ANTERIOR (1.0.0): legacy/workflows/bateria-motor_v1.3.1_20261116.yml
+# ANTERIOR (1.0.0): archivo/legacy/workflows/bateria-motor_v1.3.1_20261116.yml
 name: P80 Verificación del motor
 run-name: "P80 · ${{ inputs.alcance }} · ${{ inputs.territorios || 'todos' }}"
 

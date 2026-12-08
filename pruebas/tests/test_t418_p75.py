@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: P75 Doble vuelta desde R2 (T-418) con R2 simulado y un repositorio sintético
 VERSIÓN: 1.1.1 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t418_p75_v1.0.1_20261205.py
+ANTERIOR: archivo/legacy/tests/test_t418_p75_v1.0.1_20261205.py
 CAMBIOS: 1.1.0 (T-742): guardia del fijado (`pin_atrasado`, `P75_PIN_ATRASADO`): P75 no sube nada si el informe vivo en R2 no es el que fija el repo; el fixture de fusión la desactiva (`pin_de_clave` → None).
   1.0.1 (T-682b): el fixture de fusión usa SIN_PAQUETE_EN_R2 como fallo de infraestructura (SIN_CSV_M07 es apartada desde T-682 y sustituye a la OK anterior, con `antes_ok`); se prueba también la apartada.
 FUNCIÓN: valores esperados a mano (distrito de DISENO T-409 §7 adaptado): éxito con salida determinista, sha256 distinto, paquete sin el CSV de M07,
@@ -372,7 +372,7 @@ class Workflow(unittest.TestCase):
         from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
         from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
         cls.wf = _t670.deshacer(_t747a.deshacer(sin_2a("p70-archivo", _t598a.deshacer_auto(yaml.safe_load((ROOT / ".github/workflows/p70-archivo.yml").read_text(encoding="utf-8"))))))
-        f = ROOT / "pruebas/tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml"  # copia congelada (en CI no hay legacy/)
+        f = ROOT / "pruebas/tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml"  # copia congelada (en CI no hay archivo/legacy/)
         assert f.is_file(), f
         cls.antes = yaml.safe_load(f.read_text(encoding="utf-8"))
 

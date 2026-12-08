@@ -18,9 +18,9 @@
 #   1.0.1 (T-201b): los runs candidatos de la composición M06 se eligen por (territorio, elección), por defecto 2023-07-23, no por el run_id
 #   mayor entre elecciones (solo cambia esa línea del paso «Runs candidatos»).
 #   1.0.0: fichero nuevo (T-149); sustituye a archivar-artefactos-r2.yml 1.0.1, metricas-proceso.yml 1.0.1 y
-#   extraer-composicion-m06.yml 1.0.1 (copias en legacy/workflows/).
+#   extraer-composicion-m06.yml 1.0.1 (copias en archivo/legacy/workflows/).
 # MOTIVO: dejar la lista de Actions con un único auxiliar de mantenimiento.
-# ANTERIOR: legacy/workflows/mantenimiento-programado_v1.0.3_20261116.yml
+# ANTERIOR: archivo/legacy/workflows/mantenimiento-programado_v1.0.3_20261116.yml
 name: Automático — Mantenimiento
 run-name: "Mantenimiento programado · ${{ inputs.tarea || 'archivo R2' }}"
 

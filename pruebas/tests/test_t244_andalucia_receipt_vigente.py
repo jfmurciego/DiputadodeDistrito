@@ -12,7 +12,7 @@ CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac
 CAMBIOS 1.0.3 (T-349, D-102): la selección del 253f se comprueba sobre la fila del catálogo congelado; el receipt 253f se
 selló con el id viejo, así que su consumo (validate_territorial_receipt) ya no se acepta: TERRITORIAL_ID_NO_CANONICO.
 CAMBIOS 1.0.4 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
-ANTERIOR: legacy/tests/test_t244_andalucia_receipt_vigente_v1.0.3_20261205.py
+ANTERIOR: archivo/legacy/tests/test_t244_andalucia_receipt_vigente_v1.0.3_20261205.py
 """
 from __future__ import annotations
 

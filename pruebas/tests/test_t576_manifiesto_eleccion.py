@@ -2,7 +2,7 @@
 
 VERSIÓN: 1.0.2 · FECHA: 2026-11-30
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t576_manifiesto_eleccion_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/tests/test_t576_manifiesto_eleccion_v1.0.0_20261130.py
 Valores literales: la 00 de 2023 (fecha reciente) no es «completa» para la vigente 2026-11-29 (BOE-A-2026-20742).
 """
 from __future__ import annotations

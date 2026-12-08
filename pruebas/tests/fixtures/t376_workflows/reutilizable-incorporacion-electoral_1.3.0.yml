@@ -4,9 +4,9 @@
 # CAMBIOS 1.3.0 (T-360): «Registrar producto electoral» deja el grupo único ddd-catalog-promotion; el archivo en origen se registra
 #   con motor/herramientas/registrar_en_main.py (delta JSON re-aplicado sobre el HEAD remoto, catálogo de procedencia en el mismo
 #   commit, PUSH_RECHAZADO_TRAS_N) y el producto con el persistidor re-derivado (10 intentos, catálogo en el mismo commit).
-# ANTERIOR: legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.5_20261116.yml
+# ANTERIOR: archivo/legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.5_20261116.yml
 # CAMBIOS 1.2.5: T-215 (corte 5.0.0, paso 4), nombre visible v5 «Interno · P40 Incorporación electoral» (antes Interno · Incorporación electoral).
-# ANTERIOR: legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.4_20261110.yml
+# ANTERIOR: archivo/legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.4_20261110.yml
 # CAMBIOS 1.2.4: T-149, solo el nombre visible («Interno · Incorporación electoral») para quitar el «_» de la lista de Actions (excepción temporal workflow_call).
 # CAMBIOS 1.2.3: T-106, solo el nombre visible (prefijo «_Interno — ») para ordenar la lista de Actions.
 # ESTADO: candidato
@@ -27,7 +27,7 @@
 #   (motor/herramientas/archivo_origen.py r2; si falla, ARCHIVO_R2_FAILED y el run no queda verde) y escribe en git los votos
 #   por partido y distrito del run (datos/resultados/runs/) con la composición del run territorial.
 # MOTIVO 1.2.0: los artefactos caducan a los 14 días; el M08 y sus votos deben quedar fuera de Actions al terminar.
-# ANTERIOR: legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.1_20261107.yml
+# ANTERIOR: archivo/legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.1_20261107.yml
 # CAMBIOS: 1.1.4: VALIDACION.json se busca también en ejecuciones/<RUN_ID>/ (donde lo escribe validar_ejecucion).
 #   1.1.3: el diagnóstico añade DIAG_VALIDACION con fallos y municipios de VALIDACION.json.
 #   1.1.2: la salida de M07/M08 se guarda en .ddd-logs y, si fallan, sus últimas líneas se

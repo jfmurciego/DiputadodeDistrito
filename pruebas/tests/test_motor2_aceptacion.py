@@ -10,7 +10,7 @@ CAMBIOS 1.2.0 (T-561): HUELLAS_FIJAS (D8) regeneradas: MODELO del exacto 1.0.0 �
 CAMBIOS 1.1.0 (T-297): HUELLAS_FIJAS (D8) regeneradas: el candidato exacto (CP-SAT) compite en los tres (K ≤ 4); necesita ortools
   (imagen de CI, operacion/Dockerfile 1.3.0); con A no cambian.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_motor2_aceptacion_v1.2.0_20261129.py
+ANTERIOR: archivo/legacy/tests/test_motor2_aceptacion_v1.2.0_20261129.py
 (a) huella bit a bit fija en Soria, Álava y Melilla (semilla pública D-50, N fijo); (b) todo ganador pasa el
 certificador (núcleo único, R-NUCLEO y atomicidad M04); (c) nunca peor que el canónico en los 71, leído del informe de
 la batería ya generado (no recalcula); (d) casos adversos: el certificador rechaza; (e) mismo mapa con id viejo y nuevo

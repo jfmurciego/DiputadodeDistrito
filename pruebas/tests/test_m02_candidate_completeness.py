@@ -15,7 +15,7 @@ M02 = importlib.util.module_from_spec(SPEC)
 SPEC.loader.exec_module(M02)
 OLD_SPEC = importlib.util.spec_from_file_location(
     "ddd_m02_candidate_completeness_v732",
-    ROOT / "legacy" / "modulo02" / "02_construir_adyacencias_v7.3.2.py",
+    ROOT / "archivo/legacy" / "modulo02" / "02_construir_adyacencias_v7.3.2.py",
 )
 OLD_M02 = importlib.util.module_from_spec(OLD_SPEC)
 if OLD_SPEC is None or OLD_SPEC.loader is None:

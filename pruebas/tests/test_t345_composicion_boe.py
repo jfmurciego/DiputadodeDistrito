@@ -5,8 +5,8 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la regla COMPOSICION_BOE del mapa espejo→sigla BOE (T-345)
 VERSIÓN: 1.1.1 · FECHA: 2026-11-15 · ESTADO: candidato
 CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t345_composicion_boe_v1.1.0_20261207.py
-ANTERIOR (1.1.0): legacy/tests/test_t345_composicion_boe_v1.0.0_20261115.py
+ANTERIOR: archivo/legacy/tests/test_t345_composicion_boe_v1.1.0_20261207.py
+ANTERIOR (1.1.0): archivo/legacy/tests/test_t345_composicion_boe_v1.0.0_20261115.py
 CAMBIOS: 1.1.0 (D-121): casos de la regla DECISION_PROPIETARIO (solo las 13 provincias de la decisión; cualquier otra no acredita por esa vía).
 FUNCIÓN: fixtures congelados (pruebas/tests/fixtures/t345_composicion, sin estado vivo): la composición del rótulo del BOE de proclamadas acredita la sigla
   del espejo solo si contiene todas sus partes; rótulo ausente, ambiguo o sin las partes → no acreditada con motivo; el extractor aplica las

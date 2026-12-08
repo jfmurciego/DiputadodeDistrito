@@ -7,7 +7,7 @@ CAMBIOS 1.1.2 (T-598b, P40 1.14.0): la rama «completa» baja por el envoltorio 
   real (en la imagen de CI no está en /usr/bin). El `gh` falso y las aserciones, iguales.
 CAMBIOS 1.1.0 (T-239): descarga selectiva y en paralelo; el `gh` falso simula los artefactos de una 00 y respeta --pattern.
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_t237_publicacion_lotes_v1.1.1_20261204.py
+ANTERIOR: archivo/legacy/tests/test_t237_publicacion_lotes_v1.1.1_20261204.py
 Repetidos: se RECHAZAN (no se deduplican). Lista vacía: «solo sitio» (como T-125).
 """
 import json

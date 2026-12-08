@@ -6,7 +6,7 @@ votos sin representación y desigualdad territorial, para el sistema real, la ma
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-11-28 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/indicadores_sistemas_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/indicadores_sistemas_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS: 1.0.0: fichero nuevo. No toca el motor, el contrato ni la publicación: lee tablas ya versionadas y escribe en archivo/docs/ESTUDIOS/T478/.
 MOTIVO: D-214 (propietario, 26-11): solo los indicadores del paquete H de la auditoría (no es la ficha por mapa, T-470).

@@ -17,7 +17,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
-LEG = ROOT / "legacy" / "workflows"  # T-596 PR 2: últimas versiones de los dos retirados
+LEG = ROOT / "archivo/legacy" / "workflows"  # T-596 PR 2: últimas versiones de los dos retirados
 REPO = "jfmurciego/DiputadodeDistrito"
 SHA = "b" * 40
 SUITE = 555

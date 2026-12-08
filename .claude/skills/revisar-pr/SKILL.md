@@ -14,7 +14,7 @@ después, la revisión deja de valer.
 
 Lista de comprobación (solo lo que aplique al diff):
 1. CI: el job `pruebas` en verde en la PR (y `main` en verde) — sin eso, `BLOCKED`.
-2. Gobernanza: cada fichero versionado cambiado sube VERSIÓN y deja copia en `legacy/` con ANTERIOR existente;
+2. Gobernanza: cada fichero versionado cambiado sube VERSIÓN y deja copia en `archivo/legacy/` con ANTERIOR existente;
    `documentacion/MODULOS/*.md` declara la versión activa si cambia un módulo.
 3. Registro: entrada nueva en `documentacion/registro/AAAA-MM-DD_<rama>.md` sin número y sin tocar
    `documentacion/REGISTRO_DE_CAMBIOS.md` (lo numera el job de `main`); sin marcas de conflicto.

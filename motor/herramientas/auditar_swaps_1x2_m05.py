@@ -16,7 +16,7 @@ CAMBIOS: v1.0.0 exigía por error que las dos unidades del paquete doble tocaran
 contrario. v1.0.1 permite una unidad-ancla de frontera más una vecina interna del mismo distrito.
 MOTIVO: el operador debe poder sustituir piezas de articulación; precisamente esos casos pueden requerir una
 unidad fronteriza y otra interior conectada.
-ANTERIOR: legacy/herramientas/auditar_swaps_1x2_m05_v1.0.0.py
+ANTERIOR: archivo/legacy/herramientas/auditar_swaps_1x2_m05_v1.0.0.py
 """
 from __future__ import annotations
 

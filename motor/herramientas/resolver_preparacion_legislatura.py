@@ -2,18 +2,18 @@
 # CAMBIOS 2026-11-30 (T-586): la excepción territorial (par de años distinto del de la evidencia temporal) sale de las
 #   decisiones registradas del propietario (`territorial_2025_pair_decision` y la lista `territorial_reference_decisions`):
 #   territorios y años se leen del JSON, sin territorios escritos en el código; con decisión, el par lo fija ella.
-# ANTERIOR (d): legacy/herramientas/resolver_preparacion_legislatura_pre_t586_20261130.py
+# ANTERIOR (d): archivo/legacy/herramientas/resolver_preparacion_legislatura_pre_t586_20261130.py
 # CAMBIOS 2026-11-15 (T-349): un paquete electoral o territorial registrado con id no canónico (alias del id viejo) ya no es
 #   reutilizable: razones ELECTORAL_ID_NO_CANONICO / TERRITORIAL_ID_NO_CANONICO y acción ACQUIRE; igualdad exacta, sin alias
 #   (también declaración, recibo territorial, referencias de procedencia y huella sellada con el id viejo, que solo se reconoce).
-# ANTERIOR (c): legacy/herramientas/resolver_preparacion_legislatura_pre_t349_20261115.py
+# ANTERIOR (c): archivo/legacy/herramientas/resolver_preparacion_legislatura_pre_t349_20261115.py
 # CAMBIOS 2026-10-30: territorios piloto (pilot_code, p. ej. Congreso Huesca) en matriz y registro; la
 #   invariante de 19 se aplica a las comunidades y ciudades autónomas.
-# ANTERIOR (b): legacy/herramientas/resolver_preparacion_legislatura_pre_pilotos_20261030.py
+# ANTERIOR (b): archivo/legacy/herramientas/resolver_preparacion_legislatura_pre_pilotos_20261030.py
 # CAMBIOS 2026-10-29: electoral_2026_crosswalk_status admite ACCEPTED_M07_RECONCILIATION (decisión del
 # propietario con crosswalk_decided_at y crosswalk_rationale): el crosswalk 2025→2026 deja de bloquear
 # y la salvaguarda pasa a la reconciliación de M07 (pérdida atribuible a DDD acotada).
-# ANTERIOR: legacy/herramientas/resolver_preparacion_legislatura_pre_crosswalk_m07_20261029.py
+# ANTERIOR: archivo/legacy/herramientas/resolver_preparacion_legislatura_pre_crosswalk_m07_20261029.py
 from __future__ import annotations
 
 import argparse

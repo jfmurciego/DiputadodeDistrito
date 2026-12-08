@@ -25,15 +25,15 @@
 #   baja `ddd-minimo-<run>-M08`, comprueba su sha256, calcula dv_base, dv_A y dv_B con `doble_vuelta.py --alias` y sube `ddd-doble-vuelta-<run>.zip` e `INFORME.json` a R2
 #   (motor/herramientas/p75_doble_vuelta_r2.py). Reutiliza `territorios` y `eleccion`; mismo grupo de concurrencia que P71/P73 (un solo escritor en R2). Lo demás, igual.
 # CAMBIOS: 1.0.0 (T-368): fichero nuevo; sustituye a podar-r2.yml 1.0.1, recuperar-producto-electoral-durable.yml 1.0.5 y
-#   mantenimiento-programado.yml 1.1.0 (copias en legacy/workflows/podar-r2_v1.0.1, recuperar-producto-electoral-durable_v1.0.5 y mantenimiento-programado_v1.1.0, _20261116). P71 sin «caduca antes»; P71 suma `archivar_p10` (de
+#   mantenimiento-programado.yml 1.1.0 (copias en archivo/legacy/workflows/podar-r2_v1.0.1, recuperar-producto-electoral-durable_v1.0.5 y mantenimiento-programado_v1.1.0, _20261116). P71 sin «caduca antes»; P71 suma `archivar_p10` (de
 #   bateria-motor.yml, que lo conserva hasta T-369); P74 listar es nuevo.
 # MOTIVO: D-129 a D-132: un workflow por familia, sin parámetros técnicos visibles.
-# ANTERIOR: legacy/workflows/p70-archivo_v1.1.4_20261120.yml
-# ANTERIOR (1.1.3): legacy/workflows/p70-archivo_v1.1.3_20261120.yml
-# ANTERIOR (1.1.1): legacy/workflows/p70-archivo_v1.1.1_20261119.yml
-# ANTERIOR (1.1.0): legacy/workflows/p70-archivo_v1.1.0_20261119.yml
-# ANTERIOR (1.0.0): legacy/workflows/p70-archivo_v1.0.0_20261119.yml
-# ANTERIOR (1.0.0): legacy/workflows/mantenimiento-programado_v1.1.0_20261116.yml
+# ANTERIOR: archivo/legacy/workflows/p70-archivo_v1.1.4_20261120.yml
+# ANTERIOR (1.1.3): archivo/legacy/workflows/p70-archivo_v1.1.3_20261120.yml
+# ANTERIOR (1.1.1): archivo/legacy/workflows/p70-archivo_v1.1.1_20261119.yml
+# ANTERIOR (1.1.0): archivo/legacy/workflows/p70-archivo_v1.1.0_20261119.yml
+# ANTERIOR (1.0.0): archivo/legacy/workflows/p70-archivo_v1.0.0_20261119.yml
+# ANTERIOR (1.0.0): archivo/legacy/workflows/mantenimiento-programado_v1.1.0_20261116.yml
 name: P70 Archivo
 run-name: "P70 Archivo · ${{ inputs.accion || 'P71 archivo diario' }}"
 

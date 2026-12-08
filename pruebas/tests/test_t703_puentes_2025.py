@@ -118,11 +118,11 @@ class ContratosRepositorio(unittest.TestCase):
             self.assertEqual(actual["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"], [])
 
     def test_la_copia_anterior_en_legacy_conserva_el_puente_retirado(self):
-        # La imagen de pruebas deja pasar solo parte de legacy/ (.dockerignore, T-642: de legacy/territorios/ solo
+        # La imagen de pruebas deja pasar solo parte de archivo/legacy/ (.dockerignore, T-642: de archivo/legacy/territorios/ solo
         # congreso/): cada copia se comprueba solo si existe en esta imagen, y las que faltan se declaran.
         ausentes = []
         for terr, u, v in sorted(self._retirados()):
-            ruta = ROOT / "legacy/territorios" / terr / "config" / f"{terr}_2025_v1.0.0_20261203.yaml"
+            ruta = ROOT / "archivo/legacy/territorios" / terr / "config" / f"{terr}_2025_v1.0.0_20261203.yaml"
             if not ruta.is_file():
                 ausentes.append(ruta.relative_to(ROOT).as_posix())
                 continue
@@ -131,7 +131,7 @@ class ContratosRepositorio(unittest.TestCase):
                 self.assertIn(f"u: '{u}'", previo)
                 self.assertIn(f"v: '{v}'", previo)
         if ausentes:
-            self.skipTest(f"copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore): {ausentes}")
+            self.skipTest(f"copias de archivo/legacy/ ausentes de esta imagen de pruebas (.dockerignore): {ausentes}")
 
     def test_ningun_puente_sin_correspondencia_y_las_acreditaciones_apartadas_son_las_declaradas(self):
         self.assertEqual(self.tabla["resumen"]["contratos"], 120)

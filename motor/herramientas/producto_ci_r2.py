@@ -7,7 +7,7 @@ VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Producto de CI en R2
 FECHA: 2026-12-03
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/producto_ci_r2_v1.0.0_20261201.py (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/producto_ci_r2_v1.0.0_20261201.py (fichero nuevo)
 CAMBIOS: 1.0.1 (T-717): `_aws` usa `aws_r2.ejecutar`: tiempo agotado o red caída falla cerrado con PRODUCTO_R2_FALLO y el código AWS_*; sin CLI, igual que antes.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: los artefactos de Actions caducan, consumen la cuota de almacenamiento y la nube no los descarga. El producto de cada job se

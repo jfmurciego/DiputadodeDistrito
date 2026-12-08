@@ -5,14 +5,14 @@ Versión: 1.3.1; nombre: Registros con id canónico exacto; fecha: 2026-11-15.
 Cambios: 1.3.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 Cambios 1.3.0 (T-349, D-102): receipt territorial, par y recibo del M06 con id canónico exacto; la huella o el linaje
          sellados con el id viejo se reconocen (SOLO_LECTURA_RECONCILIACION) pero nunca habilitan reuso ni consumo
-         (TERRITORIAL_ID_NO_CANONICO, PRODUCT_ID_NO_CANONICO). Predecesor: legacy/herramientas/consumir_par_fuentes_legislatura_v1.2.0_20261115.py.
+         (TERRITORIAL_ID_NO_CANONICO, PRODUCT_ID_NO_CANONICO). Predecesor: archivo/legacy/herramientas/consumir_par_fuentes_legislatura_v1.2.0_20261115.py.
 Versión anterior: 1.2.0; nombre: Linaje M06 desde el manifiesto del productor; fecha: 2026-10-29.
 Alcance: consumidor territorial compartido; estado: candidato.
 Cambios: sin linaje producto→fuente versionado, la reutilización geométrica acepta el manifiesto
          del productor M06 cuando su paquete fuente es exactamente el receipt territorial vigente.
 Motivo: los M06 generados con la re-descarga (Aragón, Extremadura, Castilla y León) no tienen
         linaje separado y el 00 en reutilización los regeneraba o bloqueaba.
-Predecesor: legacy/herramientas/consumir_par_fuentes_legislatura_v1.1.0_pre_producer_manifest_lineage_20261029.py
+Predecesor: archivo/legacy/herramientas/consumir_par_fuentes_legislatura_v1.1.0_pre_producer_manifest_lineage_20261029.py
 Origen: origin/main@f87445f5d75a53cee17cd3bcc711854318b795ff.
 """
 from __future__ import annotations

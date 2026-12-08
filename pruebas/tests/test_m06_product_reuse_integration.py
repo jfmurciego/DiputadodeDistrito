@@ -1,7 +1,7 @@
 """Versión: 1.0.2; nombre: reutilización de los M06 registrados; fecha: 2026-10-28.
 Cambios/motivo: se adoptan los M06 de Aragón (40656036271) y Extremadura (40656175842) del 28-10, los
 únicos con bytes vivos (conservados en los releases draft almacen-m06-*).
-Anterior: legacy/tests/test_m06_product_reuse_integration_v1.0.1_20261028.py.
+Anterior: archivo/legacy/tests/test_m06_product_reuse_integration_v1.0.1_20261028.py.
 """
 from __future__ import annotations
 
