@@ -1,5 +1,5 @@
 {
- "commit_base": "5baf8c36f814f64b5ed62a10a70471ba89640f51",
+ "commit_base": "be1de109f62e60defdcec4101c658d4019411bfe",
  "huellas": {
   "docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013/INFORME.md": "f4c0d7f5d60e9766bb52dff35af8b498b69e28967e18824957d903917d3a2058",
   "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/AUDITORIA_GEOMETRICA_20261026.md": "267ffdcce09fb6029405dbd0d7bb95a188a1ae2d6698740087987d3122d3f7c4",
@@ -2517,7 +2517,7 @@
   },
   "pruebas/tests/test_t365_historico_epoca.py": {
    "origen": "tests/test_t365_historico_epoca.py",
-   "sha256": "e3a0a463db382c66284b267d3c45238c70321315634482b5f18f2588a2ae9ab6"
+   "sha256": "7d3dfe3f386a0cf3c7c2b6204fc02264232fc7b29cf4ec2cbe5c4331bf100037"
   },
   "pruebas/tests/test_t366_p90_equivalencia.py": {
    "origen": "tests/test_t366_p90_equivalencia.py",
@@ -2541,7 +2541,7 @@
   },
   "pruebas/tests/test_t372_p40_equivalencia.py": {
    "origen": "tests/test_t372_p40_equivalencia.py",
-   "sha256": "e96c66b740c66679f7d3963eac21430d15eba1cca7a6cc85605bc2c5ba9bdae0"
+   "sha256": "c71fce6948b666de3ad6f2c93b3954c85166aec64ecd60c351c8c2682898d7e6"
   },
   "pruebas/tests/test_t375_p10_equivalencia.py": {
    "origen": "tests/test_t375_p10_equivalencia.py",
@@ -3001,7 +3001,7 @@
   },
   "pruebas/tests/test_t613_funciones_p00.py": {
    "origen": "tests/test_t613_funciones_p00.py",
-   "sha256": "b54869cae06cbf6f5188edabef267d8f5ce226cad98313c720db870fa4c4671f"
+   "sha256": "310a2eb4ea25c2660dc18cbcf7a151febd4291ce83077fadc6be70caa451526b"
   },
   "pruebas/tests/test_t613b_cobertura_p00.py": {
    "origen": "tests/test_t613b_cobertura_p00.py",
@@ -3311,6 +3311,10 @@
    "origen": "tests/test_t747f_homologacion_aut17.py",
    "sha256": "0cf23968fcdd9ab76442dacac1cb10b2ae3142218abd958e89136055504be464"
   },
+  "pruebas/tests/test_t747g_homologacion_autonomicas.py": {
+   "origen": "tests/test_t747g_homologacion_autonomicas.py",
+   "sha256": "556c49f9ca05f1bbcbf288702e09f782fafa3ccfcf059785fa0ec46ed1f1852e"
+  },
   "pruebas/tests/test_t748_comparar_particion_p30.py": {
    "origen": "tests/test_t748_comparar_particion_p30.py",
    "sha256": "f69f4fdc52d1c35a0a63d3cb50082351fd3631ae8f5cb54715429e94b0c5f3aa"
@@ -3330,6 +3334,14 @@
   "pruebas/tests/test_t754_guardian_mudanza.py": {
    "origen": "tests/test_t754_guardian_mudanza.py",
    "sha256": "809a96df315c348714c7f17a5c4cf840d03b9f775ed4fafbb5dc3826506b1779"
+  },
+  "pruebas/tests/test_t757_bases_congeladas.py": {
+   "origen": "tests/test_t757_bases_congeladas.py",
+   "sha256": "aa2040779cc0a6b633d4a45f8036e3c98eafa6d19d092a12e99be468b868f523"
+  },
+  "pruebas/tests/test_t758_p40_votos_aut.py": {
+   "origen": "tests/test_t758_p40_votos_aut.py",
+   "sha256": "f5ab987457edd2966e69c4da07e11fcb3e1c3a14b09ddc54f25be5a5cbd2b863"
   },
   "pruebas/tests/test_t78_rol_herramientas.py": {
    "origen": "tests/test_t78_rol_herramientas.py",

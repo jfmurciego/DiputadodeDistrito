@@ -763,11 +763,14 @@ pruebas/tests/test_t747a_reagregar_votos_aut.py
 pruebas/tests/test_t747c_fuentes_del_repo.py
 pruebas/tests/test_t747d_homologacion_ids.py
 pruebas/tests/test_t747f_homologacion_aut17.py
+pruebas/tests/test_t747g_homologacion_autonomicas.py
 pruebas/tests/test_t748_comparar_particion_p30.py
 pruebas/tests/test_t749_buscar_campana.py
 pruebas/tests/test_t750b_claves_r2.py
 pruebas/tests/test_t751_readme_sin_estado.py
 pruebas/tests/test_t754_guardian_mudanza.py
+pruebas/tests/test_t757_bases_congeladas.py
+pruebas/tests/test_t758_p40_votos_aut.py
 pruebas/tests/test_t78_rol_herramientas.py
 pruebas/tests/test_t83a_historico_m07.py
 pruebas/tests/test_tb_ensayo_historico_r2.py
