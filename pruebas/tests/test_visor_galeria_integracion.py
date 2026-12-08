@@ -39,13 +39,13 @@ class Integracion(unittest.TestCase):
         self.assertTrue(all(not re.match(r"^(https?:)?//", s) for s in p.scripts if "maplibre" not in s or s.startswith("../")))
 
     def test_el_workflow_congelado_publica_la_galeria(self):
-        """El workflow copia visor/v2/ entero con cp -R: la galería viaja con él sin tocar el workflow."""
+        """El workflow copia web/visor/v2/ entero con cp -R: la galería viaja con él sin tocar el workflow."""
         wf = (ROOT / ".github" / "workflows" / "p40-publicacion.yml").read_text(encoding="utf-8")
-        self.assertIn("cp -R visor/v2/. /tmp/site-candidate/v2/", wf)
-        self.assertTrue((ROOT / "visor" / "v2" / "galeria" / "galeria.js").is_file())
+        self.assertIn("cp -R web/visor/v2/. /tmp/site-candidate/v2/", wf)
+        self.assertTrue((ROOT / "web/visor" / "v2" / "galeria" / "galeria.js").is_file())
 
     def test_cabeceras_y_copias_legacy(self):
-        for rel in ("web/visor/v3/v3.js", "web/visor/v3/v3.css", "web/visor/v3/index.html", "visor/v2/galeria/galeria.js"):
+        for rel in ("web/visor/v3/v3.js", "web/visor/v3/v3.css", "web/visor/v3/index.html", "web/visor/v2/galeria/galeria.js"):
             txt = (ROOT / rel).read_text(encoding="utf-8")[:3000]
             self.assertRegex(txt, r"VERSIÓN: ?\d+\.\d+\.\d+", rel)
             m = re.search(r"ANTERIOR: (\S+?)(?:\s*-->|\s|$)", txt)

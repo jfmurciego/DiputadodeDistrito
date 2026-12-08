@@ -2,7 +2,7 @@
  * CLASE: prueba de comportamiento de la galería territorial V3 (T-325)
  * VERSIÓN: 1.0.0 · FECHA: 2026-11-15 · ESTADO: candidato
  * ANTERIOR: ninguna (fichero nuevo)
- * CAMBIOS: ejecuta visor/v2/galeria/galeria.js con un DOM simulado y el catálogo real; comprueba que el texto externo no se interpreta
+ * CAMBIOS: ejecuta web/visor/v2/galeria/galeria.js con un DOM simulado y el catálogo real; comprueba que el texto externo no se interpreta
  * como HTML, que solo se pide el catálogo del propio sitio, la selección por territorio, las carreras y los fallos. */
 "use strict";
 const assert = require("node:assert/strict");
@@ -10,8 +10,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 const ROOT = path.resolve(__dirname, "../..");
-const SRC = fs.readFileSync(path.join(ROOT, "visor/v2/galeria/galeria.js"), "utf8");
-const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, "visor/v2/galeria/catalogo.json"), "utf8"));
+const SRC = fs.readFileSync(path.join(ROOT, "web/visor/v2/galeria/galeria.js"), "utf8");
+const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, "web/visor/v2/galeria/catalogo.json"), "utf8"));
 const BASE = "https://sitio.test/v2/galeria/";
 
 class Nodo {

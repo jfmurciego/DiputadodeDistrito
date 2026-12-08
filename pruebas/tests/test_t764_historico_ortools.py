@@ -19,7 +19,7 @@ def fallos(wf: dict) -> list[str]:
         if not any("contrato_historico_epoca.py cadena" in r for r in runs):
             continue
         i_n = next((i for i, r in enumerate(runs) if NORMAL in r), None)
-        i_e = next((i for i, r in enumerate(runs) if "--no-deps" in r and "--require-hashes" in r and "requirements-exacto.lock" in r), None)
+        i_e = next((i for i, r in enumerate(runs) if "--no-deps" in r and "--require-hashes" in r and "operacion/requirements-exacto.lock" in r), None)
         if i_n is None or i_e is None or i_e <= i_n:
             malos.append(nombre)
     return malos

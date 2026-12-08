@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.999
+Versión: 1.0.1000
 Fecha: 2026-12-08
-Alcance: T-762 — Fase 3 de D-293 (1/4): `tests/` → `pruebas/tests/`
+Alcance: T-762 — Fase 3 de D-293 (2/4): `visor/` → `web/visor/`
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t762-pruebas-tests.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c7f3f959f70d983c867ec2586925f9d78f143a6b
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t762-web-visor.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:366be789e416675321c1f909bcc671a154ab24ac
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c7f3f959f70d983c867ec2586925f9d78f143a6b
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1000 · [2026-12-08 — T-762 — Fase 3 de D-293 (2/4): `visor/` → `web/visor/`](registro/2026-12-08_t762-web-visor.md)
 - 1.0.999 · [2026-12-08 — T-762 — Fase 3 de D-293 (1/4): `tests/` → `pruebas/tests/`](registro/2026-12-08_t762-pruebas-tests.md)
 - 1.0.998 · [2026-12-08 — T-763 — `historico_epoca_r2.py desde-cadena` existía como función pero no como subcomando](registro/2026-12-08_t763-desde-cadena.md)
 - 1.0.997 · [2026-12-08 — T-756 — Árbol por debajo del tope de 820 MB: 42 copias retiradas y t546 con git](registro/2026-12-08_claude-t756-poda-arbol.md)
