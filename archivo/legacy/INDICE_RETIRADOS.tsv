@@ -1891,3 +1891,5 @@ d387fa01d22eff5507733fab99ef29d8275b4b4280adf1b2728bfcd3deb5642f	8864	archivo/le
 9f48c80db8730b62b8011b1cccc32ddebd7675d652efd7a9eb2a2855fb3277b0	25190	archivo/legacy/herramientas/espejo_unico_v1.0.1_20261206.py
 7bc8c119561a21be13b8ce010bb328f25b9879dedef267ffa244541e4c0a14c3	25336	archivo/legacy/herramientas/espejo_unico_v1.0.2_20261207.py
 59b101b7701447c845e319de40fc255155230bb1c06f3bbd62a0a7f846c83afa	17348	archivo/legacy/tests/test_t691_espejo_censo2011_v1.0.0_20261203.py
+# T-769: copia de archivo/legacy/workflows/ no citada y que no es la última de su workflow, retirada para dejar sitio a la copia de p00-campana 1.5.4. Recuperar: git show f293daf00ab714cc9edfae87aa144f5247336746:<ruta>.
+42a246e4842dffe34d74499d747da69ee89def96357eeaf4fc12e3620f6cf3f7	44095	archivo/legacy/workflows/producir-territorio-por-contrato_v2.9.1_20261110.yml
