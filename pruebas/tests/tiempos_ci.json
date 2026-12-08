@@ -692,6 +692,7 @@
   "test_t754_huellas_nombre_logico": 62.0,
   "test_t754_revisor_main_anterior": 1.0,
   "test_t757_bases_congeladas": 1.0,
-  "test_t758_p40_votos_aut": 1.0
+  "test_t758_p40_votos_aut": 1.0,
+  "test_t762_visor_v2_web": 0.1
  }
 }
