@@ -7298,6 +7298,2371 @@
         "estado": "sin acreditar",
         "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
       }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/01-201203.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/01-201203.json",
+      "sha256": "7c3be120b3b7145173d29ec967863513228530ac842b99ab2685587934d6806b",
+      "bytes": 4425,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/01-201203.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/01-201503.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/01-201503.json",
+      "sha256": "4e23978a6d1d8be8ed0876d7a4be22fe7b08b0e3a005e6c125f27e3dc35c7ac8",
+      "bytes": 4159,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/01-201503.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/01-201812.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/01-201812.json",
+      "sha256": "d27fc07861c970453e5a7e87730b1f5e739577c80b8b5f0b3e2c2c9316dde06a",
+      "bytes": 4169,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/01-201812.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/01-202206.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/01-202206.json",
+      "sha256": "adde676a90c724191ab724942dcdb322023c253f2ba90a3b93825e2b64183a7f",
+      "bytes": 4334,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/01-202206.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/02-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/02-201905.json",
+      "sha256": "1871af0c38cf23ef80a4556028af421b764417bf8b9b2f76a44927b1b3960e3c",
+      "bytes": 1901,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/02-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/02-202305.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/02-202305.json",
+      "sha256": "c9c71b207f787bd634ca4fa2b09577cb41a47471cdffecf5448d9f05c23c821d",
+      "bytes": 1751,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/02-202305.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/04-201105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/04-201105.json",
+      "sha256": "3d438c2b9bd00c35500c8c188571249f6c224daf289854a55c7fea3680be4751",
+      "bytes": 2204,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/04-201105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/04-201505.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/04-201505.json",
+      "sha256": "7991b6ab875ce5e8493bc51fab93dd1913b559f2fb4a6798c950bf5827ed0474",
+      "bytes": 1865,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/04-201505.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/04-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/04-201905.json",
+      "sha256": "03b2b7ef31db46964f2996e7664fac1cc793cdce08ab6219537f276f5a393a00",
+      "bytes": 1516,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/04-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/04-202305.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/04-202305.json",
+      "sha256": "2eaf7dc2aefdd43659d289fba193acb9b617dff85a592debe062e90b546a5f82",
+      "bytes": 1478,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/04-202305.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/05-201105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/05-201105.json",
+      "sha256": "b46487c0acdbb6cac1e913776889004a604833a72eea38d4a7f8fb95d24dca9c",
+      "bytes": 2252,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/05-201105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/05-201505.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/05-201505.json",
+      "sha256": "9b157d8080fb3b0a02e601f56f3f59cf03870fa92a55c348339c6772eca0279d",
+      "bytes": 2378,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/05-201505.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/05-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/05-201905.json",
+      "sha256": "3c9ccd84c9145bbe03abb918205d000951313eaa04e87dc2a4aa3ca93feccd9f",
+      "bytes": 2541,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/05-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/05-202305.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/05-202305.json",
+      "sha256": "d6c6be2b5a16cc2abdf53887ab2f1ada6330117e3881bc192c6aa3e2159326d1",
+      "bytes": 2392,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/05-202305.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/06-202305.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/06-202305.json",
+      "sha256": "2b5ea5d2e3ae2c43e3efd7dda2616966499e170a6fca5f14f80684ab743f5269",
+      "bytes": 916,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/06-202305.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/07-201105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/07-201105.json",
+      "sha256": "50db38d3045f90d8bc4b64e79442f98a47f92ea65a5309c1d814f1bc4f1b0554",
+      "bytes": 2913,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/07-201105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/07-201505.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/07-201505.json",
+      "sha256": "316b29d09289087d89bae5b7d9f1fb07b98dc8c9b38f6a167ae2ea78367325ef",
+      "bytes": 3040,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/07-201505.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/07-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/07-201905.json",
+      "sha256": "23033b05e2571348d7338ef4cbd66565336a32c7dfe340cc35e61f4bdb243024",
+      "bytes": 2926,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/07-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/07-202202.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/07-202202.json",
+      "sha256": "d7fa9a09351fe636a4a0da72ec3039fda6a3dc2513d93867dad6eef306188e68",
+      "bytes": 2898,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/07-202202.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/08-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/08-201905.json",
+      "sha256": "6126ad8d93559eb16b2b48d6942bbb3d5bc03f70a5d1a5c4fd10e2200773e518",
+      "bytes": 1769,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/08-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/09-201211.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/09-201211.json",
+      "sha256": "dccbb3697e5b91673f45a55dcea5d5fca781676dd5f0b9a66dcd79ab053331cf",
+      "bytes": 2448,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/09-201211.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/09-201509.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/09-201509.json",
+      "sha256": "774443e3a2a9f0cd64b9e0dea2474c48f2cf15ed65304ce714db81cf4f4de757",
+      "bytes": 1839,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/09-201509.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/09-201712.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/09-201712.json",
+      "sha256": "08b948860dfbcc4ac574fb1c276d746d0b910a3166b3a006ecf17aa78f8b1fd7",
+      "bytes": 1770,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/09-201712.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/09-202102.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/09-202102.json",
+      "sha256": "27db0dc1db510d8e9d0e94892f6810516a37acd38d2269464fd7b69c260705ca",
+      "bytes": 2784,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/09-202102.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/09-202405.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/09-202405.json",
+      "sha256": "7f811a27b74bdf33fae5d5bdc7afd1149b3ac6ea27c1f0dfe75246d75edf844c",
+      "bytes": 2535,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/09-202405.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/10-201105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/10-201105.json",
+      "sha256": "c1417fcad25c518ea4f7a0308b9f0dabe70dd03f3839281a2ffcd18e95106291",
+      "bytes": 1979,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/10-201105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/10-201505.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/10-201505.json",
+      "sha256": "348aa5c319d96cf8c36170072791edca3d05c106f2e24e0b5757582f3cb9ea39",
+      "bytes": 2280,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/10-201505.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/10-201904.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/10-201904.json",
+      "sha256": "f300eb60004d0ac9083848961017a3e8576bd2b0ba8cacdb90801faba47d103d",
+      "bytes": 1656,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/10-201904.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/10-202305.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/10-202305.json",
+      "sha256": "7596316172af6d6c580bb3056db834f6e9ed3c49e60868eb522b70733daa3816",
+      "bytes": 2094,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/10-202305.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/12-201210.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/12-201210.json",
+      "sha256": "1bb0a84265f71910a18c7d97fddb3bc2b1c9dea569c0faf96b608c19d98455f5",
+      "bytes": 2827,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/12-201210.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/12-201609.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/12-201609.json",
+      "sha256": "bee29cd03d9c516af6e3dc1560b6e2f6eafa82269af0e45caa84cb214c64917b",
+      "bytes": 2449,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/12-201609.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/12-202007.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/12-202007.json",
+      "sha256": "a993d56a9bf86ccd42e1d97276483723ecd7e94e8aed2bc9a76c0a98912987db",
+      "bytes": 2394,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/12-202007.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/12-202402.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/12-202402.json",
+      "sha256": "e6616886f5680491b33c366c2f2d1d54f0b42c96d5755e7b8e936de110f2bb07",
+      "bytes": 1738,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/12-202402.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/13-201105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/13-201105.json",
+      "sha256": "065f7deda47654c70d65236615912c0cc0abded8c85ee51e72f5f86d6ea2ab8c",
+      "bytes": 1192,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/13-201105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/13-201505.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/13-201505.json",
+      "sha256": "7a3855574fe72521cb8f8a1382eaa78c657aa06d7962260c6dab5e1aa1013152",
+      "bytes": 1342,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/13-201505.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/13-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/13-201905.json",
+      "sha256": "1f343fe5cdef2e920f811dd21eff5f437c9e770654bc61b6bf0c34f600bac6fb",
+      "bytes": 1105,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/13-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/13-202105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/13-202105.json",
+      "sha256": "1d513c9ee651dd60454f8453279dbd925d6b31acaffd56a1b35f04ce154e1a97",
+      "bytes": 1439,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/13-202105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/13-202305.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/13-202305.json",
+      "sha256": "114bf0d1b8552eb272d13e9f4b8d14feb62a46511f5c7a4197c420a2399d767f",
+      "bytes": 974,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/13-202305.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/14-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/14-201905.json",
+      "sha256": "9360531fa4796871a05a69a6afd0368cfa2b1c251738c76f954ef35145606784",
+      "bytes": 1036,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/14-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/15-201105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/15-201105.json",
+      "sha256": "8f4a329c85919a9f632b16b3a7b6d580a40f58302f0927853e9b7769384c3370",
+      "bytes": 928,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/15-201105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/15-201505.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/15-201505.json",
+      "sha256": "df21171b45e635ebf9246903895f26ecff393b02a977fe7aa2200afe6ff59578",
+      "bytes": 989,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/15-201505.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/15-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/15-201905.json",
+      "sha256": "9304814c59aa104f0fdd3db830c094f68abadbc98e228257493b60e4c683710e",
+      "bytes": 831,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/15-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/15-202305.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/15-202305.json",
+      "sha256": "73151539e69fc6d9d83f7b12938cc61206115b2a9e402bce54dd554e0479d3c9",
+      "bytes": 900,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/15-202305.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/16-201210.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/16-201210.json",
+      "sha256": "cbbaa3f75a347314d3d6aee3445db786471998d1f1083d0ddfb991b8fa2b4bc6",
+      "bytes": 1952,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/16-201210.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/16-201609.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/16-201609.json",
+      "sha256": "248527a0b21fdc78ee1af2ad86df2bdacc5f70b16b29da7cd6b3b42dae6d5950",
+      "bytes": 1752,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/16-201609.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/16-202007.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/16-202007.json",
+      "sha256": "b71c92b773124aece2a61f2ca482836974d08b7deefaf09e30ae7bc1c361460b",
+      "bytes": 1957,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/16-202007.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/16-202404.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/16-202404.json",
+      "sha256": "35eb3b8be9cbab8a9ef44ea9a833366eeda2639975e332e02dcb267776192f43",
+      "bytes": 1319,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/16-202404.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/17-201105.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/17-201105.json",
+      "sha256": "6ce6ec09372ebc5393998365fbb3cfd3658b6d3da26a9d6835119dabb89370cd",
+      "bytes": 678,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/17-201105.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/17-201505.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/17-201505.json",
+      "sha256": "f3308ea309c7ec5c1ae8cd5fe9aa65b9b2ffae942e91919428f6a12c5876c0b8",
+      "bytes": 729,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/17-201505.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/hauteskundea/17-201905.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/hauteskundea/17-201905.json",
+      "sha256": "a9bf07e775c24e3cbfcb3a2b4d38fc4670a69fec6a51bd69d4d866e85aa3fc94",
+      "bytes": 596,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/hauteskundea/17-201905.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/04.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/04.json",
+      "sha256": "c4231210dda7987bae67afdec83eb278bfa1a98a94d63b41dc7501c9be64a16f",
+      "bytes": 39826,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/04.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/11.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/11.json",
+      "sha256": "c552c6ad96ebf842d800f2a3cd1b26a11aaacda6ac9ce35e167ef31d55801761",
+      "bytes": 91637,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/11.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/14.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/14.json",
+      "sha256": "fd6068ec8e96ba20a667f31a57a210cdd288f7b946d934376eb3044e364350b3",
+      "bytes": 59086,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/14.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/18.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/18.json",
+      "sha256": "9095b38833d4d552fe99d21e1c7c759f86eb3b1174ce72dd36a6dcfcb0cc3cb3",
+      "bytes": 64325,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/18.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/21.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/21.json",
+      "sha256": "4607dfb31b1d1ef45f2b35815d04bcb66d5afeebc1df5f6b4febb913d04c5fc8",
+      "bytes": 33077,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/21.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/23.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/23.json",
+      "sha256": "d8360249db384847e5e9536abadf28713d4692c7762ded752d45ad461b27eb5a",
+      "bytes": 47248,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/23.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/29.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/29.json",
+      "sha256": "32035ba5b72e657abe008d0e45f4848b3b485b78da1ed678d8824ab383f2e7b2",
+      "bytes": 100058,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/29.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/41.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201203/41.json",
+      "sha256": "03a7bd72f913175f473ddc6c3824842e4730acf341f8d7d8ebe93fec10c0ed50",
+      "bytes": 133605,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201203/41.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/04.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/04.json",
+      "sha256": "7eb7279f070adb4be1f0bf924a716049c683b7db0404e9f6a6500a3b41f99bc9",
+      "bytes": 46645,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/04.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/11.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/11.json",
+      "sha256": "e1876b55f541b944a77e930cd0279a891e1673a747dc6b51234c030af5f07b03",
+      "bytes": 90735,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/11.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/14.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/14.json",
+      "sha256": "254aecb9b20d5c52110b950a69619fd8810d1c5acc2153ab0a30e8f5b7968261",
+      "bytes": 67676,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/14.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/18.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/18.json",
+      "sha256": "9e93777a9439a0d55c899392d461297e9087c9666a8501fc9e1e33ac92a9914a",
+      "bytes": 69256,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/18.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/21.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/21.json",
+      "sha256": "7a113bcd938ff676bdb46321714f0ead9b05748b54a26f0e44d0feee55026415",
+      "bytes": 36775,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/21.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/23.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/23.json",
+      "sha256": "fbe2c2eb1ceeca69f4659a5d2543d4230a8ed45fe6bd5c22612dad87613284ff",
+      "bytes": 55356,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/23.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/29.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/29.json",
+      "sha256": "e660fc085cbc7020c622f2101101fb54dc28f59920b59062afc843e45845030b",
+      "bytes": 111284,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/29.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/41.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201503/41.json",
+      "sha256": "0c01cbdb6df5bd85a427e874bfb201620085e410797d31de380262bdb0aa8739",
+      "bytes": 146225,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201503/41.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/04.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/04.json",
+      "sha256": "5f52f7b56e3813e7d1012aa6183a3620bbe6b96a730fe909cb66442c5e9e0a98",
+      "bytes": 47185,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/04.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/11.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/11.json",
+      "sha256": "eeebf2455d35402cc3186c3080b2b54a201bafda067bf5696ccdf0d3c921e0ae",
+      "bytes": 101787,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/11.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/14.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/14.json",
+      "sha256": "3161628d3d00e80fd9370dec5d5f1248bfb08e6dcc77f7c182b35e0dc9eaa4ca",
+      "bytes": 65597,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/14.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/18.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/18.json",
+      "sha256": "22ddba15160b01ca2b51c84d3f223faf028785c5a904dd0567f3af63f7ea1852",
+      "bytes": 69542,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/18.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/21.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/21.json",
+      "sha256": "07b528d1c6c1eab795feaa04b096407a7fee8a78b45c1b4cf002b5cb9efb771e",
+      "bytes": 39214,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/21.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/23.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/23.json",
+      "sha256": "ed0ba8e4bc292f50f6962c206636c8bfa5f3b5250843451e00885e95c9ac481b",
+      "bytes": 56318,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/23.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/29.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/29.json",
+      "sha256": "048dfce8486ace780ede1bc79897d100c189fa3b2e78be83b633ee6d69ce5800",
+      "bytes": 121942,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/29.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/41.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-201812/41.json",
+      "sha256": "13d339168c1a3368f00a21700759aac42524b985854a46aacdb8b12e5dd48bb5",
+      "bytes": 147862,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-201812/41.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/04.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/04.json",
+      "sha256": "cd466075973ca666db0bcad68b260a9d9577a6e444f3d62e0ab86242959b3866",
+      "bytes": 43556,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/04.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/11.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/11.json",
+      "sha256": "b6eb95c6aaa18c3a3c27900f7ad84e34015b16342ef142314887595b35e156d5",
+      "bytes": 99109,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/11.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/14.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/14.json",
+      "sha256": "2151499045d672719782d4783113d516500d507d7b204905ded54fe5a6b7a216",
+      "bytes": 62766,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/14.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/18.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/18.json",
+      "sha256": "b86df266e8a6eee433c97bd4e4ec7ba9477ca5e4032860d1b6cd0f93497749ad",
+      "bytes": 73339,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/18.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/21.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/21.json",
+      "sha256": "19a38518c0326177ade40ddd2b3dd35fd6d8e02b4ec0814a31e19702ea558b51",
+      "bytes": 36233,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/21.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/23.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/23.json",
+      "sha256": "d75616aa623b81b9d25928e6cd55d31f7e7694eeb4d76825f277b8f97bd78bd2",
+      "bytes": 52952,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/23.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/29.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/29.json",
+      "sha256": "4405c13dc6accfb55792e1898d2cb1cd4fb7a04025886b39c00026fd63cb7fb2",
+      "bytes": 114718,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/29.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/41.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/01-202206/41.json",
+      "sha256": "81ba00f62f618ceda397f22ea7e6a35f1421cd113793c475196536fffb7b280f",
+      "bytes": 148290,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/01-202206/41.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/02-201905/22.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/02-201905/22.json",
+      "sha256": "ba0e90fc1260dc471463e2d2c91e16b696fc6f9040307fdedbb56885da4ca358",
+      "bytes": 28014,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/02-201905/22.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/02-201905/44.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/02-201905/44.json",
+      "sha256": "8bdcfcc1a7fa499200222e2d9b311c13355250409cfb402920b7d6a0fbab2598",
+      "bytes": 23840,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/02-201905/44.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/02-201905/50.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/02-201905/50.json",
+      "sha256": "f6668ef04f954f898f93727d50b84f1eee73484d5d5620c6964922e8fb9b6d7f",
+      "bytes": 93478,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/02-201905/50.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/02-202305/22.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/02-202305/22.json",
+      "sha256": "1dbc3b781cfc32f072a22c6f16505b3369af655591a5e0a8818cf979195f4b00",
+      "bytes": 28638,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/02-202305/22.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/02-202305/44.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/02-202305/44.json",
+      "sha256": "13cb32372f44abcb1b1d9bf97f85032ee036ea0cbbf7ad810069c51b3f6c0eae",
+      "bytes": 22625,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/02-202305/44.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/02-202305/50.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/02-202305/50.json",
+      "sha256": "6050e4d2a073a603984fc632a1fa0b6d30a81500842ab44645f216466404e925",
+      "bytes": 91658,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/02-202305/50.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/04-201105/07.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/04-201105/07.json",
+      "sha256": "d9a0bc23befffeab78bdc8c9f7033aa8bbb9545fb237365d2f7e7de19a7ebb36",
+      "bytes": 77719,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/04-201105/07.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/04-201505/07.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/04-201505/07.json",
+      "sha256": "150b859f78084e6b5cd616440fda748bfc5b91eeedef83703593dc93d0e952fe",
+      "bytes": 70327,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/04-201505/07.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/04-201905/07.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/04-201905/07.json",
+      "sha256": "2a0120cdad0167af6ca8981811166964c31c286f3e6d1c05854e959b80353adb",
+      "bytes": 65793,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/04-201905/07.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/04-202305/07.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/04-202305/07.json",
+      "sha256": "49641cf7f9a99b06c31c47b1e60ba5b7f2c8a378651e7e0230b8894c93af1afa",
+      "bytes": 65629,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/04-202305/07.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-201105/35.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-201105/35.json",
+      "sha256": "ce576410e62e0002f401d23d948cfd2322097f02b3ab50387bda53001779ba3a",
+      "bytes": 88361,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-201105/35.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-201105/38.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-201105/38.json",
+      "sha256": "7834785a3f1d8b9cda5fc576927be2c5877bae507975b1676402a9aba53ac835",
+      "bytes": 78298,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-201105/38.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-201505/35.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-201505/35.json",
+      "sha256": "d2b560ddcc65b008331a05ea1d48a501584d5ebda55fc63d1af1ed0306219d82",
+      "bytes": 94162,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-201505/35.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-201505/38.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-201505/38.json",
+      "sha256": "c109cef1fa4d654b62d2ba292d5725fac02570f1599cf1067a736b1b646d98c3",
+      "bytes": 85271,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-201505/38.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-201905/35.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-201905/35.json",
+      "sha256": "c7e840d4b7a35a82c0a9d4c5317fdfb031b116235984a04b92cb40e61d3bb063",
+      "bytes": 84467,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-201905/35.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-201905/38.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-201905/38.json",
+      "sha256": "570ffca3569be3da7063166e6d9dfa995dc20784d39635a5d3e810511b986ef6",
+      "bytes": 84198,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-201905/38.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-202305/35.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-202305/35.json",
+      "sha256": "09f0c56600bd05f90d422a689b75af5822036fb93abad54c63185fe729c6f04b",
+      "bytes": 87911,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-202305/35.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/05-202305/38.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/05-202305/38.json",
+      "sha256": "487538842701465547b9f276924c5958821c77e22d3bced18c6a2e5bf01ff7a7",
+      "bytes": 79065,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/05-202305/38.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/06-202305/39.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/06-202305/39.json",
+      "sha256": "ebd0a2ec4f870fcc00b21d6834aa3fed5852ee22c272e98febddd8840bc2e03c",
+      "bytes": 47732,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/06-202305/39.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/05.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/05.json",
+      "sha256": "2e643dcece6fe62c4b61a958cc05a93028b632bfee8e84896c2471758f2e4238",
+      "bytes": 20518,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/05.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/09.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/09.json",
+      "sha256": "886f8fdc994af8859628c9e8d7daaae15b574e1cd1a7a668a2b7a2707071aafa",
+      "bytes": 45796,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/09.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/24.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/24.json",
+      "sha256": "0de281788620b7eb7654aae4e60153f4fa0e8806258e794aabd53de16dc7438b",
+      "bytes": 44608,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/24.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/34.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/34.json",
+      "sha256": "47bb975003da4b2a378135735645bb15514b3c5f3ee4a962ee7435c5a6ee7e04",
+      "bytes": 20719,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/34.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/37.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/37.json",
+      "sha256": "c83e966cfe4af5c4d315fedf84d956bf6466f911fab56b97eb0e00559daf9d9a",
+      "bytes": 40340,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/37.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/40.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/40.json",
+      "sha256": "348f8df4a09db0303851286213e86d2ebe91b00fc24ed96dffdfa816ce476e40",
+      "bytes": 17970,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/40.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/42.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/42.json",
+      "sha256": "678a437f25c6c5a2f260ad7b56c45851a6a3e0917fbe3a88dfbef7d10564d4eb",
+      "bytes": 12595,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/42.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/47.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/47.json",
+      "sha256": "90e6632842be891fb602fcf534ff57864cb1bee0e23ce085086954b9c51b6396",
+      "bytes": 56512,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/47.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/49.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201105/49.json",
+      "sha256": "33a6cf96453afc3fb07798bb140d784d69bceadfcbdd9202cfa34458f7e43661",
+      "bytes": 23710,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201105/49.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/05.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/05.json",
+      "sha256": "df25b969ab98149e3cc0cf8f72a841119b5775d0ce0e8ee7bf0364d67167f46f",
+      "bytes": 23494,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/05.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/09.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/09.json",
+      "sha256": "915f179bf9dc83982187e84753e5ce8801ac200511e76b0d193b7dff5190b035",
+      "bytes": 51338,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/09.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/24.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/24.json",
+      "sha256": "f499ae58485fc56c9ac4f3d591bb019aa34b3e4aa78086e45896f3f595a0009f",
+      "bytes": 52019,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/24.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/34.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/34.json",
+      "sha256": "035e175895169873a5acac1aed5ae884e3bbaf585090e778c66c3e8dcbfe9989",
+      "bytes": 22308,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/34.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/37.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/37.json",
+      "sha256": "110eb7d7f40ea8d7952dc127f03e06439e5ee51e18b08067b3c5893f5bdce5ed",
+      "bytes": 44078,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/37.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/40.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/40.json",
+      "sha256": "33bae86fa0ce9edd26aeeb8f7e1fccb55baca4d683053c8bac2f235762ceaf94",
+      "bytes": 22688,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/40.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/42.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/42.json",
+      "sha256": "fc47e289302090cbdad2cb63c4ef4f89ee25e822211c396cb8aed62131fd9d82",
+      "bytes": 13703,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/42.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/47.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/47.json",
+      "sha256": "69af89e4c85e4d97bbb52547a5e14d84ab9a6bf84ccf4d0803f232e54b0a96e3",
+      "bytes": 62003,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/47.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/49.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201505/49.json",
+      "sha256": "be7ec81c717a5d13acf6f6f972538016ca03ef7c8c0bbf5e9f6dda200be1da1b",
+      "bytes": 29043,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201505/49.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/05.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/05.json",
+      "sha256": "ee7e0cbfc51ea4bcfe984c4c7e6b07b0ea2e058dc3987ecdd520e50f6f1470eb",
+      "bytes": 24353,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/05.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/09.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/09.json",
+      "sha256": "39eeb3ea058f47212bfb753c850e948f7fda1ed953172cd97be8a765f5e85bbb",
+      "bytes": 44294,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/09.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/24.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/24.json",
+      "sha256": "f5b829d0d746ee3a42fe67876a190f018a129e128bf990efc836626edb5dc2dd",
+      "bytes": 46435,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/24.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/34.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/34.json",
+      "sha256": "d1bb9ebb6a5d5fa9aaebf4396811da42820471a75f591ca825a1cad9cac2a779",
+      "bytes": 20946,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/34.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/37.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/37.json",
+      "sha256": "4352fd85e2e2ab6a3150854873858a7f6604d463b838a942d2b3b9135c6d4a2a",
+      "bytes": 41131,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/37.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/40.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/40.json",
+      "sha256": "193b7a61a16b1e9a5fab72b115021aecb78665a1719a18337ade30f696ca46d3",
+      "bytes": 21055,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/40.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/42.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/42.json",
+      "sha256": "e3156beb1c44635089eff1aa59d6f11c8c1a473ff708f3af6ddd14a0122a287c",
+      "bytes": 14711,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/42.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/47.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/47.json",
+      "sha256": "4503f7ad6ce60c4643a44e007628f297c082504ceaa06e8064d6f14da2956503",
+      "bytes": 51604,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/47.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/49.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-201905/49.json",
+      "sha256": "44512c205382089c4ad8d0adf5540a9cd2332a73f17d80698bd72f496d635897",
+      "bytes": 26258,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-201905/49.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/05.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/05.json",
+      "sha256": "55ad333585f34429fddb3efba62b0b3ff7a059e7cc1fa6211f8e7fccc0b97c33",
+      "bytes": 22238,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/05.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/09.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/09.json",
+      "sha256": "0311dca865fecbbb2a86e0dbb60b1d7fb34e1d665de4b8edbbdb244deaf4f849",
+      "bytes": 46179,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/09.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/24.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/24.json",
+      "sha256": "b54ead8c6ccedf231a2574d0ae3319751bb95d62c5360ac45a12689a0e79d9b5",
+      "bytes": 38804,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/24.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/34.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/34.json",
+      "sha256": "f6035835df509209183ef551ed38d639a76a2312630aa7ec9309b6bef9cefa25",
+      "bytes": 22418,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/34.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/37.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/37.json",
+      "sha256": "9e0f93c2ce5464d72a983573a9273e89fb7d31634d6e35a8548a248e7409fbe8",
+      "bytes": 44615,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/37.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/40.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/40.json",
+      "sha256": "ec168e3cba0a09254a36e74f83de29d957704b450f391fdc2c97a7e5826338cc",
+      "bytes": 19777,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/40.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/42.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/42.json",
+      "sha256": "6dee5c341b836861c3446061c6d391e93509dcd32e41b5478d0f9a827d32a9a8",
+      "bytes": 13751,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/42.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/47.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/47.json",
+      "sha256": "9fa9ef242929c830fbc0d7872f761502bb00d3f463c5f8edc182c537668e77fc",
+      "bytes": 50982,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/47.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/49.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/07-202202/49.json",
+      "sha256": "1d3c9dbc45652643cb5fceda9aa5d1d373dc303b4f7b7a9181b01202d46b9e66",
+      "bytes": 26605,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/07-202202/49.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/02.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/02.json",
+      "sha256": "3ecd89b003116ca859475adb899389dcd4cb6019d4952d397551e2322d88f378",
+      "bytes": 24903,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/08-201905/02.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/13.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/13.json",
+      "sha256": "caa040ebee3840a8e13c57337bf71c25e8f65bd54fe6bd2add2d6af985fdca10",
+      "bytes": 32632,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/08-201905/13.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/16.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/16.json",
+      "sha256": "6d49d364eef1af328cbd760960f9aadceba86fc22f83d71fec736b8423c78e02",
+      "bytes": 21712,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/08-201905/16.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/19.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/19.json",
+      "sha256": "500f8d11e840a04f0e7fff7ccb365b575ade0968dac66e72989ad05f24406eba",
+      "bytes": 26985,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/08-201905/19.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/45.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/08-201905/45.json",
+      "sha256": "61ffc35c9b7eef9b09b1542dae061ccfb5bc4610f285874d6c25cf792b5e5c69",
+      "bytes": 43111,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/08-201905/45.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/08.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/08.json",
+      "sha256": "dfd34734e8a361816ba1e5710e2f8ab552af0ffc5469b4eb2082eb9f86cd9fe9",
+      "bytes": 471742,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201211/08.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/17.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/17.json",
+      "sha256": "a03722dc150ad2b54da2c450e07846ae5205283c3df535b0072108a4580e6c90",
+      "bytes": 63399,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201211/17.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/25.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/25.json",
+      "sha256": "e885a959e99d51d29f363f229ec8d4b036ce3ea450c11f6019c1ece6b89938ac",
+      "bytes": 44021,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201211/25.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/43.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201211/43.json",
+      "sha256": "dc8c0da8cfbc3930b668d1b4eb248102e7574cfbd8216c32826b2696fb0eee44",
+      "bytes": 66400,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201211/43.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/08.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/08.json",
+      "sha256": "5c560cf646b7a7757b7c42ec7ebe2bd134da3fa7437d6211efe1c2b5a1fb3a99",
+      "bytes": 333898,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201509/08.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/17.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/17.json",
+      "sha256": "6a869e550811d1c907a494f6ec95e876228129ae5796ceaa2f964ae7a4fcf26a",
+      "bytes": 49582,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201509/17.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/25.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/25.json",
+      "sha256": "800fa1bbe1f98cbbd50ef9ec348f2624d1c6db1139fa37d44b8363f80bf3570a",
+      "bytes": 33953,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201509/25.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/43.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201509/43.json",
+      "sha256": "6afa99b9118e1abf59aa3c62603fdca407d98b99285c607fb584cc77a6325dd0",
+      "bytes": 50749,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201509/43.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/08.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/08.json",
+      "sha256": "d44990015158ef93f863847f0059b5608904859a9d80a91eee82dd967b965eb3",
+      "bytes": 335787,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201712/08.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/17.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/17.json",
+      "sha256": "314d8dfde4710407b237482d94564822fdb94bb8e3ab505e46367ed13e0c88a6",
+      "bytes": 48604,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201712/17.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/25.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/25.json",
+      "sha256": "e55a0429c9a00cbad5e80f40f89e3524ec2a86dda04518c24c4554c525b02925",
+      "bytes": 34612,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201712/25.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/43.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-201712/43.json",
+      "sha256": "81ae27f1188c6290b176dd044672160e8eae4b966a916b983e887d81cdbbbd32",
+      "bytes": 49206,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-201712/43.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/08.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/08.json",
+      "sha256": "27b75b3afd8fc8a44f00db6ac9e62b7655ed3342ec623ecfbf08da907c40e9f6",
+      "bytes": 417105,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202102/08.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/17.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/17.json",
+      "sha256": "66376e2e629e976ca2d85f58023751b1cb9b8dae3e6b4a2d639d96670a9a38c3",
+      "bytes": 64731,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202102/17.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/25.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/25.json",
+      "sha256": "7c4a96baecc5b61de414fd1883a653e9db736e50fc397b03f5973e429231e0dd",
+      "bytes": 44173,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202102/25.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/43.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202102/43.json",
+      "sha256": "f5b43d21bf39c972284eb07d75dbf622b7baaf6b1c0ea4fb658abf8b27beceda",
+      "bytes": 65021,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202102/43.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/08.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/08.json",
+      "sha256": "f647de0aec4e77ebdbdbff92c7985952d8d7abfc47554db1abbf6e1881596811",
+      "bytes": 438864,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202405/08.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/17.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/17.json",
+      "sha256": "3719882360c1f385fd5b20011126d6c0f0ee6b96d0f4c5c2102d7870bfbb5afe",
+      "bytes": 60190,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202405/17.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/25.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/25.json",
+      "sha256": "27f2bb9227beddc5c30ce4bb40b00f18562d3a334b7078bc340a999a08f192e0",
+      "bytes": 40430,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202405/25.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/43.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/09-202405/43.json",
+      "sha256": "f876691805f3c9212a1aa2f8588432a1c87aa7d0b1292265cd6ba9663445d7b4",
+      "bytes": 64709,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/09-202405/43.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201105/03.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201105/03.json",
+      "sha256": "0ecc83acbce2e716431ea056ec07b1fccfd3bfa55996aa0d129f949c83528364",
+      "bytes": 147500,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201105/03.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201105/12.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201105/12.json",
+      "sha256": "dec92836859d119058e263e0c1ed94ea25d81a78571cdee8ca66f1ba03a86626",
+      "bytes": 46773,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201105/12.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201105/46.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201105/46.json",
+      "sha256": "705f740c71ce21940159ef6d83f9598bbb7e16732af8c496fc43941e57a8389a",
+      "bytes": 232264,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201105/46.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201505/03.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201505/03.json",
+      "sha256": "5871850372a06b00ea9de31e369eeb010312a157c2d548db526e41613633fb08",
+      "bytes": 151897,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201505/03.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201505/12.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201505/12.json",
+      "sha256": "a8d9bb7d99b25aa5aa5977c835bae52f9c88c1a1d3c73f045108fdf8890161af",
+      "bytes": 56529,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201505/12.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201505/46.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201505/46.json",
+      "sha256": "f101f775c06fe419a864b518eaa1832e5c2d646b8f1aea2ef952261c775fa853",
+      "bytes": 248378,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201505/46.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201904/03.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201904/03.json",
+      "sha256": "6c1581480bea6ec845a809b46b8c5a5dcca2a1e1905ed53a92b7dfe8ea5e79e3",
+      "bytes": 131977,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201904/03.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201904/12.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201904/12.json",
+      "sha256": "a92621ed67b6e8ba286f30931760012d4af6ed144951554233f8ca507b85b9bd",
+      "bytes": 43924,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201904/12.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-201904/46.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-201904/46.json",
+      "sha256": "44f55a91de99eb9beaeffd85e4659c5e740f457ae6c568884865fb4119457f2d",
+      "bytes": 203039,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-201904/46.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-202305/03.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-202305/03.json",
+      "sha256": "64ec7b0d1bc09acd727bf2cdf5db4c699124a173f007bff72323ba7a1ebade67",
+      "bytes": 130576,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-202305/03.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-202305/12.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-202305/12.json",
+      "sha256": "da9d69c1b0bf0ff76c6c020bd711817609f9536e8e40ccb32e31ae974bf2285c",
+      "bytes": 43772,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-202305/12.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/10-202305/46.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/10-202305/46.json",
+      "sha256": "e4c4382199aca4cd0ec0a8d5bd9d9dd351a8b224b0ef5c710f78394a5e206f95",
+      "bytes": 199173,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/10-202305/46.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/15.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/15.json",
+      "sha256": "9c7ec74520753e2498050d3accfcbe45025479247ad760351dcb61e9300ed187",
+      "bytes": 103802,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201210/15.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/27.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/27.json",
+      "sha256": "dc124912bcbdc9b3e10fd196349e53720cbfac9a7c6df225158bfb85b7b0b0d7",
+      "bytes": 31768,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201210/27.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/32.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/32.json",
+      "sha256": "0d1466c972c0b84de6140c1d642911dac62a2afd8944c0e78e03235474fce993",
+      "bytes": 31893,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201210/32.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/36.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201210/36.json",
+      "sha256": "037080206081194dfab04c21348bb7b0abcca3b5489fc5acba1c0e593495e441",
+      "bytes": 95095,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201210/36.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/15.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/15.json",
+      "sha256": "ee3f29b03e1d516ca707106aa30b1e94e8512f96adcd4bc336e5acd693904ba4",
+      "bytes": 91436,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201609/15.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/27.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/27.json",
+      "sha256": "8b7d8dbea1e682624fbd21273df65e407f33de43723ec97fdc4b04fdf0dfa684",
+      "bytes": 25634,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201609/27.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/32.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/32.json",
+      "sha256": "cc9847749a559435a5aaed2bb01675b93e1b6fd2b5f0586c735a39e2e03f321b",
+      "bytes": 26692,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201609/32.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/36.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-201609/36.json",
+      "sha256": "4972fb359f2becd6beac5c538f9d154fea1802bd318b18ee533dd24481b655f7",
+      "bytes": 75500,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-201609/36.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/15.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/15.json",
+      "sha256": "d701cc28233cd02821472b51527436243b05007e5873dca97564b507a321ef4f",
+      "bytes": 81762,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202007/15.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/27.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/27.json",
+      "sha256": "4f332a0fe26b4b9b446c4d59266725d9045165e8026ff16b9eeac268b72a36ce",
+      "bytes": 24196,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202007/27.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/32.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/32.json",
+      "sha256": "c6058817736e1d73f3c2c3bb14327cfba3cc23a1a302e14124151425740506d3",
+      "bytes": 23526,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202007/32.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/36.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202007/36.json",
+      "sha256": "e58e873327fa68c67e3533de260d59379e1cc62491257f2e6572dc6baa327c39",
+      "bytes": 73188,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202007/36.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/15.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/15.json",
+      "sha256": "5f846d58842efd379492a0a4f973d4bbdfd4d466bbca6a1e7bcc28b45aa936f1",
+      "bytes": 74669,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202402/15.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/27.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/27.json",
+      "sha256": "1ecb6772f0932bd14bd94347a61d87e85583f135b8a1837760b7d384b1724e35",
+      "bytes": 22643,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202402/27.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/32.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/32.json",
+      "sha256": "af0b1c009120906d6aed383e3ce6d987f6c6a24e3f8268368a1c1da02a7f0a56",
+      "bytes": 22344,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202402/32.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/36.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/12-202402/36.json",
+      "sha256": "eb26de9da27c201dc9ff5e4258d0f3f5e1fb3c56bcb4f78bfd7989c3a8f77f89",
+      "bytes": 62274,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/12-202402/36.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/13-201105/28.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/13-201105/28.json",
+      "sha256": "4b52c9038f24a6252f1e27de0297cee191024627270be35473ad2dfed5d00146",
+      "bytes": 472743,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/13-201105/28.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/13-201505/28.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/13-201505/28.json",
+      "sha256": "e54194a6eb8ba01bcdcd1fd3af17588611ca28976736fca14d30a57f235ed9c9",
+      "bytes": 501843,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/13-201505/28.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/13-201905/28.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/13-201905/28.json",
+      "sha256": "168a7f5bcadfbd52b57df80d0ff5bdeacb58998f692011d6d89e7358d2ad5734",
+      "bytes": 429999,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/13-201905/28.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/13-202105/28.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/13-202105/28.json",
+      "sha256": "b16ec438390573477407d3a41018683c9a298ea2ce95191e2a47dce7f153786e",
+      "bytes": 448372,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/13-202105/28.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/13-202305/28.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/13-202305/28.json",
+      "sha256": "94184c2621dd6b21e006e06fa04c415ea95023daa7f8d7401e978b4f4980fbde",
+      "bytes": 438784,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/13-202305/28.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/14-201905/30.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/14-201905/30.json",
+      "sha256": "de35d8a3be53b237c0a2626216e20b90bce78c627b33e22a148a45732d66ee63",
+      "bytes": 120264,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/14-201905/30.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/15-201105/31.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/15-201105/31.json",
+      "sha256": "d2c86c3702d5680cc368ee33902079837813bc5bec37ef5b430df7d84844a8e5",
+      "bytes": 58942,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/15-201105/31.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/15-201505/31.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/15-201505/31.json",
+      "sha256": "8eaf73d9de44515a837673aead526b7986320835d84c1438dc90f7b85274c09f",
+      "bytes": 63672,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/15-201505/31.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/15-201905/31.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/15-201905/31.json",
+      "sha256": "0a4df859a6f1961ed37835bcdc0943538be79ca97282d0bf514c28ac1ca3dd44",
+      "bytes": 51582,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/15-201905/31.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/15-202305/31.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/15-202305/31.json",
+      "sha256": "8e09c55f3b39b942afd42bee900f096756f3c85b7c7599861f23962d37874af1",
+      "bytes": 54559,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/15-202305/31.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-201210/01.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-201210/01.json",
+      "sha256": "c47779708666af076f5e96d8d5846fa551bd8826570e61c6941e1e13a634209b",
+      "bytes": 29839,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-201210/01.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-201210/20.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-201210/20.json",
+      "sha256": "2a7c773b8a297705e6fc0f7c7f2db3426e3bf10d609d35ba5c08d87e5cba9527",
+      "bytes": 57042,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-201210/20.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-201210/48.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-201210/48.json",
+      "sha256": "0c20cafe1c875cb6a49c3d6c1602c2e68495da682d267de9b8a614be4791731e",
+      "bytes": 111093,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-201210/48.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-201609/01.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-201609/01.json",
+      "sha256": "e65211cd58c9fa12c693beb30704cb9f9fb20dcec0d52cbe42ce9d40ad868653",
+      "bytes": 26914,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-201609/01.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-201609/20.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-201609/20.json",
+      "sha256": "29d132f5ffac6fe4a6e8cb1b56b558ae8b09ad94a435441b4865a22d47aee185",
+      "bytes": 50990,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-201609/20.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-201609/48.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-201609/48.json",
+      "sha256": "3789a155919904fb1f8b509d533e9b899cfc9d2ac8df7bce25f1dee78e5cabd9",
+      "bytes": 94949,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-201609/48.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-202007/01.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-202007/01.json",
+      "sha256": "30e8509dcbb6f0a887712fcc432fa8a672569c7b516273f8709e404893d41aa8",
+      "bytes": 25128,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-202007/01.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-202007/20.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-202007/20.json",
+      "sha256": "5298b8c92c382176ad8d4a9ce8a5f8be0d0f0ecf11202da4d7e9022ce703f2e9",
+      "bytes": 52189,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-202007/20.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-202007/48.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-202007/48.json",
+      "sha256": "34be8bf4702736de30736e3e0804fbbcbdd098b8d1b1a7d3606da123565c017d",
+      "bytes": 93484,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-202007/48.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-202404/01.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-202404/01.json",
+      "sha256": "5e6d8bfcd769dfb5e705ca4174f6693a95959c09eb2b5170652b1ea769184f32",
+      "bytes": 23865,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-202404/01.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-202404/20.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-202404/20.json",
+      "sha256": "ad76b90fc4bb4c2346eba54582c881256c15dc45574aedfbf9ca336cbe3d59a4",
+      "bytes": 51962,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-202404/20.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/16-202404/48.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/16-202404/48.json",
+      "sha256": "a46a6a3d0a1e17995f0f93a4164185f38a0f54642aa898de61165f8463f5159d",
+      "bytes": 93879,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/16-202404/48.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/17-201105/26.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/17-201105/26.json",
+      "sha256": "dfb41f32d0cf721eb8f59e99492679fb01ee8e6ed655575290c597e5ee69678e",
+      "bytes": 26281,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/17-201105/26.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/17-201505/26.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/17-201505/26.json",
+      "sha256": "46f4474fd736eea98ea0a5bde7345014344bbfcebafd9b0a5a2d0ad5567a0664",
+      "bytes": 29030,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/17-201505/26.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
+    },
+    "nazioenbehatokia/data/autonomikoak/sekzioa/17-201905/26.json": {
+      "clave": "fuentes/nazioenbehatokia/data/autonomikoak/sekzioa/17-201905/26.json",
+      "sha256": "10c29872fc9ca94eb4680da708df6636f46b3812e3ea9e5efb4fa739807ca3fc",
+      "bytes": 25369,
+      "origen_url": "https://nazioenbehatokia.eus/data/autonomikoak/sekzioa/17-201905/26.json",
+      "estado": "sha256 del MANIFEST de la elección, coincide con el sitio (medido 2026-12-08, T-771); pendiente de subir a R2",
+      "licencia": {
+        "estado": "sin acreditar",
+        "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      }
     }
   }
 }

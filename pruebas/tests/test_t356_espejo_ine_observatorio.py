@@ -34,7 +34,7 @@ class Indice(unittest.TestCase):
 
     def test_625_piezas_del_observatorio_con_las_huellas_del_manifiesto(self):
         man = json.loads((ROOT / "motor/orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))["ficheros"]
-        obs = {k: v for k, v in IDX.items() if k.startswith("nazioenbehatokia/")}
+        obs = {k: v for k, v in IDX.items() if k.startswith("nazioenbehatokia/") and "/data/autonomikoak/" not in k}  # T-771: las de autonomikoak van aparte
         self.assertEqual(len(obs), 625)
         self.assertEqual(obs["nazioenbehatokia/data/201111/sekzioa/01.json"]["sha256"], "d4cd5dfba24c516bb1223bc6516ee795c5ffdb295bd9d82349f22dc5b36e9e28")
         for r, m in man.items():
@@ -51,7 +51,7 @@ class Indice(unittest.TestCase):
             e = IDX[k]
             self.assertEqual((e["sha256"], e["bytes"], e["origen_url"]), (sha, n, url))
             self.assertEqual(e["clave"], f"arc-e/fuentes/ine/{k.rsplit('.', 1)[0]}_{sha[:12]}.{ext}")
-        self.assertEqual(sum(1 for k in IDX if k.startswith("nazioenbehatokia/")), 625)
+        self.assertEqual(sum(1 for k in IDX if k.startswith("nazioenbehatokia/") and "/data/autonomikoak/" not in k), 625)  # T-771
 
     def test_negativo_clave_sin_sha12_no_pasa(self):
         e = IDX["seccionado_2012.zip"]
@@ -234,8 +234,8 @@ class Script(unittest.TestCase):
         self.assertIn("[Math]::Min(512, $n)", PS1)
 
     def test_cabecera_y_sin_ids_viejos(self):
-        self.assertIn("VERSION 1.2.0", PS1.splitlines()[1])  # T-443: árbol nuevo de R2
-        self.assertIn("ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1", PS1)
+        self.assertIn("VERSION 1.2.1", PS1.splitlines()[1])  # T-443: árbol nuevo de R2
+        self.assertIn("ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.2.0_20261202.ps1", PS1)
         self.assertNotRegex(PS1, r"motor/territorios/(?!aut|nac)[a-z_]+/")
 
 

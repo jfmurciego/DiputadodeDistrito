@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del catálogo veraz y de las licencias de fuentes (T-530, E-7 y E-8)
-VERSIÓN: 1.4.0 · FECHA: 2026-12-08 · ESTADO: candidato
-CAMBIOS: 1.4.0 (T-747h): 659 fuentes, 636 sin acreditar (cinco fuentes oficiales de autonómicas). 1.3.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t530_catalogo_licencias_v1.3.1_20261208.py
+VERSIÓN: 1.5.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.5.0 (T-771): 874 fuentes, 851 sin acreditar (215 rutas de data/autonomikoak del Observatorio). 1.4.0 (T-747h): 659 fuentes, 636 sin acreditar (cinco fuentes oficiales de autonómicas). 1.3.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_t530_catalogo_licencias_v1.4.0_20261208.py
+ANTERIOR (1.4.0): archivo/legacy/tests/test_t530_catalogo_licencias_v1.3.1_20261208.py
 ANTERIOR (1.3.1): archivo/legacy/tests/test_t530_catalogo_licencias_v1.3.0_20261207.py
 CAMBIOS: 1.3.0 (T-599): 654 fuentes, 631 sin acreditar (padrón 29005 del INE). 1.2.0 (T-664): 653 fuentes, 630 sin acreditar (cartografía del Censo 2011). 1.1.0 (T-605): 652 fuentes, 23 acreditadas (callejero del INE). 1.0.0: fichero nuevo.
 ANTERIOR (1.3.0): archivo/legacy/tests/test_t530_catalogo_licencias_v1.2.0_20261202.py
@@ -60,7 +61,7 @@ class LicenciasFuentes(unittest.TestCase):
 
     def test_651_con_licencia_y_conteo_por_estado(self):
         r = lf.resumen({"fuentes": self.FUENTES})
-        self.assertEqual(r, {"fuentes": 659, "acreditadas": 23, "sin_acreditar": 636, "sin_campo": 0})
+        self.assertEqual(r, {"fuentes": 874, "acreditadas": 23, "sin_acreditar": 851, "sin_campo": 0})
 
     def test_acreditada_cita_fuente_y_sin_acreditar_no_inventa_texto(self):
         for nombre, f in self.FUENTES.items():
