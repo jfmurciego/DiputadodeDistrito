@@ -1,5 +1,5 @@
 {
- "commit_base": "4a18b6624548b5b3f1b1898f3e1ec0460f6e7036",
+ "commit_base": "1b5dc1135430cbd3e6f1ba72ec155df87d6616f5",
  "huellas": {
   "motor/configuracion/m04_engine.json": "3bcf39dc6602aa131d964ada9489e52d9c9a055547260aa611e8577a7cb80384",
   "motor/configuracion/notacion_territorial.csv": "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee",
@@ -1890,6 +1890,10 @@
   "operacion/receta_cierre.py": {
    "origen": "operacion/receta_cierre.py",
    "sha256": "809c855f8821c3d1e1f31b099108fe5f9de6d6885be77782c9b10de77a0b0c84"
+  },
+  "operacion/requirements-exacto.lock": {
+   "origen": "operacion/requirements-exacto.lock",
+   "sha256": "705b05b18260b462c6afd6b9340fe569534bbe75d5a31ba2d5240b4562e8f040"
   },
   "operacion/requirements.lock": {
    "origen": "operacion/requirements.lock",

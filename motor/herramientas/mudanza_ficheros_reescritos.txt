@@ -416,6 +416,7 @@ operacion/Dockerfile
 operacion/ddd-local.sh
 operacion/procedimiento.sh
 operacion/receta_cierre.py
+operacion/requirements-exacto.lock
 operacion/requirements.lock
 pruebas/tests/_catalogo_estado_final.py
 pruebas/tests/_raiz_congelada.py
