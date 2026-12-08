@@ -3331,10 +3331,6 @@
    "origen": "tests/test_t754_guardian_mudanza.py",
    "sha256": "809a96df315c348714c7f17a5c4cf840d03b9f775ed4fafbb5dc3826506b1779"
   },
-  "pruebas/tests/test_t754_huellas_nombre_logico.py": {
-   "origen": "tests/test_t754_huellas_nombre_logico.py",
-   "sha256": "a045487803f8f71b8f51f8e64621097c754df4a37179b6c5b850c6e7beb2639f"
-  },
   "pruebas/tests/test_t78_rol_herramientas.py": {
    "origen": "tests/test_t78_rol_herramientas.py",
    "sha256": "c2344204d114308eef2f10cf59788318ad25a314ede85fd2e3137d6b80ba0aee"

@@ -1774,14 +1774,17 @@
   ],
   "no_mecanicos": [
     ".github/CODEOWNERS",
+    "legacy/INDICE_RETIRADOS.tsv",
     "motor/herramientas/decidir_auto_merge.py",
     "motor/herramientas/repartir_tests.py",
     "motor/herramientas/rutas_logicas.py",
     "motor/herramientas/verificar_descubrimiento_tests.py",
     "pruebas/tests/_t696_fragmentos.py",
+    "pruebas/tests/catalogo_vivo_modulos.json",
     "pruebas/tests/test_ahorro_ci_pruebas.py",
     "pruebas/tests/test_skills_coherencia.py",
-    "pruebas/tests/test_t754_caceres_montado.py"
+    "pruebas/tests/test_t754_caceres_montado.py",
+    "pruebas/tests/test_t754_huellas_nombre_logico.py"
   ],
   "generados": [
     "orchestracion/*.json",

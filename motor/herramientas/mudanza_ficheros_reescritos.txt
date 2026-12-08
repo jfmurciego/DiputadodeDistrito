@@ -768,7 +768,6 @@ pruebas/tests/test_t749_buscar_campana.py
 pruebas/tests/test_t750b_claves_r2.py
 pruebas/tests/test_t751_readme_sin_estado.py
 pruebas/tests/test_t754_guardian_mudanza.py
-pruebas/tests/test_t754_huellas_nombre_logico.py
 pruebas/tests/test_t78_rol_herramientas.py
 pruebas/tests/test_t83a_historico_m07.py
 pruebas/tests/test_tb_ensayo_historico_r2.py
