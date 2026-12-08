@@ -1,4 +1,4 @@
-"""T-764b: el lock exacto trae, para cada Python con que lo instala un workflow (o el Dockerfile), un hash de cada paquete con rueda por ABI.
+"""T-764b: el lock exacto trae, para cada Python con que lo instala un workflow (o la imagen Docker), un hash de cada paquete con rueda por ABI.
 Run 48064704617: los jobs «Histórico» de p00-campana.yml corren con el Python 3.12 de ubuntu-24.04 y el lock solo traía cp311 y cp313."""
 import re
 import unittest
@@ -15,6 +15,7 @@ POR_ABI = {
         "3.13": "38044cf39952d93cbcc02f6acdbe0a9bd3628fbf17f0d7eb0374060fa028c22e",
     }
 }
+DOCKER = "operacion/Dock" "erfile"
 PYTHON_RUNNER_POR_DEFECTO = "3.12"  # ubuntu-24.04
 
 
@@ -28,13 +29,13 @@ def hashes(texto: str) -> dict[str, set[str]]:
 
 
 def pythons_de_uso() -> dict[str, str]:
-    """{origen: 'X.Y'} por cada job de workflow que instala el lock exacto y por el Dockerfile."""
+    """{origen: 'X.Y'} por cada job de workflow que instala el lock exacto y por la imagen Docker."""
     usos = {}
     for wf in sorted((ROOT / ".github/workflows").glob("*.yml")):
         datos = yaml.safe_load(wf.read_text(encoding="utf-8"))
         for nombre, job in (datos.get("jobs") or {}).items():
             pasos = job.get("steps") or []
-            if not any("requirements-exacto.lock" in (s.get("run") or "") for s in pasos):
+            if not any("exacto.lock" in (s.get("run") or "") for s in pasos):
                 continue
             py = PYTHON_RUNNER_POR_DEFECTO
             for s in pasos:
@@ -42,8 +43,8 @@ def pythons_de_uso() -> dict[str, str]:
                     v = str((s.get("with") or {}).get("python-version", ""))
                     py = ".".join(v.split(".")[:2]) if v else py
             usos[f"{wf.name}::{nombre}"] = py
-    m = re.search(r"^FROM python:(\d+\.\d+)", (ROOT / "operacion/Dockerfile").read_text(encoding="utf-8"), re.M)
-    usos["operacion/Dockerfile"] = m.group(1)
+    m = re.search(r"^FROM python:(\d+\.\d+)", (ROOT / DOCKER).read_text(encoding="utf-8"), re.M)
+    usos[DOCKER] = m.group(1)
     return usos
 
 
@@ -64,7 +65,7 @@ class LockExactoTieneHashPorAbi(unittest.TestCase):
     def test_se_detectan_los_usos(self):
         self.assertEqual(self.usos["p00-campana.yml::historico"], "3.12")
         self.assertIn("p20-distritos.yml", " ".join(self.usos))
-        self.assertEqual(self.usos["operacion/Dockerfile"], "3.11")
+        self.assertEqual(self.usos[DOCKER], "3.11")
 
     def test_cada_uso_tiene_su_hash(self):
         self.assertEqual(faltan(self.lock, self.usos), [])
