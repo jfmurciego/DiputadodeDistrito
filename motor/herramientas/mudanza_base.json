@@ -839,6 +839,10 @@
    "origen": "tests/_t696_fragmentos.py",
    "sha256": "e41e559a2e827e7acb40b1bb5197ae9609f68964a1ea715ed795c3cca68e7137"
   },
+  "pruebas/tests/_t697.py": {
+   "origen": "tests/_t697.py",
+   "sha256": "ca4eaa87b0970b6158a32fa9d0d6c96f6658a254a5e635cc20a2911f5025c6d0"
+  },
   "pruebas/tests/_t706b.py": {
    "origen": "tests/_t706b.py",
    "sha256": "ac52a72261ca064c6770710be4a9f6ba512cea096de2f864d75ec431feab23d4"
@@ -1450,6 +1454,10 @@
   "pruebas/tests/test_electoral_reconciliation.py": {
    "origen": "tests/test_electoral_reconciliation.py",
    "sha256": "74ca4538f25e4aab14ffde8127f8ba9032a50f59a4cbe5dc892667626af95e34"
+  },
+  "pruebas/tests/test_ensayo_03_t332.py": {
+   "origen": "tests/test_ensayo_03_t332.py",
+   "sha256": "55deea928e5c5f500ddbb8646b926de3da1b988b9009623610ea0ed3eee9a41c"
   },
   "pruebas/tests/test_ensayo_carga_resultados_2026.py": {
    "origen": "tests/test_ensayo_carga_resultados_2026.py",
@@ -2443,9 +2451,49 @@
    "origen": "tests/test_t365_historico_epoca.py",
    "sha256": "e3a0a463db382c66284b267d3c45238c70321315634482b5f18f2588a2ae9ab6"
   },
+  "pruebas/tests/test_t366_p90_equivalencia.py": {
+   "origen": "tests/test_t366_p90_equivalencia.py",
+   "sha256": "46e568006e650d76b06a45c4c41fe24318c3e77628348596fd4ada49be5d1e5b"
+  },
+  "pruebas/tests/test_t368_p70_equivalencia.py": {
+   "origen": "tests/test_t368_p70_equivalencia.py",
+   "sha256": "e24d14ebd9960e529bec9fca9c5734176a9f631fd1ff34bf29372816257a19b6"
+  },
   "pruebas/tests/test_t368_p70_resolver.py": {
    "origen": "tests/test_t368_p70_resolver.py",
    "sha256": "cbbfe01ab1f66e95d4de0d80e645fe317986ca82e279cf854552c07053d245fe"
+  },
+  "pruebas/tests/test_t369_p80_equivalencia.py": {
+   "origen": "tests/test_t369_p80_equivalencia.py",
+   "sha256": "1c34c82d30c827e6e8bc4ad5c0cf8e5d29cc7c00a8cfce520caf8b2a14457d12"
+  },
+  "pruebas/tests/test_t370_p50_equivalencia.py": {
+   "origen": "tests/test_t370_p50_equivalencia.py",
+   "sha256": "b915179bc79f8f19ac5d8b2dd480797ae76eb2999266c518351ff4fd8f047723"
+  },
+  "pruebas/tests/test_t372_p40_equivalencia.py": {
+   "origen": "tests/test_t372_p40_equivalencia.py",
+   "sha256": "e96c66b740c66679f7d3963eac21430d15eba1cca7a6cc85605bc2c5ba9bdae0"
+  },
+  "pruebas/tests/test_t375_p10_equivalencia.py": {
+   "origen": "tests/test_t375_p10_equivalencia.py",
+   "sha256": "1d1b2dc7e282ec0e186046869dbef0068afc5dd08ff6393853e4403cf1d15493"
+  },
+  "pruebas/tests/test_t376_p30_equivalencia.py": {
+   "origen": "tests/test_t376_p30_equivalencia.py",
+   "sha256": "eb678615a3ffce03db1c7b04fd61c0a9e45bc0ee556b29bab8d19b2391073b9c"
+  },
+  "pruebas/tests/test_t377_p20_equivalencia.py": {
+   "origen": "tests/test_t377_p20_equivalencia.py",
+   "sha256": "19208a1327ef6f4aeffe6019fcf287dd4979119482c674002e6fcd4f01eff3ca"
+  },
+  "pruebas/tests/test_t379_2a_entorno_registro.py": {
+   "origen": "tests/test_t379_2a_entorno_registro.py",
+   "sha256": "b799253e3e4a6ee87e14dfcc9c9398d20a8aded1391d3050b18279716962ad28"
+  },
+  "pruebas/tests/test_t379_2b_campana.py": {
+   "origen": "tests/test_t379_2b_campana.py",
+   "sha256": "7e1c56401755b347b90f5e683a7609a14196c582067b1d31f3dbb2595fe350dd"
   },
   "pruebas/tests/test_t379_3_campana_concurrencia.py": {
    "origen": "tests/test_t379_3_campana_concurrencia.py",
@@ -2458,6 +2506,14 @@
   "pruebas/tests/test_t379_3b_campana_registro.py": {
    "origen": "tests/test_t379_3b_campana_registro.py",
    "sha256": "2a1e5a2e5f7011da9b77847e70f3d109c61488888bbe0e7a074477b3f66b2f70"
+  },
+  "pruebas/tests/test_t379_3b_workflows.py": {
+   "origen": "tests/test_t379_3b_workflows.py",
+   "sha256": "181e4c3e86bdd74ceaf421bd9bdb8b8ada01e69ca6f78e7d729855ce8904b308"
+  },
+  "pruebas/tests/test_t379_3c_manifiesto.py": {
+   "origen": "tests/test_t379_3c_manifiesto.py",
+   "sha256": "617ff39e5937f8d0212f60af8b6f1720b7ba6d37d48c9de307c0e87d95fbbd96"
   },
   "pruebas/tests/test_t379_3c_publicar.py": {
    "origen": "tests/test_t379_3c_publicar.py",
@@ -2515,6 +2571,10 @@
    "origen": "tests/test_t420_duplicidades_r2.py",
    "sha256": "acc659b0ffacf2884da7fc1d5a3fe6b0511a7c1d441e899dc72e5b4629774814"
   },
+  "pruebas/tests/test_t420b_p74_duplicados.py": {
+   "origen": "tests/test_t420b_p74_duplicados.py",
+   "sha256": "b1d31ae6fd451fe659ee7d4ae573b4c98c2f668e44ca25b7707df2f6b8ce435d"
+  },
   "pruebas/tests/test_t421_bloques_autonomicas.py": {
    "origen": "tests/test_t421_bloques_autonomicas.py",
    "sha256": "b5e1058a733c7695258b81579c2a24af3ed6d8595112c935800d5119cf3af005"
@@ -2554,6 +2614,10 @@
   "pruebas/tests/test_t432_inventario_r2.py": {
    "origen": "tests/test_t432_inventario_r2.py",
    "sha256": "c3e3ef895e17defeed56ddb542d142ef5b901598d6145cf846e726edf386e444"
+  },
+  "pruebas/tests/test_t434_p50_retomar.py": {
+   "origen": "tests/test_t434_p50_retomar.py",
+   "sha256": "a4463540d9f95236c2f6657f1a3aa6da13470037eb14c5f96933497d6aefca70"
   },
   "pruebas/tests/test_t437_p74_log.py": {
    "origen": "tests/test_t437_p74_log.py",
@@ -2622,6 +2686,10 @@
   "pruebas/tests/test_t503_exacto_tamano.py": {
    "origen": "tests/test_t503_exacto_tamano.py",
    "sha256": "0f38dd58d36ab326ebd10e74e2a75d6fe986d404c177f21f42247716dd4498ab"
+  },
+  "pruebas/tests/test_t510_p40_r2_publicacion.py": {
+   "origen": "tests/test_t510_p40_r2_publicacion.py",
+   "sha256": "280394d5c517b928e3efde7a56cd875e4f617593319308c36751771422ed3d5e"
   },
   "pruebas/tests/test_t511_presupuesto_ventana.py": {
    "origen": "tests/test_t511_presupuesto_ventana.py",
@@ -2694,6 +2762,10 @@
   "pruebas/tests/test_t554_irreversibles.py": {
    "origen": "tests/test_t554_irreversibles.py",
    "sha256": "f2ec14d811ff95b2cecf4e06e91d7ff3724c121891ed0b72fdeefe730b08cf89"
+  },
+  "pruebas/tests/test_t556_p90_entorno_publicacion.py": {
+   "origen": "tests/test_t556_p90_entorno_publicacion.py",
+   "sha256": "e4c877f3e44a01ce825e914b228b2f8c204428321619aa511ad3122773325628"
   },
   "pruebas/tests/test_t557_licencia_polyform.py": {
    "origen": "tests/test_t557_licencia_polyform.py",
@@ -3110,6 +3182,10 @@
   "pruebas/tests/test_t721_descarga_cuota.py": {
    "origen": "tests/test_t721_descarga_cuota.py",
    "sha256": "cb6871222e70c995dba0e9e9927f30162fe7c703f483c6332b8bd78ebfa7b580"
+  },
+  "pruebas/tests/test_t724c_espejo_en_p90.py": {
+   "origen": "tests/test_t724c_espejo_en_p90.py",
+   "sha256": "b3b5681a20374c9125cfe7cebe64e668eb3ac84224d88cce8f53430b7925329c"
   },
   "pruebas/tests/test_t726_identidad_particion_campana.py": {
    "origen": "tests/test_t726_identidad_particion_campana.py",

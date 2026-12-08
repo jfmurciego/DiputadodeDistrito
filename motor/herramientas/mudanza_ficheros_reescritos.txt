@@ -145,6 +145,7 @@ pruebas/tests/_t637.py
 pruebas/tests/_t670.py
 pruebas/tests/_t695.py
 pruebas/tests/_t696_fragmentos.py
+pruebas/tests/_t697.py
 pruebas/tests/_t706b.py
 pruebas/tests/_t707.py
 pruebas/tests/_t709.py
@@ -298,6 +299,7 @@ pruebas/tests/test_electoral_gap_filler_real_evidence.py
 pruebas/tests/test_electoral_no_redistribution.py
 pruebas/tests/test_electoral_polling_aggregate_records.py
 pruebas/tests/test_electoral_reconciliation.py
+pruebas/tests/test_ensayo_03_t332.py
 pruebas/tests/test_ensayo_carga_resultados_2026.py
 pruebas/tests/test_ensemble_exencion_suelo.py
 pruebas/tests/test_ensemble_integration.py
@@ -546,10 +548,22 @@ pruebas/tests/test_t360_registro_concurrente.py
 pruebas/tests/test_t361_catalogo_procedencia_publico.py
 pruebas/tests/test_t364_poblacion_seccion_historica.py
 pruebas/tests/test_t365_historico_epoca.py
+pruebas/tests/test_t366_p90_equivalencia.py
+pruebas/tests/test_t368_p70_equivalencia.py
 pruebas/tests/test_t368_p70_resolver.py
+pruebas/tests/test_t369_p80_equivalencia.py
+pruebas/tests/test_t370_p50_equivalencia.py
+pruebas/tests/test_t372_p40_equivalencia.py
+pruebas/tests/test_t375_p10_equivalencia.py
+pruebas/tests/test_t376_p30_equivalencia.py
+pruebas/tests/test_t377_p20_equivalencia.py
+pruebas/tests/test_t379_2a_entorno_registro.py
+pruebas/tests/test_t379_2b_campana.py
 pruebas/tests/test_t379_3_campana_concurrencia.py
 pruebas/tests/test_t379_3_p00_yaml.py
 pruebas/tests/test_t379_3b_campana_registro.py
+pruebas/tests/test_t379_3b_workflows.py
+pruebas/tests/test_t379_3c_manifiesto.py
 pruebas/tests/test_t379_3c_publicar.py
 pruebas/tests/test_t379_campana_estado.py
 pruebas/tests/test_t379_p90_ia_cierre.py
@@ -564,6 +578,7 @@ pruebas/tests/test_t409_enganche_p30.py
 pruebas/tests/test_t418_p75.py
 pruebas/tests/test_t419_publicar_doble_vuelta.py
 pruebas/tests/test_t420_duplicidades_r2.py
+pruebas/tests/test_t420b_p74_duplicados.py
 pruebas/tests/test_t421_bloques_autonomicas.py
 pruebas/tests/test_t427_p75_aut.py
 pruebas/tests/test_t427_publicar_aut.py
@@ -574,6 +589,7 @@ pruebas/tests/test_t430_pruebas_web.py
 pruebas/tests/test_t430_sitio_r2.py
 pruebas/tests/test_t430_web_fusion.py
 pruebas/tests/test_t432_inventario_r2.py
+pruebas/tests/test_t434_p50_retomar.py
 pruebas/tests/test_t437_p74_log.py
 pruebas/tests/test_t438_p50_informe_log.py
 pruebas/tests/test_t440_medir_web.py
@@ -591,6 +607,7 @@ pruebas/tests/test_t476_datos_abiertos_votos.py
 pruebas/tests/test_t478_indicadores.py
 pruebas/tests/test_t502_sevilla_exacto.py
 pruebas/tests/test_t503_exacto_tamano.py
+pruebas/tests/test_t510_p40_r2_publicacion.py
 pruebas/tests/test_t511_presupuesto_ventana.py
 pruebas/tests/test_t514_fichas.py
 pruebas/tests/test_t516_guion_lanzar.py
@@ -609,6 +626,7 @@ pruebas/tests/test_t550_exigir_revision.py
 pruebas/tests/test_t552_llaves_r2.py
 pruebas/tests/test_t553_permisos_workflows.py
 pruebas/tests/test_t554_irreversibles.py
+pruebas/tests/test_t556_p90_entorno_publicacion.py
 pruebas/tests/test_t557_licencia_polyform.py
 pruebas/tests/test_t561_exacto_modelo.py
 pruebas/tests/test_t562_pulido.py
@@ -713,6 +731,7 @@ pruebas/tests/test_t714_muestra_poblacion.py
 pruebas/tests/test_t717_aws_con_tope.py
 pruebas/tests/test_t718b_nac47_puente_tudela.py
 pruebas/tests/test_t721_descarga_cuota.py
+pruebas/tests/test_t724c_espejo_en_p90.py
 pruebas/tests/test_t726_identidad_particion_campana.py
 pruebas/tests/test_t728_guardian_tests_vivos.py
 pruebas/tests/test_t733_p40_minimo_m06_r2.py

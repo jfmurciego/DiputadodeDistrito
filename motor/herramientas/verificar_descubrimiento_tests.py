@@ -16,7 +16,7 @@ def main() -> int:
         suite = unittest.defaultTestLoader.discover(
             start_dir=str(tests_dir),
             pattern=path.name,
-            top_level_dir=str(root),
+            top_level_dir=str(root / "pruebas"),  # T-762: el paquete `tests` vive en pruebas/
         )
         count = suite.countTestCases()
         if count == 0:
