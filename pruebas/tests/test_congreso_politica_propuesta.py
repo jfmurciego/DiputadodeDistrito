@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-DOCS = ROOT / "docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013"
+DOCS = ROOT / "archivo/docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013"
 N08 = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012"
 CONTRACT = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
 REQUIRED = {

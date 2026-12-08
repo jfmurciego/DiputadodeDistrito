@@ -366,9 +366,9 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: |
-            docs/ESTUDIOS/T683_ESPEJO_INE
-            docs/ESTUDIOS/T691_ESPEJO_CENSO2011
-            docs/ESTUDIOS/T711_ESPEJO_UNICO
+            archivo/docs/ESTUDIOS/T683_ESPEJO_INE
+            archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011
+            archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO
             pruebas/tests/test_t683e_guiones_so.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0

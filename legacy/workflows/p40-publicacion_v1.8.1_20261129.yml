@@ -570,11 +570,11 @@ jobs:
           cp web/visor/congreso/index.html web/visor/congreso/congreso.js web/visor/congreso/styles.css /tmp/site-candidate/congreso/
           python -m pip install --disable-pip-version-check -r operacion/requirements-congreso-piloto.lock
           python -m herramientas.preparar_visor_congreso_leon \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json \
             --execution-id "$GITHUB_RUN_ID" \
             --output /tmp/site-candidate/congreso/data/24.geojson
           python -m herramientas.preparar_visor_congreso_leon \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json \
             --execution-id "$GITHUB_RUN_ID" \
             --output /tmp/site-candidate/congreso/data/10.geojson \
             --split-output /tmp/site-candidate/congreso/data/10-municipios-divididos.geojson

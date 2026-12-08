@@ -29,7 +29,7 @@ CLAVE = "arc-e/fuentes/ine/29005_82ec11d6a428.csv"
 SHA_T364 = "8d568dbb14ba1e6cd9d5d3f7db6516842806ce3ba4bdf52938482d2adca50635"
 BYTES_T364 = 27348525
 TAG = "fuente-ine-padron-29005"
-DIR = ROOT / "docs" / "ESTUDIOS" / "T599_ESPEJO_PADRON_29005"
+DIR = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T599_ESPEJO_PADRON_29005"
 SH = (DIR / "espejo_mac.sh").read_text(encoding="utf-8")
 FUENTES = json.loads((ROOT / "motor/orchestracion" / "fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
 
