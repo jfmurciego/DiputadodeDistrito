@@ -3,11 +3,13 @@
 """Espejo único desde el ordenador del propietario: baja SOLO lo que falta, de cualquier edición o fuente oficial que declaren los índices (T-711).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.5
+VERSIÓN: 1.0.6
+CAMBIOS: 1.0.6 (T-762 5/5): solo el sha256 de `espejo_ine_ogc.py` en AYUDANTES (1.3.2: `cobertura --escribir` en archivo/docs/ESTUDIOS/T683_ESPEJO_INE/).
 CAMBIOS: 1.0.5 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/espejo_unico_v1.0.4_20261207.py
+ANTERIOR: archivo/legacy/herramientas/espejo_unico_v1.0.5_20261208.py
+ANTERIOR (1.0.5): archivo/legacy/herramientas/espejo_unico_v1.0.4_20261207.py
 NOMBRE DE VERSIÓN: Espejo único de fuentes oficiales (OGC del INE por edición + Censo 2011)
-FECHA: 2026-12-07
+FECHA: 2026-12-08
 ESTADO: candidato
 ANTERIOR (1.0.4): legacy/herramientas/espejo_unico_v1.0.3_20261207.py
 CAMBIOS: 1.0.4 (T-750b): solo el sha256 de `espejo_ine_ogc.py` en AYUDANTES (su ruta al catálogo pasa a `datos/fuentes/`). 1.0.3 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.3.1: el 29005 se toma de su release aunque no tenga MANIFIESTO.json). 1.0.2 (T-747c): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.3.0: `65034.csv.zip` desde el repositorio y cada pieza con su resultado). 1.0.1 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.2.0 añade `29005.csv` al grupo padron; este espejo sigue saltando las tablas csv_bdsc, que van por su propio guion). 1.0.0: fichero nuevo (T-711). Sustituye a los guiones de T-683/T-683c (docs/ESTUDIOS/T683_ESPEJO_INE) y de T-691 (docs/ESTUDIOS/T691_ESPEJO_CENSO2011): en vez de una lista escrita a mano por guion, lee
@@ -59,7 +61,7 @@ REPOSITORIO = "jfmurciego/DiputadodeDistrito"
 UA = "DiputadoDeDistrito/2.1 (+espejo INE)"
 # sha256 de los ayudantes que se descargan fuera del repositorio; un test comprueba que son los de los ficheros (cambiar un ayudante obliga a regenerar el guion)
 AYUDANTES = {
-    "motor/herramientas/espejo_ine_ogc.py": "5071dfb8008005cfa0440ad37394d4d8e23184def33d6751a6b1fb13643d0f95",
+    "motor/herramientas/espejo_ine_ogc.py": "b7874feb943bdd6b11ac3c7d7dde1b88b90120a98cd2952e3cc8bb6c9655c982",
     "motor/herramientas/subir_fuentes_r2.py": "cfd34e6c8a247faff0b25fc3bf93a993a264c2037603aa71bbe95710a5994d69",
 }
 INDICES = ("motor/orchestracion/espejo_ine_ogc_secciones.json", "motor/orchestracion/fuentes_r2.json")
