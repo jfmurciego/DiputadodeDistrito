@@ -16,7 +16,7 @@ class TextoPadron2026VisorV4(unittest.TestCase):
         v4 = (RAIZ / "web/visor/v4/mapa/index.html").read_text(encoding="utf-8")
         self.assertEqual(nacional.count(LITERAL), 1)
         self.assertIn('id="padron-note" class="election-note" hidden>' + LITERAL + "</p>", v4)
-        for rel in ("web/visor/nacional/nacional.js", "visor/v2/v2.js", "web/visor/v3/index.html", "web/visor/v4/mapa/index.html"):
+        for rel in ("web/visor/nacional/nacional.js", "web/visor/v2/v2.js", "web/visor/v3/index.html", "web/visor/v4/mapa/index.html"):
             self.assertNotIn(ANTIGUO, (RAIZ / rel).read_text(encoding="utf-8"), rel)
 
 

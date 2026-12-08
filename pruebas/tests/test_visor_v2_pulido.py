@@ -2,7 +2,7 @@
 """T-119 pulido del visor v2: un solo iframe del visor nacional, pestañas accesibles, sin scroll horizontal a 390 px.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-09 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
-MapLibre sale del vendor local (visor/v2/vendor); PW_CHROMIUM fija el ejecutable; CAPTURAS_DIR guarda capturas.
+MapLibre sale del vendor local (web/visor/v2/vendor); PW_CHROMIUM fija el ejecutable; CAPTURAS_DIR guarda capturas.
 """
 import functools, http.server, os, shutil, tempfile, threading, unittest
 from pathlib import Path
@@ -19,7 +19,7 @@ class Pulido(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tmp = tempfile.mkdtemp()
-        shutil.copytree(RAIZ / "visor" / "v2", Path(cls.tmp) / "v2", ignore=shutil.ignore_patterns("secciones", "rotacion.json", "territorial.json"))
+        shutil.copytree(RAIZ / "web/visor" / "v2", Path(cls.tmp) / "v2", ignore=shutil.ignore_patterns("secciones", "rotacion.json", "territorial.json"))
         shutil.copy(RAIZ / "web" / "textos.md", Path(cls.tmp) / "v2" / "textos.md")
         h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=cls.tmp)
         h.log_message = lambda *a, **k: None

@@ -3,11 +3,15 @@
 """Herramienta de mudanza del repositorio (T-750, D-293, fase 1).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0
+VERSIÓN: 1.5.0
 NOMBRE DE VERSIÓN: Mudanza por mapa origen→destino
 FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_raiz` del mapa (en esos orígenes solo se
+CAMBIOS: 1.5.0 (T-762 2/4: visor/v2 → web/visor/v2): el filtro `productos` de P90 solo añade `visor/v2/` y las reglas de
+  literales solo respetan `"visor", "v2"` mientras `visor/v2` siga en `no_mover_prefijos`; con visor/v2 movido se reescriben
+  como cualquier otra ruta; los reemplazos del mapa valen también para los `.js` de pruebas/tests (las líneas
+  `mudanza:sitio` que suponían visor/v2 en la raíz). `sin_profundidad` vale también para ficheros movidos fuera de `profundidad_raiz`.
+  1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_raiz` del mapa (en esos orígenes solo se
   ajustan las formas que llegan a la RAÍZ desde el propio fichero: `__file__…parents[k]`, `Path(__file__)….parent.parent`,
   `__dirname, "../`, `require("../`; no un `.parents[n]` de otra variable, como `WF.parents[1]`) y `sin_profundidad` (ficheros movidos que no
   cambian un byte: fixtures, la huella N08 de Cáceres); con `pruebas/tests` en el mapa, el PYTHONPATH de workflows, `docker
@@ -36,7 +40,8 @@ CAMBIOS: 1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_
   1.0.0: fichero nuevo.
 MOTIVO: reorganizar la raíz en carpetas temáticas sin dejar rutas viejas y sin tocar lo que entra en las huellas
   M05/N08/motor2 ni las claves de R2 (`.claude/rules/huellas.md`).
-ANTERIOR: legacy/herramientas/mudanza_v1.3.0_20261208.py
+ANTERIOR: legacy/herramientas/mudanza_v1.4.0_20261208.py
+ANTERIOR (1.4.0): legacy/herramientas/mudanza_v1.3.0_20261208.py
 ANTERIOR (1.2.0 T-750b2): legacy/herramientas/mudanza_v1.2.0_t750b2_20261207.py
 ANTERIOR (1.2.0 T-754): legacy/herramientas/mudanza_v1.2.0_t754_20261207.py
 ANTERIOR (1.1.0): legacy/herramientas/mudanza_v1.1.0_20261207.py
@@ -221,14 +226,18 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             ini = m.start("n") - m.start()
             return m.group(0)[:ini] + orig[m.group("n")] + m.group(0)[ini + len(m.group("n")):]
 
-        res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", alt), lit_barra, res)
-        res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", alt), lit_path, res)
+        sin_v2 = "" if "visor/v2" in mapa.get("no_mover_prefijos", []) else None  # 1.5.0: visor/v2 ya se mueve
+        pb, pp = _RE_LITERAL_BARRA.pattern.replace("{alt}", alt), _RE_LITERAL_PATH.pattern.replace("{alt}", alt)
+        if sin_v2 is None:
+            pb, pp = pb.replace(_NO_V2, ""), pp.replace(_NO_V2, "")
+        res = re.sub(pb, lit_barra, res)
+        res = re.sub(pp, lit_path, res)
         for nombre, hs in alt_hijos.items():  # `ROOT / "fuentes" / "catalogo_oficial.yaml"`: solo con un hijo local detrás
             sig = r"""(?=\s*[/,]\s*["'](?:""" + hs + r""")["'/.])"""
             res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_barra, res)
             res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_path, res)
     if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/", "legacy/workflows/")) or (
-            rel.startswith("pruebas/tests/") and rel.endswith(".py")):  # T-762: legacy/workflows (≡ main + reescritura) y los tests que citan el workflow
+            rel.startswith("pruebas/tests/") and rel.endswith((".py", ".js"))):  # T-762: legacy/workflows (≡ main + reescritura) y los tests que citan el workflow
         for r in mapa.get("reemplazos_workflows", []):
             if rel.startswith(("legacy/workflows/", "pruebas/tests/")) and not rel.startswith("pruebas/tests/fixtures/") \
                     and not r.get("tambien_legacy"):
@@ -243,7 +252,8 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
         if k:
             cuenta["publicado (RUTAS_ROBOT)"] += k
         # `visor/v2/` se queda en la raíz y se publica: el filtro de productos públicos debe seguir viéndolo
-        res, k = re.subn(r"(productos='\^\(web/visor/\|)(?!visor/v2/)", r"\1visor/v2/|", res)
+        res, k = re.subn(r"(productos='\^\(web/visor/\|)(?!visor/v2/)", r"\1visor/v2/|", res) \
+            if "visor/v2" in mapa.get("no_mover_prefijos", []) else (res, 0)
         if k:
             cuenta["filtro productos (+visor/v2/)"] += k
     if rel.startswith(".github/workflows/") and rel.endswith((".yml", ".yaml")) and "Dockerfile" in orig and not mapa.get("_refijar"):

@@ -392,7 +392,7 @@ class WorkflowP40(unittest.TestCase):
         construir = next(s for s in self.wf["jobs"]["publicar"]["steps"] if s.get("name") == "Construir sitio candidato completo")
         self.assertIn("cp -R web/visor/v4/. /tmp/site-candidate/v4/", construir["run"])
         self.assertLess(n.index("Construir sitio candidato completo"), n.index(self.paso["name"]))  # la copia va antes: el paso añade v4/mapa/datos/ encima
-        for intacto in ("cp -R visor/v2/. /tmp/site-candidate/v2/", "cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/"):
+        for intacto in ("cp -R web/visor/v2/. /tmp/site-candidate/v2/", "cp web/visor/v3/index.html web/visor/v3/v3.css web/visor/v3/v3.js web/visor/v3/calendario.json /tmp/site-candidate/v3/"):
             self.assertIn(intacto, construir["run"])  # V2 y V3 siguen igual
 
     def test_v4_llega_al_sitio_con_sus_datos(self):

@@ -11,8 +11,8 @@ ANTIGUO = "seccionado de 2023; se actualizarán con el padrón de 2025"
 
 class TextoPadron2026(unittest.TestCase):
     def test_web_v2_ya_trae_la_nota_sin_duplicar(self):
-        html = (RAIZ / "visor/v2/index.html").read_text(encoding="utf-8")
-        js = (RAIZ / "visor/v2/v2.js").read_text(encoding="utf-8")
+        html = (RAIZ / "web/visor/v2/index.html").read_text(encoding="utf-8")
+        js = (RAIZ / "web/visor/v2/v2.js").read_text(encoding="utf-8")
         self.assertEqual(js.count(LITERAL), 1)
         self.assertNotIn("padron2026", html + js)
 

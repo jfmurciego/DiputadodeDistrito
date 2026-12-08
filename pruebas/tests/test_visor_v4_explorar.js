@@ -10,8 +10,8 @@ const fs = require("node:fs"), path = require("node:path"), vm = require("node:v
 const ROOT = path.resolve(__dirname, "../..");
 const source = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/explorar.js"), "utf8");
 const dvSource = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/dv.js"), "utf8");
-const provincias = JSON.parse(fs.readFileSync(path.join(ROOT, "visor/v2/datos/provincias.json"), "utf8"));
-const comunidades = JSON.parse(fs.readFileSync(path.join(ROOT, "visor/v2/datos/comunidades.json"), "utf8"));
+const provincias = JSON.parse(fs.readFileSync(path.join(ROOT, "web/visor/v2/datos/provincias.json"), "utf8"));
+const comunidades = JSON.parse(fs.readFileSync(path.join(ROOT, "web/visor/v2/datos/comunidades.json"), "utf8"));
 const index = JSON.parse(fs.readFileSync(path.join(ROOT, "datos/abiertos/INDEX.json"), "utf8"));
 const NAC = Object.keys(index.territorios).filter(k => /^nac\d{2}$/.test(k)).sort();
 assert.equal(NAC.length, 52, "el índice real trae los 52 territorios del Congreso");

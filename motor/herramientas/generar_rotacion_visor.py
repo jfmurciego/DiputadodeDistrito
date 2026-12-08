@@ -13,7 +13,7 @@ QUÉ HACE: lee datos/resultados/historico/rotacion/<circunscripción NAC>.csv (T
   motor/datos/composicion/<circunscripción NAC>.csv (para el código de provincia, 2 primeras cifras de la sección) y escribe un único JSON
   {schema, elecciones, provincias: {cod: {territorio, sha256, distritos: [{d, g: [ganadores], c: cambios}]}}} con el sha256
   del CSV de origen de cada provincia. Solo copia datos existentes; no calcula votos.
-Uso: python motor/herramientas/generar_rotacion_visor.py --salida visor/v2/datos/rotacion.json [--rotacion DIR] [--composicion DIR]
+Uso: python motor/herramientas/generar_rotacion_visor.py --salida web/visor/v2/datos/rotacion.json [--rotacion DIR] [--composicion DIR]
 """
 from __future__ import annotations
 
