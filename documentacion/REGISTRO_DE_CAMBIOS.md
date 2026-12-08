@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1011
+Versión: 1.0.1012
 Fecha: 2026-12-08
-Alcance: T-765 — convención de títulos de PR en las skills
+Alcance: T-771 — Espejo de R2 primero para la 202307 y aviso en `espejar`
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t765-titulos-skills.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9cb0a91ca77479af4e1bc34abb03bbf9ce529d0d
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t771-espejo-r2-202307.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3e9546467382ec909e55e0880fa74b2211db4f5e
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:9cb0a91ca77479af4e1bc34abb03bbf9ce529d0d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1012 · [2026-12-08 — T-771 — Espejo de R2 primero para la 202307 y aviso en `espejar`](registro/2026-12-08_t771-espejo-r2-202307.md)
 - 1.0.1011 · [2026-12-08 — T-765 — convención de títulos de PR en las skills](registro/2026-12-08_claude-t765-titulos-skills.md)
 - 1.0.1010 · [2026-12-08 — T-770 — El job de documentación de una PR de solo documentación reparte en 3 grupos y cabe en sus 15 minutos](registro/2026-12-08_claude-t770-reparto-documentacion.md)
 - 1.0.1009 · [2026-12-08 — T-769 — El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo](registro/2026-12-08_t769-espejo-r2-primero.md)
