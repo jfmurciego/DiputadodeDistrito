@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1006
+Versión: 1.0.1010
 Fecha: 2026-12-08
-Alcance: T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS
+Alcance: T-770 — El job de documentación de una PR de solo documentación reparte en 3 grupos y cabe en sus 15 minutos
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t762-pr5-espejo-tabla.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:073bc3d9de8b3a5ee048d26f5229e34be8f90f3a
+Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t770-reparto-documentacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:38e04b6d4e58ff6472affb6fa3f7c97a00501915
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: git:073bc3d9de8b3a5ee048d26f5229e34be8f90f3a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1010 · [2026-12-08 — T-770 — El job de documentación de una PR de solo documentación reparte en 3 grupos y cabe en sus 15 minutos](registro/2026-12-08_claude-t770-reparto-documentacion.md)
+- 1.0.1009 · [2026-12-08 — T-769 — El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo](registro/2026-12-08_t769-espejo-r2-primero.md)
+- 1.0.1008 · [2026-12-08 — T-767 — DOI de la versión 1.1.0 en la citación y el README](registro/2026-12-08_t767-doi-1-1-0.md)
+- 1.0.1007 · [2026-12-08 — T-766 — El job de documentación no carga el test del árbol plano](registro/2026-12-08_claude-t766-doc-excluidos.md)
 - 1.0.1006 · [2026-12-08 — T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS](registro/2026-12-08_claude-t762-pr5-espejo-tabla.md)
 - 1.0.1005 · [2026-12-08 — T-765 — Guía de carpetas en lenguaje claro](registro/2026-12-08_claude-t765-guia-carpetas.md)
 - 1.0.1004 · [2026-12-08 — T-762 — Fase 3 de D-293 (4/4): `legacy/` → `archivo/legacy/`](registro/2026-12-08_t762-archivo-legacy.md)

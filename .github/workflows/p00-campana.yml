@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.5.4 · FECHA: 2026-12-08 · ESTADO: candidato
-# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.3_20261207.yml
+# VERSIÓN: 1.5.5 · FECHA: 2026-12-08 · ESTADO: candidato
+# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.4_20261208.yml
+# CAMBIOS 1.5.5: T-769 (run 48128077444: nac01 cayó con HUELLA_DISTINTA al cambiar el Observatorio 201911/sekzioa/01.json): el paso «Paso A del histórico» de los tres jobs históricos recibe las llaves de R2 (como en T-552, sin ellas en pull_request) para que historico_campana.py 1.6.0 tome el fichero del espejo de R2 por su clave y sha256 antes que del sitio vivo. Sin objeto o sin llaves sigue el sitio con el sha256 fijado; con otro sha256, falla cerrado.
+# ANTERIOR (1.5.4): archivo/legacy/workflows/p00-campana_v1.5.3_20261207.yml
 # CAMBIOS 1.5.4: T-764 (run 48045495281: nac28 cayó con FORMACION_SIN_ORTOOLS): los tres jobs «Histórico prueba», «Histórico» e «Histórico (2)» instalan también `operacion/requirements-exacto.lock` (OR-Tools; `--no-deps --require-hashes`, igual que p20-distritos.yml) justo después del lock normal. Sin cambio de pins ni de locks. El resto, idéntico.
 # ANTERIOR (1.5.3): archivo/legacy/workflows/p00-campana_v1.5.2_20261207.yml
 # CAMBIOS 1.5.3: T-599 (criterio del propietario: no se pide otro intento del ensayo de época hasta demostrar que pasa ENTERO): tercera opción de «Qué hacer»: «Ensayo en seco de la época». Solo con ids nacNN_hAAAA_MM y desde main; NO lanza la campaña (`lanzar` sigue en false: ni cadena, ni P10/P20/P30, ni cierre, ni publicación) y ejecuta UNA fila (la primera) del job «Histórico prueba» con sus mismas llaves de R2 (sin jobs ni filas de llaves nuevas, D-287): fuentes, cadena de época y producto; no hay tandas del resto. El resumen de ese job deja versiones del entorno y sha256 de cada fuente bajada (pasos nuevos solo en `historico_prueba`). `resultado` exige el job en verde en las dos opciones que lo ejecutan. Condiciones del Planificador, vigiladas por pruebas/tests/test_t599_ensayo_en_seco.py: no publica; no escribe en R2 (el paso «subir el producto a R2» y el issue no corren en esa opción); no cuenta como intento (sin `lanzar`, ni cierre ni estado de campaña). `resultado` FALLA si se pide el ensayo en seco sin elección histórica (nada habría corrido): el único verde posible es «Ensayo en seco de la época terminado: pasó entero». «Solo comprobar» y «Comprobar y lanzar» quedan idénticas.
@@ -458,6 +460,12 @@ jobs:
       - name: Paso A del histórico (reagregación → M07/M08) con puerta
         if: ${{ env.EPOCA != 'true' }}
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.R2_ACCESS_KEY_ID || '' }}  # T-769: espejo del Observatorio en R2 antes que el sitio
+          AWS_SECRET_ACCESS_KEY: ${{ github.event_name != 'pull_request' && secrets.R2_SECRET_ACCESS_KEY || '' }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ github.event_name != 'pull_request' && (vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID) || '' }}
+          R2_BUCKET: ${{ github.event_name != 'pull_request' && vars.R2_BUCKET || '' }}
         run: |
           set -euo pipefail
           python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
@@ -537,6 +545,12 @@ jobs:
       - name: Paso A del histórico (reagregación → M07/M08) con puerta
         if: ${{ env.EPOCA != 'true' }}
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.R2_ACCESS_KEY_ID || '' }}  # T-769: espejo del Observatorio en R2 antes que el sitio
+          AWS_SECRET_ACCESS_KEY: ${{ github.event_name != 'pull_request' && secrets.R2_SECRET_ACCESS_KEY || '' }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ github.event_name != 'pull_request' && (vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID) || '' }}
+          R2_BUCKET: ${{ github.event_name != 'pull_request' && vars.R2_BUCKET || '' }}
         run: |
           set -euo pipefail
           python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
@@ -616,6 +630,12 @@ jobs:
       - name: Paso A del histórico (reagregación → M07/M08) con puerta
         if: ${{ env.EPOCA != 'true' }}
         shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.R2_ACCESS_KEY_ID || '' }}  # T-769: espejo del Observatorio en R2 antes que el sitio
+          AWS_SECRET_ACCESS_KEY: ${{ github.event_name != 'pull_request' && secrets.R2_SECRET_ACCESS_KEY || '' }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ github.event_name != 'pull_request' && (vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID) || '' }}
+          R2_BUCKET: ${{ github.event_name != 'pull_request' && vars.R2_BUCKET || '' }}
         run: |
           set -euo pipefail
           python motor/herramientas/historico_campana.py ejecutar --territorio "$TERRITORIO" --provincia "$PROVINCIA" \
