@@ -1,0 +1,7 @@
+## 2026-12-08 — T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS
+
+- **Causa.** Tras la PR3 de T-762 (docs/ESTUDIOS → archivo/docs/ESTUDIOS), `motor/herramientas/espejo_ine_ogc.py` seguía con `TABLA = ROOT/"docs"/"ESTUDIOS"/"T683_ESPEJO_INE"/…`: el subcomando manual `cobertura --escribir` fallaba (ruta inexistente). El fichero estaba exento de la reescritura (`no_reescribir`), así que se edita a mano.
+- **Cambio.** Cascada de sha256: `espejo_ine_ogc.py` 1.3.2 (TABLA y citas de cabecera a archivo/docs/ y archivo/legacy/) → `espejo_unico.py` 1.0.6 (solo el sha256 de `espejo_ine_ogc.py` en AYUDANTES) → guiones del propietario `archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO/espejo_mac.sh` y `espejo_windows.ps1` 1.0.6 (solo el sha256 de `espejo_unico.py`). Copias de las versiones de main en archivo/legacy/; para no hacer crecer el árbol se retiran 5 copias sin cita fuera de legacy/ (filas en `INDICE_RETIRADOS.tsv`). `test_t683_espejo_ogc` 1.1.7: `cobertura --escribir` escribe en la ruta nueva (ruta literal; falla antes, pasa después).
+- **Efecto.** Hasta que el propietario baje el guion nuevo, el viejo dará `UNICO_CAMBIADO` (esperado).
+- **Pruebas.** t683 (ogc, windows, guiones SO), t711, t724c, t545, `GovernanceHeaders`, t220, `test_mudanza`; `mudanza.py verificar/huellas/blobs` = 0.
+- **Riesgos.** No toca motor (M04/M05), huellas ni workflows. `no-automerge` (guiones del propietario).

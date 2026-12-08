@@ -1827,13 +1827,12 @@
   "no_mover": [],
   "no_mover_prefijos": [],
   "no_mecanicos": [
+    "archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO/espejo_mac.sh",
+    "archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO/espejo_windows.ps1",
     "archivo/legacy/INDICE_RETIRADOS.tsv",
-    "motor/herramientas/rutas_logicas.py",
-    "pruebas/tests/test_r015_invariantes.py",
-    "pruebas/tests/test_skills_coherencia.py",
-    "pruebas/tests/test_t545_legacy.py",
-    "pruebas/tests/test_t754_caceres_montado.py",
-    "pruebas/tests/test_t754_huellas_nombre_logico.py"
+    "motor/herramientas/espejo_ine_ogc.py",
+    "motor/herramientas/espejo_unico.py",
+    "pruebas/tests/test_t683_espejo_ogc.py"
   ],
   "generados": [
     "orchestracion/*.json",
