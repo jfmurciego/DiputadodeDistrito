@@ -17,6 +17,7 @@ MOTIVO: una PR solo de documentación pasa el nivel 1 (los módulos que leen la 
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -164,6 +165,9 @@ class ControlLectores(Clasificador):
         ayudantes = {p.stem for p in reales if not p.name.startswith("test_") and lee_la_documentacion(p)}
         esperados = {p.stem for p in reales if p.name.startswith("test_")
                      and (lee_la_documentacion(p) or importados(p) & ayudantes)}
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
+        from repartir_tests import EXCLUIDOS_DESCUBRIMIENTO  # T-766: los excluidos los ejecuta su envoltorio, no el job `documentacion`
+        esperados -= {n[:-3] for n in EXCLUIDOS_DESCUBRIMIENTO}
         self.assertIn("test_corte_5_0_0_equivalencias", esperados)  # usa ROOT / "docs" / …: control de que el detector no es vacío
         self.assertIn("test_m05_real_repro_evidence", esperados)
         paso = next(s for s in cargar()["jobs"]["cambios"]["steps"] if s.get("id") == "f")

@@ -18,6 +18,7 @@ def _uno(texto, viejo, nuevo, que):
 
 
 def deshacer(p90):
+    from tests import _t766  # T-766 (P90 1.12.0): snippet de los grupos de documentación, lo último: se deshace antes que nada
     from tests import _t735  # T-735 (P90 1.8.3): RUTAS_ROBOT a aut01..aut19, lo último: se deshace antes que nada
     from tests import _t612b  # T-612b (P90 1.7.1): RUTAS_ROBOT ampliada, posterior; se deshace primero
     from tests import _t623  # T-623 (P90 1.7.2): tests de navegador en el job web, posterior a T-612b
@@ -25,7 +26,7 @@ def deshacer(p90):
     from tests import _t637  # T-637 (P90 1.7.4): RUTAS_ROBOT_CON_PRUEBAS, lo último: se deshace antes que nada
     from tests import _t724c  # T-724c (P90 1.7.6): jobs del espejo en macOS y Windows, lo último
     from tests import _t707  # T-707 (P90 1.7.5): paso de legacy completo en el guardián, lo último
-    p = _t612b.deshacer(_t735.deshacer(_t623.deshacer(_t630.deshacer(_t637.deshacer(_t707.deshacer(_t724c.deshacer(p90)))))))
+    p = _t612b.deshacer(_t735.deshacer(_t623.deshacer(_t630.deshacer(_t637.deshacer(_t707.deshacer(_t724c.deshacer(_t766.deshacer(p90))))))))
     c = p["jobs"]["cambios"]
     for k in ("documentacion", "doc_grupo_1", "doc_grupo_2"):
         assert c["outputs"].pop(k) == "${{ steps.f.outputs.%s }}" % k, f"falta la salida {k}"
