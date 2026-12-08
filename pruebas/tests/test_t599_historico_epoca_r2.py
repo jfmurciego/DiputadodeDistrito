@@ -168,6 +168,22 @@ class DesdeCadena(Base):
         with self.assertRaises(FileNotFoundError):
             h.desde_cadena("2019-11", "nac22", "55", sal, self.tmp / "p", root=self.root)
 
+    def _cli(self, sal):
+        args = ["desde-cadena", "--eleccion", "2019-11", "--territorio", "nac22", "--run", "55", "--salida", str(sal),
+                "--destino", str(self.tmp / "p"), "--segundos", "40", "--raiz", str(self.root)]
+        return h.main(args)
+
+    def test_cli_desde_cadena_con_los_argumentos_del_workflow(self):
+        sal = self._montar()
+        self.assertEqual(self._cli(sal), 0)
+        self.assertEqual(h.comprobar_manifiesto(self.tmp / "p")["clave"], "productos/nac22_h2019_11/55/")
+
+    def test_cli_desde_cadena_control_negativo(self):
+        sal = self._montar()
+        (sal / "PUERTA_nac22_2019_11.json").unlink()
+        with self.assertRaises(FileNotFoundError):
+            self._cli(sal)
+
 
 class Matriz(Base):
     LATERAL = """schema: ddd-preparation-catalog/1.1

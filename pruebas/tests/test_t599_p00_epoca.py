@@ -130,3 +130,25 @@ class Herramienta(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SubcomandosDelWorkflow(unittest.TestCase):
+    def test_todo_subcomando_de_historico_epoca_r2_que_usa_el_workflow_existe(self):
+        import re
+        sys.path.insert(0, str(ROOT / "motor"))
+        from herramientas import historico_epoca_r2 as h
+        usados = set(re.findall(r"historico_epoca_r2\.py\s+([a-z][a-z-]*)", WF.read_text(encoding="utf-8")))
+        self.assertTrue({"desde-cadena", "resumen", "subir", "ids", "filtrar", "eleccion-de-clave"} <= usados)
+        for cmd in usados:
+            with self.subTest(cmd=cmd):
+                with self.assertRaises(SystemExit) as cm:  # sin argumentos: un subcomando válido pide los suyos (rc 2), pero no «invalid choice»
+                    import io, contextlib
+                    err = io.StringIO()
+                    with contextlib.redirect_stderr(err):
+                        h.main([cmd])
+                self.assertNotIn("invalid choice", err.getvalue())
+        import io, contextlib
+        err = io.StringIO()
+        with self.assertRaises(SystemExit), contextlib.redirect_stderr(err):  # control negativo
+            h.main(["no-existe"])
+        self.assertIn("invalid choice", err.getvalue())
