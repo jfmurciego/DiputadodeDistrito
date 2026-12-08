@@ -1818,7 +1818,8 @@
   "no_mecanicos": [
     ".claude/rules/fuentes-oficiales.md",
     "legacy/INDICE_RETIRADOS.tsv",
-    "motor/herramientas/contrato_historico_epoca.py"
+    "motor/herramientas/contrato_historico_epoca.py",
+    "pruebas/tests/test_t399_sin_poblacion.py"
   ],
   "generados": [
     "orchestracion/*.json",
