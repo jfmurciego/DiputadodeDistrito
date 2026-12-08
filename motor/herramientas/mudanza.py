@@ -317,7 +317,7 @@ def _pythonpath_pruebas(res: str, rel: str, cuenta: Counter) -> str:
     se añade tras motor/ en el PYTHONPATH del workflow, en `docker run -e PYTHONPATH=/app/motor…` y en el Dockerfile. Idempotente."""
     if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/")) and rel.endswith((".yml", ".yaml")):
         res, k = re.subn(r"(?m)^(  PYTHONPATH: \$\{\{ github\.workspace \}\}/motor)$", r"\1:${{ github.workspace }}/pruebas", res)
-        res, k2 = re.subn(r"-e PYTHONPATH=/app/motor(?!:/app/pruebas\b)", "-e PYTHONPATH=/app/motor:/app/pruebas", res)
+        res, k2 = re.subn(r"-e PYTHONPATH=/app/motor(?!:/app/pruebas[:\s])", "-e PYTHONPATH=/app/motor:/app/pruebas", res)
         if k + k2:
             cuenta["PYTHONPATH (pruebas)"] += k + k2
     if rel == "operacion/Dockerfile" and "PYTHONPATH=/app/motor:/app/pruebas" not in res:

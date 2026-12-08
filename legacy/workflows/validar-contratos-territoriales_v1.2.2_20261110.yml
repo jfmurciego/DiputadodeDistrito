@@ -23,7 +23,7 @@ on:
       - 'motor/configuracion/catalogo_territorios_espana_2025.yaml'
       - 'motor/territorios/**/config/*.yaml'
       - 'motor/inputs/MANIFEST.sha256'
-      - 'tests/test_territory_contract_admission.py'
+      - 'pruebas/tests/test_territory_contract_admission.py'
       - '.github/workflows/validar-contratos-territoriales.yml'
   pull_request:
     paths:
@@ -34,7 +34,7 @@ on:
       - 'motor/configuracion/catalogo_territorios_espana_2025.yaml'
       - 'motor/territorios/**/config/*.yaml'
       - 'motor/inputs/MANIFEST.sha256'
-      - 'tests/test_territory_contract_admission.py'
+      - 'pruebas/tests/test_territory_contract_admission.py'
       - '.github/workflows/validar-contratos-territoriales.yml'
 
 permissions:

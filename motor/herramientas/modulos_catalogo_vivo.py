@@ -10,9 +10,9 @@ ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: `test_t696_estado_final_catalogo` repetía 63 módulos (los que mencionan «catalogo_preparacion») y tardaba ~516 s;
   muchos solo citan el nombre y no abren el fichero.
-QUÉ HACE: ejecuta cada `tests/test_*.py` en un proceso propio con un `sitecustomize` (también heredado por los procesos
+QUÉ HACE: ejecuta cada `pruebas/tests/test_*.py` en un proceso propio con un `sitecustomize` (también heredado por los procesos
   hijo) que instala un gancho de auditoría (`sys.addaudithook`, evento `open`) y anota si se abre
-  `motor/configuracion/catalogo_preparacion.yaml` de la raíz viva. Escribe `tests/catalogo_vivo_modulos.json` con tres listas:
+  `motor/configuracion/catalogo_preparacion.yaml` de la raíz viva. Escribe `pruebas/tests/catalogo_vivo_modulos.json` con tres listas:
   `leen` (abren el catálogo vivo), `mencionan_sin_leer` (su texto lo cita pero no lo abren) y `no_leen` (el resto),
   más `sha256` de cada módulo en el momento del trazado: si un módulo cambia, `test_t696` falla hasta volver a trazarlo.
 NO HACE: juzgar si el test pasa (solo mira las aperturas) ni lanzar nada fuera de la copia local.
@@ -33,7 +33,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-SALIDA = ROOT / "tests" / "catalogo_vivo_modulos.json"
+SALIDA = ROOT / "pruebas/tests" / "catalogo_vivo_modulos.json"
 CATALOGO = "motor/configuracion/catalogo_preparacion.yaml"
 CLAVE = "catalogo_preparacion"
 ENV_REG = "DDD_TRAZA_CATALOGO"
@@ -62,15 +62,15 @@ if _reg and _obj:
 
 
 def modulos_de_test() -> list[str]:
-    return sorted(p.stem for p in (ROOT / "tests").glob("test_*.py"))
+    return sorted(p.stem for p in (ROOT / "pruebas/tests").glob("test_*.py"))
 
 
 def sha256_de(modulo: str) -> str:
-    return hashlib.sha256((ROOT / "tests" / f"{modulo}.py").read_bytes()).hexdigest()
+    return hashlib.sha256((ROOT / "pruebas/tests" / f"{modulo}.py").read_bytes()).hexdigest()
 
 
 def menciona(modulo: str) -> bool:
-    return CLAVE in (ROOT / "tests" / f"{modulo}.py").read_text(encoding="utf-8", errors="ignore")
+    return CLAVE in (ROOT / "pruebas/tests" / f"{modulo}.py").read_text(encoding="utf-8", errors="ignore")
 
 
 def lee_catalogo_vivo(modulo: str, ayuda: Path) -> bool:

@@ -624,7 +624,7 @@ agent-system/
     controller/
     adapters/
     workflows/
-  tests/
+  pruebas/tests/
     contracts/
     functional/
     recovery/

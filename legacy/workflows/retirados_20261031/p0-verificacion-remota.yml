@@ -13,9 +13,9 @@ on:
       - '.github/workflows/**'
       - 'operacion/procedimiento.sh'
       - 'motor/herramientas/validar_portfolio_gerrychain50.py'
-      - 'tests/test_operational_concurrency_gerrychain50.py'
-      - 'tests/test_m05_gerrychain_strategy.py'
-      - 'tests/test_m05_gerrychain_engine.py'
+      - 'pruebas/tests/test_operational_concurrency_gerrychain50.py'
+      - 'pruebas/tests/test_m05_gerrychain_strategy.py'
+      - 'pruebas/tests/test_m05_gerrychain_engine.py'
 
 permissions:
   contents: read

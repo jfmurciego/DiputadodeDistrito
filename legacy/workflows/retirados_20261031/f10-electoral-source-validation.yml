@@ -17,8 +17,8 @@ on:
       - 'motor/territorios/castilla_y_leon/config/elecciones/castilla_y_leon_cortes_2026.json'
       - 'motor/territorios/castilla_y_leon/inputs/cyl_2026_secciones_partidos.csv'
       - 'archivo/docs/AUDITORIAS/F10_ELECTORAL_TRES_TERRITORIOS_20261020/**'
-      - 'tests/test_f10_electoral_three_territories.py'
-      - 'tests/test_cyl_electoral_2026.py'
+      - 'pruebas/tests/test_f10_electoral_three_territories.py'
+      - 'pruebas/tests/test_cyl_electoral_2026.py'
 
 permissions:
   contents: read

@@ -61,6 +61,6 @@
     "operacion/infraestructura/ordenes-manuales/parametros.json": "288653cb7b2ffa211fd27fdff4439516585070dbbda566c546e42aa054bd294d",
     "operacion/infraestructura/ordenes-manuales/review.schema.json": "f5f565b7802f01dff60f69b18b0b306e97b77728cbc0131cf0f435c6f2c66e38",
     "operacion/infraestructura/ordenes-manuales/validar_piloto.py": "4442773e9774eaa4554ff2fb2a41f7dbe2085868345b274cdae4f841015cf95c",
-    "tests/test_ddd_auto.py": "7494b9aabf5a7d560517cd6e9bc8e9ebc5dcdb1436d725053629c9c0d801b2f8"
+    "pruebas/tests/test_ddd_auto.py": "7494b9aabf5a7d560517cd6e9bc8e9ebc5dcdb1436d725053629c9c0d801b2f8"
   }
 }

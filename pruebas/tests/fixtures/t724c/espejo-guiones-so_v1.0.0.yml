@@ -1,0 +1,69 @@
+# PROYECTO: Diputado de Distrito
+# FICHERO: espejo-guiones-so.yml
+# VERSIÓN: 1.0.0
+# ANTERIOR: ninguna (fichero nuevo)
+# NOMBRE DE VERSIÓN: _Pruebas · guiones del espejo (macOS y Windows)
+# FECHA: 2026-12-03
+# ESTADO: candidato
+# CAMBIOS: 1.0.0 (T-683e): fichero nuevo. Ejecuta con las herramientas REALES del sistema del propietario (BSD en macOS, PowerShell 5.1 en Windows) las funciones de comparación y validación de los guiones del
+#   espejo (pruebas/tests/test_t683e_guiones_so.py: JSON de una sola línea de ~12 MB, timeStamp distinto, mismos bytes) y, en macOS, el guion único con `gh` falso (pruebas/tests/test_t711_espejo_unico.py).
+# MOTIVO: el guion del Mac de T-683 falló en el Mac del propietario con «head: illegal byte count -- 0» y daba NO_DETERMINISTA con dos descargas que solo difieren en el timeStamp: la nube (Linux, GNU) no lo veía.
+#   Regla del Planificador: ningún guion llega al propietario sin haberse probado en su sistema operativo.
+# QUÉ HACE: solo en pull_request y solo cuando cambian los guiones del espejo, el espejo único o estas pruebas. Sin secretos, sin red hacia las fuentes, sin subir nada (contents: read); no es un check obligatorio.
+name: _Pruebas · guiones del espejo (macOS y Windows)
+
+on:
+  pull_request:
+    paths:
+      - "docs/ESTUDIOS/**/espejo_mac.sh"
+      - "docs/ESTUDIOS/**/espejo_windows.ps1"
+      - "motor/herramientas/espejo_unico.py"
+      - "pruebas/tests/test_t683e_guiones_so.py"
+      - "pruebas/tests/test_t711_espejo_unico.py"
+      - ".github/workflows/espejo-guiones-so.yml"
+
+permissions:
+  contents: read
+
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+
+jobs:
+  macos:
+    name: Guiones en macOS (BSD)
+    permissions: {contents: read}
+    runs-on: macos-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Sistema y herramientas
+        run: |
+          sw_vers
+          command -v perl shasum zsh
+          python3 --version
+          head -c 0 /dev/null || echo "head -c 0 falla en este sistema (el caso que rompió el guion)"
+      - name: Funciones de los guiones con ficheros de 12 MB en una línea
+        run: python3 -m unittest tests.test_t683e_guiones_so -v
+      - name: Guion único con gh falso
+        run: python3 -m unittest tests.test_t711_espejo_unico -v
+
+  windows:
+    name: Guiones en Windows (PowerShell)
+    permissions: {contents: read}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      # el repositorio tiene rutas más largas que MAX_PATH de Windows (fixtures congeladas): solo se extrae lo que se prueba
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: |
+            docs/ESTUDIOS/T683_ESPEJO_INE
+            docs/ESTUDIOS/T691_ESPEJO_CENSO2011
+            docs/ESTUDIOS/T711_ESPEJO_UNICO
+            pruebas/tests/test_t683e_guiones_so.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: "3.12"
+      - name: Funciones del guion de Windows con ficheros de 12 MB en una línea
+        run: python -m unittest tests.test_t683e_guiones_so -v

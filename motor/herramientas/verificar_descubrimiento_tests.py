@@ -8,7 +8,7 @@ from pathlib import Path
 
 def main() -> int:
     root = Path(__file__).resolve().parents[2]
-    tests_dir = root / "tests"
+    tests_dir = root / "pruebas/tests"
     failures = []
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from repartir_tests import EXCLUIDOS_DESCUBRIMIENTO  # T-754: los ejecuta su envoltorio

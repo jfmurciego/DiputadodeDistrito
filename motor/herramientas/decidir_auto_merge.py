@@ -2,11 +2,13 @@
 """Decide si una PR se fusiona automáticamente (T-54b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.2
+VERSIÓN: 1.2.3
 NOMBRE DE VERSIÓN: Fusión solo con `pruebas` en success sobre el HEAD exacto y sin rutas protegidas
-FECHA: 2026-12-06
+FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.2.2 (T-550, revisor de #1392): `tests/test_t550_enganche_revisor.py` (el test del enganche del revisor en P90) pasa a RUTAS_PROTEGIDAS.
+CAMBIOS: 1.2.3 (T-762, D-293 fase 3): los tests protegidos pasan a `pruebas/tests/`; RUTAS_PROTEGIDAS lleva la ruta nueva y
+  conserva la vieja (`tests/…`), mismo criterio.
+CAMBIOS 1.2.2 (T-550, revisor de #1392): `pruebas/tests/test_t550_enganche_revisor.py` (el test del enganche del revisor en P90) pasa a RUTAS_PROTEGIDAS.
 CAMBIOS 1.2.1 (T-550): `motor/herramientas/exigir_revision.py` y su test pasan a RUTAS_PROTEGIDAS (aprobado por el propietario el 05-12).
 CAMBIOS 1.2.0 (T-677, T-550): con --ficheros (GET pulls/<n>/files), NO si la PR toca una ruta protegida (RUTAS_PROTEGIDAS:
   workflows, ganchos y ajustes de agentes, esta herramienta y sus tests, controles obligatorios) o si la lista no
@@ -22,7 +24,8 @@ QUÉ HACE: con el JSON de la PR (GET pulls/<n>) y el de los check-runs `pruebas`
   ?check_name=pruebas), devuelve FUSIONAR solo si la PR está abierta, no es borrador, va a main, sale del propio
   repositorio, no lleva `no-automerge`, su HEAD es el SHA evaluado y el último check-run `pruebas` de ese SHA está
   completed/success. Pendiente → ESPERAR; failure o cualquier otra cosa → NO. Nunca mira mergeable_state.
-ANTERIOR: legacy/herramientas/decidir_auto_merge_v1.2.1_20261206.py
+ANTERIOR: legacy/herramientas/decidir_auto_merge_v1.2.2_20261208.py
+ANTERIOR (1.2.2): legacy/herramientas/decidir_auto_merge_v1.2.1_20261206.py
 ANTERIOR (1.2.1): legacy/herramientas/decidir_auto_merge_v1.2.0_20261203.py
 
 Uso: python motor/herramientas/decidir_auto_merge.py --pr pr.json --checks checks.json --sha SHA --repo owner/repo [--ficheros f.json]
@@ -40,8 +43,11 @@ ETIQUETA = "no-automerge"
 # Prefijos (o rutas exactas) que nunca se fusionan solos: los cambia el propietario.
 RUTAS_PROTEGIDAS = (".github/", ".claude/hooks/", ".claude/settings", ".claude/agents/", "CODEOWNERS",
                     "motor/herramientas/decidir_auto_merge.py", "motor/herramientas/exigir_revision.py",
-                    "motor/configuracion/controles_obligatorios.yaml", "tests/test_controles_obligatorios.py", "tests/test_auto_merge.py",
-                    "tests/test_t596_paut.py", "tests/test_t550_exigir_revision.py", "tests/test_t550_enganche_revisor.py")
+                    "motor/configuracion/controles_obligatorios.yaml", "pruebas/tests/test_controles_obligatorios.py", "pruebas/tests/test_auto_merge.py",
+                    "pruebas/tests/test_t596_paut.py", "pruebas/tests/test_t550_exigir_revision.py", "pruebas/tests/test_t550_enganche_revisor.py",
+                    # T-762: rutas viejas conservadas  mudanza:vieja
+                    "tests/test_controles_obligatorios.py", "tests/test_auto_merge.py", "tests/test_t596_paut.py",  # mudanza:vieja
+                    "tests/test_t550_exigir_revision.py", "tests/test_t550_enganche_revisor.py")  # mudanza:vieja
 
 
 def protegidas(ficheros: list) -> list:

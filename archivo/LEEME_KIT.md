@@ -7,7 +7,7 @@ Todos los ficheros están probados contra el repositorio en `a2a15b3`.
 | Fichero | Destino en el repo | Qué hace |
 |---|---|---|
 | `motor/configuracion/controles_obligatorios.yaml` | igual | Registro cerrado de controles del motor M05 |
-| `tests/test_controles_obligatorios.py` | igual | Falla si el motor pierde un control registrado |
+| `pruebas/tests/test_controles_obligatorios.py` | igual | Falla si el motor pierde un control registrado |
 | `motor/herramientas/fijar_acciones_por_sha.sh` | igual | Fija las 156 referencias de acciones a SHA inmutable |
 | `.github/CODEOWNERS` | igual | Exige revisión en núcleo, módulos y configuración |
 | `.github/dependabot.yml` | igual | Mantiene al día SHA y dependencias |

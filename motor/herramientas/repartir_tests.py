@@ -7,12 +7,12 @@ NOMBRE DE VERSIÓN: Suite en paralelo
 FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS: 1.1.0 (T-754, D-295, opción A del Planificador): `EXCLUIDOS_DESCUBRIMIENTO` (fichero → motivo) no entra en el
-  descubrimiento directo: `tests/test_preflight_caceres_n08.py` (huella N08, idéntico a main) lee la disposición plana y lo
-  ejecuta `tests/test_t754_caceres_montado.py` en un árbol plano montado. El descubrimiento va fichero a fichero (mismo
+  descubrimiento directo: `pruebas/tests/test_preflight_caceres_n08.py` (huella N08, idéntico a main) lee la disposición plana y lo
+  ejecuta `pruebas/tests/test_t754_caceres_montado.py` en un árbol plano montado. El descubrimiento va fichero a fichero (mismo
   cargador, mismo orden); sys.path lleva la raíz del repositorio (como en main) y motor/; el resto, idéntico. 1.0.0: versión inicial.
 MOTIVO: el job `pruebas` tardaba ~13-15 min porque la suite (2.168 tests, ~660 s) corría en un solo proceso.
 QUÉ HACE: descubre exactamente lo mismo que `python -m unittest discover -s tests -p 'test_*.py'` (mismo cargador,
-  mismo directorio), toma cada fichero descubierto como unidad, lo pesa con `tests/tiempos_ci.json` (los que no
+  mismo directorio), toma cada fichero descubierto como unidad, lo pesa con `pruebas/tests/tiempos_ci.json` (los que no
   están pesan la mediana) y reparte las unidades entre N grupos con el algoritmo LPT (la más pesada al grupo menos
   cargado; empates por nombre e índice). El reparto es determinista: todos los grupos calculan la misma partición
   y cada unidad cae en uno solo. Ejecuta el grupo pedido con salida -v y sale 1 si falla algún test o import.
@@ -33,14 +33,14 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TIEMPOS = ROOT / "tests" / "tiempos_ci.json"
+TIEMPOS = ROOT / "pruebas/tests" / "tiempos_ci.json"
 # T-754: ficheros que la suite no descubre directamente; cada uno lo ejecuta su envoltorio (que falla si no puede).
 EXCLUIDOS_DESCUBRIMIENTO = {
-    "test_preflight_caceres_n08.py": "huella N08 (idéntico a main); lo ejecuta tests/test_t754_caceres_montado.py en un árbol plano",
+    "test_preflight_caceres_n08.py": "huella N08 (idéntico a main); lo ejecuta pruebas/tests/test_t754_caceres_montado.py en un árbol plano",
 }
 
 
-def ficheros_descubiertos(tests: Path = ROOT / "tests") -> list[str]:
+def ficheros_descubiertos(tests: Path = ROOT / "pruebas/tests") -> list[str]:
     """Ficheros `test_*.py` que entran en la suite (orden del cargador), sin EXCLUIDOS_DESCUBRIMIENTO."""
     return sorted(p.name for p in tests.glob("test_*.py") if p.name not in EXCLUIDOS_DESCUBRIMIENTO)
 

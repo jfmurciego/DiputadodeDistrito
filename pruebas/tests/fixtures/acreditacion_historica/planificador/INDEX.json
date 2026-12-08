@@ -1,0 +1,24 @@
+{
+  "aragon_42497101869": {
+    "source_commit": "730f9ee86dc19978b91be546deef26e35b474ce9",
+    "m06_run_id": 42497101869,
+    "files": {
+      "catalog_row.yaml": "6912a0d1416f90a927307cf29ac48521deca11279090ceb1aa2c529094977558",
+      "raiz/configuracion/registro_electoral.yaml": "efb4139fdeb943766d470eaca723b3c8135a32ecf803d6d8c4344e98d84194d7",
+      "raiz/territorios/aragon/config/aragon_2025.yaml": "7f5784614ec084aa819523dc9618bc79515fe8d2c26d9c3d01232e22319c9bee",
+      "raiz/territorios/aragon/evidencia/catalogo/territorial_product_2025.json": "d00bd96494e3946a91ef93c5711732a6dca4211e4e2086088bd08533e43183ad",
+      "raiz/territorios/aragon/evidencia/ejecuciones_completas/42497101869.json": "1a9150017ccbd3e08fa107a4f95903affd5ac43efe93ceb96c2c73ea9c286bee"
+    }
+  },
+  "castilla_y_leon_42497104110": {
+    "source_commit": "038f783212382b5ed5199f2b5faff57e680382d1",
+    "m06_run_id": 42497104110,
+    "files": {
+      "catalog_row.yaml": "4e3ec8d6a5fd878b6f7097ca39b5366ac180981dd6f33b54059521e75101b458",
+      "raiz/configuracion/registro_electoral.yaml": "efb4139fdeb943766d470eaca723b3c8135a32ecf803d6d8c4344e98d84194d7",
+      "raiz/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml": "e100537ab5e9d8d33eac3ad4bd3252a071eb4f883ba0c63948f11f504adf3673",
+      "raiz/territorios/castilla_y_leon/evidencia/catalogo/territorial_product_2025.json": "ea0817ade0c0142934e8f37dc2a4b1af58e7b95237c23cec595f496a04c0ae6c",
+      "raiz/territorios/castilla_y_leon/evidencia/ejecuciones_completas/42497104110.json": "84f7ecbd3c8db331c542ceaf4da09b3c5a98c475ca5d944a67b385655216c05a"
+    }
+  }
+}

@@ -143,7 +143,7 @@ es un sha256 válido, `ErrorContrato` y no se ejecuta nada (nunca semilla fija; 
 → error explícito. **Código oficial (definición 1.0.1, T-265):** `<código>` es el de la tabla maestra (AUTnn =
 CODAUTO, NACnn = CPRO del INE; p. ej. `NAC01` Álava, `AUT17` La Rioja), resuelto por el resolutor único desde el id de
 la carpeta, viejo (`congreso_alava`) o nuevo (`nac01`): renombrar la carpeta (T-220) no cambia la semilla (test
-`tests/test_motor2_semilla.py`, `CodigoOficial`). Un territorio fuera de la tabla (incluidos `congreso350_*` y el
+`pruebas/tests/test_motor2_semilla.py`, `CodigoOficial`). Un territorio fuera de la tabla (incluidos `congreso350_*` y el
 sufijo reservado `-350`) da `ErrorContrato`: nunca se cae al nombre. `semilla_publica` (en `COMPETICION.json` y
 `P30.json`) registra código, derivación y ruta y sha256 de la tabla maestra; esquema, código y sha256 de la tabla entran
 en la huella del resultado, y la tabla y su resolutor, en la huella `motor2`. En la definición 1.0.0 el territorio era
@@ -198,9 +198,9 @@ ganador nunca es peor que la suya (aserción `competicion.py:356`). Sin ningún 
   OBJETIVO (decisión, punto abierto 5): sin vigente comparable la comprobación 2 no se aplica y no bloquea;
 - cadenas evaluables, sin `FALLO_GENERADOR`, y nº de candidatos = 1 + N (+1 exhaustivo) (+1 exacto) (+1 si el vigente
   compite) (T-222, T-297);
-- N=10 es la definición (D-67); el N=5 de `tests/test_motor2_aceptacion.py:37` es solo un atajo de CI, no una regla;
+- N=10 es la definición (D-67); el N=5 de `pruebas/tests/test_motor2_aceptacion.py:37` es solo un atajo de CI, no una regla;
 - huella real igual en dos ejecuciones en `congreso_soria`, `congreso_alava` y `melilla` (`HUELLA_REAL`, l. 726);
-- en CI (`tests/test_motor2_aceptacion.py`): huellas fijas (a), ganador certificado por
+- en CI (`pruebas/tests/test_motor2_aceptacion.py`): huellas fijas (a), ganador certificado por
   `motor/herramientas/certificador_exacto` (b), `COMPETIDOR.csv` sin empeoras (c) y casos adversos rechazados (d).
 
 ## 7. Límites conocidos: qué NO garantiza Deslinde 1.0
@@ -261,8 +261,8 @@ las cadenas cambian (T-257 lo vio en nac26); la CLI sale con 6.
 **Equivalencia (T-257).** Batería real con 10 cadenas y D8, `main` b5bd69e frente a la rama: nac22, nac26, aut17 y
 nac35 (contrato 2025 con la exención de techo 35-G01 del de 2026) dan la misma `huella_resultado` (ganador, semillas,
 planes y sha256 de las composiciones de todos los candidatos). El paquete aislado (sin `ddd_core` ni `ddd_motor2`
-cargados) da en nac26 los mismos 12 candidatos. En CI: `tests/test_t257_paquete_deslinde.py` y `HUELLAS_FIJAS` de
-`tests/test_motor2_aceptacion.py`.
+cargados) da en nac26 los mismos 12 candidatos. En CI: `pruebas/tests/test_t257_paquete_deslinde.py` y `HUELLAS_FIJAS` de
+`pruebas/tests/test_motor2_aceptacion.py`.
 
 **Mapas (D-88, D-94).** `motor/paquetes/deslinde/MAPAS.json` lista los mapas regenerados con Deslinde 1.0.0 (composición
 y GeoJSON con sha256, `huella_resultado`, semilla pública); vacío hasta que se regeneren. Zenodo publica solo los mapas (D-94);
@@ -278,7 +278,7 @@ hace el código en `ee8e776`; OBJETIVO = la decisión, todavía no implementada.
    dependen de ellas.
 2. **Territorio en la semilla.** CERRADO en la definición 1.0.1 (T-265, D-90): el código oficial de la tabla maestra
    vía resolutor (§4). Cambió todas las semillas y huellas una sola vez; la salida desde esa fusión es la referencia.
-3. **N.** HOY: `produccion.py:64` y `competir.py` usan 10; `tests/test_motor2_aceptacion.py:37` usa 5 y
+3. **N.** HOY: `produccion.py:64` y `competir.py` usan 10; `pruebas/tests/test_motor2_aceptacion.py:37` usa 5 y
    `competir_publico` tiene 5 por defecto (`competicion.py:367`). OBJETIVO: la definición es N=10 (D-67); el 5 es solo
    un atajo de CI.
 4. **Un único vigente.** HOY: el candidato vigente de la competición lee `motor/datos/composicion/<t>.csv`

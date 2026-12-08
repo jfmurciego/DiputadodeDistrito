@@ -565,7 +565,7 @@ def attempt(app, row, policy, folder, journal):
             raise ValueError('Ejecutor cambió HEAD; revisión de alcance requerida')
         if after_metadata['index'] != before_metadata['index']:
             raise ValueError('Ejecutor cambió el índice Git; conservar y revisar alcance')
-        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'tests/', 'herramientas/'])
+        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'pruebas/tests/', 'herramientas/'])
         if any(not any(n.startswith(p) for p in prefixes) for n in changes):
             raise ValueError('Cambios fuera del alcance local')
         tests = []

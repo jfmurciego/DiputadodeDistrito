@@ -4,7 +4,7 @@
 # CAMBIOS 1.6.0: T-554 (D-287, excepción a D-127): publicar de verdad (destino `Zenodo`: Release pública, atestación de Sigstore y depósito con DOI) exige antes la
 #   confirmación de un revisor humano: job nuevo `confirmar` (entorno `irreversible`, sin secretos ni permisos) que `publicar` y `zenodo` necesitan con
 #   `needs.confirmar.result == 'success'`. El destino `prueba` no pasa por la puerta. Los dos jobs conservan su entorno, sus llaves y su código.
-#   Lo vigila tests/test_t554_irreversibles.py.
+#   Lo vigila pruebas/tests/test_t554_irreversibles.py.
 # ANTERIOR (1.5.0): legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
 # CAMBIOS 1.5.0 (revisión del Coordinador): `registrar_doi` solo corre con destino `prueba` (lo real exige la frase del propietario) y empuja a main con la app de registro (patrón de P70, exenta en el ruleset `proteger-main`); entorno `registro`.
 # CAMBIOS 1.5.0: T-678 (diseño T-532, D-243, D-271): tras un depósito publicado, el job `zenodo` guarda en R2 el informe y el SHA256SUMS y el job nuevo
@@ -70,7 +70,7 @@ concurrency:
   queue: max
 
 env:
-  PYTHONPATH: ${{ github.workspace }}/motor
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
 
 jobs:
   resolver:

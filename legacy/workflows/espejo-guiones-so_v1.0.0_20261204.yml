@@ -6,7 +6,7 @@
 # FECHA: 2026-12-03
 # ESTADO: candidato
 # CAMBIOS: 1.0.0 (T-683e): fichero nuevo. Ejecuta con las herramientas REALES del sistema del propietario (BSD en macOS, PowerShell 5.1 en Windows) las funciones de comparación y validación de los guiones del
-#   espejo (tests/test_t683e_guiones_so.py: JSON de una sola línea de ~12 MB, timeStamp distinto, mismos bytes) y, en macOS, el guion único con `gh` falso (tests/test_t711_espejo_unico.py).
+#   espejo (pruebas/tests/test_t683e_guiones_so.py: JSON de una sola línea de ~12 MB, timeStamp distinto, mismos bytes) y, en macOS, el guion único con `gh` falso (pruebas/tests/test_t711_espejo_unico.py).
 # MOTIVO: el guion del Mac de T-683 falló en el Mac del propietario con «head: illegal byte count -- 0» y daba NO_DETERMINISTA con dos descargas que solo difieren en el timeStamp: la nube (Linux, GNU) no lo veía.
 #   Regla del Planificador: ningún guion llega al propietario sin haberse probado en su sistema operativo.
 # QUÉ HACE: solo en pull_request y solo cuando cambian los guiones del espejo, el espejo único o estas pruebas. Sin secretos, sin red hacia las fuentes, sin subir nada (contents: read); no es un check obligatorio.
@@ -18,8 +18,8 @@ on:
       - "docs/ESTUDIOS/**/espejo_mac.sh"
       - "docs/ESTUDIOS/**/espejo_windows.ps1"
       - "motor/herramientas/espejo_unico.py"
-      - "tests/test_t683e_guiones_so.py"
-      - "tests/test_t711_espejo_unico.py"
+      - "pruebas/tests/test_t683e_guiones_so.py"
+      - "pruebas/tests/test_t711_espejo_unico.py"
       - ".github/workflows/espejo-guiones-so.yml"
 
 permissions:
@@ -57,7 +57,7 @@ jobs:
             docs/ESTUDIOS/T683_ESPEJO_INE
             docs/ESTUDIOS/T691_ESPEJO_CENSO2011
             docs/ESTUDIOS/T711_ESPEJO_UNICO
-            tests/test_t683e_guiones_so.py
+            pruebas/tests/test_t683e_guiones_so.py
           sparse-checkout-cone-mode: false
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
         with:

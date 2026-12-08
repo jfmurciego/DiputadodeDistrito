@@ -2185,6 +2185,14 @@
     {
       "buscar": "Path(\"tests\").glob(",
       "por": "Path(\"pruebas/tests\").glob("
+    },
+    {
+      "buscar": "PYTHONPATH=/app/motor:/app/tests ",
+      "por": "PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests "
+    },
+    {
+      "buscar": "PYTHONPATH=/app/motor:/app/tests ",
+      "por": "PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests "
     }
   ],
   "profundidad_raiz": [
