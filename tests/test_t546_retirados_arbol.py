@@ -67,6 +67,15 @@ class IndiceDeRetirados(unittest.TestCase):
                 subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", c], cwd=ROOT, capture_output=True)
                 r = subprocess.run(["git", "cat-file", "-e", c + "^{commit}"], cwd=ROOT, capture_output=True)
             self.assertEqual(r.returncode, 0, f"el commit {c} desde el que se recupera lo retirado no existe")
+        # Cada fila se recupera de alguno de esos commits: que el commit CONTENGA el fichero, no solo que exista.
+        filas = _filas()
+        entrada = "".join(f"{c}:{ruta}\n" for c in commits for _, _, ruta in filas).encode("utf-8")
+        r = subprocess.run(["git", "cat-file", "--batch-check"], cwd=ROOT, input=entrada, capture_output=True, check=True)
+        salida = r.stdout.decode("utf-8").splitlines()
+        n = len(filas)
+        faltan = [ruta for k, (_, _, ruta) in enumerate(filas)
+                  if all(salida[j * n + k].endswith(" missing") for j in range(len(commits)))]
+        self.assertEqual(faltan[:5], [], f"{len(faltan)} filas no están en ninguno de los commits de recuperación")
 
 
 class TopesDeTamano(unittest.TestCase):
