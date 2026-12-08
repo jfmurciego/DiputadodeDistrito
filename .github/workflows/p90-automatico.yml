@@ -252,7 +252,7 @@ jobs:
           }
           marca contratos "$contratos"; marca docs "$docs"; marca productos "$productos"
           # T-724c: guiones del espejo en macOS y Windows (antes espejo-guiones-so.yml): solo en PR y solo si el diff toca sus rutas o este fichero.
-          if [[ "$EVENTO" == "pull_request" ]]; then marca espejo_so '^(docs/ESTUDIOS/(.+/)?espejo_mac\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\.ps1|motor/herramientas/espejo_unico\.py|pruebas/tests/test_t683e_guiones_so\.py|pruebas/tests/test_t711_espejo_unico\.py)$'; else echo "espejo_so=false" >> "$GITHUB_OUTPUT"; fi
+          if [[ "$EVENTO" == "pull_request" ]]; then marca espejo_so '^(archivo/docs/ESTUDIOS/(.+/)?espejo_mac\.sh|archivo/docs/ESTUDIOS/(.+/)?espejo_windows\.ps1|motor/herramientas/espejo_unico\.py|pruebas/tests/test_t683e_guiones_so\.py|pruebas/tests/test_t711_espejo_unico\.py)$'; else echo "espejo_so=false" >> "$GITHUB_OUTPUT"; fi
           # Escritores de main: solo en push, sin el disparo por el propio fichero; sin base comparable corren todos (son idempotentes).
           escribe() { # nombre regex
             if [[ "$EVENTO" == "push" ]] && { [[ "$files" == "todo" ]] || grep -qE "$2" <<<"$files"; }; then echo "$1=true" >> "$GITHUB_OUTPUT"; else echo "$1=false" >> "$GITHUB_OUTPUT"; fi

@@ -1957,6 +1957,21 @@
       "buscar": "ROOT / \"visor\" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (visor/v2 se queda en la raíz)",
       "por": "ROOT / \"web/visor\" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (T-762: visor/v2 vive en web/visor/v2)",
       "tambien_legacy": true
+    },
+    {
+      "buscar": "marca espejo_so '^(docs/ESTUDIOS/(.+/)?espejo_mac\\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\\.ps1|",
+      "por": "marca espejo_so '^(archivo/docs/ESTUDIOS/(.+/)?espejo_mac\\.sh|archivo/docs/ESTUDIOS/(.+/)?espejo_windows\\.ps1|",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "marca espejo_so \\'^(docs/ESTUDIOS/(.+/)?espejo_mac\\\\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\\\\.ps1|",
+      "por": "marca espejo_so \\'^(archivo/docs/ESTUDIOS/(.+/)?espejo_mac\\\\.sh|archivo/docs/ESTUDIOS/(.+/)?espejo_windows\\\\.ps1|",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "    \"docs/ESTUDIOS/espejo_mac.sh\",",
+      "por": "    \"archivo/docs/ESTUDIOS/espejo_mac.sh\",",
+      "tambien_legacy": true
     }
   ],
   "profundidad_raiz": [
