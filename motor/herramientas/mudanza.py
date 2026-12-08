@@ -13,7 +13,7 @@ CAMBIOS: 1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_
   cambian un byte: fixtures, la huella N08 de Cáceres); con `pruebas/tests` en el mapa, el PYTHONPATH de workflows, `docker
   run` y Dockerfile lleva también `pruebas/` (el paquete sigue llamándose `tests`); `reescribir --solo GLOB` (acotado: tras
   fusionar, no reescribe todo el árbol); la marca `mudanza:vieja` en una línea conserva una ruta vieja a propósito (p. ej.
-  RUTAS_PROTEGIDAS con la ruta vieja y la nueva). `refijar` solo toca copias de workflows (`jobs:`). `reescribir` no añade `motor/` en `relativas_al_motor` (como `rutas_viejas`).
+  RUTAS_PROTEGIDAS con la ruta vieja y la nueva). `refijar` solo toca copias de workflows (`jobs:`) y los sha256 que refija cuentan como mecánicos (`shas_refijados`). `reescribir` no añade `motor/` en `relativas_al_motor` (como `rutas_viejas`).
   1.3.0 (T-754 + T-750b2): une las dos 1.2.0 que salieron de la 1.1.0. De T-750b2 (docs/ → documentacion/ y archivo/docs/):
   `ajuste_profundidad` (scripts que suben a la raíz con `parents[k]`/`dirname`/`..` suben una más al pasar a `archivo/docs/`), cadenas
   `ROOT / "docs" / …` reescritas trozo a trozo, `RAIZ` entre las raíces conocidas, `.py`/`.sh` de docs con rutas reescritas,
@@ -505,8 +505,38 @@ LISTA = Path(__file__).with_name("mudanza_ficheros_reescritos.txt")
 BASE = Path(__file__).with_name("mudanza_base.json")
 
 
-def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: dict[str, str]) -> str:
+def shas_refijados(commit: str, mapa: dict, orig: dict[str, str]) -> dict[str, str]:
+    """T-762: sha256 viejo → nuevo de las copias de workflows de las fixtures que `refijar` reescribe a partir de `commit`
+    (los tests que las fijan cambian solo en esos sha256: reescritura mecánica)."""
+    import hashlib
+    res = {}
+    for ruta in _git("ls-tree", "-r", "--name-only", commit).split("\n"):
+        if not (ruta.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and ruta.endswith((".yml", ".yaml"))) or "/raiz_congelada" in ruta:
+            continue
+        try:
+            t = subprocess.check_output(["git", "show", f"{commit}:{ruta}"], cwd=RAIZ).decode("utf-8")
+        except (subprocess.CalledProcessError, UnicodeDecodeError):
+            continue
+        if not re.search(r"(?m)^jobs:", t):
+            continue
+        nt = reescribir(t, ".github/workflows/" + Path(ruta).name, mapa, orig)[0]
+        if nt != t:
+            res[hashlib.sha256(t.encode("utf-8")).hexdigest()] = hashlib.sha256(nt.encode("utf-8")).hexdigest()
+    return res
+
+
+def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: dict[str, str],
+              refijados: dict[str, str] | None = None) -> str:
     """Lo que la mudanza escribe en `ruta_nueva` a partir del contenido de `ruta_vieja` (reescritura de rutas y nada más)."""
+    texto = _reproduce(viejo, ruta_vieja, ruta_nueva, mapa, orig)
+    if refijados and ruta_nueva.startswith(("tests/", "pruebas/tests/")) and "/fixtures/" not in ruta_nueva \
+            and ruta_nueva.endswith((".py", ".json", ".tsv", ".txt")):
+        for a, b in refijados.items():
+            texto = texto.replace(a, b)
+    return texto
+
+
+def _reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: dict[str, str]) -> str:
     if "/raiz_congelada" not in ruta_nueva and ruta_nueva.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and ruta_nueva.endswith((".yml", ".yaml")) \
             and re.search(r"(?m)^jobs:", viejo):
         return reescribir(viejo, ".github/workflows/" + Path(ruta_nueva).name, mapa, orig)[0]  # `refijar`
@@ -538,13 +568,14 @@ def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, m
     orig = origenes(mapa, list(datos["ficheros"]) + [e["origen"] for e in datos["ficheros"].values()])
     con_git = (raiz / ".git").exists() and subprocess.call(["git", "cat-file", "-e", datos["commit_base"] + "^{commit}"], cwd=raiz,
                                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
+    refijados = shas_refijados(datos["commit_base"], mapa, orig) if con_git else {}
     for ruta, info in sorted(datos["ficheros"].items()):
         f = raiz / ruta
         if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:
             continue  # borrado o cambiado después de la mudanza: ya no está exento, lo juzga la regla normal (VERSIÓN + legacy)
         if con_git:
             viejo = subprocess.check_output(["git", "show", f"{datos['commit_base']}:{info['origen']}"], cwd=raiz).decode("utf-8")
-            if reproduce(viejo, info["origen"], ruta, mapa, orig) != f.read_text(encoding="utf-8"):
+            if reproduce(viejo, info["origen"], ruta, mapa, orig, refijados) != f.read_text(encoding="utf-8"):
                 fallos.append(f"{ruta}: no es solo reescritura de rutas respecto a {datos['commit_base'][:8]}")
     return fallos
 
@@ -647,6 +678,7 @@ def cmd_base(args) -> int:
     # copiado a legacy/ se llevaba el emparejamiento y la herramienta movida y adaptada salía como «añadida».
     viejo_arbol, nuevo_arbol = _arbol(commit), _arbol("HEAD")
     movido = dict(movimientos(mapa, list(viejo_arbol)))
+    refijados = shas_refijados(commit, mapa, orig)
     pares_cambiados = [(o, movido.get(o, o)) for o, b in sorted(viejo_arbol.items())
                        if movido.get(o, o) in nuevo_arbol and nuevo_arbol[movido.get(o, o)] != b]
     for viejo, nuevo in pares_cambiados:
@@ -660,7 +692,7 @@ def cmd_base(args) -> int:
         except (subprocess.CalledProcessError, UnicodeDecodeError, OSError):
             no_mec.add(nuevo)
             continue
-        reproducido = reproduce(texto, viejo, nuevo, mapa, orig)
+        reproducido = reproduce(texto, viejo, nuevo, mapa, orig, refijados)
         if reproducido == actual:
             ficheros[nuevo] = {"origen": viejo, "sha256": hashlib.sha256((RAIZ / nuevo).read_bytes()).hexdigest()}
         elif es_adaptacion(reproducido, actual) and MOTIVO_ADAPTADO in actual:
