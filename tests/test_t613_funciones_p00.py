@@ -125,10 +125,25 @@ class FromStartContractBlock(Base):
         with self.assertRaisesRegex(pf.BloqueoPlan, "FROM_START_CONTRACT_BLOCK: from_start no puede consumir"):
             self.llamar(dict(self.PLAN), reutilizar=True)
 
+    def test_regenerar_acredita_siempre(self):
+        """T-744: con evidencia válida en main el plan de Regenerar daba acreditar=false y P20 caía en CAP_PRE_M04_EVIDENCE."""
+        plan = {"execution_mode": "catalog_source", "pre_m04_accreditation_planned": False}
+        r = pf.plan_funciones(plan, alcance="completo", reutilizar=True, modo_p20="Ejecutar desde el principio",
+                              acreditar=False, root_dir=ROOT)
+        self.assertEqual((r["modo_p20"], r["acreditar"], r["replan"]), ("Ejecutar desde el principio", True, False))
+        self.assertIs(plan["pre_m04_accreditation_planned"], True)
+
     def test_otros_modos_no_se_tocan(self):
-        r = pf.plan_funciones({"execution_mode": "catalog_source"}, alcance="completo", reutilizar=True,
-                              modo_p20="Ejecutar desde el principio", acreditar=False, root_dir=ROOT)
-        self.assertEqual((r["modo_p20"], r["acreditar"], r["replan"]), ("Ejecutar desde el principio", False, False))
+        for modo in ("reuse", "from_start"):
+            with self.subTest(modo=modo):
+                plan = {"execution_mode": modo, "pre_m04_accreditation_planned": False}
+                if modo == "from_start":
+                    plan = {**self.PLAN}
+                r = pf.plan_funciones(plan, alcance="completo", reutilizar=modo == "reuse",
+                                      modo_p20="Ejecutar desde el principio", acreditar=modo == "from_start", root_dir=ROOT)
+                self.assertEqual((r["modo_p20"], r["acreditar"], r["replan"]),
+                                 ("Ejecutar desde el principio", modo == "from_start", False))
+                self.assertIs(plan["pre_m04_accreditation_planned"], modo == "from_start")
 
     def test_cli_sale_con_2_y_el_codigo_impreso(self):
         import tempfile

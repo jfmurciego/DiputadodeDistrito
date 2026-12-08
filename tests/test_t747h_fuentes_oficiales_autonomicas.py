@@ -66,7 +66,7 @@ class Sinteticas(unittest.TestCase):
         return z
 
     def test_vasco_cuadra_y_formato_p77(self):
-        man, _ = A.construir("vasco", self._vasco(), self.d / "o", verificar_sha=False)
+        man, _ = A.construir("aut16", self._vasco(), self.d / "o", verificar_sha=False)
         self.assertEqual(man["secciones"], 2)
         self.assertEqual(man["votos_por_partido"], {"A": 36, "B": 15})
         filas = (self.d / "o/secciones.csv").read_text(encoding="utf-8").splitlines()
@@ -75,32 +75,32 @@ class Sinteticas(unittest.TestCase):
 
     def test_vasco_control_negativo_total_y_sha(self):
         with self.assertRaises(ValueError):
-            A.construir("vasco", self._vasco(votos_cir=37), self.d / "o", verificar_sha=False)
+            A.construir("aut16", self._vasco(votos_cir=37), self.d / "o", verificar_sha=False)
         with self.assertRaises(ValueError):  # sha256 de la fuente oficial exigido por defecto
-            A.construir("vasco", self._vasco(), self.d / "o")
+            A.construir("aut16", self._vasco(), self.d / "o")
 
     def test_navarra(self):
         cab = "Codcir,Codmun,Municipio,Mesa,Censo,Certif_Alta,Certif_Correc,Censo_Total,Votos_Electores,Votos_Interventores,Votos_Totales,Votos_Nulos,Votos_Blancos,PPN,UPN\n"
         ok = cab + "31,1,Abáigar,1-001-U,72,0,0,72,54,0,54,2,1,20,31\n31,990,CERA,1-001-U,5,0,0,5,4,0,4,0,0,1,3\n"
         f = _escribir(self.d, "n.csv", ok)
-        man, _ = A.construir("navarra", f, self.d / "o", verificar_sha=False)
+        man, _ = A.construir("aut15", f, self.d / "o", verificar_sha=False)
         self.assertEqual((man["secciones"], man["votos_exterior_excluidos"], man["votos_por_partido"]), (1, 4, {"PPN": 20, "UPN": 31}))
         mal = _escribir(self.d, "m.csv", cab + "31,1,Abáigar,1-001-U,72,0,0,72,54,0,54,2,1,20,32\n")
         with self.assertRaises(ValueError):
-            A.construir("navarra", mal, self.d / "o", verificar_sha=False)
+            A.construir("aut15", mal, self.d / "o", verificar_sha=False)
 
     def test_valencia(self):
         cab = "Any,CProv,Desc_Prov,CMun,Codimuni,Desc_municipi,CCom,Desc_Comarca,CodiMesa,Districte,Secció,Mesa,CENS,VOTANTS,V_NULS,V_BLANC,V_CAND,CODI_CANDIDATURA,SIGLES_CANDIDATURA,DESC_CANDIDATURA\n"
         def mesa(v1, v2):
             return (f"2023,3,A,1,3001,X,30,C,01-001-U,1,1,U,304,263,5,7,{v1},1,PP,P\n2023,3,A,1,3001,X,30,C,01-001-U,1,1,U,304,263,5,7,{v2},2,PSOE,P\n")
         f = _escribir(self.d, "v.csv", cab + mesa(100, 151), "latin-1")
-        man, _ = A.construir("valencia", f, self.d / "o", verificar_sha=False)
+        man, _ = A.construir("aut10", f, self.d / "o", verificar_sha=False)
         self.assertEqual((man["secciones"], man["votos_por_partido"]), (1, {"PP": 100, "PSOE": 151}))
         self.assertEqual(man["avisos"]["mesas_que_no_cuadran_en_la_fuente"], {})
         # una mesa descuadrada entre 1 sola supera el 0,5 %: falla
         mala = _escribir(self.d, "w.csv", cab + mesa(100, 160), "latin-1")
         with self.assertRaises(ValueError):
-            A.construir("valencia", mala, self.d / "o", verificar_sha=False)
+            A.construir("aut10", mala, self.d / "o", verificar_sha=False)
 
     def _cantabria(self, total_pp=11):
         cab = ["Codcir", "Codmun", "Municipio", "Mesa", "Censo", "CA", "CC", "CT", "VE", "VI", "VT", "VN", "VB", "PP", "PSC"]
@@ -114,13 +114,13 @@ class Sinteticas(unittest.TestCase):
 
     def test_cantabria(self):
         m, u = self._cantabria()
-        man, res = A.construir("cantabria", m, self.d / "o", u, verificar_sha=False)
+        man, res = A.construir("aut06", m, self.d / "o", u, verificar_sha=False)
         self.assertEqual((man["secciones"], man["votos_exterior_excluidos"], man["votos_por_partido"]), (1, 1, {"PP": 10, "PSC": 5}))
         m, u = self._cantabria(total_pp=12)
         with self.assertRaises(ValueError):  # el total publicado no cuadra
-            A.construir("cantabria", m, self.d / "o", u, verificar_sha=False)
+            A.construir("aut06", m, self.d / "o", u, verificar_sha=False)
         with self.assertRaises(ValueError):  # las huellas de los volcados son obligatorias
-            A.construir("cantabria", m, self.d / "o", u)
+            A.construir("aut06", m, self.d / "o", u)
 
     def _baleares(self, pp_region=130):
         f = [("20230528_07001_D01_S001", "VOTOS_VALIDOS_CANDIDATURA", "PP", "100"), ("20230528_07001_D01_S001_MA", "VOTOS_VALIDOS_CANDIDATURA", "PP", "100"),
@@ -130,12 +130,12 @@ class Sinteticas(unittest.TestCase):
         return _escribir(self.d, "b.csv", txt)
 
     def test_baleares(self):
-        man, _ = A.construir("baleares", self._baleares(), self.d / "o", verificar_sha=False)
+        man, _ = A.construir("aut04", self._baleares(), self.d / "o", verificar_sha=False)
         self.assertEqual((man["secciones"], man["votos_exterior_excluidos"], man["escanos_publicados"]), (1, 30, {"region": 25}))
         with self.assertRaises(ValueError):
-            A.construir("baleares", self._baleares(pp_region=131), self.d / "o", verificar_sha=False)
+            A.construir("aut04", self._baleares(pp_region=131), self.d / "o", verificar_sha=False)
         with self.assertRaises(ValueError):  # huella del CSV canónico exigida
-            A.construir("baleares", self._baleares(), self.d / "o")
+            A.construir("aut04", self._baleares(), self.d / "o")
 
 
 def _real(nombre):
@@ -157,7 +157,7 @@ class VascoReal(unittest.TestCase):
         self.assertEqual(por["GIPUZKOA"]["EH BILDU"], 136301)
         self.assertEqual([r["control"][k][p]["escanos"] for k, p in (("ARABA/ÁLAVA", "EAJ-PNV"), ("BIZKAIA", "EH BILDU"), ("GIPUZKOA", "EH BILDU"))], [7, 8, 11])
         with tempfile.TemporaryDirectory() as t:
-            man, _ = A.construir("vasco", EXT / "euskadi_P24_c.zip", Path(t))
+            man, _ = A.construir("aut16", EXT / "euskadi_P24_c.zip", Path(t))
         self.assertEqual(man["secciones"], 1713)
 
 
@@ -172,7 +172,7 @@ class CantabriaReal(unittest.TestCase):
         self.assertEqual(sum(d["PP"] for s, d in r["secciones"].items() if s.startswith("39001")), 426)
         self.assertEqual(r["excluidos_votos"], 2481)
         with tempfile.TemporaryDirectory() as t:
-            man, _ = A.construir("cantabria", EXT / "cantabria_mesas.csv", Path(t), EXT / "cantabria_municipios.csv")
+            man, _ = A.construir("aut06", EXT / "cantabria_mesas.csv", Path(t), EXT / "cantabria_municipios.csv")
         self.assertEqual(man["secciones"], 460)
 
 
@@ -197,7 +197,7 @@ class BalearesReal(unittest.TestCase):
         self.assertEqual(sum(x["escanos"] for t, d in r["control"].items() if t in ("ES531_071", "ES531_072", "ES532", "ES533") for x in d.values()), 59)
         self.assertEqual(r["excluidos_votos"], 1514)
         with tempfile.TemporaryDirectory() as t:
-            man, _ = A.construir("baleares", EXT / "baleares_canonico.csv", Path(t))
+            man, _ = A.construir("aut04", EXT / "baleares_canonico.csv", Path(t))
         self.assertEqual(man["secciones"], 670)
 
 
@@ -205,7 +205,7 @@ class BalearesReal(unittest.TestCase):
 class ValenciaReal(unittest.TestCase):
     def test_secciones_y_avisos(self):
         with tempfile.TemporaryDirectory() as t:
-            man, _ = A.construir("valencia", EXT / "resultados-elecciones-autonomicas-1-2023.csv", Path(t))
+            man, _ = A.construir("aut10", EXT / "resultados-elecciones-autonomicas-1-2023.csv", Path(t))
         self.assertEqual(man["secciones"], 3507)
         self.assertEqual(len(man["avisos"]["mesas_que_no_cuadran_en_la_fuente"]), 7)
         self.assertEqual(man["votos_a_candidaturas"] + man["votos_exterior_excluidos"], 2435951)
