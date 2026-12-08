@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato
 CAMBIOS: admite nuevos productos 407 por el principio de solo adición; exige conservar los originales.
 MOTIVO: publicación de nuevos productos Valladolid sin eliminar los anteriores.
-ANTERIOR: legacy/tests/test_t126_registro_sin_mapa_350_v1.0.0_20261112.py
+ANTERIOR: archivo/legacy/tests/test_t126_registro_sin_mapa_350_v1.0.0_20261112.py
 """
 import json
 import sys

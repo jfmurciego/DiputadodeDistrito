@@ -1,6 +1,6 @@
 """T-556 (P90 1.5.6, D-232 opción A): los jobs de P90 que leen las claves de R2 de la web declaran `environment: publicacion`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.3.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t556_p90_entorno_publicacion_v1.3.0_20261203.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.3.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t556_p90_entorno_publicacion_v1.3.0_20261203.py
 CAMBIOS 1.3.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.3.0: T-706b (P90 1.7.5): se deshace también el sexto grupo de la batería (`pruebas/tests/_t706b.py`).
 CAMBIOS 1.2.0: T-583 (P90 1.6.0): antes de deshacer T-556 se deshace la CI por niveles (`pruebas/tests/_t583.py`).
@@ -22,8 +22,8 @@ from tests._uses_sin_version import cargar
 
 ROOT = Path(__file__).resolve().parents[2]
 P90 = ROOT / ".github" / "workflows" / "p90-automatico.yml"
-ANTERIOR = ROOT / "pruebas/tests" / "fixtures" / "t556_workflows" / "p90-automatico_1.5.5.yml"  # copia de legacy/: la imagen de la CI no lo lleva
-SHA_ANTERIOR = "c5902a653e061a8b2a3744b3d65d1600ca4e0e2a3459e5fe314aaae31c61ee62"
+ANTERIOR = ROOT / "pruebas/tests" / "fixtures" / "t556_workflows" / "p90-automatico_1.5.5.yml"  # copia de archivo/legacy/: la imagen de la CI no lo lleva
+SHA_ANTERIOR = "f7646b5f81eaa6eeaa2538eb76de5ab6a85d8133c2afa1401e861aa82cc0c971"
 CLAVES_WEB = re.compile(r"\bR2_(SITIO|WEB)_")
 
 

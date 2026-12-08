@@ -1,5 +1,5 @@
 """Version 1.0.1; 2026-10-10; N1 C1/C2/C3 functional negatives; review pending.
-Predecessor: legacy/tests/test_n1_integridad_v1.0.0.py; includes stat_result without st_flags regression.
+Predecessor: archivo/legacy/tests/test_n1_integridad_v1.0.0.py; includes stat_result without st_flags regression.
 Scope: frozen local material only; origin: new; reason: separate-review findings.
 """
 import copy,gzip,hashlib,json,tempfile,unittest

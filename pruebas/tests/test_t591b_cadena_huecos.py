@@ -20,7 +20,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 VIGENTE = ROOT / ".github" / "workflows" / "p00-cadena.yml"
-ANTERIOR = ROOT / "legacy" / "workflows" / "p00-cadena_v1.2.0_20261201.yml"
+ANTERIOR = ROOT / "archivo/legacy" / "workflows" / "p00-cadena_v1.2.0_20261201.yml"
 D1, D2 = "a" * 64, "b" * 64
 ID1, ID2, Z1, Z2 = "1" * 64, "2" * 64, "c" * 64, "d" * 64  # identidades materiales y digests de ZIP
 
@@ -109,7 +109,7 @@ class Huecos(unittest.TestCase):
         self.j = self.d["jobs"]
 
     def test_la_1_2_0_tiene_los_tres_huecos(self):
-        if not ANTERIOR.is_file():  # la imagen de CI solo trae parte de legacy/
+        if not ANTERIOR.is_file():  # la imagen de CI solo trae parte de archivo/legacy/
             self.skipTest("sin copia legacy de la 1.2.0")
         viejo = leer(ANTERIOR)
         self.assertFalse(hueco_b_cubierto(viejo))

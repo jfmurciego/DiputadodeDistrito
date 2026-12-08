@@ -18,9 +18,9 @@ CAMBIOS: 2.0.2 (T-754 + T-750b2): une las dos 2.0.1: la de T-754 (motor/: `motor
   propio, Courier, WinAnsi) y determinista. 1.0.1 — (T-257) entra motor/paquetes/deslinde/**. 1.0.0 — fichero nuevo (T-281).
 MOTIVO: D-196: el repositorio sigue público y Deslinde se protege con licencia propietaria y registro de la propiedad
   intelectual; el registro pide una copia identificativa del programa y la declaración de la autoría humana.
-ANTERIOR: legacy/herramientas/preparar_paquete_pi_v2.0.1_t750b2_20261207.py
-ANTERIOR (2.0.1 T-754): legacy/herramientas/preparar_paquete_pi_v2.0.1_t754_20261207.py
-ANTERIOR (2.0.0): legacy/herramientas/preparar_paquete_pi_v2.0.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/preparar_paquete_pi_v2.0.1_t750b2_20261207.py
+ANTERIOR (2.0.1 T-754): archivo/legacy/herramientas/preparar_paquete_pi_v2.0.1_t754_20261207.py
+ANTERIOR (2.0.0): archivo/legacy/herramientas/preparar_paquete_pi_v2.0.0_20261207.py
 QUÉ HACE: lee SOLO del objeto git del commit (no del árbol de trabajo):
   - motor/paquetes/deslinde/** (el programa) y el cierre de imports `ddd_core` si lo hubiera (AST, transitivo);
   - documentacion/ARQUITECTURA/DESLINDE_1_0.md y los estudios que cita: rutas `docs/ESTUDIOS/...` y referencias `T-nnn`/`Tnnn`

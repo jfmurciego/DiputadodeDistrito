@@ -1,4 +1,4 @@
-"""Versión 1.0.1; 2026-12-05; N07; candidato; ANTERIOR: legacy/tests/test_crosswalk_nacional_v1.0.0_20261011.py (T-730: marca de foto).
+"""Versión 1.0.1; 2026-12-05; N07; candidato; ANTERIOR: archivo/legacy/tests/test_crosswalk_nacional_v1.0.0_20261011.py (T-730: marca de foto).
 Pruebas positivas y negativas de integridad administrativa nacional.
 """
 import copy

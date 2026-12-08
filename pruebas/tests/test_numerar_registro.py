@@ -18,7 +18,7 @@ Fecha: 2026-11-07
 Alcance: T-46 — registro sin conflictos
 Estado: candidato
 Cambios/motivo: última entrada con número manual
-Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md
+Anterior: archivo/legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md
 -->
 
 ## 2026-11-07 — T-46 — Registro sin conflictos
@@ -37,9 +37,9 @@ class Base(unittest.TestCase):
         self._tmp = tempfile.TemporaryDirectory()
         self.raiz = Path(self._tmp.name)
         (self.raiz / "documentacion/registro").mkdir(parents=True)
-        (self.raiz / "legacy/docs").mkdir(parents=True)
+        (self.raiz / "archivo/legacy/docs").mkdir(parents=True)
         (self.raiz / nr.REGISTRO).write_text(CABECERA, encoding="utf-8")
-        (self.raiz / "legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md").write_text(PREVIA, encoding="utf-8")
+        (self.raiz / "archivo/legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md").write_text(PREVIA, encoding="utf-8")
 
     def tearDown(self):
         self._tmp.cleanup()
@@ -72,8 +72,8 @@ class Numeracion(Base):
         self.assertIn("Alcance: T-48 — Revisor en CI", texto)
         self.assertIn("Texto histórico.", texto)
         self.assertEqual([v for v, _ in nr.indice(texto)], ["1.0.107", "1.0.106"])
-        # T-545: ni una copia nueva en legacy/docs; el predecesor se cita por git:
-        self.assertEqual(sorted(p.name for p in (self.raiz / "legacy/docs").iterdir()),
+        # T-545: ni una copia nueva en archivo/legacy/docs; el predecesor se cita por git:
+        self.assertEqual(sorted(p.name for p in (self.raiz / "archivo/legacy/docs").iterdir()),
                          ["REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md"])
         self.assertIn(f"Anterior: git:{sha}", texto)
         self.assertEqual(g.comprobar_registro(self.raiz), [])
@@ -173,7 +173,7 @@ class AnteriorGit(Base):
         clon = self.raiz / "clon"
         git(self.raiz, "clone", "-q", "--depth=1", f"file://{origen}", str(clon))
         self.assertNotEqual(subprocess.run(["git", "cat-file", "-e", f"{sha}^{{commit}}"], cwd=clon, capture_output=True).returncode, 0)
-        texto = CABECERA.replace("Anterior: legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md", f"Anterior: git:{sha}") \
+        texto = CABECERA.replace("Anterior: archivo/legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.104_t44_20261107.md", f"Anterior: git:{sha}") \
             .replace("Versión: 1.0.105", "Versión: 1.0.106")
         (clon / nr.REGISTRO).write_text(texto, encoding="utf-8")
         self.assertEqual(g.comprobar_registro(clon), [])

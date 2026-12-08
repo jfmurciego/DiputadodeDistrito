@@ -2,12 +2,12 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/medir_web_v1.1.0_20261123.py
+ANTERIOR: archivo/legacy/herramientas/medir_web_v1.1.0_20261123.py
 CAMBIOS: 1.2.0 (D-199, T-450 §4): si el entorno trae `MEDICION_CDN` (secreto del repositorio), cada petición lleva la cabecera
   `X-DDD-Medicion` con ese valor, que la regla del CDN deja pasar; el valor va a curl en un fichero temporal (`-H @fichero`, permisos 600),
   nunca en la línea de órdenes ni en la tabla, y solo a `diputadodedistrito.es` y sus subdominios (con otra `--base` no se envía). Un
   valor con saltos de línea o caracteres no imprimibles se rechaza (sale 2). La tabla dice si se usó la cabecera, no su valor.
-ANTERIOR (1.1.0): legacy/herramientas/medir_web_v1.0.0_20261123.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/medir_web_v1.0.0_20261123.py
 CAMBIOS (1.1.0): (run 45087927501: 403 desde el runner en todas las páginas salvo explorar.js, ~3-5 KB, ~50 ms): se pide como un navegador
   (User-Agent y Accept habituales) y la tabla distingue «bloqueado por el CDN» (403 con la cabecera `cf-mitigated` o servido por
   Cloudflare) de una web caída. Sale 1 si nada responde 200 y no todo está bloqueado por el CDN; si todo está bloqueado, avisa y sale 0.

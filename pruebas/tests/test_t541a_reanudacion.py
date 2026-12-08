@@ -1,4 +1,4 @@
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t541a_reanudacion_v1.0.0_20261202.py (fichero nuevo)
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t541a_reanudacion_v1.0.0_20261202.py (fichero nuevo)
 CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 T-541a (D-262): reanudar por clave y huella. Relanzar sin cambios ejecuta 0 etapas; cambiar un byte de M02 deja M01
 saltada y repite M02-M06; fuentes (mismo camino, otro contenido), algoritmo, semilla, GerryChain dinámico y

@@ -6,7 +6,7 @@ Alcance: Fuentes Oficiales; conciliación local sin promoción ni redistribució
 Estado: candidato
 Cambios: asigna sumas sólo en fusiones geométricas exactas y trazables.
 Motivo: conservar población al agregarse secciones oficiales en un único destino.
-Anterior: legacy/herramientas/compatibilidad_poblacion_seccionado_v1.1.0_pre_fusion_exacta_20261012.py
+Anterior: archivo/legacy/herramientas/compatibilidad_poblacion_seccionado_v1.1.0_pre_fusion_exacta_20261012.py
 """
 from __future__ import annotations
 

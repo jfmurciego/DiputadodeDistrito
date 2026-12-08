@@ -9,26 +9,26 @@ NOMBRE DE VERSIÓN: Estado de campaña P00
 FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS 1.7.0 (T-717): toda llamada aws de `AlmacenR2` pasa por `aws_r2.ejecutar` (timeouts de la CLI, tope duro, presupuesto total por llamada y reintentos con espera): un aws colgado falla cerrado con CAMPANA_R2_AWS_TIMEOUT en vez de agotar el job (cierre del lote 2, run 47096278205). `leer` sigue reintentando PreconditionFailed (T-702). Cada llamada deja una traza en stderr (`R2 <op> <clave> rc=<n> <s>s`, o FALLO) para distinguir un cuelgue de un cierre lento.
-ANTERIOR (1.6.0): legacy/herramientas/campana_estado_v1.6.0_20261203.py
+ANTERIOR (1.6.0): archivo/legacy/herramientas/campana_estado_v1.6.0_20261203.py
 CAMBIOS 1.6.0 (T-712): `comprobar --alcance completo|territorial` (por defecto territorial, como hasta ahora). Con «completo»
   («Mapa y resultados»), una elección con `datos_oficiales: PENDIENTES` en el registro electoral aparta ese territorio con
   ELECCION_SIN_DATOS_OFICIALES (rojo, estado `apartado_sin_datos_oficiales`, pendiente de datos y no fallo) y los demás
   siguen; el semáforo lista los apartados y «N lanzables de M». Sin ninguno lanzable, rc 3 con la lista (falla pronto:
   antes se descubría a los 25 min en P12). Lee PENDIENTES con la misma función que P12 (`fuente_infoelectoral_mesas.eleccion_pendiente`).
   Con «territorial» (solo el mapa) y en el ensayo no se comprueba.
-ANTERIOR (1.5.0): legacy/herramientas/campana_estado_v1.5.0_20261203.py
+ANTERIOR (1.5.0): archivo/legacy/herramientas/campana_estado_v1.5.0_20261203.py
 CAMBIOS 1.5.0 (T-702): `AlmacenR2.leer` reintenta ante PreconditionFailed (HTTP 412). El CLI de aws descarga con If-Match sobre
   el ETag: si otro territorio reescribe el objeto entre la consulta y la descarga, el ETag cambia y la lectura falla (P00
   47056274691, nac26 en «Cerrar P10 y empezar P20», lectura de pasos/nac12/P10/1.json). Ahora espera creciente y acotada
   (0,5 s, 1, 2, 4 y 4: 5 reintentos) y vuelve a leer la versión vigente; pasado el límite falla cerrada con
   CAMPANA_R2_LECTURA_CONFLICTO. Las escrituras no cambian. El resto, idéntico.
-ANTERIOR (1.4.0): legacy/herramientas/campana_estado_v1.4.0_20261202.py
+ANTERIOR (1.4.0): archivo/legacy/herramientas/campana_estado_v1.4.0_20261202.py
 CAMBIOS 1.4.0 (T-638): nueva acción `ci-main`: antes de lanzar, la comprobación previa consulta la batería (`pruebas` de
   «P90 Automático», rama main) y se para si está en rojo (CI_MAIN_ROJO, rc 3) o sigue en curso al agotar el tope de espera
   (CI_MAIN_EN_CURSO, rc 3); en verde sigue. Solo cuenta un run donde la batería se ejecutó (los pushes de robot, que solo
   pasan el guardián, no tapan un rojo anterior) y los runs cancelados no son evidencia. Una lectura fallida o sin evidencia
   degrada a aviso (lección T-246). `hechos --ci-main` toma de ese resultado el `ci_verde` (verde → true; rojo → false).
-ANTERIOR (1.3.1): legacy/herramientas/campana_estado_v1.3.1_20261201.py
+ANTERIOR (1.3.1): archivo/legacy/herramientas/campana_estado_v1.3.1_20261201.py
 CAMBIOS 1.3.0 (T-600, D-236): la comprobación mira el paquete de fuentes territoriales registrado de cada territorio con el
   mismo preflight que usa P10. Si es de otra referencia temporal (2023 frente a 2025), ámbar PAQUETE_FUENTES_OTRA_REFERENCIA:
   P10 lo prepara de nuevo. Si el preflight lo ofreciera para reutilizar con años distintos de los del paquete, rojo
@@ -36,9 +36,9 @@ CAMBIOS 1.3.0 (T-600, D-236): la comprobación mira el paquete de fuentes territ
   sin años acreditados del paquete, ámbar PAQUETE_FUENTES_SIN_REFERENCIA (se prepara de nuevo); si el preflight no puede
   leer el registro, rojo PAQUETE_FUENTES_ILEGIBLE (P10 también se pararía).
 CAMBIOS 1.3.1 (T-591a-3c): los comentarios y la descripción de SALIDA_50 ya no citan la 00 retirada. El resto, idéntico.
-ANTERIOR (1.3.0): legacy/herramientas/campana_estado_v1.3.0_20261201.py
-ANTERIOR (1.2.0): legacy/herramientas/campana_estado_v1.2.0_20261201.py
-ANTERIOR (1.1.0): legacy/herramientas/campana_estado_v1.1.0_20261119.py
+ANTERIOR (1.3.0): archivo/legacy/herramientas/campana_estado_v1.3.0_20261201.py
+ANTERIOR (1.2.0): archivo/legacy/herramientas/campana_estado_v1.2.0_20261201.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/campana_estado_v1.1.0_20261119.py
 CAMBIOS 1.2.0 (T-379 PR 3b, D-147 y diseño §6): el plan del cierre admite `motor/configuracion/catalogo_preparacion.yaml`, la
   ÚNICA ruta fuera de RUTAS_ROBOT (el cierre la escribe y su commit lanza la CI completa de main); la 1.0.x la rechazaba,
   al revés de D-147. Cualquier otra ruta fuera de RUTAS_ROBOT sigue siendo CIERRE_RUTA_NO_ROBOT.

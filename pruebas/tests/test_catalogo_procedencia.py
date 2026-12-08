@@ -15,7 +15,7 @@ CAMBIOS: 1.4.1 (T-530): el índice sintético de R2 usa la clave nueva `interno/
   1.2.1 (T-203): en el repositorio, 0 fuentes vacías con ids nuevos y «eleccion» en todos los productos.
   1.2.0 (T-203): «eleccion» por producto y fuente hallada por id nuevo (aut/nac).
   1.1.0 (T-203): aviso ORIGEN_M06_NO_PUBLICADO por (territorio, elección).
-ANTERIOR: legacy/tests/test_catalogo_procedencia_v1.4.0_20261114.py
+ANTERIOR: archivo/legacy/tests/test_catalogo_procedencia_v1.4.0_20261114.py
 FUNCIÓN: registros sintéticos: producto completo, M08 publicado sin sha256 (ERROR), composición de un M06 no
   publicado (AVISO), determinismo; y en el repositorio, catálogo versionado igual al regenerado y sin errores.
 """

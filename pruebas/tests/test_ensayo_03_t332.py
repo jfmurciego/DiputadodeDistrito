@@ -295,7 +295,7 @@ class TerminalDelEnsayo(unittest.TestCase):
 
 
 FIXTURE_MAIN = ROOT / "pruebas/tests" / "fixtures" / "preparacion_resultados_electorales_main_1.0.16.yml"
-FIXTURE_MAIN_SHA256 = "656666a1a9ad67da7102355f8e0d8059aacd3d6b47e53ace9bc0fa7ede72c457"
+FIXTURE_MAIN_SHA256 = "d906370df38abf67900cd1bf47c6221839ca5ef63f774359bc58ef188a5659b0"
 BLOQUE_MINSAIT = """    # T-332: el ensayo se etiqueta como tal en el paquete y nunca es elegible.
     if [[ "$(jq -r '.rehearsal|tostring' .ddd-minsait-contract.json)" == true ]]; then
       eligible_args=(--source-class rehearsal --adapter-label minsait_provisional/ensayo/1.0)
@@ -328,7 +328,7 @@ def _bash(script: str, env: dict, cwd: Path) -> tuple[int, dict, str]:
 
 @unittest.skipUnless(os.system("command -v jq >/dev/null 2>&1") == 0, "jq no disponible")
 class EquivalenciaConMain(unittest.TestCase):
-    """Sin la entrada de ensayo la 03 se comporta como la 1.0.16 de main (fixture con sha256; no se lee legacy/)."""
+    """Sin la entrada de ensayo la 03 se comporta como la 1.0.16 de main (fixture con sha256; no se lee archivo/legacy/)."""
 
     @classmethod
     def setUpClass(cls):

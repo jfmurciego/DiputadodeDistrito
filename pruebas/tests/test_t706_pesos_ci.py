@@ -1,7 +1,7 @@
 """T-706: todo módulo de test tiene peso en `pruebas/tests/tiempos_ci.json` (si no, el reparto LPT le da la mediana y desequilibra los grupos).
 
 VERSIÓN: 1.0.0 · FECHA: 2026-12-03
-ANTERIOR: — (nuevo; test, sin copia en legacy/)
+ANTERIOR: — (nuevo; test, sin copia en archivo/legacy/)
 CAMBIOS 1.0.0: un módulo nuevo sin peso hace caer este test; se arregla regenerando con `motor/herramientas/tiempos_ci.py`
 (o, en una PR, añadiendo a mano una estimación en segundos).
 """

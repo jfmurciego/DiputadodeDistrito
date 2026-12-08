@@ -1,5 +1,5 @@
 """Versión 1.1.0; 2026-10-12; regresión fuentes INE coexistentes con N06.
-Anterior: legacy/tests/test_materializar_fuentes_nacionales_ine_pre_n06.py.
+Anterior: archivo/legacy/tests/test_materializar_fuentes_nacionales_ine_pre_n06.py.
 Cambio: aprobación K/referencia; otras decisiones pendientes y generación bloqueada.
 """
 import unittest

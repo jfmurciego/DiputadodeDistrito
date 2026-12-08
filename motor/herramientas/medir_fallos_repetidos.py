@@ -12,7 +12,7 @@ MOTIVO: T-491 (D-214, bloque K de la auditoría): medir cuántos runs de la 00 y
 CAMBIOS 1.0.2: revisor de #1191: el territorio de un run de campaña es el tercer campo de su run-name («P00 Campaña · campaña ·
   {territorios} · {elección} · {modo}»; varios, separados por comas, se reparten) y no cuentan «Solo comprobar» ni «prueba de humo».
 CAMBIOS 1.0.1: T-633 (D-243): la 00 son solo las ejecuciones de p00-campana.yml; fuera la 00 borrada.
-ANTERIOR: legacy/herramientas/medir_fallos_repetidos_v1.0.1_20261202.py (1.0.1 = T-633; antes, 1.0.0 en legacy/herramientas/medir_fallos_repetidos_v1.0.0_20261202.py)
+ANTERIOR: archivo/legacy/herramientas/medir_fallos_repetidos_v1.0.1_20261202.py (1.0.1 = T-633; antes, 1.0.0 en archivo/legacy/herramientas/medir_fallos_repetidos_v1.0.0_20261202.py)
 QUÉ HACE: con la API REST de Actions (`gh api`, con reintentos y caché en disco; GraphQL no funciona) baja los runs
   terminales desde una fecha, y de cada run fallido el job y el paso que fallan y su anotación de error. Identifica
   el territorio de cada run por la evidencia `motor/territorios/*/evidencia/ejecuciones_completas/<run>.json` o por la línea

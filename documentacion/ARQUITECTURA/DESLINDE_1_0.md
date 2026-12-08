@@ -23,7 +23,7 @@ CAMBIOS: 1.2.0 (T-503, Deslinde 1.2) — el exacto (§5, `exacto.py` 1.1.0) se a
   1.0.0 — fichero nuevo (T-255).
 MOTIVO: D-84 (nombre y composición de Deslinde 1.0) y D-86 (2): definición formal publicada de las reglas, la elección
   D8 y la semilla, sacada solo del código y de las decisiones registradas.
-ANTERIOR: legacy/docs/ARQUITECTURA/DESLINDE_1_0_v1.1.0_20261114.md
+ANTERIOR: archivo/legacy/docs/ARQUITECTURA/DESLINDE_1_0_v1.1.0_20261114.md
 -->
 
 # Deslinde 1.2 — delimitación reproducible de distritos uninominales

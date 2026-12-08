@@ -118,8 +118,8 @@ class Evidencia(unittest.TestCase):
     def test_cabecera_con_copia_anterior(self):
         t = P00.read_text(encoding="utf-8")
         self.assertIn("# VERSIÓN: 1.5.4", t)
-        self.assertIn("# ANTERIOR: legacy/workflows/p00-campana_v1.5.3_20261207.yml", t)
-        copia = ROOT / "legacy/workflows/p00-campana_v1.5.3_20261207.yml"
+        self.assertIn("# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.3_20261207.yml", t)
+        copia = ROOT / "archivo/legacy/workflows/p00-campana_v1.5.3_20261207.yml"
         if copia.exists():
             self.assertIn("# VERSIÓN: 1.5.3", copia.read_text(encoding="utf-8"))
 

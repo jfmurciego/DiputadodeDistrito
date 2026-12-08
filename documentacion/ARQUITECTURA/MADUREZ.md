@@ -6,7 +6,7 @@ FECHA: 2026-11-17
 ESTADO: candidato
 CAMBIOS: T-383 (17-11): nombres de workflows migrados (P10, P90). T-75. Primera tabla diseñado/implementado/probado/verificado con evidencia por componente.
 MOTIVO: aplicar el método del metaagente v1.0 sobre lo que existe (nivel N2).
-ANTERIOR: legacy/2026-11-17_t383_docs/MADUREZ_v1.0.0.md
+ANTERIOR: archivo/legacy/2026-11-17_t383_docs/MADUREZ_v1.0.0.md
 -->
 
 # Madurez de la arquitectura de agentes (a 2026-11-07, `main` tras #471)

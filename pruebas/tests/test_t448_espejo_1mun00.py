@@ -3,7 +3,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-12-05 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t448_espejo_1mun00_v1.0.0_20261205.py
+ANTERIOR: archivo/legacy/tests/test_t448_espejo_1mun00_v1.0.0_20261205.py
 CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-202. Sin red: la descarga se simula con bytes sintéticos y se comprueba la huella declarada (valores literales de D-185).

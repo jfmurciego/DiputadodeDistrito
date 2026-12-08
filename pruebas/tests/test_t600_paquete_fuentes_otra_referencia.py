@@ -2,7 +2,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t600_paquete_fuentes_otra_referencia_v1.0.0_20261202.py
+ANTERIOR: archivo/legacy/tests/test_t600_paquete_fuentes_otra_referencia_v1.0.0_20261202.py
 CAMBIOS 1.0.1 (T-637): el cierre de Tarragona (P00 46776024414, 592d78b3) dejó nac43 en 2025 en main. Los casos de nac43
   parten de su `preparation_evidence` de 2023 (literal de main antes del cierre, run 43788811870) en una copia temporal, y
   el barrido de las 52 admite las dos situaciones legítimas (pendiente: rechazo del paquete de 2023; regenerada: paquete

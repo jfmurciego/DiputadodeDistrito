@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/doble_vuelta_cobertura_v1.2.0_20261125.py
+ANTERIOR: archivo/legacy/herramientas/doble_vuelta_cobertura_v1.2.0_20261125.py
 CAMBIOS: 1.2.1 (T-692): sin filas de la elección lanza `doble_vuelta.SinFilasBloques` (sigue siendo ValueError).
   1.2.0 (T-460): un bloque fuera de BLOQUES (p. ej. una tabla vieja con «Patriotas») falla con ValueError, como en doble_vuelta.py, y no se cuenta en silencio como bloque.
   1.1.0 (T-409): `--alias` (motor/configuracion/alias_partidos_generales.csv): la cobertura se mide tras pasar cada id a su partido homologado, como

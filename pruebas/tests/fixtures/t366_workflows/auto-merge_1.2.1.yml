@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
 # VERSIÓN: 1.2.1
-# ANTERIOR: legacy/workflows/auto-merge_v1.2.0_20261108.yml
+# ANTERIOR: archivo/legacy/workflows/auto-merge_v1.2.0_20261108.yml
 # CAMBIOS 1.2.1: T-106, solo el nombre visible (prefijo «_Interno — ») para ordenar la lista de Actions.
 # NOMBRE DE VERSIÓN: Fusión automática solo con `pruebas` en success sobre el HEAD exacto
 # FECHA: 2026-11-08
@@ -19,7 +19,7 @@
 #   (workflow_run.check_suite_id) y ese run debe ser de pruebas-plataforma.yml. #458 no lo fusionó esta versión sino la
 #   1.0.0, ejecutada por un `pull_request` cuya referencia de merge aún no incluía #457: por eso aquí no hay disparador
 #   `pull_request` ni auto-merge nativo (un auto-merge nativo activado con la app exenta fusiona sin `pruebas`).
-# ANTERIOR: legacy/workflows/auto-merge_v1.1.0_20261107.yml
+# ANTERIOR: archivo/legacy/workflows/auto-merge_v1.1.0_20261107.yml
 name: _Interno — Fusión automática
 on:
   workflow_run:

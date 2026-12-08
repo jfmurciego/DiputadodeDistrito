@@ -13,29 +13,29 @@ CAMBIOS 1.10.0 (T-599 PR 3a, diseño T-395 §3): kinds propios `historico_m06` y
   provincia y fecha; `election_date` de ELECCIONES_HISTORICO; `datos_epoca.k_oficial` = distritos; semáforo verde o ámbar con aviso; PUERTA PASS
   en el M08), `historico_par` (el par M06/M08 de cada provincia, elección y run; lo exige `validate_registry`) y `historico_vigente` (run mayor
   dentro de su elección). `check_pairs` y `linaje_m06_m08` no cambian y no ven estos kinds. Sin entradas históricas, todo igual que 1.9.0.
-ANTERIOR (1.9.0): legacy/herramientas/registro_publicaciones_visor_v1.9.0_20261121.py
+ANTERIOR (1.9.0): archivo/legacy/herramientas/registro_publicaciones_visor_v1.9.0_20261121.py
 CAMBIOS 1.9.0 (T-379 3c-ii): `parse_run_ids` admite también `<run>:<espacio de campaña>` (`campaign-<run>-<intento>--<hueco>--<t>`,
   del mismo run): en una campaña de P00 los territorios comparten run y P40 publica un par por territorio. Un run a secas, igual.
-ANTERIOR (1.8.1): legacy/herramientas/registro_publicaciones_visor_v1.8.1_20261121.py
+ANTERIOR (1.8.1): archivo/legacy/herramientas/registro_publicaciones_visor_v1.8.1_20261121.py
 CAMBIOS 1.8.0 (T-249): publicar un territorio es registrar el PAR. `candidate` (CLI) rechaza, todo o nada, si en un
   territorio tocado por las entradas canónicas el M08 vigente falta o no es del linaje del M06 vigente
   (`linaje_m06_m08.pares_incompletos`: mismo run o manifiesto del run del M08 que acredita la 02 del M06). `make_candidate`
   no cambia; `--evidence-root` (por defecto la raíz del repo) indica dónde están los manifiestos.
 MOTIVO 1.8.0: el lote P50 43030563528 registró solo los M06 de 34 territorios (mapa nuevo con resultados de otro linaje).
 CAMBIOS 1.8.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/registro_publicaciones_visor_v1.8.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/registro_publicaciones_visor_v1.8.0_20261112.py
 CAMBIOS 1.7.0 (T-237): publicación por lotes. `parse_run_ids` (CLI `parse-run-ids`) lee `production_run_id` como lista
   separada por espacios o comas: cada id, solo cifras; un id repetido se RECHAZA (no se deduplica: suele ser una errata y
   el lote debe decir exactamente qué se publica); lista vacía = «solo sitio»; `--scenario-id` solo con un id.
   `merge_batch_descriptors` (CLI `merge-descriptors`) junta los descriptores de cada run y rechaza dos runs del mismo
   territorio en un lote. Con un solo id la salida es la misma que en 1.6.1.
 MOTIVO 1.7.0: publicar N territorios exigía N despliegues y N aprobaciones de `produccion`.
-ANTERIOR: legacy/herramientas/registro_publicaciones_visor_v1.6.1_20261111.py
+ANTERIOR: archivo/legacy/herramientas/registro_publicaciones_visor_v1.6.1_20261111.py
 CAMBIOS 1.6.1 (T-203): ELECCION_POR_DEFECTO se importa de eleccion_por_defecto.py (módulo ligero, sin pyproj); mismo valor.
-ANTERIOR: legacy/herramientas/registro_publicaciones_visor_v1.6.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/registro_publicaciones_visor_v1.6.0_20261110.py
 CAMBIOS 1.6.0 (T-201): `identity_key` incluye la elección como 4.º elemento (`eleccion_de`) y `_already_registered_reused_m06`
   solo reconoce un M06 reutilizado dentro de la misma elección. Sin `election_date` nada cambia (2023-07-23).
-ANTERIOR: legacy/herramientas/registro_publicaciones_visor_v1.5.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/registro_publicaciones_visor_v1.5.0_20261110.py
 CAMBIOS 1.5.0 (T-199, hueco 2 del ensayo T-197): dimensión de elección OPCIONAL en las entradas (`election_date` AAAA-MM-DD y
   `election_id`). Compatible hacia atrás: sin ellas la entrada es de la elección por defecto (ELECCION_POR_DEFECTO,
   2023-07-23) y se lee igual; el esquema sigue en 2.0 y la identidad (territorio, kind, run/escenario) no cambia. Si
@@ -55,7 +55,7 @@ CAMBIOS 1.1.0 (T-27 fase a): escenarios no canónicos. Kinds `scenario_m06` y `s
   `scenario_kind` ("alternative") y `canonical` falso; los `canonical_*` no cambian (si traen `canonical`, debe ser true).
   A lo sumo una entrada `canonical: true` por territorio y familia (m06/m08); un `scenario_m08` exige el `scenario_m06`
   del mismo `scenario_id`. El registro es de solo adición: la identidad de un escenario es territorio+kind+scenario_id.
-ANTERIOR: legacy/herramientas/registro_publicaciones_visor_v1.4.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/registro_publicaciones_visor_v1.4.0_20261110.py
 """
 from __future__ import annotations
 

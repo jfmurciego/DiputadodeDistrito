@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "motor/herramientas"))
 
 import decidir_auto_merge as dam  # noqa: E402
 
-WF = ROOT / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml"  # T-596: retirado; la fusión vive en PAUT (test_t596_paut)
+WF = ROOT / "archivo/legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml"  # T-596: retirado; la fusión vive en PAUT (test_t596_paut)
 REPO = "jfmurciego/DiputadodeDistrito"
 SHA = "a" * 40
 

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DDD 1.2.0 — 2026-10-10, controlador local candidato.
 Cambio: auto con pruebas, revisión separada y diario; motivo: campaña local autónoma.
-Origen/predecesor: legacy/1.1.0/ddd.py. Interfaz pilot y controles acreditados.
+Origen/predecesor: archivo/legacy/1.1.0/ddd.py. Interfaz pilot y controles acreditados.
 """
 import argparse
 import datetime

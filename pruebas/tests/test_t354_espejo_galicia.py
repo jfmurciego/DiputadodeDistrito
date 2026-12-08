@@ -14,8 +14,8 @@ from herramientas.comprobar_fuente_electoral_oficial import check_declaration
 
 ROOT = Path(__file__).resolve().parents[2]
 FIXTURE_130 = ROOT / "pruebas/tests/fixtures/t354_comprobar_fuente_electoral_oficial_v1.3.0.py"
-SHA_130 = "1066bf86ccea3085299618bd18253a665d6ca0b72e94fb324300c9d35265f1ec"  # la imagen de CI excluye legacy/: el checker 1.3.0 vive como fixture (ver t354_LEEME.md)
-LEGACY_130 = ROOT / "legacy/herramientas/comprobar_fuente_electoral_oficial_v1.3.0_20261115.py"
+SHA_130 = "1066bf86ccea3085299618bd18253a665d6ca0b72e94fb324300c9d35265f1ec"  # la imagen de CI excluye archivo/legacy/: el checker 1.3.0 vive como fixture (ver t354_LEEME.md)
+LEGACY_130 = ROOT / "archivo/legacy/herramientas/comprobar_fuente_electoral_oficial_v1.3.0_20261115.py"
 DECL = ROOT / "motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml"
 CSV = b"mesa;censo;votos\n01;100;50\n"
 

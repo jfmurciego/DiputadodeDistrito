@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del hemiciclo (T-42)
 VERSIÓN: 1.1.0 · FECHA: 2026-11-07 · ESTADO: candidato
 CAMBIOS: (b) 2019-11 oficial: total 350 y dos provincias contrastadas con el BOE-A-2019-18147 (T-55)
-ANTERIOR: legacy/tests/test_generar_hemiciclo_v1.0.0_20261107.py
+ANTERIOR: archivo/legacy/tests/test_generar_hemiciclo_v1.0.0_20261107.py
 FUNCIÓN: dos provincias sintéticas (Soria y Teruel): D'Hondt con barrera, agrupación de partidos, un escaño por distrito,
   (b) «sin fuente» y provincias que faltan calculadas de los datos. Con DDD_MESA_ZIP (ZIP por mesa) contrasta las 52 circunscripciones,
   escaño a escaño, con el oficial del BOE (motor/configuracion/resultados_oficiales_congreso_2023.csv).

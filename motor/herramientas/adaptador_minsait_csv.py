@@ -2,14 +2,14 @@
 # CAMBIOS 2026-11-14 (T-291, D-65): --section-equivalence declara en el contrato la tabla gobernada de equivalencia de
 #   seccionados (section_reconciliation.equivalence_table: ruta relativa al repo, sha256 y columnas) que consume M07 7.4.0.
 #   Sin el argumento, el contrato no cambia.
-# ANTERIOR (d): legacy/herramientas/adaptador_minsait_csv_pre_equivalencia_20261114.py
+# ANTERIOR (d): archivo/legacy/herramientas/adaptador_minsait_csv_pre_equivalencia_20261114.py
 # CAMBIOS 2026-10-30: --source-class y --adapter-label para fuentes oficiales convertidas al mismo CSV
 #   largo por mesa (Infoelectoral, Ministerio del Interior); por defecto, provisional_mirror/minsait_csv/1.1.
-# ANTERIOR (c): legacy/herramientas/adaptador_minsait_csv_pre_source_class_20261030.py
+# ANTERIOR (c): archivo/legacy/herramientas/adaptador_minsait_csv_pre_source_class_20261030.py
 # CAMBIOS 2026-10-29 (b): el contrato declara sources[0].retrieved_at (M07 lo exige; Extremadura fallaba).
-# ANTERIOR (b): legacy/herramientas/adaptador_minsait_csv_pre_retrieved_at_20261029.py
+# ANTERIOR (b): archivo/legacy/herramientas/adaptador_minsait_csv_pre_retrieved_at_20261029.py
 # CAMBIOS 2026-10-29: --production-eligible para contratos con owner_production_exception.
-# ANTERIOR: legacy/herramientas/adaptador_minsait_csv_pre_excepcion_20261029.py
+# ANTERIOR: archivo/legacy/herramientas/adaptador_minsait_csv_pre_excepcion_20261029.py
 from __future__ import annotations
 
 import argparse

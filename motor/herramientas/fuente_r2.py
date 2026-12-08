@@ -16,7 +16,7 @@ CAMBIOS: 1.2.0 (T-443, D-188): transición al árbol nuevo de R2. Una entrada de
   «no disponible» (rc 3). 1.0.0: fichero nuevo (T-299).
 MOTIVO: el ZIP por mesa de Infoelectoral vivía solo en un release del repositorio; pasa a R2 (arc-e/fuentes/interior/) con su sha256 en
   el índice motor/orchestracion/fuentes_r2.json y la 03 lo lee de R2 (el release queda como respaldo hasta confirmación del Operador).
-ANTERIOR: legacy/herramientas/fuente_r2_v1.2.0_20261122.py
+ANTERIOR: archivo/legacy/herramientas/fuente_r2_v1.2.0_20261122.py
 QUÉ HACE: `bajar <nombre> <destino>`: baja de R2 la clave del índice y verifica el sha256 (si no cuadra, borra y sale 53; si no hay objeto o
   credenciales, sale 3 sin tocar red externa). `subir <nombre> <fichero>`: verifica el sha256 del índice y sube con metadato sha256.
 USO: python motor/herramientas/fuente_r2.py bajar 02202307_MESA.zip infoelectoral-mesas.zip

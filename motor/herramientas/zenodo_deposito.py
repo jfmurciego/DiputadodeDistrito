@@ -14,9 +14,9 @@ CAMBIOS: 1.2.2 (T-678): solo el comentario de CONCEPTO_REAL (la serie vigente es
   Release mapas-v1.0.0), comprueba su sha256 contra el SHA256SUMS de la Release, escribe un SHA256SUMS solo con ellos y
   el LINAJE.json unido, cruzando territorio, versión y sha256 del M06 con el MAPAS.json.
 CAMBIOS 1.1.0: concepto nuevo solo si Zenodo rechaza EXACTAMENTE el cambio de tipo (campo upload_type) y solo con `--permitir-concepto-nuevo`; el resto de 400/422 falla cerrado con el borrador documentado; idempotencia por versión Y título; tiempo de espera ajustable. 1.0.0: fichero nuevo (T-388).
-ANTERIOR: legacy/herramientas/zenodo_deposito_v1.2.1_20261130.py
-ANTERIOR (1.2.0): legacy/herramientas/zenodo_deposito_v1.2.0_20261120.py
-ANTERIOR (1.1.0): legacy/herramientas/zenodo_deposito_v1.1.0_20261120.py
+ANTERIOR: archivo/legacy/herramientas/zenodo_deposito_v1.2.1_20261130.py
+ANTERIOR (1.2.0): archivo/legacy/herramientas/zenodo_deposito_v1.2.0_20261120.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/zenodo_deposito_v1.1.0_20261120.py
 QUÉ HACE: `preparar --lote D --version V --salida S`: del lote de una Release (paquetes, SHA256SUMS, MAPAS.json) deja en S
   solo los paquetes de los territorios de MAPAS.json, con su SHA256SUMS y LINAJE.json; fallo cerrado si falta o no cuadra algo.
   `linaje --dir D --salida F` une los LINAJE.json de los paquetes `ddd-*-v*.tar.gz` de D en un solo fichero.

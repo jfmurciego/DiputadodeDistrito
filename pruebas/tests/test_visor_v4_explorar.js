@@ -1,6 +1,6 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de interacción del Explorar de la V4 (T-423)
- * VERSIÓN: 1.3.0 · FECHA: 2026-11-29 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_explorar_v1.2.0_20261126.js
+ * VERSIÓN: 1.3.0 · FECHA: 2026-11-29 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_explorar_v1.2.0_20261126.js
  * CAMBIOS: 1.3.0 (T-536): enlace por distrito: con `DDD_ENLACE` (cadena de búsqueda) el arranque se prueba con esa dirección; al final se lanzan tres arranques: `?t=nac28&d=7&regla=dos` abre ese distrito, y un territorio o un distrito inexistente abren la vista general. 1.2.0 (T-501): `flush` espera a que no haya fetch ni sha256 pendientes (10 vueltas seguidas, tope 15 s) en vez de 60 vueltas fijas, que a veces no bastaban. 1.1.0 (T-456): sin aviso ni leyenda «sin valor oficial». 1.0.0: el Explorar de la V4 (web/visor/v4/mapa/explorar.js, copia de la V3 + capa «Doble vuelta») con un navegador simulado,
  *   la cartografía real de provincias y comunidades, el índice real de los 52 nac (datos/abiertos/INDEX.json) y CSV de doble vuelta
  *   sintéticos con su sha256. Esperados: literales (bloques y reglas escritos a mano), no recalculados con el código del visor. */

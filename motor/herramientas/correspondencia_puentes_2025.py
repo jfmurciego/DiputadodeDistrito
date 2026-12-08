@@ -272,8 +272,8 @@ def parte_coincide(espejo_dir: Path, destino: str, ev: dict, tol_rel: float = 1e
 
 
 def contratos_previos(root: Path) -> list[Path]:
-    """Copias de legacy/ de los contratos que T-703 corrigió: su estado antes del cambio, para que la tabla lo conserve."""
-    return sorted((root / "legacy/territorios").glob("*/config/*_2025_v*_20261203.yaml"))
+    """Copias de archivo/legacy/ de los contratos que T-703 corrigió: su estado antes del cambio, para que la tabla lo conserve."""
+    return sorted((root / "archivo/legacy/territorios").glob("*/config/*_2025_v*_20261203.yaml"))
 
 
 def informe_md(filas: list[dict], fuentes: dict, n_contratos: int) -> str:

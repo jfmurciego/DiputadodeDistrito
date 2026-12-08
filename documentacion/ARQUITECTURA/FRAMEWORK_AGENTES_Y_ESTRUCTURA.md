@@ -98,7 +98,7 @@ CLAUDE.local.md            notas personales (ignorado por git)
 
 **Skills a crear** (cada una de una página, con lo aprendido): `planificador`, `operador`, `implementador`, `lanzar-00`, `diagnosticar-run`, `revisar-pr`, `publicar-visor`, `presupuesto`, `diseñar-agente`. `cierre-sesion` ya existe.
 
-**Hooks prioritarios:** bloquear commit con marcas de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`); bloquear `git push --force`; avisar si se edita un fichero versionado sin subir su cabecera ni dejar copia en `legacy/`.
+**Hooks prioritarios:** bloquear commit con marcas de conflicto (`<<<<<<<`, `=======`, `>>>>>>>`); bloquear `git push --force`; avisar si se edita un fichero versionado sin subir su cabecera ni dejar copia en `archivo/legacy/`.
 
 **Permisos (`settings.json`):** permitir lectura (`gh api` de solo lectura, tests locales); pedir confirmación para dispatch de workflows y publicación; denegar force push y borrado de ramas. Probar si el clasificador de la sesión en la nube lo respeta: en la sesión del 02 al 07-11 bloqueó lanzamientos como «Production Deploy» y «Create Public Surface» aunque el propietario los hubiera autorizado.
 
@@ -179,7 +179,7 @@ Original en `referencias/META_AGENTE_ARQUITECTO_CONSTRUCTOR_v1.0.md` (1384 líne
 - El auto-merge no siempre actúa: el propietario fusiona; antes de empujar, comprobar que no hay marcas de conflicto y que el test de gobernanza pasa.
 - Los permisos de lanzamiento los da el propietario en el chat que ejecuta; el clasificador de la nube puede bloquear mensajes entre chats.
 - Un solo operador lanza. Tras un fallo, no relanzar: informar de la causa.
-- Gobernanza: cada fichero versionado sube su cabecera VERSIÓN y deja copia en `legacy/` con ANTERIOR. El número del registro se pregunta antes de añadir entradas (último visto en `main`: 1.0.94 el 07-11).
+- Gobernanza: cada fichero versionado sube su cabecera VERSIÓN y deja copia en `archivo/legacy/` con ANTERIOR. El número del registro se pregunta antes de añadir entradas (último visto en `main`: 1.0.94 el 07-11).
 
 ## 11. Estado del proyecto a 07-11-2026 y pendientes
 

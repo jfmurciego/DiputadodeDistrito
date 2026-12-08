@@ -3,10 +3,10 @@
 #   owner_production_exception, production_eligible y promotion_allowed en false, y el sha256 de un fichero de ensayo
 #   (64 hex, o la marca explícita «PENDIENTE_T333» hasta que el Operador suba el fichero; la 03 falla cerrado). Devuelven `rehearsal`.
 #   Formato del feed Minsait del 29-11: supuesto, sin documento; si no encaja → publicar SOLO con infoelectoral_mesas definitivo (propietario).
-# ANTERIOR (b): legacy/herramientas/resolver_contrato_minsait_provisional_pre_ensayo_20261114.py
+# ANTERIOR (b): archivo/legacy/herramientas/resolver_contrato_minsait_provisional_pre_ensayo_20261114.py
 # CAMBIOS 2026-10-29: owner_production_exception (decided_at, rationale, evidence, max_delta_ratio)
 #   hace production_eligible=true si la diferencia con el definitivo no supera el máximo.
-# ANTERIOR: legacy/herramientas/resolver_contrato_minsait_provisional_pre_excepcion_20261029.py
+# ANTERIOR: archivo/legacy/herramientas/resolver_contrato_minsait_provisional_pre_excepcion_20261029.py
 from __future__ import annotations
 
 import argparse

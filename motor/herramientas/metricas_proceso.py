@@ -4,18 +4,18 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.5
 CAMBIOS: 1.2.5 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/metricas_proceso_v1.2.4_20261207.py
+ANTERIOR: archivo/legacy/herramientas/metricas_proceso_v1.2.4_20261207.py
 NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
 FECHA: 2026-12-07
 ESTADO: candidato
 CAMBIOS 1.2.3: T-633 (D-243): «00 a la primera» se mide con las ejecuciones de p00-campana.yml («P00 Campaña»), no con la 00 borrada
   (ejecucion-completa-proyecto.yml). Filtro extraído a `runs_de_00`. El resto, idéntico.
-ANTERIOR (1.2.3): legacy/herramientas/metricas_proceso_v1.2.3_20261202.py
-  (1.2.3 = T-633; antes, 1.2.2: legacy/herramientas/metricas_proceso_v1.2.2_20261202.py)
+ANTERIOR (1.2.3): archivo/legacy/herramientas/metricas_proceso_v1.2.3_20261202.py
+  (1.2.3 = T-633; antes, 1.2.2: archivo/legacy/herramientas/metricas_proceso_v1.2.2_20261202.py)
   1.2.4 (revisor de #1191): el territorio del run de campaña es el tercer campo del run-name («P00 Campaña · campaña · {territorios} ·
   {elección} · {modo}»; varios, separados por comas, se reparten); `runs_de_00` excluye «Solo comprobar» y «prueba de humo».
 CAMBIOS 1.2.2: T-614: RUN_NAME acepta también el run-name nuevo de la 00 antigua («_P00 en retirada · 00 antigua · …»). El resto, idéntico.
-ANTERIOR (1.2.1): legacy/herramientas/metricas_proceso_v1.2.1_20261201.py
+ANTERIOR (1.2.1): archivo/legacy/herramientas/metricas_proceso_v1.2.1_20261201.py
 CAMBIOS 1.2.0: T-538 (medida viva de la tubería). (1) `motor_por_territorio`: de cada run de la 00, P10, P20 y P30 con territorio, minutos de
   job, de motor (pasos «Ejecutar módulo» y «P26 rehacer M06») y de entorno (preparar imagen, dependencias, checkout) y su
   porcentaje. (2) Presupuesto de tiempo (--presupuesto-min, 14): al agotarse se guarda lo hecho con la caché y `completo`=false;
@@ -28,9 +28,9 @@ CAMBIOS 1.1.1: T-215 (corte 5.0.0, paso 4), el run-name de la 00 empieza por «P
 CAMBIOS: runs por ventanas de fechas (bisecta si una ventana llega al tope de 1.000), reintentos con espera en la API,
   minutos de Actions = suma de la duración real de los jobs (caché por run), no el reloj del run (T-161).
 MOTIVO: T-155 (#615): con una sola consulta topada a 1.000 daba 5.920 min frente a 46.284 reales (27-10 → 10-11).
-ANTERIOR (1.2.4): legacy/herramientas/metricas_proceso_v1.2.0_20261201.py
+ANTERIOR (1.2.4): archivo/legacy/herramientas/metricas_proceso_v1.2.0_20261201.py
 CAMBIOS 1.2.1: T-596 (D-239), el run de CI pasa a llamarse «PAUT Automáticos» (mismo p90-automatico.yml); se aceptan los tres nombres.
-ANTERIOR (1.2.0): legacy/herramientas/metricas_proceso_v1.1.2_20261130.py
+ANTERIOR (1.2.0): archivo/legacy/herramientas/metricas_proceso_v1.1.2_20261130.py
 QUÉ HACE: con la API REST de GitHub (stdlib; token de GH_TOKEN/GITHUB_TOKEN, o `gh api` si no hay) y los ficheros del
   repo escribe motor/orchestracion/metricas_proceso.json (y un espejo opcional para el dashboard):
   - 00 por territorio: intentos hasta el primer éxito y % que pasan a la primera, por semana. El territorio sale de
@@ -530,7 +530,7 @@ def leer_costes(raiz):
     filas, notas = [], []
     for f in sorted(glob.glob(str(Path(raiz) / "**/LIBRO_DE_COSTES*.md"), recursive=True)):
         rel = str(Path(f).relative_to(raiz))
-        if rel.startswith("legacy/"):
+        if rel.startswith("archivo/legacy/"):
             continue
         for linea in Path(f).read_text(encoding="utf-8").splitlines():
             if linea.startswith("|"):

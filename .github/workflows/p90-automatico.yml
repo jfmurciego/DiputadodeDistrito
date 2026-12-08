@@ -3,7 +3,7 @@
 # VERSIÓN: 1.11.0
 # CAMBIOS: 1.11.0 (T-756): el guardián (con git y checkout, no la imagen de la suite) ejecuta `tests.test_t546_retirados_arbol` para que los topes de tamaño del árbol (820 MB, sin subirlo) dejen de saltarse «sin git».
 # CAMBIOS 1.10.0 (T-754, D-295): paso nuevo del guardián «Guardián de la mudanza del motor» (condición d: si la PR mueve ficheros a motor/ o toca el mapa, `mudanza.py huellas` y `blobs` contra la base); rutas de datos y PYTHONPATH con motor/; `revisor_comprobar` usa `exigir_revision.py` de main en motor/herramientas/ o, si main es anterior a la mudanza, en la raíz (`${E#motor/}`). D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: legacy/workflows/p90-automatico_v1.10.0_20261208.yml
+# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.10.0_20261208.yml
 # CAMBIOS 1.9.0: T-550 (D-287, propietario 05-12; excepción a T-293): la revisión independiente es obligatoria en toda PR que toque una ruta protegida,
 #   con o sin la etiqueta `revisar-ia`. `revisor_comprobar` decide con motor/herramientas/exigir_revision.py (código de `main`, sobre GET pulls/<n>/files; lista
 #   ausente, ilegible o de 3.000 ficheros = obligatoria) y da `listo` si hay etiqueta u obligación; sin `CLAUDE_CODE_OAUTH_TOKEN` o desde un fork, con
@@ -13,20 +13,20 @@
 #   no queda saltado sobre un HEAD obligatorio. Borrador (se re-evalúa en `ready_for_review`) y PR de Bot siguen exentos, a decidir por el propietario. Sin
 #   obligación ni etiqueta no cambia nada (saltado = cumplido).
 #   Disparadores, concurrencia, el resto de jobs y el prompt del revisor, idénticos. Lo vigila pruebas/tests/test_t550_enganche_revisor.py.
-# ANTERIOR (1.8.3): legacy/workflows/p90-automatico_v1.8.3_20261205.yml
+# ANTERIOR (1.8.3): archivo/legacy/workflows/p90-automatico_v1.8.3_20261205.yml
 # CAMBIOS 1.8.3: T-735 (orden del propietario en el chat de la tarea, 05-12: «Autorizo ampliar RUTAS_ROBOT a las autonómicas aut01–aut19»):
 #   RUTAS_ROBOT admite, para aut01..aut19, las mismas tres rutas YAML de la preparación territorial de 2025 que T-612b admitió para nac01..nac52:
 #   `config/autNN_2025.yaml` (la retrorreferencia ata el NN del nombre al de la carpeta), `config/fuentes_oficiales.yaml` y
 #   `evidencia/fuentes_territoriales/2025/<sha256>/<run>/fuentes_oficiales.yaml`. Nada más cambia; RUTAS_ROBOT_CON_PRUEBAS (T-637) sigue
 #   haciendo que un push de robot con contrato o declaración corra la batería completa. La captura y el cierre de «P00 Campaña» leen esta lista.
 # MOTIVO 1.8.3: P00 47367120519 (aut18 Ceuta, aut19 Melilla): P11 salió con CAPTURA_RUTA_NO_ROBOT; no es regresión de #1205 (T-612b solo cubrió nac).
-# ANTERIOR (1.8.2): legacy/workflows/p90-automatico_v1.8.2_20261205.yml
+# ANTERIOR (1.8.2): archivo/legacy/workflows/p90-automatico_v1.8.2_20261205.yml
 # CAMBIOS 1.8.2: T-724c (Planificador, opción B): `espejo-guiones-so.yml` (1.0.0) sale de la lista de Actions y pasa aquí como dos jobs,
 #   `espejo_macos` y `espejo_windows` (T-724c), con los mismos pasos. Solo en pull_request (opened, synchronize, reopened, como antes) y solo si el diff
 #   toca los guiones del espejo, `motor/herramientas/espejo_unico.py`, sus dos tests o este fichero (el equivalente del `paths:` del workflow retirado, que
 #   se vigilaba a sí mismo). Nueva salida `espejo_so` de `cambios`; sin base comparable corren. No son obligatorios: `pruebas` y `veredicto` no los esperan.
 #   Sin concurrency ni max-parallel propios (T-713: no hay matriz). Disparadores, permisos y el resto de jobs, idénticos.
-# ANTERIOR (1.8.1): legacy/workflows/p90-automatico_v1.8.1_20261204.yml
+# ANTERIOR (1.8.1): archivo/legacy/workflows/p90-automatico_v1.8.1_20261204.yml
 # CAMBIOS 1.8.1: T-713 (orden del Planificador; ampliación del propietario de arreglos urgentes de la CI, hasta el 05-12): (1) `concurrency` de
 #   WORKFLOW por PR con `cancel-in-progress: true`: un push (opened/synchronize/reopened) cancela toda la run anterior de esa PR, no solo sus
 #   jobs ya despachados. Los grupos por job no bastaban: el `pruebas` (y `guardian`) de una run vieja, ya en cola de runner, no
@@ -36,48 +36,48 @@
 #   vale 3 en `pull_request` y 256 (sin tope) en push a `main`, nocturna y demás, porque la CI de `main` es la que deja lanzar la P00. N se
 #   declara solo ahí; `pruebas/tests/test_t713_concurrencia_pr.py` lo exige. Sin permisos ni acciones nuevas; los grupos por job no cambian.
 # MOTIVO 1.8.1: cola de 22 jobs esperando runner con la P00 del lote 2 (run 47096278205) detrás de CI repetidas de PR.
-# ANTERIOR (1.8.0): legacy/workflows/p90-automatico_v1.8.0_20261204.yml
+# ANTERIOR (1.8.0): archivo/legacy/workflows/p90-automatico_v1.8.0_20261204.yml
 # CAMBIOS 1.8.0: T-677 (T-550): (1) `fusionar` pasa a `decidir_auto_merge.py` 1.2.0 la lista de ficheros de la PR (GET pulls/<n>/files):
 #   una PR que toca rutas protegidas (workflows, ganchos y ajustes de agentes, la herramienta de fusión y sus tests, controles obligatorios)
 #   no se fusiona sola. (2) `revisor` trabaja sobre `main` y trae el HEAD de la PR como referencia: sus instrucciones no salen de la PR.
 # MOTIVO 1.8.0: gobierno de las fusiones (revisión de seguridad T-677).
-# ANTERIOR (1.7.6): legacy/workflows/p90-automatico_v1.7.6_20261204.yml
+# ANTERIOR (1.7.6): archivo/legacy/workflows/p90-automatico_v1.7.6_20261204.yml
 # CAMBIOS 1.7.6: T-706b (orden del Planificador, CI aprobada por el propietario hasta el 05-12): la batería `suite` pasa de 5 a 6 grupos
 #   (`matrix.grupo` 1-6, `GRUPOS: 6` y «grupo n de 6»; el reparto LPT de `motor/herramientas/repartir_tests.py` es el mismo). Los check-runs pasan a
 #   `suite (1)`…`suite (6)`. Ningún `if`, `needs`, permiso ni paso cambia.
 # MOTIVO 1.7.6: con 5 grupos el peor `suite (n)` tardaba 8-14 min (suelo ~9,5 min por el total de CPU); con 6 baja a ~8 min.
-# ANTERIOR (1.7.5): legacy/workflows/p90-automatico_v1.7.5_20261204.yml
+# ANTERIOR (1.7.5): archivo/legacy/workflows/p90-automatico_v1.7.5_20261204.yml
 # CAMBIOS 1.7.5: T-707: el job `guardian` (árbol completo, sin DDD_SKIP_LEGACY_CHECK) corre `test_t585_poda_legacy_workflows`, `test_t545_legacy`
-#   y los tests de legacy de `test_workflow_safety` y `test_r038_operacion_limpia`, que en la imagen de pruebas se saltan (sin `legacy/` completo).
+#   y los tests de legacy de `test_workflow_safety` y `test_r038_operacion_limpia`, que en la imagen de pruebas se saltan (sin `archivo/legacy/` completo).
 #   Un paso nuevo con PyYAML; disparadores, permisos y el resto de pasos, idénticos.
-# ANTERIOR (1.7.4): legacy/workflows/p90-automatico_v1.7.4_20261203.yml
+# ANTERIOR (1.7.4): archivo/legacy/workflows/p90-automatico_v1.7.4_20261203.yml
 # CAMBIOS 1.7.4: T-637 (orden del Planificador): un push de robot que toque `motor/territorios/*/config/` o una `fuentes_oficiales.yaml`
 #   (RUTAS_ROBOT_CON_PRUEBAS) corre la batería completa aunque esas rutas estén en RUTAS_ROBOT (D-249, que solo existe para que
 #   la captura de «P00 Campaña» las admita). Solo restringe: RUTAS_ROBOT y la captura no cambian.
 # MOTIVO 1.7.4: cierre de Tarragona (592d78b3): un cierre que solo tocara contrato y declaración entraría en main con el guardián.
-# ANTERIOR (1.7.3): legacy/workflows/p90-automatico_v1.7.3_20261202.yml
-# ANTERIOR: legacy/workflows/p90-automatico_v1.7.2_20261201.yml
+# ANTERIOR (1.7.3): archivo/legacy/workflows/p90-automatico_v1.7.3_20261202.yml
+# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.7.2_20261201.yml
 # CAMBIOS 1.7.3: T-630 (D-233, D-242; frente R2): PAUT deja de subir artefactos a GitHub. Los cinco que subía (`n08-cinco-provincias-cusec-original`,
 #   `ci-unittest-<run>-<intento>-grupo-<n>`, `validaciones-contratos-<run>`, `ddd-documentacion-<sha>`, `visor-publico-verificado-<run>`) eran
 #   diagnósticos de solo-en-fallo, con retención de 1 día, y ningún job ni workflow los descarga (ni bajada de artefactos ni
 #   `descargar_artefacto`; desde la nube tampoco se bajan): el motivo de quitarlos en vez de pasarlos a R2 es que no tienen consumidor. Lo que
 #   enseñaban sigue en el log del paso (`tee ci-*.log`, validaciones impresas, salida de `zensical`). Sin secretos nuevos ni acciones nuevas; no
 #   se toca ningún `if`, `needs` ni permiso. `pruebas/tests/test_t630_paut_sin_artefactos.py` impide que vuelvan.
-# ANTERIOR (1.7.2): legacy/workflows/p90-automatico_v1.7.1_20261201.yml
+# ANTERIOR (1.7.2): archivo/legacy/workflows/p90-automatico_v1.7.1_20261201.yml
 # CAMBIOS 1.7.2: T-623: el job `web` ejecuta los tests de navegador de la V4 en vez de omitirlos: instala Playwright (versión fijada) y su
 #   Chromium en un directorio temporal (paso «(T-623)»), exporta DDD_EXIGE_PLAYWRIGHT=1 (si falta, el test FALLA, no se omite) y añade
 #   `tests.test_t621_portada_solape` (la frase de la portada no pisa el mapa) a las pruebas del job. `RUTAS_WEB` admite
 #   `pruebas/tests/test_t621_portada_solape.(py|js)`: una PR que solo toca la portada y ese test pasa por `web`. Además `cambios` da la salida
 #   `web_navegador`: `web` corre también junto a la batería completa cuando la PR o el push toca `web/visor/v4/`, un test de la V4, el test del solape
 #   o este workflow, y en la nocturna; `pruebas` exige que, si corrió, esté en verde. Sin permisos nuevos ni acciones nuevas.
-# ANTERIOR (1.7.1): legacy/workflows/p90-automatico_v1.7.0_20261201.yml
+# ANTERIOR (1.7.1): archivo/legacy/workflows/p90-automatico_v1.7.0_20261201.yml
 # CAMBIOS 1.7.1: T-612b (D-249; orden del propietario en el chat de la tarea, 01-12): RUTAS_ROBOT admite tres rutas YAML que la
 #   preparación territorial de 2025 escribe y la captura de «P00 Campaña» rechazaba (CAPTURA_RUTA_NO_ROBOT, código 3; Tarragona):
 #   `motor/territorios/nacNN/config/nacNN_2025.yaml`, `motor/territorios/nacNN/config/fuentes_oficiales.yaml` y
 #   `motor/territorios/nacNN/evidencia/fuentes_territoriales/2025/<sha256>/<run>/fuentes_oficiales.yaml`, solo nac01..nac52 y 2025.
 #   En la 1, `\3` (el NN de la carpeta; grupo 3 de la lista) obliga a que el nombre lleve el mismo NN.
 #   Un push de robot que solo toque esas rutas pasa el guardián y la nocturna, no la batería completa. El resto, idéntico.
-# ANTERIOR (1.7.0): legacy/workflows/p90-automatico_v1.6.0_20261201.yml
+# ANTERIOR (1.7.0): archivo/legacy/workflows/p90-automatico_v1.6.0_20261201.yml
 # CAMBIOS 1.7.0: T-596 (D-239), PR 1 de 2: «PAUT Automáticos» junta P90, la fusión automática y el revisor de PR en este fichero (se
 #   conserva la ruta: la leen `campana_estado.py`, `metricas_proceso.py` y la fusión). (1) Revisor: jobs `revisor_comprobar`,
 #   `revisor` y `veredicto` (copia de `revisor-pr.yml` 1.1.4; el check `veredicto` del ruleset conserva el nombre); `pull_request`
@@ -89,9 +89,9 @@
 #   run, `decidir_auto_merge.py`, squash REST con título y cuerpo vacío). `auto-merge.yml` y `revisor-pr.yml` siguen hasta la PR 2:
 #   la fusión vieja solo atiende runs que aún se llamen «P90 Automático» (referencias de merge anteriores). El disparo de la IA de
 #   cierre por «P00 Campaña» no cambia.
-# ANTERIOR (1.6.0): legacy/workflows/p90-automatico_v1.5.6_20261130.yml
+# ANTERIOR (1.6.0): archivo/legacy/workflows/p90-automatico_v1.5.6_20261130.yml
 # CAMBIOS 1.6.0: T-583 (D-232; diseño T-547, #1080): CI por niveles. `cambios` marca `documentacion=true` cuando el diff entero casa con
-#   `RUTAS_DOC` (lista cerrada: `docs/` salvo código —`.py`, `.sh`, `.js`…—, `CLAUDE.md`, `.claude/rules|skills/*.md`, `legacy/docs/*.md`), con fallo cerrado (sin base, diff
+#   `RUTAS_DOC` (lista cerrada: `docs/` salvo código —`.py`, `.sh`, `.js`…—, `CLAUDE.md`, `.claude/rules|skills/*.md`, `archivo/legacy/docs/*.md`), con fallo cerrado (sin base, diff
 #   vacío, `grep` con rc > 1 o lista de módulos vacía → batería completa). PR solo de documentación (nivel 1): la batería completa no corre;
 #   el job `documentacion` (2 grupos) ejecuta los módulos de `pruebas/tests/` que citan `docs/`, `"docs"`, `CLAUDE.md` o `.claude` (búsqueda en el
 #   run; también los que usan un ayudante `pruebas/tests/_*.py` o `generar_*.py` que los cita) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
@@ -100,26 +100,26 @@
 # NOMBRE DE VERSIÓN: PAUT Automáticos — CI, fusión automática, revisor de PR, IA de cierre de campaña, métricas y medición de la web
 # FECHA: 2026-12-01
 # ESTADO: candidato
-# ANTERIOR (1.5.6): legacy/workflows/p90-automatico_v1.5.5_20261130.yml
+# ANTERIOR (1.5.6): archivo/legacy/workflows/p90-automatico_v1.5.5_20261130.yml
 # CAMBIOS 1.5.6: T-556 (como T-510 en P40 1.8.0; D-232, opción A): `publicar_web` y `limpiar_pruebas` declaran `environment: publicacion`, donde
 #   el propietario puso R2_SITIO_*, R2_WEB_* y sus buckets; sin entorno no los recibían. `pruebas_web` (corre en las PR) sigue sin entorno: el
 #   entorno protegido rechaza las ramas de PR; usa solo las claves de pruebas (R2_PRUEBAS_*), del repositorio. El resto, idéntico.
-# ANTERIOR (1.5.5): legacy/workflows/p90-automatico_v1.5.4_20261130.yml
+# ANTERIOR (1.5.5): archivo/legacy/workflows/p90-automatico_v1.5.4_20261130.yml
 # CAMBIOS 1.5.5: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: `cambios`, `guardian`, `suite`, `contratos`, `docs`, `productos` y `estado_vivo` con `contents: read` (también `pruebas`, que solo agrega `needs`: `test_t366_p90_equivalencia` exige los permisos efectivos de antes). Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
-# ANTERIOR (1.5.4): legacy/workflows/p90-automatico_v1.5.3_20261126.yml
+# ANTERIOR (1.5.4): archivo/legacy/workflows/p90-automatico_v1.5.3_20261126.yml
 # CAMBIOS 1.5.4: T-505 (D-211): el job `guardian` de las PR añade el paso «sin Co-authored-by ni Claude-Session» (`comprobar_guardian_main.py coautores`, base..head). El resto, idéntico.
-# ANTERIOR (1.5.3): legacy/workflows/p90-automatico_v1.5.2_20261124.yml
+# ANTERIOR (1.5.3): archivo/legacy/workflows/p90-automatico_v1.5.2_20261124.yml
 # CAMBIOS 1.5.3: T-457 (orden del propietario, 24-11): el pie del comentario del forense deja de nombrar el modelo: «_Forense automático (solo lectura; …)» (antes «(Sonnet, solo lectura; …)»). El resto, idéntico.
-# ANTERIOR (1.5.2): legacy/workflows/p90-automatico_v1.5.1_20261123.yml
+# ANTERIOR (1.5.2): archivo/legacy/workflows/p90-automatico_v1.5.1_20261123.yml
 # CAMBIOS 1.5.2: T-450 §4 / D-199: el paso de `medir_web` recibe el secreto del repositorio `MEDICION_CDN` (lo crea el propietario; el
 #   mismo valor que la regla del CDN) y `motor/herramientas/medir_web.py` 1.2.0 lo envía como cabecera `X-DDD-Medicion` solo a
 #   diputadodedistrito.es, desde un fichero temporal (nunca en la línea de órdenes ni en la tabla). Sin el secreto, mide como hasta ahora. El resto, idéntico.
-# ANTERIOR (1.5.1): legacy/workflows/p90-automatico_v1.5.0_20261123.yml
+# ANTERIOR (1.5.1): archivo/legacy/workflows/p90-automatico_v1.5.0_20261123.yml
 # CAMBIOS 1.5.1: T-430 3c, menores del revisor de #989: (a) la comprobación de orden de `publicar_web` no depende de la lista de `compare`
 #   (máx. 300 ficheros): con `ahead_by` 0 publica; con 300 o más ficheros no publica (fallo cerrado); (b) aviso visible (`::warning::`)
 #   cuando la web en R2 se queda atrás hasta la siguiente P40: un push a main que toca `web/visor/v4/` con otros ficheros (`cambios`) y una
 #   publicación omitida por una V4 posterior. El resto, idéntico.
-# ANTERIOR (1.5.0): legacy/workflows/p90-automatico_v1.4.1_20261123.yml
+# ANTERIOR (1.5.0): archivo/legacy/workflows/p90-automatico_v1.4.1_20261123.yml
 # CAMBIOS 1.5.0: T-430 paso 3c (D-194, pregunta 7 de REDISENO_R2: publicar la web sola al fusionar, aprobada expresamente por el propietario):
 #   en un push a `main` cuyos ficheros son SOLO de la web (la misma lista `RUTAS_WEB` y el mismo fallo cerrado que el atajo de las PR) y
 #   tocan `web/visor/v4/`, `cambios` marca `publicar_web=true` (`web` sigue siendo solo de PR: en `main` corre la batería completa) y el job
@@ -130,9 +130,9 @@
 #   Solo con `guardian` y `suite` de ese push en verde, la V4 con `node --check`, un único commit sobre el anterior (si no, no publica) y
 #   sin una V4 posterior ya en `main` (orden); el montaje aborta si un nombre nuevo de la V4 pisaría el sitio o hay enlaces simbólicos.
 #   Arregla además el `rc` del bloque de 3b, que bajo `bash -e` abortaba `cambios` en una PR solo de la web.
-# ANTERIOR (1.4.1): legacy/workflows/p90-automatico_v1.4.0_20261123.yml
+# ANTERIOR (1.4.1): archivo/legacy/workflows/p90-automatico_v1.4.0_20261123.yml
 # CAMBIOS 1.4.1: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.4.0): legacy/workflows/p90-automatico_v1.3.0_20261123.yml
+# ANTERIOR (1.4.0): archivo/legacy/workflows/p90-automatico_v1.3.0_20261123.yml
 # CAMBIOS 1.4.0: T-430 paso 3b (D-194, pregunta 6 de REDISENO_R2: atajo de CI aprobado expresamente por el propietario): en una PR cuyos ficheros
 #   son SOLO de la web (`web/visor/v4/…`, sus tests `pruebas/tests/test_visor_v4*` y la entrada de `documentacion/registro/`), `cambios` marca `web=true`: la
 #   batería completa (`suite`) no corre y en su lugar corre el job `web` (las pruebas de la V4, T-428, sin terceros, T-220 y vista de
@@ -158,7 +158,7 @@
 #   `issues: write`, comenta en el issue de la campaña (título «P00 Campaña…», una vez por run, abierto, no PR y citando el run). SIN job `resultado` en la 00 (PR 3 de T-379) esto NO dispara: la PR 3 no debe
 #   fusionarse sin un job llamado exactamente `resultado`. Sin cambio en los demás jobs.
 #   1.0.0 (T-366, D-129/D-130): fichero nuevo. Sustituye a pruebas-plataforma 1.10.4, forense-00 1.0.2 y el job `metricas` de
-#   mantenimiento-programado 1.0.3 (copias en legacy/workflows/). NO absorbe, a propósito y a la espera del propietario:
+#   mantenimiento-programado 1.0.3 (copias en archivo/legacy/workflows/). NO absorbe, a propósito y a la espera del propietario:
 #   - revisor-pr.yml: el check `veredicto` necesita `labeled`/`ready_for_review`; en el workflow que define `pruebas` crearían un check-run
 #     `pruebas` skipped (otra suite) sobre el HEAD que el ruleset cuenta como cumplido.
 #   - auto-merge.yml (1.3.0, solo disparador: workflow_run de «P90 Automático»): GitHub rechaza un `workflow_run` que se nombra a sí
@@ -232,10 +232,10 @@ jobs:
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
           RUTAS_WEB: '^(web/visor/v4/.+|pruebas/tests/test_visor_v4[^/]*\.(py|js)|pruebas/tests/test_t621_portada_solape\.(py|js)|documentacion/registro/[^/]+\.md)$'
-          RUTAS_DOC: '^((docs|documentacion|archivo/docs)/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
+          RUTAS_DOC: '^((docs|documentacion|archivo/docs)/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|archivo/legacy/docs/.+\.md)$'
           LECTORES_DOC: 'docs/|documentacion/|archivo/docs/|["'']docs["'']|["'']documentacion["'']|CLAUDE\.md|\.claude'
           BARRIDOS_DOC: 'pruebas/tests/test_t220_renombrado.py pruebas/tests/test_r015_invariantes.py'
-          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/datos/.+\.(json|csv|md))$'
+          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|archivo/legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/config/(aut\6_2025|fuentes_oficiales)\.yaml|motor/territorios/aut(0[1-9]|1[0-9])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml|motor/datos/.+\.(json|csv|md))$'
           RUTAS_ROBOT_CON_PRUEBAS: '^motor/territorios/[^/]+/config/|(^|/)fuentes_oficiales\.yaml$'  # T-637: contrato y declaración de fuentes: batería completa aunque sean de robot
         run: |
           set -uo pipefail
@@ -929,11 +929,11 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python motor/herramientas/numerar_registro.py | tee .ddd-numeracion.txt
-            if git diff --quiet && [[ -z "$(git ls-files --others --exclude-standard legacy/docs)" ]]; then
+            if git diff --quiet && [[ -z "$(git ls-files --others --exclude-standard archivo/legacy/docs)" ]]; then
               echo "Sin entradas pendientes."; exit 0
             fi
             python motor/herramientas/comprobar_guardian_main.py registro
-            git add documentacion/REGISTRO_DE_CAMBIOS.md legacy/docs
+            git add documentacion/REGISTRO_DE_CAMBIOS.md archivo/legacy/docs
             git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de documentacion/registro"
             if git push origin HEAD:main; then exit 0; fi
             echo "::warning::push rechazado (intento $intento); main avanzó, se renumera."

@@ -1,7 +1,7 @@
 """Version: 1.0.3; name: pre-M04 evidence pipeline tests; date: 2026-11-14.
 Scope: reaccredit only sources whose current evidence fails the topology gate.
 Status: candidate. Change/reason: T-322 the aut19 "pre-M04 missing" case runs on the frozen pre-r3 root (pruebas/tests/fixtures/previo_r3), not on live state that a new P10 rewrites. Before (1.0.2): the real-territory case runs on the frozen root aee8215e.
-Previous: legacy/tests/test_pre_m04_evidence_pipeline_v1.0.2_20261029.py.
+Previous: archivo/legacy/tests/test_pre_m04_evidence_pipeline_v1.0.2_20261029.py.
 """
 from __future__ import annotations
 

@@ -3,7 +3,7 @@ PROYECTO: Diputado de Distrito
 PRUEBA: permisos de P80 (T-302, T-369)
 VERSIÓN: 1.1.1
 CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t302_permisos_almacen_v1.1.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t302_permisos_almacen_v1.1.0_20261207.py
 FECHA: 2026-12-07
 CAMBIO: T-369: el job `archivar_almacen_m06` (único con contents: write) se retiró con bateria-motor.yml; P80 queda solo en lectura.
 ANTERIOR (1.1.0): 1.0.0 (T-302).

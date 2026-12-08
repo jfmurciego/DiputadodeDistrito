@@ -2,7 +2,7 @@
 # CLASE: interfaz operativa principal
 # VERSIÓN: 1.1.1
 # CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: legacy/workflows/p30-resultados-electorales_v1.1.0_20261207.yml
+# ANTERIOR: archivo/legacy/workflows/p30-resultados-electorales_v1.1.0_20261207.yml
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -10,7 +10,7 @@
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Producto territorial, auditoría, paquete
 #   electoral y evidencia de la puerta 03 de R2 (la identidad de la puerta 02 llega en `territorial_product_artifact_digest`); M08
 #   archivado desde R2.
-# ANTERIOR (1.0.9): legacy/workflows/p30-resultados-electorales_v1.0.9_20261204.yml
+# ANTERIOR (1.0.9): archivo/legacy/workflows/p30-resultados-electorales_v1.0.9_20261204.yml
 # CAMBIOS 1.0.9: T-721: toda descarga de artefactos de este workflow pasa por `motor/herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
@@ -20,18 +20,18 @@
 #   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.0.9: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
 #   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
-# ANTERIOR (1.0.8): legacy/workflows/p30-resultados-electorales_v1.0.8_20261204.yml
+# ANTERIOR (1.0.8): archivo/legacy/workflows/p30-resultados-electorales_v1.0.8_20261204.yml
 # CAMBIOS 1.0.8: T-694: (a) con `campana`, «Verificar elegibilidad» exige `artifact_namespace` = `campaign-<este run>-<intento>--
 #   <ranura>--<territorio>`; si no, para cerrado con 23 «P30_ARTIFACT_NAMESPACE_SIN_TERRITORIO» antes de subir nada.
 #   (b) Las búsquedas de un artefacto por nombre consultan `artifacts?name=` y exigen uno solo (producto y auditoría
 #   territoriales, paquete electoral explícito); la búsqueda por prefijo del paquete electoral lee todas las páginas.
 # MOTIVO 1.0.8: run 46961719612 (15 territorios): nombres sin territorio en el mismo run y listados cortados a 100 artefactos.
-# ANTERIOR (1.0.7): legacy/workflows/p30-resultados-electorales_v1.0.7_20261202.yml
+# ANTERIOR (1.0.7): archivo/legacy/workflows/p30-resultados-electorales_v1.0.7_20261202.yml
 # CAMBIOS 1.0.7: T-573 PR-3: input `territorial_product_artifact_digest`. Si el producto territorial del run indicado ya no está vivo
 #   en Actions y llega su digest, «Localizar producto territorial certificado» lo lee de la copia durable con el localizador (sha256
 #   verificado; la auditoría, atada a ese sha256 por el manifiesto de R2) y las dos descargas de Actions se saltan. Bytes que no
 #   casan: se para con 45. Con el artefacto vivo, igual que 1.0.6. R2 por la CLI aws del runner, sin pip.
-# ANTERIOR (1.0.6): legacy/workflows/p30-resultados-electorales_v1.0.6_20261130.yml
+# ANTERIOR (1.0.6): archivo/legacy/workflows/p30-resultados-electorales_v1.0.6_20261130.yml
 # CAMBIOS 1.0.6: T-379 PR 3b (opción A; humo 44615209522 en verde): con campaña, los pasos de registro de `incorporar` (doble
 #   vuelta, persistidor, archivo en origen, disponibilidad) YA NO se saltan: corren en ensayo («Registro en ensayo (campaña)»
 #   tras la credencial, que sigue saltada; `origin` local) y «Capturar el registro (campaña)» sube el cambio a R2 para el cierre.
@@ -39,9 +39,9 @@
 #   por territorio: en una campaña todos comparten run). Sin campaña, idéntico a la 1.0.5 (pruebas/tests/_t379_3b.deshacer).
 # ANTERIOR (1.0.5): p30-resultados-electorales_v1.0.5_20261129.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.5: T-460 (propietario 25-11): la tabla de bloques nacional se elige entre `bloques_partidos_2*.csv` (la autonómica `bloques_partidos_autonomicas_*` ganaba por orden alfabético); la vigente pasa a ser bloques_partidos_2026-11-25.csv («Derecha nacional»).
-# ANTERIOR (1.0.4): legacy/workflows/p30-resultados-electorales_v1.0.4_20261125.yml
+# ANTERIOR (1.0.4): archivo/legacy/workflows/p30-resultados-electorales_v1.0.4_20261125.yml
 # CAMBIOS 1.0.4: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.3): legacy/workflows/p30-resultados-electorales_v1.0.3_20261123.yml
+# ANTERIOR (1.0.3): archivo/legacy/workflows/p30-resultados-electorales_v1.0.3_20261123.yml
 # CAMBIOS 1.0.3: T-409 (revisión de #911): el directorio `doble_vuelta/` existe solo si `doble_vuelta_cobertura.py` y `doble_vuelta.py` terminan bien (trap que lo borra si no);
 #   sin él el paso de archivo no pasa `--extra`, así que no se archiva una salida parcial. Ambas herramientas llevan `--alias` (motor/configuracion/alias_partidos_generales.csv, #914).
 # CAMBIOS 1.0.2: T-409 (D-171): tras M08, `motor/herramientas/doble_vuelta.py` (dv_base, dv_A, dv_B) y `doble_vuelta_cobertura.py` (% de votos sin casar con la
@@ -50,17 +50,17 @@
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
-# ANTERIOR (1.1.0): legacy/workflows/p30-resultados-electorales_v1.0.2_20261119.yml
-# ANTERIOR (1.0.1): legacy/workflows/p30-resultados-electorales_v1.0.1_20261119.yml
-# ANTERIOR (1.0.0): legacy/workflows/p30-resultados-electorales_v1.0.0_20261117b.yml
+# ANTERIOR (1.1.0): archivo/legacy/workflows/p30-resultados-electorales_v1.0.2_20261119.yml
+# ANTERIOR (1.0.1): archivo/legacy/workflows/p30-resultados-electorales_v1.0.1_20261119.yml
+# ANTERIOR (1.0.0): archivo/legacy/workflows/p30-resultados-electorales_v1.0.0_20261117b.yml
 # CAMBIOS 1.0.0: T-376 (D-137, migración paso 7). Fichero nuevo: sustituye a `incorporacion-resultados-electorales.yml` 2.0.8 («P40 Resultados electorales») y a
 #   `_reutilizable-incorporacion-electoral.yml` 1.3.0 (este va DENTRO: los pasos de `preparar`, `incorporar` y `registrar` de antes, en un solo job).
 #   Botón: solo `territorio` (UN código, p. ej. aut12; sin matriz, sin run id: producto territorial certificado y paquete
 #   electoral vigente desde el catálogo). Edición fijada en el código (2025). Entradas técnicas solo por workflow_call (la 00, job `incorporar`).
 # D-148 (aplicado): el botón admite UN territorio por ejecución, sin condición; varios en paralelo los da P00 (cada llamada por `workflow_call` es un territorio,
 #   con su propio `artifact_namespace` si la 00 lo pasa). Sin matriz, sin `fromJSON`, sin reutilizable interno.
-# ANTERIOR: ninguna (fichero nuevo); sustituye a legacy/workflows/incorporacion-resultados-electorales_v2.0.8_20261116.yml
-#   y legacy/workflows/_reutilizable-incorporacion-electoral_v1.3.0_20261116.yml
+# ANTERIOR: ninguna (fichero nuevo); sustituye a archivo/legacy/workflows/incorporacion-resultados-electorales_v2.0.8_20261116.yml
+#   y archivo/legacy/workflows/_reutilizable-incorporacion-electoral_v1.3.0_20261116.yml
 # NOMBRE DE VERSIÓN: P30 Resultados electorales
 # ESTADO: candidato
 # QUÉ HACE: consume un producto territorial certificado y resultados electorales preparados, agrega los resultados por distrito, genera el producto

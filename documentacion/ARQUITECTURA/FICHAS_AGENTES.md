@@ -6,7 +6,7 @@ FECHA: 2026-11-17
 ESTADO: vigente (incorporado en skills por T-77)
 CAMBIOS: T-383 (17-11): nombres de workflows migrados (P10, P90). T-77. Topes de coste por chat, ficha del ingeniero de motor, libro de costes de chats, estados en skills.
 MOTIVO: incorporar los veredictos INCORPORAR de T-75.
-ANTERIOR: legacy/2026-11-17_t383_docs/FICHAS_AGENTES_v1.1.0.md
+ANTERIOR: archivo/legacy/2026-11-17_t383_docs/FICHAS_AGENTES_v1.1.0.md
 -->
 
 # Fichas de roles y agentes de DDD
@@ -77,7 +77,7 @@ Comunes a todos los chats, salvo que se diga otra cosa:
 | Agente | Estado | Qué cubre hoy esa función |
 |---|---|---|
 | Agente de fuentes (P10) | no existe | `p10-fuentes.yml` (antes `preparacion-fuentes.yml`), huellas sha256 de fuentes, espejo Infoelectoral (`CLAUDE.md`) |
-| Analista electoral (P40) | no existe | `resultados-ligeros.yml` (retirado; copias en `legacy/workflows/`), T-53/T-55/T-56 (scripts de hemiciclo) |
+| Analista electoral (P40) | no existe | `resultados-ligeros.yml` (retirado; copias en `archivo/legacy/workflows/`), T-53/T-55/T-56 (scripts de hemiciclo) |
 | Redactor académico (P60) | no existe | nada; P60 sin empezar |
 
 ## 4. Estados y handoff

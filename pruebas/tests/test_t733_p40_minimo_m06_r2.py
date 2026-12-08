@@ -5,11 +5,11 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2
 CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.1_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.1_20261207.py
 NOMBRE DE VERSIÓN: Mínimo M06 de R2 en la P40 de campaña
 FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR (1.0.1): legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.0_20261204.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.0_20261204.py
 CAMBIOS 1.0.1: T-598b (P40 1.14.0): la descarga de campaña mira antes los productos de R2 (`producto_r2.py`, ruta absoluta en el
   ensayo); la `aws` de prueba contesta «no existe» a sus consultas (una campaña anterior a T-598b no tiene nada en
   `ci-productos/`), y el control «antes» deshace primero T-598b. El resto del ensayo, igual.
@@ -281,7 +281,7 @@ def _deshacer_pythonpath_t754(o):
 class Cabeceras(unittest.TestCase):
     def test_deshacer_devuelve_la_1_12_1(self):
         cur = yaml.safe_load(WF.read_text(encoding="utf-8"))
-        old = yaml.safe_load((ROOT / "legacy" / "workflows" / "p40-publicacion_v1.12.1_20261204.yml").read_text(encoding="utf-8"))
+        old = yaml.safe_load((ROOT / "archivo/legacy" / "workflows" / "p40-publicacion_v1.12.1_20261204.yml").read_text(encoding="utf-8"))
         self.assertNotEqual(cur["jobs"], old["jobs"])
         from tests import _t746b  # T-746b (P40 1.15.0): sin el `exit 1` del resumen de la subida a R2
         cur = _deshacer_pythonpath_t754(cur)  # T-754: la copia legacy ya lleva las rutas de motor/, no el PYTHONPATH nuevo

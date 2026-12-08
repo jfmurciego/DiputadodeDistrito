@@ -1,6 +1,6 @@
 """T-527 (E-1 de T-509): el espejo de los productos del registro del visor lista N de N objetos y falla si falta uno.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t527_espejo_registro_v1.0.1_20261206.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t527_espejo_registro_v1.0.1_20261206.py
 
 (1) Registro real: el espejo tiene exactamente las entradas del registro, contadas desde el propio fichero y sin número fijo (T-746d; antes 481→483→487 se rompía con cada P00/P40).
 (2) Repositorio temporal con los N blobs: ensayo = 0, árbol y commit deterministas, sin referencia; cada objeto pasa `git cat-file -e`.

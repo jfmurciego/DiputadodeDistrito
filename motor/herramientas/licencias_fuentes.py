@@ -5,12 +5,12 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.1 · FECHA: 2026-12-01 · ESTADO: candidato
 CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/licencias_fuentes_v1.1.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/licencias_fuentes_v1.1.0_20261207.py
 CAMBIOS: 1.1.0 (T-605): regla del Callejero del Censo Electoral del INE (aviso legal: reutilización citando la fuente), acreditada en archivo/docs/ESTUDIOS/T482_BUSCA_TU_DISTRITO/LICENCIA_INE.md. 1.0.0: fichero nuevo.
 MOTIVO: las 651 fuentes de motor/orchestracion/fuentes_r2.json no llevaban licencia. Una licencia no se escribe de memoria:
   cada regla cita el fichero del repositorio donde consta y la frase que lo prueba; si esa frase ya no está en el fichero,
   la comprobación falla. Lo que ninguna regla acredita queda «sin acreditar» (y se cuenta aparte), nunca se rellena.
-ANTERIOR (1.1.0): legacy/herramientas/licencias_fuentes_v1.0.0_20261201.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/licencias_fuentes_v1.0.0_20261201.py
 QUÉ HACE: asigna a cada entrada de `fuentes` el campo `licencia` = {estado, texto, fuente} (acreditada) o
   {estado: «sin acreditar», motivo}. Reglas por origen_url:
   - Ministerio del Interior (Infoelectoral): `license` de motor/configuracion/contratos_infoelectoral.yaml.

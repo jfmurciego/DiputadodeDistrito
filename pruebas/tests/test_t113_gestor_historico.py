@@ -2,15 +2,15 @@
 
 VERSIÓN: 1.1.4 · FECHA: 2026-12-07
 CAMBIOS: 1.1.4 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t113_gestor_historico_v1.1.3_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t113_gestor_historico_v1.1.3_20261207.py
 CAMBIOS 1.1.3 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS: 1.1.2 (T-591a-3c): `gestor_campanas_2 lanzar` ya no existe (se retiró con el Gestor): argparse lo rechaza con 2.
-ANTERIOR (1.1.1): legacy/tests/test_t113_gestor_historico_v1.1.1_20261112.py
+ANTERIOR (1.1.1): archivo/legacy/tests/test_t113_gestor_historico_v1.1.1_20261112.py
 CAMBIOS: 1.1.0 (T-247): el plan se evalúa sobre una raíz con el INDEX de M06 publicados congelado (52 circunscripciones,
   pruebas/tests/fixtures/t247_m06_publicados_52.json) y composiciones presentes; antes leía datos/abiertos/INDEX.json vivo, que
   reescribe la 05 del bot (9c0cab12 lo dejó en 17 territorios, sin Huesca) y ponía main en rojo sin tocar este código.
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR (1.1.3): legacy/tests/test_t113_gestor_historico_v1.1.2_20261201.py
+ANTERIOR (1.1.3): archivo/legacy/tests/test_t113_gestor_historico_v1.1.2_20261201.py
 Valores esperados de fuentes independientes: códigos INE de provincia (Huesca 22, Teruel 44, Zaragoza 50) y las 52
 circunscripciones del Congreso. No se fija cuántas tienen M06 publicado (cambia con cada 00): lo no soportado se prueba
 con un territorio inexistente.

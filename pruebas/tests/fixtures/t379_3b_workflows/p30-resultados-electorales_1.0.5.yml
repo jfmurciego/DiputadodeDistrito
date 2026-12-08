@@ -2,9 +2,9 @@
 # CLASE: interfaz operativa principal
 # VERSIÓN: 1.0.5
 # CAMBIOS 1.0.5: T-460 (propietario 25-11): la tabla de bloques nacional se elige entre `bloques_partidos_2*.csv` (la autonómica `bloques_partidos_autonomicas_*` ganaba por orden alfabético); la vigente pasa a ser bloques_partidos_2026-11-25.csv («Derecha nacional»).
-# ANTERIOR (1.0.4): legacy/workflows/p30-resultados-electorales_v1.0.4_20261125.yml
+# ANTERIOR (1.0.4): archivo/legacy/workflows/p30-resultados-electorales_v1.0.4_20261125.yml
 # CAMBIOS 1.0.4: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.0.3): legacy/workflows/p30-resultados-electorales_v1.0.3_20261123.yml
+# ANTERIOR (1.0.3): archivo/legacy/workflows/p30-resultados-electorales_v1.0.3_20261123.yml
 # CAMBIOS 1.0.3: T-409 (revisión de #911): el directorio `doble_vuelta/` existe solo si `doble_vuelta_cobertura.py` y `doble_vuelta.py` terminan bien (trap que lo borra si no);
 #   sin él el paso de archivo no pasa `--extra`, así que no se archiva una salida parcial. Ambas herramientas llevan `--alias` (motor/configuracion/alias_partidos_generales.csv, #914).
 # CAMBIOS 1.0.2: T-409 (D-171): tras M08, `motor/herramientas/doble_vuelta.py` (dv_base, dv_A, dv_B) y `doble_vuelta_cobertura.py` (% de votos sin casar con la
@@ -13,17 +13,17 @@
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
 #   que no depende de GITHUB_TOKEN: `contents: read` NO es barrera para ese push; sin la app, la credencial falla en vez de caer en github.token);
 #   entrada oculta `campana` (workflow_call; vacía = como antes). Con campaña, los jobs (en P30, los pasos) que registran en main se saltan.
-# ANTERIOR: legacy/workflows/p30-resultados-electorales_v1.0.2_20261119.yml
-# ANTERIOR (1.0.1): legacy/workflows/p30-resultados-electorales_v1.0.1_20261119.yml
-# ANTERIOR (1.0.0): legacy/workflows/p30-resultados-electorales_v1.0.0_20261117b.yml
+# ANTERIOR: archivo/legacy/workflows/p30-resultados-electorales_v1.0.2_20261119.yml
+# ANTERIOR (1.0.1): archivo/legacy/workflows/p30-resultados-electorales_v1.0.1_20261119.yml
+# ANTERIOR (1.0.0): archivo/legacy/workflows/p30-resultados-electorales_v1.0.0_20261117b.yml
 # CAMBIOS 1.0.0: T-376 (D-137, migración paso 7). Fichero nuevo: sustituye a `incorporacion-resultados-electorales.yml` 2.0.8 («P40 Resultados electorales») y a
 #   `_reutilizable-incorporacion-electoral.yml` 1.3.0 (este va DENTRO: los pasos de `preparar`, `incorporar` y `registrar` de antes, en un solo job).
 #   Botón: solo `territorio` (UN código, p. ej. aut12; sin matriz, sin run id: producto territorial certificado y paquete
 #   electoral vigente desde el catálogo). Edición fijada en el código (2025). Entradas técnicas solo por workflow_call (la 00, job `incorporar`).
 # D-148 (aplicado): el botón admite UN territorio por ejecución, sin condición; varios en paralelo los da P00 (cada llamada por `workflow_call` es un territorio,
 #   con su propio `artifact_namespace` si la 00 lo pasa). Sin matriz, sin `fromJSON`, sin reutilizable interno.
-# ANTERIOR: ninguna (fichero nuevo); sustituye a legacy/workflows/incorporacion-resultados-electorales_v2.0.8_20261116.yml
-#   y legacy/workflows/_reutilizable-incorporacion-electoral_v1.3.0_20261116.yml
+# ANTERIOR: ninguna (fichero nuevo); sustituye a archivo/legacy/workflows/incorporacion-resultados-electorales_v2.0.8_20261116.yml
+#   y archivo/legacy/workflows/_reutilizable-incorporacion-electoral_v1.3.0_20261116.yml
 # NOMBRE DE VERSIÓN: P30 Resultados electorales
 # ESTADO: candidato
 # QUÉ HACE: consume un producto territorial certificado y resultados electorales preparados, agrega los resultados por distrito, genera el producto

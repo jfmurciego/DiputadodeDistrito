@@ -7,7 +7,7 @@ VERSIÓN: 1.1.1
 NOMBRE DE VERSIÓN: Listado de R2 por carpeta, duplicidades e inventario
 FECHA: 2026-11-20
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/listar_r2_v1.1.0_20261119.py
+ANTERIOR: archivo/legacy/herramientas/listar_r2_v1.1.0_20261119.py
 CAMBIOS: 1.1.1 (T-432): `--inventario RUTA.csv`: CSV de solo lectura con clave, bytes, tamaño legible, última modificación y etag de todos los objetos, por clave, con fila de total. Sin la bandera, salida idéntica.
 CAMBIOS 1.1.0: 1.1.0 (T-420): `--duplicados [--json RUTA] [--verificar-indices]`: agrupa por (ETag, tamaño) todo el bucket; grupos, sobrantes, bytes recuperables y claves (arc-e primero). Sin banderas, salida idéntica a la 1.0.0.
 CAMBIOS 1.0.0: fichero nuevo (T-368).

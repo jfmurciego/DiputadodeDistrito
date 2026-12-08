@@ -6,7 +6,7 @@ COMPONENTE: prueba del calendario de autonómicas (T-121)
 VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
 CAMBIOS 1.1.0 (T-676): 19 comunidades (Ceuta y Melilla con su Asamblea 2023-05, de Interior); `fuente_sha256` de sus filas = texto del BOE ; ZIP de Interior.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_calendario_autonomicas_v1.0.1_20261112.py
+ANTERIOR: archivo/legacy/tests/test_calendario_autonomicas_v1.0.1_20261112.py
 FUNCIÓN: valores escritos a mano desde la tabla pública del Observatorio (iturriak.html); el CSV real debe estar al día.
 """
 import csv

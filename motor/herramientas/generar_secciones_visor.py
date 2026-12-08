@@ -5,9 +5,9 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.2 · FECHA: 2026-11-12 · ESTADO: candidato
 CAMBIOS: 1.2.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/generar_secciones_visor_v1.2.1_20261207.py
+ANTERIOR: archivo/legacy/herramientas/generar_secciones_visor_v1.2.1_20261207.py
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR (1.2.1): legacy/herramientas/generar_secciones_visor_v1.2.0_20261112.py
+ANTERIOR (1.2.1): archivo/legacy/herramientas/generar_secciones_visor_v1.2.0_20261112.py
 CAMBIOS 1.2.0 (T-135): el número de distrito sale en numeración pública 1..K (no existe el 0).
 QUÉ HACE: une el seccionado INE (ZIP con shapefile, columnas CUSEC y NMUN) con motor/datos/composicion/<territorio>.csv
   (seccion, distrito, poblacion; MANIFEST con sha256) y escribe SALIDA/<cod provincia>.geojson (WGS84, simplificado,

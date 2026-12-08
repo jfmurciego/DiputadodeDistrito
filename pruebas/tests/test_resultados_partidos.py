@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de composición M06 y votos por partido (T-67)
 VERSIÓN: 1.1.0 · FECHA: 2026-11-29 · ESTADO: candidato
 CAMBIOS: 1.1.0 (T-567): ids vigentes nacNN con composición legacy (alias_de), 0 territorios que casan, no borrar CSV, datos reales.
-ANTERIOR: legacy/tests/test_resultados_partidos_v1.0.0_20261129.py
+ANTERIOR: archivo/legacy/tests/test_resultados_partidos_v1.0.0_20261129.py
 FUNCIÓN: ZIP Infoelectoral sintético (ancho fijo) + M06/M08 sintéticos: extracción y validación de la composición,
   votos por partido, porcentajes, blancos/nulos/censo, idempotencia y fallos (ganador distinto del M08, sección sin
   distrito, huella del ZIP, composición que no cuadra con el M06).

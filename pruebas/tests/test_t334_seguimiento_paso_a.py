@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del seguimiento de T-329: manifiesto neutro, puerta con m07/perdidos y tabla verificada (T-334)
 VERSIÓN: 1.0.2 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t334_seguimiento_paso_a_v1.0.0_20261205.py
+ANTERIOR: archivo/legacy/tests/test_t334_seguimiento_paso_a_v1.0.0_20261205.py
 CAMBIOS 1.0.1 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
 FUNCIÓN: (1) `MANIFEST_M07` usa la clave `seccionado` con `mapa` y `tabla`, y las entradas ya escritas (`seccionado_2025`) se siguen
   leyendo; (2) la PUERTA vuelca el estado de M07 tal cual y los votos sin asignar; (3) `registro_tabla` falla cerrado si el sha256 de la

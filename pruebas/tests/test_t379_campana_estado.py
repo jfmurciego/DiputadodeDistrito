@@ -6,7 +6,7 @@ mixta con elección inexistente → rojo por territorio, cierre (rama, ensayo va
 Los territorios y elecciones salen del catálogo real; el almacén es un directorio temporal (nunca R2 real).
 
 VERSIÓN: 1.1.0 · FECHA: 2026-12-02
-ANTERIOR: 1.0.0 (git:origin/main; sin copia en legacy/ por ser test)
+ANTERIOR: 1.0.0 (git:origin/main; sin copia en archivo/legacy/ por ser test)
 CAMBIOS 1.1.0 (T-696): el estado del paquete de fuentes (verde/ámbar) es sintético (`_paquete`), no el de nac22/nac52 reales.
 """
 import json

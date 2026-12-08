@@ -3,7 +3,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.5.1 · FECHA: 2026-12-04 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t462_imagenes_distritos_v1.5.0_20261204.py
+ANTERIOR: archivo/legacy/tests/test_t462_imagenes_distritos_v1.5.0_20261204.py
 CAMBIOS: 1.5.1: T-598b: la hoja va a R2 (por run y «el último»); reanudar lee primero de R2. 1.5.0 (T-734): reanudación por ficha (reutiliza fichas de una versión anterior; control negativo con sha alterado, URL cambiada y imagen ya no admisible), ritmo fijo con servidor falso sin dormir (reloj simulado), User-Agent con el nombre del proyecto y sin datos personales. 1.4.0 (T-731): reintentos de HTTP 429 con un servidor HTTP local falso (429 dos veces y luego 200; 429 permanente → `IMG_429`; Retry-After respetado y acotado; ritmo mínimo entre peticiones). 1.3.0 (T-729): host `thumb.wikimedia.org` permitido y control negativo de hosts parecidos. 1.2.0: T-508 (revisión de #1036): rechazo de fichas de otra versión, territorio o configuración, elección del artefacto previo con más de 100 artefactos (nombre, rama, caducidad, digest), `subir` se niega con catálogo incompleto y el paso de reanudar verifica el digest. 1.1.0: T-508: progreso, reanudación, presupuesto, plazo por petición y paso de reanudar del workflow. 1.0.0: fichero nuevo.
 MOTIVO: sin red; la red se simula con respuestas sintéticas con la forma de las de Wikidata y Commons. Cifras de los distritos: T-458 §3.1.
 """

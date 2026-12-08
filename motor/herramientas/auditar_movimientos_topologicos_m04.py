@@ -14,7 +14,7 @@ la función poblacional de mejoras topológicas guardadas que mantienen número 
 CAMBIOS: recupera `ddd_unit_id` desde el GeoJSON crudo por `id_field` cuando OGR descarta la propiedad.
 MOTIVO DEL CAMBIO: EXT-11 confirmó de nuevo `unsupported OGR type: 10` en M04; EXT-12 debe ser robusto a
 la misma representación antes de ejecutarse.
-ANTERIOR: legacy/herramientas/auditar_movimientos_topologicos_m04_v1.0.0.py
+ANTERIOR: archivo/legacy/herramientas/auditar_movimientos_topologicos_m04_v1.0.0.py
 """
 from __future__ import annotations
 import argparse, io, json, sys, zipfile

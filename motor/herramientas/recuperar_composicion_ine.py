@@ -7,7 +7,7 @@ VERSIÓN: 1.1.1 · FECHA: 2026-12-03 · ESTADO: candidato
 CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.1.0 (T-689b): la respuesta OGC de secciones de una provincia (descargada o de la caché) se compara con su huella normalizada en el espejo (`adquirir_fuentes_oficiales.verificar_conjunto_con_espejo`); distinta o sin espejo (edición distinta de las del índice) = ValueError con el motivo: ninguna página del INE entra sin huella.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/recuperar_composicion_ine_v1.0.1_20261203.py
+ANTERIOR: archivo/legacy/herramientas/recuperar_composicion_ine_v1.0.1_20261203.py
 QUÉ HACE: cuando el CSV ``*_m06_composicion_distritos.csv`` del run ya caducó (T-67), reconstruye la asignación con la
   fuente de M01: un punto interior de cada sección del seccionado INE (colección Secciones_<año>, OGC) se asigna al
   polígono de distrito del M06 publicado (blob de git, sha256 del registro del visor) y la población por sección sale

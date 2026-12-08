@@ -17,9 +17,9 @@ CAMBIOS 1.2.0 (T-708): si un run MÁS NUEVO que el elegido es una 00 con mapa (M
   `P40_PUERTA_04_PENDIENTE` y nombra el run, en vez de caer en uno más viejo y publicar mapas antiguos en silencio (simulación 47072121129).
   Los runs más nuevos sin M06 validado siguen saltándose como descartadas.
 MOTIVO 1.2.0: T-708, aprobado por el propietario.
-ANTERIOR (1.2.1): legacy/herramientas/p40_resolver_v1.2.1_20261207.py
-ANTERIOR (1.1.0): legacy/herramientas/p40_resolver_v1.1.0_20261203.py
-ANTERIOR (1.0.0): legacy/herramientas/p40_resolver_v1.0.0_20261121.py
+ANTERIOR (1.2.1): archivo/legacy/herramientas/p40_resolver_v1.2.1_20261207.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/p40_resolver_v1.1.0_20261203.py
+ANTERIOR (1.0.0): archivo/legacy/herramientas/p40_resolver_v1.0.0_20261121.py
 CAMBIOS 1.0.0: fichero nuevo (T-372).
 QUÉ HACE: `territorios --territorios aut01,nac42 [--root .]` toma, de cada territorio, la ÚLTIMA 00 completa (status SUCCESS) cuya puerta 04 está en
   verde en `motor/territorios/<id>/evidencia/ejecuciones_completas/<run>.json` (misma validación que `resolver_cadena_publicacion.py`; si fue «Reutilizar»

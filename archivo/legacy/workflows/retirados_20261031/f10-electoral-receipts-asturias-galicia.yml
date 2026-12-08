@@ -1,0 +1,102 @@
+# PROYECTO: Diputado de Distrito
+# FICHERO: f10-electoral-receipts-asturias-galicia.yml
+# VERSIÓN: 1.0.1
+# NOMBRE DE VERSIÓN: Paquetes electorales F10 Asturias y Galicia
+# FECHA: 2026-10-28
+# ESTADO: candidato
+# QUÉ HACE: valida los paquetes electorales preservados y publica artefactos CI verificables para sus recibos canónicos.
+# CAMBIOS: la proyección F10 viva se comprueba por coherencia y no por recuentos fijos.
+# MOTIVO: las ejecuciones completas del 28-10 cambian el estado vivo; los recuentos exactos se prueban
+#   sobre la raíz congelada aee8215e.
+# ANTERIOR: archivo/legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml
+name: F10 electoral receipts — Asturias and Galicia
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/f10-electoral-receipts-asturias-galicia.yml'
+      - 'archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/**'
+      - 'motor/territorios/principado_de_asturias/config/**'
+      - 'motor/territorios/galicia/config/**'
+      - 'motor/configuracion/catalogo_preparacion.yaml'
+      - 'motor/herramientas/validar_paquete_electoral.py'
+      - 'motor/herramientas/promover_catalogo_operacional.py'
+      - 'motor/herramientas/estado_derivado_f10.py'
+      - 'pruebas/tests/test_f10_asturias_galicia_receipt_candidates.py'
+
+permissions:
+  contents: read
+
+jobs:
+  validate-and-preserve:
+    name: Validate and preserve ${{ matrix.territory_id }} package
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - territory_id: principado_de_asturias
+            params: motor/territorios/principado_de_asturias/config/principado_de_asturias_2025.yaml
+          - territory_id: galicia
+            params: motor/territorios/galicia/config/galicia_2025.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install source validator dependency
+        run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
+      - name: Validate the preserved source package
+        env:
+          TERRITORY_ID: ${{ matrix.territory_id }}
+          PARAMS: ${{ matrix.params }}
+        run: |
+          set -euo pipefail
+          package="archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/$TERRITORY_ID"
+          python motor/herramientas/validar_paquete_electoral.py \
+            --package "$package" --params "$PARAMS" \
+            --territory-id "$TERRITORY_ID" --edition 2025 --root-dir . \
+            --output "$RUNNER_TEMP/$TERRITORY_ID-validation.json"
+          python - "$RUNNER_TEMP/$TERRITORY_ID-validation.json" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1], encoding="utf-8"))
+          if result.get("decision") != "READY_PACKAGE" or not result.get("provenance_hash_matches_contract"):
+              raise SystemExit(f"Paquete no elegible: {result}")
+          print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+          PY
+      - name: Upload the exact validated package
+        id: upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: ddd-electoral-package-${{ matrix.territory_id }}-2025-${{ github.run_id }}
+          path: archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/${{ matrix.territory_id }}/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 90
+      - name: Record canonical receipt inputs
+        env:
+          TERRITORY_ID: ${{ matrix.territory_id }}
+          ARTIFACT_NAME: ddd-electoral-package-${{ matrix.territory_id }}-2025-${{ github.run_id }}
+          ARTIFACT_DIGEST: ${{ steps.upload.outputs.artifact-digest }}
+        run: |
+          set -euo pipefail
+          printf 'run_id=%s territory_id=%s artifact_name=%s artifact_digest=%s\n' \
+            "$GITHUB_RUN_ID" "$TERRITORY_ID" "$ARTIFACT_NAME" "$ARTIFACT_DIGEST"
+      - name: Run receipt and F10 regressions
+        run: |
+          set -euo pipefail
+          python -m unittest tests.test_f10_asturias_galicia_receipt_candidates -v
+          python -m unittest tests.test_catalogo_promocion_operacional tests.test_f10_derived_doors -v
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/estado_derivado_f10.py --root . > "$RUNNER_TEMP/f10-derived.json"
+          python - "$RUNNER_TEMP/f10-derived.json" <<'PY'
+          import json, sys
+          result = json.load(open(sys.argv[1], encoding="utf-8"))
+          # Los recuentos exactos se prueban sobre la raíz congelada (pruebas/tests/_raiz_congelada.py);
+          # sobre el repositorio vivo sólo se exige coherencia: cada ejecución completa cambia el estado.
+          assert result["catalog_validation_errors"] == []
+          assert all(sum(c.values()) == 19 for c in result["counts"].values())
+          assert result["production_authorized"] is False
+          print(json.dumps(result["counts"], ensure_ascii=False, sort_keys=True))
+          PY

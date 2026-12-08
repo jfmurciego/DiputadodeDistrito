@@ -4,11 +4,11 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: test T-360 del registro concurrente de las cadenas en main
 VERSIÓN: 1.0.3
 CAMBIOS: 1.0.3 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t360_registro_concurrente_v1.0.2_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t360_registro_concurrente_v1.0.2_20261207.py
 CAMBIOS 1.0.2: T-591a-3c (D-251): se retiran las aserciones sobre la 00 (en retirada); gemelos en CierreP00.
 CAMBIOS 1.0.1: T-591a-3b (D-245): la clase CierreP00 añade los equivalentes en la P00 nueva (cierre de la campaña); las aserciones sobre la 00 se quedan mientras exista.
 FECHA: 2026-12-07
-ANTERIOR (1.0.2): legacy/tests/test_t360_registro_concurrente_v1.0.1_20261201.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t360_registro_concurrente_v1.0.1_20261201.py
 FUNCIÓN: 14 cadenas (14 clones de un remoto bare en tmp, en hilos) registran a la vez con
 motor/herramientas/registrar_en_main.py: entrada propia en un JSON compartido (delta), fichero propio del run y una
 promoción re-derivada (--aplicar) sobre un YAML compartido. Ningún push queda rechazado de forma definitiva y no se

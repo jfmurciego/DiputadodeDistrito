@@ -1,7 +1,7 @@
 """T-696: los módulos que leen el catálogo pasan también con las 52 circunscripciones en estado final.
 
 VERSIÓN: 1.1.1 · FECHA: 2026-12-03
-ANTERIOR: legacy/tests/test_t696_estado_final_catalogo_v1.1.0_20261203.py
+ANTERIOR: archivo/legacy/tests/test_t696_estado_final_catalogo_v1.1.0_20261203.py
 CAMBIOS 1.1.1 (T-706c): el fallo de la clasificación nombra cada módulo desfasado y el comando exacto que lo arregla.
 CAMBIOS 1.1.0 (T-706): la repetición pasa a 5 ficheros `test_t706_estado_final_<k>.py` (reparto por la CI); la lista de módulos a repetir ya no sale de buscar el texto «catalogo_preparacion» (63 módulos, ~516 s):
 es `leen` de `pruebas/tests/catalogo_vivo_modulos.json`, obtenida con `motor/herramientas/modulos_catalogo_vivo.py` a partir de las aperturas

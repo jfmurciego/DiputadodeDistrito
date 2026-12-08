@@ -6,7 +6,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-746e): el run M08 vigente de aut18 y aut19 pasa a 47598808416 (P00 del 06-12; antes 43755466122 y 43755885850); sin otro cambio.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: legacy/herramientas/adaptador_infoelectoral_asambleas_2023_v1.0.0_20261206.py
+ANTERIOR: archivo/legacy/herramientas/adaptador_infoelectoral_asambleas_2023_v1.0.0_20261206.py
 MOTIVO: T-676. Ceuta y Melilla no tienen parlamento autonómico: su Asamblea se elige el día de las elecciones locales (Estatutos,
   LO 1/1995 y LO 2/1995, arts. 7 y 8.3; texto del BOE en datos/fuentes/estatutos_asambleas/). El fichero de municipales de Interior del 28-05-2023
   (04202305_MESA.zip, release `fuente-infoelectoral-municipales-202305`) trae sus mesas como municipios 51001 y 52001.

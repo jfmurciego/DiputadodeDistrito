@@ -2,7 +2,7 @@
 PRUEBA: T-698, la puerta de generación de P20 en campaña lee la habilitación derivada de la evidencia de ESTE run.
 VERSIÓN: 1.0.1
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t698_habilitacion_campana_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t698_habilitacion_campana_v1.0.0_20261207.py
 FECHA: 2026-12-07
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: P00 47049380663 (nac28, nac29 y nac43, «Desde el principio», main f013a295) cayó en «P20 Preparar contrato y

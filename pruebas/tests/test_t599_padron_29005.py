@@ -1,6 +1,6 @@
 # VERSIÓN: 1.0.3
 # CAMBIOS: 1.0.3: T-599 (ensayo 47727356252): subir_fuentes_r2 1.3.1 toma el 29005 de su release aunque no tenga MANIFIESTO.json (el real solo trae el asset) y comprueba la huella del índice; +2 pruebas. 1.0.2: T-599 2e (D-198): huella nueva del 29005 (el INE cambió la tabla), huella de T-364 como histórica, lector con BOM y control de identidad de las cinco tablas (skip declarado sin los insumos). 1.0.1 (T-747c): el índice real trae también 65034.csv.zip como pieza opcional (5 piezas, 4 sin 29005); `subir_fuentes_r2.py` 1.3.0 con copia de la 1.2.0. 1.0.0: fichero nuevo (T-599, PR2d): 29005.csv en el índice de fuentes y en el grupo `padron` de P76, release de espejo propio y guion del Mac.
-# ANTERIOR: legacy/tests/test_t599_padron_29005_v1.0.2_20261207.py
+# ANTERIOR: archivo/legacy/tests/test_t599_padron_29005_v1.0.2_20261207.py
 """T-599 PR2d: `29005.csv` (padrón municipal del INE) en `motor/orchestracion/fuentes_r2.json`, en `subir_fuentes_r2.py` 1.2.0 y su guion del Mac.
 
 Los valores esperados (url, sha256, bytes, clave, tag) son literales del encargo y de archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt, no los del código bajo prueba.
@@ -64,9 +64,9 @@ class IndiceYGrupo(unittest.TestCase):
     def test_cabecera_1_3_1_con_copia_anterior(self):
         txt = (ROOT / "motor/herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
         self.assertIn("VERSIÓN: 1.3.1", txt)
-        self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py", txt)
-        if (ROOT / "legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva legacy/herramientas
-            self.assertTrue((ROOT / "legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py").is_file())
+        self.assertIn("ANTERIOR: archivo/legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py", txt)
+        if (ROOT / "archivo/legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva archivo/legacy/herramientas
+            self.assertTrue((ROOT / "archivo/legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py").is_file())
 
 
 class Releases:
@@ -157,7 +157,7 @@ class GuionMac(unittest.TestCase):
         for v in (URL, SHA, str(BYTES), f'TAG="{TAG}"', f'REPO="{S.REPOSITORIO}"'):
             self.assertIn(v, SH)
         self.assertIn("VERSIÓN: 1.0.1", SH)
-        self.assertIn("ANTERIOR: legacy/espejo_padron29005_mac_t599_v1.0.0_20261206.sh", SH)
+        self.assertIn("ANTERIOR: archivo/legacy/espejo_padron29005_mac_t599_v1.0.0_20261206.sh", SH)
         self.assertNotRegex(SH, r"(?i)clobber|-X PATCH|-X DELETE|-X PUT")
         for c in ("NO_DETERMINISTA", "HUELLA_DISTINTA_DEL_INDICE", "ASSET_DISTINTO_DEL_INDICE", "ASSET_DISTINTO_DEL_MANIFIESTO", "ESPEJO_ES_HTML"):
             self.assertIn(c, SH)

@@ -1,6 +1,6 @@
 """Versión 1.0.1; 2026-11-15; candidato. Reutilización M06 con linaje desde el manifiesto del productor.
 Cambios 1.0.1 (T-349, D-102): el recibo del M06 lleva su territory_id (como los reales); sin él, o con un alias, no hay reuso.
-Anterior: legacy/tests/test_linaje_manifiesto_productor_m06_v1.0.0.py (1.0.0: nuevo, sin predecesor).
+Anterior: archivo/legacy/tests/test_linaje_manifiesto_productor_m06_v1.0.0.py (1.0.0: nuevo, sin predecesor).
 """
 from __future__ import annotations
 

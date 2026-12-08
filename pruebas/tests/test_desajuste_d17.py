@@ -9,7 +9,7 @@ CAMBIOS: 1.2.0 (T-104): partida con todas sus secciones M06 en un mismo distrito
   tope (caso sintético y Valencia/Bétera con la composición versionada); caso negativo: partida entre dos distritos.
   1.1.0 (T-103): recodificada (1:1), contenida y partida; solo las partidas cuentan para el tope; cifras de
   Badajoz, Albacete, Almería y Valencia con la tabla versionada (Valencia sigue por encima del tope).
-ANTERIOR: legacy/tests/test_desajuste_d17_v1.1.0_20261108.py
+ANTERIOR: archivo/legacy/tests/test_desajuste_d17_v1.1.0_20261108.py
 FUNCIÓN: ZIP Infoelectoral sintético con una sección recodificada, como Málaga (2900701022 en el ZIP, 2908405001 en el
   M06): por debajo del 0,5 % de los votos de la provincia los votos se reparten con la tabla de equivalencia (1:1 y
   partida en dos distritos con peso de población, D-13) y queda la lista de desajustes en el informe, en el JSON del

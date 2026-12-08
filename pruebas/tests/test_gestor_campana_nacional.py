@@ -5,7 +5,7 @@ Alcance: planificación pura y cierre de acreditación; estado: candidato.
 Cambio/motivo (0.0.8, T-322): los casos de aut12 (ruta y linaje) usan la raíz congelada previa a r3 (pruebas/tests/fixtures/previo_r3). Antes (0.0.7): el caso histórico de Extremadura (sin par electoral) se evalúa sobre la raíz congelada
 aee8215e; Extremadura ya tiene fuente electoral y par en main.
 CAMBIOS 0.0.10 (T-730): marca «# foto» / copia congelada.
-Anterior: legacy/tests/test_gestor_campana_nacional_v0.0.9_20261205.py.
+Anterior: archivo/legacy/tests/test_gestor_campana_nacional_v0.0.9_20261205.py.
 """
 import copy, json, os, re, shutil, subprocess, sys, tempfile, unittest
 import yaml

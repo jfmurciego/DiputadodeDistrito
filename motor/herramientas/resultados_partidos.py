@@ -43,9 +43,9 @@ MOTIVO 1.4.0: con contratos de 2026 ``contratos()`` no habría encontrado ningun
 MOTIVO 1.1.0: Málaga, Alicante y Barcelona (T-101): el ZIP de Interior y el seccionado INE 2023 del M06 difieren en unas
   pocas secciones (recodificaciones) y el archivista fallaba con PARTIDOS_ORIGEN_FAILED.
 MOTIVO 1.6.0: el bucle final borraba todos los CSV existentes y P70/P90 lo repiten en cada ejecución.
-ANTERIOR: legacy/herramientas/resultados_partidos_v1.5.0_20261129.py
-ANTERIOR 1.5.0: legacy/herramientas/resultados_partidos_v1.4.0_20261114.py
-ANTERIOR 1.4.0: legacy/herramientas/resultados_partidos_v1.3.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/resultados_partidos_v1.5.0_20261129.py
+ANTERIOR 1.5.0: archivo/legacy/herramientas/resultados_partidos_v1.4.0_20261114.py
+ANTERIOR 1.4.0: archivo/legacy/herramientas/resultados_partidos_v1.3.0_20261110.py
 QUÉ HACE: por cada territorio con composición sección→distrito acreditada (datos/composicion, T-67) y M08 vigente
   (datos/resultados), agrega los votos por partido del ZIP nacional por mesa de Infoelectoral (release
   fuente-infoelectoral-02202307; huella y totales comprobados con motor/herramientas/fuente_infoelectoral_mesas.convert)

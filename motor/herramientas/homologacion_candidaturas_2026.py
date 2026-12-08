@@ -10,7 +10,7 @@ CAMBIOS: 1.1.0 (T-200): ``resolver_zip`` / ``siglas_sin_regla`` / ``exigir_sigla
   BOE de la provincia; toda sigla sin regla ni candidatura es SIN_REGLA y la comprobación falla (fail-closed). Nada
   se infiere de memoria: las variantes de Interior 2026 se añaden con el ZIP real (sale tras el 29-11-2026).
 MOTIVO: el ensayo T-197 mostró siglas de Interior (PSE-EE (PSOE), SUMAR - ECP…) que pasaban como identidad ALTA sin aviso.
-ANTERIOR: legacy/herramientas/homologacion_candidaturas_2026_v1.0.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/homologacion_candidaturas_2026_v1.0.0_20261110.py
 QUÉ HACE: aplica datos/homologacion_siglas/reglas_candidaturas_2026.json (familias de D-20: «Podemos–Sumar»,
   «CiU–Junts», «UPN y coaliciones», «CHA-IU») a motor/configuracion/candidaturas_congreso_2026.csv (BOE-A-2026-23103 +
   corrección BOE-A-2026-23383) y escribe datos/homologacion_siglas/homologacion_candidaturas_2026.csv con certeza,

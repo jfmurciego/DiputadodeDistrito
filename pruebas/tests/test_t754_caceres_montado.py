@@ -6,7 +6,7 @@ un árbol PLANO como el de aee8215e (la unión de la raíz del repositorio y de 
 
 VERSIÓN: 1.0.1
 FECHA: 2026-12-08
-ANTERIOR: legacy/tests/test_t754_caceres_montado_v1.0.0_20261208.py
+ANTERIOR: archivo/legacy/tests/test_t754_caceres_montado_v1.0.0_20261208.py
 CAMBIOS: 1.0.1 (T-762, D-293 fase 3): los tests viven en pruebas/tests; el árbol plano une además pruebas/, de modo que el
   test envuelto vuelve a quedar en `tests/` (mudanza:vieja) (su ROOT = parents[1] = la raíz del árbol plano), sin cambiar un byte.
   1.0.0: fichero nuevo.

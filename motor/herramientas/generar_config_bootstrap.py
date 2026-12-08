@@ -13,7 +13,7 @@ POR QUÉ ES SEPARADA: el catálogo planifica territorios; esta herramienta trans
 CAMBIOS: primera versión.
 MOTIVO: ejecutar Madrid y el resto de España con el mismo motor y medir antes de fijar cardinalidades, puentes, K o tolerancias.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/generar_config_bootstrap_v1.0.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/generar_config_bootstrap_v1.0.0_20261112.py
 """
 from __future__ import annotations
 import argparse

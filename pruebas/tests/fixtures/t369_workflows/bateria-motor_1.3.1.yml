@@ -48,7 +48,7 @@
 #   territorial de P10 archivado en R2 (ARC-E, por identidad del contrato, sha256 verificado; motor/herramientas/bateria_motor.py 1.3.0);
 #   sin paquete, el job falla con BATERIA_FALTA_PAQUETE_P10 y el territorio a archivar. Entrada `archivar_p10` (Operador, una vez por
 #   territorio): archiva en R2 el estado M03 de la 00 indicada. Las credenciales de R2 van solo en los pasos que las usan (Entradas, Archivar, archivar_p10), no en el env de los jobs. Se quita el paso de copias nacionales y la reconstrucción desde fuente.
-# ANTERIOR: legacy/workflows/bateria-motor_v1.3.0_20261114.yml
+# ANTERIOR: archivo/legacy/workflows/bateria-motor_v1.3.0_20261114.yml
 name: VER Verificación del motor
 run-name: "Batería del motor ${{ inputs.motor == 'motor2' && format('motor2 {0} N={1}', inputs.funcion, inputs.cadenas) || inputs.versiones_m05 }} ${{ inputs.territorios || 'todos' }}"
 

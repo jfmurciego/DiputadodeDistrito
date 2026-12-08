@@ -158,7 +158,7 @@ No toca los datos ni los mapas, que siguen en CC BY 4.0, ni el registro de la pr
 La opción C protege lo mismo que B pero comprueba menos y cuesta más; tiene sentido solo si no quieres que nadie
 ejecute el motor. La A obliga a retirar «verificable».
 
-Si eliges B, la PR que la aplique tendría que, como mínimo: cambiar `LICENSE` (con su versión anterior en `legacy/`),
+Si eliges B, la PR que la aplique tendría que, como mínimo: cambiar `LICENSE` (con su versión anterior en `archivo/legacy/`),
 cerrar las contradicciones 2 a 9 de esta página, decidir qué se hace con la excepción de reglas y validador, y poner la
 cita y el pie de la web en coherencia. Esta PR no hace nada de eso.
 

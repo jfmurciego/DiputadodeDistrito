@@ -1,25 +1,25 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
 # VERSIÓN: 1.5.5
-# ANTERIOR: legacy/workflows/p90-automatico_v1.5.4_20261130.yml
+# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.5.4_20261130.yml
 # CAMBIOS 1.5.5: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: `cambios`, `guardian`, `suite`, `contratos`, `docs`, `productos` y `estado_vivo` con `contents: read` (también `pruebas`, que solo agrega `needs`: `test_t366_p90_equivalencia` exige los permisos efectivos de antes). Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
 # NOMBRE DE VERSIÓN: P90 Automático — CI, IA de cierre de campaña, métricas y medición de la web en un solo workflow
 # FECHA: 2026-11-30
 # ESTADO: candidato
-# ANTERIOR (1.5.4): legacy/workflows/p90-automatico_v1.5.3_20261126.yml
+# ANTERIOR (1.5.4): archivo/legacy/workflows/p90-automatico_v1.5.3_20261126.yml
 # CAMBIOS 1.5.4: T-505 (D-211): el job `guardian` de las PR añade el paso «sin Co-authored-by ni Claude-Session» (`comprobar_guardian_main.py coautores`, base..head). El resto, idéntico.
-# ANTERIOR (1.5.3): legacy/workflows/p90-automatico_v1.5.2_20261124.yml
+# ANTERIOR (1.5.3): archivo/legacy/workflows/p90-automatico_v1.5.2_20261124.yml
 # CAMBIOS 1.5.3: T-457 (orden del propietario, 24-11): el pie del comentario del forense deja de nombrar el modelo: «_Forense automático (solo lectura; …)» (antes «(Sonnet, solo lectura; …)»). El resto, idéntico.
-# ANTERIOR (1.5.2): legacy/workflows/p90-automatico_v1.5.1_20261123.yml
+# ANTERIOR (1.5.2): archivo/legacy/workflows/p90-automatico_v1.5.1_20261123.yml
 # CAMBIOS 1.5.2: T-450 §4 / D-199: el paso de `medir_web` recibe el secreto del repositorio `MEDICION_CDN` (lo crea el propietario; el
 #   mismo valor que la regla del CDN) y `motor/herramientas/medir_web.py` 1.2.0 lo envía como cabecera `X-DDD-Medicion` solo a
 #   diputadodedistrito.es, desde un fichero temporal (nunca en la línea de órdenes ni en la tabla). Sin el secreto, mide como hasta ahora. El resto, idéntico.
-# ANTERIOR (1.5.1): legacy/workflows/p90-automatico_v1.5.0_20261123.yml
+# ANTERIOR (1.5.1): archivo/legacy/workflows/p90-automatico_v1.5.0_20261123.yml
 # CAMBIOS 1.5.1: T-430 3c, menores del revisor de #989: (a) la comprobación de orden de `publicar_web` no depende de la lista de `compare`
 #   (máx. 300 ficheros): con `ahead_by` 0 publica; con 300 o más ficheros no publica (fallo cerrado); (b) aviso visible (`::warning::`)
 #   cuando la web en R2 se queda atrás hasta la siguiente P40: un push a main que toca `web/visor/v4/` con otros ficheros (`cambios`) y una
 #   publicación omitida por una V4 posterior. El resto, idéntico.
-# ANTERIOR (1.5.0): legacy/workflows/p90-automatico_v1.4.1_20261123.yml
+# ANTERIOR (1.5.0): archivo/legacy/workflows/p90-automatico_v1.4.1_20261123.yml
 # CAMBIOS 1.5.0: T-430 paso 3c (D-194, pregunta 7 de REDISENO_R2: publicar la web sola al fusionar, aprobada expresamente por el propietario):
 #   en un push a `main` cuyos ficheros son SOLO de la web (la misma lista `RUTAS_WEB` y el mismo fallo cerrado que el atajo de las PR) y
 #   tocan `web/visor/v4/`, `cambios` marca `publicar_web=true` (`web` sigue siendo solo de PR: en `main` corre la batería completa) y el job
@@ -30,21 +30,21 @@
 #   Solo con `guardian` y `suite` de ese push en verde, la V4 con `node --check`, un único commit sobre el anterior (si no, no publica) y
 #   sin una V4 posterior ya en `main` (orden); el montaje aborta si un nombre nuevo de la V4 pisaría el sitio o hay enlaces simbólicos.
 #   Arregla además el `rc` del bloque de 3b, que bajo `bash -e` abortaba `cambios` en una PR solo de la web.
-# ANTERIOR (1.4.1): legacy/workflows/p90-automatico_v1.4.0_20261123.yml
+# ANTERIOR (1.4.1): archivo/legacy/workflows/p90-automatico_v1.4.0_20261123.yml
 # CAMBIOS 1.4.1: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
-# ANTERIOR (1.4.0): legacy/workflows/p90-automatico_v1.3.0_20261123.yml
+# ANTERIOR (1.4.0): archivo/legacy/workflows/p90-automatico_v1.3.0_20261123.yml
 # CAMBIOS 1.4.0: T-430 paso 3b (D-194, pregunta 6 de REDISENO_R2: atajo de CI aprobado expresamente por el propietario): en una PR cuyos ficheros
 #   son SOLO de la web (`web/visor/v4/…`, sus tests `pruebas/tests/test_visor_v4*` y la entrada de `documentacion/registro/`), `cambios` marca `web=true`: la
 #   batería completa (`suite`) no corre y en su lugar corre el job `web` (las pruebas de la V4, T-428, sin terceros, T-220 y vista de
 #   pruebas, ~1 min); `pruebas` exige `web` en verde. Cualquier otro fichero, o un push a `main`, o la nocturna: batería completa como hoy.
-# ANTERIOR (1.3.0): legacy/workflows/p90-automatico_v1.2.0_20261123.yml
+# ANTERIOR (1.3.0): archivo/legacy/workflows/p90-automatico_v1.2.0_20261123.yml
 # CAMBIOS 1.3.0: T-430 paso 3a (D-193/D-194, REDISENO_R2 §2): jobs `pruebas_web` (en cada PR de una rama de este repositorio que toque
 #   `web/visor/v4/`, monta la V4 con `herramientas/pruebas_web_r2.py` y la sincroniza en `s3://<R2_PRUEBAS_BUCKET>/<rama>/` =
 #   https://pruebas.diputadodedistrito.es/<rama>/, sin buscadores) y `limpiar_pruebas` (en cada push a `main`, borra las carpetas de ramas
 #   sin PR abierta, con tope). Solo lectura del repositorio (`contents`/`pull-requests: read`), llave propia del bucket de pruebas en el
 #   paso (token de R2 de escritura SOLO en el bucket de pruebas: el job corre en PR con el workflow de la rama); el script que sube es
 #   el de `main` (segundo checkout en `_main/`); sin la variable `R2_PRUEBAS_BUCKET` no hacen nada. No entran en `pruebas` ni cambian los eventos. El resto, idéntico.
-# ANTERIOR (1.2.0): legacy/workflows/p90-automatico_v1.1.0_20261122.yml
+# ANTERIOR (1.2.0): archivo/legacy/workflows/p90-automatico_v1.1.0_20261122.yml
 # CAMBIOS 1.2.0: T-440 (propietario, 22-11): job `medir_web`, A PETICIÓN y sin calendario ni botón: disparo `repository_dispatch` de tipo
 #   `medir-web` (el Operador lo lanza por REST con la frase del propietario). `motor/herramientas/medir_web.py` pide la portada, una página de
 #   territorio, el mapa y sus datos principales de https://diputadodedistrito.es, 3 veces con y sin compresión, e imprime la tabla en el log
@@ -58,7 +58,7 @@
 #   `issues: write`, comenta en el issue de la campaña (título «P00 Campaña…», una vez por run, abierto, no PR y citando el run). SIN job `resultado` en la 00 (PR 3 de T-379) esto NO dispara: la PR 3 no debe
 #   fusionarse sin un job llamado exactamente `resultado`. Sin cambio en los demás jobs.
 #   1.0.0 (T-366, D-129/D-130): fichero nuevo. Sustituye a pruebas-plataforma 1.10.4, forense-00 1.0.2 y el job `metricas` de
-#   mantenimiento-programado 1.0.3 (copias en legacy/workflows/). NO absorbe, a propósito y a la espera del propietario:
+#   mantenimiento-programado 1.0.3 (copias en archivo/legacy/workflows/). NO absorbe, a propósito y a la espera del propietario:
 #   - revisor-pr.yml: el check `veredicto` necesita `labeled`/`ready_for_review`; en el workflow que define `pruebas` crearían un check-run
 #     `pruebas` skipped (otra suite) sobre el HEAD que el ruleset cuenta como cumplido.
 #   - auto-merge.yml (1.3.0, solo disparador: workflow_run de «P90 Automático»): GitHub rechaza un `workflow_run` que se nombra a sí
@@ -122,7 +122,7 @@ jobs:
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
           RUTAS_WEB: '^(web/visor/v4/.+|pruebas/tests/test_visor_v4[^/]*\.(py|js)|documentacion/registro/[^/]+\.md)$'
-          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json)$'
+          RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|datos/publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|archivo/legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json)$'
         run: |
           set -uo pipefail
           propio='^\.github/workflows/p90-automatico\.yml$'
@@ -685,11 +685,11 @@ jobs:
             git fetch origin main
             git reset --hard origin/main
             python motor/herramientas/numerar_registro.py | tee .ddd-numeracion.txt
-            if git diff --quiet && [[ -z "$(git ls-files --others --exclude-standard legacy/docs)" ]]; then
+            if git diff --quiet && [[ -z "$(git ls-files --others --exclude-standard archivo/legacy/docs)" ]]; then
               echo "Sin entradas pendientes."; exit 0
             fi
             python motor/herramientas/comprobar_guardian_main.py registro
-            git add documentacion/REGISTRO_DE_CAMBIOS.md legacy/docs
+            git add documentacion/REGISTRO_DE_CAMBIOS.md archivo/legacy/docs
             git commit -q -m "registro: numerar $(grep -c '^[0-9]' .ddd-numeracion.txt) entrada(s) de documentacion/registro"
             if git push origin HEAD:main; then exit 0; fi
             echo "::warning::push rechazado (intento $intento); main avanzó, se renumera."

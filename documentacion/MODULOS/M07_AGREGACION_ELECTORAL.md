@@ -2,7 +2,7 @@
 
 **Versión:** 1.3.0 (código M07 7.4.0, T-291)
 **Estado:** vigente — R039
-**Anterior:** `legacy/docs/M07_AGREGACION_ELECTORAL_v1.2.0.md`
+**Anterior:** `archivo/legacy/docs/M07_AGREGACION_ELECTORAL_v1.2.0.md`
 
 ## Propósito
 M07 proyecta una elección sobre distritos ya calculados. La elección no participa en la creación de fronteras.

@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
 # VERSIÓN: 1.0.2
-# ANTERIOR: legacy/workflows/forense-00_v1.0.1_20261110.yml
+# ANTERIOR: archivo/legacy/workflows/forense-00_v1.0.1_20261110.yml
 # CAMBIOS 1.0.2: T-215 (corte 5.0.0, D-61/D-78), solo el disparador: workflow_run de «P00 Campaña» (la 00 renombrada).
 # CAMBIOS 1.0.1: T-106, solo el nombre visible (prefijo «_Interno — ») para ordenar la lista de Actions.
 # NOMBRE DE VERSIÓN: Forense automático de la 00

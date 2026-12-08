@@ -15,7 +15,7 @@ CAMBIOS: 1.1.1: conserva el informe de competición (COMPETICION.json/md) del co
   composición M06). 1.0.0: fichero nuevo.
 MOTIVO: comparar, con las mismas entradas, el mismo contrato y la misma validación (motor/herramientas/validar_ejecucion.py),
   si los distritos válidos dependen del constructor artesanal M04 o los da también una semilla genérica por árboles.
-ANTERIOR: legacy/herramientas/banco_generadores_v1.1.0_20261110.py
+ANTERIOR: archivo/legacy/herramientas/banco_generadores_v1.1.0_20261110.py
 QUÉ HACE: por territorio, generador y semilla, sobre las entradas de motor/herramientas/bateria_motor.py:
   canonico    unidades + M04 + M05 canónico vigente + M06.
   gerrychain  unidades + M04 + M05 GerryChain de producción (motor/ddd_core/m05_gerrychain_strategy.py, ReCom) con

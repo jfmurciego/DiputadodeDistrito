@@ -79,7 +79,7 @@ class AristasDebilesTests(unittest.TestCase):
             self.assertEqual(len(data.edges), 3)
             self.assertEqual(json.loads(report.read_text(encoding="utf-8"))["edges_pruned"], 1)
 
-    # T-377 (D-141 d): la comprobación de la configuración de motor/configuracion/ensemble/ se retira con ella (a legacy/).
+    # T-377 (D-141 d): la comprobación de la configuración de motor/configuracion/ensemble/ se retira con ella (a archivo/legacy/).
 
 
 if __name__ == "__main__":

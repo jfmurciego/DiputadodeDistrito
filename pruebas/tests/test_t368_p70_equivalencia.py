@@ -2,10 +2,10 @@
 """T-368 (D-131/D-132): P70 Archivo sustituye a `podar-r2.yml`, `recuperar-producto-electoral-durable.yml` y `mantenimiento-programado.yml`
 sin cambiar comandos, permisos, entornos ni concurrencia.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-04 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t368_p70_equivalencia_v1.0.1_20261204.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-04 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t368_p70_equivalencia_v1.0.1_20261204.py
 CAMBIOS 1.0.2: T-598b (P70 1.4.0): se deshacen los pasos que leen de R2 y el `secrets: inherit` de `validar_m08` (pruebas/tests/_t598b.py).
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
-La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t368_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una copia
+La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t368_workflows/`, con sha256; en CI no hay `archivo/legacy/`). Si falta una copia
 o cambia su huella el test FALLA (no se salta). Los controles negativos comprueban que un permiso, una concurrencia, un paso o un entorno
 cambiados se detectan.
 """
@@ -25,9 +25,9 @@ ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t368_workflows"
 HUELLAS = {
-    "mant": ("mantenimiento-programado_1.1.0.yml", "9aa59aa9554dc1f5db6e80d3dec36327fcd6e547d9d18d6288933b9af0c58e69"),
-    "podar": ("podar-r2_1.0.1.yml", "e579e4823f850f16e0f3aaeeb24e8ca2c221f0eb6ec87dc5ce71803ebcaa69ef"),
-    "rec": ("recuperar-producto-electoral-durable_1.0.5.yml", "21a8a3ea0351d23f48ee8096d4a6be134876b7f4836741986b453ee8a4ea95a6"),
+    "mant": ("mantenimiento-programado_1.1.0.yml", "21d0828e4fff52b9eb71e330d8063941468be9e46ad2068b0eb0393c36d366e7"),
+    "podar": ("podar-r2_1.0.1.yml", "67fccdfcf6a884d0df53e31accdd759298a2195f4488accc798521d6dc9f5f1a"),
+    "rec": ("recuperar-producto-electoral-durable_1.0.5.yml", "9df38222407e0337493c679608c2b5d48500344b7d1e586abf1c230a0f67ce45"),
 }
 A_TODO, A_P10 = "P71 Archivar todo lo vivo", "P71 Archivar paquete de fuentes de un territorio"
 A_PROD, A_COMP = "P72 Recuperar producto electoral", "P72 Recuperar composición M06"

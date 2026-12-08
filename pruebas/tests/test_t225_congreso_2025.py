@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ANTERIOR: legacy/tests/test_t225_congreso_2025_v1.0.2_20261202.py
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ANTERIOR: archivo/legacy/tests/test_t225_congreso_2025_v1.0.2_20261202.py
 CAMBIOS 1.0.3 (T-637): `test_legislatura_vigente_sigue_en_2023` daba por hecho que los contratos de la edición 2025 seguían en
   2023 (D-80 con la vigente de 2023). Con la vigente en 2026 (T-568) y la regeneración autorizada (D-236), cada campaña
   cerrada los lleva a 2025 (nac43, P00 46776024414). Pasa a `test_contratos_2025_coherentes_con_su_preparacion`: cada

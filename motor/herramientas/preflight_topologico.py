@@ -11,7 +11,7 @@ ESTADO: candidato
 QUÉ HACE: inspecciona el producto M01 existente y el contrato, mide contactos físicos, aplica la política declarada de pasarelas y emite un informe READY / NEEDS_POLICY / BLOCKED. No ejecuta M01-M03.
 CAMBIOS: bloquea identificadores de unidad vacíos o duplicados tras normalización textual antes de medir topología.
 MOTIVO: impedir que filas M01 distintas colapsen en una única clave y produzcan un READY engañoso.
-ANTERIOR: legacy/herramientas/preflight_topologico_v1.1.0.py
+ANTERIOR: archivo/legacy/herramientas/preflight_topologico_v1.1.0.py
 """
 from __future__ import annotations
 

@@ -8,7 +8,7 @@
 # CAMBIOS 1.1.0: T-215, columna «Nombre visible v5» (el nombre que lleva hoy cada fichero tras el paso 4) y nota de separadores.
 # FECHA: 2026-11-12
 # CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/tests/generar_equivalencias_5_0_0_v1.1.4_20261117.py
+# ANTERIOR: archivo/legacy/tests/generar_equivalencias_5_0_0_v1.1.4_20261117.py
 """T-198: genera documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md (viejo -> nuevo) de la tabla maestra.
 
 Reproducible: `python pruebas/tests/generar_equivalencias_5_0_0.py` reescribe el documento;

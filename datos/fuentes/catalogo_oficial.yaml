@@ -7,7 +7,7 @@
 # FUNCIÓN: declarar fuentes oficiales reutilizables sin lógica territorial.
 # CAMBIOS: conserva id estable y distingue la colección INE vigente de las colecciones históricas anuales.
 # MOTIVO: evitar tratar el seccionado del año en curso como histórico y resolver correctamente el endpoint OGC.
-# ANTERIOR: legacy/fuentes/catalogo_oficial_v1.0.0.yaml
+# ANTERIOR: archivo/legacy/fuentes/catalogo_oficial_v1.0.0.yaml
 schema: ddd-official-source-catalog/1.1
 sources:
   poblacion_por_sexo_y_edad:

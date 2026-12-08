@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.0 · FECHA: 2026-11-16 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/poblacion_seccion_historica_v1.1.0_20261116.py
+ANTERIOR: archivo/legacy/herramientas/poblacion_seccion_historica_v1.1.0_20261116.py
 CAMBIOS: 1.2.0 (T-364b, D-128 ampliada por el Planificador): (a) residuo ≤ 0 en un municipio = aviso NO bloqueante: las estimadas
   conservan el valor interpolado sin ajuste y salen con ajustada=«sin_ajuste_municipal» (nunca 0); (b) provincia-elección con
   secciones sin dato en NINGÚN año del Atlas = APARTADA (sin filas en la tabla, motivo en el informe) sin frenar a las demás;

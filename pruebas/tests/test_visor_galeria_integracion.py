@@ -50,7 +50,7 @@ class Integracion(unittest.TestCase):
             self.assertRegex(txt, r"VERSIÓN: ?\d+\.\d+\.\d+", rel)
             m = re.search(r"ANTERIOR: (\S+?)(?:\s*-->|\s|$)", txt)
             self.assertIsNotNone(m, rel)
-            # legacy/ entra solo en parte en la imagen de CI (.dockerignore, sin .git): la copia se comprueba en el árbol git.
+            # archivo/legacy/ entra solo en parte en la imagen de CI (.dockerignore, sin .git): la copia se comprueba en el árbol git.
             if not m.group(1).startswith("ninguna") and (ROOT / ".git").exists():
                 self.assertTrue((ROOT / m.group(1)).is_file(), f"{rel}: falta {m.group(1)}")
 

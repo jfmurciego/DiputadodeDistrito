@@ -12,7 +12,7 @@ ANTERIOR: ninguna (fichero nuevo)
 # Workflows migrados (D-129): qué hace cada uno y qué sustituye (T-383)
 
 Estado a 17-11. Puente entre los nombres viejos (los citan documentos históricos, que no se reescriben, D-142) y los
-nuevos. Los ficheros retirados están en `legacy/workflows/`. Decisiones: D-129 a D-162 en `documentacion/PLAN.md`.
+nuevos. Los ficheros retirados están en `archivo/legacy/workflows/`. Decisiones: D-129 a D-162 en `documentacion/PLAN.md`.
 Reglas de nombre (D-159, `pruebas/tests/test_t397_nombres_workflows.py`): los workflows con botón empiezan por «P»; los
 que no tienen botón llevan «_» delante. Opciones visibles siempre en español; sin run ids, sha ni rutas.
 

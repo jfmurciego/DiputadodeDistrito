@@ -2,7 +2,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/web_fusion_r2_v1.0.0_20261123.py
+ANTERIOR: archivo/legacy/herramientas/web_fusion_r2_v1.0.0_20261123.py
 CAMBIOS 1.1.0 (T-674): desde `publicar_sitio_r2.py` 1.3.0 el bucket del sitio lleva los datos propios del plan B del mapa (`datos/`, `data/`, `v2/datos/`,
   `mapa/datos/`, salvo `datos/calles/`), y el montaje los baja con el resto del índice. Si el índice aún no lista lo mínimo (`DATOS_MINIMOS_PLAN_B`: el bucket es anterior a la
   primera P40 con 1.3.0) avisa con `::warning::`, no monta nada y sale 0 (el job `publicar_web` ya sale limpio sin `index.html` en el destino): la web sola espera a esa P40

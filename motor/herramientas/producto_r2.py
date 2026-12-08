@@ -8,7 +8,7 @@ CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_moto
 NOMBRE DE VERSIÓN: Producto territorial en R2
 FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/producto_r2_v1.0.0_20261202.py (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/producto_r2_v1.0.0_20261202.py (fichero nuevo)
 CAMBIOS: 1.0.1 (T-739): `conservar` copia con `s3api copy-object` (una parte) y los metadatos explícitos, y `CONSERVAR_COPIA_DISTINTA` nombra el campo que difiere (identidad / ContentLength). 1.0.0: fichero nuevo.
 MOTIVO: D-233/D-242/D-253 y D-256. La puerta 02 certificaba el producto por el digest del ZIP de Actions; sin artefacto no había
   identidad. D-256 (propietario vía Planificador, 02-12): la identidad es el sha256 de un ÍNDICE CANÓNICO (una línea

@@ -8,7 +8,7 @@
 # MOTIVO: D-61; corte 5.0.0 pasos 1-2.
 # CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 # CAMBIOS 1.0.2 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
-# ANTERIOR: legacy/tests/test_resolver_territorio_v1.0.1_20261205.py
+# ANTERIOR: archivo/legacy/tests/test_resolver_territorio_v1.0.1_20261205.py
 import sys
 import unittest
 from pathlib import Path

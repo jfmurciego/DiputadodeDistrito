@@ -5,7 +5,7 @@ PROYECTO: Diputado de Distrito
 COMPONENTE: comprobación automática de fuente electoral oficial
 VERSIÓN: 1.4.0
 FECHA: 2026-11-15
-ANTERIOR: legacy/herramientas/comprobar_fuente_electoral_oficial_v1.3.0_20261115.py
+ANTERIOR: archivo/legacy/herramientas/comprobar_fuente_electoral_oficial_v1.3.0_20261115.py
 FUNCIÓN: consultar fuentes electorales declaradas y admitir fuentes oficiales o mirrors auditables con referencias oficiales explícitas.
 REGLAS: no admite sustitutos no oficiales; RTVE queda excluida mediante política declarativa y validación de host/editor.
 CAMBIOS: 1.4.0 (T-354): antes de la URL oficial lee el espejo de R2 `<election_id>_<source id>.csv` (motor/orchestracion/fuentes_r2.json, sha256 del índice); sin entrada,

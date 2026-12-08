@@ -1,18 +1,18 @@
 # PROYECTO: Diputado de Distrito
 # VERSIÓN: 1.6.0
-# ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
+# ANTERIOR: archivo/legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
 # CAMBIOS 1.6.0: T-554 (D-287, excepción a D-127): publicar de verdad (destino `Zenodo`: Release pública, atestación de Sigstore y depósito con DOI) exige antes la
 #   confirmación de un revisor humano: job nuevo `confirmar` (entorno `irreversible`, sin secretos ni permisos) que `publicar` y `zenodo` necesitan con
 #   `needs.confirmar.result == 'success'`. El destino `prueba` no pasa por la puerta. Los dos jobs conservan su entorno, sus llaves y su código.
 #   Lo vigila pruebas/tests/test_t554_irreversibles.py.
-# ANTERIOR (1.5.0): legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
+# ANTERIOR (1.5.0): archivo/legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
 # CAMBIOS 1.5.0 (revisión del Coordinador): `registrar_doi` solo corre con destino `prueba` (lo real exige la frase del propietario) y empuja a main con la app de registro (patrón de P70, exenta en el ruleset `proteger-main`); entorno `registro`.
 # CAMBIOS 1.5.0: T-678 (diseño T-532, D-243, D-271): tras un depósito publicado, el job `zenodo` guarda en R2 el informe y el SHA256SUMS y el job nuevo
 #   `registrar_doi` (contents: write) añade una fila (versión, DOI de versión y de concepto, sha256 de cada paquete) a `web/visor/v4/doi_versiones.json`
 #   con un commit del bot en main; solo añade. La fila de prueba (sandbox) se registra con entorno `prueba` y la web no la muestra. Sin DOI en el informe no hay fila.
 #   El resto, idéntico; ningún depósito cambia.
-# ANTERIOR (1.4.0): legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
-# ANTERIOR (1.3.0): legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml
+# ANTERIOR (1.4.0): archivo/legacy/workflows/p50-publicacion-academica_v1.4.0_20261201.yml
+# ANTERIOR (1.3.0): archivo/legacy/workflows/p50-publicacion-academica_v1.3.0_20261130.yml
 # CAMBIOS 1.4.0: T-598a (D-233, D-242): sin subir artefactos de Actions: el plan (resolutor → publicación) y el lote de prueba (publicación → Zenodo) viajan por R2 con sha256 verificado al recibirlos. El producto va a R2 con su sha256 en el mismo job (`motor/herramientas/producto_ci_r2.py`, CLI aws, credenciales R2 del repositorio, sin entornos ni secretos nuevos). El resto, idéntico.
 # FECHA: 2026-12-05
 # ESTADO: candidato
@@ -28,8 +28,8 @@
 # CAMBIOS 1.1.0 (T-388, D-146): job `zenodo` tras la Release: deposita los mapas (CC BY 4.0, sin código) por la API de Zenodo; botón `destino` (prueba | Zenodo). 1.0.0: T-370 (D-133, migración paso 4): fichero nuevo; sustituye a publicar-version-mapa.yml 1.1.2 («P60 Publicación académica»).
 # MOTIVO: un solo botón sin parámetros técnicos: territorios (códigos o «todos» = los publicados). El M06 sale del visor
 #   (blob de motor/orchestracion/publicaciones_visor.json con su sha256, no un artefacto de Actions). Versión automática (D-88/D-94).
-# ANTERIOR: legacy/workflows/p50-publicacion-academica_v1.2.1_20261121.yml
-# ANTERIOR (1.1.0): legacy/workflows/p50-publicacion-academica_v1.1.0_20261120.yml
+# ANTERIOR: archivo/legacy/workflows/p50-publicacion-academica_v1.2.1_20261121.yml
+# ANTERIOR (1.1.0): archivo/legacy/workflows/p50-publicacion-academica_v1.1.0_20261120.yml
 # Publica mapas como versión inmutable: manifiesto SHA-256, atestación SLSA firmada con Sigstore y GitHub Release.
 # Una Release por lote, `mapas-v<versión>`, con todos los territorios elegidos; el job `zenodo` la deposita por la API
 # (motor/herramientas/zenodo_deposito.py; sin integración GitHub–Zenodo) y Zenodo asigna el DOI (uno por versión de la serie). Versión: 1.0.0 la primera; sube la menor si cambia el mapa; se NIEGA si no cambia.

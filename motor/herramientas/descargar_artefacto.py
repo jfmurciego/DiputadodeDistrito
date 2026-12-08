@@ -26,7 +26,7 @@ CAMBIOS 1.1.0: T-721. Envoltorio único de TODA descarga de artefactos de la cad
   Las llamadas a R2 van por `aws_r2.ejecutar` (T-717).
 MOTIVO 1.1.0: P00 47186701552, job 144557629411 (nac43): la descarga de `ddd-source-package-nac43-2025-…` de P20 usaba
   `actions/download-artifact` (sin reintento) y cayó al primer «ServerBusy: Egress is over the account limit».
-ANTERIOR: legacy/herramientas/descargar_artefacto_v1.0.2_20261204.py
+ANTERIOR: archivo/legacy/herramientas/descargar_artefacto_v1.0.2_20261204.py
 """
 from __future__ import annotations
 

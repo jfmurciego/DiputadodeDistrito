@@ -272,7 +272,7 @@ class PreparedSourceReuseTests(unittest.TestCase):
 
     def test_legacy_package_without_compatibility_report_is_blocked(self):
         with tempfile.TemporaryDirectory() as td:
-            package = build_package(Path(td) / "legacy", include_compatibility=False)
+            package = build_package(Path(td) / "archivo/legacy", include_compatibility=False)
             valid, reasons = validate_prepared_package(
                 package, territory_id="aut17", edition=2025
             )

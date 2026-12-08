@@ -1,6 +1,6 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de navegador (Playwright) del aviso «Fuente no oficial: copia de archivo» en el Explorar de la V4 (T-646, D-257)
- * VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_fuente_no_oficial_v1.1.0_20261205.js
+ * VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_fuente_no_oficial_v1.1.0_20261205.js
  * CAMBIOS 1.2.0 (T-736): Asturias (`oficial` + `excepcion` cera_sin_evidencia) con el aviso suave del voto del extranjero.
  * CAMBIOS 1.1.0 (T-649, D-259): tres niveles de `procedencia` en vez de `oficial`.
  * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2 = web/visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),

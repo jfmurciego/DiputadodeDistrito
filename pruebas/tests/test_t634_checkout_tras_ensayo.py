@@ -2,7 +2,7 @@
 PRUEBA: T-634, el registro de P26 en campaña no confunde el commit de ensayo con un cambio de código.
 VERSIÓN: 1.0.1
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t634_checkout_tras_ensayo_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t634_checkout_tras_ensayo_v1.0.0_20261207.py
 FECHA: 2026-12-07
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado» (48). El paso
@@ -27,7 +27,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 VIGENTE = ROOT / ".github/workflows/p20-distritos.yml"
-V106 = ROOT / "legacy/workflows/p20-distritos_v1.0.6_20261202.yml"
+V106 = ROOT / "archivo/legacy/workflows/p20-distritos_v1.0.6_20261202.yml"
 CAMPANA = "46759275496"
 EXPR = "${{ needs.entrada.outputs.source_ref || github.sha }}"
 

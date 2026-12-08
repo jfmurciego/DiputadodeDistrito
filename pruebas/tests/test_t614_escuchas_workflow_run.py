@@ -1,4 +1,4 @@
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t614_escuchas_workflow_run_v1.0.0_20261201.py
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t614_escuchas_workflow_run_v1.0.0_20261201.py
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 T-614: las escuchas `workflow_run` por nombre visible apuntan a workflows que existen, P90 escucha el `name:` real de
 p00-campana.yml y los dos workflows retirados de la P00 ya no comparten nombre con ella."""

@@ -10,7 +10,7 @@ from pathlib import Path
 
 from tests.test_t591b_cadena_huecos import VIGENTE, condicion, ejecutar, leer, paso
 
-ANTERIOR = Path(__file__).resolve().parents[2] / "legacy" / "workflows" / "p00-cadena_v1.3.0_20261201.yml"
+ANTERIOR = Path(__file__).resolve().parents[2] / "archivo/legacy" / "workflows" / "p00-cadena_v1.3.0_20261201.yml"
 
 
 def par_con_exit(job_par, codigo):
@@ -88,7 +88,7 @@ class ParFalla(unittest.TestCase):
             self.assertEqual(out["pendiente"], "false", par)
 
     def test_la_1_3_0_dejaba_seguir_a_puerta_03_con_el_par_fallido(self):
-        if not ANTERIOR.is_file():  # la imagen de CI solo trae parte de legacy/
+        if not ANTERIOR.is_file():  # la imagen de CI solo trae parte de archivo/legacy/
             self.skipTest("sin copia legacy de la 1.3.0")
         rc, out, puerta_03, p30, territorial = cierre(leer(ANTERIOR)["jobs"], "true", "failure")
         self.assertEqual(out["pendiente"], "false")

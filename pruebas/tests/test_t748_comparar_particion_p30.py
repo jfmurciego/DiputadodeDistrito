@@ -3,7 +3,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t748_comparar_particion_p30_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t748_comparar_particion_p30_v1.0.0_20261207.py
 FECHA: 2026-12-07
 CAMBIOS: test nuevo (T-748).
 ANTERIOR (1.0.0): ninguna (fichero nuevo)

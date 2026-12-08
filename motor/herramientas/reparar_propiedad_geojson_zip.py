@@ -9,7 +9,7 @@ FECHA: 2026-09-11
 FUNCIÓN: abrir un GeoJSON comprimido, recalcular una propiedad feature a feature como string escalar y volver a empaquetar sin pasar por GeoPandas/OGR.
 CAMBIOS: sin cambio funcional; actualiza trazabilidad al wrapper M05 v7.4.2, que resuelve rutas canónicamente y dispone de fallback interno a IDs enteros OGR-safe.
 MOTIVO: disparar y documentar la prueba EXT-03 sobre el wrapper corregido sin introducir lógica nueva.
-ANTERIOR: legacy/herramientas/reparar_propiedad_geojson_zip_v1.0.1.py
+ANTERIOR: archivo/legacy/herramientas/reparar_propiedad_geojson_zip_v1.0.1.py
 """
 from __future__ import annotations
 import argparse, json, pathlib, zipfile

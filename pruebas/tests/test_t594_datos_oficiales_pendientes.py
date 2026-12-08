@@ -4,7 +4,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2 · FECHA: 2026-12-01 · ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
-ANTERIOR: legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.0_20261130.py
 QUÉ PRUEBA (D-237, diseño de T-593): el Gestor solo ofrece rehacer los mapas, sin publicar; la carga de resultados se
   para sin leer contratos, descargar ni escribir; la publicación rechaza el producto; el plan en seco de «solo los mapas»
   en Soria, Cádiz y Madrid (2025/2025, sin parte electoral); la tolerancia aprobada del contraste de población (D-236 B).

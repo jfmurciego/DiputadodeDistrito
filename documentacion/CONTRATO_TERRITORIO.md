@@ -3,7 +3,7 @@
 **Versión:** 1.2.0
 **Fecha:** 2026-09-13
 **Estado:** vigente — R036
-**Anterior:** `legacy/docs/CONTRATO_TERRITORIO_v1.1.0.md`
+**Anterior:** `archivo/legacy/docs/CONTRATO_TERRITORIO_v1.1.0.md`
 
 Todo territorio debe satisfacer este contrato antes de considerarse una implantación DDD.
 

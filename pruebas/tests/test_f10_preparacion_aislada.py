@@ -4,7 +4,7 @@ Alcance: límites de ejecución y preservación de acreditaciones #179.
 Cambios: verificar selección temporal aislada Valencia 2023/2023.
 Motivo: impedir combinaciones de años o territorios no aprobadas sin persistir ni generar.
 Origen: main@4545491ca70066e2004b53b30ebe9994ed4d9df6.
-Predecesor: legacy/tests/test_f10_preparacion_aislada_v1.0.3.py.
+Predecesor: archivo/legacy/tests/test_f10_preparacion_aislada_v1.0.3.py.
 """
 import json
 import os
@@ -24,7 +24,7 @@ from tests._raiz_congelada import frozen_root  # noqa: E402
 # Estado congelado en aee8215e: los recuentos y receipts exactos no dependen de las ejecuciones
 # completas posteriores, que reescriben catálogo y productos en main.
 ROOT = frozen_root()
-PATH = ROOT / 'legacy/workflows/retirados_20261031/f10-preparacion-territorial-aislada.yml'
+PATH = ROOT / 'archivo/legacy/workflows/retirados_20261031/f10-preparacion-territorial-aislada.yml'
 TERRITORIES = {'andalucia', 'aragon', 'castilla_y_leon', 'comunidad_valenciana', 'extremadura'}
 CHOICES = ['01 Andalucía', '02 Aragón', '07 Castilla y León', '10 Comunidad Valenciana', '11 Extremadura']
 

@@ -412,7 +412,7 @@ class ControllerContracts(unittest.TestCase):
     def test_installer_dry_run_backup_and_protected_history(self):
         with tempfile.TemporaryDirectory() as tmp:
             target=Path(tmp)/'manual';target.mkdir()
-            shutil.copy2(BUNDLE/'legacy/1.0.0/ddd.py',target/'ddd.py')
+            shutil.copy2(BUNDLE/'archivo/legacy/1.0.0/ddd.py',target/'ddd.py')
             for name in ('catalogo.json','parametros.json','encargos.json'):
                 shutil.copy2(BUNDLE/name,target/name)
             (target/'historial.jsonl').write_text('{"task":"F03","result":"TIME_LIMIT"}\n')

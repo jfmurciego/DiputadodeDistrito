@@ -6,7 +6,7 @@ FECHA: 2026-11-07
 ESTADO: vigente (aplicado en skills por T-77; la columna en PLAN.md la añade el planificador)
 CAMBIOS: T-77. Marcado como vigente; adopción hecha en skills.
 MOTIVO: aplicar el método del metaagente v1.0 sobre lo que existe (nivel N2).
-ANTERIOR: legacy/2026-11-07_t77_fichas/ESTADOS_Y_HANDOFF_v1.0.0.md
+ANTERIOR: archivo/legacy/2026-11-07_t77_fichas/ESTADOS_Y_HANDOFF_v1.0.0.md
 -->
 
 # Estados y handoff en DDD

@@ -24,9 +24,9 @@ QUÉ HACE: con el JSON de la PR (GET pulls/<n>) y el de los check-runs `pruebas`
   ?check_name=pruebas), devuelve FUSIONAR solo si la PR está abierta, no es borrador, va a main, sale del propio
   repositorio, no lleva `no-automerge`, su HEAD es el SHA evaluado y el último check-run `pruebas` de ese SHA está
   completed/success. Pendiente → ESPERAR; failure o cualquier otra cosa → NO. Nunca mira mergeable_state.
-ANTERIOR: legacy/herramientas/decidir_auto_merge_v1.2.2_20261208.py
-ANTERIOR (1.2.2): legacy/herramientas/decidir_auto_merge_v1.2.1_20261206.py
-ANTERIOR (1.2.1): legacy/herramientas/decidir_auto_merge_v1.2.0_20261203.py
+ANTERIOR: archivo/legacy/herramientas/decidir_auto_merge_v1.2.2_20261208.py
+ANTERIOR (1.2.2): archivo/legacy/herramientas/decidir_auto_merge_v1.2.1_20261206.py
+ANTERIOR (1.2.1): archivo/legacy/herramientas/decidir_auto_merge_v1.2.0_20261203.py
 
 Uso: python motor/herramientas/decidir_auto_merge.py --pr pr.json --checks checks.json --sha SHA --repo owner/repo [--ficheros f.json]
 Salida: una línea JSON {"decision": "FUSIONAR|ESPERAR|NO", "motivo": "..."}; código 0 siempre.

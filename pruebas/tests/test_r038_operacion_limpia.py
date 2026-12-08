@@ -23,7 +23,7 @@ class R038OperacionLimpia(unittest.TestCase):
         }
         self.assertFalse(retired & {path.name for path in WORKFLOWS.glob("*.yml")})
 
-    @unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1", "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
+    @unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1", "archivo/legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
     def test_workflows_territoriales_sustituidos_estan_en_legacy(self):
         retired = {
             "preparar-territorio.yml", "optimizar-territorio.yml",
@@ -34,7 +34,7 @@ class R038OperacionLimpia(unittest.TestCase):
             "f106-cierre-complementario-f1.yml",
         }
         for name in retired:
-            self.assertTrue((ROOT / "legacy" / "workflows" / "r038" / name).is_file())
+            self.assertTrue((ROOT / "archivo/legacy" / "workflows" / "r038" / name).is_file())
 
     def test_interfaz_productiva_cubre_m01_m08_y_protege_ejecucion(self):
         text = (WORKFLOWS / "p20-distritos.yml").read_text(encoding="utf-8")
@@ -86,9 +86,9 @@ class R038OperacionLimpia(unittest.TestCase):
     def test_no_queda_el_formulario_g10_sustituido(self):
         self.assertFalse((WORKFLOWS / "g10-ejecutar-tramo-certificado.yml").exists())
 
-    @unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1", "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
+    @unittest.skipIf(os.environ.get("DDD_SKIP_LEGACY_CHECK") == "1", "archivo/legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian")
     def test_formulario_g10_sustituido_esta_en_legacy(self):
-        self.assertTrue((ROOT / "legacy/workflows/local_first/g10-ejecutar-tramo-certificado_v1.1.0.yml").exists())
+        self.assertTrue((ROOT / "archivo/legacy/workflows/local_first/g10-ejecutar-tramo-certificado_v1.1.0.yml").exists())
 
 
 if __name__ == "__main__":

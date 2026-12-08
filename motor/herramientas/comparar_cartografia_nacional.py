@@ -3,7 +3,7 @@
 FECHA: 2026-10-10; ALCANCE: diagnóstico local, sin generación ni reparación.
 ESTADO: candidato, CI_PENDIENTE; CAMBIOS: inventario y comparación fail-closed.
 MOTIVO: separar edición, identidad, geometría y población de materiales históricos.
-ANTERIOR: legacy/herramientas/comparar_cartografia_nacional_v1.0.0.py; CAMBIOS: geometría ausente rechazada en inventario.
+ANTERIOR: archivo/legacy/herramientas/comparar_cartografia_nacional_v1.0.0.py; CAMBIOS: geometría ausente rechazada en inventario.
 """
 from __future__ import annotations
 import argparse

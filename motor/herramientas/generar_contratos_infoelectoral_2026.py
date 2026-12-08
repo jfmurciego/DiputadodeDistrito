@@ -6,7 +6,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2 · FECHA: 2026-11-30 · ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1 (T-594): `verificar` resuelve el contrato sintético sin consultar el registro electoral (no es una carga).
-ANTERIOR (1.0.0): legacy/herramientas/generar_contratos_infoelectoral_2026_v1.0.0_20261130.py
+ANTERIOR (1.0.0): archivo/legacy/herramientas/generar_contratos_infoelectoral_2026_v1.0.0_20261130.py
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: con el ZIP nacional por mesa de Interior ya espejado en un release, dar de alta los 52 contratos de
   `motor/configuracion/contratos_infoelectoral.yaml` (uno por circunscripción de `elecciones_generales_2026.yaml`) sin
@@ -18,7 +18,7 @@ QUÉ HACE: lee `mesas` (09), `candidaturas_mesa` (10) y `candidaturas` (03) del 
   los 52 contratos (URL y release que da el propietario, sha256 y bytes calculados), y los valida con
   `fuente_infoelectoral_mesas.resolve` y `.convert` (totales, CERA, CCAA). `siglas` además pasa
   `homologacion_candidaturas_2026.exigir_siglas_zip` por provincia (fail-closed). `--escribir` añade los 52 bloques al
-  YAML (sube VERSIÓN y deja copia en legacy/) solo si todo lo anterior pasó.
+  YAML (sube VERSIÓN y deja copia en archivo/legacy/) solo si todo lo anterior pasó.
 FORMATO PROVISIONAL (D-118): la disposición de columnas del ZIP 2026 se supone igual a la de 2023. Si no encaja, falla
   cerrado con el motivo (nunca se rellena ni se adivina) y se para: ver `archivo/docs/NOCHE_29-11_HOJA_OPERADOR.md`.
 NO HACE: descargar nada (el ZIP lo baja el propietario), publicar, lanzar workflows ni tocar el motor.
@@ -234,7 +234,7 @@ def sugerencias(siglas: list[str], codigo: str, root: Path = ROOT) -> dict[str, 
 
 
 def escribir(cs: dict[str, dict], root: Path = ROOT, hoy: str = FECHA) -> Path:
-    """Añade los bloques al YAML con VERSIÓN nueva y copia del anterior en legacy/. No pisa: falla si ya hay 2026."""
+    """Añade los bloques al YAML con VERSIÓN nueva y copia del anterior en archivo/legacy/. No pisa: falla si ya hay 2026."""
     ruta = raiz_motor(root) / CONTRATOS
     texto = ruta.read_text(encoding="utf-8")
     ya = [k for k in cs if re.search(rf"(?m)^  {re.escape(k)}:", texto)]
@@ -246,7 +246,7 @@ def escribir(cs: dict[str, dict], root: Path = ROOT, hoy: str = FECHA) -> Path:
     v_ant = f"{m[1]}.{m[2]}.{m[3]}"
     v_nueva = f"{m[1]}.{int(m[2]) + 1}.0"
     f_ant = f"{m[4]}{m[5]}{m[6]}"
-    legacy = f"legacy/configuracion/contratos_infoelectoral_v{v_ant}_{f_ant}.yaml"
+    legacy = f"archivo/legacy/configuracion/contratos_infoelectoral_v{v_ant}_{f_ant}.yaml"
     (root / legacy).parent.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(ruta, root / legacy)
     nuevo = re.sub(r"(?m)^# VERSIÓN: .*$", f"# VERSIÓN: {v_nueva} · FECHA: {hoy} · ESTADO: candidato", texto, count=1)

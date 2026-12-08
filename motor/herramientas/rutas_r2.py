@@ -16,7 +16,7 @@ CAMBIOS: 1.1.0 (T-443, D-198): en `interno/` la vigente es «publicado + último
 MOTIVO: cada herramienta componía su clave a su manera (`<territorio>/<run>/…`, `nacNN/…`, `arc-e/paquetes-p10/<sha>.zip`); D-188 fija
   un árbol en español sin códigos, runs, sha ni versiones en la ruta: `fuentes/`, `mapas/` e `interno/`. El run, la huella y el sha256
   van en `manifiesto.json` de la carpeta.
-ANTERIOR: legacy/herramientas/rutas_r2_v1.0.0_20261123.py
+ANTERIOR: archivo/legacy/herramientas/rutas_r2_v1.0.0_20261123.py
 QUÉ HACE: funciones puras (sin red): `ruta_fuente`, `ruta_paquete_p10`, `ruta_mapa`, `ruta_informe_doble_vuelta`, `ruta_estado`,
   `ruta_almacen_m06`, `ruta_manifiesto`, `manifiesto`; `validar(ruta)` aplica la regla de nombres y `candidatas(nueva, vieja)` da el orden
   de lectura de la transición (nueva primero, vieja de respaldo). Nombres de territorio: `nombre_es` de la tabla maestra

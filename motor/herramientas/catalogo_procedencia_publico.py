@@ -8,7 +8,7 @@ CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_moto
 CAMBIOS: 1.1.0 (T-599 PR 5a, diseño T-395 C4): admite los productos `historico_m06`/`historico_m08` (mapas por época) y, solo en ellos, `semaforo` (verde o
   ámbar), `aviso_epoca` (texto sin rutas internas) y `datos_epoca` (año de seccionado y de padrón y K oficial); sin `run_id` ni `historico_id`. Sin esos
   productos, la salida es idéntica a 1.0.1. Antes, el primer producto histórico habría hecho fallar cerrado el sitio entero.
-  ANTERIOR (1.0.1): legacy/herramientas/catalogo_procedencia_publico_v1.0.1_20261116.py
+  ANTERIOR (1.0.1): archivo/legacy/herramientas/catalogo_procedencia_publico_v1.0.1_20261116.py
 CAMBIOS: 1.0.1: valida también los VALORES permitidos (tipo y formato; url https de dominios oficiales; sin run id, rutas internas ni r2://) y falla cerrado.
   1.0.0: fichero nuevo.
 MOTIVO: la P50 publicaba el catálogo entero (run_id, receipt_path, blob_sha, copias R2…); el público solo ve lo que lee el visor V3 (D-92, T-273).

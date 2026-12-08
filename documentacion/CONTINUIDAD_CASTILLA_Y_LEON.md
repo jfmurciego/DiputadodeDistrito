@@ -3,7 +3,7 @@
 **Versión:** 2.0.0  
 **Fecha:** 2026-09-11  
 **Estado:** CYL-05 cerrado; M07 bloqueado únicamente por falta de fuente electoral territorial validada  
-**Anterior:** `legacy/memoria/CONTINUIDAD_CASTILLA_Y_LEON_v1.0.0.md`
+**Anterior:** `archivo/legacy/memoria/CONTINUIDAD_CASTILLA_Y_LEON_v1.0.0.md`
 
 ## 1. Mandato vigente
 
@@ -122,7 +122,7 @@ M06 v7.1.0 debe superar una regresión específica de compatibilidad sobre el YA
 
 ## 10. Reglas de ingeniería
 
-- Todo cambio de fichero versionado conserva el predecesor exacto en `legacy/`.
+- Todo cambio de fichero versionado conserva el predecesor exacto en `archivo/legacy/`.
 - Las cabeceras documentan versión, nombre, función, cambios, motivo y anterior.
 - Los logs pesados y resultados de ejecución permanecen en GitHub/Actions, no en el chat.
 - Los cambios comunes deben mantener regresión Aragón y Castilla y León.

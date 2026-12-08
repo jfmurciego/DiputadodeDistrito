@@ -23,7 +23,7 @@ CAMBIOS: 1.1.0 (T-304): la protección de M01/M02/M03/M03U pasa de ``bateria/ent
 CAMBIOS: 1.0.0: fichero nuevo (T-145; la copia ha de ser del mismo territorio).
 MOTIVO: R2 tiene 28 GB frente a 10 GB gratuitos; el propietario aprobó la lista archivo/docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv
   (234 claves). El borrado en R2 es irreversible: esta herramienta no borra nada fuera de esa lista.
-ANTERIOR: legacy/herramientas/podar_r2_v1.1.0_20261123.py
+ANTERIOR: archivo/legacy/herramientas/podar_r2_v1.1.0_20261123.py
 QUÉ HACE: lee la lista (el sha256 del fichero debe ser el fijado en la entrada), y por cada fila comprueba (1) que la clave es un
   ``ddd-state-<run>-M0x.zip``, (2) que R2 la tiene con el sha256 de la lista y el manifiesto la anota igual, (3) que la copia que
   conserva existe en R2 y en el manifiesto con su sha256 y que no está en la propia lista, y (4) para M01/M02/M03/M03U, que

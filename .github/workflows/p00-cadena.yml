@@ -2,15 +2,15 @@
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
 # VERSIÓN: 1.8.1 · FECHA: 2026-12-04 · ESTADO: candidato
 # CAMBIOS: 1.8.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: legacy/workflows/p00-cadena_v1.8.0_20261207.yml
+# ANTERIOR: archivo/legacy/workflows/p00-cadena_v1.8.0_20261207.yml
 # CAMBIOS 1.8.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). `conservar` copia en R2 (arc-p/m06/) lo que P20
 #   ya escribió en R2, sin leer Actions; «Cerrar P20» lee el M06 de R2; el par verifica en R2.
-# ANTERIOR (1.7.2): legacy/workflows/p00-cadena_v1.7.2_20261204.yml
-# ANTERIOR (1.7.1): legacy/workflows/p00-cadena_v1.7.1_20261204.yml
+# ANTERIOR (1.7.2): archivo/legacy/workflows/p00-cadena_v1.7.2_20261204.yml
+# ANTERIOR (1.7.1): archivo/legacy/workflows/p00-cadena_v1.7.1_20261204.yml
 # CAMBIOS 1.7.2: T-721: toda descarga de artefactos de este workflow pasa por `motor/herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
@@ -20,24 +20,24 @@
 #   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.7.2: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
 #   `ddd-source-package-nac43-2025-47186701552`; esa descarga no reintentaba.
-# ANTERIOR de la 1.7.1: legacy/workflows/p00-cadena_v1.7.0_20261203.yml
+# ANTERIOR de la 1.7.1: archivo/legacy/workflows/p00-cadena_v1.7.0_20261203.yml
 # CAMBIOS 1.7.1: T-704 (contención; no cambia ningún resultado): el job `conservar` fija setup-python al parche exacto que
 #   usa hoy (3.13.18) en vez del flotante '3.13'. Nada más cambia.
 # MOTIVO 1.7.1: P00 46998529785, job 143908022633 (nac01, «Conservar copia durable…»): «Successfully set up CPython (3.13.18)»
 #   (igual en 143908233240 y 143908442370).
-# ANTERIOR de la 1.7.0: legacy/workflows/p00-cadena_v1.6.0_20261202.yml
+# ANTERIOR de la 1.7.0: archivo/legacy/workflows/p00-cadena_v1.6.0_20261202.yml
 # CAMBIOS 1.7.0: T-694: el job `acreditar` pasa a P20 `artifact_namespace = campaign-<run>-1--00--<territorio>` (ranura 00:
 #   la puerta 02 nunca la certifica como producto; P20 usa la 01) y `puerta_01` recibe el espacio de la cadena
 #   (`ddd-puerta-territorial_source-<run>-<espacio>`). Sin ellos, los territorios de la matriz compartían nombres en el run.
 # MOTIVO 1.7.0: run 46961719612 (15 territorios), job 143760763159: «PAQUETE_OTRO_TERRITORIO: el paquete es de nac02 y el
 #   contrato de nac05» en «P20 acreditar habilitación previa / P21 Base territorial y población».
-# ANTERIOR de la 1.6.0: legacy/workflows/p00-cadena_v1.5.0_20261201.yml
+# ANTERIOR de la 1.6.0: archivo/legacy/workflows/p00-cadena_v1.5.0_20261201.yml
 # CAMBIOS 1.6.0: T-684 (D-273): con `acreditar` del plan en true, el job `p20` recibe `generation_preflight_artifact_name`
 #   = `ddd-generation-preflight-<territory_id>-<run>`, la evidencia M03U que sube el job `acreditar` (P24 «Publicar evidencia
 #   pre-M04 inmutable»); sin ella la puerta de P20 volvía a leer la evidencia PENDING del catálogo. Sin acreditar, vacío.
 # MOTIVO 1.6.0: run 46907855327 (nac08): GENERATION_CONTRACT_BLOCK tras una P10 previa (evidencia PENDING en el catálogo).
-# ANTERIOR (1.5.0): legacy/workflows/p00-cadena_v1.5.0_20261201.yml
-# ANTERIOR de la 1.5.0: legacy/workflows/p00-cadena_v1.4.0_20261201.yml
+# ANTERIOR (1.5.0): archivo/legacy/workflows/p00-cadena_v1.5.0_20261201.yml
+# ANTERIOR de la 1.5.0: archivo/legacy/workflows/p00-cadena_v1.4.0_20261201.yml
 # CAMBIOS 1.5.0: T-628 (decisión 5 del Planificador; T-573 y lección T-67, archivar en origen): job nuevo `conservar`
 #   («Conservar copia durable del producto territorial»), el mismo que `conservar_producto_territorial` de la 00 antigua:
 #   tras P20 y la puerta 02 con decisión VALIDADO, en el entorno `publicacion`, `almacen_m06_r2.py conservar` guarda en R2
@@ -49,7 +49,7 @@
 #   puerta 03 ni a P30: «Cerrar P10» publica `electoral_pendiente` con el estado TERRITORIAL_READY_PAIR_FAILED y el mapa
 #   queda sano con lo electoral pendiente, igual que con el par incompatible. `par` sigue sin estar en OBLIGATORIOS.
 #   Sin electoral (`plan.electoral == false`) nada cambia.
-# ANTERIOR (1.2.0): legacy/workflows/p00-cadena_v1.2.0_20261201.yml
+# ANTERIOR (1.2.0): archivo/legacy/workflows/p00-cadena_v1.2.0_20261201.yml
 # CAMBIOS 1.3.0: T-591b (D-239, D-241, D-252; opción A del Planificador, 01-12): nombre visible «P00 Campaña · paso
 #   interno (no se lanza)». Sigue siendo un fichero aparte porque GitHub no deja que un workflow se llame a sí mismo
 #   y la serie de cada territorio necesita un reutilizable para repartirse en matriz.
@@ -62,7 +62,7 @@
 #   puerta 04 y cierra P30 por `cerrar_territorial` con la huella `electoral`; (d) P30 recibe el digest de la puerta 02
 #   (`territorial_product_artifact_digest`, T-573: lee la copia durable de R2 si el artefacto caducó).
 # MOTIVO 1.3.0: en la lista de Actions se lee como parte de la P00 y no como algo que se lanza.
-# ANTERIOR (1.1.0): legacy/workflows/p00-cadena_v1.1.0_20261120.yml
+# ANTERIOR (1.1.0): archivo/legacy/workflows/p00-cadena_v1.1.0_20261120.yml
 # CAMBIOS 1.2.0: T-613 (D-245): funciones de la 00 que pasan a la cadena antes de retirarla. Entrada `alcance`
 #   («completo» por defecto = como la 1.1.0; «territorial» = `territorial_only` de la 00: sin P12, puerta 03, P30 ni
 #   puerta 04; «Cerrar P30» lo cierra el paso `cerrar_territorial`: ok sin obligatorios y con huella `alcance`). La `cadena_electoral` de la 00 es el

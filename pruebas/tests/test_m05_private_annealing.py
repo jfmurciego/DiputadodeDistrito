@@ -1,5 +1,5 @@
 """Versión 1.1.0; 2026-10-29; candidato. Reparación privada M05; añade la disciplina municipal (R012).
-Anterior: legacy/tests/test_m05_private_annealing_v1.0.0_20261029.py
+Anterior: archivo/legacy/tests/test_m05_private_annealing_v1.0.0_20261029.py
 """
 import unittest
 

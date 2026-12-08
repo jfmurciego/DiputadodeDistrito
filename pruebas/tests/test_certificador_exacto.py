@@ -3,7 +3,7 @@
 
 VERSIÓN: 1.1.0 — reglas del núcleo (Reglas.desde_contrato, evaluar); casos de los fallos F1 (exención por partición) y
 F2 (unidad M04 que abarca varios municipios).
-ANTERIOR: legacy/tests/test_certificador_exacto_v1.0.0_20261110.py
+ANTERIOR: archivo/legacy/tests/test_certificador_exacto_v1.0.0_20261110.py
 """
 import unittest
 

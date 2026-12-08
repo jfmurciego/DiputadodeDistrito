@@ -2,7 +2,7 @@
 (5 grupos): `test_t366`, `test_t379_2a`, `test_t556`. Es independiente del resto de `deshacer` de `pruebas/tests/_t*.py`. Si algo no está, falla.
 
 VERSIÓN: 1.0.0 · FECHA: 2026-12-03
-ANTERIOR: — (nuevo; test auxiliar, sin copia en legacy/)
+ANTERIOR: — (nuevo; test auxiliar, sin copia en archivo/legacy/)
 """
 import copy
 

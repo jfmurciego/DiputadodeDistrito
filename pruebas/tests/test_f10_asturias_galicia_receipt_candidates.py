@@ -3,7 +3,7 @@ Scope: validate preserved source packages and their canonical CI receipts.
 Status: candidate. Change/reason: exact counts and receipts run on the frozen aee8215e root
 (pruebas/tests/_raiz_congelada.py), so new full runs do not change the historical case.
 CAMBIOS 1.0.3 (T-730): marca «# foto» / copia congelada.
-Previous: legacy/tests/test_f10_asturias_galicia_receipt_candidates_v1.0.2_20261205.py.
+Previous: archivo/legacy/tests/test_f10_asturias_galicia_receipt_candidates_v1.0.2_20261205.py.
 """
 import json
 import shutil

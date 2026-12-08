@@ -136,7 +136,7 @@ class ClaveEleccion(unittest.TestCase):
                 self.assertIn(u["dispatch_name"], options, f"{phase}: {u['dispatch_name']}")
 
     def test_workflow_de_activacion_por_eleccion_retirado(self):
-        self.assertFalse((WF / "activacion-por-eleccion.yml").exists())  # T-589: retirado (copia en legacy/workflows)
+        self.assertFalse((WF / "activacion-por-eleccion.yml").exists())  # T-589: retirado (copia en archivo/legacy/workflows)
         # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: tests.test_t613_funciones_p00.TerritorialOnlyP00.test_cadena_electoral_en_el_mismo_run_sin_relanzar_ni_publicar).
         # El relanzamiento interno del 00 no pasa la entrada: el encadenado ocurre como mucho una vez.
 

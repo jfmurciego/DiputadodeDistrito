@@ -1,6 +1,6 @@
 # N1 candidato adicional — versión 1.0.2 — 2026-10-10
 
-Anterior: legacy/N1-CANDIDATO_v1.0.1.md. Cambios: regresión explícita de stat_result sin st_flags para C3 Linux.
+Anterior: archivo/legacy/N1-CANDIDATO_v1.0.1.md. Cambios: regresión explícita de stat_result sin st_flags para C3 Linux.
 
 Base exacta: commit 35101a13afc20417606971db569caee9b7be8dd9; árbol
 8e04187c618eb6dceda1069ae791b2dc9774b35c; ZIP recibido SHA-256

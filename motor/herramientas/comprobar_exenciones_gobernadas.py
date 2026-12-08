@@ -12,7 +12,7 @@ QUÉ HACE: toda exención de suelo (municipal o de partición) de los contratos 
 MOTIVO: las exenciones eran listas de códigos sin fecha ni evidencia ligada (T-21).
 CAMBIO 1.1.0 (T-235, D-83): comprueba también las exenciones de techo (population_cap_exempt_partitions) con la
           misma regla que leen los motores (ddd_core.population_cap_exemptions: K=1 y decisión del propietario).
-ANTERIOR: legacy/herramientas/comprobar_exenciones_gobernadas_v1.0.0.py
+ANTERIOR: archivo/legacy/herramientas/comprobar_exenciones_gobernadas_v1.0.0.py
 """
 from __future__ import annotations
 

@@ -3,8 +3,8 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t598a_sin_artefactos_r2_v1.0.1_20261202.py
-ANTERIOR (1.0.0): legacy/tests/test_t598a_sin_artefactos_r2_v1.0.0_20261201.py
+ANTERIOR: archivo/legacy/tests/test_t598a_sin_artefactos_r2_v1.0.1_20261202.py
+ANTERIOR (1.0.0): archivo/legacy/tests/test_t598a_sin_artefactos_r2_v1.0.0_20261201.py
 CAMBIOS 1.0.2 (T-678b): la exclusión de los pasos `informe-zenodo` se limita a P50 y a los jobs `zenodo` y `registrar_doi`; en otro workflow o job un paso así sigue bajo los controles.
 CAMBIOS: 1.0.1 (T-678): los dos pasos R2 de P50 1.5.0 (`informe-zenodo`: lo sube `zenodo`, lo baja `registrar_doi`) son posteriores a T-598a y no tienen paso de artefacto «de antes»: `pasos_r2` los deja fuera y un test aparte comprueba sus credenciales.
 CAMBIOS 1.0.0: fichero nuevo.
@@ -154,7 +154,7 @@ class SinArtefactosDeActions(unittest.TestCase):
 
     def test_cabeceras_versionadas_con_copia_en_legacy(self):
         for n in CUATRO:
-            m = re.search(r"^# ANTERIOR: (legacy/workflows/\S+)$", self.textos[n], re.M)
+            m = re.search(r"^# ANTERIOR: (archivo/legacy/workflows/\S+)$", self.textos[n], re.M)
             self.assertTrue(m, n)
             self.assertIn("T-598a", self.textos[n])
 

@@ -13,7 +13,7 @@ CAMBIOS: 1.2.0 (T-749): `buscar(..., territorio=)` acepta también el artefacto 
   prueba cuando falta el objeto de la clave de la entrada; sha256 distinto sigue fallando cerrado (53). 1.0.0: fichero nuevo (T-305).
 MOTIVO: la poda T-278 borró de Actions el ddd-state-<run>-M08 de los runs ya archivados en R2 y la P50 por lotes solo lo buscaba
   allí (LOTE_RECHAZADO «sin producto publicable», run 43617006619).
-ANTERIOR: legacy/herramientas/restaurar_estado_r2_v1.1.0_20261205.py
+ANTERIOR: archivo/legacy/herramientas/restaurar_estado_r2_v1.1.0_20261205.py
 QUÉ HACE: busca en motor/orchestracion/archivo_r2.json el paquete ``ddd-minimo-<run>-<estado>`` (por defecto M08 y luego M06), lo baja de R2
   (aws s3 cp, como fuente_r2.py), verifica su sha256 contra el manifiesto y extrae ``estado/`` en
   ``<destino>/ddd-state-<run>-<estado>/``. Salidas: 0 restaurado; 3 no está en el manifiesto o R2 no disponible/sin credenciales

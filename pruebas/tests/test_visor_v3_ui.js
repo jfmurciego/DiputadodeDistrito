@@ -1,7 +1,7 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de interacción V3
  * VERSIÓN: 1.2.0 · FECHA: 2026-11-14 · ESTADO: candidato
- * ANTERIOR: legacy/tests/test_visor_v3_ui_v1.1.0_20261114.js
+ * ANTERIOR: archivo/legacy/tests/test_visor_v3_ui_v1.1.0_20261114.js
  * 1.2.0 (T-295): accesibilidad WCAG 2.1 AA (marcado, CSS, contraste, anuncio de selección y tabla alternativa).
  * 1.1.0 (T-300): casos del panel «De dónde sale este mapa» (catálogo de procedencia real, sin catálogo, sin producto).
  * CAMBIOS: prueba la UI con un navegador simulado y datos territoriales reales. */

@@ -8,7 +8,7 @@ CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_moto
 NOMBRE DE VERSIÓN: Filas `<t>_hAAAA_MM` del catálogo de preparación, generadas de los contratos por elección
 FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/catalogo_historico_epoca_v1.0.0_20261205.py
+ANTERIOR: archivo/legacy/herramientas/catalogo_historico_epoca_v1.0.0_20261205.py
 CAMBIOS: 1.1.0 (decisión del Planificador, 05-12): `production_authorization` de cada fila = el `meta.production_authorization` del contrato vigente de su
   provincia (el `contrato_base` del contrato por elección), nunca a mano ni según el estado: `territory_contract.py` exige que catálogo y contrato
   coincidan. El permiso real de lanzar sigue siendo la ficha D-52, no este campo. 1.0.0: fichero nuevo.

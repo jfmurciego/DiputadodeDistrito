@@ -8,7 +8,7 @@ CAMBIOS: 1.1.0: nivel DECIDIDA (D-20: las 83 filas BAJA las resuelve el propieta
   1.0.0: fichero nuevo.
 MOTIVO: la rotación (T-84) cuenta «PP-EU → PP» como cambio de ganador (hallazgo de T-83A). La tabla se presenta al
   propietario ANTES de usarse; esta herramienta NO la aplica a la rotación ni toca el visor.
-ANTERIOR: legacy/herramientas/homologacion_siglas_v1.0.0_20261108.py
+ANTERIOR: archivo/legacy/herramientas/homologacion_siglas_v1.0.0_20261108.py
 QUÉ HACE: `construir` lee el espejo T-89 (data/<elección>/sekzioa/<cpro>.json: siglas `s` y familia `f`), comprueba el
   sha256 de cada fichero contra motor/orchestracion/fuente_nazioenbehatokia.json y escribe, por elección, circunscripción y
   sigla con votos, el partido homologado según datos/homologacion_siglas/reglas_generales.json (regla de sigla > regla

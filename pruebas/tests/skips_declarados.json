@@ -116,7 +116,7 @@
   "n": 2
  },
  "test_motor2_poda_constantes.py": {
-  "motivo": "legacy/ no está en la imagen",
+  "motivo": "archivo/legacy/ no está en la imagen",
   "n": 1
  },
  "test_national_ine_original_parts.py": {
@@ -136,7 +136,7 @@
   "n": 1
  },
  "test_r038_operacion_limpia.py": {
-  "motivo": "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian",
+  "motivo": "archivo/legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian",
   "n": 2
  },
  "test_reagregacion_historico.py": {
@@ -168,7 +168,7 @@
   "n": 1
  },
  "test_t325_licencia_terceros.py": {
-  "motivo": "legacy/ no entra en la imagen de CI (.dockerignore)",
+  "motivo": "archivo/legacy/ no entra en la imagen de CI (.dockerignore)",
   "n": 1
  },
  "test_t328_historico_2023.py": {
@@ -216,7 +216,7 @@
   "n": 1
  },
  "test_t503_exacto_tamano.py": {
-  "motivo": "sin legacy/ (imagen de CI)",
+  "motivo": "sin archivo/legacy/ (imagen de CI)",
   "n": 1
  },
  "test_t541a_reanudacion.py": {
@@ -224,7 +224,7 @@
   "n": 1
  },
  "test_t545_legacy.py": {
-  "motivo": "árbol sin legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio",
+  "motivo": "árbol sin archivo/legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio",
   "n": 1
  },
  "test_t546_retirados_arbol.py": {
@@ -336,11 +336,11 @@
   "n": 4
  },
  "test_t703_puentes_2025.py": {
-  "motivo": "copias de legacy/ ausentes de esta imagen de pruebas (.dockerignore)",
+  "motivo": "copias de archivo/legacy/ ausentes de esta imagen de pruebas (.dockerignore)",
   "n": 1
  },
  "test_t710_m05_exentos.py": {
-  "motivo": "la imagen de CI excluye motor/inputs/* y legacy/ddd_core (.dockerignore): solo se saltan el cotejo del fixture con el padrón y la regeneración de la referencia del motor anterior; los controles comparan con la referencia versionada y corren en CI",
+  "motivo": "la imagen de CI excluye motor/inputs/* y archivo/legacy/ddd_core (.dockerignore): solo se saltan el cotejo del fixture con el padrón y la regeneración de la referencia del motor anterior; los controles comparan con la referencia versionada y corren en CI",
   "n": 2
  },
  "test_t718b_nac47_puente_tudela.py": {
@@ -428,7 +428,7 @@
   "n": 1
  },
  "test_workflow_safety.py": {
-  "motivo": "legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian",
+  "motivo": "archivo/legacy/ no está en la imagen de pruebas (.dockerignore): se comprueba en el job guardian",
   "n": 1
  },
  "test_workflows_regresion_manual.py": {

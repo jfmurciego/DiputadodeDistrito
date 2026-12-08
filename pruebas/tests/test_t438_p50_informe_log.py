@@ -2,7 +2,7 @@
 """T-438: P50 1.2.1 — el informe del depósito en Zenodo sale en el log (`| tee`), sin token; el resto no cambia (copia 1.2.0).
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t438_p50_informe_log_v1.0.0_20261202.py
+ANTERIOR: archivo/legacy/tests/test_t438_p50_informe_log_v1.0.0_20261202.py
 CAMBIOS 1.0.1 (T-678): la equivalencia deja fuera el job `registrar_doi` y el paso «Guardar informe y sumas…», nuevos de P50 1.5.0.
 
 Los pasos de shell se EJECUTAN con un `python3` simulado (no se buscan solo cadenas)."""
@@ -21,7 +21,7 @@ from tests.test_t388_zenodo_deposito import Base, TOKEN
 
 ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github/workflows/p50-publicacion-academica.yml"
-ANT = ROOT / "pruebas/tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml"  # copia congelada (en CI no hay legacy/)
+ANT = ROOT / "pruebas/tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml"  # copia congelada (en CI no hay archivo/legacy/)
 INFORME = {"destino": "prueba", "deposito_id": 123, "concepto_nuevo": False, "publicado": True, "doi": "10.5072/zenodo.123",
            "url": "https://sandbox.zenodo.org/records/123", "url_borrador": "https://sandbox.zenodo.org/deposit/123"}
 

@@ -12,7 +12,7 @@ CLAUSULA = ("Material de terceros. Las fotografías de la galería territorial d
             "Se rigen por su propia licencia Creative Commons (CC BY, CC BY-SA o CC0), indicada para cada una en "
             "`web/visor/v2/galeria/NOTICE.md`, y no por esta licencia.")
 SHA_LICENSE_ANTERIOR = "47d51e56998e0085e7bc19eb5851acff63624ec9fe9083784cfd3e72e7c9e486"  # literal: LICENSE 1.0.0 de origin/main (15-11)
-LEGACY = R / "legacy" / "licencias" / "LICENSE_pre_t325_20261115.txt"
+LEGACY = R / "archivo/legacy" / "licencias" / "LICENSE_pre_t325_20261115.txt"
 
 
 def _plano(t):
@@ -26,7 +26,7 @@ class LicenciaTerceros(unittest.TestCase):
     def test_clausula_literal_una_sola_vez(self):
         self.assertEqual(_plano(self.t).count(CLAUSULA.replace("- ", "")), 1)
 
-    @unittest.skipUnless(LEGACY.is_file(), "legacy/ no entra en la imagen de CI (.dockerignore)")
+    @unittest.skipUnless(LEGACY.is_file(), "archivo/legacy/ no entra en la imagen de CI (.dockerignore)")
     def test_copia_anterior_intacta(self):
         self.assertEqual(hashlib.sha256(LEGACY.read_bytes()).hexdigest(), SHA_LICENSE_ANTERIOR)
 

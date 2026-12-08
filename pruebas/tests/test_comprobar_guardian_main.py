@@ -49,10 +49,10 @@ class Registro(unittest.TestCase):
     def _repo(self, actual: str, previa: str, nombre_previa: str | None = None) -> Path:
         raiz = Path(tempfile.mkdtemp())
         nombre = nombre_previa or previa
-        rel = f"legacy/docs/REGISTRO_DE_CAMBIOS_v{nombre}_t00_20261107.md"
-        (raiz / "legacy/docs").mkdir(parents=True)
+        rel = f"archivo/legacy/docs/REGISTRO_DE_CAMBIOS_v{nombre}_t00_20261107.md"
+        (raiz / "archivo/legacy/docs").mkdir(parents=True)
         (raiz / "documentacion").mkdir()
-        (raiz / rel).write_text(_cabecera(previa, "legacy/docs/otro.md"), encoding="utf-8")
+        (raiz / rel).write_text(_cabecera(previa, "archivo/legacy/docs/otro.md"), encoding="utf-8")
         (raiz / "documentacion/REGISTRO_DE_CAMBIOS.md").write_text(_cabecera(actual, rel), encoding="utf-8")
         return raiz
 
@@ -77,7 +77,7 @@ class Registro(unittest.TestCase):
 
     def test_predecesor_inexistente_falla(self):
         raiz = self._repo("1.0.95", "1.0.94")
-        for f in (raiz / "legacy/docs").iterdir():
+        for f in (raiz / "archivo/legacy/docs").iterdir():
             f.unlink()
         self.assertIn("falta la copia legacy", comprobar_registro(raiz)[0])
 

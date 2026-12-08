@@ -1,6 +1,6 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba del origen de datos del Explorar de la V4 (T-430, D-186/D-188/D-194)
- * VERSIÓN: 1.1.0 · FECHA: 2026-11-26 · ESTADO: candidato · ANTERIOR: legacy/tests/test_visor_v4_explorar_actual_v1.0.0_20261122.js
+ * VERSIÓN: 1.1.0 · FECHA: 2026-11-26 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_explorar_actual_v1.0.0_20261122.js
  * CAMBIOS: 1.1.0 (T-501): `flush` espera a que no haya fetch ni sha256 pendientes (el montaje viene de test_visor_v4_explorar.js 1.2.0). 1.0.0: reutiliza los datos y el navegador simulado de test_visor_v4_explorar.js (todo lo anterior a su `const sandbox`) y sirve
  *   los MISMOS datos desde un origen remoto `https://datos.example/web/actual/` con su `actual.json`. Esperados literales: (1) con
  *   `mapa/datos.json` apuntando al índice, ningún dato por ruta relativa y el calendario en local; (2) huella mal y el índice no cambia:

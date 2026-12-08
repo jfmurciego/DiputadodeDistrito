@@ -4,8 +4,8 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t598b_producto_r2_v1.0.1_20261207.py
-ANTERIOR (1.0.1): legacy/tests/test_t598b_producto_r2_v1.0.0_20261202.py (fichero nuevo)
+ANTERIOR: archivo/legacy/tests/test_t598b_producto_r2_v1.0.1_20261207.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t598b_producto_r2_v1.0.0_20261202.py (fichero nuevo)
 CAMBIOS: 1.0.1 (T-739): `conservar` copia con `s3api copy-object` (una parte) y los metadatos explícitos, y el error nombra el campo que difiere (identidad / ContentLength); la CLI simulada pierde el metadato por encima de 8 MB y hay tres ensayos nuevos. 1.0.0: fichero nuevo.
 MOTIVO: criterio de aceptación de D-256: «un test falla si cambia un fichero y no cambia la identidad». La identidad es el sha256
 del índice canónico («<sha256>  <ruta>\\n» por fichero, ordenado); no depende de la compresión. `motor/herramientas/producto_r2.py` se

@@ -10,7 +10,7 @@ CAMBIOS 1.2.0 (T-301): modo `--descriptores` (lo usa la P50): por cada descripto
   motor/datos/composicion/runs/<id>_<run>.csv (el que lee ddd_motor2.vigente) con su sha256 en motor/datos/composicion/MANIFEST_RUNS.json.
   Si un territorio no se recupera, sale con error (COMPOSICION_NO_RECUPERADA): ninguno se pierde en silencio.
 CAMBIOS 1.1.0 (T-201): `m06_vigentes(registro, eleccion)` elige por (territorio, elección), por defecto 2023-07-23, nunca solo por run_id mayor.
-ANTERIOR: legacy/herramientas/composicion_m06_v1.1.0_20261114.py
+ANTERIOR: archivo/legacy/herramientas/composicion_m06_v1.1.0_20261114.py
 QUÉ HACE: el M06 publicado (blob de git) solo trae polígonos por distrito; la asignación sección→distrito vive en el CSV
   ``*_m06_composicion_distritos.csv`` del estado M06 del run (artefactos de 14 días). Esta herramienta toma ese CSV
   (de un directorio, ZIP o TAR ya descargado, con ZIP/TAR anidados), lo valida contra el M06 publicado (mismos distritos,

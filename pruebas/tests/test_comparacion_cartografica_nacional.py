@@ -1,6 +1,6 @@
 """VERSIÓN: 1.0.1; NOMBRE: comparación cartográfica fail-closed; FECHA: 2026-10-10.
 ALCANCE: fixtures geométricos; ESTADO: CI_PENDIENTE; CAMBIOS: regresiones de admisión y métricas.
-MOTIVO: no producir correspondencias sobre entradas no acreditadas; ANTERIOR: legacy/tests/test_comparacion_cartografica_nacional_v1.0.0.py; CAMBIOS: fixture sin inversa LAEA aproximada.
+MOTIVO: no producir correspondencias sobre entradas no acreditadas; ANTERIOR: archivo/legacy/tests/test_comparacion_cartografica_nacional_v1.0.0.py; CAMBIOS: fixture sin inversa LAEA aproximada.
 """
 import copy
 import hashlib

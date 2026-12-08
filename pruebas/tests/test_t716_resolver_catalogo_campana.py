@@ -2,7 +2,7 @@
 PRUEBA: T-716, «Resolver territorio, edición y recorrido necesario» (P20, ruta «generar») lee el catálogo de la campaña.
 VERSIÓN: 1.0.1
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t716_resolver_catalogo_campana_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t716_resolver_catalogo_campana_v1.0.0_20261207.py
 FECHA: 2026-12-07
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: ensayo de cadena de T-715. El paso leía el catálogo de main (`resolve --mode generation`, que exige generación
@@ -10,7 +10,7 @@ MOTIVO: ensayo de cadena de T-715. El paso leía el catálogo de main (`resolve 
   paraba con «No existe opción generation única» antes de llegar a la puerta de T-698, que sí lee el estado de la campaña.
 QUÉ HACE: la plantilla de T-698 (git real, `gh` de prueba, almacén de campaña en disco, bloques `run:` REALES con
   `bash -eo pipefail`) con la cadena real P11 → P11 PENDING → P24 por territorio y, a continuación, el paso real:
-    - `ReproduceElFalloReal`: el paso de la 1.0.14 (legacy/workflows/p20-distritos_v1.0.15_20261204.yml) cae en «pendiente»
+    - `ReproduceElFalloReal`: el paso de la 1.0.14 (archivo/legacy/workflows/p20-distritos_v1.0.15_20261204.yml) cae en «pendiente»
       y «sin_preparar» con el mensaje del ensayo de T-715; el de la 1.0.15 pasa y llega a la puerta de T-698 (real, verde).
     - `LasCincuentaYDosProvincias`: el número real de provincias (los 52 ids `nacNN` del catálogo vivo, solo identidad),
       en estados de main mezclados y UNA P00; el territorio llega como nombre, como en la P00.
@@ -39,7 +39,7 @@ from tests.test_t698_habilitacion_campana import (
 
 from tests import _t754
 
-LEGACY = ROOT / "legacy/workflows/p20-distritos_v1.0.15_20261204.yml"
+LEGACY = ROOT / "archivo/legacy/workflows/p20-distritos_v1.0.15_20261204.yml"
 PASO = "Resolver territorio, edición y recorrido necesario"
 PUERTA = "Validar puerta efectiva antes de Formación inicial"
 HERRAMIENTAS = shutil.which("git") and shutil.which("bash") and shutil.which("jq")

@@ -6,7 +6,7 @@
   "status": "READY_FOR_REVIEW",
   "changes": "Pin de integridad F02; fixtures F03/F04 deterministas; intérprete GIS portable; validadores reales positivos opcionales; conservación 1.2.0",
   "reason": "Orden explícita de Work",
-  "predecessor": "legacy/1.2.0/ENTREGA.json",
+  "predecessor": "archivo/legacy/1.2.0/ENTREGA.json",
   "origin": "DDD-control/ordenes-manuales",
   "base": "2d8508a04f9b54efa05dbb0c2ee7f1d60f81dfce",
   "branch": "codex/ddd-auto-control",
@@ -57,12 +57,12 @@
   "head": "72f190bff3c52ad10ec66a184ce1281576c33590",
   "code_status": "VALIDATED_CODE_HEAD 72f190bff3c52ad10ec66a184ce1281576c33590; metadata-only pointer synchronized; final CI pending",
   "predecessor_files": [
-    "legacy/1.2.0/ddd_auto.py",
-    "legacy/1.2.0/AUTO.md",
-    "legacy/1.2.0/auto-policy.json",
-    "legacy/1.2.0/ENTREGA.json",
-    "legacy/1.2.0/evidencias/validacion-1.2.0.json",
-    "legacy/1.2.0/evidencias/revision-1.2.0.json",
+    "archivo/legacy/1.2.0/ddd_auto.py",
+    "archivo/legacy/1.2.0/AUTO.md",
+    "archivo/legacy/1.2.0/auto-policy.json",
+    "archivo/legacy/1.2.0/ENTREGA.json",
+    "archivo/legacy/1.2.0/evidencias/validacion-1.2.0.json",
+    "archivo/legacy/1.2.0/evidencias/revision-1.2.0.json",
     "../../pruebas/tests/legacy/1.2.0/test_ddd_auto.py"
   ],
   "validated_code_head": "72f190bff3c52ad10ec66a184ce1281576c33590"

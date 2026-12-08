@@ -2,7 +2,7 @@
 """T-294: contador propio sin datos personales en los visores (sustituye al bloque Cloudflare Web Analytics de T-174).
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 2.2.0 · FECHA: 2026-11-15 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_visor_analitica_v2.1.0_20261115.py
+ANTERIOR: archivo/legacy/tests/test_visor_analitica_v2.1.0_20261115.py
 CAMBIOS 2.2.0: T-348, la frase de Cloudflare/NEL también en nacional y Congreso. 2.1.0: T-346, línea de Cloudflare/NEL en V1, V3 y textos.md. 2.0.0: el beacon es un único sendBeacon con la ruta al subdominio propio; V1, V2 y V3 lo llevan, nacional no; sin cookies ni almacenamiento.
 """
 import re, unittest

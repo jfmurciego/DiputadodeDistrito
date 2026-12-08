@@ -1,5 +1,5 @@
 """2026-10-31: puentes declarados de un grupo de islas (Congreso).
-Anterior: legacy/tests/test_physical_components_source_identity_pre_puentes_20261031.py
+Anterior: archivo/legacy/tests/test_physical_components_source_identity_pre_puentes_20261031.py
 """
 from __future__ import annotations
 

@@ -8,7 +8,7 @@ CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_moto
 NOMBRE DE VERSIÓN: Respaldo de R2 de P40 Publicación
 FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/p40_respaldo_r2_v1.0.0_20261204.py
+ANTERIOR: archivo/legacy/herramientas/p40_respaldo_r2_v1.0.0_20261204.py
 CAMBIOS 1.1.0: T-733: `--campana <espacio>` para la descarga de una campaña (`<run>:<espacio>`): si el `ddd-state-<run>-M06-<espacio>` caducó
   en Actions (la API lo da por nombre: 404/410 del run, ninguno con ese nombre o todos caducados), restaura `ddd-minimo-<run>-M06-<espacio>`
   de `motor/orchestracion/archivo_r2.json` y lo comprueba entero antes de escribir nada: sha256 del índice; territorio y `artefacto_origen` del índice;

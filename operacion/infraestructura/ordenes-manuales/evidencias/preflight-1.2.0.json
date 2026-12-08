@@ -11,7 +11,7 @@
   "plan_revision": "v2.1-plus-A-OPT-01-A-OPT-02",
   "dag": "32 IDs; catalogue matches plan; acyclic",
   "formal_inconsistency": "F05/F06 accepted while dependency F04 PENDING; preserved, formal acceptance gated",
-  "previous_work": "untracked operacion/infraestructura/ and pruebas/tests/test_ddd_auto.py archived in legacy/1.1.0",
+  "previous_work": "untracked operacion/infraestructura/ and pruebas/tests/test_ddd_auto.py archived in archivo/legacy/1.1.0",
   "policy": "Preserve predecessors; MINOR compatible; CI forbidden; no territorial behavior changed",
   "plan_hashes": {
     "plan.md": "195f5e4da9b93570bf9f087390ae894b94a8157c0e039247675879ae75ec5cbf",

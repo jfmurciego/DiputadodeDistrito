@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.6.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/doble_vuelta_v1.5.0_20261125.py
+ANTERIOR: archivo/legacy/herramientas/doble_vuelta_v1.5.0_20261125.py
 CAMBIOS: 1.6.0 (T-692): `SinFilasBloques(ValueError)`: la tabla no tiene filas de la elección (o de la comunidad); sigue siendo ValueError, pero la P75 la distingue y aparta el territorio con su motivo.
   1.5.0 (T-460, propietario 25-11): el bloque «Patriotas» pasa a llamarse «Derecha nacional» (BLOQUES, dv_B); ningún partido cambia de bloque. Las tablas con «Patriotas» ya no sirven: usar bloques_partidos_2026-11-25.csv.
   1.4.0 (T-421): `--comunidad`: tabla de bloques y alias de autonómicas llevan columna `comunidad` y se filtran por ella (la tabla va por partido tras el alias); `--comunidad` sin `--alias` falla; sin `--comunidad` nada cambia.

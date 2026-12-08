@@ -30,7 +30,7 @@ antes («R2 primero» vale dentro de esta herramienta; la puerta solo la invoca 
 caducado o ausente). Un objeto de R2 alterado nunca se acepta. 1.0.0: herramienta nueva.
 MOTIVO: los artefactos de Actions caducan a los 14–30 días y los M06 certificados dejaban de
 ser reutilizables aunque sus bytes estuvieran conservados en releases.
-ANTERIOR: legacy/herramientas/localizar_artefacto_durable_v1.3.3_20261204.py
+ANTERIOR: archivo/legacy/herramientas/localizar_artefacto_durable_v1.3.3_20261204.py
 """
 from __future__ import annotations
 

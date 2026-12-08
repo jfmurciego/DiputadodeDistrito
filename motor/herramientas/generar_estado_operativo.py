@@ -18,7 +18,7 @@ CAMBIOS: 2.4.0: T-751 (D-293), el README ya no lleva estado: `update_readme` no 
 MOTIVO: el README marcaba completo a Aragón con un M08 de otro linaje, dejaba en amarillo territorios
   con la 04 hecha y no decía dónde ni por qué se paró cada territorio.
 CAMBIOS 2.3.7 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/generar_estado_operativo_v2.3.7_20261206.py
+ANTERIOR: archivo/legacy/herramientas/generar_estado_operativo_v2.3.7_20261206.py
 """
 from __future__ import annotations
 

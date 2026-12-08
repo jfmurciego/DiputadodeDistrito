@@ -6,7 +6,7 @@ CAMBIOS 1.2.4: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usa
 CAMBIOS 1.2.3: T-586, la vigente del Congreso es la elección del 29-11-2026; el plan del Gestor se prueba sobre la vigente
   de 2023 congelada (pruebas/tests/fixtures/t568_2023), cuyos estados y runs son conocidos.
 CAMBIOS 1.2.5 (T-730): marca «# foto» / copia congelada.
-ANTERIOR: legacy/tests/test_legislatura_vigente_v1.2.4_20261205.py
+ANTERIOR: archivo/legacy/tests/test_legislatura_vigente_v1.2.4_20261205.py
 CAMBIOS 1.2.1: T-215, títulos simulados de la 05 y la 06 con los nombres v5; un run en curso con el título viejo de la 00 cuenta.
 CAMBIOS 1.2.0: T-105, relevo con «@auto» para los iniciados, ensemble tras publicar y formulario 2.0 (D-22).
 CAMBIOS 1.1.0: T-102, los 49 gemelos Congreso 350 van aparte (ámbito congreso_350); siguen 71 de la legislatura.

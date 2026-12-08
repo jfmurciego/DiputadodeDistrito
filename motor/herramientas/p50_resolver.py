@@ -11,7 +11,7 @@ ESTADO: candidato
 CAMBIOS: 1.1.0 (T-434): `retomar --tags F --mapas MAPAS.json` da el plan de la última Release ya creada (misma versión y
   territorios de su MAPAS.json), sin versión nueva, para repetir solo el depósito de Zenodo; el plan lleva `modo`.
 CAMBIOS 1.0.1: la lista de etiquetas incluye las del repositorio (no solo Releases publicadas) y la versión candidata que ya existe como etiqueta se niega (P50_TAG_EXISTE).
-ANTERIOR: legacy/herramientas/p50_resolver_v1.0.1_20261120.py
+ANTERIOR: archivo/legacy/herramientas/p50_resolver_v1.0.1_20261120.py
 CAMBIOS 1.0.0: fichero nuevo (T-370).
 QUÉ HACE: `ultima --tags FICHERO` imprime la última etiqueta `mapas-v<X.Y.Z>` (vacío si no hay).
   `plan --territorios T --tags FICHERO [--previo MAPAS.json]` resuelve cada territorio a su M06 vigente de

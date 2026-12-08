@@ -3,7 +3,7 @@ Scope: Valencian independent-source receipt and fail-closed F10 projection.
 Status: candidate. Change/reason: exact counts and receipts run on the frozen aee8215e root
 (pruebas/tests/_raiz_congelada.py), so new full runs do not change the historical case.
 CAMBIOS 1.0.4 (T-730): marca «# foto» / copia congelada.
-Previous: legacy/tests/test_f10_valencia_2023_durable_receipt_v1.0.3_20261205.py.
+Previous: archivo/legacy/tests/test_f10_valencia_2023_durable_receipt_v1.0.3_20261205.py.
 """
 from __future__ import annotations
 

@@ -4,7 +4,7 @@
 **Nombre de versión:** Nombres técnicos reproducibles
 **Fecha:** 2026-09-13
 **Estado:** vigente — C-12
-**Anterior:** `legacy/docs/POLITICA_PUBLICABILIDAD_v1.1.0.md`
+**Anterior:** `archivo/legacy/docs/POLITICA_PUBLICABILIDAD_v1.1.0.md`
 
 ## 1. Decisión
 

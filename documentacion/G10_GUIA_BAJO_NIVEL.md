@@ -1,7 +1,7 @@
 # G10 por dentro: guía de bajo nivel
 
 Versión: 1.1.0 · Fecha: 13-09-2026
-Anterior: legacy/docs/ORQUESTACION/G10_GUIA_BAJO_NIVEL_v1.0.0.md
+Anterior: archivo/legacy/docs/ORQUESTACION/G10_GUIA_BAJO_NIVEL_v1.0.0.md
 
 G10 desacopla los runners de GitHub de las ventanas del agente. Cada tarea lleva huella, contrato de éxito, artefactos y estado.
 

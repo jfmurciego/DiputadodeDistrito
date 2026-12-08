@@ -12,7 +12,7 @@
 # MOTIVO: la V4 es la versión oficial (propietario, 20-11) sin perder ninguna ruta pública ni los enlaces ya compartidos a /v4/.
 # CAMBIOS 1.1.0: T-604 (R3 de la lista de corte a Cloudflare): al terminar, el `mapa/datos.json` de la raíz debe llevar una dirección válida en `actual`
 #   (`comprobar_datos_json_sitio` de publicar_sitio_r2.py); vacío = DATOS_JSON_SITIO y P40 para antes de desplegar. Sin cambios en el workflow.
-# ANTERIOR: legacy/herramientas/preparar_portada_v4_v1.0.0_20261120.py (1.0.0; fichero nuevo en T-428)
+# ANTERIOR: archivo/legacy/herramientas/preparar_portada_v4_v1.0.0_20261120.py (1.0.0; fichero nuevo en T-428)
 """Promociona la V4 (copiada en <sitio>/v4/) a la raíz del sitio, conservando /v1/, /v2/, /v3/ y los enlaces a /v4/.
 
 Uso: python motor/herramientas/preparar_portada_v4.py --site /tmp/site-candidate

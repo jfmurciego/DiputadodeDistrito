@@ -10,7 +10,7 @@ ESTADO: candidato
 FUNCIÓN: bloquear o aprobar la preparación comprobando sólo los ficheros territoriales generados y la inmutabilidad de las copias nacionales.
 CAMBIOS: resuelve artefactos bajo evidence/materialized, verifica origen != destino y revalida la huella actual de cada snapshot nacional.
 MOTIVO: evitar que una evaluación válida dependa de haber sobrescrito las copias oficiales compartidas.
-ANTERIOR: legacy/herramientas/evaluar_preparacion_territorial_v1.1.0.py
+ANTERIOR: archivo/legacy/herramientas/evaluar_preparacion_territorial_v1.1.0.py
 """
 from __future__ import annotations
 

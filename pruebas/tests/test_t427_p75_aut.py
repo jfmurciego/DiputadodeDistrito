@@ -7,7 +7,7 @@ VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ESTADO: candidato
 CAMBIOS: 1.0.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.2 (T-682): aut18 y aut19 salen de NO_APLICA (P75 por comunidad; Ceuta y Melilla cuadran con su CERA derivado): solo aut11 sigue; un cuadre roto da CUADRE_NO_OK y `procesar_aut` la deja apartada.
   1.0.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 es «excluida a propósito hasta T-682»; `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023, con CERA derivado, cuadre ok) y los dos siguen en `NO_APLICA` de P75 hasta T-682; un MANIFEST con `cuadre.ok` falso da CUADRE_NO_OK.
-ANTERIOR: legacy/tests/test_t427_p75_aut_v1.0.1_20261202.py
+ANTERIOR: archivo/legacy/tests/test_t427_p75_aut_v1.0.1_20261202.py
 FUNCIÓN: valores a mano: un aut OK con tabla y alias de SU comunidad; ningún aut en silencio (NO_APLICA con motivo, SIN_VOTOS_AUTONOMICOS,
   VOTOS_DE_OTRO_MAPA, DISTRITOS_NO_CASAN); nac y aut no se mezclan; los datos reales del repo cubren los 13 aut con votos y su MANIFEST casa
   con la composición del run vigente; las descripciones del botón de P70.

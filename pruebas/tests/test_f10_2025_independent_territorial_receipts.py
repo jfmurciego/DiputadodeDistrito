@@ -3,7 +3,7 @@ Fecha: 2026-10-28. Alcance: evidencia territorial independiente; sin promoción 
 Origen: ZIP protegido DDD_F10_5_ARTEFACTOS_AUTENTICOS_20261011 y receipts #179 ya versionados.
 Cambios: se evalúa sobre la raíz congelada aee8215e (pruebas/tests/_raiz_congelada.py) para que las
 ejecuciones completas posteriores no cambien el caso. Anterior:
-legacy/tests/test_f10_2025_independent_territorial_receipts_v1.0.1.py.
+archivo/legacy/tests/test_f10_2025_independent_territorial_receipts_v1.0.1.py.
 """
 import json
 import unittest

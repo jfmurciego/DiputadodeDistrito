@@ -1,5 +1,5 @@
 """Versión 1.1.0; 2026-10-29; candidato. Diagnóstico de distritos fuera de límites tras fallar M04/M05.
-Cambios: exención por municipio e informe M05. Anterior: legacy/tests/test_diagnosticar_poblacion_m05_v1.0.0_20261029.py
+Cambios: exención por municipio e informe M05. Anterior: archivo/legacy/tests/test_diagnosticar_poblacion_m05_v1.0.0_20261029.py
 """
 from __future__ import annotations
 

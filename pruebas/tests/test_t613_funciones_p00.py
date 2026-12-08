@@ -2,7 +2,7 @@
 # CLASE: test (T-613: funciones de la 00 antigua en P00 Campaña y su cadena)
 # VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
 # CAMBIOS 1.0.1: T-591a-3c (D-251): las comparaciones con la 00 y la Legislatura (en retirada) pasan a valores fijos.
-# ANTERIOR: legacy/tests/test_t613_funciones_p00_v1.0.0_20261201.py
+# ANTERIOR: archivo/legacy/tests/test_t613_funciones_p00_v1.0.0_20261201.py
 # MOTIVO: D-245 retira la 00 (`ejecucion-completa-proyecto.yml`) y la Legislatura (`preparacion-legislatura-vigente.yml`).
 #   Las cuatro funciones que el Planificador conserva y FROM_START_CONTRACT_BLOCK tienen sitio en p00-campana.yml o
 #   p00-cadena.yml; aquí, los equivalentes de las aserciones de la 00 que las fijaban (las de la 00 siguen en sus tests

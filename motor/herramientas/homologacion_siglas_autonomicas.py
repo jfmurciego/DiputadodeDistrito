@@ -8,7 +8,7 @@ CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: la rotación autonómica no debe contar «PP-EU → PP» ni «PSC → PSOE» como cambio de ganador; extiende la tabla de
   T-97 a los partidos autonómicos sin modificar homologacion_siglas.py (reutiliza su `resolver`).
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/homologacion_siglas_autonomicas_v1.0.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/homologacion_siglas_autonomicas_v1.0.0_20261112.py
 QUÉ HACE: `construir` lee data/autonomikoak/sekzioa/<cca>-<AAAAMM>/<cpro>.json (siglas `s`, familia `f`) del directorio
   dado, y escribe por comunidad, elección y sigla con votos el partido homologado (regla de sigla > familia > identidad,
   reglas_generales.json + reglas_autonomicas.json), el nivel (ALTA/MEDIA/BAJA/DECIDIDA), la regla y el sha256 de la

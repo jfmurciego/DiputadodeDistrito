@@ -5,13 +5,13 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.6.2 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS: 1.6.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/catalogo_procedencia_v1.6.1_20261207.py
+ANTERIOR: archivo/legacy/herramientas/catalogo_procedencia_v1.6.1_20261207.py
 CAMBIOS: 1.6.1 (T-746c): `_indice_r2` reconoce también los artefactos de campaña (`ddd-minimo-<run>-M06|M08-campaign-<run>-1--01--<id>`): antes solo `-M06|-M08` al final del nombre y la copia R2 de toda campaña (aut03 47542153579, los nac) salía como SIN_COPIA_R2. Sin cambio en el resto.
-  ANTERIOR (1.6.0): legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
+  ANTERIOR (1.6.0): archivo/legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
 CAMBIOS: 1.6.0 (T-599 PR 5a, diseño T-395 C4): los productos `historico_m06`/`historico_m08` (mapas por época) entran con `producto` = su kind, la elección de
   su fecha (declarada) y, además, `historico_id`, `semaforo`, `aviso_epoca` y `datos_epoca` (año de seccionado y de padrón, K oficial); `vigente` por
   (territorio, kind, elección) como el resto. Lo vigente no cambia (el test lo compara con y sin el par histórico).
-  ANTERIOR (1.5.1): legacy/herramientas/catalogo_procedencia_v1.5.1_20261129.py
+  ANTERIOR (1.5.1): archivo/legacy/herramientas/catalogo_procedencia_v1.5.1_20261129.py
 CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) en el índice, en la ruta vieja y en la nueva `interno/…` (antes buscaba `ddd-state-<run>`, que ya no se sube: 284 avisos falsos); el M06 cuenta la copia del M08 del mismo run (acumulativo). SIN_COPIA_R2 vuelve a avisar solo si falta de verdad.
   1.5.0 (T-300): «motor» (Deslinde y su versión, de paquetes/deslinde/pyproject.toml) y «fuentes_oficiales.resultados_electorales» (editor, enlace y huella por elección, de contratos_infoelectoral.yaml) para la ficha de procedencia del visor V3; el resto, igual.
   1.4.1 (T-203): _nuevo captura solo IdTerritorioDesconocido; «eleccion_declarada» distingue election_date del registro de la elección por defecto.
@@ -25,7 +25,7 @@ CAMBIOS: 1.5.1 (T-530, E-7): la copia R2 se busca por (territorio, run, etapa) e
   1.0.0: fichero nuevo.
 MOTIVO: la procedencia estaba repartida en cinco registros; este índice la junta por territorio y producto sin migrar
   a sus escritores.
-ANTERIOR (1.6.1): legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
+ANTERIOR (1.6.1): archivo/legacy/herramientas/catalogo_procedencia_v1.6.0_20261205.py
 QUÉ HACE: lee (solo lectura) orchestracion/publicaciones_visor.json, orchestracion/archivo_r2.json,
   datos/abiertos/INDEX.json, orchestracion/productos_publicos.json, datos/fuentes/catalogo_oficial.yaml,
   configuracion/catalogo_preparacion.yaml, configuracion/publicaciones.yaml (DOI) y los MANIFEST de datos/composicion y

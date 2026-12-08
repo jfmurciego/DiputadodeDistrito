@@ -7,8 +7,8 @@ VERSIÓN: 1.0.2 · FECHA: 2026-12-08 · ESTADO: candidato
 CAMBIOS: 1.0.2 (T-762 2/4): el visor v2 vive en web/visor/v2; la URL local pasa a /web/visor/v2/ y el servidor responde
   /web/web/textos.md (lo que pide `data-textos="../../web/textos.md"` desde ahí) con web/textos.md, como el `sed` de P40/P90.
 CAMBIOS 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/ver_visor_v2_local_v1.0.1_20261208.py
-ANTERIOR (1.0.1): legacy/herramientas/ver_visor_v2_local_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/ver_visor_v2_local_v1.0.1_20261208.py
+ANTERIOR (1.0.1): archivo/legacy/herramientas/ver_visor_v2_local_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 QUÉ HACE: reconstruye el seccionado INE 2025 de motor/inputs/partes (sha256 verificado), genera web/visor/v2/datos/secciones/ y
   web/visor/v2/datos/rotacion.json (no versionados) y sirve el repositorio en http://localhost:8000/web/visor/v2/ (Ctrl+C para parar).

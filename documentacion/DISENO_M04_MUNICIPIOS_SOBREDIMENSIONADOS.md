@@ -3,7 +3,7 @@
 **Versión:** 1.1.0  
 **Fecha:** 2026-09-11  
 **Estado:** arquitectura validada como dirección; `chunk_ratio=0.20` es candidato EXT, pendiente de cerrar el objetivo fino antes de promoción general.  
-**Anterior:** `legacy/docs/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS_v1.0.0.md`
+**Anterior:** `archivo/legacy/docs/DISENO_M04_MUNICIPIOS_SOBREDIMENSIONADOS_v1.0.0.md`
 
 ## Problema
 

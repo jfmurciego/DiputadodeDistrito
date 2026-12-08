@@ -10,7 +10,7 @@ Status: candidate. Change/reason: 1.0.11: T-628: la lista de jobs de la cadena i
   1.0.8: T-591a-3b (D-245): las aserciones sobre la 00 antigua y la Legislatura (en retirada) apuntan a su sitio nuevo (p00-campana, p00-cadena, campana_registro, campana_estado).
   1.0.7: T-573 PR-2, the job list includes conservar_producto_territorial right after puerta_02.
   1.0.6: T-322 the Castilla-La Mancha durable-reuse case reads the frozen pre-r3 root (pruebas/tests/fixtures/previo_r3), not live state.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.13_20261204.py.
+Previous: archivo/legacy/tests/test_ejecucion_completa_v1.0.13_20261204.py.
 """
 from __future__ import annotations
 

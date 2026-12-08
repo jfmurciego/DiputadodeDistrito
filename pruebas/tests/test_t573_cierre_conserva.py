@@ -4,9 +4,9 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.2 · FECHA: 2026-12-02 · ESTADO: candidato
 CAMBIOS 1.1.2: T-598b: `conservar` llama a `producto_r2.py conservar` (copia en R2 lo que P20 escribió en R2; sin leer Actions).
-ANTERIOR (1.1.1): legacy/tests/test_t573_cierre_conserva_v1.1.1_20261202.py
+ANTERIOR (1.1.1): archivo/legacy/tests/test_t573_cierre_conserva_v1.1.1_20261202.py
 CAMBIOS 1.1.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
-ANTERIOR: legacy/tests/test_t573_cierre_conserva_v1.1.0_20261201.py
+ANTERIOR: archivo/legacy/tests/test_t573_cierre_conserva_v1.1.0_20261201.py
 CAMBIOS: 1.1.0: T-628 (decisión 5 del Planificador): `CierreConservaP00Tests`, gemelo en la cadena de P00 Campaña
   (`p00-cadena.yml`, job `conservar`) de las mismas siete comprobaciones; los nombres llevan el namespace de la cadena.
   La clase de la 00 sigue igual mientras el fichero exista.

@@ -9,7 +9,7 @@ from pathlib import Path
 import yaml
 
 PASO = "Resolver territorio, edición y recorrido necesario"
-LEGACY = Path(__file__).resolve().parents[2] / "legacy/workflows/p20-distritos_v1.0.15_20261204.yml"
+LEGACY = Path(__file__).resolve().parents[2] / "archivo/legacy/workflows/p20-distritos_v1.0.15_20261204.yml"
 
 
 def deshacer(nombre, doc):

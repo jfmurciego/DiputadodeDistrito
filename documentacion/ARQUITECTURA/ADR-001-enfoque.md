@@ -6,7 +6,7 @@ FECHA: 2026-11-17
 ESTADO: candidato (decisión PROPUESTA)
 CAMBIOS: T-383 (17-11): nombres de workflows migrados (P90). T-75. Primera aplicación del método del metaagente v1.0 (§3, §27) a DDD.
 MOTIVO: el metaagente solo se usaba como referencia; faltaba el ADR del enfoque.
-ANTERIOR: legacy/2026-11-17_t383_docs/ADR-001-enfoque_v1.0.0.md
+ANTERIOR: archivo/legacy/2026-11-17_t383_docs/ADR-001-enfoque_v1.0.0.md
 -->
 
 # ADR-001 — Workflow determinista con pasos LLM y chats con rol

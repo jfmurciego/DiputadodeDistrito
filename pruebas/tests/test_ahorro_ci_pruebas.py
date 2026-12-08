@@ -193,7 +193,7 @@ class ClasificacionRobot(unittest.TestCase):
             self.assertEqual(r.returncode, rc, (suite, es_web, web, robot, r.stdout))
 
     def test_robot_con_rutas_de_datos_o_registro_solo_guardian(self):
-        for ficheros in (["motor/orchestracion/archivo_r2.json"], ["documentacion/registro/x.md", "documentacion/REGISTRO_DE_CAMBIOS.md", "legacy/docs/a.md"],
+        for ficheros in (["motor/orchestracion/archivo_r2.json"], ["documentacion/registro/x.md", "documentacion/REGISTRO_DE_CAMBIOS.md", "archivo/legacy/docs/a.md"],
                          ["datos/resultados/a.json"], ["motor/territorios/murcia/evidencia/ejecuciones_completas/1.json"]):
             with self.subTest(ficheros=ficheros):
                 self.assertEqual(self.clasificar("push", "ddd-registro[bot]", ficheros)["robot"], "true")
@@ -220,7 +220,7 @@ class ClasificacionRobot(unittest.TestCase):
 
     def test_ficheros_de_codigo_dentro_de_rutas_de_datos_son_suite_completa(self):
         for f in ("datos/x.py", "motor/orchestracion/a.js", "motor/orchestracion/campanas/c.yaml", "datos/publicado/dashboard/index.html",
-                  "legacy/docs/a.py", "documentacion/registro/x.sh", "motor/configuracion/catalogo_preparacion.yaml", "motor/territorios/x/evidencia/run.py"):
+                  "archivo/legacy/docs/a.py", "documentacion/registro/x.sh", "motor/configuracion/catalogo_preparacion.yaml", "motor/territorios/x/evidencia/run.py"):
             with self.subTest(fichero=f):
                 self.assertEqual(self.clasificar("push", "ddd-registro[bot]", [f])["robot"], "false")
 

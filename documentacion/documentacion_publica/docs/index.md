@@ -31,4 +31,4 @@ Todo se escribe en lenguaje llano. Cada cifra procede de un fichero oficial con 
 
 [Abrir el visor](../) · [Código del proyecto](https://github.com/jfmurciego/DiputadodeDistrito)
 
-*Versión 1.3.0 · 2026-12-06 · T-751 (D-293): portada reescrita para el público (qué es, para quién, por dónde empezar). Anterior: `legacy/documentacion_publica/docs/index_v1.2.0_20261206.md`. 1.2.0 · 2026-11-20 · T-428: «Abrir el visor» lleva a la raíz, sin «index.html».*
+*Versión 1.3.0 · 2026-12-06 · T-751 (D-293): portada reescrita para el público (qué es, para quién, por dónde empezar). Anterior: `archivo/legacy/documentacion_publica/docs/index_v1.2.0_20261206.md`. 1.2.0 · 2026-11-20 · T-428: «Abrir el visor» lleva a la raíz, sin «index.html».*

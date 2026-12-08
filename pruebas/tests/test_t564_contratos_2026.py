@@ -142,7 +142,7 @@ class ContratosSinteticos(unittest.TestCase):
             despues = (raiz / "motor" / g.CONTRATOS).read_text(encoding="utf-8")
             self.assertTrue(despues.startswith(antes.split("# VERSIÓN:")[0]))
             self.assertIn("# VERSIÓN: 1.3.0 · FECHA: 2026-11-29", despues)
-            self.assertIn(f"# ANTERIOR: legacy/configuracion/{legacy.name}", despues)
+            self.assertIn(f"# ANTERIOR: archivo/legacy/configuracion/{legacy.name}", despues)
             self.assertEqual(legacy.read_text(encoding="utf-8"), antes)  # la copia es el fichero anterior, intacto
             self.assertTrue(despues.rstrip("\n").endswith("(la Resolución de la JEC con totales con CERA se añade cuando se publique en el BOE)'"))
             for eid, c in cs.items():  # lo escrito lo lee la 03 como cualquier contrato

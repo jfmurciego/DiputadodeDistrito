@@ -12,7 +12,7 @@ ENTRADAS: grafo M03, GeoJSON M05, configuración territorial.
 SALIDAS: JSON con outliers, unidades, municipios, candidatos fronterizos y motivos de rechazo.
 CAMBIOS: añade el raíz del repositorio a `sys.path` antes de importar `ddd_core`; sin cambio de lógica diagnóstica.
 MOTIVO: v1.0.0 falló al ejecutarse directamente desde `motor/herramientas/` dentro del contenedor por `ModuleNotFoundError: ddd_core`.
-ANTERIOR: legacy/herramientas/auditar_bloqueos_m05_v1.0.0.py
+ANTERIOR: archivo/legacy/herramientas/auditar_bloqueos_m05_v1.0.0.py
 """
 from __future__ import annotations
 import argparse, io, json, sys, zipfile

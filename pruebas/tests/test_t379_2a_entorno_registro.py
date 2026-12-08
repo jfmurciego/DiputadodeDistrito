@@ -23,13 +23,13 @@ ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t379_2a_workflows"
 HUELLAS = {
-    "auto-merge": ("1.3.2", "c21b17a8bfc4468d4c6f85adc08ba18eff5c7b959d04e8d463e4e98b50b1cef8"),
-    "p10-fuentes": ("1.0.1", "b9a8f0df2df6cd7860b172ce9a9a94ccaede163bfad9e8913c904015018610e7"),
-    "p20-distritos": ("1.0.1", "3cea437fa961ac2b9e3dedfac05e5851d6900c2968dc44e3c7f6595a13377dbe"),
-    "p30-resultados-electorales": ("1.0.3", "871f47b41eeff31ea1281bb912c53552a886149f68d8603c54a4d056ea67f9f5"),
-    "p40-publicacion": ("1.5.0", "765e2a2279abe6a288b7c41f705f2c315ecf303a0c80355ee07e04edc51f8fff"),
-    "p70-archivo": ("1.1.5", "95e34d8342af4bb17c32de16f06757c466df0704ebebe12480058a384b1f5369"),
-    "p90-automatico": ("1.4.0", "f4a436f91dfa7d5e2563cb002563fb42ca91b36dfcb9af8a604232245c14a196"),
+    "auto-merge": ("1.3.2", "f66df88a5e2baf9578e64413b693affbd35a72872b14af9dcdc3aa33a107ff24"),
+    "p10-fuentes": ("1.0.1", "e6f55988b09bb728b5f85b6d0349bff4777b163935d2e19acd9a6abdab32dd1f"),
+    "p20-distritos": ("1.0.1", "2f4a631a878889823c3e024ae5b9a62129c283262f9e16c4a2bcef0c67b904f8"),
+    "p30-resultados-electorales": ("1.0.3", "8c9e5030d742744d637fd96c49b6d80473ada539d9fe242f3c5be44419d7c624"),
+    "p40-publicacion": ("1.5.0", "f3d1322e3bcb9581c3fe0e4bfed19fcf1311b661c88db345426cd4906d38c540"),
+    "p70-archivo": ("1.1.5", "233586775497647d012d2227387a32097edabae0505089b1549b9ad29e60f144"),
+    "p90-automatico": ("1.4.0", "09d32918cb5f725893890fc471417a04fd78efba8e254c88c0c9d5a5b8e77aca"),
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {
@@ -90,8 +90,8 @@ class Huellas(Base):
         for n, (v, _) in HUELLAS.items():
             with self.subTest(workflow=n):
                 antes = cargar((FIX / f"{n}_{v}.yml").read_text(encoding="utf-8"))
-                texto = (WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8")  # T-596: retirado
-                if n == "auto-merge":  # T-754: la copia de legacy/ es de antes de la mudanza; la congelada está refijada con motor/
+                texto = (WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "archivo/legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8")  # T-596: retirado
+                if n == "auto-merge":  # T-754: la copia de archivo/legacy/ es de antes de la mudanza; la congelada está refijada con motor/
                     from tests import _t754
                     texto = _t754.a_motor_texto(texto, ".github/workflows/auto-merge.yml")
                 if n == "p30-resultados-electorales":  # T-460 (P30 1.0.5), posterior a la 2a: se deshace solo la tabla de bloques nacional
@@ -145,7 +145,7 @@ class Huellas(Base):
             with self.subTest(workflow=n):
                 v = HUELLAS[n][0]
                 antes = cargar((FIX / f"{n}_{v}.yml").read_text(encoding="utf-8"))
-                ahora = cargar((WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))  # T-596: retirado
+                ahora = cargar((WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "archivo/legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8"))  # T-596: retirado
                 mutar(ahora)
                 self.assertNotEqual(deshacer(n, ahora), antes)
 

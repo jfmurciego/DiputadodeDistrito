@@ -18,10 +18,10 @@ class MaterializedContractHeaderTests(unittest.TestCase):
     def test_rewrite_keeps_leading_governance_comments(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / "territorio_2025.yaml"
-            path.write_text("# VERSIÓN: 1.0.0\n# ANTERIOR: legacy/x.yaml\nmeta:\n  year: 2025\n", encoding="utf-8")
+            path.write_text("# VERSIÓN: 1.0.0\n# ANTERIOR: archivo/legacy/x.yaml\nmeta:\n  year: 2025\n", encoding="utf-8")
             ywrite(path, {"meta": {"year": 2025, "status": "generation_ready"}})
             text = path.read_text(encoding="utf-8")
-            self.assertTrue(text.startswith("# VERSIÓN: 1.0.0\n# ANTERIOR: legacy/x.yaml\n"))
+            self.assertTrue(text.startswith("# VERSIÓN: 1.0.0\n# ANTERIOR: archivo/legacy/x.yaml\n"))
             self.assertEqual({"meta": {"year": 2025, "status": "generation_ready"}}, yaml.safe_load(text))
 
     def test_new_contract_has_no_invented_header(self):

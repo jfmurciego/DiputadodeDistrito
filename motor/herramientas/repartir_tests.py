@@ -19,8 +19,8 @@ QUÉ HACE: descubre exactamente lo mismo que `python -m unittest discover -s pru
   cargado; empates por nombre e índice). El reparto es determinista: todos los grupos calculan la misma partición
   y cada unidad cae en uno solo. Ejecuta el grupo pedido con salida -v y sale 1 si falla algún test o import.
 NO HACE: quitar ni filtrar tests (salvo EXCLUIDOS_DESCUBRIMIENTO, ejecutados por su envoltorio); un fallo de import (_FailedTest) se ejecuta como cualquier otra unidad.
-ANTERIOR: legacy/herramientas/repartir_tests_v1.1.0_20261208.py
-ANTERIOR (1.1.0): legacy/herramientas/repartir_tests_v1.0.0_20261107.py
+ANTERIOR: archivo/legacy/herramientas/repartir_tests_v1.1.0_20261208.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/repartir_tests_v1.0.0_20261107.py
 
 Uso: python motor/herramientas/repartir_tests.py --grupos N --grupo K   (K de 1 a N)
      python motor/herramientas/repartir_tests.py --grupos N --listar      (partición y carga estimada, sin ejecutar)

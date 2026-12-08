@@ -1,4 +1,4 @@
-"""Versión 1.5.0; 2026-12-03; candidato. 1.5.0: Las Palmas 7/1/2 y techo general 1,15 (T-666c, D-268 y D-275 derogan D-83; anterior: legacy/tests/test_generar_provincias_congreso_v1.4.0_20261203.py). 1.4.0: excluye los gemelos Congreso 350 (T-102, batch congreso_350). 1.3.0: puentes heredados de los contratos autonómicos. 1.2.0: Baleares y Las Palmas con reparto fijado. 1.1.0: provincias insulares con partición declarada. Coherencia del alta de las provincias del Congreso.
+"""Versión 1.5.0; 2026-12-03; candidato. 1.5.0: Las Palmas 7/1/2 y techo general 1,15 (T-666c, D-268 y D-275 derogan D-83; anterior: archivo/legacy/tests/test_generar_provincias_congreso_v1.4.0_20261203.py). 1.4.0: excluye los gemelos Congreso 350 (T-102, batch congreso_350). 1.3.0: puentes heredados de los contratos autonómicos. 1.2.0: Baleares y Las Palmas con reparto fijado. 1.1.0: provincias insulares con partición declarada. Coherencia del alta de las provincias del Congreso.
 Origen: nuevo, sin predecesor. Cada provincia dada de alta por generar_provincias_congreso.py debe estar
 declarada igual en catálogo, política, matriz, registro, contrato Infoelectoral y contrato M01–M06.
 """

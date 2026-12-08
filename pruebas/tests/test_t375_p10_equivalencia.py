@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """T-375 (D-136 y D-151, paso 6): P10 Fuentes sustituye a `preparacion-fuentes.yml` y `preparacion-resultados-electorales.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.4 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t375_p10_equivalencia_v2.0.3_20261204.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.4 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t375_p10_equivalencia_v2.0.3_20261204.py
 CAMBIOS 2.0.4 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 2.0.3: T-598b: P10 1.1.0 se deshace con `tests._t598b` antes que T-612 (los pasos de R2 vuelven a ser los de Actions).
 CAMBIOS 2.0.2: T-712: tercera diferencia permitida de P12: el paso «Identificar adaptador» ya no manda a /dev/null la salida de sus resolvers y escribe su causa (`neutralizar_p12` la deshace).
 CAMBIOS 2.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
-La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t375_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella el test
+La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t375_workflows/`, con sha256; en CI no hay `archivo/legacy/`). Si falta una o cambia su huella el test
 FALLA (no se salta). P10 lleva los jobs de P11 (`p11_*`) y P12 (`p12_*`); la «vista» de cada tipo (`pruebas/tests/generar_vistas_p10.py`) les devuelve la forma vieja y se compara
 job a job, salvo las diferencias declaradas. Controles negativos al final.
 """
@@ -39,8 +39,8 @@ import generar_vistas_p10 as vistas  # noqa: E402
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t375_workflows"
 SHAS = {
-    "preparacion-fuentes_1.4.14.yml": "5e2784dd7e44af2ab8920f247931a07e0e27cd01b366fe4936b39c5a31972988",
-    "preparacion-resultados-electorales_1.0.17.yml": "98980b51cfcca6f5582517e135b0b19953b326be074c7aeb30642c1e55d6788b",
+    "preparacion-fuentes_1.4.14.yml": "24efd2641b878fc6298e9fc650c0c34250bc44d7b1ca6b36cd42c39728ae86f5",
+    "preparacion-resultados-electorales_1.0.17.yml": "285b63e2092624ecbbf15e0d6e33d037be9284438e7f91b94c56215fafbcceeb",
 }
 # Diferencias de comandos permitidas dentro de los jobs (todo lo demás, idéntico paso a paso). Con la sangría que deja el YAML al leer `run: |`.
 P11_VIEJO = '            [[ "$REUSE_INPUT" == false ]]'

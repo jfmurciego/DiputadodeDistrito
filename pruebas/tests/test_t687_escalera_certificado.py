@@ -6,7 +6,7 @@ TEST: T-687 — M05, M06 y el validador aceptan los peldaños ②, ③ y ④ de 
 VERSIÓN: 1.0.2
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 FECHA: 2026-12-07
-ANTERIOR: legacy/tests/test_t687_escalera_certificado_v1.0.0_20261204.py
+ANTERIOR: archivo/legacy/tests/test_t687_escalera_certificado_v1.0.0_20261204.py
 CAMBIOS 1.0.1: el test de empaquetado ya no fija cuántos contratos de producción hay (era > 50 sobre contratos vivos):
   exige al menos uno y que el certificado quede dentro del checkpoint en todos.
 CRITERIOS: (1) el mismo plan pasa con certificado y da rojo sin él; (2) un certificado que nombra unidades distintas de

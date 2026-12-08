@@ -12,7 +12,7 @@ MOTIVO: Andalucía, País Vasco, Canarias, Baleares y Cataluña fallan en M05 co
   NO_FEASIBLE_REPAIR_FOUND y el log sólo da el número de distritos imposibles, no cuáles son.
 CAMBIOS: 1.1.0: respeta population_floor_exempt_municipalities (#343) y resume el informe M05
   (estado, motivo y claves de reparación/violaciones) en DIAG_M05_INFORME.
-ANTERIOR: legacy/herramientas/diagnosticar_poblacion_m05_v1.0.0_20261029.py
+ANTERIOR: archivo/legacy/herramientas/diagnosticar_poblacion_m05_v1.0.0_20261029.py
 """
 from __future__ import annotations
 

@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
 """T-376 (D-137, paso 7): P30 Resultados electorales sustituye a `incorporacion-resultados-electorales.yml` y `_reutilizable-incorporacion-electoral.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: legacy/tests/test_t376_p30_equivalencia_v1.0.2_20261130.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t376_p30_equivalencia_v1.0.2_20261130.py
 CAMBIOS 1.0.3 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.2: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 CAMBIOS: 1.0.1 (T-573 PR-3): `test_llamada_de_la_00` deshace en la 00 la entrada nueva `territorial_product_artifact_digest`
 (`tests._t573`), igual que en P30. 1.0.0: fichero nuevo.
-La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t376_workflows/`, con sha256; en CI no hay `legacy/`). Si falta una o cambia su huella
+La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t376_workflows/`, con sha256; en CI no hay `archivo/legacy/`). Si falta una o cambia su huella
 el test FALLA (no se salta). Controles negativos: un comando, permiso, concurrencia o paso cambiados se detectan.
 """
 import copy
@@ -28,8 +28,8 @@ ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "pruebas/tests" / "fixtures" / "t376_workflows"
 SHAS = {
-    "incorporacion-resultados-electorales_2.0.8.yml": "67e2fb9a487d0c5a8abd7bdccfed2c20ccb8d254aae78af36e4bc80966582f6c",
-    "reutilizable-incorporacion-electoral_1.3.0.yml": "f5dc4c9bef0f6ca0798e1fcf84439bd7c16878fae7e457ebd08f8a384bcb048b",
+    "incorporacion-resultados-electorales_2.0.8.yml": "df65538fe52341d8132963c88dabf130da1a9a7ab10fe60ed158360a37f8b500",
+    "reutilizable-incorporacion-electoral_1.3.0.yml": "61710e1b0499fcf7b0109e870c035a6ef81cbc4f60f02d4f457f6ba9d8ac5882",
 }
 # Únicas sustituciones permitidas: las entradas de los dos workflows viejos pasan a salidas del resolutor, a salidas de pasos o al contexto fijado.
 SUST_PREPARAR = [

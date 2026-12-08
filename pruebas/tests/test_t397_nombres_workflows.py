@@ -33,7 +33,7 @@ class NombresWorkflows(unittest.TestCase):
     PENDIENTES_2A = {
     }
     # T-614: retirados con nombre fijado por el propietario; conservan su botón (workflow_dispatch) pero llevan «_» y « · ».
-    RETIRADOS = {}  # T-591a-3c: la 00 y la Legislatura se borraron (última versión en legacy/workflows/)
+    RETIRADOS = {}  # T-591a-3c: la 00 y la Legislatura se borraron (última versión en archivo/legacy/workflows/)
 
     def test_con_boton_sin_guion_bajo(self):
         for f, esperado in self.CON_BOTON.items():

@@ -27,7 +27,7 @@ CAMBIOS: 1.5.0: (T-610) los años con los que se compara lo pedido son los del P
   1.0.0: fichero nuevo (T-323).
 MOTIVO: D-112: P10 no descarga del INE en cada ejecución; usa el paquete de R2 (clave por package_sha256 del contrato, sha256 verificado) y
   solo consulta el INE con HEAD (Content-Length, Last-Modified) frente a la huella del índice motor/orchestracion/fuentes_r2.json.
-ANTERIOR: legacy/herramientas/p10_desde_r2_v1.4.1_20261201.py
+ANTERIOR: archivo/legacy/herramientas/p10_desde_r2_v1.4.1_20261201.py
 QUÉ HACE: `preparar`: 1) restaura el paquete P10 del contrato desde R2 y lo valida (bateria_motor.paquete_p10_desde_r2); sin paquete o sin
   credenciales: aviso y `desde_r2=false` (P10 adquiere como hasta ahora). 2) con paquete, consulta el INE (HEAD, sin descargar): fichero
   cambiado = evidencia positiva (Content-Length de un .zip distinto de `bytes`) → `::error::FUENTE_INE_CAMBIADA`, salida 54, sin sustituir nada (decide el propietario).

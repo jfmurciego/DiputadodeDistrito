@@ -6,7 +6,7 @@ COMPONENTE: la P12 de aut18 y aut19 sale de la fuente oficial por mesa de Interi
 VERSIÓN: 1.1.1 · FECHA: 2026-12-05 · ESTADO: candidato
 CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.1.0 (T-745): La Rioja también sale del snapshot (`SERVIDAS_POR_FUENTE_OFICIAL`); el resto, igual.
-ANTERIOR: legacy/tests/test_t741_asambleas_p12_v1.0.0_20261205.py
+ANTERIOR: archivo/legacy/tests/test_t741_asambleas_p12_v1.0.0_20261205.py
 FUNCIÓN: (1) los dos contratos de `motor/configuracion/contratos_infoelectoral.yaml` casan con los recortes oficiales guardados (sha256 de ORIGEN.json),
   leídos con un lector propio de este test (posiciones de FICHEROS.doc), no con el código de la herramienta; (2) la conversión REAL (`convert`, el
   paso de la P12) sobre un ZIP con esos recortes da el mismo resumen y un paquete con los votos por sección y partido de los ficheros; (3) las siglas

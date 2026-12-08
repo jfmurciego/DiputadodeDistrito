@@ -1,5 +1,5 @@
 """Regresión M02 Murcia, versión 1.0.1, 2026-12-05.
-Cambio 1.0.1 (T-730): la configuración aut14 es una copia congelada (pruebas/tests/fixtures/t730/aut14_2025.yaml). Anterior: legacy/tests/test_murcia_m02_native_crs_v1.0.0_20261205.py
+Cambio 1.0.1 (T-730): la configuración aut14 es una copia congelada (pruebas/tests/fixtures/t730/aut14_2025.yaml). Anterior: archivo/legacy/tests/test_murcia_m02_native_crs_v1.0.0_20261205.py
 
 Alcance: frontera oficial Yecla–Jumilla de run 40241734290.
 Estado: candidato. Origen: fixture exacto M01, sin predecesor.

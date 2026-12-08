@@ -14,7 +14,7 @@ QUÉ HACE: comprueba los `topology_bridges` de M02 de cada contrato contra el in
 NO HACE: medir colindancia ni si el puente reduce componentes; eso exige las aristas de M02 y lo valida
   `ddd_core.topology_preflight.validate_topology_bridges` dentro del módulo.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/herramientas/verificar_puentes_congreso_v1.0.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/verificar_puentes_congreso_v1.0.0_20261112.py
 """
 from __future__ import annotations
 

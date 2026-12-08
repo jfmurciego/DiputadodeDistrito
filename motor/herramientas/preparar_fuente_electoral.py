@@ -5,7 +5,7 @@
 # FECHA: 2026-12-07
 # CAMBIOS 1.0.1 (T-349, D-102): validate_previous solo reutiliza un paquete previo cuyo manifiesto lleva el territory_id canónico exacto.
 # MOTIVO: la r4 se paró en aut11 al reutilizar un registro con id viejo.
-# ANTERIOR: legacy/herramientas/preparar_fuente_electoral_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
+# ANTERIOR: archivo/legacy/herramientas/preparar_fuente_electoral_pre_t349_20261115.py (1.0.0: versión de origin/main, sin cabecera numerada)
 from __future__ import annotations
 import argparse,csv,hashlib,io,json,re,shutil,unicodedata
 from datetime import datetime,timezone

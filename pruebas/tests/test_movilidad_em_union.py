@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la unión de movilidad INE EM-1 con las áreas (T-139, paso 1)
 VERSIÓN: 1.2.0 · FECHA: 2026-11-10 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_movilidad_em_union_v1.1.0.py
+ANTERIOR: archivo/legacy/tests/test_movilidad_em_union_v1.1.0.py
 FUNCIÓN: valores esperados leídos a mano de los xlsx del INE (no recalculados por la herramienta).
 """
 import csv

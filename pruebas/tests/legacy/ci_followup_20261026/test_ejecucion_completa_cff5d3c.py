@@ -1,7 +1,7 @@
 """Version: 1.0.1; name: full execution planning tests; date: 2026-10-26.
 Scope: 00 planning, durable evidence gates, and incompatible product replanning.
 Status: candidate. Change/reason: isolate helper tests from mutable territorial artifacts.
-Previous: legacy/tests/test_ejecucion_completa_v1.0.0_20261012.py.
+Previous: archivo/legacy/tests/test_ejecucion_completa_v1.0.0_20261012.py.
 """
 from __future__ import annotations
 

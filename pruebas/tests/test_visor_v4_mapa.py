@@ -10,7 +10,7 @@ CAMBIOS: 2.3.2 (T-604): `web/visor/v4/mapa/datos.json` ya no es inerte: lleva la
   2.0.0 (T-423): el mapa simple de T-413 (SVG, un territorio cada vez) se retira; se prueba que la V4 contiene todas las capas,
   niveles, controles y paneles de la V3 (incluida la sección censal), que la capa de doble vuelta cubre los 52 nac (prueba JS), que la V3
   publicada no cambia (sha256 literales de main) y que los datos de ejemplo siguen saliendo igual de la herramienta.
-ANTERIOR: legacy/tests/test_visor_v4_mapa_v2.3.1_20261130.py (2.3.1: legacy/tests/test_visor_v4_mapa_v2.3.0_20261130.py; 2.3.0: 2.2.0: legacy/tests/test_visor_v4_mapa_v2.2.0_20261125.py; 2.1.0: legacy/tests/test_visor_v4_mapa_v2.1.0_20261124.py; 2.0.0: legacy/tests/test_visor_v4_mapa_v2.0.0_20261119.py); 1.0.0 en el historial de git.
+ANTERIOR: archivo/legacy/tests/test_visor_v4_mapa_v2.3.1_20261130.py (2.3.1: archivo/legacy/tests/test_visor_v4_mapa_v2.3.0_20261130.py; 2.3.0: 2.2.0: archivo/legacy/tests/test_visor_v4_mapa_v2.2.0_20261125.py; 2.1.0: archivo/legacy/tests/test_visor_v4_mapa_v2.1.0_20261124.py; 2.0.0: archivo/legacy/tests/test_visor_v4_mapa_v2.0.0_20261119.py); 1.0.0 en el historial de git.
 """
 import json
 import hashlib, re, shutil, subprocess, sys, tempfile, unittest

@@ -7,7 +7,7 @@ VERSIÓN: 1.0.2
 CAMBIOS 1.0.2: T-677 (T-554): la P40 declara permisos en todos sus jobs y sale de PENDIENTES.
 CAMBIOS 1.0.1: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 FECHA: 2026-12-03
-ANTERIOR: legacy/tests/test_t553_permisos_workflows_v1.0.1_20261130.py
+ANTERIOR: archivo/legacy/tests/test_t553_permisos_workflows_v1.0.1_20261130.py
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: un workflow o un job sin `permissions:` recibe los permisos por defecto del repositorio, y una acción de terceros
   por etiqueta puede cambiar sin que cambie el workflow. Falla si un workflow no declara sus permisos arriba, si un job

@@ -3,7 +3,7 @@
 FECHA: 2026-10-10; ALCANCE: medias provinciales y sensibilidad exploratoria.
 ESTADO: CI_PENDIENTE; CAMBIOS: métricas sobre reparto ya conservado, sin regenerarlo.
 MOTIVO: aportar consecuencias cuantitativas antes de elegir una política institucional.
-ANTERIOR: legacy/herramientas/evaluar_alternativas_nacionales_v1.0.1.py; CAMBIOS C1: validar asignación y cuotas provinciales.
+ANTERIOR: archivo/legacy/herramientas/evaluar_alternativas_nacionales_v1.0.1.py; CAMBIOS C1: validar asignación y cuotas provinciales.
 """
 from __future__ import annotations
 import argparse
@@ -24,7 +24,7 @@ def metadata():
     return {"version": "1.0.2", "name": "Evaluación de alternativas nacionales",
             "date": "2026-10-10", "scope": "análisis local; medias, no distritos generados",
             "status": "CI_PENDIENTE", "changes": "C1: valida asignaciones y cuotas por provincia",
-            "reason": "evaluar alternativas antes de decisión institucional", "origin": "legacy/herramientas/evaluar_alternativas_nacionales_v1.0.1.py"}
+            "reason": "evaluar alternativas antes de decisión institucional", "origin": "archivo/legacy/herramientas/evaluar_alternativas_nacionales_v1.0.1.py"}
 
 
 def validate_model(model):

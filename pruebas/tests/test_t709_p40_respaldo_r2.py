@@ -5,11 +5,11 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.3
 CAMBIOS: 1.0.3 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/test_t709_p40_respaldo_r2_v1.0.2_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t709_p40_respaldo_r2_v1.0.2_20261207.py
 NOMBRE DE VERSIÓN: Respaldo de R2 de P40 Publicación
 FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR (1.0.2): legacy/tests/test_t709_p40_respaldo_r2_v1.0.1_20261204.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t709_p40_respaldo_r2_v1.0.1_20261204.py
 CAMBIOS 1.0.2: T-598b (P40 1.14.0): la rama «completa» baja por el envoltorio de T-721 (`python3 -m herramientas.descargar_artefacto`):
   la copia aislada de herramientas incluye `descargar_artefacto.py` y `localizar_artefacto_durable.py`, y `bin/` un `python3` real.
 CAMBIOS 1.0.1: T-717: la copia aislada de herramientas incluye `aws_r2.py`, que `fuente_r2.py` importa.

@@ -5,14 +5,14 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.6 · FECHA: 2026-12-01 · ESTADO: candidato
 CAMBIOS: 1.0.6 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.5 (T-591a-3a): `ejecucion-completa-proyecto.yml` y `preparacion-legislatura-vigente.yml` salen de WORKFLOWS: se retiran (T-591a-3) y la P00 nueva (`p00-campana.yml`) recibe códigos, sin selector de territorios.
-ANTERIOR (1.0.4): legacy/herramientas/generar_provincias_congreso_350_v1.0.4_20261117.py
+ANTERIOR (1.0.4): archivo/legacy/herramientas/generar_provincias_congreso_350_v1.0.4_20261117.py
 CAMBIOS 1.0.4 (T-377, D-139): `produccion-distritos.yml` sale de WORKFLOWS: P20 Distritos (`p20-distritos.yml`) no tiene selector de territorios (códigos).
-ANTERIOR (1.0.3): legacy/herramientas/generar_provincias_congreso_350_v1.0.3_20261117.py
+ANTERIOR (1.0.3): archivo/legacy/herramientas/generar_provincias_congreso_350_v1.0.3_20261117.py
 CAMBIOS 1.0.1 (T-214): la fila del gemelo se deriva sin `notacion` ni `id_legacy` del padre (catálogo 1.8.0):
   el gemelo 350 queda fuera del corte (D-76) y el `k_rationale` final vuelve a casar.
 CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.0.3: T-375 (D-136): deja de escribir la lista de territorios en P10 (preparacion-fuentes.yml y preparacion-resultados-electorales.yml ya no tienen selector).
-ANTERIOR: legacy/herramientas/generar_provincias_congreso_350_v1.0.2_20261116.py
+ANTERIOR: archivo/legacy/herramientas/generar_provincias_congreso_350_v1.0.2_20261116.py
 QUÉ HACE: T-102 (decisión D-19 del propietario). Para cada provincia del Congreso ya dada de alta
   (`nacNN`, K de N06, 407 distritos) crea su gemelo `congreso350_<prov>` con
   K = escaños de la circunscripción en las generales del 23-07-2023, leídos del CSV oficial

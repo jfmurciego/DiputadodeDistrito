@@ -2,7 +2,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.3.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: legacy/herramientas/publicar_sitio_r2_v1.2.1_20261201.py
+ANTERIOR: archivo/legacy/herramientas/publicar_sitio_r2_v1.2.1_20261201.py
 CAMBIOS 1.3.0 (T-674, E6 de la lista de corte a Cloudflare): el sitio de R2 lleva también los datos propios que el visor lee en su plan B (T-671, `explorar.js`
   1.15.0: si falla `datos.diputadodedistrito.es`, vuelve a rutas relativas del sitio, `ACT=null`): los árboles `datos/`, `data/`, `v2/datos/` y `mapa/datos/` del
   sitio candidato, con su sha256 en el índice `_sitio/actual.json` como el resto, salvo `datos/calles/` (Busca tu distrito, `DATOS_NO_PLAN_B`, aparte).
