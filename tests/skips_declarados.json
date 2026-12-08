@@ -438,5 +438,9 @@
  "test_mudanza.py": {
   "motivo": "sin el binario git no se puede montar el repositorio temporal del control negativo contra el commit base",
   "n": 1
+ },
+ "test_t747h_fuentes_oficiales_autonomicas.py": {
+  "motivo": "lecturas reales: requieren DDD_FUENTES_OFICIALES y los ficheros fuera del árbol (release fuente-*)",
+  "n": 1
  }
 }
