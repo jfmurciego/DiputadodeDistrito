@@ -22,7 +22,7 @@
 - No mecánicos (VERSIÓN + legacy): `decidir_auto_merge.py` 1.2.3 (RUTAS_PROTEGIDAS con la ruta nueva y la vieja),
   `repartir_tests.py` 1.2.0, `test_t754_caceres_montado.py` 1.0.1 (el árbol plano une también `pruebas/`, así el test envuelto
   vuelve a `tests/`). `.github/CODEOWNERS`: `/pruebas/tests/test_controles_obligatorios.py` con el mismo dueño; la vieja se conserva.
-- Tamaño: las rutas crecen; se retiran 4 copias de `legacy/herramientas` y `legacy/tests` que nada cita (ni vivo ni otra copia)
+- Tamaño: las rutas crecen; se retiran 5 copias de `legacy/herramientas` y `legacy/tests` que nada cita (ni vivo ni otra copia)
   y no son la última de su fichero (filas T-762 en `INDICE_RETIRADOS`).
 
 **Comprobado (local, Python 3.13 con `operacion/requirements.lock`).** `mudanza.py verificar` = 0, `huellas` = 0, `blobs` = 0;
