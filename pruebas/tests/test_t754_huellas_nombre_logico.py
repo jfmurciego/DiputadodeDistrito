@@ -2,11 +2,12 @@
 """Huellas por nombre lógico (T-754, D-295): idénticas byte a byte a las de antes y estables al mover carpetas.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Puerta de identidad de huellas · raíz del motor
 FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.2.0 (T-762, D-293 fase 3): en el mapa de hoy `tests` vive en pruebas/tests (`../pruebas/tests`).
+CAMBIOS: 1.3.0 (T-762 4/4): en el mapa de hoy `legacy` vive en archivo/legacy (`../archivo/legacy`).
+  1.2.0 (T-762, D-293 fase 3): en el mapa de hoy `tests` vive en pruebas/tests (`../pruebas/tests`).
   1.1.0 (T-754 paso 2): las huellas se calculan sobre la RAÍZ DEL MOTOR (motor/ si existe; si no, la del
   repositorio), antes y después de la mudanza. La copia en otra disposición imita la del paso 2 (lo de dentro del
   motor en otro sitio y operacion/legacy/tests fuera, con `../`); rutas_logicas 1.1.0 falla cerrado (prefijo sin
@@ -18,8 +19,9 @@ MOTIVO: T-754 paso 1: el cálculo por nombre lógico (herramientas/rutas_logicas
   1.5.0 y reanudacion 1.0.0 (la capa motor2 de referencia es ddd_motor2.produccion.huella_motor, que no cambia). Si un
   solo territorio difiere, la PR no se fusiona. Además, con una copia del repositorio en otra disposición y el mapa
   ajustado, las huellas son las mismas (el mecanismo del paso 2).
-ANTERIOR: legacy/tests/test_t754_huellas_nombre_logico_v1.1.0_20261208.py
-ANTERIOR (1.1.0): legacy/tests/test_t754_huellas_nombre_logico_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t754_huellas_nombre_logico_v1.2.0_20261208.py
+ANTERIOR (1.2.0): archivo/legacy/tests/test_t754_huellas_nombre_logico_v1.1.0_20261208.py
+ANTERIOR (1.1.0): archivo/legacy/tests/test_t754_huellas_nombre_logico_v1.0.0_20261207.py
 """
 from __future__ import annotations
 
@@ -194,7 +196,7 @@ class IdentidadByteAByte(unittest.TestCase):
         fuera = {"operacion", "legacy", "tests"}
         self.assertTrue(all(v == k for k, v in rutas_logicas.MAPA.items() if k not in fuera), rutas_logicas.MAPA)
         esperado = "../{}" if RAIZ != REPO else "{}"
-        destino = {"tests": "pruebas/tests"}  # T-762
+        destino = {"tests": "pruebas/tests", "legacy": "archivo/legacy"}  # T-762
         self.assertEqual({k: rutas_logicas.MAPA[k] for k in fuera}, {k: esperado.format(destino.get(k, k)) for k in fuera})
 
     def test_huellas_m05_y_motor_71_territorios(self):

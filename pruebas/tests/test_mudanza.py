@@ -2,11 +2,13 @@
 """Mudanza del repositorio (T-750, D-293): no queda ninguna ruta vieja y la herramienta es idempotente.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.4
+VERSIÓN: 1.0.5
 NOMBRE DE VERSIÓN: Prueba de la mudanza
 FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.0.4 (T-762 2/4): visor/v2 vive en web/visor/v2: el filtro de productos públicos de P90 debe verlo ahí.
+CAMBIOS: 1.0.5 (T-762 4/4): la comprobación de que `procedimiento.sh` no es mecánico era de la base de T-754; con la base de cada
+  PR de T-762 (regenerada contra main) ese fichero puede ser pura reescritura: se retira.
+  1.0.4 (T-762 2/4): visor/v2 vive en web/visor/v2: el filtro de productos públicos de P90 debe verlo ahí.
   1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 fija las huellas con su ruta en motor/ (con
   su ruta `motor/…`); pruebas de `ajuste_raiz` (solo lo que llega a la raíz desde el propio fichero, nunca
   dentro de una cadena ni `x.__file__`) y de los sha256 refijados de las copias de workflows como reescritura mecánica.
@@ -16,9 +18,10 @@ CAMBIOS: 1.0.4 (T-762 2/4): visor/v2 vive en web/visor/v2: el filtro de producto
   un sha fijo pasa a `mudanza.py huellas --ref` (el test conserva su control negativo).
   1.0.0: fichero nuevo.
 MOTIVO: la mudanza de la raíz (herramientas/mudanza.py) debe fallar si algún fichero conserva una ruta vieja.
-ANTERIOR: legacy/tests/test_mudanza_v1.0.3_20261208.py
-ANTERIOR (1.0.3): legacy/tests/test_mudanza_v1.0.2_20261208.py
-ANTERIOR (1.0.2): legacy/tests/test_mudanza_v1.0.1_20261207.py
+ANTERIOR: archivo/legacy/tests/test_mudanza_v1.0.4_20261208.py
+ANTERIOR (1.0.4): archivo/legacy/tests/test_mudanza_v1.0.3_20261208.py
+ANTERIOR (1.0.3): archivo/legacy/tests/test_mudanza_v1.0.2_20261208.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_mudanza_v1.0.1_20261207.py
 """
 import importlib.util
 import json
@@ -118,10 +121,6 @@ class Mudanza(unittest.TestCase):
         lista = (RAIZ / "motor/herramientas/mudanza_ficheros_reescritos.txt").read_text(encoding="utf-8").split()
         self.assertEqual(lista, sorted(set(lista)))
         self.assertEqual(sorted(set(lista) & set(mapa["no_mecanicos"])), [])
-        # T-754 (paso 2): la base se rehízo desde main con las reglas del paso 2; Dockerfile, ddd-local.sh y test_t297 son ya pura
-        # reescritura (PYTHONPATH con motor/ por `_pythonpath_motor`). procedimiento.sh lleva cambios a mano (PYTHONPATH y PARAMS).
-        for f in ("operacion/procedimiento.sh",):
-            self.assertNotIn(f, lista)
 
     def test_control_negativo_de_la_excepcion(self):
         """Un eximido con un cambio no mecánico, o cambiado después, hace fallar; lo mecánico pasa."""

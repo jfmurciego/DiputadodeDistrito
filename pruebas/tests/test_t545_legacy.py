@@ -5,7 +5,13 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-RX = re.compile(r"archivo/legacy/[\w./\-]+\.(?:py|md|yml|yaml|json|csv|cff|txt|sh|html|js|css)\b")
+RX = re.compile(r"(?<![\w/.-])(?:archivo/)?legacy/[\w./\-]+\.(?:py|md|yml|yaml|json|csv|cff|txt|sh|html|js|css)\b")  # mudanza:vieja
+# T-762 4/4: las copias viven en archivo/legacy/; una cita «legacy» + «/x» (nombre lógico, p. ej. en un fichero de huella que no se
+# reescribe) y el índice de retirados (rutas de su commit) se resuelven allí.
+
+
+def _fisica(ruta):
+    return ruta if ruta.startswith("archivo/") else "archivo/" + ruta
 SALTAR = ("archivo/legacy/", "documentacion/registro/", "docs/AUDITORIAS/", "archivo/docs/AUDITORIAS/", "documentacion/REGISTRO_DE_CAMBIOS.md", "pruebas/tests/fixtures/")
 
 
@@ -67,17 +73,17 @@ COMPLETO = INDICE.is_file()
 @unittest.skipUnless(COMPLETO, "árbol sin archivo/legacy/ completo (imagen de la suite): se comprueba en el árbol del repositorio")
 class LegacyLigero(unittest.TestCase):
     def test_indice_de_retirados_no_contiene_ficheros_presentes(self):
-        presentes = set(_ls("legacy"))
+        presentes = set(_ls("archivo/legacy"))
         filas = [l.split("\t") for l in (ROOT / "archivo/legacy/INDICE_RETIRADOS.tsv").read_text(encoding="utf-8").splitlines()
                  if l and not l.startswith("#")]
         self.assertGreater(len(filas), 1000)
         for sha, tam, ruta in filas:
             self.assertRegex(sha, r"^[0-9a-f]{64}$")
-            self.assertNotIn(ruta, presentes, ruta)
+            self.assertNotIn(_fisica(ruta), presentes, ruta)
 
     def test_citas_vivas_a_legacy_apuntan_a_ficheros_existentes(self):
         """Cabeceras (ANTERIOR, Previous, Predecesor, CAMBIOS) de todo fichero vivo y rutas literales en código y tests."""
-        presentes = set(_ls("legacy"))
+        presentes = set(_ls("archivo/legacy"))
         codigo = ("pruebas/tests/", "motor/herramientas/", "motor/modulos/", "motor/ddd_core/", "motor/ddd_motor2/", ".github/", "motor/configuracion/", "orquestacion/")
         malas = []
         for f in _ls():
@@ -87,9 +93,9 @@ class LegacyLigero(unittest.TestCase):
                 texto = (ROOT / f).read_text(encoding="utf-8")
             except (UnicodeDecodeError, OSError):
                 continue
-            citas = set(RX.findall(texto[:5000]))
+            citas = {_fisica(c) for c in RX.findall(texto[:5000])}
             if f.startswith(codigo):
-                citas |= set(RX.findall(texto))
+                citas |= {_fisica(c) for c in RX.findall(texto)}
             for ruta in citas:
                 if ruta not in presentes and ruta not in ROTAS_PREVIAS:
                     malas.append(f"{f} -> {ruta}")
