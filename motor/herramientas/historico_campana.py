@@ -8,7 +8,7 @@ CAMBIOS 1.6.0 (T-769, run 48128077444: nac01 cayó con HUELLA_DISTINTA porque el
   de R2 por su clave y su sha256 de motor/orchestracion/fuentes_r2.json ANTES que del sitio vivo (`_bajar_espejo`, vía fuente_r2.bajar). Sin objeto en R2 o sin
   credenciales, sigue el sitio vivo como hasta ahora, y solo vale si su sha256 es el fijado (política sin cambios). Objeto de R2 con otro sha256, o índice de R2 que no
   coincide con el manifiesto: falla cerrado sin probar el sitio (ESPEJO_R2_HUELLA_DISTINTA / ESPEJO_R2_INDICE_DISTINTO). Sitio con otro sha256 y sin espejo: falla con
-  ESPEJO_SIN_COPIA_VALIDA (fuente, clave R2, sha esperado y obtenido). Ningún sha fijado cambia. El resto, idéntico.
+  ESPEJO_SIN_COPIA_VALIDA (fuente, clave R2, sha esperado y obtenido). Ningún sha fijado cambia. Control de provincia (`_comprobar_provincia`): antes de usar el fichero (de R2 o del sitio) sus secciones deben ser de la provincia pedida; si no, FICHERO_DE_OTRA_PROVINCIA. `_bajar` añade bytes, content-type y primeros 80 bytes al HUELLA_DISTINTA. El resto, idéntico.
 CAMBIOS: 1.5.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.5.0 (T-343): el contraste con el BOE acepta el mapa espejo→sigla BOE acreditado con ficheros
   (motor/configuracion/alias_siglas_boe_espejo.csv, generado por motor/herramientas/alias_boe_espejo.py con sha256 del espejo, del documento y del CSV
@@ -347,10 +347,12 @@ def _bajar(url: str, destino: Path, esperado: str, headers: dict | None = None) 
     if destino.exists() and sha256(destino) == esperado:
         return destino
     destino.parent.mkdir(parents=True, exist_ok=True)
+    tipo = "(sin cabecera)"
     for i in range(5):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "ddd-historico", **(headers or {})})
             with urllib.request.urlopen(req, timeout=300) as r, open(destino, "wb") as f:
+                tipo = r.headers.get("Content-Type") or tipo
                 for b in iter(lambda: r.read(1 << 20), b""):
                     f.write(b)
             break
@@ -360,8 +362,26 @@ def _bajar(url: str, destino: Path, esperado: str, headers: dict | None = None) 
             import time
             time.sleep(2 ** (i + 1))
     if sha256(destino) != esperado:
-        raise SystemExit(f"HUELLA_DISTINTA {url}: {sha256(destino)} != {esperado}")
+        cuerpo = destino.read_bytes()  # T-769: cuerpo medido para distinguir «fuente cambiada» de «HTML de error o truncado»
+        raise SystemExit(f"HUELLA_DISTINTA {url}: {sha256(destino)} != {esperado} [bytes={len(cuerpo)} content-type={tipo} "
+                         f"primeros80={cuerpo[:80]!r}]")
     return destino
+
+
+def _comprobar_provincia(fichero: Path, ruta: str) -> Path:
+    """T-769: el fichero data/<elección>/sekzioa/<cpro>.json debe traer secciones de ESA provincia (las dos primeras cifras del id de
+    sección de 10 dígitos son el código INE de provincia). Un fichero válido de otra provincia (el sitio vivo renumeró 01 y sirvió otra)
+    falla cerrado antes de usarse, venga de R2 o del sitio."""
+    cpro = Path(ruta).stem
+    try:
+        secciones = list(json.loads(fichero.read_text(encoding="utf-8"))["r"])
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        raise SystemExit(f"FICHERO_ESPEJO_ILEGIBLE {ruta}: no es un fichero del Observatorio ({exc.__class__.__name__}: {exc})")
+    otras = sorted({s[:2] for s in secciones if s[:2] != cpro})
+    if not secciones or otras:
+        raise SystemExit(f"FICHERO_DE_OTRA_PROVINCIA {ruta}: se pidió la provincia {cpro} y el fichero trae secciones de "
+                         f"{', '.join(otras) or '(ninguna)'} (sha256 {sha256(fichero)}); no se usa")
+    return fichero
 
 
 def _bajar_espejo(ruta: str, destino: Path, esperado: str, cp=None, indice: Path | None = None) -> Path:
@@ -381,16 +401,16 @@ def _bajar_espejo(ruta: str, destino: Path, esperado: str, cp=None, indice: Path
         raise SystemExit(f"ESPEJO_R2_INDICE_DISTINTO {nombre}: fuentes_r2.json {ficha['sha256']} != manifiesto {esperado}")
     clave = ficha.get("clave", "(sin entrada en fuentes_r2.json)")
     if destino.exists() and sha256(destino) == esperado:
-        return destino
+        return _comprobar_provincia(destino, ruta)
     destino.parent.mkdir(parents=True, exist_ok=True)
     rc = fuente_r2.bajar(nombre, destino, **kw) if ficha else 3
     if rc == 0 and sha256(destino) == esperado:
-        return destino
+        return _comprobar_provincia(destino, ruta)
     if rc not in (0, 3):  # 53: el objeto de R2 existe con otra huella; no se sustituye por el sitio
         raise SystemExit(f"ESPEJO_R2_HUELLA_DISTINTA {nombre} (R2 {clave}): sha256 esperado {esperado}")
     destino.unlink(missing_ok=True)
     try:
-        return _bajar(espejo["url"] + ruta, destino, esperado)
+        return _comprobar_provincia(_bajar(espejo["url"] + ruta, destino, esperado), ruta)
     except SystemExit as exc:
         raise SystemExit(f"ESPEJO_SIN_COPIA_VALIDA {nombre}: R2 {clave} no disponible (sin objeto o sin credenciales) y el sitio vivo no cuadra "
                          f"con el sha256 esperado {esperado} ({exc})")
