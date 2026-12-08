@@ -3,8 +3,12 @@
 """Contraste de los votos 2023 por sección con el Observatorio Electoral de las Naciones (T-71, D-8).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-07 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.1.0 (T-771): el fichero data/202307/sekzioa/<cpro>.json ya no se baja del sitio vivo sin huella: se toma del espejo de R2 por clave y sha256
+  (motor/orchestracion/fuentes_r2.json) y el sitio solo vale si su sha256 es el fijado en motor/orchestracion/fuente_nazioenbehatokia.json; control de
+  provincia y fallo cerrado con mensaje claro (la misma función que el histórico, historico_campana._bajar_espejo, T-769). El resto, idéntico.
+MOTIVO: el Observatorio republicó todo data/ (otro sha, mismo contenido reserializado); este lector bajaba el sitio sin comprobar nada.
+ANTERIOR: archivo/legacy/herramientas/contrastar_observatorio_2023_v1.0.0_20261107.py
 QUÉ HACE: por provincia con contrato Infoelectoral 2023, compara los votos a candidaturas por sección y partido del ZIP
   por mesa (fuente de datos/resultados) con data/202307/sekzioa/<cpro>.json de nazioenbehatokia.eus (r = {sección:
   [censo, votantes, votos a candidaturas, [[índice de partido, votos]…]], s = siglas}). Escribe
@@ -19,7 +23,6 @@ import csv
 import json
 import sys
 import tempfile
-import urllib.request
 from collections import defaultdict
 from pathlib import Path
 
@@ -28,22 +31,22 @@ sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import fuente_infoelectoral_mesas as fim  # noqa: E402
 import resultados_partidos as rp  # noqa: E402
 
-URL = "https://nazioenbehatokia.eus/data/202307/sekzioa/{cpro}.json"
+RUTA = "data/202307/sekzioa/{cpro}.json"
+MANIFIESTO = "motor/orchestracion/fuente_nazioenbehatokia.json"
 SALIDA = ROOT / "datos/resultados/contraste_2023.csv"
 CABECERA = ["provincia", "territorio", "secciones_zip", "secciones_observatorio", "solo_zip", "solo_observatorio",
             "secciones_votos_distintos", "votos_zip", "votos_observatorio", "partidos_total_distinto"]
 
 
-def observatorio(cpro: str, cache: Path | None) -> dict:
-    f = cache / f"obs_{cpro}.json" if cache else None
-    if f and f.exists():
-        return json.loads(f.read_text(encoding="utf-8"))
-    with urllib.request.urlopen(URL.format(cpro=cpro), timeout=120) as r:
-        datos = r.read()
-    if f:
-        f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_bytes(datos)
-    return json.loads(datos)
+def observatorio(cpro: str, cache: Path | None, cp=None, indice: Path | None = None) -> dict:
+    """T-771: espejo de R2 (clave y sha256) antes que el sitio; el sitio solo con el sha256 del manifiesto; otra provincia o sha distinto, falla cerrado."""
+    import historico_campana as hc  # noqa: E402  (T-769: misma función que el histórico)
+    ruta = RUTA.format(cpro=cpro)
+    ficheros = json.loads((ROOT / MANIFIESTO).read_text(encoding="utf-8"))["ficheros"]
+    if ruta not in ficheros:
+        raise SystemExit(f"ESPEJO_SIN_HUELLA {ruta}: no está en {MANIFIESTO}")
+    destino = cache / f"obs_{cpro}.json" if cache else Path(tempfile.mkdtemp(prefix="obs_")) / f"obs_{cpro}.json"
+    return json.loads(hc._bajar_espejo(ruta, destino, ficheros[ruta]["sha256"], cp=cp, indice=indice).read_text(encoding="utf-8"))
 
 
 def votos_zip(zip_path: Path, contrato: dict) -> dict[str, dict[str, int]]:
