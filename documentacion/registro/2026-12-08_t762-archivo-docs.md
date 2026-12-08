@@ -15,7 +15,7 @@ cinco evidencias N08 (`N08_M05_TOPOLOGIA`, `N08_PILOTO_PROVINCIAL`, `N08_POLITIC
   (citan las evidencias como historia).
 - `contrato_historico_epoca.py` 1.6.2: lee el CSV de T399 en `archivo/docs/` (`VOTOS_FUERA_FICHERO`) y sigue escribiendo la
   `fuente` de siempre (`VOTOS_FUERA_CSV`): el contrato 2011-11 regenerado no cambia (`test_t762_archivo_docs` lo compara campo
-  a campo con el fijado).
+  a campo con el fijado; `test_t399_sin_poblacion` 1.3.2 mide el sha256 de la fuente donde vive el fichero).
 - Reescritura mecánica: P40 (candidatos del piloto N08), P90 (`sparse-checkout` de los jobs del espejo y el filtro
   `espejo_so`, que pasa a `^(archivo/docs/ESTUDIOS/(.+/)?espejo_mac\.sh|…)`), `legacy/workflows` (≡ main + reescritura), el
   deshacer de T-724c y sus tests, 5 copias de workflows en fixtures, tests del espejo y del piloto N08. `.claude/rules/
