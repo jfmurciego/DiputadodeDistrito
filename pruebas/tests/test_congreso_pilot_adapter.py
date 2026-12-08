@@ -14,7 +14,7 @@ from herramientas.generar_piloto_congreso_leon import produce
 
 
 ROOT = Path(__file__).resolve().parents[2]
-EVIDENCE = ROOT / "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026"
+EVIDENCE = ROOT / "archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026"
 
 
 def inputs(cpro):

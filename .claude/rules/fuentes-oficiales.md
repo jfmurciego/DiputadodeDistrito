@@ -6,8 +6,8 @@ paths:
   - "motor/herramientas/reagregacion_autonomicas.py"
   - "motor/orchestracion/espejo_*.json"
   - "motor/orchestracion/fuentes_r2.json"
-  - "docs/ESTUDIOS/T683_*/**"
-  - "docs/ESTUDIOS/T691_*/**"
+  - "archivo/docs/ESTUDIOS/T683_*/**"
+  - "archivo/docs/ESTUDIOS/T691_*/**"
 ---
 
 # Fuentes oficiales y espejos

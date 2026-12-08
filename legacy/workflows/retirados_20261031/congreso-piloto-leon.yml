@@ -26,7 +26,7 @@ on:
       - 'motor/herramientas/auditar_contiguedad_piloto_congreso.py'
       - 'motor/herramientas/preparar_visor_congreso_leon.py'
       - 'motor/herramientas/materializar_fuentes_nacionales_ine.py'
-      - 'docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/**'
+      - 'archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/**'
       - 'motor/inputs/partes/**'
       - 'motor/territorios/congreso/contrato_congreso_2026.json'
       - 'web/visor/congreso/**'
@@ -96,10 +96,10 @@ jobs:
           mkdir -p "$RUNNER_TEMP/nac-pilots/LEON"
           python -m herramientas.generar_piloto_congreso_leon \
             --cpro 24 \
-            --input-candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-original.json \
+            --input-candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-original.json \
             --output "$RUNNER_TEMP/nac-pilots/LEON/leon-corrected.json" --repair
           cmp "$RUNNER_TEMP/nac-pilots/LEON/leon-corrected.json" \
-            docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json
+            archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json
 
       - name: Reproducir testigo histórico de Cáceres (CPRO 10, K del contrato)
         run: |
@@ -108,7 +108,7 @@ jobs:
             --cpro 10 \
             --output "$RUNNER_TEMP/nac-pilots/CACERES/caceres-3-analitico.json" --repair
           cmp "$RUNNER_TEMP/nac-pilots/CACERES/caceres-3-analitico.json" \
-            docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-analitico.json
+            archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-analitico.json
 
       - name: Reproducir alternativa acotada de Cáceres (orden degree_asc)
         run: |
@@ -116,20 +116,20 @@ jobs:
             --candidate-output "$RUNNER_TEMP/nac-pilots/CACERES/caceres-3-alternativa-degree-asc.json" \
             --report-output "$RUNNER_TEMP/nac-pilots/CACERES/search-alternatives.json"
           cmp "$RUNNER_TEMP/nac-pilots/CACERES/caceres-3-alternativa-degree-asc.json" \
-            docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json
+            archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json
           cmp "$RUNNER_TEMP/nac-pilots/CACERES/search-alternatives.json" \
-            docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/SEARCH_ALTERNATIVES_20261026.json
+            archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/SEARCH_ALTERNATIVES_20261026.json
 
       - name: Auditar partes geométricas originales de León y Cáceres
         run: |
           python -m herramientas.auditar_contiguedad_piloto_congreso \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json \
             --output "$RUNNER_TEMP/nac-pilots/LEON/physical-audit.json"
           python -m herramientas.auditar_contiguedad_piloto_congreso \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-analitico.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-analitico.json \
             --output "$RUNNER_TEMP/nac-pilots/CACERES/physical-audit.json"
           python -m herramientas.auditar_contiguedad_piloto_congreso \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json \
             --output "$RUNNER_TEMP/nac-pilots/CACERES/physical-audit-degree-asc.json"
           python - <<'PY'
           import json, os
@@ -153,7 +153,7 @@ jobs:
                   # válido ni se bloquea la prueba geométrica focal de León.
                   print(f"CACERES: diagnostic only, physically_connected={connected}; product certification NOT_PERFORMED")
           alternative=json.loads((root/"CACERES/physical-audit-degree-asc.json").read_text())
-          candidate=json.loads(Path("docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json").read_text())
+          candidate=json.loads(Path("archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json").read_text())
           if (alternative.get("cpro") != "10"
                   or alternative.get("generation_authorized") is not False
                   or alternative.get("product_certification") != "NOT_PERFORMED"
@@ -169,15 +169,15 @@ jobs:
       - name: Crear GeoJSON exclusivamente como artefacto analítico aislado
         run: |
           python -m herramientas.preparar_visor_congreso_leon \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/LEON/leon-corrected.json \
             --execution-id "$GITHUB_RUN_ID" \
             --output "$RUNNER_TEMP/nac-pilots/LEON/analytical-preview.geojson"
           python -m herramientas.preparar_visor_congreso_leon \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-analitico.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-analitico.json \
             --execution-id "$GITHUB_RUN_ID" \
             --output "$RUNNER_TEMP/nac-pilots/CACERES/analytical-preview.geojson"
           python -m herramientas.preparar_visor_congreso_leon \
-            --candidate docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json \
+            --candidate archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES/caceres-3-alternativa-degree-asc.json \
             --execution-id "$GITHUB_RUN_ID" \
             --output "$RUNNER_TEMP/nac-pilots/CACERES/analytical-preview-degree-asc.geojson" \
             --split-output "$RUNNER_TEMP/nac-pilots/CACERES/municipios-divididos.geojson"

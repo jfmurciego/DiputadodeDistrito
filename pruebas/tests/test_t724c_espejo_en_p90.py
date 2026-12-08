@@ -14,19 +14,19 @@ ROOT = Path(__file__).resolve().parents[2]
 WF = ROOT / ".github/workflows"
 P90 = WF / "p90-automatico.yml"
 FIJA = ROOT / "pruebas/tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml"  # copia congelada de la 1.0.0 retirada
-SHA256_FIJA = "55ba50315f49fa118e57fc83a558e1e418010076fad2a4319da9fe7f4352516c"
+SHA256_FIJA = "f022d814c627b01a208b3934c2fd37f80bd3d0124ce316fd1c5a6a6797fc635f"
 
 # Las seis rutas del `paths:` del workflow retirado (con `**` = cero o más directorios) y una ruta cualquiera de cada tipo.
 DISPARAN = [
-    "docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh",
-    "docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_windows.ps1",
-    "docs/ESTUDIOS/espejo_mac.sh",
+    "archivo/docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh",
+    "archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_windows.ps1",
+    "archivo/docs/ESTUDIOS/espejo_mac.sh",
     "motor/herramientas/espejo_unico.py",
     "pruebas/tests/test_t683e_guiones_so.py",
     "pruebas/tests/test_t711_espejo_unico.py",
     ".github/workflows/p90-automatico.yml",  # el retirado se vigilaba a sí mismo
 ]
-NO_DISPARAN = ["motor/herramientas/otra_cosa.py", "pruebas/tests/test_t712_otra.py", "docs/ESTUDIOS/T683_ESPEJO_INE/LEEME.md", "datos/otro.csv"]
+NO_DISPARAN = ["motor/herramientas/otra_cosa.py", "pruebas/tests/test_t712_otra.py", "archivo/docs/ESTUDIOS/T683_ESPEJO_INE/LEEME.md", "datos/otro.csv"]
 
 
 def cargar():

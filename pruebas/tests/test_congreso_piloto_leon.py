@@ -61,7 +61,7 @@ class CongressLeonPilotTests(unittest.TestCase):
         from pathlib import Path
         from herramientas.diagnosticar_alternativas_piloto_caceres import diagnose
         root = Path(__file__).resolve().parents[2]
-        evidence = root / "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES"
+        evidence = root / "archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/CACERES"
         expected = (evidence / "caceres-3-alternativa-degree-asc.json").read_bytes()
         expected_report = (evidence / "SEARCH_ALTERNATIVES_20261026.json").read_bytes()
         with tempfile.TemporaryDirectory() as tmp:
