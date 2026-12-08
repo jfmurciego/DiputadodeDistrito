@@ -27,6 +27,7 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "motor"))  # T-771: historico_campana importa `herramientas.rutas_logicas`; no depender de PYTHONPATH=motor al lanzarlo como script
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import fuente_infoelectoral_mesas as fim  # noqa: E402
 import resultados_partidos as rp  # noqa: E402

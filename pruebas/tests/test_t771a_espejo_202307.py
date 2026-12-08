@@ -104,6 +104,16 @@ class ContrastarEspejoR2(unittest.TestCase):
                 self.leer(self.cp_con(None))
 
 
+class ComoScript(unittest.TestCase):
+    def test_importa_historico_campana_sin_pythonpath(self):
+        """Lanzado como script (sys.path[0] = motor/herramientas, sin PYTHONPATH=motor) el lector debe poder importar historico_campana."""
+        import subprocess
+        c = ("import sys; sys.path.insert(0, 'motor/herramientas'); import contrastar_observatorio_2023; "
+             "import historico_campana; print('ok')")
+        r = subprocess.run([sys.executable, "-I", "-c", c], cwd=ROOT, capture_output=True, text=True, env={"PATH": os.environ.get("PATH", "")})
+        self.assertEqual((r.returncode, r.stdout.strip()), (0, "ok"), r.stderr[-400:])
+
+
 class EspejarAvisaSinSobrescribir(unittest.TestCase):
     def setUp(self):
         self.td = Path(tempfile.mkdtemp())
