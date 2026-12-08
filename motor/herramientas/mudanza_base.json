@@ -1267,10 +1267,6 @@
    "origen": "documentacion/documentacion_publica/zensical.toml",
    "sha256": "5f06bbb2328acff5fd4dd15db5b2e196f8aede0e2d880e8dfbdce4544093fd65"
   },
-  "motor/configuracion/excepciones_tamano_ficheros.tsv": {
-   "origen": "motor/configuracion/excepciones_tamano_ficheros.tsv",
-   "sha256": "64596d81bc753c6a8d4c77d197e3e8d9252f092155bd29c19dc8a51f53109029"
-  },
   "motor/herramientas/adaptador_infoelectoral_asambleas_2023.py": {
    "origen": "motor/herramientas/adaptador_infoelectoral_asambleas_2023.py",
    "sha256": "26c1f902a99d1b37f343ab6d757a41e417a9edda39f03b0554745afc96d74516"
@@ -2698,6 +2694,10 @@
   "pruebas/tests/test_t541a_reanudacion.py": {
    "origen": "pruebas/tests/test_t541a_reanudacion.py",
    "sha256": "d85ded0ab7ecc76f3d562eb7537699bc7848307f2263ab20ec0b760af67e63c3"
+  },
+  "pruebas/tests/test_t544_tamano_ficheros.py": {
+   "origen": "pruebas/tests/test_t544_tamano_ficheros.py",
+   "sha256": "995fa40e550d6af368e7148bb647737d1322cba2d085ad8eb04ac71ae83596e5"
   },
   "pruebas/tests/test_t548_codigo_sin_cita.py": {
    "origen": "pruebas/tests/test_t548_codigo_sin_cita.py",

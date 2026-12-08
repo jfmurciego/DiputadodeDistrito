@@ -260,7 +260,6 @@ documentacion/documentacion_publica/docs/index.md
 documentacion/documentacion_publica/docs/metodo.md
 documentacion/documentacion_publica/overrides/main.html
 documentacion/documentacion_publica/zensical.toml
-motor/configuracion/excepciones_tamano_ficheros.tsv
 motor/herramientas/adaptador_infoelectoral_asambleas_2023.py
 motor/herramientas/adaptador_minsait_csv.py
 motor/herramientas/adquirir_fuentes_ine.py
@@ -618,6 +617,7 @@ pruebas/tests/test_t527_espejo_registro.py
 pruebas/tests/test_t529_mapa_almacenamiento.py
 pruebas/tests/test_t530_catalogo_licencias.py
 pruebas/tests/test_t541a_reanudacion.py
+pruebas/tests/test_t544_tamano_ficheros.py
 pruebas/tests/test_t548_codigo_sin_cita.py
 pruebas/tests/test_t550_enganche_revisor.py
 pruebas/tests/test_t553_permisos_workflows.py
