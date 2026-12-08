@@ -130,14 +130,6 @@ operacion/infraestructura/ordenes-manuales/evidencias/preflight-1.2.0.json
 operacion/infraestructura/ordenes-manuales/evidencias/revision-1.2.0.json
 operacion/infraestructura/ordenes-manuales/evidencias/validacion-1.2.0.json
 operacion/infraestructura/ordenes-manuales/evidencias/validacion-1.2.1.json
-operacion/infraestructura/ordenes-manuales/legacy/1.1.0/ENTREGA.json
-operacion/infraestructura/ordenes-manuales/legacy/1.1.0/auto-policy.json
-operacion/infraestructura/ordenes-manuales/legacy/1.1.0/ddd_auto.py
-operacion/infraestructura/ordenes-manuales/legacy/1.2.0/ENTREGA.json
-operacion/infraestructura/ordenes-manuales/legacy/1.2.0/auto-policy.json
-operacion/infraestructura/ordenes-manuales/legacy/1.2.0/ddd_auto.py
-operacion/infraestructura/ordenes-manuales/legacy/1.2.0/evidencias/revision-1.2.0.json
-operacion/infraestructura/ordenes-manuales/legacy/1.2.0/evidencias/validacion-1.2.0.json
 pruebas/tests/__init__.py
 pruebas/tests/_catalogo_estado_final.py
 pruebas/tests/_estados_vivos.py

@@ -779,38 +779,6 @@
    "origen": "operacion/infraestructura/ordenes-manuales/evidencias/validacion-1.2.1.json",
    "sha256": "957c460f1cb08e5b03237188c4c8b83531d19d3fb309a2e1a3c0f6a85a6ea7c5"
   },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.1.0/ENTREGA.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.1.0/ENTREGA.json",
-   "sha256": "fdfbf27e7a66fb3214ec2c20c985704d220544b5e3dc8f3201d9d421ed61e3c1"
-  },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.1.0/auto-policy.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.1.0/auto-policy.json",
-   "sha256": "12d7e7ef5c500242a61b070e5ad3236eeea682bcf48f51ef7a7bd68036b332db"
-  },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.1.0/ddd_auto.py": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.1.0/ddd_auto.py",
-   "sha256": "974080366268badcc3805aab71da84a2a64271d5289a73d61e3fce1bc49f4514"
-  },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/ENTREGA.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/ENTREGA.json",
-   "sha256": "8cc9e958fbfb150b4e311c464e5a1ef95e98c1f70e71c8d3d2fc0c07d431271a"
-  },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/auto-policy.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/auto-policy.json",
-   "sha256": "18c3708e7926959831e52347e595e21e010dee9a98b2dadaa11e82249a679758"
-  },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/ddd_auto.py": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/ddd_auto.py",
-   "sha256": "184e8e37a967f655a84bdaeafa0c6fda4c9eb6ef8d5cf7a6751e630f9ab4a83b"
-  },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/evidencias/revision-1.2.0.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/evidencias/revision-1.2.0.json",
-   "sha256": "b9a5e687c569ce1c20b2d5c4d56242b989851af3cbf42ca37ca57646b2108081"
-  },
-  "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/evidencias/validacion-1.2.0.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/legacy/1.2.0/evidencias/validacion-1.2.0.json",
-   "sha256": "20ad07b0ceeb09b7bf12539e65b2311c2bdcfe2211365e6839f9a63eaa5ec12b"
-  },
   "pruebas/tests/__init__.py": {
    "origen": "tests/__init__.py",
    "sha256": "48125e6259e2d6ab5dcc0d471563837c8791f89a8f275bca77b9665a2ca73178"
