@@ -1827,6 +1827,7 @@
   "no_mover": [],
   "no_mover_prefijos": [],
   "no_mecanicos": [
+    "archivo/legacy/INDICE_RETIRADOS.tsv",
     "motor/herramientas/rutas_logicas.py",
     "pruebas/tests/test_r015_invariantes.py",
     "pruebas/tests/test_skills_coherencia.py",
