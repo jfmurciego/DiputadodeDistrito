@@ -329,7 +329,7 @@
   },
   ".github/workflows/p90-automatico.yml": {
    "origen": ".github/workflows/p90-automatico.yml",
-   "sha256": "dadd3ff47bcd37a0828efda2f7826d01f9e3acfb50a856002bbba5059fce8c72"
+   "sha256": "5c5fbe3d79862c19736fac43ca33d0c3f1d877443c45117df44ee617728260c1"
   },
   ".ignore": {
    "origen": ".ignore",
@@ -393,7 +393,7 @@
   },
   "legacy/workflows/espejo-guiones-so_v1.0.0_20261204.yml": {
    "origen": "legacy/workflows/espejo-guiones-so_v1.0.0_20261204.yml",
-   "sha256": "aa3e9553382a6bfb75205edde11d461425a6568ef4305620b123bd539283cd74"
+   "sha256": "7caa067c582b84cf51d95f6569d6da65e903c79405776d031fa998772f36e039"
   },
   "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml": {
    "origen": "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml",
@@ -689,15 +689,15 @@
   },
   "legacy/workflows/p90-automatico_v1.8.2_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.2_20261205.yml",
-   "sha256": "77ce180e5a434a50e4c172442c29a45df2a68b164df9c3dc2e35b8a847f8361f"
+   "sha256": "c1c8057eff885596c0b432f0df1bf4469177fee35705bb0cc66ddd34946e8b19"
   },
   "legacy/workflows/p90-automatico_v1.8.3_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.3_20261205.yml",
-   "sha256": "fbd1dfe92034f6611c984428c7cadf590b263084de980fc925ba77852f337f4d"
+   "sha256": "941d4601e681e400b16653bea3ac3559ae95088009c65720502927a51d0b25d4"
   },
   "legacy/workflows/p90-automatico_v1.9.0_20261207.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.9.0_20261207.yml",
-   "sha256": "7f3c83c7eda9851711482626d9a0e3dd9ae01e0a88190f423f061bd53fb99dd8"
+   "sha256": "79005aba6568a89d1b8034787282548052997cb6c7b385a04aefce87eb4c8c7a"
   },
   "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml": {
    "origen": "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml",
@@ -1141,7 +1141,7 @@
   },
   "pruebas/tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml": {
    "origen": "tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml",
-   "sha256": "021944e0bd9875e781e417e21486b93f04508654222135a43365d23aedcd1ef3"
+   "sha256": "55ba50315f49fa118e57fc83a558e1e418010076fad2a4319da9fe7f4352516c"
   },
   "pruebas/tests/generar_equivalencias_5_0_0.py": {
    "origen": "tests/generar_equivalencias_5_0_0.py",
@@ -3217,7 +3217,7 @@
   },
   "pruebas/tests/test_t724c_espejo_en_p90.py": {
    "origen": "tests/test_t724c_espejo_en_p90.py",
-   "sha256": "b3b5681a20374c9125cfe7cebe64e668eb3ac84224d88cce8f53430b7925329c"
+   "sha256": "9632824fe4f88aa94a2f053228cd3b1f52e2c9fcb0e05346e67c6244c442fc54"
   },
   "pruebas/tests/test_t726_identidad_particion_campana.py": {
    "origen": "tests/test_t726_identidad_particion_campana.py",
