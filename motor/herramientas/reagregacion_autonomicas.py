@@ -4,8 +4,8 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.6.0 · FECHA: 2026-12-08 · ESTADO: candidato
-CAMBIOS: 1.6.0 (T-771): control de provincia de cada `sekzioa/<cca>-<AAAAMM>/<cpro>.json` (sea de la caché fijada de R2 o del sitio) con la función de T-769
-  (`historico_campana._comprobar_provincia`): un fichero válido de otra provincia o ilegible falla cerrado (FICHERO_DE_OTRA_PROVINCIA / FICHERO_ESPEJO_ILEGIBLE) antes de
+CAMBIOS: 1.6.0 (T-771): control de provincia de cada `sekzioa/<cca>-<AAAAMM>/<cpro>.json` (sea de la caché fijada de R2 o del sitio) con `historico_autonomico.comprobar_provincia_obs`
+  (prefijo INE solo a ids de 10 cifras, pseudo-secciones declaradas): un fichero de otra provincia o ilegible falla cerrado (FICHERO_DE_OTRA_PROVINCIA / FICHERO_ESPEJO_ILEGIBLE) antes de
   reagregar. Sin cambio de huellas, rutas ni workflows; esta herramienta mide las huellas, no las fija.
 CAMBIOS: 1.5.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.5.1 (T-747d): `homologacion()` normaliza la comunidad de cada fila de la tabla de siglas al id nuevo (`ddd_core.territorio_ids.resolver_id`: acepta `castilla_y_leon` o `aut07`): la tabla de T-121 usa los nombres viejos y `procesar` busca con `aut07`, así que NINGUNA sigla casaba y toda elección salía «sin homologar» (siglas_sin_homologar.json, P77 47662933638). (2, D-198) con `DDD_OBS_SOLO_CACHE=1` (lo pone `reagregar_votos_aut.py`) `bajar` NO descarga del Observatorio: un fichero que no esté ya en la copia fijada es `OBSERVATORIO_FUERA_DE_LA_COPIA_FIJADA`. Sin la variable, igual que antes.
@@ -281,8 +281,8 @@ def procesar(com: str, filas: list[dict], a, indice: dict, vig_all: dict, pob: d
         for c in provincias:
             ruta = f"sekzioa/{clave}/{c}.json"
             crudo = bajar(BASE + ruta, a.trabajo / "obs" / ruta)
-            import historico_campana as hc  # T-771: la misma comprobación de provincia que el histórico (T-769)
-            hc._comprobar_provincia(a.trabajo / "obs" / ruta, ruta)
+            import historico_autonomico as ha  # T-771: control de provincia sobre los mismos bytes (`crudo`, caché fijada o sitio) que se reagregan
+            ha.comprobar_provincia_obs(crudo, ruta)
             huellas[ruta] = sha(crudo)
             v = fnb.leer_provincia(json.loads(crudo))
             for x in v.values():  # el Observatorio deja sin censo algunas secciones (Canarias 2011): cuenta 0, se declara

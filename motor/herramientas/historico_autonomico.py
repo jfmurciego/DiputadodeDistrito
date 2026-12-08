@@ -6,8 +6,8 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.1.0 · FECHA: 2026-12-08 · ESTADO: candidato
 CAMBIOS: 1.1.0 (T-771): los ficheros `sekzioa/<cca>-<AAAAMM>/<cpro>.json` del Observatorio se toman de la copia fijada en R2 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`)
   ANTES que del sitio vivo (`_bajar_obs`): un objeto de R2 con otro sha256 que el MANIFEST falla cerrado (OBSERVATORIO_R2_HUELLA_DISTINTA) sin probar el sitio; sin objeto
-  o sin credenciales sigue el sitio, que solo vale con el sha256 del MANIFEST (OBSERVATORIO_SIN_COPIA_VALIDA si no cuadra). Control de provincia (la función de T-769,
-  `historico_campana._comprobar_provincia`) antes de usar el fichero. Ningún sha ni workflow cambia. Hoy solo 16 de las 240 rutas están en R2.
+  o sin credenciales sigue el sitio, que solo vale con el sha256 del MANIFEST (OBSERVATORIO_SIN_COPIA_VALIDA si no cuadra). Control de provincia (`comprobar_provincia_obs`, variante de la de T-769: exige el prefijo INE solo a los ids de
+  sección de 10 cifras y declara la lista fija de pseudo-secciones admitidas, `PSEUDO_SECCIONES`; medido sobre los 186 sekzioa de los MANIFEST, 186/186 con prefijo = cpro y sin claves que no sean de 10 cifras) antes de usar el fichero. Ningún sha ni workflow cambia. Hoy solo 16 de las 240 rutas están en R2.
 CAMBIOS: 1.0.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.1 (T-134): el plan (`elecciones`, `requisitos`, `plan`) solo usa la biblioteca estándar: el job «Legislatura
   vigente» del Gestor solo instala PyYAML y fallaba con `No module named 'shapely'` (run 42705439861) al importar este
@@ -202,6 +202,32 @@ def _bajar_verificado(url: str, destino: Path, esperado: str | None, headers: di
     return hc._bajar(url, destino, esperado, headers)
 
 
+PSEUDO_SECCIONES = ("cera",)  # voto CERA que el Observatorio de La Rioja mete como pseudo-sección (T-131). Cualquier otra clave que no sea un id de 10 cifras falla cerrado.
+
+
+def comprobar_provincia_obs(datos, ruta: str):
+    """T-771: `sekzioa/<cca>-<AAAAMM>/<cpro>.json` debe traer secciones de ESA provincia. El prefijo INE (dos primeras cifras) se exige solo a los ids
+    de sección reales (10 cifras); las pseudo-secciones de `PSEUDO_SECCIONES` se ignoran; una clave desconocida, un fichero sin ninguna sección real o con
+    secciones de otra provincia falla cerrado. `datos`: bytes del fichero o su ruta. Devuelve `datos`."""
+    import hashlib
+    import re
+    crudo = datos if isinstance(datos, (bytes, bytearray)) else Path(datos).read_bytes()
+    cpro = Path(ruta).stem
+    try:
+        claves = list(json.loads(crudo.decode("utf-8"))["r"])
+    except (ValueError, KeyError, TypeError, OSError) as exc:
+        raise SystemExit(f"FICHERO_ESPEJO_ILEGIBLE {ruta}: no es un fichero del Observatorio ({exc.__class__.__name__}: {exc}) [bytes={len(crudo)} primeros80={bytes(crudo[:80])!r}]")
+    reales = [k for k in claves if re.fullmatch(r"\d{10}", k)]
+    raras = sorted(k for k in claves if k not in reales and k not in PSEUDO_SECCIONES)
+    if raras:
+        raise SystemExit(f"FICHERO_CON_CLAVES_DESCONOCIDAS {ruta}: claves que no son sección de 10 cifras ni pseudo-sección declarada {list(PSEUDO_SECCIONES)}: {raras[:5]}")
+    prefijos = sorted({k[:2] for k in reales})
+    if not reales or prefijos != [cpro]:
+        raise SystemExit(f"FICHERO_DE_OTRA_PROVINCIA {ruta}: provincia pedida {cpro}; prefijos de sección encontrados {prefijos[:5] or '(ninguno)'}"
+                         f"{' …' if len(prefijos) > 5 else ''} en {len(reales)} secciones reales (sha256 {hashlib.sha256(crudo).hexdigest()}); no se usa")
+    return datos
+
+
 BASE_OBS = "https://nazioenbehatokia.eus/data/autonomikoak/"  # el mismo que reagregacion_autonomicas.BASE (que exige shapely)
 
 
@@ -222,7 +248,7 @@ def _bajar_obs(ruta: str, destino: Path, esperado: str | None, r2=_bajar_r2_obs)
         raise SystemExit(f"SIN_HUELLA {ruta}")
     huella = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
     if destino.exists() and huella(destino) == esperado:
-        return hc._comprobar_provincia(destino, ruta)
+        return comprobar_provincia_obs(destino, ruta)
     rc = r2(ruta, destino)
     if rc == 0:
         obtenido = huella(destino) if destino.is_file() else "(sin fichero)"
@@ -230,10 +256,10 @@ def _bajar_obs(ruta: str, destino: Path, esperado: str | None, r2=_bajar_r2_obs)
             destino.unlink(missing_ok=True)
             raise SystemExit(f"OBSERVATORIO_R2_HUELLA_DISTINTA {ruta} (R2 fuentes/nazioenbehatokia/data/autonomikoak/{ruta}): sha256 esperado "
                              f"{esperado}, obtenido {obtenido}; no se sustituye por el sitio vivo")
-        return hc._comprobar_provincia(destino, ruta)
+        return comprobar_provincia_obs(destino, ruta)
     destino.unlink(missing_ok=True)
     try:
-        return hc._comprobar_provincia(hc._bajar(BASE_OBS + ruta, destino, esperado), ruta)
+        return comprobar_provincia_obs(hc._bajar(BASE_OBS + ruta, destino, esperado), ruta)
     except SystemExit as exc:
         if str(exc).startswith("FICHERO_"):
             raise

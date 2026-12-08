@@ -103,12 +103,76 @@ class ObsAutonomikoak(unittest.TestCase):
         self.assertEqual(json.loads(r.read_text())["r"]["2200100001"][3], [[0, 700]])
 
 
-class ReagregacionControlaProvincia(unittest.TestCase):
-    def test_el_bucle_de_provincias_llama_al_control(self):
-        """shapely/geopandas no están en todos los entornos: se comprueba que la comprobación precede a leer_provincia en el bucle."""
-        t = (ROOT / "motor/herramientas/reagregacion_autonomicas.py").read_text(encoding="utf-8")
-        a, b = t.index("hc._comprobar_provincia(a.trabajo"), t.index("v = fnb.leer_provincia(json.loads(crudo))")
-        self.assertLess(a, b)
+def doc(ids, extra=None):
+    r = {i: [1000, 800, 790, [[0, 790]]] for i in ids}
+    r.update(extra or {})
+    return json.dumps({"s": ["PP"], "f": ["f1"], "r": r}).encode()
+
+
+class ControlDeProvincia(unittest.TestCase):
+    """`comprobar_provincia_obs` aislada (sin geopandas): prefijo INE solo a ids de 10 cifras; CERA declarada; resto falla cerrado."""
+    RIOJA = "sekzioa/17-202305/26.json"
+
+    def falla(self, datos, ruta, codigo):
+        with self.assertRaises(SystemExit) as c:
+            ha.comprobar_provincia_obs(datos, ruta)
+        self.assertTrue(str(c.exception).startswith(codigo), str(c.exception))
+        return str(c.exception)
+
+    def test_la_rioja_con_cera_como_pseudoseccion_pasa(self):
+        d = doc(["2600100001", "2600100002"], {"cera": [0, 0, 998, [[0, 998]]]})
+        self.assertEqual(ha.comprobar_provincia_obs(d, self.RIOJA), d)
+
+    def test_fichero_de_otra_provincia_falla(self):
+        m = self.falla(doc(["4400100001"]), self.RIOJA, "FICHERO_DE_OTRA_PROVINCIA")
+        self.assertIn("provincia pedida 26", m)
+        self.assertIn("['44']", m)
+
+    def test_otra_provincia_mas_cera_sigue_fallando(self):
+        self.falla(doc(["4400100001"], {"cera": [0, 0, 998, [[0, 998]]]}), self.RIOJA, "FICHERO_DE_OTRA_PROVINCIA")
+
+    def test_mezcla_de_provincias_falla(self):
+        self.falla(doc(["2600100001", "4400100001"]), self.RIOJA, "FICHERO_DE_OTRA_PROVINCIA")
+
+    def test_solo_cera_sin_ninguna_seccion_real_falla(self):
+        m = self.falla(doc([], {"cera": [0, 0, 998, [[0, 998]]]}), self.RIOJA, "FICHERO_DE_OTRA_PROVINCIA")
+        self.assertIn("(ninguno)", m)
+
+    def test_clave_desconocida_falla_cerrado(self):
+        m = self.falla(doc(["2600100001"], {"exterior": [0, 0, 5, [[0, 5]]]}), self.RIOJA, "FICHERO_CON_CLAVES_DESCONOCIDAS")
+        self.assertIn("exterior", m)
+
+    def test_html_de_error_es_ilegible_con_bytes_y_primeros_bytes(self):
+        m = self.falla(HTML, self.RIOJA, "FICHERO_ESPEJO_ILEGIBLE")
+        self.assertIn("bytes=18", m)
+        self.assertIn("primeros80", m)
+
+    def test_acepta_ruta_de_fichero_como_en_bajar_obs(self):
+        f = Path(tempfile.mkdtemp()) / "26.json"
+        f.write_bytes(doc(["2600100001"]))
+        self.assertEqual(ha.comprobar_provincia_obs(f, self.RIOJA), f)
+
+
+class ReagregacionUsaElControl(unittest.TestCase):
+    """Caché local con sha correcto (DDD_OBS_SOLO_CACHE=1, como en P77): `bajar` devuelve los bytes de la caché y el control los juzga."""
+    def caché(self, contenido, ruta="sekzioa/17-202305/26.json"):
+        import reagregacion_autonomicas as ra
+        trabajo = Path(tempfile.mkdtemp())
+        destino = trabajo / "obs" / ruta
+        destino.parent.mkdir(parents=True)
+        destino.write_bytes(contenido)
+        with mock.patch.dict("os.environ", {"DDD_OBS_SOLO_CACHE": "1"}):
+            return ra.bajar(ra.BASE + ruta, destino), ruta
+
+    def test_cache_buena_pasa(self):
+        crudo, ruta = self.caché(doc(["2600100001"], {"cera": [0, 0, 1, [[0, 1]]]}))
+        self.assertEqual(ha.comprobar_provincia_obs(crudo, ruta), crudo)
+
+    def test_cache_de_otra_provincia_falla_cerrado(self):
+        crudo, ruta = self.caché(doc(["4400100001"]))
+        with self.assertRaises(SystemExit) as c:
+            ha.comprobar_provincia_obs(crudo, ruta)
+        self.assertIn("FICHERO_DE_OTRA_PROVINCIA", str(c.exception))
 
 
 if __name__ == "__main__":
