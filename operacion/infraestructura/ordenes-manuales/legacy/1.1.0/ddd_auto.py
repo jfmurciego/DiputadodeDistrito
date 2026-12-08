@@ -408,7 +408,7 @@ def attempt(app, row, policy, folder, journal):
             executor_id = session_id(folder/'executor.jsonl')
         if record['head_end'] != head:
             raise ValueError('Ejecutor cambió HEAD; revisión de alcance requerida')
-        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'pruebas/tests/', 'herramientas/'])
+        prefixes = spec.get('allowed_change_prefixes', ['docs/AUDITORIAS/', 'tests/', 'herramientas/'])
         if any(not any(n.startswith(p) for p in prefixes) for n in changes):
             raise ValueError('Cambios fuera del alcance local')
         tests = []

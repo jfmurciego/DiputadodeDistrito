@@ -52,7 +52,7 @@
     "operacion/infraestructura/ordenes-manuales/instalar_actualizacion.py": "9166a168e74d8ed40accc25793f40c8abc3cadb533c68f624840803cb5de795b",
     "operacion/infraestructura/ordenes-manuales/validar_piloto.py": "4442773e9774eaa4554ff2fb2a41f7dbe2085868345b274cdae4f841015cf95c",
     "operacion/infraestructura/ordenes-manuales/review.schema.json": "f5f565b7802f01dff60f69b18b0b306e97b77728cbc0131cf0f435c6f2c66e38",
-    "pruebas/tests/test_ddd_auto.py": "312960ff35e79437c7347a189dc71be7475af5acf0e3c90b10e10e6fbf24e87d",
+    "tests/test_ddd_auto.py": "312960ff35e79437c7347a189dc71be7475af5acf0e3c90b10e10e6fbf24e87d",
     "operacion/scripts/instalar-ddd-auto.sh": "d80b5e51ed116542ddfb7def290083cc59cd7fa5ebf523c83c7dead72dc1db59"
   },
   "head": "2d8508a04f9b54efa05dbb0c2ee7f1d60f81dfce",

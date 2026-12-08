@@ -16,8 +16,9 @@
   `mudanza:vieja`; `refijar` solo toca copias de workflows y los sha256 que refija cuentan como mecánicos (`shas_refijados`);
   `reescribir` no añade `motor/` en `relativas_al_motor`.
 - Reescritura mecánica (excepción D-293, sin VERSIÓN): rutas `tests/…` → `pruebas/tests/…` en workflows, `legacy/workflows`
-  (solo el prefijo), herramientas, `.claude/`, documentación viva. No se reescriben: fixtures, registro, ficheros de huella,
-  el plan, `documentacion/autorizaciones/`, `visor/v2/` (sitio publicado) y dos herramientas del motor con citas solo en
+  (solo el prefijo), herramientas, `.claude/`, documentación viva y los ficheros vivos de
+  `operacion/infraestructura/ordenes-manuales/` (`ENTREGA.json`, `auto-policy.json`, `evidencias/*.json`). No se reescriben: fixtures, registro, ficheros de huella,
+  el plan, `documentacion/autorizaciones/`, las copias archivadas de `operacion/infraestructura/ordenes-manuales/legacy/`, `visor/v2/` (sitio publicado) y dos herramientas del motor con citas solo en
   comentarios (`_resolver_ejecucion_completa_core.py`, `anios_evidencia_generacion.py`): quedan citas viejas en prosa (declarado).
 - No mecánicos (VERSIÓN + legacy): `decidir_auto_merge.py` 1.2.3 (RUTAS_PROTEGIDAS con la ruta nueva y la vieja),
   `repartir_tests.py` 1.2.0, `rutas_logicas.py` 1.2.0 (nombre lógico `tests` → `../pruebas/tests`; no entra en ninguna
@@ -26,8 +27,8 @@
   Sin cabecera de versión: `verificar_descubrimiento_tests.py` (raíz de nombres `pruebas`), `test_ahorro_ci_pruebas.py`
   (módulo → `pruebas/tests/…`), `test_skills_coherencia.py` (tope de `workflows.md` +192 B y `contratos.md` +7 B, solo rutas,
   como hizo T-754). `.github/CODEOWNERS`: `/pruebas/tests/test_controles_obligatorios.py` con el mismo dueño; la vieja se conserva.
-- Tamaño: las rutas crecen; se retiran 5 copias de `legacy/herramientas` y `legacy/tests` que nada cita (ni vivo ni otra copia)
-  y no son la última de su fichero (filas T-762 en `INDICE_RETIRADOS`).
+- Tamaño: las rutas crecen; se retiran 5 copias de `legacy/herramientas` y `legacy/tests` que ningún fichero fuera de `legacy/`
+  cita (solo el ANTERIOR de otra copia archivada, como en T-754; `test_t545` salta `legacy/`) y no son la última de su fichero (filas T-762 en `INDICE_RETIRADOS`).
 
 **Comprobado (local, Python 3.13 con `operacion/requirements.lock`).** `mudanza.py verificar` = 0, `huellas` = 0, `blobs` = 0;
 suite por módulos frente a un worktree de `origin/main`: sin rojos nuevos.

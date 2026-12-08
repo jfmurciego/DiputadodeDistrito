@@ -6,8 +6,8 @@ VERSIÓN: 1.0.3
 NOMBRE DE VERSIÓN: Prueba de la mudanza
 FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 fija las huellas con su ruta en motor/ (se
-  acepta el nombre con o sin `motor/`); pruebas de `ajuste_raiz` (solo lo que llega a la raíz desde el propio fichero, nunca
+CAMBIOS: 1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 fija las huellas con su ruta en motor/ (con
+  su ruta `motor/…`); pruebas de `ajuste_raiz` (solo lo que llega a la raíz desde el propio fichero, nunca
   dentro de una cadena ni `x.__file__`) y de los sha256 refijados de las copias de workflows como reescritura mecánica.
   1.0.2 (T-750b): test ligero de huellas contra la rama destino (solo con `.git`, `origin/main` y un diff que toque el mapa o la base) y texto de la excepción sin prometer una
   guarda de máquina que no existe.
@@ -186,7 +186,7 @@ class Mudanza(unittest.TestCase):
         base = json.loads((RAIZ / "motor/herramientas/mudanza_base.json").read_text(encoding="utf-8"))
         for esperado in ("modulos/05_optimizar_distritos.py", "ddd_core/config.py", "paquetes/deslinde/src/deslinde/formacion.py",
                          "configuracion/m04_engine.json", "herramientas/huella_checkpoint_motor.py"):
-            self.assertTrue(esperado in base["huellas"] or "motor/" + esperado in base["huellas"], esperado)  # T-762: base tras T-754
+            self.assertIn("motor/" + esperado, base["huellas"])  # T-762: la base posterior a T-754 fija las huellas en motor/
         # El sha fijo NO se exige sobre el árbol vivo (bloquearía todo cambio legítimo posterior del motor, T-754/fase 2): la PR de mudanza ejecuta
         # `python herramientas/mudanza.py huellas --ref origin/main`, que compara el árbol con la rama destino.
 
