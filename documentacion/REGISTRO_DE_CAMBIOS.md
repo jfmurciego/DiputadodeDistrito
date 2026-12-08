@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1006
+Versión: 1.0.1007
 Fecha: 2026-12-08
-Alcance: T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS
+Alcance: T-766 — El job de documentación no carga el test del árbol plano
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t762-pr5-espejo-tabla.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:073bc3d9de8b3a5ee048d26f5229e34be8f90f3a
+Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t766-doc-excluidos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:6198fcdf2b536c31d4e4d3b072bad63af61f492f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:073bc3d9de8b3a5ee048d26f5229e34be8f90f3a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1007 · [2026-12-08 — T-766 — El job de documentación no carga el test del árbol plano](registro/2026-12-08_claude-t766-doc-excluidos.md)
 - 1.0.1006 · [2026-12-08 — T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS](registro/2026-12-08_claude-t762-pr5-espejo-tabla.md)
 - 1.0.1005 · [2026-12-08 — T-765 — Guía de carpetas en lenguaje claro](registro/2026-12-08_claude-t765-guia-carpetas.md)
 - 1.0.1004 · [2026-12-08 — T-762 — Fase 3 de D-293 (4/4): `legacy/` → `archivo/legacy/`](registro/2026-12-08_t762-archivo-legacy.md)
