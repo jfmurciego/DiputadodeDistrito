@@ -7,7 +7,7 @@ NOMBRE DE VERSIÓN: Fusión solo con `pruebas` en success sobre el HEAD exacto y
 FECHA: 2026-12-08
 ESTADO: candidato
 CAMBIOS: 1.2.3 (T-762, D-293 fase 3): los tests protegidos pasan a `pruebas/tests/`; RUTAS_PROTEGIDAS lleva la ruta nueva y
-  conserva la vieja (`tests/…`), mismo criterio.
+  conserva la vieja (sin `pruebas/`), mismo criterio.
 CAMBIOS 1.2.2 (T-550, revisor de #1392): `pruebas/tests/test_t550_enganche_revisor.py` (el test del enganche del revisor en P90) pasa a RUTAS_PROTEGIDAS.
 CAMBIOS 1.2.1 (T-550): `motor/herramientas/exigir_revision.py` y su test pasan a RUTAS_PROTEGIDAS (aprobado por el propietario el 05-12).
 CAMBIOS 1.2.0 (T-677, T-550): con --ficheros (GET pulls/<n>/files), NO si la PR toca una ruta protegida (RUTAS_PROTEGIDAS:

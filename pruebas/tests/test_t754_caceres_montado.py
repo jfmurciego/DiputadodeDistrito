@@ -8,7 +8,7 @@ VERSIÓN: 1.0.1
 FECHA: 2026-12-08
 ANTERIOR: legacy/tests/test_t754_caceres_montado_v1.0.0_20261208.py
 CAMBIOS: 1.0.1 (T-762, D-293 fase 3): los tests viven en pruebas/tests; el árbol plano une además pruebas/, de modo que el
-  test envuelto vuelve a quedar en `tests/` (su ROOT = parents[1] = la raíz del árbol plano), sin cambiar un byte.
+  test envuelto vuelve a quedar en `tests/` (mudanza:vieja) (su ROOT = parents[1] = la raíz del árbol plano), sin cambiar un byte.
   1.0.0: fichero nuevo.
 """
 from __future__ import annotations
@@ -44,17 +44,17 @@ def _unir(fuentes: list[Path], destino: Path) -> None:
 
 
 def montar(destino: Path) -> Path:
-    """Árbol plano: raíz del repositorio + motor/ + pruebas/; tests/ es una carpeta real con el test copiado (su ROOT es `destino`)."""
+    """(mudanza:vieja) Árbol plano: raíz del repositorio + motor/ + pruebas/; tests/ es una carpeta real con el test copiado (su ROOT es `destino`)."""
     if not (ROOT / "motor" / "herramientas").is_dir():
         raise AssertionError("T754_CACERES_SIN_MOTOR: no hay motor/herramientas que montar")
     _unir([ROOT, ROOT / "motor", ROOT / "pruebas"], destino)
-    (destino / "tests").unlink()
-    (destino / "tests").mkdir()
+    (destino / "tests").unlink()  # mudanza:vieja
+    (destino / "tests").mkdir()  # mudanza:vieja
     for e in (ROOT / "pruebas" / "tests").iterdir():
         if e.name in (ENVUELTO, "__init__.py"):
-            shutil.copy2(e, destino / "tests" / e.name)
+            shutil.copy2(e, destino / "tests" / e.name)  # mudanza:vieja
         elif e.name != "__pycache__":
-            (destino / "tests" / e.name).symlink_to(e, target_is_directory=e.is_dir())
+            (destino / "tests" / e.name).symlink_to(e, target_is_directory=e.is_dir())  # mudanza:vieja
     return destino
 
 
@@ -66,7 +66,7 @@ class CaceresMontado(unittest.TestCase):
     def test_preflight_caceres_n08_en_arbol_plano(self):
         with tempfile.TemporaryDirectory(prefix="ddd-t754-caceres-") as td:
             d = montar(Path(td) / "raiz")
-            self.assertEqual(_sha(d / "tests" / ENVUELTO), _sha(ROOT / "pruebas/tests" / ENVUELTO))
+            self.assertEqual(_sha(d / "tests" / ENVUELTO), _sha(ROOT / "pruebas/tests" / ENVUELTO))  # mudanza:vieja
             self.assertTrue((d / "herramientas" / "preflight_caceres_n08.py").is_file())
             self.assertTrue((d / "docs" / "ESTUDIOS" / "N08_CACERES_20261012").is_dir())
             env = {k: v for k, v in os.environ.items() if k != "PYTHONPATH"}

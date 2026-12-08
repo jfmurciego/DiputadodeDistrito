@@ -294,7 +294,7 @@ def _pythonpath_motor(res: str, rel: str, cuenta: Counter) -> str:
     Idempotente."""
     if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/")) and rel.endswith((".yml", ".yaml")) \
             and re.search(r"(?m)^jobs:", res):
-        if not re.search(r"(?m)^  PYTHONPATH: \$\{\{ github\.workspace \}\}/motor$", res):
+        if not re.search(r"(?m)^  PYTHONPATH: \$\{\{ github\.workspace \}\}/motor(?::\S+)?$", res):
             if re.search(r"(?m)^env:\n", res):
                 res = re.sub(r"(?m)^env:\n", "env:\n  " + _PP_WS + "/motor\n", res, count=1)
             else:
