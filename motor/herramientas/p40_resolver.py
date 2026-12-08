@@ -3,7 +3,8 @@
 """Resolutor de P40 Publicación (T-372, D-134): de los códigos de territorio a los runs de la 00 que se publican.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1
+VERSIÓN: 1.3.0
+CAMBIOS: 1.3.0 (T-758, D-292): un territorio aut solo se resuelve si sus votos reagregados (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json) son del run que se publica: misma regla que `p75_doble_vuelta_r2.votos_aut` (run_m08 y sha256 de la composición del run). Sin votos: `P40_VOTOS_SIN_RUN`; de otro run o sha: `P40_VOTOS_OTRO_RUN`; un MANIFEST ilegible también falla cerrado. Corre en este resolutor, el primer paso de P40, antes de tocar R2 o el visor; lo ya publicado no se toca.
 CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolutor de P40 Publicación
 FECHA: 2026-12-07
@@ -16,6 +17,7 @@ CAMBIOS 1.2.0 (T-708): si un run MÁS NUEVO que el elegido es una 00 con mapa (M
   `P40_PUERTA_04_PENDIENTE` y nombra el run, en vez de caer en uno más viejo y publicar mapas antiguos en silencio (simulación 47072121129).
   Los runs más nuevos sin M06 validado siguen saltándose como descartadas.
 MOTIVO 1.2.0: T-708, aprobado por el propietario.
+ANTERIOR (1.2.1): legacy/herramientas/p40_resolver_v1.2.1_20261207.py
 ANTERIOR (1.1.0): legacy/herramientas/p40_resolver_v1.1.0_20261203.py
 ANTERIOR (1.0.0): legacy/herramientas/p40_resolver_v1.0.0_20261121.py
 CAMBIOS 1.0.0: fichero nuevo (T-372).
@@ -88,7 +90,27 @@ def ultima_valida(root: Path, territorio: str) -> dict:
                      + (f" (vistas: {', '.join(vistos[:3])})" if vistos else ""))
 
 
-def territorios(root: Path, texto: str) -> dict:
+def comprobar_votos_aut(root: Path, t: str, run: str, politica: str = "error") -> str:
+    """T-758 (D-292): '' si los votos del aut son del run `run` (o el territorio no es aut / no tiene autonómica vigente / no aplica); si no, el código del problema.
+    Con `politica` «error» lanza ValueError (fallo cerrado); con «aviso» solo devuelve el código (la P40 lo publicaría sin doble vuelta, como en T-682)."""
+    from ddd_core import territorio_ids as ids
+    if ids.ambito(t) != "AUT":
+        return ""
+    import p75_doble_vuelta_r2 as p75
+    if t in p75.NO_APLICA:
+        return ""
+    try:
+        ele = p75.eleccion_vigente_aut(root, t)
+        estado = p75.votos_aut(root, t, run, ele)[2] if ele else ""
+    except (ValueError, KeyError, OSError, TypeError) as exc:  # MANIFEST, calendario o MANIFEST_RUNS ilegibles: fallo cerrado, nunca un valor por defecto
+        estado = f"ILEGIBLE ({type(exc).__name__})"
+    codigo = {"": "", "CUADRE_NO_OK": "", "SIN_VOTOS_AUTONOMICOS": "P40_VOTOS_SIN_RUN", "VOTOS_DE_OTRO_MAPA": "P40_VOTOS_OTRO_RUN"}.get(estado, "P40_VOTOS_ILEGIBLES")
+    if codigo and politica == "error":
+        raise ValueError(f"{codigo}: {t}: los votos reagregados no son del run {run} ({estado}); relanza P77 con ese run antes de publicar")
+    return codigo
+
+
+def territorios(root: Path, texto: str, politica_votos: str = "error") -> dict:
     from ddd_core import territorio_ids as ids
     pedido = [x for x in re.split(r"[,\s]+", (texto or "").strip().lower()) if x]
     if not pedido:
@@ -104,6 +126,7 @@ def territorios(root: Path, texto: str) -> dict:
         if ids.es_variante_350(t):
             raise ValueError(f"P40_VARIANTE_350_NO_SE_PUBLICA: {t}")
         sel[t] = ultima_valida(root, t)
+        comprobar_votos_aut(root, t, str(sel[t]["publish_run_id"]), politica_votos)
     runs: list[str] = []
     for t, r in sel.items():
         e = elemento_lote(r, t)
