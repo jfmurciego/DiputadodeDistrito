@@ -1857,3 +1857,5 @@ a4b2fbe3df8e603bb8e7d196ae41f000a206ce5c94042a76773e20a3cf23ae3a	87329	legacy/vi
 51583e4dd6e703f116f7349aa02bfb33d2b7bb41cede740395ab501a786a4b15	238869	legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.797_registro_20261202.md
 # T-756: copia de legacy/workflows/ sin ninguna cita (workflow ya retirado: no existe vivo), retirada para dejar sitio a la copia de p90-automatico 1.10.0. Recuperar: git show 9a8c8fb98b0534df1ab710b87fc1086e5414025e:<ruta>.
 ab1036ae17ce11cc8d38b27b67f76f7bc5ca400e61ae6479c3732849e3ead8aa	1715	legacy/workflows/validar-documentacion-publica_v1.0.1_20261110.yml
+# T-764: copia de legacy/workflows/ citada solo en cabeceras de otras copias de legacy (no es la última de su workflow), retirada para dejar sitio a la copia de p00-campana 1.5.3. Recuperar: git show 51a370d4aaf96c55a5bd1abff0a45e9aa91749be:<ruta>.
+6a166e91218cb2598fcb03ca0f59cabab2661383261d8667d0b0f6b0bf5066ea	24707	legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.1_20261107.yml
