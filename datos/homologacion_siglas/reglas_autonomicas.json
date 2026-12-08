@@ -1,6 +1,6 @@
 {
  "schema": "ddd.homologacion-siglas-reglas-autonomicas/1.0",
- "version": "1.1.0",
+ "version": "1.2.0",
  "estado": "CANDIDATA",
  "nota": "Se suman a datos/homologacion_siglas/reglas_generales.json (D-20): las familias del Observatorio son las mismas en generales y autonómicas. Aquí solo las reglas propias de autonómicas; lo que no tenga regla queda con su sigla y nivel BAJA para decisión del propietario.",
  "familias": {},
@@ -42,6 +42,42 @@
    "homologado": "SALF",
    "certeza": "DECIDIDA",
    "nota": "Decisión del propietario (19-11): SALF → bloque Patriotas (configuracion/bloques_partidos_autonomicas_2026-11-19.csv: aut01 2026-05, aut02 2026-02 y aut07 2026-03). Identidad de partido: SALF no se funde con ningún otro; la decisión de bloque no cambia la sigla."
+  },
+  {
+   "id": "VARIANTE-CS-SIN-FAMILIA",
+   "siglas": [
+    "C's",
+    "CS"
+   ],
+   "elecciones": "*",
+   "provincias": "*",
+   "homologado": "Cs",
+   "certeza": "ALTA",
+   "nota": "Misma sigla con distinta escritura (Cs, C's, CS). T-747g: marca de una fuente oficial sin familia del Observatorio (aut03, aut08, aut14), con el mismo criterio que las del Observatorio de la misma marca."
+  },
+  {
+   "id": "PODEMOS-MARCAS-SIN-FAMILIA",
+   "siglas": [
+    "PODEMOS ASTURIES",
+    "UNIDAS PODEMOS CLM",
+    "PODEMOS-IU-VERDES-AV"
+   ],
+   "elecciones": "*",
+   "provincias": "*",
+   "homologado": "Podemos–Sumar",
+   "certeza": "MEDIA",
+   "nota": "Podemos y confluencias → «Podemos–Sumar» (D-20 A), como PODEMOS-AV en Aragón 2026. T-747g: marca de una fuente oficial sin familia del Observatorio (aut03, aut08, aut14), con el mismo criterio que las del Observatorio de la misma marca."
+  },
+  {
+   "id": "IU-MARCA-SIN-FAMILIA",
+   "siglas": [
+    "IU-MÁS PAÍS-IAS"
+   ],
+   "elecciones": "*",
+   "provincias": "*",
+   "homologado": "IU",
+   "certeza": "MEDIA",
+   "nota": "Marca asturiana de IU, como IU-SUMAR en Aragón 2026. T-747g: marca de una fuente oficial sin familia del Observatorio (aut03, aut08, aut14), con el mismo criterio que las del Observatorio de la misma marca."
   }
  ]
 }
