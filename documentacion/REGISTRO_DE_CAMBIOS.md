@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.991
+Versión: 1.0.995
 Fecha: 2026-12-08
-Alcance: T-754 — Paso 2: el motor a motor/ sin cambiar ninguna huella (D-295)
+Alcance: T-758 — P40 no publica un territorio aut sin los votos reagregados de su run (D-292)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-07_t754b-motor-paso2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9a8c8fb98b0534df1ab710b87fc1086e5414025e
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t758-p40-votos-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5075528c5554bd9a98d28c7a8b87f26b82e1ff33
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: git:9a8c8fb98b0534df1ab710b87fc1086e5414025e
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.995 · [2026-12-08 — T-758 — P40 no publica un territorio aut sin los votos reagregados de su run (D-292)](registro/2026-12-08_t758-p40-votos-aut.md)
+- 1.0.994 · [2026-12-08 — T-747g — Homologación de siglas autonómicas: 11 comunidades (143 + 37 filas) y estado de las fuentes oficiales](registro/2026-12-08_t747g-homologacion-autonomicas.md)
+- 1.0.993 · [2026-12-08 — T-757 — Congelar por contenido la base de los contratos de época](registro/2026-12-08_t757-congelar-base-epoca.md)
+- 1.0.992 · [2026-12-08 — T-744 — «Regenerar desde la fuente acreditada» planifica la acreditación pre-M04](registro/2026-12-08_t744-regenerar-acredita.md)
 - 1.0.991 · [2026-12-07 — T-754 — Paso 2: el motor a motor/ sin cambiar ninguna huella (D-295)](registro/2026-12-07_t754b-motor-paso2.md)
 - 1.0.990 · [2026-12-07 — T-761 — Plan 1.0.115: decisiones D-287 a D-296 y tareas T-744 a T-761](registro/2026-12-07_plan-d288-d295.md)
 - 1.0.989 · [2026-12-07 — T-599 — bajar_fuentes.sh 1.3.6: faltaban los seccionados donantes de geometría (2012, 2021, 2022)](registro/2026-12-07_t599-donantes-seccionado.md)

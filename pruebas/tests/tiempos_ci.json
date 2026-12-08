@@ -1,5 +1,5 @@
 {
- "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (motor/herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 (~55 s, con los pasos reales de P70) y test_t598b_ensayo_campana (~25 s) medidos en local · T-737: test_t737_snapshot_eleccionesdb (~7 s) medido en local · T-741: test_t741_asambleas_p12 (~3 s) medido en local · T-748: test_t748_comparar_particion_p30 (~1 s) medido en local · T-554: test_t554_irreversibles (~1,3 s) medido en local · T-745: test_t745_larioja_p12 (~6 s) medido en local · T-550: test_t550_enganche_revisor (~2,5 s) medido en local · T-754: test_t754_huellas_nombre_logico (~62 s, 71 territorios) medido en local · test_t754_caceres_montado (~1 s) y test_t754_guardian_mudanza (~1 s) medidos en local",
+ "_fuente": "run 47098294643 (CI de #1306, 6 grupos, P90 Automático): segundos por módulo de la suite unittest, medidos con las marcas de tiempo del log (motor/herramientas/tiempos_ci.py); las claves posteriores de main (T-706b) conservan su peso previo · T-598b: test_t598b_producto_r2 (~55 s, con los pasos reales de P70) y test_t598b_ensayo_campana (~25 s) medidos en local · T-737: test_t737_snapshot_eleccionesdb (~7 s) medido en local · T-741: test_t741_asambleas_p12 (~3 s) medido en local · T-748: test_t748_comparar_particion_p30 (~1 s) medido en local · T-554: test_t554_irreversibles (~1,3 s) medido en local · T-745: test_t745_larioja_p12 (~6 s) medido en local · T-550: test_t550_enganche_revisor (~2,5 s) medido en local · T-754: test_t754_huellas_nombre_logico (~62 s, 71 territorios) medido en local · test_t754_caceres_montado (~1 s) y test_t754_guardian_mudanza (~1 s) medidos en local · T-757: test_t757_bases_congeladas (~1 s) medido en local",
  "modulos": {
   "test_0000_integration_loader": 0.0,
   "test_000_integration_138_140": 0.0,
@@ -683,11 +683,14 @@
   "test_t747c_fuentes_del_repo": 0.3,
   "test_t747d_homologacion_ids": 0.1,
   "test_t747f_homologacion_aut17": 0.1,
+  "test_t747g_homologacion_autonomicas": 1.0,
   "test_t746b_p00_resultado": 0.1,
   "test_t745_larioja_p12": 6.0,
   "test_t754_caceres_montado": 1.0,
   "test_t754_guardian_mudanza": 1.2,
   "test_t754_huellas_nombre_logico": 62.0,
-  "test_t754_revisor_main_anterior": 1.0
+  "test_t754_revisor_main_anterior": 1.0,
+  "test_t757_bases_congeladas": 1.0,
+  "test_t758_p40_votos_aut": 1.0
  }
 }

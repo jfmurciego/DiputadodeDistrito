@@ -1,10 +1,15 @@
 """Funciones de la 00 antigua que pasan a la cadena de P00 Campaña (p00-cadena.yml).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-FECHA: 2026-12-01
+VERSIÓN: 1.1.0
+FECHA: 2026-12-08
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: legacy/herramientas/p00_funciones_v1.0.0_20261201.py
+CAMBIOS 1.1.0: T-744: con «Regenerar desde la fuente acreditada» (`catalog_source`) el plan marca `acreditar` y
+  `pre_m04_accreditation_planned` en true. Solo cambia CUÁNDO se planifica la acreditación existente; no toca la
+  acreditación, el motor ni las huellas. «Desde el principio» y «Reutilizar» planifican igual que en la 1.0.0.
+MOTIVO 1.1.0: el plan se hace antes de P11 y lee main, donde la evidencia M03U seguía válida → `acreditar=false`; P11
+  registra después una evaluación PENDING en la campaña y P20 caía siempre en CAP_PRE_M04_EVIDENCE (aut02, aut07, aut12).
 MOTIVO: T-613 (D-245): antes de retirar la 00 (`ejecucion-completa-proyecto.yml`), lo que su job «Planificar» decidía
   y la cadena no hace pasa aquí, sin cambiar el «Plan del territorio» de la cadena:
   - alcance (`territorial_only` de la 00): «territorial» = solo P11 → P20; «completo» = P11 → P12 → P20 → P30, que es
@@ -110,6 +115,9 @@ def plan_funciones(plan: dict, *, alcance: str, reutilizar: bool, modo_p20: str,
     if replan:
         modo_p20 = MODO_P20["catalog_source"]
         acreditar = plan.get("pre_m04_accreditation_planned") is True
+    if plan.get("execution_mode") == "catalog_source":  # T-744: Regenerar acredita siempre dentro de la campaña
+        plan["pre_m04_accreditation_planned"] = True
+        acreditar = True
     return {"alcance": alcance, "electoral": electoral, "replan": replan, "modo_p20": modo_p20, "acreditar": acreditar}
 
 

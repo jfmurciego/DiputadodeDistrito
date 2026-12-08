@@ -248,6 +248,30 @@ def registro_00(root, terr, run, ok04=True, ok=True, repo=None):
     f04 = fase("04 · I", repo or run) if ok04 else {"name": "04 · I", "validation_decision": "BLOQUEADO", "phase_decision": None, "run_id": run, "artifact": None}
     (d / f"{run}.json").write_text(json.dumps({"territory_id": terr, "status": "SUCCESS" if ok else "FAILED",
                                                "phases": [fase("02 · G", run), f04]}), encoding="utf-8")
+    if ok and ok04 and terr.startswith("aut"):
+        votos_aut_del_run(root, terr, repo or run)  # el último registro válido es el que se publica
+
+
+def votos_aut_del_run(root, terr, run):
+    """T-758 (D-292): P40 exige los votos reagregados del run que publica; deja los de `run` (MANIFEST, composición, calendario) para los aut de estas pruebas."""
+    import hashlib
+    comp = b"seccion,distrito,poblacion\n0100101001,0,10\n"
+    sha = hashlib.sha256(comp).hexdigest()
+    m = root / "motor"
+    (m / "configuracion").mkdir(parents=True, exist_ok=True)
+    (m / "datos/composicion/runs").mkdir(parents=True, exist_ok=True)
+    (m / "configuracion/calendario_autonomicas.csv").write_text("comunidad,cod_ine,mes,en_alcance,vigente\n" + "".join(
+        f"aut0{i},0{i},2026-05,si,si\n" for i in range(1, 10)), encoding="utf-8")
+    (m / f"datos/composicion/runs/{terr}_{run}.csv").write_bytes(comp)
+    mr = m / "datos/composicion/MANIFEST_RUNS.json"
+    d = json.loads(mr.read_text(encoding="utf-8")) if mr.exists() else {"ficheros": {}}
+    d["ficheros"][f"runs/{terr}_{run}.csv"] = {"territorio": terr, "run_id": run, "sha256_csv": sha}
+    mr.write_text(json.dumps(d), encoding="utf-8")
+    c = root / "datos/resultados/doble_vuelta_autonomicas" / terr / "202605"
+    c.mkdir(parents=True, exist_ok=True)
+    (c / f"{terr}_partidos.csv").write_text("distrito,partido,votos,porcentaje\n0,PP,1,0\n", encoding="utf-8")
+    (c / "MANIFEST.json").write_text(json.dumps({"territorio": terr, "run_m08": run, "composicion_ruta": f"datos/composicion/runs/{terr}_{run}.csv",
+                                                 "fuentes": {"composicion": sha}, "cuadre": {"ok": True}}), encoding="utf-8")
 
 
 class PasoResolver(Congelado):
