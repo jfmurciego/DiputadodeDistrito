@@ -1,5 +1,5 @@
 {
- "commit_base": "be1de109f62e60defdcec4101c658d4019411bfe",
+ "commit_base": "70a1e00362f063ddf2bdfdf2415adf0c0eea3a77",
  "huellas": {
   "docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013/INFORME.md": "f4c0d7f5d60e9766bb52dff35af8b498b69e28967e18824957d903917d3a2058",
   "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/AUDITORIA_GEOMETRICA_20261026.md": "267ffdcce09fb6029405dbd0d7bb95a188a1ae2d6698740087987d3122d3f7c4",
@@ -2781,7 +2781,7 @@
   },
   "pruebas/tests/test_t530_catalogo_licencias.py": {
    "origen": "tests/test_t530_catalogo_licencias.py",
-   "sha256": "436e33d4a72bc216720fc61a24bee5042d15f65a0df694e9601e4d28150dde68"
+   "sha256": "ff42d34407d5662a93989ec28d7487a3fbe50a2fbd74addb65132de39216c0d9"
   },
   "pruebas/tests/test_t531_paquete_datos_abiertos.py": {
    "origen": "tests/test_t531_paquete_datos_abiertos.py",
@@ -3314,6 +3314,10 @@
   "pruebas/tests/test_t747g_homologacion_autonomicas.py": {
    "origen": "tests/test_t747g_homologacion_autonomicas.py",
    "sha256": "556c49f9ca05f1bbcbf288702e09f782fafa3ccfcf059785fa0ec46ed1f1852e"
+  },
+  "pruebas/tests/test_t747h_fuentes_oficiales_autonomicas.py": {
+   "origen": "tests/test_t747h_fuentes_oficiales_autonomicas.py",
+   "sha256": "6f48f2d209ba0c99fa9d9dee80eef6ecea398df7369105f2b0a74de1acbf4846"
   },
   "pruebas/tests/test_t748_comparar_particion_p30.py": {
    "origen": "tests/test_t748_comparar_particion_p30.py",
