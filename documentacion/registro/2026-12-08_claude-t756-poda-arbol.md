@@ -5,3 +5,4 @@
 - **Pruebas.** t546, t544, t545, `GovernanceHeaders`, `test_f10_receipt_contract`, `test_f10_preparacion_aislada` en verde; `test_ddd_auto` falla un caso por falta de `geopandas` en local, igual en `origin/main`. Árbol 821,7 → 702 MiB.
 - **Riesgos.** Toca un workflow compartido (turno exclusivo). No toca motor, huellas, `inputs/` ni `territorios/`. `no-automerge`.
 - **Equivalencia de workflows.** `tests/_t754._sin_condiciones_c_d` (capa «deshacer») quita también el paso nuevo del guardián, para que los tests de equivalencia reconstruyan la 1.10.0 y casen con su copia legacy; sin debilitar aserciones.
+- **Catálogo vivo.** Regenerado con `modulos_catalogo_vivo.py --nuevos` tras la última edición de `test_t546`.
