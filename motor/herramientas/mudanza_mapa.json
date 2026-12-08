@@ -1610,7 +1610,7 @@
     "modulos": "huella M05/M04 y evidencias N08 (no renombrar modulos/0X_*)",
     "ddd_core": "cierre de imports de la huella M05; tocarlo invalida M05/M06",
     "ddd_motor2": "huella motor2",
-    "ddd_ensemble": "motor (fase 2); gallery._VENDOR apunta a visor/v2/vendor, que por eso se queda",
+    "ddd_ensemble": "motor (fase 2); gallery._VENDOR (huella, ensembles retirados D-138) apunta a motor/visor/v2/vendor desde T-754: no se toca",
     "paquetes": "paquetes/deslinde/src/deslinde entra en la huella motor2 (ddd_motor2/produccion.py: DESLINDE)",
     "configuracion": "ddd_motor2/produccion.py (huella motor2) y modulos/07 la leen por ruta literal",
     "datos": "datos/composicion y datos/movilidad entran en la huella motor2 (DATOS_NATURALIDAD); es ya el destino de datos_abiertos y resultados",
@@ -1619,8 +1619,7 @@
     "herramientas": "modulos/05 invoca herramientas/validar_ejecucion.py; el verificador N08 vive aqui",
     "legacy": "copias archivadas que las evidencias N08 y ddd_core citan por ruta; Dockerfile/.dockerignore las declaran",
     "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2); docs/ESTUDIOS/T599_ESPEJO_PADRON_29005, T683_ESPEJO_INE, T691_ESPEJO_CENSO2011 y T711_ESPEJO_UNICO (guiones del propietario: su sha256 está fijado en espejo_unico.py/espejo_ine_ogc.py y en los guiones; moverlos obligaría a reemplazarlos en el Mac/Windows); docs/ESTUDIOS/T399_2011_SIN_POBLACION (el contrato 2011-11 de configuracion/historico_epoca, con sha256 fijado, cita su CSV)",
-    "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)",
-    "visor/v2": "visor/v2 (vendor, galeria, datos) lo usan ddd_ensemble/gallery.py (_VENDOR) y p40; se agrupa en web/ en la fase 2 (decisión del Planificador)"
+    "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)"
   },
   "modulos_python": {
     "g10": "archivo.g10"
@@ -1767,12 +1766,8 @@
     ".",
     "RAIZ"
   ],
-  "no_mover": [
-    "visor/v2/**"
-  ],
-  "no_mover_prefijos": [
-    "visor/v2"
-  ],
+  "no_mover": [],
+  "no_mover_prefijos": [],
   "no_mecanicos": [
     ".github/CODEOWNERS",
     "legacy/INDICE_RETIRADOS.tsv",
@@ -1853,8 +1848,7 @@
   },
   "lineas_sin_tocar": [
     "prefijos_r2",
-    "s3://",
-    "_galeria_t754._VENDOR"
+    "s3://"
   ],
   "relativas_al_motor": [
     "motor/**",
@@ -1917,9 +1911,10 @@
   ],
   "sin_profundidad": [
     "tests/fixtures/**",
-    "tests/test_preflight_caceres_n08.py"
+    "tests/test_preflight_caceres_n08.py",
+    "visor/v2/**"
   ],
   "refijar_origenes": [
-    "tests"
+    "visor"
   ]
 }
