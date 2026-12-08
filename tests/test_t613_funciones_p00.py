@@ -141,7 +141,8 @@ class FromStartContractBlock(Base):
                     plan = {**self.PLAN}
                 r = pf.plan_funciones(plan, alcance="completo", reutilizar=modo == "reuse",
                                       modo_p20="Ejecutar desde el principio", acreditar=modo == "from_start", root_dir=ROOT)
-                self.assertEqual(r["acreditar"], modo == "from_start")
+                self.assertEqual((r["modo_p20"], r["acreditar"], r["replan"]),
+                                 ("Ejecutar desde el principio", modo == "from_start", False))
                 self.assertIs(plan["pre_m04_accreditation_planned"], modo == "from_start")
 
     def test_cli_sale_con_2_y_el_codigo_impreso(self):
