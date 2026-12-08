@@ -14,7 +14,7 @@ from ddd_core.congreso_readiness import national_readiness, execution_authorizat
 
 ROOT = Path(__file__).resolve().parents[2]
 CONTRACT = ROOT / "motor/territorios/congreso/contrato_congreso_2026.json"
-DOSSIER = ROOT / "docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013"
+DOSSIER = ROOT / "archivo/docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013"
 SOURCE_MANIFEST = ROOT / "motor/docs/ESTUDIOS/N08_TOPOLOGIA_NACIONAL_20251012/producto/manifest.json"
 POLICIES = (
     "minimum_unit", "contiguity", "population_limits",

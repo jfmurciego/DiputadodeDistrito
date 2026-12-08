@@ -1604,6 +1604,46 @@
     {
       "origen": "tests",
       "destino": "pruebas/tests"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013",
+      "destino": "archivo/docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026",
+      "destino": "archivo/docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013",
+      "destino": "archivo/docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_PREFLIGHT_CAMPANA",
+      "destino": "archivo/docs/ESTUDIOS/N08_PREFLIGHT_CAMPANA"
+    },
+    {
+      "origen": "docs/ESTUDIOS/N08_PUERTAS_INDEPENDIENTES_20261013.md",
+      "destino": "archivo/docs/ESTUDIOS/N08_PUERTAS_INDEPENDIENTES_20261013.md"
+    },
+    {
+      "origen": "docs/ESTUDIOS/T399_2011_SIN_POBLACION",
+      "destino": "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION"
+    },
+    {
+      "origen": "docs/ESTUDIOS/T599_ESPEJO_PADRON_29005",
+      "destino": "archivo/docs/ESTUDIOS/T599_ESPEJO_PADRON_29005"
+    },
+    {
+      "origen": "docs/ESTUDIOS/T683_ESPEJO_INE",
+      "destino": "archivo/docs/ESTUDIOS/T683_ESPEJO_INE"
+    },
+    {
+      "origen": "docs/ESTUDIOS/T691_ESPEJO_CENSO2011",
+      "destino": "archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011"
+    },
+    {
+      "origen": "docs/ESTUDIOS/T711_ESPEJO_UNICO",
+      "destino": "archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO"
     }
   ],
   "se_quedan": {
@@ -1618,7 +1658,6 @@
     "inputs": "citado por ddd_core, ddd_motor2 y las evidencias N08",
     "herramientas": "modulos/05 invoca herramientas/validar_ejecucion.py; el verificador N08 vive aqui",
     "legacy": "copias archivadas que las evidencias N08 y ddd_core citan por ruta; Dockerfile/.dockerignore las declaran",
-    "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2); docs/ESTUDIOS/T599_ESPEJO_PADRON_29005, T683_ESPEJO_INE, T691_ESPEJO_CENSO2011 y T711_ESPEJO_UNICO (guiones del propietario: su sha256 está fijado en espejo_unico.py/espejo_ine_ogc.py y en los guiones; moverlos obligaría a reemplazarlos en el Mac/Windows); docs/ESTUDIOS/T399_2011_SIN_POBLACION (el contrato 2011-11 de configuracion/historico_epoca, con sha256 fijado, cita su CSV)",
     "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)"
   },
   "modulos_python": {
@@ -1727,7 +1766,14 @@
     "motor/herramientas/_resolver_ejecucion_completa_core.py",
     "motor/herramientas/anios_evidencia_generacion.py",
     "operacion/infraestructura/ordenes-manuales/legacy/**",
-    "pruebas/tests/test_t430_pruebas_web.py"
+    "pruebas/tests/test_t430_pruebas_web.py",
+    "archivo/docs/ESTUDIOS/T599_ESPEJO_PADRON_29005/**",
+    "archivo/docs/ESTUDIOS/T683_ESPEJO_INE/**",
+    "archivo/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/**",
+    "archivo/docs/ESTUDIOS/T711_ESPEJO_UNICO/**",
+    "motor/herramientas/espejo_unico.py",
+    "motor/herramientas/espejo_ine_ogc.py",
+    "motor/herramientas/subir_fuentes_r2.py"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -1770,9 +1816,10 @@
   "no_mover": [],
   "no_mover_prefijos": [],
   "no_mecanicos": [
-    "motor/herramientas/ver_visor_v2_local.py",
-    "pruebas/tests/test_skills_coherencia.py",
-    "web/visor/v2/construir_vista_previa.py"
+    ".claude/rules/fuentes-oficiales.md",
+    "legacy/INDICE_RETIRADOS.tsv",
+    "motor/herramientas/contrato_historico_epoca.py",
+    "pruebas/tests/test_t399_sin_poblacion.py"
   ],
   "generados": [
     "orchestracion/*.json",
@@ -1912,6 +1959,21 @@
       "buscar": "ROOT / \"visor\" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (visor/v2 se queda en la raíz)",
       "por": "ROOT / \"web/visor\" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (T-762: visor/v2 vive en web/visor/v2)",
       "tambien_legacy": true
+    },
+    {
+      "buscar": "marca espejo_so '^(docs/ESTUDIOS/(.+/)?espejo_mac\\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\\.ps1|",
+      "por": "marca espejo_so '^(archivo/docs/ESTUDIOS/(.+/)?espejo_mac\\.sh|archivo/docs/ESTUDIOS/(.+/)?espejo_windows\\.ps1|",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "marca espejo_so \\'^(docs/ESTUDIOS/(.+/)?espejo_mac\\\\.sh|docs/ESTUDIOS/(.+/)?espejo_windows\\\\.ps1|",
+      "por": "marca espejo_so \\'^(archivo/docs/ESTUDIOS/(.+/)?espejo_mac\\\\.sh|archivo/docs/ESTUDIOS/(.+/)?espejo_windows\\\\.ps1|",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "    \"docs/ESTUDIOS/espejo_mac.sh\",",
+      "por": "    \"archivo/docs/ESTUDIOS/espejo_mac.sh\",",
+      "tambien_legacy": true
     }
   ],
   "profundidad_raiz": [
@@ -1920,9 +1982,19 @@
   "sin_profundidad": [
     "tests/fixtures/**",
     "tests/test_preflight_caceres_n08.py",
-    "visor/v2/**"
+    "visor/v2/**",
+    "docs/ESTUDIOS/**"
   ],
   "refijar_origenes": [
-    "visor"
+    "docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013",
+    "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026",
+    "docs/ESTUDIOS/N08_POLITICA_INSTITUCIONAL_20261013",
+    "docs/ESTUDIOS/N08_PREFLIGHT_CAMPANA",
+    "docs/ESTUDIOS/N08_PUERTAS_INDEPENDIENTES_20261013.md",
+    "docs/ESTUDIOS/T399_2011_SIN_POBLACION",
+    "docs/ESTUDIOS/T599_ESPEJO_PADRON_29005",
+    "docs/ESTUDIOS/T683_ESPEJO_INE",
+    "docs/ESTUDIOS/T691_ESPEJO_CENSO2011",
+    "docs/ESTUDIOS/T711_ESPEJO_UNICO"
   ]
 }
