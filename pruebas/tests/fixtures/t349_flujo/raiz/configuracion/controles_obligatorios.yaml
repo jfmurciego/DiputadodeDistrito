@@ -2,14 +2,14 @@
 #
 # Regla: un control solo sale de esta lista mediante un commit que modifique
 # ESTE fichero y lo justifique en documentacion/REGISTRO_DE_CAMBIOS.md. Retirarlo del
-# motor sin tocar este fichero hace fallar pruebas/tests/test_controles_obligatorios.py.
+# motor sin tocar este fichero hace fallar tests/test_controles_obligatorios.py.
 #
 # CODEOWNERS exige revisión explícita para cualquier cambio aquí.
 # La continuidad geométrica física se conserva como diagnóstico auditable, no
 # como segunda restricción dura capaz de contradecir pasarelas declaradas.
 
 schema: ddd.controles-obligatorios/1.1
-motor: motor/ddd_core/m05_gerrychain_strategy.py
+motor: ddd_core/m05_gerrychain_strategy.py
 
 restricciones_duras:
   # nombre emitido en violations.append(...) o en return [...]

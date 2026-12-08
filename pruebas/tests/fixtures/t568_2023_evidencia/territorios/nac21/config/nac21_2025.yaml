@@ -18,7 +18,7 @@ io:
     path: ../../..
   input:
     seccionado:
-      path: motor/inputs/seccionado_2023.zip
+      path: inputs/seccionado_2023.zip
       layer: ''
       section_key_col: CUSEC
       container: zip
@@ -26,7 +26,7 @@ io:
       archive_member: ''
     population_cip:
       paths:
-      - motor/inputs/65034.csv.zip
+      - inputs/65034.csv.zip
       sep: ;
       section_key_col: Secciones
       pop_col: Total
@@ -44,9 +44,9 @@ io:
       archive_member: 65034.csv
       encoding: utf-8-sig
   cache:
-    dir: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}
+    dir: territorios/nac21/.cache/ddd/preparacion/{run_name}
   runs:
-    dir: motor/territorios/nac21/resultados/ejecuciones/{run_id}
+    dir: territorios/nac21/resultados/ejecuciones/{run_id}
 territory_contract:
   unit_id_role: census_section
   admin_level_1_role: province
@@ -78,18 +78,18 @@ territory_contract:
   limits_exception_rationale: 'Reglas del Congreso del propietario, iguales que el
     piloto Huesca: suelo 85 %, techo 115 % y un municipio que cabe bajo el techo no
     se divide.'
-  limits_exception_evidence: motor/configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits
+  limits_exception_evidence: configuracion/politica_generacion_territorial_2025.yaml#territories.nac22.population_limits
   limits_exception_decided_at: '2026-10-31'
 modulos:
   modulo_01_preparar_base_territorial:
     province_codes: *id001
     drop_missing_population: false
-    out_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
-    out_report: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_informe.json
+    out_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
+    out_report: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_informe.json
   modulo_02_construir_adyacencias:
-    in_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
+    in_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
     id_field: CUSEC_KEY
-    out_edges_jsonl: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m02_adyacencias.jsonl
+    out_edges_jsonl: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m02_adyacencias.jsonl
     predicate: contact
     working_crs: EPSG:25830
     min_shared_border_m: 1.0
@@ -105,17 +105,17 @@ modulos:
       edge_type: administrative_bridge
       reason: Componente censal físicamente separada de Cortegana; enlace al nodo
         del mismo municipio más próximo auditado (~3064 m).
-      source: AND-02 auditoría geométrica reproducible; heredado de motor/territorios/aut01/config/aut01_2025.yaml
+      source: AND-02 auditoría geométrica reproducible; heredado de territorios/aut01/config/aut01_2025.yaml
   modulo_03_construir_grafo:
-    in_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
-    in_edges_jsonl: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m02_adyacencias.jsonl
+    in_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
+    in_edges_jsonl: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m02_adyacencias.jsonl
     id_field: CUSEC_KEY
     pop_field: POP_2023
-    out_graph_json: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_grafo.json
-    out_report: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_informe.json
+    out_graph_json: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_grafo.json
+    out_report: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_informe.json
   modulo_04_generar_semillas:
-    in_graph_json: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_grafo.json
-    in_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
+    in_graph_json: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_grafo.json
+    in_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m01_secciones_poblacion.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2023
     province_field: CPRO
@@ -126,11 +126,11 @@ modulos:
     municipality_atomicity_limit_ratio: 1.15
     preserve_province_residual_feasibility: true
     seed: 12345
-    out_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m04_semillas.geojson.zip
-    out_report: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m04_informe.json
+    out_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m04_semillas.geojson.zip
+    out_report: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m04_informe.json
   modulo_05_optimizar_distritos:
-    in_graph_json: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_grafo.json
-    in_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m04_semillas.geojson.zip
+    in_graph_json: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m03_grafo.json
+    in_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m04_semillas.geojson.zip
     id_field: CUSEC_KEY
     pop_field: POP_2023
     district_field: district_id
@@ -146,10 +146,10 @@ modulos:
     anneal_temp_start: 0.02
     anneal_temp_end: 0.0005
     swap_polish_max: 0
-    out_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m05_distritos_optimizados.geojson.zip
-    out_report: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m05_informe.json
+    out_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m05_distritos_optimizados.geojson.zip
+    out_report: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m05_informe.json
   modulo_06_consolidar_distritos:
-    in_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m05_distritos_optimizados.geojson.zip
+    in_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m05_distritos_optimizados.geojson.zip
     id_field: CUSEC_KEY
     district_field: district_id
     pop_field: POP_2023
@@ -161,11 +161,11 @@ modulos:
     metric_crs: EPSG:3035
     expected_districts: 4
     strict_expected_k: true
-    out_summary_csv: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_resumen_distritos.csv
-    out_catalog_csv: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_catalogo_distritos.csv
-    out_composition_csv: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_composicion_distritos.csv
-    out_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_secciones.geojson.zip
-    out_district_geojson: motor/territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_distritos.geojson.zip
+    out_summary_csv: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_resumen_distritos.csv
+    out_catalog_csv: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_catalogo_distritos.csv
+    out_composition_csv: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_composicion_distritos.csv
+    out_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_secciones.geojson.zip
+    out_district_geojson: territorios/nac21/.cache/ddd/preparacion/{run_name}/nac21_2025_m06_distritos.geojson.zip
 validation:
   expected_province_codes: *id001
   require_unique_section_id: true
@@ -218,7 +218,7 @@ resolved_source_contract:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: motor/inputs/65034.csv.zip
+      path: inputs/65034.csv.zip
       effective_year: 2023
       source_kind: static_csv
       source_format: csv
@@ -240,14 +240,14 @@ resolved_source_contract:
         age_total_values:
         - Todas las edades
       artifact:
-        path: motor/inputs/65034.csv.zip
+        path: inputs/65034.csv.zip
         sha256: 896f8c0969f7efee8370470a696ea40d60bc373b1ef2f63507db1193089ea9fd
         bytes: 4854
     sectioning:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: motor/inputs/seccionado_2023.zip
+      path: inputs/seccionado_2023.zip
       effective_year: 2023
       source_kind: ogc_features
       source_format: geojson
@@ -259,7 +259,7 @@ resolved_source_contract:
         section_id: CUSEC
         territorial_filter: CPRO
       artifact:
-        path: motor/inputs/seccionado_2023.zip
+        path: inputs/seccionado_2023.zip
         sha256: cde5d61bc16f4e465458b38cc2b8d005e8c18519d63990684bdad232b8e1da49
         bytes: 1000010
   runtime:
@@ -281,7 +281,7 @@ generation_state:
   package_sha256: a6ef1344caa231f7dc4a162b97be9dccac80e68e6d9ea73df7dc1e2e9a3545b7
   compatibility_identity_sha256: f144c5ca49c1b5829709428637c62182e4b6d5ce7f6ded572e32bd1aff325e5f
   source_inputs:
-  - path: motor/inputs/65034.csv.zip
+  - path: inputs/65034.csv.zip
     sha256: 896f8c0969f7efee8370470a696ea40d60bc373b1ef2f63507db1193089ea9fd
     role: population
     source_id: poblacion_por_sexo_y_edad
@@ -289,7 +289,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: poblacion_por_sexo_y_edad
       role: population
-      path: motor/inputs/65034.csv.zip
+      path: inputs/65034.csv.zip
       effective_year: 2023
       source_kind: static_csv
       source_format: csv
@@ -310,7 +310,7 @@ generation_state:
         - Total
         age_total_values:
         - Todas las edades
-  - path: motor/inputs/seccionado_2023.zip
+  - path: inputs/seccionado_2023.zip
     sha256: cde5d61bc16f4e465458b38cc2b8d005e8c18519d63990684bdad232b8e1da49
     role: target_sectioning
     source_id: secciones_censales
@@ -318,7 +318,7 @@ generation_state:
       schema: ddd.resolved-source-binding/1.0
       source_id: secciones_censales
       role: target_sectioning
-      path: motor/inputs/seccionado_2023.zip
+      path: inputs/seccionado_2023.zip
       effective_year: 2023
       source_kind: ogc_features
       source_format: geojson

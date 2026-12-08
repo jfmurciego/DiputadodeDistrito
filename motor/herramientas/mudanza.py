@@ -13,7 +13,7 @@ CAMBIOS: 1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_
   cambian un byte: fixtures, la huella N08 de Cáceres); con `pruebas/tests` en el mapa, el PYTHONPATH de workflows, `docker
   run` y Dockerfile lleva también `pruebas/` (el paquete sigue llamándose `tests`); `reescribir --solo GLOB` (acotado: tras
   fusionar, no reescribe todo el árbol); la marca `mudanza:vieja` en una línea conserva una ruta vieja a propósito (p. ej.
-  RUTAS_PROTEGIDAS con la ruta vieja y la nueva). `reescribir` no añade `motor/` en `relativas_al_motor` (como `rutas_viejas`).
+  RUTAS_PROTEGIDAS con la ruta vieja y la nueva). `refijar` solo toca copias de workflows (`jobs:`). `reescribir` no añade `motor/` en `relativas_al_motor` (como `rutas_viejas`).
   1.3.0 (T-754 + T-750b2): une las dos 1.2.0 que salieron de la 1.1.0. De T-750b2 (docs/ → documentacion/ y archivo/docs/):
   `ajuste_profundidad` (scripts que suben a la raíz con `parents[k]`/`dirname`/`..` suben una más al pasar a `archivo/docs/`), cadenas
   `ROOT / "docs" / …` reescritas trozo a trozo, `RAIZ` entre las raíces conocidas, `.py`/`.sh` de docs con rutas reescritas,
@@ -461,8 +461,8 @@ def refijar_fixtures(mapa: dict) -> int:
         if not (f.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and f.endswith((".yml", ".yaml"))) or "/raiz_congelada" in f:
             continue
         t = _leer(RAIZ / f)
-        if t is None:
-            continue
+        if t is None or not re.search(r"(?m)^jobs:", t):
+            continue  # T-762: solo copias de workflows; contratos y catálogos congelados no se tocan (sha256 fijado)
         nt, _ = reescribir(t, ".github/workflows/" + Path(f).name, mapa, orig)
         if nt != t:
             cambios[hashlib.sha256(t.encode("utf-8")).hexdigest()] = hashlib.sha256(nt.encode("utf-8")).hexdigest()
@@ -507,7 +507,8 @@ BASE = Path(__file__).with_name("mudanza_base.json")
 
 def reproduce(viejo: str, ruta_vieja: str, ruta_nueva: str, mapa: dict, orig: dict[str, str]) -> str:
     """Lo que la mudanza escribe en `ruta_nueva` a partir del contenido de `ruta_vieja` (reescritura de rutas y nada más)."""
-    if "/raiz_congelada" not in ruta_nueva and ruta_nueva.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and ruta_nueva.endswith((".yml", ".yaml")):
+    if "/raiz_congelada" not in ruta_nueva and ruta_nueva.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and ruta_nueva.endswith((".yml", ".yaml")) \
+            and re.search(r"(?m)^jobs:", viejo):
         return reescribir(viejo, ".github/workflows/" + Path(ruta_nueva).name, mapa, orig)[0]  # `refijar`
     texto = viejo if _exento(ruta_vieja, mapa) else reescribir(viejo, ruta_nueva, mapa, orig)[0]
     if _exento(ruta_vieja, mapa):
