@@ -1267,6 +1267,10 @@
    "origen": "documentacion/documentacion_publica/zensical.toml",
    "sha256": "5f06bbb2328acff5fd4dd15db5b2e196f8aede0e2d880e8dfbdce4544093fd65"
   },
+  "motor/configuracion/excepciones_tamano_ficheros.tsv": {
+   "origen": "motor/configuracion/excepciones_tamano_ficheros.tsv",
+   "sha256": "64596d81bc753c6a8d4c77d197e3e8d9252f092155bd29c19dc8a51f53109029"
+  },
   "motor/herramientas/adaptador_infoelectoral_asambleas_2023.py": {
    "origen": "motor/herramientas/adaptador_infoelectoral_asambleas_2023.py",
    "sha256": "26c1f902a99d1b37f343ab6d757a41e417a9edda39f03b0554745afc96d74516"
@@ -1883,42 +1887,6 @@
    "origen": "operacion/ddd-local.sh",
    "sha256": "aa2899a42ab862baa17be9ed2645d44ab42cee475a9fba273830fb29ee476f35"
   },
-  "operacion/infraestructura/ordenes-manuales/AUTO.md": {
-   "origen": "operacion/infraestructura/ordenes-manuales/AUTO.md",
-   "sha256": "012e994e01b6e457c159826e3adcd5d36fa5cf976e39d5fe3a433f84e3ebc060"
-  },
-  "operacion/infraestructura/ordenes-manuales/ENTREGA.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/ENTREGA.json",
-   "sha256": "a398eb92bde9331c76b76a5fe1e6df61cf95ef0a91435840997592e6c8ebc5ec"
-  },
-  "operacion/infraestructura/ordenes-manuales/auto-policy.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/auto-policy.json",
-   "sha256": "cb4e5eef0d226e56e1b39597f42f02f59c4592b9aef14810c92930064296f61e"
-  },
-  "operacion/infraestructura/ordenes-manuales/codex_simulado.py": {
-   "origen": "operacion/infraestructura/ordenes-manuales/codex_simulado.py",
-   "sha256": "bbe86671e8657e9639644ec76f84b9c55a7e556b83aec50ca9cb53b4eac50244"
-  },
-  "operacion/infraestructura/ordenes-manuales/ddd.py": {
-   "origen": "operacion/infraestructura/ordenes-manuales/ddd.py",
-   "sha256": "0ce981f75cfd22af2e7cb2e156ccff216772bbb292900c1b3c1a1f29f05cd201"
-  },
-  "operacion/infraestructura/ordenes-manuales/evidencias/instalador-1.2.0-dry-run.log": {
-   "origen": "operacion/infraestructura/ordenes-manuales/evidencias/instalador-1.2.0-dry-run.log",
-   "sha256": "6dd5a10cad27a0cc248ccc17ee55fc861c5bbad2332f1283c6c7a972774f9775"
-  },
-  "operacion/infraestructura/ordenes-manuales/evidencias/instalador-dry-run.log": {
-   "origen": "operacion/infraestructura/ordenes-manuales/evidencias/instalador-dry-run.log",
-   "sha256": "1937669ef0397de889addaf8434208c9783c396282d18f82e6f8edd35fb5290b"
-  },
-  "operacion/infraestructura/ordenes-manuales/evidencias/preflight-1.2.0.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/evidencias/preflight-1.2.0.json",
-   "sha256": "6865c3fd7c16c0965c3efb27cd1347dfd9ad0f0c19462640edc0c780bd49d0b2"
-  },
-  "operacion/infraestructura/ordenes-manuales/instalar_actualizacion.py": {
-   "origen": "operacion/infraestructura/ordenes-manuales/instalar_actualizacion.py",
-   "sha256": "86f996522a80be50c0092a04c1e13ea14858fd01518bda21ab5b0b15e1585522"
-  },
   "operacion/procedimiento.sh": {
    "origen": "operacion/procedimiento.sh",
    "sha256": "117a63eb54e2daffdd8cd868bcdddf7060e73bfb6e1fa1b2921cf5b9346407ac"
@@ -2251,10 +2219,6 @@
    "origen": "pruebas/tests/test_datos_abiertos.py",
    "sha256": "d394686b0a92563275cda5075c36e305806cac1137b1e8b876ccd580bd2d3978"
   },
-  "pruebas/tests/test_ddd_auto.py": {
-   "origen": "pruebas/tests/test_ddd_auto.py",
-   "sha256": "278e935ca74886a6a69ad4c4e41b51c469c99cbfc06f7d825d0225fc9fbe1912"
-  },
   "pruebas/tests/test_desajuste_d17.py": {
    "origen": "pruebas/tests/test_desajuste_d17.py",
    "sha256": "1f71721a379e5c74d34ea158509650b33219bd027fbff986a938fb4a9e38680e"
@@ -2277,7 +2241,7 @@
   },
   "pruebas/tests/test_ensayo_carga_resultados_2026.py": {
    "origen": "pruebas/tests/test_ensayo_carga_resultados_2026.py",
-   "sha256": "6395655849c51157dd36312c146116a9b3aba1015ed7940d34135eadbef531b4"
+   "sha256": "06e17535ede74d97df62903068b926a7e722971c7533c0db43aa4ff0c2fbb7d8"
   },
   "pruebas/tests/test_ensemble_exencion_suelo.py": {
    "origen": "pruebas/tests/test_ensemble_exencion_suelo.py",
@@ -2589,7 +2553,7 @@
   },
   "pruebas/tests/test_t365_historico_epoca.py": {
    "origen": "pruebas/tests/test_t365_historico_epoca.py",
-   "sha256": "8be4e92e599b93b20ab2a7e572ae22d1b1a7047214dd8a5f4a677a8952299020"
+   "sha256": "a707399865b76107eb53a7b55c7620d27802b9a2ad625d014fb7a77653c6dbb0"
   },
   "pruebas/tests/test_t366_p90_equivalencia.py": {
    "origen": "pruebas/tests/test_t366_p90_equivalencia.py",
@@ -2757,7 +2721,7 @@
   },
   "pruebas/tests/test_t568_vigente_2026.py": {
    "origen": "pruebas/tests/test_t568_vigente_2026.py",
-   "sha256": "c6a3c968a932d6b4402ce964acf9073c9ccb8ce596b422046ab132c3d85337f7"
+   "sha256": "44d2b40aba00d99f0e1ee6a36c41c6a4a1ff0a1c8f3939eb342b36a9b6364e42"
   },
   "pruebas/tests/test_t570_linaje_nac_catalogo.py": {
    "origen": "pruebas/tests/test_t570_linaje_nac_catalogo.py",
@@ -2815,17 +2779,13 @@
    "origen": "pruebas/tests/test_t598b_producto_r2.py",
    "sha256": "ef85090888bbb8398ce6937cea57bef366ef9abf225ddaf877fc7d87c81fa442"
   },
-  "pruebas/tests/test_t599_bajar_fuentes_r2.py": {
-   "origen": "pruebas/tests/test_t599_bajar_fuentes_r2.py",
-   "sha256": "7586fa900cb76f6190be0bb9c2178ccde79f28398f7e8aa1437bb4b0cc97fb28"
-  },
   "pruebas/tests/test_t599_ensayo_en_seco.py": {
    "origen": "pruebas/tests/test_t599_ensayo_en_seco.py",
    "sha256": "884c14848f1f71c7fbd17444b024d9ae6ce929a6bdb80bf2523d442497aa4fc1"
   },
   "pruebas/tests/test_t599_padron_29005.py": {
    "origen": "pruebas/tests/test_t599_padron_29005.py",
-   "sha256": "9032f02bb38d8c7546ea918faea1a67a61a8730e6a55a167561bb3b03043d411"
+   "sha256": "6dbcd10167f6428c8a9af990061a788d3a8db1c4f8e4bbe63e72fa81f340e22d"
   },
   "pruebas/tests/test_t600_paquete_fuentes_otra_referencia.py": {
    "origen": "pruebas/tests/test_t600_paquete_fuentes_otra_referencia.py",
@@ -2925,7 +2885,7 @@
   },
   "pruebas/tests/test_t691_espejo_censo2011.py": {
    "origen": "pruebas/tests/test_t691_espejo_censo2011.py",
-   "sha256": "13c7d4fc4b82db31cbb1586401edebd580da6394a720a951d149ac3c0e50336c"
+   "sha256": "42350885fab5d34f7670ac7e3c47d02dee39f247f59d77741c31d15d6cc479d9"
   },
   "pruebas/tests/test_t696_estado_final_catalogo.py": {
    "origen": "pruebas/tests/test_t696_estado_final_catalogo.py",
@@ -3021,7 +2981,7 @@
   },
   "pruebas/tests/test_visor_galeria_integracion.py": {
    "origen": "pruebas/tests/test_visor_galeria_integracion.py",
-   "sha256": "8954ad281cccf8157118ae73b52935a70a79f1bcdd62865ee015e57c82cb6e38"
+   "sha256": "5fe801a6cd08c59e7a276fe88311b2022848d47f2387195b742ea96a4e6d41e8"
   },
   "pruebas/tests/test_visor_sin_terceros.py": {
    "origen": "pruebas/tests/test_visor_sin_terceros.py",

@@ -260,6 +260,7 @@ documentacion/documentacion_publica/docs/index.md
 documentacion/documentacion_publica/docs/metodo.md
 documentacion/documentacion_publica/overrides/main.html
 documentacion/documentacion_publica/zensical.toml
+motor/configuracion/excepciones_tamano_ficheros.tsv
 motor/herramientas/adaptador_infoelectoral_asambleas_2023.py
 motor/herramientas/adaptador_minsait_csv.py
 motor/herramientas/adquirir_fuentes_ine.py
@@ -414,15 +415,6 @@ motor/herramientas/web_fusion_r2.py
 motor/herramientas/zenodo_deposito.py
 operacion/Dockerfile
 operacion/ddd-local.sh
-operacion/infraestructura/ordenes-manuales/AUTO.md
-operacion/infraestructura/ordenes-manuales/ENTREGA.json
-operacion/infraestructura/ordenes-manuales/auto-policy.json
-operacion/infraestructura/ordenes-manuales/codex_simulado.py
-operacion/infraestructura/ordenes-manuales/ddd.py
-operacion/infraestructura/ordenes-manuales/evidencias/instalador-1.2.0-dry-run.log
-operacion/infraestructura/ordenes-manuales/evidencias/instalador-dry-run.log
-operacion/infraestructura/ordenes-manuales/evidencias/preflight-1.2.0.json
-operacion/infraestructura/ordenes-manuales/instalar_actualizacion.py
 operacion/procedimiento.sh
 operacion/receta_cierre.py
 operacion/requirements.lock
@@ -506,7 +498,6 @@ pruebas/tests/test_continuar_ultimo_resultado_valido.py
 pruebas/tests/test_corte_5_0_0_equivalencias.py
 pruebas/tests/test_crosswalk_nacional.py
 pruebas/tests/test_datos_abiertos.py
-pruebas/tests/test_ddd_auto.py
 pruebas/tests/test_desajuste_d17.py
 pruebas/tests/test_diagnosticar_poblacion_m05.py
 pruebas/tests/test_ejecucion_completa.py
@@ -647,7 +638,6 @@ pruebas/tests/test_t596_paut.py
 pruebas/tests/test_t598a_sin_artefactos_r2.py
 pruebas/tests/test_t598b_ensayo_campana.py
 pruebas/tests/test_t598b_producto_r2.py
-pruebas/tests/test_t599_bajar_fuentes_r2.py
 pruebas/tests/test_t599_ensayo_en_seco.py
 pruebas/tests/test_t599_padron_29005.py
 pruebas/tests/test_t600_paquete_fuentes_otra_referencia.py
