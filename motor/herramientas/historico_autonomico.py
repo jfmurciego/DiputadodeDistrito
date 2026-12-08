@@ -3,7 +3,11 @@
 """Histórico AUTONÓMICO en el Gestor 2.0: plan y paso A (M07/M08) por comunidad y elección, con puerta (T-133).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.3 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.1.0 (T-771): los ficheros `sekzioa/<cca>-<AAAAMM>/<cpro>.json` del Observatorio se toman de la copia fijada en R2 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`)
+  ANTES que del sitio vivo (`_bajar_obs`): un objeto de R2 con otro sha256 que el MANIFEST falla cerrado (OBSERVATORIO_R2_HUELLA_DISTINTA) sin probar el sitio; sin objeto
+  o sin credenciales sigue el sitio, que solo vale con el sha256 del MANIFEST (OBSERVATORIO_SIN_COPIA_VALIDA si no cuadra). Control de provincia (la función de T-769,
+  `historico_campana._comprobar_provincia`) antes de usar el fichero. Ningún sha ni workflow cambia. Hoy solo 16 de las 240 rutas están en R2.
 CAMBIOS: 1.0.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.1 (T-134): el plan (`elecciones`, `requisitos`, `plan`) solo usa la biblioteca estándar: el job «Legislatura
   vigente» del Gestor solo instala PyYAML y fallaba con `No module named 'shapely'` (run 42705439861) al importar este
@@ -13,7 +17,7 @@ MOTIVO: orden del propietario (09-11): el Gestor lanza TODO el histórico, tambi
   comunidad con sus propias fechas (motor/configuracion/calendario_autonomicas.csv, sin calendario común). Reproduce para
   las comunidades el paso A de las generales (historico_campana.py + historico_m07m08.py).
 CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/historico_autonomico_v1.0.1_20261112.py
+ANTERIOR: archivo/legacy/herramientas/historico_autonomico_v1.0.3_20261112.py
   historico_m07m08.py sin modificarlas)
 QUÉ HACE: `plan(comunidades, explicito)` devuelve, por comunidad, las elecciones del calendario (en alcance, no vigentes,
   con dato por sección en el Observatorio) y lo que falta (M06 publicado en motor/orchestracion/publicaciones_visor.json con
@@ -198,6 +202,45 @@ def _bajar_verificado(url: str, destino: Path, esperado: str | None, headers: di
     return hc._bajar(url, destino, esperado, headers)
 
 
+BASE_OBS = "https://nazioenbehatokia.eus/data/autonomikoak/"  # el mismo que reagregacion_autonomicas.BASE (que exige shapely)
+
+
+def _bajar_r2_obs(ruta: str, destino: Path) -> int:
+    """0 si bajó de la copia fijada de R2; 4 si el objeto no existe; 3 si no se puede saber (credenciales, 403, red)."""
+    try:
+        import reagregar_votos_aut as rva
+        return rva._bajar_obs_r2(ruta, destino)
+    except ImportError:
+        return 3
+
+
+def _bajar_obs(ruta: str, destino: Path, esperado: str | None, r2=_bajar_r2_obs) -> Path:
+    """T-771: fichero del Observatorio autonómico. R2 (copia fijada) antes que el sitio vivo; sha256 siempre el del MANIFEST; control de provincia."""
+    import hashlib
+    import historico_campana as hc
+    if esperado is None:
+        raise SystemExit(f"SIN_HUELLA {ruta}")
+    huella = lambda p: hashlib.sha256(p.read_bytes()).hexdigest()  # noqa: E731
+    if destino.exists() and huella(destino) == esperado:
+        return hc._comprobar_provincia(destino, ruta)
+    rc = r2(ruta, destino)
+    if rc == 0:
+        obtenido = huella(destino) if destino.is_file() else "(sin fichero)"
+        if obtenido != esperado:
+            destino.unlink(missing_ok=True)
+            raise SystemExit(f"OBSERVATORIO_R2_HUELLA_DISTINTA {ruta} (R2 fuentes/nazioenbehatokia/data/autonomikoak/{ruta}): sha256 esperado "
+                             f"{esperado}, obtenido {obtenido}; no se sustituye por el sitio vivo")
+        return hc._comprobar_provincia(destino, ruta)
+    destino.unlink(missing_ok=True)
+    try:
+        return hc._comprobar_provincia(hc._bajar(BASE_OBS + ruta, destino, esperado), ruta)
+    except SystemExit as exc:
+        if str(exc).startswith("FICHERO_"):
+            raise
+        raise SystemExit(f"OBSERVATORIO_SIN_COPIA_VALIDA {ruta}: R2 {'sin objeto' if rc == 4 else 'no disponible'} (rc {rc}) y el sitio vivo no "
+                         f"cuadra con el sha256 esperado {esperado} ({exc})")
+
+
 def _m06(comunidad: str, destino: Path) -> Path:
     import os
     comp = _json(raiz_motor(ROOT), COMPOSICION_MANIFEST)["territorios"][comunidad]
@@ -244,7 +287,7 @@ def ejecutar(comunidad: str, trabajo: Path, salida: Path, solo: list[str] | None
         votos, huellas, eq = {}, {}, {}
         for c in provincias:
             ruta = f"sekzioa/{clave}/{c}.json"
-            f = _bajar_verificado(ra.BASE + ruta, trabajo / "obs" / ruta, mb["fuentes"]["observatorio"].get(ruta))
+            f = _bajar_obs(ruta, trabajo / "obs" / ruta, mb["fuentes"]["observatorio"].get(ruta))
             huellas[ruta] = eqs.sha256(f)
             v = fnb.leer_provincia(json.loads(f.read_text(encoding="utf-8")))
             por_año = {y: z.get(c, {}) for y, z in todos.items()}
