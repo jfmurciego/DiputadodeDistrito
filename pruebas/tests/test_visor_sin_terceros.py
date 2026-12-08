@@ -73,7 +73,7 @@ class SinTerceros(unittest.TestCase):
                     base = VISOR / p.parent.relative_to(VISOR / "v4")
                 destino = (base / ref).resolve()
                 if not destino.is_file() and destino.is_relative_to((VISOR / "v2").resolve()):  # web/visor/v2 se queda en la raíz (T-750): el sitio los junta
-                    destino = ROOT / "visor" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (visor/v2 se queda en la raíz)
+                    destino = ROOT / "web/visor" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (T-762: visor/v2 vive en web/visor/v2)
                 self.assertTrue(destino.is_file(), (p, ref))
 
     def test_ningun_visor_usa_unpkg(self):

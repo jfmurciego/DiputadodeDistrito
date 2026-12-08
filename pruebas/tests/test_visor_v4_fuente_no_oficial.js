@@ -28,7 +28,7 @@ function ruta(u) {
   if (u === "/data/viewer-results.json") return { cuerpo: JSON.stringify({ results: [] }), tipo: "application/json" };
   let f = FUENTES[u];
   if (!f && u.startsWith("/mapa/")) f = path.join(ROOT, "web/visor/v4", u);
-  if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "visor", u); // mudanza:sitio (visor/v2 se queda en la raíz)
+  if (!f && u.startsWith("/v2/")) f = path.join(ROOT, "web/visor", u); // mudanza:sitio (T-762: visor/v2 vive en web/visor/v2)
   if (!f && /^\/(assets|styles\.css|tokens-bloques\.css|app\.js|tokens)/.test(u)) f = path.join(ROOT, "web/visor/v4", u);
   if (!f || !fs.existsSync(f) || fs.statSync(f).isDirectory()) return null;
   return { cuerpo: fs.readFileSync(f), tipo: TIPOS[path.extname(f)] || "application/octet-stream" };

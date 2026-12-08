@@ -9,7 +9,8 @@ FECHA: 2026-12-08
 ESTADO: candidato
 CAMBIOS: 1.5.0 (T-762 2/4: visor/v2 → web/visor/v2): el filtro `productos` de P90 solo añade `visor/v2/` y las reglas de
   literales solo respetan `"visor", "v2"` mientras `visor/v2` siga en `no_mover_prefijos`; con visor/v2 movido se reescriben
-  como cualquier otra ruta. `sin_profundidad` vale también para ficheros movidos fuera de `profundidad_raiz`.
+  como cualquier otra ruta; los reemplazos del mapa valen también para los `.js` de pruebas/tests (las líneas
+  `mudanza:sitio` que suponían visor/v2 en la raíz). `sin_profundidad` vale también para ficheros movidos fuera de `profundidad_raiz`.
   1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_raiz` del mapa (en esos orígenes solo se
   ajustan las formas que llegan a la RAÍZ desde el propio fichero: `__file__…parents[k]`, `Path(__file__)….parent.parent`,
   `__dirname, "../`, `require("../`; no un `.parents[n]` de otra variable, como `WF.parents[1]`) y `sin_profundidad` (ficheros movidos que no
@@ -236,7 +237,7 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_barra, res)
             res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_path, res)
     if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/", "legacy/workflows/")) or (
-            rel.startswith("pruebas/tests/") and rel.endswith(".py")):  # T-762: legacy/workflows (≡ main + reescritura) y los tests que citan el workflow
+            rel.startswith("pruebas/tests/") and rel.endswith((".py", ".js"))):  # T-762: legacy/workflows (≡ main + reescritura) y los tests que citan el workflow
         for r in mapa.get("reemplazos_workflows", []):
             if rel.startswith(("legacy/workflows/", "pruebas/tests/")) and not rel.startswith("pruebas/tests/fixtures/") \
                     and not r.get("tambien_legacy"):
