@@ -136,11 +136,34 @@ class EspejoR2Primero(unittest.TestCase):
         for parte in ("HUELLA_DISTINTA", f"bytes={len(CAMBIADO)}", "content-type=application/json", "primeros80=", sha(CAMBIADO), SHA):
             self.assertIn(parte, m)
 
-    def test_ejecutar_usa_el_espejo_primero_y_los_sha_fijados_no_cambian(self):
-        fuente = (ROOT / "motor/herramientas/historico_campana.py").read_text(encoding="utf-8")
-        self.assertIn('_bajar_espejo(ruta, trabajo / "espejo" / ruta', fuente)
+    def _ejecutar(self, espejo):
+        """Corre `ejecutar` real (paso A 2023) con todo lo demás simulado; `espejo` sustituye a `_bajar_espejo`."""
+        vivo = []
+        with mock.patch.object(hc, "requisitos", lambda *a, **k: []), \
+                mock.patch.object(hc, "tabla_2023", lambda clave: Path(__file__)), \
+                mock.patch.object(hc.subprocess, "run", lambda *a, **k: None), \
+                mock.patch.object(hc, "_bajar_espejo", espejo), \
+                mock.patch.object(hc, "_bajar", lambda url, *a, **k: vivo.append(url)), \
+                mock.patch.object(hc, "_m06", lambda *a, **k: self.td / "m06.zip"), \
+                mock.patch.object(hc, "_paso_a_2023", lambda *a, **k: 0):
+            rc = hc.ejecutar("nac01", "01", "201911", self.td / "trabajo", self.td / "salida")
+        return rc, vivo
+
+    def test_ejecutar_pide_el_fichero_al_espejo_con_el_sha_fijado_y_no_toca_el_sitio(self):
+        pedidos = []
+        rc, vivo = self._ejecutar(lambda ruta, destino, esperado, **k: pedidos.append((ruta, esperado)))
         manifiesto = json.loads((ROOT / "motor/orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))
-        self.assertTrue(manifiesto["ficheros"]["data/201911/sekzioa/01.json"]["sha256"].startswith("922d77186460"))
+        fijado = manifiesto["ficheros"][RUTA]["sha256"]
+        self.assertTrue(fijado.startswith("922d77186460"), "el sha fijado no cambia")
+        self.assertEqual((rc, pedidos), (0, [(RUTA, fijado)]))
+        self.assertEqual([u for u in vivo if "nazioenbehatokia" in u], [], "ejecutar no baja el fichero del sitio por su cuenta")
+
+    def test_control_negativo_si_el_espejo_falla_ejecutar_falla_sin_probar_el_sitio(self):
+        def espejo(*a, **k):
+            raise SystemExit("ESPEJO_R2_HUELLA_DISTINTA simulado")
+        with self.assertRaises(SystemExit) as c:
+            self._ejecutar(espejo)
+        self.assertIn("ESPEJO_R2_HUELLA_DISTINTA", str(c.exception))
 
 
 if __name__ == "__main__":
