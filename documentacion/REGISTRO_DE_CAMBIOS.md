@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1001
+Versión: 1.0.1002
 Fecha: 2026-12-08
-Alcance: T-764 — los jobs «Histórico» de P00 no instalaban OR-Tools
+Alcance: T-762 — Fase 3 de D-293 (3/4): `docs/` residual → `archivo/docs/`
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t764-historico-ortools.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d19b1768137073d6e14e478829ccfcb18bed157a
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t762-archivo-docs.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:0c454819107e1f644435305049e72abf435619b5
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d19b1768137073d6e14e478829ccfcb18bed157a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1002 · [2026-12-08 — T-762 — Fase 3 de D-293 (3/4): `docs/` residual → `archivo/docs/`](registro/2026-12-08_t762-archivo-docs.md)
 - 1.0.1001 · [2026-12-08 — T-764 — los jobs «Histórico» de P00 no instalaban OR-Tools](registro/2026-12-08_t764-historico-ortools.md)
 - 1.0.1000 · [2026-12-08 — T-762 — Fase 3 de D-293 (2/4): `visor/` → `web/visor/`](registro/2026-12-08_t762-web-visor.md)
 - 1.0.999 · [2026-12-08 — T-762 — Fase 3 de D-293 (1/4): `tests/` → `pruebas/tests/`](registro/2026-12-08_t762-pruebas-tests.md)
