@@ -7,12 +7,12 @@
 #   diagnósticos de solo-en-fallo, con retención de 1 día, y ningún job ni workflow los descarga (ni bajada de artefactos ni
 #   `descargar_artefacto`; desde la nube tampoco se bajan): el motivo de quitarlos en vez de pasarlos a R2 es que no tienen consumidor. Lo que
 #   enseñaban sigue en el log del paso (`tee ci-*.log`, validaciones impresas, salida de `zensical`). Sin secretos nuevos ni acciones nuevas; no
-#   se toca ningún `if`, `needs` ni permiso. `tests/test_t630_paut_sin_artefactos.py` impide que vuelvan.
+#   se toca ningún `if`, `needs` ni permiso. `pruebas/tests/test_t630_paut_sin_artefactos.py` impide que vuelvan.
 # ANTERIOR (1.7.2): legacy/workflows/p90-automatico_v1.7.1_20261201.yml
 # CAMBIOS 1.7.2: T-623: el job `web` ejecuta los tests de navegador de la V4 en vez de omitirlos: instala Playwright (versión fijada) y su
 #   Chromium en un directorio temporal (paso «(T-623)»), exporta DDD_EXIGE_PLAYWRIGHT=1 (si falta, el test FALLA, no se omite) y añade
 #   `tests.test_t621_portada_solape` (la frase de la portada no pisa el mapa) a las pruebas del job. `RUTAS_WEB` admite
-#   `tests/test_t621_portada_solape.(py|js)`: una PR que solo toca la portada y ese test pasa por `web`. Además `cambios` da la salida
+#   `pruebas/tests/test_t621_portada_solape.(py|js)`: una PR que solo toca la portada y ese test pasa por `web`. Además `cambios` da la salida
 #   `web_navegador`: `web` corre también junto a la batería completa cuando la PR o el push toca `web/visor/v4/`, un test de la V4, el test del solape
 #   o este workflow, y en la nocturna; `pruebas` exige que, si corrió, esté en verde. Sin permisos nuevos ni acciones nuevas.
 # ANTERIOR (1.7.1): legacy/workflows/p90-automatico_v1.7.0_20261201.yml
@@ -38,8 +38,8 @@
 # CAMBIOS 1.6.0: T-583 (D-232; diseño T-547, #1080): CI por niveles. `cambios` marca `documentacion=true` cuando el diff entero casa con
 #   `RUTAS_DOC` (lista cerrada: `docs/` salvo código —`.py`, `.sh`, `.js`…—, `CLAUDE.md`, `.claude/rules|skills/*.md`, `legacy/docs/*.md`), con fallo cerrado (sin base, diff
 #   vacío, `grep` con rc > 1 o lista de módulos vacía → batería completa). PR solo de documentación (nivel 1): la batería completa no corre;
-#   el job `documentacion` (2 grupos) ejecuta los módulos de `tests/` que citan `docs/`, `"docs"`, `CLAUDE.md` o `.claude` (búsqueda en el
-#   run; también los que usan un ayudante `tests/_*.py` o `generar_*.py` que los cita) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
+#   el job `documentacion` (2 grupos) ejecuta los módulos de `pruebas/tests/` que citan `docs/`, `"docs"`, `CLAUDE.md` o `.claude` (búsqueda en el
+#   run; también los que usan un ayudante `pruebas/tests/_*.py` o `generar_*.py` que los cita) y los barridos fijos `test_t220_renombrado` y `test_r015_invariantes`; `pruebas` lo exige en verde. Push a `main` solo de
 #   documentación (opción M, relaja D-49): solo guardián, como un push de robot (sin `estado_vivo`); lo demás lo cubre la nocturna.
 #   Código, tests, workflows, hooks y configuración: batería completa, como hoy. Nocturna, sin cambio.
 # NOMBRE DE VERSIÓN: PAUT Automáticos — CI, fusión automática, revisor de PR, IA de cierre de campaña, métricas y medición de la web
@@ -79,7 +79,7 @@
 # CAMBIOS 1.4.1: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
 # ANTERIOR (1.4.0): legacy/workflows/p90-automatico_v1.3.0_20261123.yml
 # CAMBIOS 1.4.0: T-430 paso 3b (D-194, pregunta 6 de REDISENO_R2: atajo de CI aprobado expresamente por el propietario): en una PR cuyos ficheros
-#   son SOLO de la web (`web/visor/v4/…`, sus tests `tests/test_visor_v4*` y la entrada de `documentacion/registro/`), `cambios` marca `web=true`: la
+#   son SOLO de la web (`web/visor/v4/…`, sus tests `pruebas/tests/test_visor_v4*` y la entrada de `documentacion/registro/`), `cambios` marca `web=true`: la
 #   batería completa (`suite`) no corre y en su lugar corre el job `web` (las pruebas de la V4, T-428, sin terceros, T-220 y vista de
 #   pruebas, ~1 min); `pruebas` exige `web` en verde. Cualquier otro fichero, o un push a `main`, o la nocturna: batería completa como hoy.
 # ANTERIOR (1.3.0): legacy/workflows/p90-automatico_v1.2.0_20261123.yml
@@ -169,15 +169,15 @@ jobs:
           BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
           EVENTO: ${{ github.event_name }}
           ACTOR: ${{ github.actor }}
-          RUTAS_WEB: '^(web/visor/v4/.+|tests/test_visor_v4[^/]*\.(py|js)|tests/test_t621_portada_solape\.(py|js)|documentacion/registro/[^/]+\.md)$'
+          RUTAS_WEB: '^(web/visor/v4/.+|pruebas/tests/test_visor_v4[^/]*\.(py|js)|pruebas/tests/test_t621_portada_solape\.(py|js)|documentacion/registro/[^/]+\.md)$'
           RUTAS_DOC: '^(docs/.+\.(md|json|jsonl|csv|tsv|txt|html|css|png|jpg|webp|svg|pdf|geojson|gz|zip|log|bib|sha256|xls|xlsx|yaml|patch|stdout|stderr)|CLAUDE\.md|\.claude/(rules|skills)/.+\.md|legacy/docs/.+\.md)$'
           LECTORES_DOC: 'docs/|["'']docs["'']|CLAUDE\.md|\.claude'
-          BARRIDOS_DOC: 'tests/test_t220_renombrado.py tests/test_r015_invariantes.py'
+          BARRIDOS_DOC: 'pruebas/tests/test_t220_renombrado.py pruebas/tests/test_r015_invariantes.py'
           RUTAS_ROBOT: '^(motor/orchestracion/[^/]+\.json|datos/.+\.(json|csv|md)|publicado/.+\.json|datos/abiertos/INDEX\.json|documentacion/registro/[^/]+\.md|documentacion/REGISTRO_DE_CAMBIOS\.md|legacy/docs/.+\.md|README\.md|web/dashboard/metricas_proceso\.json|motor/territorios/[^/]+/evidencia/.+\.json|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\3_2025|fuentes_oficiales)\.yaml|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\.yaml)$'
         run: |
           set -uo pipefail
           propio='^\.github/workflows/p90-automatico\.yml$'
-          contratos='^(motor/ddd_core/config\.py|motor/ddd_core/territory_contract\.py|motor/herramientas/validar_contrato_territorial\.py|datos/esquemas/territory-production-contract\.schema\.json|motor/configuracion/catalogo_territorios_espana_2025\.yaml|motor/inputs/MANIFEST\.sha256|tests/test_territory_contract_admission\.py)$|^motor/territorios/[^/]+/config/[^/]*\.yaml$'
+          contratos='^(motor/ddd_core/config\.py|motor/ddd_core/territory_contract\.py|motor/herramientas/validar_contrato_territorial\.py|datos/esquemas/territory-production-contract\.schema\.json|motor/configuracion/catalogo_territorios_espana_2025\.yaml|motor/inputs/MANIFEST\.sha256|pruebas/tests/test_territory_contract_admission\.py)$|^motor/territorios/[^/]+/config/[^/]*\.yaml$'
           docs='^documentacion/documentacion_publica/'
           productos='^(web/visor/|datos/resultados/finales/|motor/orchestracion/productos_publicos\.json$|motor/herramientas/g10_public_product_manifest\.py$)'
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] || ! files="$(git diff --name-only --no-renames "$BASE" "$GITHUB_SHA" 2>/dev/null)"; then
@@ -210,7 +210,7 @@ jobs:
             if (( rc > 1 )); then echo "::notice::No se pudo clasificar como solo documentación (grep rc=$rc): batería completa."
             elif [[ -z "$ajeno" && "$EVENTO" == "push" ]]; then documentacion=true; robot=true
             elif [[ -z "$ajeno" ]]; then
-              rc=0; lectores="$(grep -lE "$LECTORES_DOC" tests/*.py)" || rc=$?  # tests y ayudantes (tests/_*.py, generar_*.py)
+              rc=0; lectores="$(grep -lE "$LECTORES_DOC" pruebas/tests/*.py)" || rc=$?  # tests y ayudantes (pruebas/tests/_*.py, generar_*.py)
               grupos=""
               if (( rc == 0 )) && [[ -n "$lectores" ]]; then
                 rc=0; grupos="$(python3 - $lectores $BARRIDOS_DOC <<'PY'
@@ -223,9 +223,9 @@ jobs:
           ayudantes = sorted(p.stem for p in leen if not p.name.startswith("test_"))
           if ayudantes:  # un test que importa o cita un ayudante que lee la documentación también entra
               patron = re.compile(r"\b(" + "|".join(map(re.escape, ayudantes)) + r")\b")
-              mods |= {p.stem for p in Path("tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
+              mods |= {p.stem for p in Path("pruebas/tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
           mods = sorted(mods)
-          tiempos = json.load(open("tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
+          tiempos = json.load(open("pruebas/tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
           for g in repartir(pesos_de(mods, tiempos), 2):
               print(" ".join(g))
           PY
@@ -254,7 +254,7 @@ jobs:
           # T-623: el job `web` (tests de navegador) corre también aunque la PR toque más ficheros, si toca la web, el test del solape o este
           # workflow; y siempre en la nocturna (`todo`). Sin esto, el test Playwright solo corría en PR de solo web.
           web_navegador=false
-          if [[ "$files" == "todo" ]] || grep -qE '^(web/visor/v4/|tests/test_t621_portada_solape\.|tests/test_visor_v4|\.github/workflows/p90-automatico\.yml$)' <<<"$files"; then web_navegador=true; fi
+          if [[ "$files" == "todo" ]] || grep -qE '^(web/visor/v4/|pruebas/tests/test_t621_portada_solape\.|pruebas/tests/test_visor_v4|\.github/workflows/p90-automatico\.yml$)' <<<"$files"; then web_navegador=true; fi
           echo "web_navegador=$web_navegador" >> "$GITHUB_OUTPUT"
           echo "web_navegador=$web_navegador"
           # T-430 3c (D-194, P7): push a main solo de la web (misma lista y mismo fallo cerrado): publicar la web sola (job `publicar_web`).
@@ -284,7 +284,7 @@ jobs:
         if: ${{ hashFiles('web/visor/v3/v3.js') != '' }}
         run: |
           node --check web/visor/v3/v3.js
-          node tests/test_visor_v3_ui.js
+          node pruebas/tests/test_visor_v3_ui.js
       - name: Probar el Worker del contador (T-294)
         run: node --test motor/herramientas/contador_worker/prueba.mjs
       - name: Guardián de main — sin marcas de conflicto en ficheros versionados
@@ -303,7 +303,7 @@ jobs:
       - name: Auditar cabeceras y legacy en checkout
         run: python -m unittest tests.test_r015_invariantes.GovernanceHeaders -v
       - name: Probar SHA inmutable frente a avance de main
-        run: bash tests/test_source_sha_pinning_git.sh
+        run: bash pruebas/tests/test_source_sha_pinning_git.sh
       - name: Probar registros electorales concurrentes sobre Git real
         run: python -m unittest tests.test_registro_producto_electoral_concurrencia -v
       - name: Probar persistencia pre-M04 concurrente sobre Git real
@@ -568,8 +568,8 @@ jobs:
           set -euo pipefail
           python -m pip install --disable-pip-version-check -q "$(grep -E '^PyYAML==' operacion/requirements.lock)"
           # Todos los test_visor_v4* (un test nuevo de la web entra solo) y los demás tests de la batería que leen web/visor/v4/ o recorren web/visor/
-          # (grep de «web/visor/v4» y «web/visor/» en tests/, 23-11; lista en el registro). Más tests que lean la web: añadirlos aquí.
-          python -m unittest discover -s tests -t . -p 'test_visor_v4*.py'
+          # (grep de «web/visor/v4» y «web/visor/» en pruebas/tests/, 23-11; lista en el registro). Más tests que lean la web: añadirlos aquí.
+          python -m unittest discover -s pruebas/tests -t pruebas -p 'test_visor_v4*.py'
           python -m unittest -v tests.test_t621_portada_solape  # T-623: Chromium real; el log muestra «ok», no «skipped»
           python -m unittest tests.test_t428_v4_raiz tests.test_t429_textos_v4 tests.test_t419_publicar_doble_vuelta tests.test_visor_analitica \
             tests.test_visor_sin_terceros tests.test_t220_renombrado tests.test_t430_pruebas_web tests.test_t430_web_fusion

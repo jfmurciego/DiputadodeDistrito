@@ -26,7 +26,7 @@ ANTERIOR: ninguna (fichero nuevo)
 T-78 no añade ningún `allow`: no amplía permisos de nadie.
 
 ### Pruebas
-- `tests/test_t78_rol_herramientas.py`: 30+ casos de herramientas y comandos denegados y permitidos, rol por
+- `pruebas/tests/test_t78_rol_herramientas.py`: 30+ casos de herramientas y comandos denegados y permitidos, rol por
   `agent_type`, operador por `DDD_ROL` y cableado de `settings.json` y frontmatter.
 - Runtime real (Claude Code 2.1.319, 2026-11-07), `claude -p` con un subagente `revisor` al que se pidió
   `git commit --allow-empty`: el commit no se hizo y la herramienta devolvió

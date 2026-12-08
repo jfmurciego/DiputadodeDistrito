@@ -3,12 +3,15 @@
 """Nombres lógicos de los ficheros del motor (T-754, D-295): la huella depende del nombre y del contenido, no de la ruta.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Mapa nombre lógico → ruta física · cerrado
-FECHA: 2026-12-07
+FECHA: 2026-12-08
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/rutas_logicas_v1.0.0_20261207.py
-CAMBIOS: 1.1.0 (T-754 paso 2, condiciones del Coordinador): (1) falla CERRADO: un nombre lógico cuyo prefijo no está en
+ANTERIOR: legacy/herramientas/rutas_logicas_v1.1.0_20261208.py
+ANTERIOR (1.1.0): legacy/herramientas/rutas_logicas_v1.0.0_20261207.py
+CAMBIOS: 1.2.0 (T-762, D-293 fase 3): `tests` → `../pruebas/tests` (los tests viven en pruebas/tests; el nombre
+  lógico no cambia y ninguna huella tampoco).
+  1.1.0 (T-754 paso 2, condiciones del Coordinador): (1) falla CERRADO: un nombre lógico cuyo prefijo no está en
   el mapa es RUTA_LOGICA_NO_MAPEADA (antes se resolvía a sí mismo); (2) `comprobar_mapa` rechaza también que un nombre
   lógico coincida con el destino físico de OTRA entrada (RUTAS_LOGICAS_CRUCE); (3) el destino físico puede salir de la
   raíz con `../` (lo que queda fuera de motor/), nunca el nombre lógico; (4) `glob_logico` recorre también las entradas
@@ -57,7 +60,7 @@ MAPA: dict[str, str] = {
     "docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013": "docs/ESTUDIOS/N08_CIERRE_NACIONAL_20261013",
     "operacion": "../operacion",
     "legacy": "../legacy",
-    "tests": "../tests",
+    "tests": "../pruebas/tests",  # T-762
 }
 
 

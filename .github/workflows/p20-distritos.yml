@@ -122,7 +122,7 @@
 #   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
 #   (campaña)», motor/herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
 #   «Capturar el registro (campaña)» sube el cambio a R2 y el cierre de P00 lo re-aplica en un solo commit. 
-#   Sin campaña, idéntico a la 1.0.2 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
+#   Sin campaña, idéntico a la 1.0.2 (pruebas/tests/_t379_3b.deshacer, test_t379_3b_workflows).
 # ANTERIOR (1.0.2): p20-distritos_v1.0.2_20261129.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.2: T-379 PR 2a (D-147, opción a; D-162, opción A), puesta al día sobre main el 23-11: todo job que usa la app de registro (DDD_REGISTRO_APP_*) declara un entorno limitado a main (`registro`, sin revisores; P40 `publicar` sigue en `github-pages` y P70 `podar` en `produccion`): desde una rama o una PR esos jobs no reciben los secretos. Resto idéntico.
 # CAMBIOS 1.0.1: T-379 PR 2b (D-163, 2b mínima): `contents: read` en todo el fichero (el push a main va con el token de la app de registro,
@@ -218,7 +218,7 @@ permissions:
 # la 00) y la edición 2025 si no se pasa. Así P10 (P11) y P20 del mismo territorio se excluyen, vengan del botón o de la 00. Es por job: dos ejecuciones
 # pueden alternar jobs; el registro en main (los tres sin grupo) lo re-deriva y reintenta motor/herramientas/registrar_en_main.py (T-360), como antes.
 env:
-  PYTHONPATH: ${{ github.workspace }}/motor
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
 
 jobs:
   interfaz:

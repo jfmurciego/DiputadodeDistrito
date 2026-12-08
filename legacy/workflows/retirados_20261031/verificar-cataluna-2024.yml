@@ -10,7 +10,7 @@ on:
       - 'motor/herramientas/comprobar_fuente_electoral_oficial.py'
       - 'motor/herramientas/promover_catalogo_operacional.py'
       - 'motor/herramientas/preflight_preparacion_fuente.py'
-      - 'tests/test_cataluna_electoral_vigente.py'
+      - 'pruebas/tests/test_cataluna_electoral_vigente.py'
 
 permissions:
   contents: read

@@ -22,12 +22,12 @@ haga cumplir (ver `FICHAS_AGENTES.md` §1).
 | Revisor en CI | Sí | Sí | No | No | `revisor-pr.yml` 1.0.0; pendiente de que corra con el secreto actualizado (`documentacion/ESTADO.md`). No es check obligatorio |
 | Forense (subagente) | Sí | Sí | Sí: oro 20/20 | Parcial | T-40 en el libro de costes; caso real T-58 hecho en línea, sin subagente. Mide causas conocidas, no nuevas |
 | Forense en CI | Sí | Sí | No | No | IA de cierre de `p90-automatico.yml` (antes `forense-00.yml`); sin issue de una 00 fallida citado como evidencia |
-| Auto-merge | Sí | Sí (1.2.0) | Sí | Sí | `tests/test_auto_merge.py`; prueba real #465 (`pruebas` 20:16:54, fusión 20:17:25, `documentacion/ESTADO.md`). Incidentes 1.0.0: #453, #454, #458 |
-| Guardián | Sí | Sí | Sí | Sí | `tests/test_comprobar_guardian_main.py`; job `guardian` en cada PR y push a `main` |
-| Numeración del registro | Sí | Sí | Sí | Sí | `tests/test_numerar_registro.py`; commits «registro: numerar» en `main` (p. ej. 0db5aea) |
-| Archivista R2 | Sí | Sí | Sí | Parcial | `tests/test_archivar_artefactos_r2.py`; run 42393003447 falló con HTTP 500 → T-47b. Sin run verde citado aquí |
-| Métricas del proceso | Sí | Sí | Sí | Parcial | `tests/test_metricas_proceso.py` (T-65 #458); salida en `motor/orchestracion/metricas_proceso.json`; sin línea base usada para decidir |
-| Hook `guardia_git.py` | Sí | Sí | Parcial | No | `.claude/settings.json` (#428); sin test en `tests/` |
+| Auto-merge | Sí | Sí (1.2.0) | Sí | Sí | `pruebas/tests/test_auto_merge.py`; prueba real #465 (`pruebas` 20:16:54, fusión 20:17:25, `documentacion/ESTADO.md`). Incidentes 1.0.0: #453, #454, #458 |
+| Guardián | Sí | Sí | Sí | Sí | `pruebas/tests/test_comprobar_guardian_main.py`; job `guardian` en cada PR y push a `main` |
+| Numeración del registro | Sí | Sí | Sí | Sí | `pruebas/tests/test_numerar_registro.py`; commits «registro: numerar» en `main` (p. ej. 0db5aea) |
+| Archivista R2 | Sí | Sí | Sí | Parcial | `pruebas/tests/test_archivar_artefactos_r2.py`; run 42393003447 falló con HTTP 500 → T-47b. Sin run verde citado aquí |
+| Métricas del proceso | Sí | Sí | Sí | Parcial | `pruebas/tests/test_metricas_proceso.py` (T-65 #458); salida en `motor/orchestracion/metricas_proceso.json`; sin línea base usada para decidir |
+| Hook `guardia_git.py` | Sí | Sí | Parcial | No | `.claude/settings.json` (#428); sin test en `pruebas/tests/` |
 | Propietario | Sí | — | — | — | `CLAUDE.md` «Reglas del propietario»; aprobación en entorno `produccion` (T-41) |
 | Planificador | Sí | Sí (skill) | No | Parcial | `.claude/skills/planificador/SKILL.md`; olas reales del 07-11 (`PLAN.md` 1.0.15). Sin criterio de éxito por ola |
 | Coordinador | Sí | Sí (skill) | No | No | #464; tablero `documentacion/ESTADO.md`. **Sin beneficio medido** (ADR-001) |

@@ -161,7 +161,7 @@ permissions:  # T-677 (T-554): por defecto, lectura; cada job declara lo que nec
   actions: read
 
 env:
-  PYTHONPATH: ${{ github.workspace }}/motor
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
 
 jobs:
   resolver:
@@ -827,7 +827,7 @@ jobs:
           set -euo pipefail
           python motor/herramientas/preparar_portada_v3.py --site=/tmp/site-candidate
           node --check /tmp/site-candidate/v3/v3.js
-          python -m unittest discover -s tests -p test_preparar_portada_v3.py
+          python -m unittest discover -s pruebas/tests -t pruebas -p test_preparar_portada_v3.py
 
       - name: Promocionar la V4 como portada oficial (T-428)
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada

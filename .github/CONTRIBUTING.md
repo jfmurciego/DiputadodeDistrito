@@ -5,7 +5,7 @@ licencia [PolyForm Strict 1.0.0](LICENSE) para el código (no permite distribuir
 
 ## Instalación y pruebas
 - Entorno fijado: `documentacion/INSTALACION_LOCAL.md` (Mac, sin instalar dependencias en el sistema) y los `requirements*.lock`.
-- Pruebas: `python -m unittest tests.test_r015_invariantes.GovernanceHeaders` (gobernanza) y el módulo de `tests/` afectado.
+- Pruebas: `python -m unittest tests.test_r015_invariantes.GovernanceHeaders` (gobernanza) y el módulo de `pruebas/tests/` afectado.
 - Comprobación de conflictos antes de empujar: `python motor/herramientas/comprobar_guardian_main.py todo`.
 
 ## Flujo

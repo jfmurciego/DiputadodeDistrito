@@ -7,15 +7,15 @@ paths:
   - "motor/herramientas/campana_registro.py"
   - "motor/herramientas/checkout_inmovil.py"
   - "motor/herramientas/*pre_m04*.py"
-  - "tests/test_t684_*.py"
-  - "tests/test_t690_*.py"
-  - "tests/test_t570_*.py"
+  - "pruebas/tests/test_t684_*.py"
+  - "pruebas/tests/test_t690_*.py"
+  - "pruebas/tests/test_t570_*.py"
 ---
 
 # Cadena de campaña (P00 → P10 → P20 → P30)
 
 - Reglas 02-12 (Planificador, de nac43 el 01-12 y nac08 el 02-12): (1) Ningún recorrido de la cadena se estrena en real:
-  antes pasa un ensayo completo en CI con los comandos reales de los YAML (plantilla `tests/test_t690_ensayo_campana.py`:
+  antes pasa un ensayo completo en CI con los comandos reales de los YAML (plantilla `pruebas/tests/test_t690_ensayo_campana.py`:
   extrae el `run:`, `bash -eo pipefail`, git real, `gh` de prueba, ~6 s). (2) Un fallo se arregla como regla: se buscan y
   corrigen todos los usos del mismo patrón, con tabla en la PR (T-634 arregló P26 y dejó P24). (3) La identidad (versión
   del código, estado de campaña) se responde en una función compartida (`checkout_inmovil.commit_de_codigo`), nunca

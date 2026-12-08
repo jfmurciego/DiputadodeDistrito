@@ -5,7 +5,7 @@
 > tiempo: todo lo que aquí se fije ya no puede ajustarse después de ver el mapa.
 >
 > **Registrar solo después** de restaurar los controles que falla hoy
-> `tests/test_controles_obligatorios.py`. Preinscribir un método con la
+> `pruebas/tests/test_controles_obligatorios.py`. Preinscribir un método con la
 > contigüidad geométrica desactivada congelaría ese defecto.
 
 ## 1. Información del estudio

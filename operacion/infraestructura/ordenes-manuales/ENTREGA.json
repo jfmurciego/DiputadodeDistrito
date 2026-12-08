@@ -50,8 +50,8 @@
     "operacion/infraestructura/ordenes-manuales/auto-policy.json": "13b2b076f9aeea60198efa88cef99ecc84243b6d7ff1ca478f1455629bd89092",
     "operacion/infraestructura/ordenes-manuales/validar_piloto.py": "4442773e9774eaa4554ff2fb2a41f7dbe2085868345b274cdae4f841015cf95c",
     "operacion/infraestructura/ordenes-manuales/AUTO.md": "a5f8d77a1d137f97b1846eb7078159815cabff482dcc0aa847db88d04ed85032",
-    "tests/test_ddd_auto.py": "5b9b4c4ecea5fe235bb168a3d4afb05febd23fad5258b1709b198ee998a1c802",
-    "tests/fixtures/ddd_auto_validator_fixture.py": "2ef3b4450b05a408aee81eedc843e83a5c1830f391708bf4b16335b95e6a28ec",
+    "pruebas/tests/test_ddd_auto.py": "5b9b4c4ecea5fe235bb168a3d4afb05febd23fad5258b1709b198ee998a1c802",
+    "pruebas/tests/fixtures/ddd_auto_validator_fixture.py": "2ef3b4450b05a408aee81eedc843e83a5c1830f391708bf4b16335b95e6a28ec",
     "operacion/Dockerfile": "c7b50e49ee94e72fd35034ac4c25a940120df678f67b56b0858d0d402b01f3df"
   },
   "head": "72f190bff3c52ad10ec66a184ce1281576c33590",
@@ -63,7 +63,7 @@
     "legacy/1.2.0/ENTREGA.json",
     "legacy/1.2.0/evidencias/validacion-1.2.0.json",
     "legacy/1.2.0/evidencias/revision-1.2.0.json",
-    "../../tests/legacy/1.2.0/test_ddd_auto.py"
+    "../../pruebas/tests/legacy/1.2.0/test_ddd_auto.py"
   ],
   "validated_code_head": "72f190bff3c52ad10ec66a184ce1281576c33590"
 }

@@ -16,7 +16,7 @@ redactor y **debe confirmarse en las páginas «Submitting», «Paper format» y
 | Repositorio público y abierto, con incidencias (issues) habilitadas | Público (repo-code en `CITATION.cff`); comprobar issues. |
 | Software de investigación con ámbito sustancial (esfuerzo no trivial) | Plausible: ~72 000 líneas Python en `ddd_core`/`modulos`/`herramientas`, 329 ficheros de test. |
 | Documentación: instalación, uso, ejemplo, guía de contribución, API | Hay `documentacion/INSTALACION_LOCAL.md` y `documentacion/documentacion_publica/`; **falta `.github/CONTRIBUTING.md` y código de conducta** (comprobar). |
-| Tests automatizados | Sí (`tests/`, CI «pruebas»). |
+| Tests automatizados | Sí (`pruebas/tests/`, CI «pruebas»). |
 | Historial de desarrollo y versiones | El historial git visible empieza el 2026-11-07 (50 commits); **sin etiquetas (tags)**. JOSS suele pedir historia pública sostenida (≈6 meses, a confirmar): posible problema. |
 | Paper breve (≈250–1000 palabras), con secciones Summary, Statement of need, State of the field, Software design, Research impact, AI usage disclosure | Borrador en `paper.md` (hay secciones nuevas que JOSS ha ido añadiendo: confirmar la lista actual). |
 | Sin software ya publicado como solo-wrapper, ni «dump» de datos | Riesgo: el valor está en el contrato y la procedencia; explicarlo. |
@@ -38,4 +38,4 @@ redactor y **debe confirmarse en las páginas «Submitting», «Paper format» y
 - 49 escenarios y 325 distritos: suma de `n_distritos` en `datos/abiertos/INDEX.json` (licencia CC-BY-4.0 en el mismo fichero).
 - Límites 0.80 / 1.75 / 0.12: `documentacion/POLITICA_K_LIMITES_Y_ESQUEMA.md` y `documentacion/CONTRATO_TERRITORIO.md`.
 - GerryChain 1.0.0 y NetworkX 3.6.1: `operacion/requirements-gerrychain-m05.lock`.
-- Líneas y tests: recuento local del 2026-11-08 (`ddd_core`, `modulos`, `herramientas`; `tests/*.py`).
+- Líneas y tests: recuento local del 2026-11-08 (`ddd_core`, `modulos`, `herramientas`; `pruebas/tests/*.py`).

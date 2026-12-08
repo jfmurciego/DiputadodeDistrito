@@ -63,10 +63,10 @@ jobs:
       - run: python -m pip install --requirement operacion/requirements-ensemble.lock
       - name: Probar contratos, toolkit y ReCom real
         run: |
-          python -m unittest discover -s tests -p 'test_auditar_topologia_geometrica.py' -v
-          python -m unittest discover -s tests -p 'test_m05_gerrychain_engine.py' -v
-          python -m unittest discover -s tests -p 'test_ensemble_toolkit.py' -v
-          python -m unittest discover -s tests -p 'test_ensemble_integration.py' -v
+          python -m unittest discover -s pruebas/tests -t pruebas -p 'test_auditar_topologia_geometrica.py' -v
+          python -m unittest discover -s pruebas/tests -t pruebas -p 'test_m05_gerrychain_engine.py' -v
+          python -m unittest discover -s pruebas/tests -t pruebas -p 'test_ensemble_toolkit.py' -v
+          python -m unittest discover -s pruebas/tests -t pruebas -p 'test_ensemble_integration.py' -v
 
   config:
     name: Resolver configuración del ensemble

@@ -21,7 +21,7 @@
 #   `persist_state=false` con campaña (la cadena pide persistir: el registro corre en ensayo); p11_generation_pending hace checkout
 #   de `github.sha` con campaña (el commit promovido solo existe en el ensayo) y re-aplica lo de p11_registrar; los grupos
 #   `ddd-catalog-promotion` pasan a `ddd-campana-<campaña>-<territorio>` con campaña.
-#   Sin campaña, idéntico a la 1.0.8 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
+#   Sin campaña, idéntico a la 1.0.8 (pruebas/tests/_t379_3b.deshacer, test_t379_3b_workflows).
 # ANTERIOR (1.0.8): legacy/workflows/p10-fuentes_v1.0.8_20261129.yml
 # CAMBIOS 1.0.8: T-508 (revisión de #1036): el paso de reanudar lista todas las páginas de artefactos y elige con la herramienta (`elegir-previo`: nombre, rama main, no caducado, digest), verifica el sha256 del zip, extrae solo `img/` y deja que la herramienta descarte las fichas de otra versión, territorio o configuración; si algo falla, empieza de cero y lo dice en el log. Resto idéntico a la 1.0.7.
 # ANTERIOR (1.0.7): legacy/workflows/p10-fuentes_v1.0.7_20261126.yml
