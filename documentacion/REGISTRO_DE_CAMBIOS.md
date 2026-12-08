@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.994
+Versión: 1.0.995
 Fecha: 2026-12-08
-Alcance: T-747g — Homologación de siglas autonómicas: 11 comunidades (143 + 37 filas) y estado de las fuentes oficiales
+Alcance: T-758 — P40 no publica un territorio aut sin los votos reagregados de su run (D-292)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t747g-homologacion-autonomicas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:814e1ab5079248957e51fd823f50d394c7b7f15f
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t758-p40-votos-aut.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5075528c5554bd9a98d28c7a8b87f26b82e1ff33
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:814e1ab5079248957e51fd823f50d394c7b7f15f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.995 · [2026-12-08 — T-758 — P40 no publica un territorio aut sin los votos reagregados de su run (D-292)](registro/2026-12-08_t758-p40-votos-aut.md)
 - 1.0.994 · [2026-12-08 — T-747g — Homologación de siglas autonómicas: 11 comunidades (143 + 37 filas) y estado de las fuentes oficiales](registro/2026-12-08_t747g-homologacion-autonomicas.md)
 - 1.0.993 · [2026-12-08 — T-757 — Congelar por contenido la base de los contratos de época](registro/2026-12-08_t757-congelar-base-epoca.md)
 - 1.0.992 · [2026-12-08 — T-744 — «Regenerar desde la fuente acreditada» planifica la acreditación pre-M04](registro/2026-12-08_t744-regenerar-acredita.md)
