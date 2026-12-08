@@ -1866,3 +1866,20 @@ ce046b7463ebc97b9145288dd736fca9aff43f8b602ec10f25643824196e8639	24640	legacy/te
 c6f8b20a10a3ae8856a4a8d0533ce2ccea16ad6968c9235cff0b0bf8ecace6a1	23071	legacy/tests/test_t375_p10_equivalencia_v2.0.1_20261203.py
 # T-764: copia de legacy/workflows/ citada solo en cabeceras de otras copias de legacy (no es la última de su workflow), retirada para dejar sitio a la copia de p00-campana 1.5.3. Recuperar: git show 51a370d4aaf96c55a5bd1abff0a45e9aa91749be:<ruta>.
 6a166e91218cb2598fcb03ca0f59cabab2661383261d8667d0b0f6b0bf5066ea	24707	legacy/workflows/_reutilizable-incorporacion-electoral_v1.2.1_20261107.yml
+# T-762 (4/4): copias de archivo/legacy/herramientas y archivo/legacy/tests que ningun fichero fuera de legacy/ citaba (no las ultimas de su herramienta o test), retiradas para que la mudanza de legacy/ (base R015 de 717 ficheros y copias nuevas) no haga crecer el arbol frente a main. Rutas de su commit (con el prefijo archivo/). Recuperar: git show 0c454819107e1f644435305049e72abf435619b5:<ruta sin archivo/>.
+e01a0da23f61ec6d5b40b8087c3220727f72de705dece3013602a4ba004f6f3d	23045	archivo/legacy/tests/test_t375_p10_equivalencia_v2.0.0_20261201.py
+f46fb7345cfdf592cf268894efaa5e133757df350dcfcfbc7c523bf9fe733d59	22868	archivo/legacy/tests/test_t372_p40_equivalencia_v1.0.1_20261203.py
+eae8263ac3f7d415eb845c8a3801b5d29ddcc91a603b61bd9f27ca6687b05dc3	22801	archivo/legacy/herramientas/archivo_origen_v1.0.6_20261202.py
+eae8263ac3f7d415eb845c8a3801b5d29ddcc91a603b61bd9f27ca6687b05dc3	22801	archivo/legacy/herramientas/archivo_origen_v1.0.6_20261123.py
+6e3240876c9121016362025d350e140606d7cec5c1f32f1258749cd2113850c5	22696	archivo/legacy/tests/test_t372_p40_equivalencia_v1.0.0_20261201.py
+506cae07b10863b2f4aaf2f5aa6119b130cd5abd50ae102c20ff4099a838f0ad	22185	archivo/legacy/herramientas/archivo_origen_v1.0.5_20261123.py
+b1d60143226de3f5a701c239158235263489efc8028a95e4503a171c5910a6e6	21110	archivo/legacy/tests/test_legislatura_vigente_v1.2.3_20261130.py
+c698eae2b92c6bd980855eb8dce43594ebefcc5ed8c59763a7f3b6bf7ebe7f14	20752	archivo/legacy/herramientas/reagregacion_autonomicas_v1.4.0_20261203.py
+0f38e175cfbe920f0064c12b6ee65c30df8a3008b7cdf9724f69c9e8f6f3867d	20260	archivo/legacy/tests/test_t462_imagenes_distritos_v1.1.0_20261126.py
+266809b10bcf4cc8881f5823996693beb25830c8e80eff1d45a6130a6b2f0668	20010	archivo/legacy/herramientas/catalogo_procedencia_v1.5.0_20261114.py
+3a70f572075405e3282da9224c1e681a7e16e8f668827157480e0af0b9664d75	19437	archivo/legacy/tests/test_t709_p40_respaldo_r2_v1.0.0_20261203.py
+b50cf29016bde988ea9133146d2d1c7abe1ec16f668b3bbda355ea19ae8926b2	19032	archivo/legacy/herramientas/localizar_artefacto_durable_v1.3.2_20261204.py
+09ba8e7ed4114b9d9a5bb83e33baf5bccfe99dfcfe3cda4261dcf02b43d0919f	18995	archivo/legacy/tests/test_t683_espejo_windows_v1.1.0_20261203.py
+4eea75c78ef773754ee0184536d1159f579001398686e4357c0b5b70eb64bffb	18957	archivo/legacy/herramientas/reagregacion_autonomicas_v1.3.0_20261202.py
+c09e4d415ae0f41bb1a5099ac2e7bbb6614921e184c5b8f9647949e6b0d8bab1	18654	archivo/legacy/herramientas/reagregacion_autonomicas_v1.2.0_20261120.py
+02278ef58ae633123f1576461bd56c390f8e0ce7c432a636dd22d4088ef36517	18501	archivo/legacy/herramientas/localizar_artefacto_durable_v1.3.1_20261202.py
