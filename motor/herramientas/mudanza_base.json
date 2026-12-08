@@ -1,5 +1,5 @@
 {
- "commit_base": "804f4286c0a5e178dbfd9db347b346ec775bbbd5",
+ "commit_base": "366be789e416675321c1f909bcc671a154ab24ac",
  "huellas": {
   "docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013/INFORME.md": "f4c0d7f5d60e9766bb52dff35af8b498b69e28967e18824957d903917d3a2058",
   "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/AUDITORIA_GEOMETRICA_20261026.md": "267ffdcce09fb6029405dbd0d7bb95a188a1ae2d6698740087987d3122d3f7c4",
@@ -251,417 +251,201 @@
   "pruebas/tests/test_preflight_caceres_n08.py": "d5bde02da7d40f2898f3f47efe895bee4999d53259d6a176f04afdbbf94fc2e0"
  },
  "ficheros": {
-  ".claude/rules/diagnostico-local.md": {
-   "origen": ".claude/rules/diagnostico-local.md",
-   "sha256": "7d488e44c95f67687b0871eb3462416188cdb855756470140b4b60249d695bfa"
-  },
-  ".claude/rules/workflows.md": {
-   "origen": ".claude/rules/workflows.md",
-   "sha256": "9f36dbcb68599032688579811888c4ed702c78b2380e3c7e17566affb5603f7a"
-  },
   ".github/workflows/p40-publicacion.yml": {
    "origen": ".github/workflows/p40-publicacion.yml",
-   "sha256": "04cf4b179d7d346ed87ea62c02978a420f365fce30bad812934d44bc4274285e"
+   "sha256": "d3b8da99f01ba3e7a973cea87509ab732c6dcef92d5bf2752a6808ada7a72c16"
   },
   ".github/workflows/p90-automatico.yml": {
    "origen": ".github/workflows/p90-automatico.yml",
-   "sha256": "62e78b15e21fa45c9a2e78620b29e8968fdcc85632ba98b3972f54519c9a040d"
-  },
-  ".gitignore": {
-   "origen": ".gitignore",
-   "sha256": "1466610ab63fdc83c5c95c0ea346b36291c0e6afca7c59b3804736bf104938b6"
-  },
-  "README.md": {
-   "origen": "README.md",
-   "sha256": "6f9f1f4d63ac2a406eea3d11afb732973e45f17cd52176c7a990ed05fb01dab3"
-  },
-  "documentacion/AVISOS_LICENCIA.md": {
-   "origen": "documentacion/AVISOS_LICENCIA.md",
-   "sha256": "5172ee5609f18e6a858e0f42691102efc514d871a07e2be5b18dbe338ddfa840"
-  },
-  "documentacion/documentacion_publica/docs/metodo.md": {
-   "origen": "documentacion/documentacion_publica/docs/metodo.md",
-   "sha256": "38b8ee842fa6fac3a8d60ee67ac9fa186f60d36b9cf9c4f1a0df753d3ef0f384"
+   "sha256": "6634f09a26af5789530836a3455f5e6473c2a27ef66991a854cf94c3830ef015"
   },
   "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml": {
    "origen": "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml",
-   "sha256": "07563538b4053a6b2d2b98c72fb153825649ff28360d4d0fe6a98a5e513c2d9a"
+   "sha256": "ddd2bdf68f96e6cd8a9f08512e89d8972253a043ee71ce62c790c6a2a7b7104c"
+  },
+  "legacy/workflows/espejo-guiones-so_v1.0.0_20261204.yml": {
+   "origen": "legacy/workflows/espejo-guiones-so_v1.0.0_20261204.yml",
+   "sha256": "fec9c46cd36a7b07bf67ff7f687da4fa9a25eee90bd675198f134dc9f123899b"
   },
   "legacy/workflows/p40-publicacion_v1.0.0_20261116.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.0.0_20261116.yml",
-   "sha256": "831bb3c64aee35d920015b1e6a0fc073341d4c7d457f0e9c923eb69d49cd181c"
+   "sha256": "da5966386b121fa8d606fedb247a6e3ca2987fb263cc4761daaab1404dad4082"
   },
   "legacy/workflows/p40-publicacion_v1.1.0_20261119.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.1.0_20261119.yml",
-   "sha256": "b2f58f6f747eef27a9c2aa228a147e59357bfe83c15c57167c0518399ac32372"
+   "sha256": "aec1d2aa55f0930a24895f970a7690de690c2ed62fecdf7f20d4bd8c9f260721"
   },
   "legacy/workflows/p40-publicacion_v1.10.0_20261201.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.10.0_20261201.yml",
-   "sha256": "6b759083e215e21d474b44d466b4b379ae0fdf186535847b278ce516606cdb19"
+   "sha256": "d5917a867431f060aa9519b781147cc3edefa02d578cd1878f58d8bca72cf49a"
   },
   "legacy/workflows/p40-publicacion_v1.11.0_20261201.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.11.0_20261201.yml",
-   "sha256": "04bd95832569446359e80236b1dc34ba9b08121f868cb8f293d2802e709f7c69"
+   "sha256": "59bed7d728c089f7151058e62134dc57c2b9bfc7510642b14cc5b24937c873a0"
   },
   "legacy/workflows/p40-publicacion_v1.11.1_20261203.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.11.1_20261203.yml",
-   "sha256": "aa3c1f8c939b61939a95eec23fe8baba44ce270820b42a6b27a6a172e9412eba"
+   "sha256": "e4b3e4f017f25c43911d3eab5ec84dda2f977f1d56705057734a097bcd45b51f"
   },
   "legacy/workflows/p40-publicacion_v1.12.0_20261203.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.12.0_20261203.yml",
-   "sha256": "8c8649de09791b3df48e13e30516435566c52004ba7f3c198e55bcaeb3bc08b1"
+   "sha256": "e4ecb9954eca781cc1dbd8806fb329665867a833a307c626ea04fb2c069ee01f"
   },
   "legacy/workflows/p40-publicacion_v1.12.1_20261204.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.12.1_20261204.yml",
-   "sha256": "2b35dee00bbef79516aa4960b793ab12a6fcdc8fe31bcefcf2a0a207ea852fcd"
+   "sha256": "4cb9319fe8e9acdd9b7c604ee38ded7b9bcddeb9d584d033080a398e6de7dff6"
   },
   "legacy/workflows/p40-publicacion_v1.13.0_20261204.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.13.0_20261204.yml",
-   "sha256": "4435a652f18c770177e97031303754f1f39db9778df891c627a0e2b2130d34f7"
+   "sha256": "60d6d9b446aa2b2a7d629dd2f85bc29b0e364e2bb2faccd4f5b0d5c60bd4b66d"
   },
   "legacy/workflows/p40-publicacion_v1.14.0_20261206.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.14.0_20261206.yml",
-   "sha256": "af58fa520afa04f187dab1d26f09260bdb4ada8ad835bb0adea10f7156f0ddae"
+   "sha256": "53e174179f9e30cac57aa8257358d15a274cbabb591bd083badcda5df8d926ac"
   },
   "legacy/workflows/p40-publicacion_v1.2.0_20261120.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.2.0_20261120.yml",
-   "sha256": "bf356198d88071c60a92191981e252d856a70496b38d1eb304446a0d62a90e13"
+   "sha256": "a6c900ba9c05b3b7b664a66ea7a805f39c77b2f9926a50ed3d5722496a927dc3"
   },
   "legacy/workflows/p40-publicacion_v1.3.0_20261120.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.3.0_20261120.yml",
-   "sha256": "75958ffe5cc49ab6d83c5d49dce78f470ab9fb59bbd6e4847bfe17a594347571"
+   "sha256": "0b0d02dfbba5b743c177617efb77ad5cbcfa3e9dda0a151604937bac37568be5"
   },
   "legacy/workflows/p40-publicacion_v1.4.0_20261122.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.4.0_20261122.yml",
-   "sha256": "9b5606c69ab360957874097bcf58b19d02fff7c9088c37ff345c4f07dca47226"
+   "sha256": "e734e63dfe8c09d35eac428018a2e36724e5ade11b5b9777d6521e4e85d01b9e"
   },
   "legacy/workflows/p40-publicacion_v1.5.0_20261123.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.5.0_20261123.yml",
-   "sha256": "e0399760cf6186cdd8afc922350cf1e423457d1e68c7e6ec0ddc6deb301978fa"
+   "sha256": "0c284182beb4cb88331dc421e2ee8789731282e1e69db4de4625cee88016e2b7"
   },
   "legacy/workflows/p40-publicacion_v1.5.1_20261123.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.5.1_20261123.yml",
-   "sha256": "c2f6eac0c1853f5aa0314fee2c93ed7e2dd80439f85302bdb82d200d772de7bd"
+   "sha256": "0d0f4cda4234d7959afe8d733aaca7cd9e688d098d85710c32d411281b95017d"
   },
   "legacy/workflows/p40-publicacion_v1.6.0_20261124.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.6.0_20261124.yml",
-   "sha256": "2b7fe142651b8190d7150799f445c1905188c3a7fb85b9bbf0932c71439b0794"
+   "sha256": "aee678892c32c27339e695598efb085fbc84164700f0f2417890122c98d85a6b"
   },
   "legacy/workflows/p40-publicacion_v1.7.0_20261127.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.7.0_20261127.yml",
-   "sha256": "36f4e1102e9213c7f4b0057d182f8e793fe002e9fb95c6763b40935b84acacf8"
+   "sha256": "70624c9675e9db0750084a9cb4b305a6e27a7862785976897432dda4106fcc0d"
   },
   "legacy/workflows/p40-publicacion_v1.8.0_20261129.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.8.0_20261129.yml",
-   "sha256": "07f42c00c167d64287107c3043ab40953c478805e2279103e56ab0fb7c4b925d"
+   "sha256": "8dd980548a56baff8d8d741efaf34d916178cdca348814c844db9cfcfb82053b"
   },
   "legacy/workflows/p40-publicacion_v1.8.1_20261129.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.8.1_20261129.yml",
-   "sha256": "15219eed136354dec0f0851c60a9c3c0ce8f44dbdf26114e1e95ad8c0badcf9d"
+   "sha256": "3f9c176f07192cc0f8a31b56292a9e1dfc889291aa266cbf469e137612bbe0eb"
   },
   "legacy/workflows/p40-publicacion_v1.8.2_20261130.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.8.2_20261130.yml",
-   "sha256": "c40db2d3cdd681c122d77d3fb6b4b43b5d903118278b389ae17aa9848b938787"
+   "sha256": "90f8d1df7ee1789386d7600b866bda704f37ae64dd931fa7ad922cf98bccd679"
   },
   "legacy/workflows/p40-publicacion_v1.9.0_20261116.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.9.0_20261116.yml",
-   "sha256": "9331733037d59ccec119fa634051f15da8372c64bdb07ebf7ce5e4c9f508cca5"
+   "sha256": "7093ff84427eba378458d039a29a8c1d6ddb0b18cb16d707afebf62a520eb477"
   },
   "legacy/workflows/p90-automatico_v1.10.0_20261208.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.10.0_20261208.yml",
-   "sha256": "87bd9db1aa0fa1a783f4d4edeea7cfdb7169cb39d92b89e8d15bed6948fa4bc6"
-  },
-  "legacy/workflows/p90-automatico_v1.3.0_20261123.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.3.0_20261123.yml",
-   "sha256": "1846a3801c6ea2514f3367add5cb598d38d151a9fda8a5419f0d082cca405552"
-  },
-  "legacy/workflows/p90-automatico_v1.4.0_20261123.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.4.0_20261123.yml",
-   "sha256": "4c3fa6475246833da774ac1957bce1183e7ce175e2f14268930bdcf534c7f955"
-  },
-  "legacy/workflows/p90-automatico_v1.4.1_20261123.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.4.1_20261123.yml",
-   "sha256": "8ef9b0def0c89cf3187cd4c1e939fcf730baef28d410db348a756043744eefc1"
-  },
-  "legacy/workflows/p90-automatico_v1.5.0_20261123.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.5.0_20261123.yml",
-   "sha256": "49953cf054e54b94b6e9b3c930620a445a38bf2534b09f2da5d72fdb384a3682"
-  },
-  "legacy/workflows/p90-automatico_v1.5.1_20261123.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.5.1_20261123.yml",
-   "sha256": "81a3338506224c67e04aacdff96f3f6597c16cf2ea16ff64879f296c723315c5"
-  },
-  "legacy/workflows/p90-automatico_v1.5.2_20261124.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.5.2_20261124.yml",
-   "sha256": "634fb8887652400c86d9f8f6bc0aa6dbb37731751ef4c2af1ad35a620679943c"
-  },
-  "legacy/workflows/p90-automatico_v1.5.3_20261126.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.5.3_20261126.yml",
-   "sha256": "d0644b744ca18a7cb1aefac29ae6e837406114cd7a837e07c361d8515bfc0bb9"
-  },
-  "legacy/workflows/p90-automatico_v1.5.4_20261130.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.5.4_20261130.yml",
-   "sha256": "9c25f5a3cb21dfc4dcbfa0268d12898dbf568dd408545453f502f06813d04cfa"
-  },
-  "legacy/workflows/p90-automatico_v1.5.5_20261130.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.5.5_20261130.yml",
-   "sha256": "ff163784ceee74a8e650ce47b4309caf94a4b2726654b3ca6788d730b9044217"
-  },
-  "legacy/workflows/p90-automatico_v1.5.6_20261130.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.5.6_20261130.yml",
-   "sha256": "a57f37d6e765b1bf4d7307aaab92fdfdf74025f5af44bee9747fc9970d957e93"
-  },
-  "legacy/workflows/p90-automatico_v1.6.0_20261201.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.6.0_20261201.yml",
-   "sha256": "7d32c7d4bf44400831aa025a86fb0f77938de5fba83eee0724b3000e132183a8"
-  },
-  "legacy/workflows/p90-automatico_v1.7.0_20261201.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.7.0_20261201.yml",
-   "sha256": "03dfe4c7dbbefcd5fd9bac650f7fca1458a548010de2dd84068c1f147dc99176"
-  },
-  "legacy/workflows/p90-automatico_v1.7.1_20261201.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.7.1_20261201.yml",
-   "sha256": "05b5df8a8877c2add4d2516c6eae2d23966271559c0c26fde0da3dd3775a5af5"
-  },
-  "legacy/workflows/p90-automatico_v1.7.2_20261201.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.7.2_20261201.yml",
-   "sha256": "bb1bba9e81b5a25b5e5fe72d03c1467ea1b2b08da26bafb0c98e71c76b88814e"
-  },
-  "legacy/workflows/p90-automatico_v1.7.3_20261202.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.7.3_20261202.yml",
-   "sha256": "2a30ad7d18dcfc4eb2f198765fda83aa263f1e2641bea0430218794876ea4055"
-  },
-  "legacy/workflows/p90-automatico_v1.7.4_20261203.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.7.4_20261203.yml",
-   "sha256": "444ac6ee67c5eebc9fbdb58f2da5eaed76da7055c618bdbaec0c89cf125c2921"
-  },
-  "legacy/workflows/p90-automatico_v1.7.5_20261204.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.7.5_20261204.yml",
-   "sha256": "0546b06652272c1290803dc92bc99698cb164302e8d5ecfe0299e9403d32d59c"
-  },
-  "legacy/workflows/p90-automatico_v1.7.6_20261204.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.7.6_20261204.yml",
-   "sha256": "9d4f4f834f065ef8d8e99cb3e5c4bbca01270426d6de68a5464cdba3f45572aa"
-  },
-  "legacy/workflows/p90-automatico_v1.8.0_20261204.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.8.0_20261204.yml",
-   "sha256": "0dfce5421a48c5bdbff76805ce5d8a7ecd83ada94ae550940b573c50b67213dc"
-  },
-  "legacy/workflows/p90-automatico_v1.8.1_20261204.yml": {
-   "origen": "legacy/workflows/p90-automatico_v1.8.1_20261204.yml",
-   "sha256": "31d1e12498222d6c6f6774664dff2bb57c40af9f0f98e8680f1b412e015629b5"
+   "sha256": "8068e153bb6f553dfeaee3cefe437f2545031217c191c3680861585217d162ec"
   },
   "legacy/workflows/p90-automatico_v1.8.2_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.2_20261205.yml",
-   "sha256": "eeb67b9d2c9fdd6ecbbdac7e1ddd4bb37eb707cf09c06be8e824834b17daa0bc"
+   "sha256": "65bc6802362912ce42f10de8f28894be162a571e8d30dc7997c1ee00e4f39f42"
   },
   "legacy/workflows/p90-automatico_v1.8.3_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.3_20261205.yml",
-   "sha256": "b0e55fb327e6002b612c61bc95f09fddf792a8374fd5d1b1f21adbf2e4bfb957"
+   "sha256": "3bfff7652a519fa807993eeacbfc7090ebe0a1523b80593ffbc2d2398c237b44"
   },
   "legacy/workflows/p90-automatico_v1.9.0_20261207.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.9.0_20261207.yml",
-   "sha256": "31419d6b50558618096e12ed253a1cc4160e0843e9e8297ade77143b7ea727f3"
+   "sha256": "95352deed9b163832f987cb4191be107d9bd1adbd98bad07db43be6d64432072"
   },
-  "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml": {
-   "origen": "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml",
-   "sha256": "7bb22fefc7237bd5c75abb08d7e7cfedf677dfa4183877f096dd1c92e75b452e"
-  },
-  "legacy/workflows/validar-productos-publicos_v1.0.3_20261110.yml": {
-   "origen": "legacy/workflows/validar-productos-publicos_v1.0.3_20261110.yml",
-   "sha256": "0159483eeb549ed75705280bfd5acebb09a368eddb055bcafac32a5eb7035ede"
-  },
-  "motor/herramientas/generar_rotacion_visor.py": {
-   "origen": "motor/herramientas/generar_rotacion_visor.py",
-   "sha256": "155e99e443ac511b999f2b9fc265d62f0dcf526a1cb7145b2be334172ed7a565"
-  },
-  "motor/herramientas/generar_territorial_visor.py": {
-   "origen": "motor/herramientas/generar_territorial_visor.py",
-   "sha256": "45e0ca349684d6465e4302babbf64d944a7bceee8da26cf5f9e6a76911b3bb7b"
-  },
-  "pruebas/tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml": {
-   "origen": "pruebas/tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml",
-   "sha256": "f529a369c34342e474b7e4c0770c5b4d699008bdffe3450fb4358c9c289accaa"
+  "legacy/workflows/retirados_20261031/congreso-piloto-leon.yml": {
+   "origen": "legacy/workflows/retirados_20261031/congreso-piloto-leon.yml",
+   "sha256": "7da99372a99828af9eff84b3424ca0c16a99436d6bb6fb141bc56e4c3ba06892"
   },
   "pruebas/tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml": {
    "origen": "pruebas/tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml",
-   "sha256": "f6e247570bcb75216450bc3dcbdfb2a7eee4204061a6c019c7fb0c1db8c88ea7"
+   "sha256": "b66b7f0d68b8688a520742afdb8a71191d46cd33c350e4a2f3eaf38ccc0483e2"
   },
   "pruebas/tests/fixtures/t377_workflows/p40-publicacion_1.0.0.yml": {
    "origen": "pruebas/tests/fixtures/t377_workflows/p40-publicacion_1.0.0.yml",
-   "sha256": "f236e6583580935d478f17ee9ba589aac7794889ea61fdeefd1bc0d48629f145"
+   "sha256": "e9d45416571aca57ae88413a6e2a4fed1dfe7ddf23026204ecbbfa5e3abb4c24"
   },
   "pruebas/tests/fixtures/t379_2a_workflows/p40-publicacion_1.5.0.yml": {
    "origen": "pruebas/tests/fixtures/t379_2a_workflows/p40-publicacion_1.5.0.yml",
-   "sha256": "a91cd7873cff8980f7423697fc5624cdae0b10903fa80302be69bd48700d758a"
-  },
-  "pruebas/tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml": {
-   "origen": "pruebas/tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml",
-   "sha256": "f4a436f91dfa7d5e2563cb002563fb42ca91b36dfcb9af8a604232245c14a196"
+   "sha256": "765e2a2279abe6a288b7c41f705f2c315ecf303a0c80355ee07e04edc51f8fff"
   },
   "pruebas/tests/fixtures/t510/p40-publicacion_1.7.0.yml": {
    "origen": "pruebas/tests/fixtures/t510/p40-publicacion_1.7.0.yml",
-   "sha256": "5a06441ad09bc2ef08896cb003af7b6bdc106d865b78c2d9e03f47a509b0d176"
+   "sha256": "6417d27f8105a2219ae854b89a952c1637374f3de7372415cc56d26431ca5b30"
   },
-  "pruebas/tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml": {
-   "origen": "pruebas/tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml",
-   "sha256": "c5902a653e061a8b2a3744b3d65d1600ca4e0e2a3459e5fe314aaae31c61ee62"
+  "pruebas/tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml": {
+   "origen": "pruebas/tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml",
+   "sha256": "f022d814c627b01a208b3934c2fd37f80bd3d0124ce316fd1c5a6a6797fc635f"
   },
-  "pruebas/tests/test_contador_worker.py": {
-   "origen": "pruebas/tests/test_contador_worker.py",
-   "sha256": "92238fe97924b12485819a17dc72f0f41ec3e97fb221a60c630f7cdbc6c3674e"
+  "pruebas/tests/test_congreso_pilot_adapter.py": {
+   "origen": "pruebas/tests/test_congreso_pilot_adapter.py",
+   "sha256": "28f5bedd1327e7fa4c5fae406b5256f758542724dc7054c5f20ac36598aa714e"
   },
-  "pruebas/tests/test_ensemble_toolkit.py": {
-   "origen": "pruebas/tests/test_ensemble_toolkit.py",
-   "sha256": "47ed313f87be1bd434ebf59d87bf2c5b0b080fa977732e126a25ba0ba56ae6de"
+  "pruebas/tests/test_congreso_piloto_leon.py": {
+   "origen": "pruebas/tests/test_congreso_piloto_leon.py",
+   "sha256": "ae76b3ebeebd8b325e6504123a6576b33213e6d4f4047d3ef7a27f7f7dc8363c"
   },
-  "pruebas/tests/test_modular_interface.py": {
-   "origen": "pruebas/tests/test_modular_interface.py",
-   "sha256": "112993f0f2cdbd04726a8b0f2f9f26efe43fa2d4561625c3245aba69f5d9f337"
+  "pruebas/tests/test_congreso_politica_aprobada.py": {
+   "origen": "pruebas/tests/test_congreso_politica_aprobada.py",
+   "sha256": "36016784a1b5eb11e8fb87fe382baa4334f2d3c3353cce6148e528d988633c2a"
   },
-  "pruebas/tests/test_numeracion_publica.py": {
-   "origen": "pruebas/tests/test_numeracion_publica.py",
-   "sha256": "0ecf548e27018e607c88c517a9220c76085c1c095c10c23556c8d4cb760c7432"
-  },
-  "pruebas/tests/test_t206_texto_padron_2026.py": {
-   "origen": "pruebas/tests/test_t206_texto_padron_2026.py",
-   "sha256": "091b7c6b92515c09bc209569c6e85466810a6aba84a3e1315323a251fe65b9ea"
-  },
-  "pruebas/tests/test_t325_licencia_terceros.py": {
-   "origen": "pruebas/tests/test_t325_licencia_terceros.py",
-   "sha256": "658e4fc99c7ab6633a0abe5a680d28d9d7fcc8c8e8380913bcdec42e952274c7"
-  },
-  "pruebas/tests/test_t366_p90_equivalencia.py": {
-   "origen": "pruebas/tests/test_t366_p90_equivalencia.py",
-   "sha256": "a68424d576461876d8df8aa2a4ad6307da1978dc4549a762b0503e91e5d55ecd"
+  "pruebas/tests/test_congreso_politica_propuesta.py": {
+   "origen": "pruebas/tests/test_congreso_politica_propuesta.py",
+   "sha256": "69fd4bcee2fca2e59cfdff54dc2fb1bc8ae649ed752025d7eb72d2a46e90126e"
   },
   "pruebas/tests/test_t372_p40_equivalencia.py": {
    "origen": "pruebas/tests/test_t372_p40_equivalencia.py",
-   "sha256": "6798fe1a0f955ef2d8f2136b4fdc4df64085e8bf78ee8dd5342221e4f56103b1"
+   "sha256": "bb047275622ed760115df0b14618dad3d9d2d889aaa32122151173460c779f8f"
   },
   "pruebas/tests/test_t377_p20_equivalencia.py": {
    "origen": "pruebas/tests/test_t377_p20_equivalencia.py",
-   "sha256": "67d32ba4c170815b5ef435cf1182c9756a35c8e4c024b51450454141b51a6b5d"
+   "sha256": "c6cf08c59893d4ff0d0b1b17ecdc63aeeef8f8936c3963de2d8096012d9643b6"
   },
   "pruebas/tests/test_t379_2a_entorno_registro.py": {
    "origen": "pruebas/tests/test_t379_2a_entorno_registro.py",
-   "sha256": "bb1dee441fcc1bfaa1133c513b019d72c2fce754d3e048044e8c15f2119e5b07"
-  },
-  "pruebas/tests/test_t419_publicar_doble_vuelta.py": {
-   "origen": "pruebas/tests/test_t419_publicar_doble_vuelta.py",
-   "sha256": "8f7d52c1ac0a5147f61542ddcba53976d236df419e21e7e84d681b456f959072"
-  },
-  "pruebas/tests/test_t428_v4_raiz.py": {
-   "origen": "pruebas/tests/test_t428_v4_raiz.py",
-   "sha256": "5784af6b61fd9511dca03a5a6d4cee332d2819fa0ddfac1b0c9b5c4d5096bb24"
+   "sha256": "4bbbc4d52e9679e4e37ef81d8fe44d0a74ad59b22461392af295a608a7091265"
   },
   "pruebas/tests/test_t510_p40_r2_publicacion.py": {
    "origen": "pruebas/tests/test_t510_p40_r2_publicacion.py",
-   "sha256": "2eed0d63d4785eaf921ba3f1f46ffb604595636afd3c97d4176002d67739b968"
+   "sha256": "346728f195499ddb4e5a9a1ad412d5b72d56ebb6c46c762dd47fef32247856c6"
   },
-  "pruebas/tests/test_t556_p90_entorno_publicacion.py": {
-   "origen": "pruebas/tests/test_t556_p90_entorno_publicacion.py",
-   "sha256": "33f0783b65be604f4a5a9da9b49ad48c14debb3fa0a553e825f5cf8573ca30d1"
+  "pruebas/tests/test_t599_padron_29005.py": {
+   "origen": "pruebas/tests/test_t599_padron_29005.py",
+   "sha256": "9359c800bd2c40f11a11cc550424b28c62934714b325906eccedb4ee1baecc6d"
   },
-  "pruebas/tests/test_visor_analitica.py": {
-   "origen": "pruebas/tests/test_visor_analitica.py",
-   "sha256": "d8e32f36b774cd4b2cb3f769535855d9f22ca9e090c6ad1eb49b59c2f5c78404"
+  "pruebas/tests/test_t683_espejo_ogc.py": {
+   "origen": "pruebas/tests/test_t683_espejo_ogc.py",
+   "sha256": "35817ed211704a88d8933a575ab5471939ced406235aa205ab85dca605ffc981"
   },
-  "pruebas/tests/test_visor_galeria.js": {
-   "origen": "pruebas/tests/test_visor_galeria.js",
-   "sha256": "7a4976692717d5d6dfc6ab159d6a7faa50ceb73386ee320844aeefe41e6f2930"
+  "pruebas/tests/test_t683_espejo_windows.py": {
+   "origen": "pruebas/tests/test_t683_espejo_windows.py",
+   "sha256": "5a4f35af8be54b601f3eb2cf22c911cb77de5da495c097476ea82daeda34c4cc"
   },
-  "pruebas/tests/test_visor_galeria_catalogo.py": {
-   "origen": "pruebas/tests/test_visor_galeria_catalogo.py",
-   "sha256": "c8758d5118929adcc52b4dd11868c8a63d46f1304d3d95a9464212a55dd70dd9"
+  "pruebas/tests/test_t683e_guiones_so.py": {
+   "origen": "pruebas/tests/test_t683e_guiones_so.py",
+   "sha256": "6f9cb6151ecf22f8e615d186ae7f504f82c4a08d2bc6e4efb740fee81d13b48b"
   },
-  "pruebas/tests/test_visor_galeria_integracion.py": {
-   "origen": "pruebas/tests/test_visor_galeria_integracion.py",
-   "sha256": "5504c89b09d0ebb28b8104217b6da8c6155cb5dc1bbd555035c0af9a357591c7"
+  "pruebas/tests/test_t691_espejo_censo2011.py": {
+   "origen": "pruebas/tests/test_t691_espejo_censo2011.py",
+   "sha256": "5c9354f56a0fef21cc704fa828c04839a74e83b6dbd88af96cc2b4d5d30a9e97"
   },
-  "pruebas/tests/test_visor_sin_terceros.py": {
-   "origen": "pruebas/tests/test_visor_sin_terceros.py",
-   "sha256": "a5d00ce9ce213fff4c755a284e7d84bf736c53d1c757c64c5f9dd846b9ec675a"
+  "pruebas/tests/test_t711_espejo_unico.py": {
+   "origen": "pruebas/tests/test_t711_espejo_unico.py",
+   "sha256": "0799ec82844ef588bb75376e0cb7c3110eddf4b92743d219dbdcabd16cf1f1df"
   },
-  "pruebas/tests/test_visor_v2_botones.py": {
-   "origen": "pruebas/tests/test_visor_v2_botones.py",
-   "sha256": "325bd976c2cb984034dd28de6ea0ee501f48253d48b1833e7805dcc641b0f34f"
-  },
-  "pruebas/tests/test_visor_v2_pulido.py": {
-   "origen": "pruebas/tests/test_visor_v2_pulido.py",
-   "sha256": "c805f5f446b7d0efd6554c4e9bef8db535646e88644e02c03bd9316b62549bc5"
-  },
-  "pruebas/tests/test_visor_v2_secciones.py": {
-   "origen": "pruebas/tests/test_visor_v2_secciones.py",
-   "sha256": "34059f0923741dee025d4573666573b43f4d435c5cb75dd8914f1994a598fa84"
-  },
-  "pruebas/tests/test_visor_v2_territorial.py": {
-   "origen": "pruebas/tests/test_visor_v2_territorial.py",
-   "sha256": "54a8a541ddc4bdf6dadc5440e3b318005e13db382c9eba46d8b91db890028171"
-  },
-  "pruebas/tests/test_visor_v3_ui.js": {
-   "origen": "pruebas/tests/test_visor_v3_ui.js",
-   "sha256": "35d85e23b7d71b1f33c1ae1bf2186d711a981c3894c429b0230c15d2726916b6"
-  },
-  "pruebas/tests/test_visor_v4_base.py": {
-   "origen": "pruebas/tests/test_visor_v4_base.py",
-   "sha256": "7383857088b1e3ef77c1f5e2b759ba285cd57249c0797c3791dcfdd150310d59"
-  },
-  "pruebas/tests/test_visor_v4_datos_caidos.js": {
-   "origen": "pruebas/tests/test_visor_v4_datos_caidos.js",
-   "sha256": "95eefee472257b89d114adf6949f7a822173279737f9ac053a16a0000bf92809"
-  },
-  "pruebas/tests/test_visor_v4_datos_caidos_sitio_r2.py": {
-   "origen": "pruebas/tests/test_visor_v4_datos_caidos_sitio_r2.py",
-   "sha256": "b9cf339fc81c89092ae2cbe050febff0118c6a4e5b82f19e6555fa245dc53d8a"
-  },
-  "pruebas/tests/test_visor_v4_epoca.js": {
-   "origen": "pruebas/tests/test_visor_v4_epoca.js",
-   "sha256": "2957dd78c038badfcedfae01373e285c2d1faa858af12c2b0653df8dcc947bfe"
-  },
-  "pruebas/tests/test_visor_v4_explorar.js": {
-   "origen": "pruebas/tests/test_visor_v4_explorar.js",
-   "sha256": "d32a42463b4e724e9aba807f7f55141264e0920854dc4eb8b7aa08f3a766ec97"
-  },
-  "pruebas/tests/test_visor_v4_explorar_aut.js": {
-   "origen": "pruebas/tests/test_visor_v4_explorar_aut.js",
-   "sha256": "cb82311d15cc5b2af7be96ce95aa7db8b65aa69215766eeaf8a4f26f7a8fc44d"
-  },
-  "pruebas/tests/test_visor_v4_explorar_red.js": {
-   "origen": "pruebas/tests/test_visor_v4_explorar_red.js",
-   "sha256": "2a96cc0f1917a90b7984d67ff4f0e3a5f7d1b967d9f7fc665661b5219ee8b36a"
-  },
-  "pruebas/tests/test_visor_v4_fotos.js": {
-   "origen": "pruebas/tests/test_visor_v4_fotos.js",
-   "sha256": "ae2b54048a06147f56d6bbd27a58e1e2634c15e55f2b99044304884043bcf8c7"
-  },
-  "pruebas/tests/test_visor_v4_fotos.py": {
-   "origen": "pruebas/tests/test_visor_v4_fotos.py",
-   "sha256": "e5d443c6a7b7c66236a4d27a83734688cbc8937c4a729d9b29644aedba2c5edc"
-  },
-  "pruebas/tests/test_visor_v4_fuente_no_oficial.js": {
-   "origen": "pruebas/tests/test_visor_v4_fuente_no_oficial.js",
-   "sha256": "6e1e81c4aa84acc9032848370940a1c385f89992e50b9c43c607119098030bea"
-  },
-  "pruebas/tests/test_visor_v4_historico.js": {
-   "origen": "pruebas/tests/test_visor_v4_historico.js",
-   "sha256": "4d0be0db31122ae2c418fb7a260739d3f0a3bc54a595209ba4a1a9d85312200c"
-  },
-  "pruebas/tests/test_visor_v4_peso.py": {
-   "origen": "pruebas/tests/test_visor_v4_peso.py",
-   "sha256": "e361db5f54906b70b9a3273f5a22c8b7db784d832971d71fcd4ae7d72e922428"
-  },
-  "pruebas/tests/test_visor_v4_puntos.js": {
-   "origen": "pruebas/tests/test_visor_v4_puntos.js",
-   "sha256": "05c4e1665d1aa314f27b79422a8095884cd6358851238dd5216713c0e711dc15"
-  },
-  "pruebas/tests/test_visor_v4_texto_padron_2026.py": {
-   "origen": "pruebas/tests/test_visor_v4_texto_padron_2026.py",
-   "sha256": "a7dd4b1eb841bbe55eb89396d9b5809b8d5af99df6fc24948f371cbc6ad418c9"
-  },
-  "pruebas/tests/test_visor_wgs84.py": {
-   "origen": "pruebas/tests/test_visor_wgs84.py",
-   "sha256": "b404431ab74317bce55ae5987590da0ae4ca4f52fca11b10e2648a48164776b5"
+  "pruebas/tests/test_t724c_espejo_en_p90.py": {
+   "origen": "pruebas/tests/test_t724c_espejo_en_p90.py",
+   "sha256": "987681ca3e690f17ae1ea69083482c77d67b08db545590d2dd1fae26a90d7e5b"
   }
  },
  "adaptados": {}

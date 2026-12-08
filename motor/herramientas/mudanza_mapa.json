@@ -1816,9 +1816,8 @@
   "no_mover": [],
   "no_mover_prefijos": [],
   "no_mecanicos": [
-    "motor/herramientas/ver_visor_v2_local.py",
-    "pruebas/tests/test_skills_coherencia.py",
-    "web/visor/v2/construir_vista_previa.py"
+    ".claude/rules/fuentes-oficiales.md",
+    "motor/herramientas/contrato_historico_epoca.py"
   ],
   "generados": [
     "orchestracion/*.json",
