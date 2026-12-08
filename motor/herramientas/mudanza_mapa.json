@@ -1817,6 +1817,7 @@
   "no_mover_prefijos": [],
   "no_mecanicos": [
     ".claude/rules/fuentes-oficiales.md",
+    "legacy/INDICE_RETIRADOS.tsv",
     "motor/herramientas/contrato_historico_epoca.py"
   ],
   "generados": [
