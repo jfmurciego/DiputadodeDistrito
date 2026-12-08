@@ -1,6 +1,6 @@
 # Criterio de aceptación del motor 2 («puede relevar») — T-194
 
-Versión 1.1.0 · 2026-11-10 (T-212: criterio c2) · automatizado en `tests/test_motor2_aceptacion.py` (suite de CI, solo stdlib).
+Versión 1.1.0 · 2026-11-10 (T-212: criterio c2) · automatizado en `pruebas/tests/test_motor2_aceptacion.py` (suite de CI, solo stdlib).
 El motor nuevo puede relevar al canónico si se cumplen **todos** los puntos. Parámetros: N de semillas (`N_CADENAS`, 5) y
 función de calidad (`FUNCION`: D8, T-205) y criterio del núcleo (`CRITERIO`) están al principio del test; los
 fijan T-179, T-180 y T-205.

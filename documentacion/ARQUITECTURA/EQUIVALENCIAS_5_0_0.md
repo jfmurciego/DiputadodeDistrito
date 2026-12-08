@@ -1,10 +1,10 @@
 # Equivalencias viejo → nuevo del corte 5.0.0 (T-198)
 
-GENERADO por `python tests/generar_equivalencias_5_0_0.py`; no editar a mano (lo comprueba
-`tests/test_corte_5_0_0_equivalencias.py`). Fuente de los ids: `motor/configuracion/notacion_territorial.csv` y el
+GENERADO por `python pruebas/tests/generar_equivalencias_5_0_0.py`; no editar a mano (lo comprueba
+`pruebas/tests/test_corte_5_0_0_equivalencias.py`). Fuente de los ids: `motor/configuracion/notacion_territorial.csv` y el
 catálogo; el resto, `documentacion/ARQUITECTURA/CORTE_5_0_0.md` §a-c. Ids nuevos en minúsculas (DECISIÓN 5, pendiente).
 
-Nota: el test de entorno `produccion` (`tests/test_corte_5_0_0_equivalencias.py`) cubre solo la 05 y la 06.
+Nota: el test de entorno `produccion` (`pruebas/tests/test_corte_5_0_0_equivalencias.py`) cubre solo la 05 y la 06.
 
 Separadores (T-215, aceptado por el Planificador): « — » en los nombres de flujo con botón manual (lo exige
 `test_all_manually_dispatchable_workflow_names_are_free_of_middle_dot`); «·» solo en territorios (`NAC01 · Álava`),

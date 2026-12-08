@@ -30,11 +30,11 @@ on:
       - 'motor/inputs/partes/**'
       - 'motor/territorios/congreso/contrato_congreso_2026.json'
       - 'web/visor/congreso/**'
-      - 'tests/test_congreso_pilot_adapter.py'
-      - 'tests/test_congreso_bounded_tree_search.py'
-      - 'tests/test_congreso_piloto_leon.py'
-      - 'tests/test_congreso_physical_audit.py'
-      - 'tests/test_congreso_visor.py'
+      - 'pruebas/tests/test_congreso_pilot_adapter.py'
+      - 'pruebas/tests/test_congreso_bounded_tree_search.py'
+      - 'pruebas/tests/test_congreso_piloto_leon.py'
+      - 'pruebas/tests/test_congreso_physical_audit.py'
+      - 'pruebas/tests/test_congreso_visor.py'
   workflow_dispatch:
 
 permissions:

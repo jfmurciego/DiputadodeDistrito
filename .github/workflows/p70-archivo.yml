@@ -9,7 +9,7 @@
 # ANTERIOR (1.5.0): legacy/workflows/p70-archivo_v1.4.0_20261205.yml
 # CAMBIOS 1.5.0: T-554 (D-287, excepción a D-127): el borrado real de R2 («P73 Podar» con `simular` desmarcado) exige antes la confirmación de un
 #   revisor humano: job nuevo `confirmar_poda` (entorno `irreversible`, sin secretos ni permisos) y `podar` lo necesita con `needs.confirmar_poda.result == 'success'`.
-#   La simulación no pasa por la puerta. `podar` conserva su entorno, sus llaves y su código. Lo vigila tests/test_t554_irreversibles.py.
+#   La simulación no pasa por la puerta. `podar` conserva su entorno, sus llaves y su código. Lo vigila pruebas/tests/test_t554_irreversibles.py.
 # ANTERIOR (1.4.0): legacy/workflows/p70-archivo_v1.4.0_20261205.yml
 # CAMBIOS 1.4.0: T-598b (D-256): P70 lee de R2 lo que P10, P30 y P20 ya no suben a Actions, con la identidad canónica
 #   (motor/herramientas/producto_r2.py `bajar --identidad`, `existe --ficha`) y, para un run anterior a T-598b, de Actions por el envoltorio
@@ -131,7 +131,7 @@ permissions:
   actions: read
 
 env:
-  PYTHONPATH: ${{ github.workspace }}/motor
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
 
 jobs:
   # ---- P71 archivar

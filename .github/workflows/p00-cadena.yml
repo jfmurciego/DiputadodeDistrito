@@ -112,7 +112,7 @@ permissions:
   actions: read
 
 env:
-  PYTHONPATH: ${{ github.workspace }}/motor
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
 
 jobs:
   plan:

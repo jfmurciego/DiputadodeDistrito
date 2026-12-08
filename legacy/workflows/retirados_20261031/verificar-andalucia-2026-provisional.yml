@@ -16,8 +16,8 @@ on:
       - 'motor/herramientas/preflight_preparacion_fuente.py'
       - 'motor/herramientas/validar_paquete_electoral.py'
       - 'motor/territorios/extremadura/config/elecciones/fuentes_oficiales_2025.yaml'
-      - 'tests/test_adaptador_minsait_csv.py'
-      - 'tests/test_preparacion_andalucia_provisional_2026.py'
+      - 'pruebas/tests/test_adaptador_minsait_csv.py'
+      - 'pruebas/tests/test_preparacion_andalucia_provisional_2026.py'
 
 permissions:
   contents: read

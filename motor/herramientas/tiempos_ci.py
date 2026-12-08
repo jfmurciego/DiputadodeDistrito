@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenera `tests/tiempos_ci.json` con los segundos por módulo de una batería de «P90 Automático» (T-583, reparto D-8).
+"""Regenera `pruebas/tests/tiempos_ci.json` con los segundos por módulo de una batería de «P90 Automático» (T-583, reparto D-8).
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1
@@ -9,7 +9,7 @@ FECHA: 2026-12-07
 ESTADO: candidato
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
-MOTIVO: `tests/tiempos_ci.json` era del 07-11: 243 de 521 ficheros sin tiempo (pesaban la mediana) y el reparto LPT de los
+MOTIVO: `pruebas/tests/tiempos_ci.json` era del 07-11: 243 de 521 ficheros sin tiempo (pesaban la mediana) y el reparto LPT de los
   5 grupos de `suite` quedaba desequilibrado (max/min 2,8 de mediana; diseño T-547, #1080).
 QUÉ HACE: lee por la API REST (`gh api`, con reintentos) los logs de los jobs `suite (N)` de un run (la nocturna) y, dentro
   del paso de tests de cada grupo (de la línea «Grupo K/N:» a la primera «Ran N tests»), atribuye a cada módulo el tiempo
@@ -17,7 +17,7 @@ QUÉ HACE: lee por la API REST (`gh api`, con reintentos) los logs de los jobs `
   con docstring cierran «... ok» en la línea siguiente). Escribe {"_fuente", "modulos"} con los módulos ordenados.
 NO HACE: lanzar runs, descargar artefactos ni tocar el reparto (`motor/herramientas/repartir_tests.py` lo usa tal cual).
 
-Uso: python motor/herramientas/tiempos_ci.py --run <id de la nocturna> [--repo dueño/repo] [--salida tests/tiempos_ci.json]
+Uso: python motor/herramientas/tiempos_ci.py --run <id de la nocturna> [--repo dueño/repo] [--salida pruebas/tests/tiempos_ci.json]
      python motor/herramientas/tiempos_ci.py --logs a.log b.log ...   (sin red: logs ya bajados)
 """
 from __future__ import annotations
@@ -102,7 +102,7 @@ def main(argv=None) -> int:
     g.add_argument("--run", type=int)
     g.add_argument("--logs", type=Path, nargs="+")
     ap.add_argument("--repo", default=REPO)
-    ap.add_argument("--salida", type=Path, default=ROOT / "tests" / "tiempos_ci.json")
+    ap.add_argument("--salida", type=Path, default=ROOT / "pruebas/tests" / "tiempos_ci.json")
     a = ap.parse_args(argv)
     textos = logs_del_run(a.repo, a.run) if a.run else [p.read_text(encoding="utf-8") for p in a.logs]
     partes = [tiempos_de_log(t) for t in textos]

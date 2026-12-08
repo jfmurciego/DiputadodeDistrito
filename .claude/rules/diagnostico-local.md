@@ -3,7 +3,7 @@ paths:
   - "motor/modulos/**"
   - "motor/ddd_core/**"
   - "motor/territorios/**"
-  - "tests/**"
+  - "pruebas/tests/**"
 ---
 
 # Diagnóstico local (sin descargar artefactos: desde la sesión cloud dan 403)
