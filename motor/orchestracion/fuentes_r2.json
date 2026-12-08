@@ -7279,6 +7279,11 @@
       "licencia": {
         "estado": "sin acreditar",
         "motivo": "no consta licencia en el repositorio; pedirla al proveedor (el inventario no la inventa)"
+      },
+      "derivados": {
+        "cantabria_mesas.csv": "1332ca7e3d997656ac5c86e63c06f00eb42a2523151f7e7538ecfac26ba331d0",
+        "cantabria_municipios.csv": "71563b270995eea965ee2ad8e66a973839f4cf97453572216d508c82aa46bf46",
+        "como": "hojas Mesas y Municipios volcadas celda a celda con adaptador_oficial_autonomicas.volcar_cantabria (xlrd); los números salen como «39.0»"
       }
     },
     "ibestat_baleares_autonomicas_2023_canonico.csv": {

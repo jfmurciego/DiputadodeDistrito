@@ -11,9 +11,13 @@ get cantabria_DatEscrut_Def_Auto_2023.xls "https://www.cantabria.es/documents/16
 curl -sSL -m 180 -H "Accept: application/json" -o ibestat.json "https://ibestat.es/edatos/apis/statistical-resources/v1.0/datasets/IBESTAT/000199A_000081/1.0?fields=%2Bdata"
 R="$(git -C "$OLDPWD" rev-parse --show-toplevel)"
 python3 -c "import sys; sys.path.insert(0,'$R/motor/herramientas'); import adaptador_oficial_autonomicas as A; print(A.escribir_canonico_baleares('ibestat.json','ibestat_baleares_autonomicas_2023_canonico.csv'))" | grep -qx 0de643eb2d403fec1e69253f699aa3d07d6a9eca2a2e9bed969aef142df73aaf
+pip install -q xlrd >/dev/null 2>&1 || true
+python3 -c "import sys; sys.path.insert(0,'$R/motor/herramientas'); import adaptador_oficial_autonomicas as A, pathlib; A.volcar_cantabria(pathlib.Path('cantabria_DatEscrut_Def_Auto_2023.xls'), pathlib.Path('.'))"
+echo "1332ca7e3d997656ac5c86e63c06f00eb42a2523151f7e7538ecfac26ba331d0  cantabria_mesas.csv
+71563b270995eea965ee2ad8e66a973839f4cf97453572216d508c82aa46bf46  cantabria_municipios.csv" | sha256sum -c -
 sub() { local tag="$1"; shift; gh release view "$tag" -R "$REPO" >/dev/null 2>&1 || gh release create "$tag" -R "$REPO" --title "$tag" --notes "Fuente oficial por mesa/sección (T-747h). Origen y sha256 en motor/orchestracion/fuentes_r2.json."; gh release upload "$tag" "$@" -R "$REPO" --clobber; }
 sub fuente-hauteskundeak-euskadi-202404 euskadi_P24_c.zip
 sub fuente-navarra-datos-abiertos-202305 navarra_escrutinio_parlamento_mesas_2023.csv
 sub fuente-gva-datos-abiertos-202305 resultados-elecciones-autonomicas-1-2023.csv
-sub fuente-cantabria-es-202305 cantabria_DatEscrut_Def_Auto_2023.xls
+sub fuente-cantabria-es-202305 cantabria_DatEscrut_Def_Auto_2023.xls cantabria_mesas.csv cantabria_municipios.csv
 sub fuente-ibestat-202305 ibestat_baleares_autonomicas_2023_canonico.csv

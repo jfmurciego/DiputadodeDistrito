@@ -41,7 +41,10 @@ FUENTES = {
                  "sha256": "3a457408c7d9f01048e066ead0c76177d413cc4ae01281e68982c2f6707a486d", "bytes": 13211676},
     "cantabria": {"territory_id": "aut06", "eleccion": "2023-05-28", "organismo": "cantabria-es",
                   "url": "https://www.cantabria.es/documents/16323/31095795/DatEscrut_Def_Auto_2023_Cantabria.xls/1d402f4a-a879-9e12-13c5-f297fe0b0fc8",
-                  "sha256": "bf9a7c1453babecde900688fdf7ffceeb66231da4fb00b8ace94b5c85670b6fb", "bytes": 353280},
+                  "sha256": "bf9a7c1453babecde900688fdf7ffceeb66231da4fb00b8ace94b5c85670b6fb", "bytes": 353280,
+                  # volcado hoja a hoja del xls con `volcar_cantabria` (xlrd; las celdas numéricas salen como «39.0»); su huella es obligatoria
+                  "volcados": {"cantabria_mesas.csv": "1332ca7e3d997656ac5c86e63c06f00eb42a2523151f7e7538ecfac26ba331d0",
+                               "cantabria_municipios.csv": "71563b270995eea965ee2ad8e66a973839f4cf97453572216d508c82aa46bf46"}},
     # El servidor de eDatos devuelve las mismas observaciones con los códigos de territorio en distinto orden (1 de 4 descargas):
     # la huella estable es la del CSV canónico (`canonico_baleares`), no la del JSON crudo.
     "baleares": {"territory_id": "aut04", "eleccion": "2023-05-28", "organismo": "ibestat",
@@ -243,12 +246,49 @@ def leer_baleares(canonico_csv: Path, ine: set[str]) -> dict:
                 raise ValueError(f"sección que no cuadra con sus mesas: {c}")
         for c, d in mesa_sec.items():
             sec.setdefault(c, d)
-    ra = sum(_int(v) for t, m, c, v in filas if t.endswith("_RA") and t.startswith("ES53") and m == "VOTOS_VALIDOS_CANDIDATURA" and c != "_T" and v not in ("", "-"))
-    return {"secciones": sec, "excluidos_votos": ra, "control": control}
+    ra_p = defaultdict(int)
+    for t, m, c, v in filas:
+        if t.endswith("_RA") and t.startswith("ES53") and m == "VOTOS_VALIDOS_CANDIDATURA" and c != "_T" and v not in ("", "-"):
+            ra_p[c] += _int(v)
+    return {"secciones": sec, "excluidos_votos": sum(ra_p.values()), "control": control, "excluidos_por_partido": dict(ra_p)}
+
+
+# ---------- control contra los totales que publica la propia fuente ----------
+def controlar(comunidad: str, res: dict) -> dict:
+    """Compara las secciones con los totales publicados (más el voto exterior excluido); falla si algo no cuadra."""
+    sec, mal = res["secciones"], []
+    if comunidad == "vasco":
+        por = defaultdict(lambda: defaultdict(int))
+        for c, d in sec.items():
+            for p, v in d.items():
+                por[provincia_vasca(c)][p] += v
+        for prov, ctl in res["control"].items():
+            mal += [(prov, p, por[prov].get(p, 0), x["votos"]) for p, x in ctl.items() if por[prov].get(p, 0) != x["votos"]]
+        esc = {prov: sum(x["escanos"] for x in ctl.values()) for prov, ctl in res["control"].items()}
+    elif comunidad in ("cantabria", "baleares"):
+        tot, ctl = defaultdict(int), res["control"]["CANTABRIA" if comunidad == "cantabria" else "ES53"]
+        for d in sec.values():
+            for p, v in d.items():
+                tot[p] += v
+        ex = res["excluidos_por_partido"]
+        mal += [("region", p, tot.get(p, 0) + ex.get(p, 0), x["votos"]) for p, x in ctl.items() if tot.get(p, 0) + ex.get(p, 0) != x["votos"]]
+        if comunidad == "cantabria":
+            mun = defaultdict(lambda: defaultdict(int))
+            for c, d in sec.items():
+                for p, v in d.items():
+                    mun[c[:5]][p] += v
+            mal += [(m, p, mun[m].get(p, 0), v) for m, ps in res["municipios"].items() for p, v in ps.items() if mun[m].get(p, 0) != v]
+        esc = {"region": sum(x.get("escanos") or 0 for x in ctl.values())} if comunidad == "baleares" else None
+    else:
+        return {"control": "sin totales publicados en la fuente: cuadre por mesa"}
+    if mal:
+        raise ValueError(f"los totales de la fuente no cuadran con las secciones: {mal[:5]}")
+    return {"control": "secciones + voto exterior = totales publicados por la fuente", "escanos_publicados": esc}
 
 
 # ---------- salida ----------
 def escribir(res: dict, comunidad: str, huellas: dict, salida: Path) -> dict:
+    ctl = controlar(comunidad, res)
     sec = res["secciones"]
     salida.mkdir(parents=True, exist_ok=True)
     with (salida / "secciones.csv").open("w", encoding="utf-8", newline="") as f:
@@ -267,24 +307,25 @@ def escribir(res: dict, comunidad: str, huellas: dict, salida: Path) -> dict:
            "fuente": {"url": fu["url"], "organismo": fu["organismo"], "huellas": huellas},
            "secciones": len(sec), "votos_por_partido": dict(sorted(votos.items())),
            "votos_a_candidaturas": sum(votos.values()), "votos_exterior_excluidos": res["excluidos_votos"]}
+    man.update(ctl)
     if res.get("avisos"):
         man["avisos"] = res["avisos"]
     (salida / "MANIFEST.json").write_text(json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     return man
 
 
-def construir(comunidad: str, fuente: Path, salida: Path, fuente2: Path | None = None, raiz: Path = ROOT) -> dict:
+def construir(comunidad: str, fuente: Path, salida: Path, fuente2: Path | None = None, raiz: Path = ROOT, verificar_sha: bool = True):
     ine = _municipios_ine(raiz)
     fu = FUENTES[comunidad]
     huellas = {}
     if comunidad == "baleares":
         huellas["canonico.csv"] = sha256(fuente)
-        if huellas["canonico.csv"] != fu["sha256_canonico"]:
+        if verificar_sha and huellas["canonico.csv"] != fu["sha256_canonico"]:
             raise ValueError(f"sha256 del CSV canónico no coincide: {huellas['canonico.csv']}")
         res = leer_baleares(fuente, ine)
     else:
         h = sha256(fuente)
-        if comunidad != "cantabria" and h != fu["sha256"]:
+        if comunidad != "cantabria" and verificar_sha and h != fu["sha256"]:
             raise ValueError(f"sha256 de {Path(fuente).name} no coincide: {h}")
         huellas[Path(fuente).name] = h
         if comunidad == "vasco":
@@ -295,6 +336,10 @@ def construir(comunidad: str, fuente: Path, salida: Path, fuente2: Path | None =
             res = leer_valencia(fuente, ine)
         else:
             huellas[Path(fuente2).name] = sha256(fuente2)
+            if verificar_sha:
+                for ruta in (fuente, fuente2):
+                    if huellas[Path(ruta).name] != fu["volcados"].get(Path(ruta).name):
+                        raise ValueError(f"sha256 del volcado {Path(ruta).name} no coincide: {huellas[Path(ruta).name]}")
             res = leer_cantabria(fuente, fuente2, ine)
     return escribir(res, comunidad, huellas, salida), res
 
