@@ -1,9 +1,11 @@
 #!/bin/sh
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.5
+# VERSIÓN: 1.0.6
+# CAMBIOS: 1.0.6 (T-762 5/5): solo el sha256 de motor/herramientas/espejo_unico.py (1.0.6, por el de espejo_ine_ogc.py 1.3.2: su tabla de cobertura pasa a archivo/docs/ESTUDIOS/).
 # CAMBIOS: 1.0.5 (T-754, D-295): trae motor/herramientas/espejo_unico.py y fija su sha256 nuevo (por el de espejo_ine_ogc.py y la mudanza del motor a motor/). D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: legacy/espejo_unico_mac_t711_v1.0.4_20261207.sh
-# FECHA: 2026-12-07
+# ANTERIOR: archivo/legacy/espejo_unico_mac_t711_v1.0.5_20261208.sh
+# ANTERIOR (1.0.5): archivo/legacy/espejo_unico_mac_t711_v1.0.4_20261207.sh
+# FECHA: 2026-12-08
 # ESTADO: candidato
 # ANTERIOR (1.0.4): legacy/espejo_unico_mac_t711_v1.0.3_20261207.sh
 # CAMBIOS: 1.0.4 (T-750b): solo el sha256 de herramientas/espejo_unico.py (1.0.4, por el de espejo_ine_ogc.py: su ruta al catálogo pasa a datos/fuentes/). 1.0.3 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.3, por el de subir_fuentes_r2.py 1.3.1). 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo (T-711). Un único guion para el Mac del propietario (zsh o sh) que sustituye a docs/ESTUDIOS/T683_ESPEJO_INE/espejo_mac.sh y a docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac.sh:
@@ -25,7 +27,7 @@ export PATH
 LC_ALL=C
 export LC_ALL
 REPO="jfmurciego/DiputadodeDistrito"
-UNICO_SHA256="6151f94d1e17c054f6ccbbb15d33d005f7be03cc5110f8f0754735217867a1d6"
+UNICO_SHA256="cab64e811bb2aa04b25f53292a6655df62e12ae57ba13fad70a6ed4cb48bc666"
 TRABAJO="${DDD_TRABAJO:-$HOME/ddd-espejo}"
 
 fallo() { echo "ERROR: $1" >&2; exit 1; }
