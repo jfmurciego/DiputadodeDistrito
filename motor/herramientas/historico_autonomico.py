@@ -203,6 +203,7 @@ def _bajar_verificado(url: str, destino: Path, esperado: str | None, headers: di
 
 
 PSEUDO_SECCIONES = ("cera",)  # voto CERA que el Observatorio de La Rioja mete como pseudo-sección (T-131). Cualquier otra clave que no sea un id de 10 cifras falla cerrado.
+# Para admitir otra pseudo-sección (p. ej. «exterior»): verificar antes el fichero real del Observatorio, añadirla aquí y dejarlo en el registro.
 
 
 def comprobar_provincia_obs(datos, ruta: str):

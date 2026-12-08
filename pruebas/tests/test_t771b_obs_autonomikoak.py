@@ -154,25 +154,45 @@ class ControlDeProvincia(unittest.TestCase):
 
 
 class ReagregacionUsaElControl(unittest.TestCase):
-    """Caché local con sha correcto (DDD_OBS_SOLO_CACHE=1, como en P77): `bajar` devuelve los bytes de la caché y el control los juzga."""
-    def caché(self, contenido, ruta="sekzioa/17-202305/26.json"):
+    """Cableado: `procesar()` de reagregacion_autonomicas (con lo demás simulado, sin geopandas) pasa por el control con los bytes de la caché fijada
+    (DDD_OBS_SOLO_CACHE=1, como en P77)."""
+    def correr(self, contenido, control=None):
+        import types
         import reagregacion_autonomicas as ra
-        trabajo = Path(tempfile.mkdtemp())
-        destino = trabajo / "obs" / ruta
-        destino.parent.mkdir(parents=True)
-        destino.write_bytes(contenido)
-        with mock.patch.dict("os.environ", {"DDD_OBS_SOLO_CACHE": "1"}):
-            return ra.bajar(ra.BASE + ruta, destino), ruta
+        td = Path(tempfile.mkdtemp())
+        obs = td / "obs"
+        (obs / "hauteskundea").mkdir(parents=True)
+        (obs / "sekzioa/17-202305").mkdir(parents=True)
+        (obs / "hauteskundea/17-202305.json").write_bytes(b"{}")
+        (obs / "sekzioa/17-202305/26.json").write_bytes(contenido)
+        mapa = td / "mapa.csv"
+        mapa.write_text("seccion,distrito\n2600100001,1\n", encoding="utf-8")
+        a = types.SimpleNamespace(salida=td / "salida", trabajo=td)
+        filas = [{"cod_ine": "17", "mes": "2023-05", "granularidad": "g", "completitud": "c"}]
+        parches = [mock.patch.object(ra, "comunidades_oficiales", lambda *x, **k: False),
+                   mock.patch.object(ra, "completar_composicion", lambda comp, v: (comp, [])),
+                   mock.patch.object(ra, "total_autonomico", lambda d: {}),
+                   mock.patch.dict("os.environ", {"DDD_OBS_SOLO_CACHE": "1"})]
+        if control is not None:
+            parches.append(mock.patch.object(ha, "comprobar_provincia_obs", control))
+        for p in parches:
+            p.start()
+            self.addCleanup(p.stop)
+        ra.procesar("aut17", filas, a, {"sekzioak": {"17-202305": 2023}}, {"26": {}}, {}, {}, {}, set(), mapa=(mapa, "x"))
 
-    def test_cache_buena_pasa(self):
-        crudo, ruta = self.caché(doc(["2600100001"], {"cera": [0, 0, 1, [[0, 1]]]}))
-        self.assertEqual(ha.comprobar_provincia_obs(crudo, ruta), crudo)
-
-    def test_cache_de_otra_provincia_falla_cerrado(self):
-        crudo, ruta = self.caché(doc(["4400100001"]))
+    def test_fichero_de_otra_provincia_en_la_cache_falla_cerrado_en_procesar(self):
         with self.assertRaises(SystemExit) as c:
-            ha.comprobar_provincia_obs(crudo, ruta)
+            self.correr(doc(["4400100001"]))
         self.assertIn("FICHERO_DE_OTRA_PROVINCIA", str(c.exception))
+        self.assertIn("provincia pedida 26", str(c.exception))
+
+    def test_mutacion_sin_la_llamada_al_control_no_falla_por_provincia(self):
+        """Control de mutación: si `procesar` no llamara al control (aquí: control neutro), el fichero de otra provincia seguiría adelante y
+        el fallo, si lo hay, ya no sería de provincia."""
+        try:
+            self.correr(doc(["4400100001"]), control=lambda datos, ruta: datos)
+        except BaseException as exc:  # noqa: BLE001 - cualquier otro fallo posterior vale; lo que no debe salir es el de provincia
+            self.assertNotIn("FICHERO_DE_OTRA_PROVINCIA", str(exc))
 
 
 if __name__ == "__main__":
