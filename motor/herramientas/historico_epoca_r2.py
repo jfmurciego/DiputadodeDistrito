@@ -3,12 +3,12 @@
 """Producto de un mapa por época en R2: empaquetado, MANIFEST con identidad, semáforo y medidas del ensayo (T-599 PR 2; diseño T-395 §4, D-256).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1
-CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+VERSIÓN: 1.1.2
+CAMBIOS: 1.1.2 (T-763): `main()` registra el subcomando `desde-cadena` que ya llamaba p00-campana.yml (fallaba con «invalid choice»): --eleccion, --territorio, --run, --salida, --destino, --segundos (y --raiz solo para pruebas); imprime lo mismo que `empaquetar`. 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Producto histórico por época en R2
-FECHA: 2026-12-07
+FECHA: 2026-12-08
 ESTADO: candidato (ensayo: no publica)
-ANTERIOR: legacy/herramientas/historico_epoca_r2_v1.0.0_20261205.py
+ANTERIOR: legacy/herramientas/historico_epoca_r2_v1.1.1_20261207.py
 CAMBIOS: 1.1.0 (T-599 PR 2b): `ids` (el campo «Territorios» de P00 con ids nacNN_hAAAA_MM pide los distritos de su época), `desde-cadena` (localiza lo que deja `contrato_historico_epoca.py cadena` y empaqueta), `filtrar` (deja en la matriz solo las provincias declaradas del catálogo lateral y lista las apartadas con su causa) y `eleccion-de-clave`. 1.0.0: fichero nuevo (T-599 PR 2a; revisor de #1399: subir con captura real, head-object que distingue «no existe», clave recompuesta y AwsFallo con mensaje de Actions).
 MOTIVO: la cadena `contrato_historico_epoca.py cadena` deja M06, M07/M08 y la PUERTA en carpetas locales del runner; P40 «Histórico» (PR 4)
   necesita leerlos de R2 con un manifiesto que acredite cada fichero, el linaje M06→M08 y el semáforo de D-154.
@@ -317,6 +317,14 @@ def main(argv: list[str] | None = None) -> int:
         e.add_argument(f"--{n}", type=Path, required=True)
     e.add_argument("--destino", type=Path, required=True)
     e.add_argument("--segundos", type=float)
+    d = sub.add_parser("desde-cadena")
+    d.add_argument("--eleccion", required=True)
+    d.add_argument("--territorio", required=True)
+    d.add_argument("--run", required=True)
+    d.add_argument("--salida", type=Path, required=True)
+    d.add_argument("--destino", type=Path, required=True)
+    d.add_argument("--segundos", type=float)
+    d.add_argument("--raiz", type=Path, default=ROOT)  # solo pruebas: el workflow no la pasa
     q = sub.add_parser("ids")
     q.add_argument("--territorios", required=True)
     k = sub.add_parser("eleccion-de-clave")
@@ -337,6 +345,9 @@ def main(argv: list[str] | None = None) -> int:
         if a.cmd == "empaquetar":
             man = empaquetar(a.eleccion, a.territorio, a.run, m06=a.m06, m08=a.m08, puerta=a.puerta, resumen=a.resumen,
                              composicion=a.composicion, destino=a.destino, segundos=a.segundos)
+            print(json.dumps({"historico_id": man["historico_id"], "identidad": man["identidad"], "semaforo": man["semaforo"]}))
+        elif a.cmd == "desde-cadena":
+            man = desde_cadena(a.eleccion, a.territorio, a.run, a.salida, a.destino, segundos=a.segundos, root=a.raiz)
             print(json.dumps({"historico_id": man["historico_id"], "identidad": man["identidad"], "semaforo": man["semaforo"]}))
         elif a.cmd == "ids":
             print(json.dumps(parse_ids(a.territorios), ensure_ascii=False))
