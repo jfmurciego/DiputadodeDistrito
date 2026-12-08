@@ -31,10 +31,10 @@ class VisorV2EnWeb(unittest.TestCase):
         self.assertGreaterEqual(vistas, 2)
 
     def test_la_raiz_ya_no_tiene_visor(self):
-        self.assertFalse((ROOT / "visor" / "v2" / "index.html").exists())
+        self.assertFalse((ROOT / "visor" / "v2" / "index.html").exists())  # mudanza:vieja
         for nombre in WORKFLOWS:
             texto = (ROOT / ".github" / "workflows" / nombre).read_text(encoding="utf-8")
-            self.assertNotRegex(texto, r"(?<![\w/])visor/v2/")
+            self.assertNotRegex(texto, r"(?<![\w/])visor/v2/")  # mudanza:vieja
 
 
 if __name__ == "__main__":
