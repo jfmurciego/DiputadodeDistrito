@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1002
+Versión: 1.0.1003
 Fecha: 2026-12-08
-Alcance: T-762 — Fase 3 de D-293 (3/4): `docs/` residual → `archivo/docs/`
+Alcance: T-764b — el lock exacto no traía hash de ortools para Python 3.12
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t762-archivo-docs.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0c454819107e1f644435305049e72abf435619b5
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t764b-lock-exacto-cp312.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:52981ce02e59b3f40efec1d6d1a0bb2fb756a352
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:0c454819107e1f644435305049e72abf435619b5
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1003 · [2026-12-08 — T-764b — el lock exacto no traía hash de ortools para Python 3.12](registro/2026-12-08_t764b-lock-exacto-cp312.md)
 - 1.0.1002 · [2026-12-08 — T-762 — Fase 3 de D-293 (3/4): `docs/` residual → `archivo/docs/`](registro/2026-12-08_t762-archivo-docs.md)
 - 1.0.1001 · [2026-12-08 — T-764 — los jobs «Histórico» de P00 no instalaban OR-Tools](registro/2026-12-08_t764-historico-ortools.md)
 - 1.0.1000 · [2026-12-08 — T-762 — Fase 3 de D-293 (2/4): `visor/` → `web/visor/`](registro/2026-12-08_t762-web-visor.md)
