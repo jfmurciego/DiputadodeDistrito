@@ -1792,7 +1792,8 @@
     "docs/AUDITORIAS/*.py",
     "docs/ESTUDIOS/T365_*/*.sh",
     "docs/ESTUDIOS/T710_*/*.sh",
-    "archivo/legacy/workflows/**"
+    "archivo/legacy/workflows/**",
+    "motor/configuracion/excepciones_tamano_ficheros.tsv"
   ],
   "contenido_sitio": [
     "web/visor/**/*.html",
@@ -1902,7 +1903,12 @@
   },
   "lineas_sin_tocar": [
     "prefijos_r2",
-    "s3://"
+    "s3://",
+    "legacy/contrato_historico_epoca_",
+    "ANTERIOR: legacy/bajar_fuentes_t365_",
+    "ANTERIOR: legacy/espejo_padron29005_mac_t599_",
+    "ANTERIOR: legacy/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/",
+    "ANTERIOR: legacy/herramientas/subir_fuentes_r2_"
   ],
   "relativas_al_motor": [
     "motor/**",
@@ -1918,6 +1924,11 @@
     "resultados": [
       "docs/**",
       "archivo/docs/**"
+    ],
+    "legacy": [
+      "operacion/infraestructura/ordenes-manuales/**",
+      "pruebas/tests/test_ddd_auto.py",
+      "pruebas/tests/test_codex_simulado_readonly.py"
     ]
   },
   "reemplazos_workflows": [
@@ -1987,6 +1998,26 @@
     {
       "buscar": "    \"docs/ESTUDIOS/espejo_mac.sh\",",
       "por": "    \"archivo/docs/ESTUDIOS/espejo_mac.sh\",",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "/ \"archivo/legacy\").mkdir()",
+      "por": "/ \"archivo/legacy\").mkdir(parents=True)",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "self.assertTrue((ROOT / m.group(1)).is_file(), f\"{rel}: falta {m.group(1)}\")",
+      "por": "self.assertTrue((ROOT / (\"archivo/\" + m.group(1) if m.group(1).startswith(\"legacy/\") else m.group(1))).is_file(), f\"{rel}: falta {m.group(1)}\")  # mudanza:vieja (T-762: el sitio cita el nombre lógico)",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "        if p.name not in {\"motor\", \"legacy\", \".git\"}:\n            os.symlink(p, r / p.name)\n",
+      "por": "        if p.name not in {\"motor\", \"archivo\", \".git\"}:\n            os.symlink(p, r / p.name)\n    for p in (ROOT / \"archivo\").iterdir():  # T-762: archivo/legacy real y vacío; el resto de archivo/, enlazado\n        if p.name != \"legacy\":\n            os.symlink(p, r / \"archivo\" / p.name)\n",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "self.assertTrue((ROOT / c[\"anterior\"]).is_file())",
+      "por": "self.assertTrue((ROOT / \"archivo\" / c[\"anterior\"]).is_file())  # T-762: «anterior» del contrato fijado = nombre lógico (mudanza:vieja)",
       "tambien_legacy": true
     }
   ],

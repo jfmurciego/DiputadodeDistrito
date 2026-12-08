@@ -64,7 +64,7 @@ class IndiceYGrupo(unittest.TestCase):
     def test_cabecera_1_3_1_con_copia_anterior(self):
         txt = (ROOT / "motor/herramientas" / "subir_fuentes_r2.py").read_text(encoding="utf-8")
         self.assertIn("VERSIÓN: 1.3.1", txt)
-        self.assertIn("ANTERIOR: archivo/legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py", txt)
+        self.assertIn("ANTERIOR: legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py", txt)
         if (ROOT / "archivo/legacy/herramientas").is_dir():  # la imagen Docker de CI no lleva archivo/legacy/herramientas
             self.assertTrue((ROOT / "archivo/legacy/herramientas/subir_fuentes_r2_v1.3.0_20261207.py").is_file())
 
@@ -157,7 +157,7 @@ class GuionMac(unittest.TestCase):
         for v in (URL, SHA, str(BYTES), f'TAG="{TAG}"', f'REPO="{S.REPOSITORIO}"'):
             self.assertIn(v, SH)
         self.assertIn("VERSIÓN: 1.0.1", SH)
-        self.assertIn("ANTERIOR: archivo/legacy/espejo_padron29005_mac_t599_v1.0.0_20261206.sh", SH)
+        self.assertIn("ANTERIOR: legacy/espejo_padron29005_mac_t599_v1.0.0_20261206.sh", SH)
         self.assertNotRegex(SH, r"(?i)clobber|-X PATCH|-X DELETE|-X PUT")
         for c in ("NO_DETERMINISTA", "HUELLA_DISTINTA_DEL_INDICE", "ASSET_DISTINTO_DEL_INDICE", "ASSET_DISTINTO_DEL_MANIFIESTO", "ESPEJO_ES_HTML"):
             self.assertIn(c, SH)

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DDD installer 1.2.0, 2026-10-10, candidate local update of existing ddd.
-Predecessor: archivo/legacy/1.1.0/instalar_actualizacion.py; explicit dry-run and backup.
-Origin: original manual launcher; backup in archivo/legacy/1.0.0. Never changes runtime
+Predecessor: legacy/1.1.0/instalar_actualizacion.py; explicit dry-run and backup.
+Origin: original manual launcher; backup in legacy/1.0.0. Never changes runtime
 catalogue, parameters, history, Plan Maestro or ~/.local/bin/ddd.
 """
 import argparse
@@ -25,7 +25,7 @@ def main():
     mode.add_argument('--apply',action='store_true',help='Aplicar actualización local; NO ejecuta el piloto')
     mode.add_argument('--dry-run',action='store_true',help='Inspeccionar sin escrituras (también por defecto)')
     a=p.parse_args();target=a.target.expanduser().resolve()
-    predecessor=BASE/'archivo/legacy/1.0.0/ddd.py'
+    predecessor=BASE/'legacy/1.0.0/ddd.py'
     if digest(target/'ddd.py')!=digest(predecessor):
         raise RuntimeError('Lanzador instalado cambió: revisar nuevo diff antes de aplicar')
     protected=[target/n for n in ('catalogo.json','parametros.json','encargos.json','historial.jsonl')]
@@ -34,7 +34,7 @@ def main():
         if name!='ddd.py' and (target/name).exists():
             raise RuntimeError('Archivo destino ya existe; no se sustituye sin revisión: '+name)
     print('Actualizar el ddd existente:',target)
-    print('Conservar ddd.py en archivo/legacy/1.0.0; catálogo, parámetros e historial permanecen intactos')
+    print('Conservar ddd.py en legacy/1.0.0; catálogo, parámetros e historial permanecen intactos')
     for name in FILES:print(name,digest(BASE/name))
     if not a.apply:
         print('DRY_RUN: cero escrituras. --apply instala; no consume Codex ni ejecuta tareas.')
@@ -45,7 +45,7 @@ def main():
     for original in [target/'ddd.py',*protected]:
         shutil.copy2(original,backup_dir/original.name)
     print('Copia de seguridad:',backup_dir)
-    backup=target/'archivo/legacy/1.0.0/ddd.py'
+    backup=target/'legacy/1.0.0/ddd.py'
     backup.parent.mkdir(parents=True,exist_ok=True)
     if backup.exists() and digest(backup)!=digest(predecessor):
         raise RuntimeError('Predecesor existente contradictorio')

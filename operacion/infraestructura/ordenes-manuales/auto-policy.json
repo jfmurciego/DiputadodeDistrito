@@ -7,7 +7,7 @@
   "changes": "F02 semilla fijada a evidencia revisada; rechazo de fixtures sintéticos; motivo: revisión independiente",
   "reason": "orden explícita de Work",
   "origin": "32 tareas del catálogo manual",
-  "predecessor": "archivo/legacy/1.2.0/auto-policy.json",
+  "predecessor": "legacy/1.2.0/auto-policy.json",
   "authorized_local_tasks": [],
   "formal_pending": [],
   "revalidate": [],

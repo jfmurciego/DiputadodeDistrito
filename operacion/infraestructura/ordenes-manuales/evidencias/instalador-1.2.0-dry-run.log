@@ -1,5 +1,5 @@
 Actualizar el ddd existente: /Users/macbookpro/Desarrollo/DDD-control/ordenes-manuales
-Conservar ddd.py en archivo/legacy/1.0.0; catálogo, parámetros e historial permanecen intactos
+Conservar ddd.py en legacy/1.0.0; catálogo, parámetros e historial permanecen intactos
 ddd.py 112e56d2c2abd66e03d221f83ca31ee79f67b6b1c8ab71d13d07f9861389d55a
 ddd_auto.py a2c67bd11208ddbb3cfa3b6304de258d4f59753af3dca3d8a3c66fb9c0fd3376
 validar_piloto.py 4442773e9774eaa4554ff2fb2a41f7dbe2085868345b274cdae4f841015cf95c

@@ -1,5 +1,5 @@
 DDD auto 1.2.1 — 2026-10-13. Alcance: infraestructura local transversal candidata; cierre BLOCKED por permisos de Git compartido.
-Predecesor: archivo/legacy/1.2.0/AUTO.md; cambios: pin revisado de semilla F02 y rechazo de evidencia sintética; motivo: corrección de revisión independiente.
+Predecesor: legacy/1.2.0/AUTO.md; cambios: pin revisado de semilla F02 y rechazo de evidencia sintética; motivo: corrección de revisión independiente.
 
 Se amplía el ddd existente. No se introduce planificador ni catálogo alternativo: las 32 fichas del catálogo manual se contrastan con estado.json del Plan autoritativo antes de operar. IDs, dependencias, frente, ejecución y aceptación deben coincidir; ciclos, estados desconocidos y discrepancias bloquean. La revisión del Plan se fija por SHA-256 de sus bytes. Los PASS administrativos existentes se conservan y las incoherencias de ascendencia formal se muestran. TECH_PASS requiere validadores y revisión; no constituye cierre administrativo.
 

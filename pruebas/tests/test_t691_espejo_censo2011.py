@@ -85,7 +85,7 @@ class GuionesContraElIndice(unittest.TestCase):
 
     def test_los_dos_guiones_tienen_cabecera_de_gobernanza(self):
         self.assertIn("VERSIÓN: 1.0.1", SH)
-        self.assertIn("ANTERIOR: archivo/legacy/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac_v1.0.0_20261203.sh", SH)
+        self.assertIn("ANTERIOR: legacy/docs/ESTUDIOS/T691_ESPEJO_CENSO2011/espejo_mac_v1.0.0_20261203.sh", SH)
         self.assertIn("VERSION 1.0.0", PS1)
         self.assertIn("ANTERIOR: ninguna (fichero nuevo)", PS1)
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """DDD simulated Codex 1.3.2; 2026-10-13; tests only, no model consumption.
-Predecessor: archivo/legacy/1.3.1/codex_simulado.py. Changes: lossless nested criterion normalization.
+Predecessor: legacy/1.3.1/codex_simulado.py. Changes: lossless nested criterion normalization.
 Reason: preserve every criterion in structured READ_ONLY review output. Does not simulate validators.
 """
 import json

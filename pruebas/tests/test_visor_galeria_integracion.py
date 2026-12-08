@@ -52,7 +52,7 @@ class Integracion(unittest.TestCase):
             self.assertIsNotNone(m, rel)
             # archivo/legacy/ entra solo en parte en la imagen de CI (.dockerignore, sin .git): la copia se comprueba en el árbol git.
             if not m.group(1).startswith("ninguna") and (ROOT / ".git").exists():
-                self.assertTrue((ROOT / m.group(1)).is_file(), f"{rel}: falta {m.group(1)}")
+                self.assertTrue((ROOT / ("archivo/" + m.group(1) if m.group(1).startswith("legacy/") else m.group(1))).is_file(), f"{rel}: falta {m.group(1)}")  # mudanza:vieja (T-762: el sitio cita el nombre lógico)
 
     @unittest.skipUnless(shutil.which("node"), "sin Node en este entorno; ver la PR (hay que añadirla a pruebas-plataforma.yml)")
     def test_comportamiento_en_node(self):

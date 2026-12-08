@@ -685,14 +685,14 @@ class TablaT364b(unittest.TestCase):
     @staticmethod
     def _anterior_valido(ruta: str, eleccion: str) -> bool:
         if eleccion == "2011-11":  # D-200: 1.6.0 desde la 1.5.0 del 23-11
-            return ruta == "archivo/legacy/contrato_historico_epoca_2011_11_v1.6.0_20261207.json"  # T-757
-        return ruta == f"archivo/legacy/contrato_historico_epoca_{eleccion.replace('-', '_')}_v1.3.0_20261207.json"
+            return ruta == "legacy/contrato_historico_epoca_2011_11_v1.6.0_20261207.json"  # T-757
+        return ruta == f"legacy/contrato_historico_epoca_{eleccion.replace('-', '_')}_v1.3.0_20261207.json"
 
     def test_anterior_se_valida_por_forma(self):  # control negativo: ruta mal formada o de otra elección falla
-        self.assertTrue(self._anterior_valido("archivo/legacy/contrato_historico_epoca_2019_11_v1.3.0_20261207.json", "2019-11"))
+        self.assertTrue(self._anterior_valido("legacy/contrato_historico_epoca_2019_11_v1.3.0_20261207.json", "2019-11"))
         for mala in ("", "ninguna (fichero nuevo)", "motor/configuracion/historico_epoca/contrato_2019_11.json",
-                     "archivo/legacy/contrato_historico_epoca_2019_04_v1.3.0_20261207.json",
-                     "archivo/legacy/contrato_historico_epoca_2019_11_v1.2.0_20261117.json"):
+                     "legacy/contrato_historico_epoca_2019_04_v1.3.0_20261207.json",
+                     "legacy/contrato_historico_epoca_2019_11_v1.2.0_20261117.json"):
             self.assertFalse(self._anterior_valido(mala, "2019-11"), mala)
 
     def test_contratos_anclan_las_tablas_nuevas(self):
@@ -705,7 +705,7 @@ class TablaT364b(unittest.TestCase):
                 self.assertEqual(c["version"], "1.7.0" if e == "2011-11" else "1.4.0")  # T-757; T-399; 2011-11: D-185, D-197, D-200
                 self.assertTrue(self._anterior_valido(c["anterior"], e), c["anterior"])  # forma; la imagen de CI no trae archivo/legacy/
                 if (ROOT / ".git").exists() and (ROOT / "archivo/legacy").is_dir():  # existencia solo con árbol completo
-                    self.assertTrue((ROOT / c["anterior"]).is_file())
+                    self.assertTrue((ROOT / "archivo" / c["anterior"]).is_file())  # T-762: «anterior» del contrato fijado = nombre lógico (mudanza:vieja)
                 self.assertIn(self.NUEVAS[e], (ROOT / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/README.md").read_text(encoding="utf-8"))
 
     def test_provincias_apartadas_son_bloqueada_sin_dato(self):

@@ -1,5 +1,5 @@
 """DDD auto 1.2.1; 2026-10-13; directed offline simulation regression.
-Predecessor: archivo/legacy/1.2.0/test_ddd_auto.py.
+Predecessor: legacy/1.2.0/test_ddd_auto.py.
 Changes/reason: F02 seed integrity and positive F03 validator coverage.
 """
 import copy
@@ -436,7 +436,7 @@ class ControllerContracts(unittest.TestCase):
     def test_installer_dry_run_backup_and_protected_history(self):
         with tempfile.TemporaryDirectory() as tmp:
             target=Path(tmp)/'manual';target.mkdir()
-            shutil.copy2(BUNDLE/'archivo/legacy/1.0.0/ddd.py',target/'ddd.py')
+            shutil.copy2(BUNDLE/'legacy/1.0.0/ddd.py',target/'ddd.py')
             for name in ('catalogo.json','parametros.json','encargos.json'):
                 shutil.copy2(BUNDLE/name,target/name)
             (target/'historial.jsonl').write_text('{"task":"F03","result":"TIME_LIMIT"}\n')

@@ -42,10 +42,13 @@ COPIAS = {"registro_electoral.yaml", "preparacion_legislatura_vigente.yaml", "le
 def raiz_temporal(td: Path) -> Path:
     r = td / "r"
     (r / "motor/configuracion").mkdir(parents=True)
-    (r / "archivo/legacy").mkdir()
+    (r / "archivo/legacy").mkdir(parents=True)
     for p in ROOT.iterdir():
-        if p.name not in {"motor", "legacy", ".git"}:
+        if p.name not in {"motor", "archivo", ".git"}:
             os.symlink(p, r / p.name)
+    for p in (ROOT / "archivo").iterdir():  # T-762: archivo/legacy real y vacío; el resto de archivo/, enlazado
+        if p.name != "legacy":
+            os.symlink(p, r / "archivo" / p.name)
     for p in (ROOT / "motor").iterdir():  # T-754: motor/ es un directorio real; dentro, todo enlazado salvo configuracion/
         if p.name != "configuracion":
             os.symlink(p, r / "motor" / p.name)
