@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1005
+Versión: 1.0.1006
 Fecha: 2026-12-08
-Alcance: T-765 — Guía de carpetas en lenguaje claro
+Alcance: T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t765-guia-carpetas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:0b0625cc5433fbdb85c7ebc7a0fa5dc85ae4d890
+Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t762-pr5-espejo-tabla.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:073bc3d9de8b3a5ee048d26f5229e34be8f90f3a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:0b0625cc5433fbdb85c7ebc7a0fa5dc85ae4d890
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1006 · [2026-12-08 — T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS](registro/2026-12-08_claude-t762-pr5-espejo-tabla.md)
 - 1.0.1005 · [2026-12-08 — T-765 — Guía de carpetas en lenguaje claro](registro/2026-12-08_claude-t765-guia-carpetas.md)
 - 1.0.1004 · [2026-12-08 — T-762 — Fase 3 de D-293 (4/4): `legacy/` → `archivo/legacy/`](registro/2026-12-08_t762-archivo-legacy.md)
 - 1.0.1003 · [2026-12-08 — T-764b — el lock exacto no traía hash de ortools para Python 3.12](registro/2026-12-08_t764b-lock-exacto-cp312.md)

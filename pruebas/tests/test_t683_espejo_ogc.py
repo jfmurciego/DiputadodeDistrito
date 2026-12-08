@@ -1,7 +1,9 @@
-# VERSIÓN: 1.1.6
+# VERSIÓN: 1.1.7
+# CAMBIOS: 1.1.7 (T-762 5/5): `cobertura --escribir` escribe la tabla en archivo/docs/ESTUDIOS/T683_ESPEJO_INE/ (ruta literal; antes, en docs/ESTUDIOS/, que ya no existe).
 # CAMBIOS: 1.1.6 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS: 1.1.5 (T-711b): `IndexarEdicion` parte de una copia del índice con las ediciones 2023 y 2024 PENDIENTES (huellas `null`), no del índice vivo: ahora que 2023 y 2024 están indexadas con sus huellas reales, el índice vivo ya no sirve de base para probar que `indexar` rellena una edición pendiente. 1.1.4 (T-722, revisión): sin tocar motor/herramientas/espejo_ine_ogc.py (su sha256 está fijado en el guion del Mac): la fecha de «foto» va a mano en el .md. Reproducción: reproducción sintética de dafcd190 (nac28 y nac29 pasan a 2025: la cifra fija antigua falla y los invariantes pasan) y control negativo. 1.1.3 (T-722): `Ediciones` ya no fija cuentas por edición ni compara la tabla .md con el catálogo vivo (cada cierre de lote las rompía): solo invariantes vivos (71 territorios, sin hueco, ediciones usadas declaradas, suma 71) y el recuento y la tabla sobre un catálogo sintético. 1.1.2 (re-revisión de #1288): la provincia bajada del INE para comparar con un asset ya subido sin manifiesto se valida (respuesta incompleta que el INE sigue dando = para). 1.1.1 (revisión de #1288): manifiesto aplanado sin `sed \n` (sed tipo BSD simulado), SOLO_BAJAR, asset ya subido sin MANIFIESTO publicado (comparar con el INE o parar). 1.1.0 (T-683c): ediciones de seccionado: tabla territorio → edición sin huecos (literales independientes: aut03 → 2023, aut09 → 2024), `añadir-edicion`, `indexar`/`traer` por edición, la adquisición lee el release de cada edición, el guion del Mac con EDICION y con la regla del timeStamp (solo cambia el valor de primer nivel), comparación con un MANIFIESTO escrito por Windows, `for x in $VAR` (zsh no divide). 1.0.2 (también: huella normalizada compartida (sin timeStamp) en indexar, el Mac no soporta la regla del timeStamp, diagnóstico de NO_DETERMINISTA y SOLO_PROVINCIA): completitud de cada provincia (paginada, numberMatched, numberReturned) en el guion del Mac y en `indexar`. 1.0.1: revisión de #1237 sobre el guion 1.0.1: fallo al listar el release, asset nuevo contra el manifiesto publicado, token fuera de los argumentos de curl. 1.0.0: fichero nuevo (T-683 (ii)): espejo de las respuestas OGC del INE y del padrón con huella; espejo disponible, sin pieza, huella distinta, padrón en gzip, guion del Mac con curl/gh simulados, traer/indexar.
-# ANTERIOR: archivo/legacy/tests/test_t683_espejo_ogc_v1.1.4_20261203.py
+# ANTERIOR: archivo/legacy/tests/test_t683_espejo_ogc_v1.1.6_20261208.py
+# ANTERIOR (1.1.6): archivo/legacy/tests/test_t683_espejo_ogc_v1.1.4_20261203.py
 """T-683 (ii): la adquisición prueba primero el espejo (release) y después el OGC, y verifica siempre el sha256 del índice."""
 import gzip
 import hashlib
@@ -894,6 +896,15 @@ class Ediciones(unittest.TestCase):
         self.assertIn("Resumen (territorios canónicos por edición): 2023: 71; total 71.", md)
         self.assertEqual(md, esp.tabla_markdown(sint))
         self.assertEqual(md.count("\n| aut0"), 9)  # aut01-aut09 en la tabla sintética
+
+    def test_cobertura_escribir_usa_la_ruta_movida(self):
+        # T-762 5/5: la carpeta T683 está en archivo/docs/ESTUDIOS (PR3); la ruta esperada es literal, no se toma de esp.TABLA
+        from unittest import mock
+        esperada = Path(esp.__file__).resolve().parents[2] / "archivo/docs/ESTUDIOS/T683_ESPEJO_INE/TABLA_TERRITORIO_EDICION.md"
+        self.assertTrue(esperada.parent.is_dir())
+        with mock.patch("pathlib.Path.write_text", autospec=True) as escrito, redirect_stdout(io.StringIO()):
+            esp.main(["cobertura", "--escribir"])
+        self.assertEqual([c.args[0] for c in escrito.call_args_list], [esperada])
 
     def test_un_hueco_se_detecta(self):
         # sin la edición 2024 en el índice, Cataluña (2024) queda con hueco en sus cuatro provincias

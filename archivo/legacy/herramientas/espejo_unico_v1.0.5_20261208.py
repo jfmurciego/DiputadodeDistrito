@@ -3,13 +3,15 @@
 """Espejo único desde el ordenador del propietario: baja SOLO lo que falta, de cualquier edición o fuente oficial que declaren los índices (T-711).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.5
+CAMBIOS: 1.0.5 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/espejo_unico_v1.0.4_20261207.py
 NOMBRE DE VERSIÓN: Espejo único de fuentes oficiales (OGC del INE por edición + Censo 2011)
-FECHA: 2026-12-06
+FECHA: 2026-12-07
 ESTADO: candidato
-ANTERIOR: legacy/herramientas/espejo_unico_v1.0.0_20261203.py
-CAMBIOS: 1.0.1 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.2.0 añade `29005.csv` al grupo padron; este espejo sigue saltando las tablas csv_bdsc, que van por su propio guion). 1.0.0: fichero nuevo (T-711). Sustituye a los guiones de T-683/T-683c (docs/ESTUDIOS/T683_ESPEJO_INE) y de T-691 (docs/ESTUDIOS/T691_ESPEJO_CENSO2011): en vez de una lista escrita a mano por guion, lee
-  `orchestracion/espejo_ine_ogc_secciones.json` (todas las ediciones y sus 52/53 piezas) y `orchestracion/fuentes_r2.json` (las piezas que P76 toma del release, `subir_fuentes_r2.seleccionar_piezas`), mira
+ANTERIOR (1.0.4): legacy/herramientas/espejo_unico_v1.0.3_20261207.py
+CAMBIOS: 1.0.4 (T-750b): solo el sha256 de `espejo_ine_ogc.py` en AYUDANTES (su ruta al catálogo pasa a `datos/fuentes/`). 1.0.3 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.3.1: el 29005 se toma de su release aunque no tenga MANIFIESTO.json). 1.0.2 (T-747c): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.3.0: `65034.csv.zip` desde el repositorio y cada pieza con su resultado). 1.0.1 (T-599): solo el sha256 de `subir_fuentes_r2.py` en AYUDANTES (1.2.0 añade `29005.csv` al grupo padron; este espejo sigue saltando las tablas csv_bdsc, que van por su propio guion). 1.0.0: fichero nuevo (T-711). Sustituye a los guiones de T-683/T-683c (docs/ESTUDIOS/T683_ESPEJO_INE) y de T-691 (docs/ESTUDIOS/T691_ESPEJO_CENSO2011): en vez de una lista escrita a mano por guion, lee
+  `motor/orchestracion/espejo_ine_ogc_secciones.json` (todas las ediciones y sus 52/53 piezas) y `motor/orchestracion/fuentes_r2.json` (las piezas que P76 toma del release, `subir_fuentes_r2.seleccionar_piezas`), mira
   qué assets ya tiene cada release y baja únicamente los que faltan. Reutiliza `espejo_ine_ogc` (huella_normalizada, validar_provincia, ediciones) y `subir_fuentes_r2` (RELEASE_TAG, seleccionar_piezas): no copia su lógica.
 MOTIVO: Interior, el INE y otros portales rechazan la nube y los runners; la descarga se hace desde casa del propietario. Dos guiones con dos listas se quedaban viejos cada vez que se añadía una edición.
 GARANTÍAS (las de T-683 y T-691): dos descargas comparadas (OGC: iguales o solo difieren en el `timeStamp` de primer nivel, comprobado sobre el texto y con la huella normalizada compartida); sha256 y bytes contra el índice;
@@ -36,6 +38,16 @@ import time
 import urllib.parse
 from dataclasses import dataclass
 from pathlib import Path
+import sys as _sys_t754  # noqa: E402
+from pathlib import Path as _Path_t754  # noqa: E402
+if str(_Path_t754(__file__).resolve().parents[1]) not in _sys_t754.path:  # T-754: los paquetes viven en motor/
+    _sys_t754.path.insert(0, str(_Path_t754(__file__).resolve().parents[1]))
+try:  # T-754: dentro del repositorio; fuera (guion del Mac/Windows) no se trae rutas_logicas
+    from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
+except ImportError:  # pragma: no cover
+    def raiz_motor(root):  # noqa: E302  (T-754: misma regla que herramientas/rutas_logicas.raiz_motor)
+        root = Path(root)
+        return root / "motor" if (root / "motor").is_dir() else root
 
 try:  # dentro del repositorio; el guion lo ejecuta fuera con --fuera-del-repositorio y los trae con su sha256
     from herramientas import espejo_ine_ogc as esp
@@ -47,10 +59,10 @@ REPOSITORIO = "jfmurciego/DiputadodeDistrito"
 UA = "DiputadoDeDistrito/2.1 (+espejo INE)"
 # sha256 de los ayudantes que se descargan fuera del repositorio; un test comprueba que son los de los ficheros (cambiar un ayudante obliga a regenerar el guion)
 AYUDANTES = {
-    "herramientas/espejo_ine_ogc.py": "585bb7dad3f16551f4a49d14b30cf301fe8af3847cf9d7b85bd52ef58b60f27f",
-    "herramientas/subir_fuentes_r2.py": "3006fe683ba5b1ce289770f1129895d7e489b682d2f19229b92ac7f641808894",
+    "motor/herramientas/espejo_ine_ogc.py": "5071dfb8008005cfa0440ad37394d4d8e23184def33d6751a6b1fb13643d0f95",
+    "motor/herramientas/subir_fuentes_r2.py": "cfd34e6c8a247faff0b25fc3bf93a993a264c2037603aa71bbe95710a5994d69",
 }
-INDICES = ("orchestracion/espejo_ine_ogc_secciones.json", "orchestracion/fuentes_r2.json")
+INDICES = ("motor/orchestracion/espejo_ine_ogc_secciones.json", "motor/orchestracion/fuentes_r2.json")
 MAX_SEG = {"ogc": 600, "fuente": 1800, "padron": 7200}
 TRABAJO = Path.home() / "ddd-espejo"
 
@@ -399,7 +411,7 @@ def preparar_fuera(env, raiz: Path) -> None:
         destino = raiz / ruta
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_bytes(env.gh_bytes([f"repos/{REPOSITORIO}/contents/{ruta}?ref=main"]))
-    sys.path.insert(0, str(raiz))
+    sys.path.insert(0, str(raiz_motor(raiz)))
     from herramientas import espejo_ine_ogc as e, subir_fuentes_r2 as s  # noqa: E402
     esp, S = e, s
 
