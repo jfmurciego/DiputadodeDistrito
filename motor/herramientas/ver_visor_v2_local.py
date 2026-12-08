@@ -3,12 +3,14 @@
 """Ver el visor v2 en local con las secciones censales y la rotación, sin publicar (T-119).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-09 · ESTADO: candidato
-CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/herramientas/ver_visor_v2_local_v1.0.0_20261207.py
+VERSIÓN: 1.0.2 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-762 2/4): el visor v2 vive en web/visor/v2; la URL local pasa a /web/visor/v2/.
+CAMBIOS 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/herramientas/ver_visor_v2_local_v1.0.1_20261208.py
+ANTERIOR (1.0.1): legacy/herramientas/ver_visor_v2_local_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
-QUÉ HACE: reconstruye el seccionado INE 2025 de motor/inputs/partes (sha256 verificado), genera visor/v2/datos/secciones/ y
-  visor/v2/datos/rotacion.json (no versionados) y sirve el repositorio en http://localhost:8000/visor/v2/ (Ctrl+C para parar).
+QUÉ HACE: reconstruye el seccionado INE 2025 de motor/inputs/partes (sha256 verificado), genera web/visor/v2/datos/secciones/ y
+  web/visor/v2/datos/rotacion.json (no versionados) y sirve el repositorio en http://localhost:8000/web/visor/v2/ (Ctrl+C para parar).
   Funciona igual en Windows PowerShell, macOS y Linux. Necesita internet (MapLibre) y geopandas (`pip install geopandas`).
 Uso (desde la raíz del repositorio): python motor/herramientas/ver_visor_v2_local.py [--puerto 8000] [--sin-servidor]
 """
@@ -47,12 +49,12 @@ def main(argv=None) -> int:
     import generar_rotacion_visor as gr
     import generar_secciones_visor as gs
     zp = reconstruir(RAIZ / "motor/inputs" / "reconstruido")
-    gs.generar(zp, RAIZ / "visor" / "v2" / "datos" / "secciones", RAIZ / "motor/datos" / "composicion",
+    gs.generar(zp, RAIZ / "web/visor" / "v2" / "datos" / "secciones", RAIZ / "motor/datos" / "composicion",
                indice=RAIZ / "datos/abiertos" / "INDEX.json")
-    gr.generar(RAIZ / "visor" / "v2" / "datos" / "rotacion.json", RAIZ / "datos" / "resultados" / "historico" / "rotacion", RAIZ / "motor/datos" / "composicion")
+    gr.generar(RAIZ / "web/visor" / "v2" / "datos" / "rotacion.json", RAIZ / "datos" / "resultados" / "historico" / "rotacion", RAIZ / "motor/datos" / "composicion")
     if a.sin_servidor:
         return 0
-    url = f"http://localhost:{a.puerto}/visor/v2/"
+    url = f"http://localhost:{a.puerto}/web/visor/v2/"
     print(f"Abre {url} (elige una provincia, pulsa «Secciones» y acerca el mapa). Ctrl+C para parar.")
     webbrowser.open(url)
     h = functools.partial(http.server.SimpleHTTPRequestHandler, directory=str(RAIZ))

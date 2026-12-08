@@ -109,7 +109,7 @@ Lo que sigue en la raíz hasta la siguiente fase, para no invalidar las huellas 
 | `datos/fuentes/`, `motor/inputs/`, `motor/configuracion/`, `motor/territorios/`, `datos/publicado/` | Catálogo de fuentes oficiales con su huella, entradas y configuración de cada territorio | `datos/` |
 | `motor/herramientas/`, `motor/orchestracion/` | Herramientas de operación y campañas | `operacion/` |
 | `pruebas/tests/` | Las pruebas que vigilan que todo siga funcionando | `pruebas/` |
-| `visor/v2/` | Una versión anterior del visor que aún usa la publicación | `web/` |
+| `web/visor/v2/` | Una versión anterior del visor que aún usa la publicación | `web/` |
 | `docs/`, `legacy/` | Arquitectura, guías, registro de cambios y versiones anteriores | `documentacion/` y `archivo/` |
 
 En la raíz quedan además `README.md`, `LICENSE`, `CITATION.cff` y el `CLAUDE.md` de las sesiones de trabajo.

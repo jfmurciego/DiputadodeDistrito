@@ -1,6 +1,6 @@
 // T-506 · 1.0.0 · 2026-11-26: galeria.js en el modo de Explorar (sinCreditos, soloProvincia) con el catálogo real, sin red.
 const fs = require("fs"), path = require("path"), assert = require("assert");
-const GAL = path.join(__dirname, "../..", "visor", "v2", "galeria");
+const GAL = path.join(__dirname, "../..", "web/visor", "v2", "galeria");
 const cat = JSON.parse(fs.readFileSync(path.join(GAL, "catalogo.json"), "utf8"));
 function nodo(tag) {
   return { tag, children: [], textContent: "", className: "", hidden: false,

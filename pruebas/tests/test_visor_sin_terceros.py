@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 VISOR = ROOT / "web/visor"
-VENDOR = ROOT / "visor" / "v2" / "vendor" / "maplibre-gl" / "5.7.0"
+VENDOR = ROOT / "web/visor" / "v2" / "vendor" / "maplibre-gl" / "5.7.0"
 EXT = re.compile(r"^(https?:)?//", re.I)
 EXT_ANY = re.compile(r"https?://[^\"'`\s)\\\\<>]+")
 # Lista blanca de recursos estáticos: vacía. Los <a> de navegación no cuentan.
@@ -65,14 +65,14 @@ class SinTerceros(unittest.TestCase):
 
     def test_vendor_dentro_de_v2_que_el_sitio_copia_entero(self):
         wf = (ROOT / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
-        self.assertIn("cp -R visor/v2/. /tmp/site-candidate/v2/", wf)
+        self.assertIn("cp -R web/visor/v2/. /tmp/site-candidate/v2/", wf)
         for p in _publicados({".html"}):
             for ref in re.findall(r'(?:src|href)="([^"]*vendor/maplibre-gl/5\.7\.0/[^"]+)"', p.read_text(encoding="utf-8")):
                 base = p.parent  # T-428: web/visor/v4/ se publica en la raíz del sitio (junto a v2/), no en /v4/
                 if (VISOR / "v4") in p.parents or p.parent == VISOR / "v4":
                     base = VISOR / p.parent.relative_to(VISOR / "v4")
                 destino = (base / ref).resolve()
-                if not destino.is_file() and destino.is_relative_to((VISOR / "v2").resolve()):  # visor/v2 se queda en la raíz (T-750): el sitio los junta
+                if not destino.is_file() and destino.is_relative_to((VISOR / "v2").resolve()):  # web/visor/v2 se queda en la raíz (T-750): el sitio los junta
                     destino = ROOT / "visor" / destino.relative_to(VISOR.resolve())  # mudanza:sitio (visor/v2 se queda en la raíz)
                 self.assertTrue(destino.is_file(), (p, ref))
 

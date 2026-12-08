@@ -12,8 +12,8 @@ const fs = require("node:fs"), path = require("node:path"), vm = require("node:v
 const ROOT = path.resolve(__dirname, "../..");
 const source = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/explorar.js"), "utf8");
 const dvSource = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/dv.js"), "utf8");
-const provincias = JSON.parse(fs.readFileSync(path.join(ROOT, "visor/v2/datos/provincias.json"), "utf8"));
-const comunidades = JSON.parse(fs.readFileSync(path.join(ROOT, "visor/v2/datos/comunidades.json"), "utf8"));
+const provincias = JSON.parse(fs.readFileSync(path.join(ROOT, "web/visor/v2/datos/provincias.json"), "utf8"));
+const comunidades = JSON.parse(fs.readFileSync(path.join(ROOT, "web/visor/v2/datos/comunidades.json"), "utf8"));
 const index = JSON.parse(fs.readFileSync(path.join(ROOT, "datos/abiertos/INDEX.json"), "utf8"));
 // Ids del visor (claves de región) desde la tabla maestra, nunca escritos a mano (T-220): AUT01, AUT03 y AUT05.
 const TABLA = fs.readFileSync(path.join(ROOT, "motor/configuracion/notacion_territorial.csv"), "utf8").split("\n").filter(l => /^AUT\d{2},/.test(l));

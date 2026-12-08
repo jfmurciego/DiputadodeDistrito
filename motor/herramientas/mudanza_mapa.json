@@ -1726,7 +1726,8 @@
     "web/visor/v2/**",
     "motor/herramientas/_resolver_ejecucion_completa_core.py",
     "motor/herramientas/anios_evidencia_generacion.py",
-    "operacion/infraestructura/ordenes-manuales/legacy/**"
+    "operacion/infraestructura/ordenes-manuales/legacy/**",
+    "pruebas/tests/test_t430_pruebas_web.py"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",

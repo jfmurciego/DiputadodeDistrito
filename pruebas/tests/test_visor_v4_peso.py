@@ -19,8 +19,8 @@ DATOS_DEL_MAPA = ["../v2/datos/provincias.json", "../v2/datos/comunidades.json",
 
 
 def en_disco(ref: str) -> Path:
-    """`../v2/…` es visor/v2 (se monta junto a v4 al construir el sitio); lo demás es relativo a web/visor/v4/mapa."""
-    return RAIZ / "visor/v2" / ref[len("../v2/"):] if ref.startswith("../v2/") else (MAPA / ref).resolve()
+    """`../v2/…` es web/visor/v2 (se monta junto a v4 al construir el sitio); lo demás es relativo a web/visor/v4/mapa."""
+    return RAIZ / "web/visor/v2" / ref[len("../v2/"):] if ref.startswith("../v2/") else (MAPA / ref).resolve()
 
 
 def recursos():

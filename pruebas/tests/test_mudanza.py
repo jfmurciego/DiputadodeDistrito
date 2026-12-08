@@ -2,11 +2,12 @@
 """Mudanza del repositorio (T-750, D-293): no queda ninguna ruta vieja y la herramienta es idempotente.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.3
+VERSIÓN: 1.0.4
 NOMBRE DE VERSIÓN: Prueba de la mudanza
 FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 fija las huellas con su ruta en motor/ (con
+CAMBIOS: 1.0.4 (T-762 2/4): visor/v2 vive en web/visor/v2: el filtro de productos públicos de P90 debe verlo ahí.
+  1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 fija las huellas con su ruta en motor/ (con
   su ruta `motor/…`); pruebas de `ajuste_raiz` (solo lo que llega a la raíz desde el propio fichero, nunca
   dentro de una cadena ni `x.__file__`) y de los sha256 refijados de las copias de workflows como reescritura mecánica.
   1.0.2 (T-750b): test ligero de huellas contra la rama destino (solo con `.git`, `origin/main` y un diff que toque el mapa o la base) y texto de la excepción sin prometer una
@@ -15,7 +16,8 @@ CAMBIOS: 1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 f
   un sha fijo pasa a `mudanza.py huellas --ref` (el test conserva su control negativo).
   1.0.0: fichero nuevo.
 MOTIVO: la mudanza de la raíz (herramientas/mudanza.py) debe fallar si algún fichero conserva una ruta vieja.
-ANTERIOR: legacy/tests/test_mudanza_v1.0.2_20261208.py
+ANTERIOR: legacy/tests/test_mudanza_v1.0.3_20261208.py
+ANTERIOR (1.0.3): legacy/tests/test_mudanza_v1.0.2_20261208.py
 ANTERIOR (1.0.2): legacy/tests/test_mudanza_v1.0.1_20261207.py
 """
 import importlib.util
@@ -224,7 +226,7 @@ class Mudanza(unittest.TestCase):
         import re
         p90 = (RAIZ / ".github/workflows/p90-automatico.yml").read_text(encoding="utf-8")
         regex = re.search(r"productos='([^']+)'", p90).group(1)
-        for ruta in ("visor/v2/index.html", "web/visor" + "/v4/app.js", "datos/resultados/finales/x.json"):
+        for ruta in ("web/visor/v2/index.html", "web/visor" + "/v4/app.js", "datos/resultados/finales/x.json"):  # T-762: v2 en web/visor
             self.assertRegex(ruta, regex)
 
     def test_reescritura_de_carpetas_homonimas_de_r2_tambien_dentro_de_una_regex(self):

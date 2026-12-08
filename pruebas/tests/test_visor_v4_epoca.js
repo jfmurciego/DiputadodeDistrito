@@ -1,7 +1,7 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de navegador de la capa «Distritos de su época» del Explorar de la V4 (T-599 PR 5b, D-125, D-154; se llama test_visor_v4_* para que la lista RUTAS_WEB y el job `web` de P90 la recojan)
  * VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
- * Monta el sitio como test_visor_v4_historico.js (web/visor/v4 en la raíz, visor/v2 en /v2/, datos/abiertos/INDEX.json) y añade a /data/viewer-results.json los `historico_m08` de dos provincias por elección
+ * Monta el sitio como test_visor_v4_historico.js (web/visor/v4 en la raíz, web/visor/v2 en /v2/, datos/abiertos/INDEX.json) y añade a /data/viewer-results.json los `historico_m08` de dos provincias por elección
  * (Álava en verde, Madrid en ámbar con su aviso) con un M08 sintético en /data/results/epoca/<AAAA-MM>/<nacNN>/<run>/m08.geojson (K franjas del recuadro de la provincia; K = escaños del contrato de la elección,
  * leídos de motor/configuracion/historico_epoca/contrato_AAAA_MM.json). Lo que se prueba es la lectura, el color, la etiqueta y el aviso, no la geometría. Para cada una de las cinco elecciones: el botón
  * #epoca-toggle existe, activarlo pinta solo los distritos de esas dos provincias (K de Álava + K de Madrid) con ganador y color, la etiqueta es «Distritos de <fecha>, con datos de esa época», sale el aviso ámbar,
@@ -33,7 +33,7 @@ const escanos = (anioMes, cod) => JSON.parse(fs.readFileSync(path.join(RAIZ, `mo
 
 function servidor() {
   const idx = JSON.parse(fs.readFileSync(path.join(RAIZ, "datos/abiertos/INDEX.json"), "utf8"));
-  const prov = JSON.parse(fs.readFileSync(path.join(RAIZ, "visor/v2/datos/provincias.json"), "utf8"));
+  const prov = JSON.parse(fs.readFileSync(path.join(RAIZ, "web/visor/v2/datos/provincias.json"), "utf8"));
   const tmp = fs.mkdtempSync(path.join(require("node:os").tmpdir(), "t599-")), rotF = path.join(tmp, "rotacion.json");
   require("node:child_process").execFileSync("python3", [path.join(RAIZ, "motor/herramientas/generar_rotacion_visor.py"), "--salida", rotF], { stdio: "pipe" });
   const rot = JSON.parse(fs.readFileSync(rotF, "utf8"));
