@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1015
+Versión: 1.0.1016
 Fecha: 2026-12-08
-Alcance: T-774 — Histórico 2019-11: la participación aparta las secciones que M07 declara no asignadas
+Alcance: T-773 — Los bajadores autonómicos del seccionado INE usan R2 antes que www.ine.es
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t774-participacion-no-asignadas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b81ee2135a66388dbabcf4ff9f7f4dd16773b177
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t773-seccionados-r2-primero-autonomicas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ad2cb471d23f82294709734cfb605b796862223b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:b81ee2135a66388dbabcf4ff9f7f4dd16773b177
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1016 · [2026-12-08 — T-773 — Los bajadores autonómicos del seccionado INE usan R2 antes que www.ine.es](registro/2026-12-08_t773-seccionados-r2-primero-autonomicas.md)
 - 1.0.1015 · [2026-12-08 — T-774 — Histórico 2019-11: la participación aparta las secciones que M07 declara no asignadas](registro/2026-12-08_claude-t774-participacion-no-asignadas.md)
 - 1.0.1014 · [2026-12-08 — T-771 — Observatorio autonómico: R2 primero y control de provincia](registro/2026-12-08_t771b-obs-autonomikoak.md)
 - 1.0.1013 · [2026-12-08 — T-772 — El histórico toma los seccionados del INE del espejo de R2 antes que de www.ine.es](registro/2026-12-08_t772-seccionados-r2-primero.md)
