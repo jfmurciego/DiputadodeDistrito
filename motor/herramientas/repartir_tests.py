@@ -7,13 +7,13 @@ NOMBRE DE VERSIÓN: Suite en paralelo
 FECHA: 2026-12-08
 ESTADO: candidato
 CAMBIOS: 1.2.0 (T-762, D-293 fase 3): los tests viven en pruebas/tests; el paquete sigue llamándose `tests` (pruebas/ entra en
-  sys.path) y el descubrimiento parte de `pruebas/tests` con raíz de nombres `pruebas`: mismos nombres de módulo y mismas claves
-  de tiempos_ci. 1.1.0 (T-754, D-295, opción A del Planificador): `EXCLUIDOS_DESCUBRIMIENTO` (fichero → motivo) no entra en el
+  sys.path) y el descubrimiento parte de `pruebas/tests` (raíz de nombres = esa carpeta, como en main con `tests`): mismos nombres de
+  módulo y mismas claves de tiempos_ci. 1.1.0 (T-754, D-295, opción A del Planificador): `EXCLUIDOS_DESCUBRIMIENTO` (fichero → motivo) no entra en el
   descubrimiento directo: `pruebas/tests/test_preflight_caceres_n08.py` (huella N08, idéntico a main) lee la disposición plana y lo
   ejecuta `pruebas/tests/test_t754_caceres_montado.py` en un árbol plano montado. El descubrimiento va fichero a fichero (mismo
   cargador, mismo orden); sys.path lleva la raíz del repositorio (como en main) y motor/; el resto, idéntico. 1.0.0: versión inicial.
 MOTIVO: el job `pruebas` tardaba ~13-15 min porque la suite (2.168 tests, ~660 s) corría en un solo proceso.
-QUÉ HACE: descubre exactamente lo mismo que `python -m unittest discover -s pruebas/tests -t pruebas -p 'test_*.py'` (mismo cargador,
+QUÉ HACE: descubre exactamente lo mismo que `python -m unittest discover -s pruebas/tests -p 'test_*.py'` (mismo cargador,
   mismo directorio), toma cada fichero descubierto como unidad, lo pesa con `pruebas/tests/tiempos_ci.json` (los que no
   están pesan la mediana) y reparte las unidades entre N grupos con el algoritmo LPT (la más pesada al grupo menos
   cargado; empates por nombre e índice). El reparto es determinista: todos los grupos calculan la misma partición
@@ -78,8 +78,7 @@ def unidades() -> dict[str, unittest.TestSuite]:
     for ruta in (str(ROOT), str(ROOT / "pruebas"), str(ROOT / "motor")):  # raíz (`archivo.g10`), pruebas/ (`from tests import`, T-762), motor/
         if ruta not in sys.path:
             sys.path.insert(0, ruta)
-    hijos = [h for f in ficheros_descubiertos() for h in unittest.defaultTestLoader.discover(start_dir="pruebas/tests", pattern=f,
-                                                                                               top_level_dir="pruebas")]
+    hijos = [h for f in ficheros_descubiertos() for h in unittest.defaultTestLoader.discover(start_dir="pruebas/tests", pattern=f)]
     salida: dict[str, unittest.TestSuite] = {}
     for i, hijo in enumerate(hijos):
         if hijo.countTestCases() == 0:
