@@ -2475,10 +2475,6 @@
    "origen": "pruebas/tests/test_publicar_diagnostico_auto.py",
    "sha256": "878f598ff8586cfc924761d18be3105637b0fe842842f5aa6575bd1489dc06d2"
   },
-  "pruebas/tests/test_r015_invariantes.py": {
-   "origen": "pruebas/tests/test_r015_invariantes.py",
-   "sha256": "774e2d8fe6c460404840374552a830745124f40340e72472f1872bb1643c7374"
-  },
   "pruebas/tests/test_r016_evidencia_publicada.py": {
    "origen": "pruebas/tests/test_r016_evidencia_publicada.py",
    "sha256": "bd66b207683e5918b6afc3dc723eada391b24df3f30ac5a5d3425aadd006bd76"
@@ -2738,10 +2734,6 @@
   "pruebas/tests/test_t541a_reanudacion.py": {
    "origen": "pruebas/tests/test_t541a_reanudacion.py",
    "sha256": "d85ded0ab7ecc76f3d562eb7537699bc7848307f2263ab20ec0b760af67e63c3"
-  },
-  "pruebas/tests/test_t545_legacy.py": {
-   "origen": "pruebas/tests/test_t545_legacy.py",
-   "sha256": "34b0a5c2e04742b7ed11270ac47dbc62c37ce356d92d201feb538b30def7e90d"
   },
   "pruebas/tests/test_t548_codigo_sin_cita.py": {
    "origen": "pruebas/tests/test_t548_codigo_sin_cita.py",
@@ -3014,10 +3006,6 @@
   "pruebas/tests/test_t748_comparar_particion_p30.py": {
    "origen": "pruebas/tests/test_t748_comparar_particion_p30.py",
    "sha256": "d0b53abf1b8e60d9c42ce36ec78ff1a31d27829b0fb25818f3730860d63185ff"
-  },
-  "pruebas/tests/test_t754_caceres_montado.py": {
-   "origen": "pruebas/tests/test_t754_caceres_montado.py",
-   "sha256": "c32db9f72f1f5d7a41b593a9aac1a9eacdc6de06d68c4627f54304201df760bb"
   },
   "pruebas/tests/test_t78_rol_herramientas.py": {
    "origen": "pruebas/tests/test_t78_rol_herramientas.py",

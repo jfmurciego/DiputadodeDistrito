@@ -562,7 +562,6 @@ pruebas/tests/test_pre_m04_evidence_pipeline.py
 pruebas/tests/test_preparacion_fuentes_reutilizacion.py
 pruebas/tests/test_preparar_portada_v2.py
 pruebas/tests/test_publicar_diagnostico_auto.py
-pruebas/tests/test_r015_invariantes.py
 pruebas/tests/test_r016_evidencia_publicada.py
 pruebas/tests/test_r038_operacion_limpia.py
 pruebas/tests/test_r039_electoral_contract.py
@@ -628,7 +627,6 @@ pruebas/tests/test_t527_espejo_registro.py
 pruebas/tests/test_t529_mapa_almacenamiento.py
 pruebas/tests/test_t530_catalogo_licencias.py
 pruebas/tests/test_t541a_reanudacion.py
-pruebas/tests/test_t545_legacy.py
 pruebas/tests/test_t548_codigo_sin_cita.py
 pruebas/tests/test_t550_enganche_revisor.py
 pruebas/tests/test_t553_permisos_workflows.py
@@ -697,7 +695,6 @@ pruebas/tests/test_t733_p40_minimo_m06_r2.py
 pruebas/tests/test_t741_asambleas_p12.py
 pruebas/tests/test_t745_larioja_p12.py
 pruebas/tests/test_t748_comparar_particion_p30.py
-pruebas/tests/test_t754_caceres_montado.py
 pruebas/tests/test_t78_rol_herramientas.py
 pruebas/tests/test_territory_contract_admission.py
 pruebas/tests/test_visor_analitica.py

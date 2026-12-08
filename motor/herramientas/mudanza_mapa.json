@@ -1827,7 +1827,12 @@
   "no_mover": [],
   "no_mover_prefijos": [],
   "no_mecanicos": [
-    "motor/herramientas/rutas_logicas.py"
+    "motor/herramientas/rutas_logicas.py",
+    "pruebas/tests/test_r015_invariantes.py",
+    "pruebas/tests/test_skills_coherencia.py",
+    "pruebas/tests/test_t545_legacy.py",
+    "pruebas/tests/test_t754_caceres_montado.py",
+    "pruebas/tests/test_t754_huellas_nombre_logico.py"
   ],
   "generados": [
     "orchestracion/*.json",
