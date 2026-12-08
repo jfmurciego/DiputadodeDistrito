@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1009
+Versión: 1.0.1010
 Fecha: 2026-12-08
-Alcance: T-769 — El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo
+Alcance: T-770 — El job de documentación de una PR de solo documentación reparte en 3 grupos y cabe en sus 15 minutos
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t769-espejo-r2-primero.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:43d0c34515a305dc47ddced52ca15efa8eafe682
+Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t770-reparto-documentacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:38e04b6d4e58ff6472affb6fa3f7c97a00501915
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:43d0c34515a305dc47ddced52ca15efa8eafe682
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1010 · [2026-12-08 — T-770 — El job de documentación de una PR de solo documentación reparte en 3 grupos y cabe en sus 15 minutos](registro/2026-12-08_claude-t770-reparto-documentacion.md)
 - 1.0.1009 · [2026-12-08 — T-769 — El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo](registro/2026-12-08_t769-espejo-r2-primero.md)
 - 1.0.1008 · [2026-12-08 — T-767 — DOI de la versión 1.1.0 en la citación y el README](registro/2026-12-08_t767-doi-1-1-0.md)
 - 1.0.1007 · [2026-12-08 — T-766 — El job de documentación no carga el test del árbol plano](registro/2026-12-08_claude-t766-doc-excluidos.md)
