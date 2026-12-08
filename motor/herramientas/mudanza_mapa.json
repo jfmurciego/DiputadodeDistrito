@@ -1775,6 +1775,12 @@
   "no_mecanicos": [
     ".github/CODEOWNERS",
     "motor/herramientas/decidir_auto_merge.py",
+    "motor/herramientas/repartir_tests.py",
+    "motor/herramientas/rutas_logicas.py",
+    "motor/herramientas/verificar_descubrimiento_tests.py",
+    "pruebas/tests/_t696_fragmentos.py",
+    "pruebas/tests/test_ahorro_ci_pruebas.py",
+    "pruebas/tests/test_skills_coherencia.py",
     "pruebas/tests/test_t754_caceres_montado.py"
   ],
   "generados": [
