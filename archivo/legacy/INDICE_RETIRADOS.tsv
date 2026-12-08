@@ -1883,3 +1883,5 @@ b50cf29016bde988ea9133146d2d1c7abe1ec16f668b3bbda355ea19ae8926b2	19032	legacy/he
 4eea75c78ef773754ee0184536d1159f579001398686e4357c0b5b70eb64bffb	18957	legacy/herramientas/reagregacion_autonomicas_v1.3.0_20261202.py
 c09e4d415ae0f41bb1a5099ac2e7bbb6614921e184c5b8f9647949e6b0d8bab1	18654	legacy/herramientas/reagregacion_autonomicas_v1.2.0_20261120.py
 02278ef58ae633123f1576461bd56c390f8e0ce7c432a636dd22d4088ef36517	18501	legacy/herramientas/localizar_artefacto_durable_v1.3.1_20261202.py
+# T-766: copia de legacy/workflows/ sin citas (workflow ya retirado: no existe vivo), retirada para dejar sitio a la copia de p90-automatico 1.11.0. Recuperar: git show a248f6a53989ee6be22bcc5828c4e8f4f023221c:<ruta>.
+881b657dc34d926ad7b1d5b83d4e2d90211f95b8a6eafbfcf87d3ad7742ebed7	6525	legacy/workflows/podar-r2_v1.0.1_20261116.yml
