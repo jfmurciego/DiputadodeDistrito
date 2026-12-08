@@ -124,10 +124,11 @@ def sin_motor(doc):
 P80_OPCION = "huellas del motor"
 P80_DESC_SUFIJO = "; huellas del motor = huellas M05/motor/motor2 de la rama frente a main y a los checkpoints de R2 (solo lectura)"
 P90_PASO = "Guardián de la mudanza del motor — huellas y blobs por nombre lógico (T-754)"
+P90_PASO_T756 = "Topes de tamaño del árbol versionado (T-756; este job trae git, la imagen de la suite no)"
 
 
 def _sin_condiciones_c_d(d):
-    """Condición (c): el alcance «huellas del motor» (pasos del job `comparar_p30`) de P80. Condición (d): el paso del guardián de P90."""
+    """Condición (c): el alcance «huellas del motor» (pasos del job `comparar_p30`) de P80. Condición (d): el paso del guardián de P90. T-756: también el paso del guardián que ejecuta test_t546 (P90 1.11.0)."""
     jobs = d.get("jobs") or {}
     cp = jobs.get("comparar_p30") if d.get("name") == "P80 Verificación del motor" else None
     if isinstance(cp, dict) and "huellas del motor" in str(cp.get("if")):
@@ -144,7 +145,7 @@ def _sin_condiciones_c_d(d):
         ent["description"] = ent["description"].replace(P80_DESC_SUFIJO, "")
     g = jobs.get("guardian") if isinstance(jobs.get("guardian"), dict) else None
     if g and isinstance(g.get("steps"), list):
-        g["steps"] = [s for s in g["steps"] if not (isinstance(s, dict) and s.get("name") == P90_PASO)]
+        g["steps"] = [s for s in g["steps"] if not (isinstance(s, dict) and s.get("name") in (P90_PASO, P90_PASO_T756))]
     return d
 
 

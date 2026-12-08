@@ -57,15 +57,25 @@ class IndiceDeRetirados(unittest.TestCase):
                 self.assertFalse((ROOT / ruta).exists(), "fichero retirado presente: quita su fila o no lo devuelvas")
 
     def test_el_commit_de_recuperacion_existe(self):
-        m = re.search(r"^# commit=([0-9a-f]{40})$", INDICE.read_text(encoding="utf-8"), re.M)
-        self.assertIsNotNone(m, "falta la línea «# commit=<sha>»")
+        commits = re.findall(r"^# commit=([0-9a-f]{40})$", INDICE.read_text(encoding="utf-8"), re.M)
+        self.assertTrue(commits, "falta la línea «# commit=<sha>»")
         if _versionados() is None or not (ROOT / ".git").exists():
             self.skipTest("sin git")
-        r = subprocess.run(["git", "cat-file", "-e", m.group(1) + "^{commit}"], cwd=ROOT, capture_output=True)
-        if r.returncode != 0:
-            r = subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", m.group(1)], cwd=ROOT, capture_output=True)
-            r = subprocess.run(["git", "cat-file", "-e", m.group(1) + "^{commit}"], cwd=ROOT, capture_output=True)
-        self.assertEqual(r.returncode, 0, "el commit desde el que se recupera lo retirado no existe")
+        for c in commits:
+            r = subprocess.run(["git", "cat-file", "-e", c + "^{commit}"], cwd=ROOT, capture_output=True)
+            if r.returncode != 0:
+                subprocess.run(["git", "fetch", "-q", "--depth=1", "origin", c], cwd=ROOT, capture_output=True)
+                r = subprocess.run(["git", "cat-file", "-e", c + "^{commit}"], cwd=ROOT, capture_output=True)
+            self.assertEqual(r.returncode, 0, f"el commit {c} desde el que se recupera lo retirado no existe")
+        # Cada fila se recupera de alguno de esos commits: que el commit CONTENGA el fichero, no solo que exista.
+        filas = _filas()
+        entrada = "".join(f"{c}:{ruta}\n" for c in commits for _, _, ruta in filas).encode("utf-8")
+        r = subprocess.run(["git", "cat-file", "--batch-check"], cwd=ROOT, input=entrada, capture_output=True, check=True)
+        salida = r.stdout.decode("utf-8").splitlines()
+        n = len(filas)
+        faltan = [ruta for k, (_, _, ruta) in enumerate(filas)
+                  if all(salida[j * n + k].endswith(" missing") for j in range(len(commits)))]
+        self.assertEqual(faltan[:5], [], f"{len(faltan)} filas no están en ninguno de los commits de recuperación")
 
 
 class TopesDeTamano(unittest.TestCase):
