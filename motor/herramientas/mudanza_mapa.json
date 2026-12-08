@@ -1791,7 +1791,9 @@
     "datos/**",
     "publicado/**",
     "tests/catalogo_vivo_modulos.json",
-    "tests/tiempos_ci.json"
+    "tests/tiempos_ci.json",
+    "pruebas/tests/catalogo_vivo_modulos.json",
+    "pruebas/tests/tiempos_ci.json"
   ],
   "huellas": [
     "modulos/*",
