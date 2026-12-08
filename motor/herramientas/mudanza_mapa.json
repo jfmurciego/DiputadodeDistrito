@@ -1777,7 +1777,13 @@
     "motor/herramientas/espejo_unico.py",
     "motor/herramientas/espejo_ine_ogc.py",
     "motor/herramientas/subir_fuentes_r2.py",
-    "archivo/legacy/**"
+    "archivo/legacy/**",
+    "motor/herramientas/construir_unidades_internas_m04.py",
+    "motor/herramientas/preparar_particiones_fisicas_m04.py",
+    "motor/herramientas/preparar_unidades_internas.py",
+    "motor/herramientas/preflight_caceres_n08.py",
+    "motor/herramientas/preflight_topologico_nacional.py",
+    "motor/herramientas/modelo_cuantitativo_nacional.py"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
