@@ -1,6 +1,6 @@
 # Diputado de Distrito
 
-[![DOI de concepto](https://zenodo.org/badge/DOI/10.5281/zenodo.24448721.svg)](https://doi.org/10.5281/zenodo.24448721)
+[![DOI de concepto](https://zenodo.org/badge/DOI/10.5281/zenodo.24093967.svg)](https://doi.org/10.5281/zenodo.24093967)
 
 **¿Y si cada diputado respondiera ante una zona concreta y no ante una lista de partido?** Diputado de Distrito dibuja, con datos oficiales y de forma que cualquiera pueda comprobarla, una España dividida en distritos de un solo diputado, y muestra qué habría pasado con los votos reales de unas elecciones ya celebradas.
 
@@ -94,10 +94,10 @@ Por cada provincia se publican los distritos en GeoJSON, el ganador de cada dist
 
 Proyecto: Jesus Murciego (Independent researcher). *Diputado de Distrito: motor reproducible de distritos uninominales*. <https://github.com/jfmurciego/DiputadodeDistrito>. La versión citable y los metadatos están en `CITATION.cff`.
 
-Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la serie es [10.5281/zenodo.24448721](https://doi.org/10.5281/zenodo.24448721) y lleva siempre a la última versión; no es la cita del proyecto entero. Para citar un mapa concreto usa el DOI de su versión; el de la primera, el mapa de Huesca, es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968).
+Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la serie es [10.5281/zenodo.24093967](https://doi.org/10.5281/zenodo.24093967) y lleva siempre a la última versión; no es la cita del proyecto entero. Para citar un mapa concreto usa el DOI de su versión: la última, la 1.1.0, es [10.5281/zenodo.24983393](https://doi.org/10.5281/zenodo.24983393); la primera, el mapa de Huesca, es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968).
 
 <!--
-README rev. 5.0.0-r5 (T-765: guía de carpetas en lenguaje claro; cabecera de versión al final; la licencia del código es PolyForm Strict 1.0.0, T-557)
-**README rev. 5.0.0-r5**
-Anterior: archivo/legacy/docs/README_v5.0.0-r4.md
+README rev. 5.0.0-r6 (T-767: DOI de la serie corregido y DOI de la versión 1.1.0; T-765: guía de carpetas en lenguaje claro; cabecera de versión al final; la licencia del código es PolyForm Strict 1.0.0, T-557)
+**README rev. 5.0.0-r6**
+Anterior: archivo/legacy/docs/README_v5.0.0-r5.md
 -->
