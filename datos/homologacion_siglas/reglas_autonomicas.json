@@ -46,14 +46,13 @@
   {
    "id": "VARIANTE-CS-SIN-FAMILIA",
    "siglas": [
-    "C's",
     "CS"
    ],
    "elecciones": "*",
    "provincias": "*",
    "homologado": "Cs",
    "certeza": "ALTA",
-   "nota": "Misma sigla con distinta escritura (Cs, C's, CS). T-747g: marca de una fuente oficial sin familia del Observatorio (aut03, aut08, aut14), con el mismo criterio que las del Observatorio de la misma marca."
+   "nota": "Misma sigla con distinta escritura (Cs, CS). T-747g: marca de una fuente oficial sin familia del Observatorio (aut03, aut08, aut14), con el mismo criterio que las del Observatorio de la misma marca."
   },
   {
    "id": "PODEMOS-MARCAS-SIN-FAMILIA",

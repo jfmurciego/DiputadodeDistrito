@@ -482,7 +482,7 @@ aut16,202404,PUM+J,1628,PUM+J,PUM+J,ALTA,IDENTIDAD,sekzioa/16-202404/01.json ; s
 aut16,202404,SUMAR,35092,a0,Podemos–Sumar,ALTA,FAMILIA:a0,sekzioa/16-202404/01.json ; sekzioa/16-202404/20.json ; sekzioa/16-202404/48.json,86c78ef9c9439141826c1bc6ebdfc15ab75a01050e96afe4f936a35d24685cfa
 aut16,202404,VOX,21396,a7,VOX,ALTA,FAMILIA:a7,sekzioa/16-202404/01.json ; sekzioa/16-202404/20.json ; sekzioa/16-202404/48.json,86c78ef9c9439141826c1bc6ebdfc15ab75a01050e96afe4f936a35d24685cfa
 aut03,202305,ANDECHA,1217,,ANDECHA,ALTA,SIGLA:VARIANTE-ANDECHA,datos/resultados/doble_vuelta_autonomicas/aut03/202305/aut03_partidos.csv,a5467b8850eddabd8c698627521c907f143e87d8b19ae7e13018452cf06c641c
-aut03,202305,C's,4837,,Cs,ALTA,SIGLA:VARIANTE-CS-SIN-FAMILIA,datos/resultados/doble_vuelta_autonomicas/aut03/202305/aut03_partidos.csv,a5467b8850eddabd8c698627521c907f143e87d8b19ae7e13018452cf06c641c
+aut03,202305,C's,4837,,C's,ALTA,IDENTIDAD,datos/resultados/doble_vuelta_autonomicas/aut03/202305/aut03_partidos.csv,a5467b8850eddabd8c698627521c907f143e87d8b19ae7e13018452cf06c641c
 aut03,202305,FORO ASTURIAS,19492,,FORO ASTURIAS,ALTA,IDENTIDAD,datos/resultados/doble_vuelta_autonomicas/aut03/202305/aut03_partidos.csv,a5467b8850eddabd8c698627521c907f143e87d8b19ae7e13018452cf06c641c
 aut03,202305,IU-MÁS PAÍS-IAS,40435,,IU,MEDIA,SIGLA:IU-MARCA-SIN-FAMILIA,datos/resultados/doble_vuelta_autonomicas/aut03/202305/aut03_partidos.csv,a5467b8850eddabd8c698627521c907f143e87d8b19ae7e13018452cf06c641c
 aut03,202305,PACMA,3094,,PACMA,ALTA,IDENTIDAD,datos/resultados/doble_vuelta_autonomicas/aut03/202305/aut03_partidos.csv,a5467b8850eddabd8c698627521c907f143e87d8b19ae7e13018452cf06c641c

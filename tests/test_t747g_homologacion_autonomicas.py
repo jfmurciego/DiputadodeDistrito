@@ -36,7 +36,7 @@ class TablaAutonomicas(unittest.TestCase):
 
     def test_decisiones_literales(self):
         got = {(f["comunidad"], f["sigla_fuente"]): (f["partido_homologado"], f["nivel_certeza"]) for f in _filas()}
-        esperado = {("aut03", "C's"): ("Cs", "ALTA"), ("aut08", "CS"): ("Cs", "ALTA"),
+        esperado = {("aut03", "C's"): ("C's", "ALTA"), ("aut08", "CS"): ("Cs", "ALTA"),
                     ("aut08", "UNIDAS PODEMOS CLM"): ("Podemos–Sumar", "MEDIA"),
                     ("aut03", "IU-MÁS PAÍS-IAS"): ("IU", "MEDIA"), ("aut14", "PP"): ("PP", "ALTA"),
                     ("aut08", "P.C.P.E."): ("PCPE", "ALTA"), ("aut01", "SALF"): ("SALF", "DECIDIDA")}
