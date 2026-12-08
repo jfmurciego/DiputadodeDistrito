@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.998
+Versión: 1.0.999
 Fecha: 2026-12-08
-Alcance: T-763 — `historico_epoca_r2.py desde-cadena` existía como función pero no como subcomando
+Alcance: T-762 — Fase 3 de D-293 (1/4): `tests/` → `pruebas/tests/`
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t763-desde-cadena.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ac1a75219a85beaa8f5f65e7925f0e17035bb954
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t762-pruebas-tests.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:c7f3f959f70d983c867ec2586925f9d78f143a6b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ac1a75219a85beaa8f5f65e7925f0e17035bb954
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.999 · [2026-12-08 — T-762 — Fase 3 de D-293 (1/4): `tests/` → `pruebas/tests/`](registro/2026-12-08_t762-pruebas-tests.md)
 - 1.0.998 · [2026-12-08 — T-763 — `historico_epoca_r2.py desde-cadena` existía como función pero no como subcomando](registro/2026-12-08_t763-desde-cadena.md)
 - 1.0.997 · [2026-12-08 — T-756 — Árbol por debajo del tope de 820 MB: 42 copias retiradas y t546 con git](registro/2026-12-08_claude-t756-poda-arbol.md)
 - 1.0.996 · [2026-12-08 — T-747h — Fuentes oficiales por mesa de Baleares, Cantabria, Valencia, Navarra y País Vasco, con lector y control](registro/2026-12-08_t747h-fuentes-oficiales-autonomicas.md)
