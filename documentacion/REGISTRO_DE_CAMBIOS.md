@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1004
+Versión: 1.0.1005
 Fecha: 2026-12-08
-Alcance: T-762 — Fase 3 de D-293 (4/4): `legacy/` → `archivo/legacy/`
+Alcance: T-765 — Guía de carpetas en lenguaje claro
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t762-archivo-legacy.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:924ae351664cf2357aedddb4276c1c85c5e2fcf3
+Cambios/motivo: entrada documentacion/registro/2026-12-08_claude-t765-guia-carpetas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:0b0625cc5433fbdb85c7ebc7a0fa5dc85ae4d890
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:924ae351664cf2357aedddb4276c1c85c5e2fcf3
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1005 · [2026-12-08 — T-765 — Guía de carpetas en lenguaje claro](registro/2026-12-08_claude-t765-guia-carpetas.md)
 - 1.0.1004 · [2026-12-08 — T-762 — Fase 3 de D-293 (4/4): `legacy/` → `archivo/legacy/`](registro/2026-12-08_t762-archivo-legacy.md)
 - 1.0.1003 · [2026-12-08 — T-764b — el lock exacto no traía hash de ortools para Python 3.12](registro/2026-12-08_t764b-lock-exacto-cp312.md)
 - 1.0.1002 · [2026-12-08 — T-762 — Fase 3 de D-293 (3/4): `docs/` residual → `archivo/docs/`](registro/2026-12-08_t762-archivo-docs.md)
