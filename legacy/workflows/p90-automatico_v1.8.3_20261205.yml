@@ -365,6 +365,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Funciones del guion de Windows con ficheros de 12 MB en una línea
+        working-directory: pruebas  # T-762: el paquete `tests` vive en pruebas/ (en Windows el PYTHONPATH con «:» no sirve)
         run: python -m unittest tests.test_t683e_guiones_so -v
 
   guardian:

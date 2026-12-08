@@ -1905,6 +1905,11 @@
       "buscar": "PYTHONPATH=/app/motor:/app/tests",
       "por": "PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests",
       "tambien_legacy": true
+    },
+    {
+      "buscar": "en una línea\n        run: python -m unittest tests.test_t683e_guiones_so -v",
+      "por": "en una línea\n        working-directory: pruebas  # T-762: el paquete `tests` vive en pruebas/ (en Windows el PYTHONPATH con «:» no sirve)\n        run: python -m unittest tests.test_t683e_guiones_so -v",
+      "tambien_legacy": true
     }
   ],
   "profundidad_raiz": [
