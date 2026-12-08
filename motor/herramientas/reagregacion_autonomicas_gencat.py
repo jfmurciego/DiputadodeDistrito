@@ -3,10 +3,11 @@
 """Reagregación de las autonómicas de Cataluña desde el fichero OFICIAL de resultados definitivos por mesa de la Generalitat (T-651, D-259).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.1.0 (T-773): el seccionado INE se baja con `ra.bajar_seccionado_ine` (R2 primero con sha de fuentes_r2.json; el sitio solo con ese sha256), no con `ra.bajar` sin huella.
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_gencat_v1.0.1_20261208.py
 MOTIVO: T-651 (D-259). Los votos por sección de aut09 salían del Observatorio (`rol: secundaria`) aunque la declaración
   motor/territorios/aut09/config/elecciones/cataluna_parlament_2024_vigente.yaml fija como fuente el CSV `epc_2024.csv` (espejo de GitHub
   fijado a commit, `expected_sha256`). D-259: el espejo cuenta como oficial si su huella es la del original; el original lo publica la
@@ -45,6 +46,13 @@ ORIGINAL = "https://www.gencat.cat/eleccions/resultatsparlament2024/descarregues
 SIGLAS = {"CAT-JUNTS+": "JUNTS+", "F.N.C": "F.N.C."}  # las de T-421 (alias y bloques aprobados); el resto coincide
 CERA_MUNICIPIO = "998"
 NO_PARTIDO = {"Vots nuls", "Vots en blanc", "Vots a candidatures", "Vots vàlids"}
+
+
+def bajar_seccionado(año, z: Path, cp=None, indice: Path | None = None) -> Path:
+    """T-773: seccionado INE de la elección (caché si ya está): R2 primero con el sha256 de fuentes_r2.json, el sitio solo con ese sha256."""
+    if not z.exists():
+        ra.bajar_seccionado_ine(año, z, cp, indice)
+    return z
 
 
 def declaracion(aut: str, raiz: Path = ROOT) -> dict:
@@ -136,8 +144,7 @@ def procesar(aut: str, a) -> dict:
     if len(cal) != 1 or cal[0].get("vigente") != "si":
         raise SystemExit(f"ELECCION_NO_VIGENTE {aut} {ele}")
     z = a.trabajo / "historicos" / f"seccionado_{año}.zip"
-    if not z.exists():
-        ra.bajar(ra.INE.format(año), z)
+    bajar_seccionado(año, z)
     todos = {año: eqs.leer_seccionado(z)}
     vig_all, pob = eqs.leer_seccionado(a.seccionado), eqs.leer_padron(a.padron)
     ruta_comp, run = ra.composicion_vigente(aut)

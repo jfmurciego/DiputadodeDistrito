@@ -3,7 +3,8 @@
 """Histórico AUTONÓMICO en el Gestor 2.0: plan y paso A (M07/M08) por comunidad y elección, con puerta (T-133).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-08 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.2.0 (T-773): los seccionados INE del paso A (`seccionado_<año>.zip`) se bajan con `historico_campana._bajar_seccionado`: R2 (clave y sha256 de fuentes_r2.json) ANTES que www.ine.es, cuyo TLS desde runners y nube no trae el intermedio FNMT (nunca se desactiva la verificación); el sitio solo vale con el sha256 del MANIFEST del paso B; sin copia válida, ESPEJO_SIN_COPIA_VALIDA con URL y clave. Blob de GitHub y Observatorio, idénticos.
 CAMBIOS: 1.1.0 (T-771): los ficheros `sekzioa/<cca>-<AAAAMM>/<cpro>.json` del Observatorio se toman de la copia fijada en R2 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`)
   ANTES que del sitio vivo (`_bajar_obs`): un objeto de R2 con otro sha256 que el MANIFEST falla cerrado (OBSERVATORIO_R2_HUELLA_DISTINTA) sin probar el sitio; sin objeto
   o sin credenciales sigue el sitio, que solo vale con el sha256 del MANIFEST (OBSERVATORIO_SIN_COPIA_VALIDA si no cuadra). Control de provincia (`comprobar_provincia_obs`, variante de la de T-769: exige el prefijo INE solo a los ids de
@@ -17,7 +18,7 @@ MOTIVO: orden del propietario (09-11): el Gestor lanza TODO el histórico, tambi
   comunidad con sus propias fechas (motor/configuracion/calendario_autonomicas.csv, sin calendario común). Reproduce para
   las comunidades el paso A de las generales (historico_campana.py + historico_m07m08.py).
 CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/historico_autonomico_v1.0.3_20261112.py
+ANTERIOR: archivo/legacy/herramientas/historico_autonomico_v1.1.0_20261208.py
   historico_m07m08.py sin modificarlas)
 QUÉ HACE: `plan(comunidades, explicito)` devuelve, por comunidad, las elecciones del calendario (en alcance, no vigentes,
   con dato por sección en el Observatorio) y lo que falta (M06 publicado en motor/orchestracion/publicaciones_visor.json con
@@ -195,6 +196,14 @@ def escribir_paquete(carpeta: Path, comunidad: str, ele: str, fecha: str, seccio
     return {n.name: eqs.sha256(n) for n in (sv, sp, dic, con)}
 
 
+def _bajar_seccionado_ine(año, destino: Path, esperado: str | None, cp=None, indice: Path | None = None) -> Path:
+    """T-773: seccionado INE del paso A: R2 primero (clave y sha de fuentes_r2.json), el sitio solo con el sha256 del MANIFEST."""
+    import historico_campana as hc
+    if esperado is None:
+        raise SystemExit(f"SIN_HUELLA seccionado_{año}.zip")
+    return hc._bajar_seccionado(str(año), destino, esperado, cp, indice)
+
+
 def _bajar_verificado(url: str, destino: Path, esperado: str | None, headers: dict | None = None) -> Path:
     import historico_campana as hc
     if esperado is None:
@@ -302,7 +311,7 @@ def ejecutar(comunidad: str, trabajo: Path, salida: Path, solo: list[str] | None
     for y in años:  # huellas de los seccionados históricos: las del MANIFEST del paso B (fuente independiente)
         esperado = next(m["fuentes"]["historicos"].get(str(y)) for m in manifiestos.values()
                         if str(y) in m["fuentes"]["historicos"])
-        z = _bajar_verificado(ra.INE.format(y), trabajo / "historicos" / f"seccionado_{y}.zip", esperado)
+        z = _bajar_seccionado_ine(y, trabajo / "historicos" / f"seccionado_{y}.zip", esperado)
         todos[y] = eqs.leer_seccionado(z)
     composicion_m07 = hm.leer_composicion(fichero_por_id(ROOT / "motor/datos/composicion", "{}.csv", comunidad))
     secc, asign, _ = hm.secciones_m06(composicion_m07, seccionado, trabajo / "secciones_m06.geojson.zip", m06, pob)
