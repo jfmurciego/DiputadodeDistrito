@@ -1600,6 +1600,10 @@
     {
       "origen": "docs/ESTUDIOS/T752_CLASIFICACION_DOCS_Y_RAMAS",
       "destino": "archivo/docs/ESTUDIOS/T752_CLASIFICACION_DOCS_Y_RAMAS"
+    },
+    {
+      "origen": "tests",
+      "destino": "pruebas/tests"
     }
   ],
   "se_quedan": {
@@ -1613,7 +1617,6 @@
     "territorios": "modulos/05 lee territorios/<id>/config; el verificador N08 monta territorios/congreso",
     "inputs": "citado por ddd_core, ddd_motor2 y las evidencias N08",
     "herramientas": "modulos/05 invoca herramientas/validar_ejecucion.py; el verificador N08 vive aqui",
-    "tests": "tests/test_preflight_caceres_n08.py (N08) y el verificador N08 monta tests/",
     "legacy": "copias archivadas que las evidencias N08 y ddd_core citan por ruta; Dockerfile/.dockerignore las declaran",
     "docs": "docs/ESTUDIOS/N08_* (evidencias) y docs/ESTUDIOS/T64_* (huella motor2); docs/ESTUDIOS/T599_ESPEJO_PADRON_29005, T683_ESPEJO_INE, T691_ESPEJO_CENSO2011 y T711_ESPEJO_UNICO (guiones del propietario: su sha256 está fijado en espejo_unico.py/espejo_ine_ogc.py y en los guiones; moverlos obligaría a reemplazarlos en el Mac/Windows); docs/ESTUDIOS/T399_2011_SIN_POBLACION (el contrato 2011-11 de configuracion/historico_epoca, con sha256 fijado, cita su CSV)",
     "orchestracion": "ddd_motor2/vigente.py lee orchestracion/publicaciones_visor.json (huella motor2)",
@@ -1712,7 +1715,18 @@
     "motor/configuracion/decisiones/**",
     "tests/test_t297_deslinde_1_1.py",
     "orchestracion/metricas_proceso.json",
-    "motor/orchestracion/metricas_proceso.json"
+    "motor/orchestracion/metricas_proceso.json",
+    "pruebas/tests/fixtures/**",
+    "pruebas/tests/test_preflight_caceres_n08.py",
+    "pruebas/tests/test_mudanza.py",
+    "pruebas/tests/test_t754_huellas_nombre_logico.py",
+    "pruebas/tests/test_t297_deslinde_1_1.py",
+    "documentacion/PLAN*",
+    "documentacion/autorizaciones/**",
+    "visor/v2/**",
+    "web/visor/v2/**",
+    "motor/herramientas/_resolver_ejecucion_completa_core.py",
+    "motor/herramientas/anios_evidencia_generacion.py"
   ],
   "no_reescribir_excepto": [
     "legacy/workflows/**",
@@ -2109,7 +2123,8 @@
     "herramientas/construir_unidades_internas_m04.py",
     "motor/herramientas/construir_unidades_internas_m04.py",
     "herramientas/preparar_particiones_fisicas_m04.py",
-    "motor/herramientas/preparar_particiones_fisicas_m04.py"
+    "motor/herramientas/preparar_particiones_fisicas_m04.py",
+    "pruebas/tests/test_preflight_caceres_n08.py"
   ],
   "solo_hijos": {
     "fuentes": [
@@ -2141,7 +2156,8 @@
     "web/dashboard/**",
     "archivo/docs/TABLERO.md",
     "tests/**",
-    "operacion/infraestructura/ordenes-manuales/legacy/**"
+    "operacion/infraestructura/ordenes-manuales/legacy/**",
+    "pruebas/tests/**"
   ],
   "nombres_no_en": {
     "resultados": [
@@ -2157,6 +2173,25 @@
     {
       "buscar": "LECTORES_DOC: 'docs/|[\"'']docs[\"'']|",
       "por": "LECTORES_DOC: 'docs/|documentacion/|archivo/docs/|[\"'']docs[\"'']|[\"'']documentacion[\"'']|"
+    },
+    {
+      "buscar": "discover -s tests -t . ",
+      "por": "discover -s pruebas/tests -t pruebas "
+    },
+    {
+      "buscar": "discover -s tests -p ",
+      "por": "discover -s pruebas/tests -t pruebas -p "
+    },
+    {
+      "buscar": "Path(\"tests\").glob(",
+      "por": "Path(\"pruebas/tests\").glob("
     }
+  ],
+  "profundidad_raiz": [
+    "tests/**"
+  ],
+  "sin_profundidad": [
+    "tests/fixtures/**",
+    "tests/test_preflight_caceres_n08.py"
   ]
 }
