@@ -1857,3 +1857,8 @@ a4b2fbe3df8e603bb8e7d196ae41f000a206ce5c94042a76773e20a3cf23ae3a	87329	legacy/vi
 51583e4dd6e703f116f7349aa02bfb33d2b7bb41cede740395ab501a786a4b15	238869	legacy/docs/REGISTRO_DE_CAMBIOS_v1.0.797_registro_20261202.md
 # T-756: copia de legacy/workflows/ sin ninguna cita (workflow ya retirado: no existe vivo), retirada para dejar sitio a la copia de p90-automatico 1.10.0. Recuperar: git show 9a8c8fb98b0534df1ab710b87fc1086e5414025e:<ruta>.
 ab1036ae17ce11cc8d38b27b67f76f7bc5ca400e61ae6479c3732849e3ead8aa	1715	legacy/workflows/validar-documentacion-publica_v1.0.1_20261110.yml
+# T-762 (3/4): copias de legacy/herramientas y legacy/tests que ningun fichero fuera de legacy/ citaba (no las ultimas de su herramienta o test), retiradas para que la copia de contrato_historico_epoca 1.6.1 no haga crecer el arbol frente a main. Recuperar: git show 41f25d88c53928a96f47f6b5ae29df151c4bac2d:<ruta>.
+4177bf92b944f9900eb86c4bc06d307b3c48c00b7487e0fa2fa0f5861d8347d5	24750	legacy/herramientas/campana_registro_v1.1.0_20261120.py
+ce046b7463ebc97b9145288dd736fca9aff43f8b602ec10f25643824196e8639	24640	legacy/tests/test_t372_p40_equivalencia_v1.0.2_20261203.py
+3dfb3462af6bce544f7d82d74675d209a3ce1638bfd354e7082cb97cb08c8d0d	23712	legacy/tests/test_t375_p10_equivalencia_v2.0.2_20261204.py
+772905616c731170391168d693b4d7cc5d947a7777edfac957af22dbe23a7e1d	24319	legacy/tests/test_t683_espejo_ogc_v1.0.0_20261202.py
