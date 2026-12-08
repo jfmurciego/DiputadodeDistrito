@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     env:
-      PARAMS: territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml
+      PARAMS: motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml
     steps:
       - name: Obtener código
         uses: actions/checkout@v6
@@ -31,9 +31,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash inputs/partes/reconstruir_fuentes.sh
-          test -s inputs/seccionado_2025.zip
-          test -s inputs/65034.csv.zip
+          bash motor/inputs/partes/reconstruir_fuentes.sh
+          test -s motor/inputs/seccionado_2025.zip
+          test -s motor/inputs/65034.csv.zip
 
       - name: Construir entorno reproducible
         run: docker build --pull -t ddd-reg-cyl:${GITHUB_SHA} .
@@ -42,20 +42,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          mkdir -p territorios/castilla_y_leon/.cache/ddd/preparacion
+          mkdir -p motor/territorios/castilla_y_leon/.cache/ddd/preparacion
           docker run --rm \
             -e PARAMS="$PARAMS" \
             -v "$PWD/inputs:/app/inputs:ro" \
-            -v "$PWD/territorios/castilla_y_leon:/app/territorios/castilla_y_leon" \
+            -v "$PWD/territorios/castilla_y_leon:/app/motor/territorios/castilla_y_leon" \
             --entrypoint bash \
             ddd-reg-cyl:${GITHUB_SHA} -lc '
               set -euo pipefail
-              python modulos/01_preparar_base_territorial.py --params "$PARAMS"
-              python modulos/02_construir_adyacencias.py --params "$PARAMS"
-              python modulos/03_construir_grafo.py --params "$PARAMS"
-              python modulos/04_generar_semillas.py --params "$PARAMS"
-              python modulos/05_optimizar_distritos.py --params "$PARAMS"
-              python modulos/06_consolidar_distritos.py --params "$PARAMS"
+              python motor/modulos/01_preparar_base_territorial.py --params "$PARAMS"
+              python motor/modulos/02_construir_adyacencias.py --params "$PARAMS"
+              python motor/modulos/03_construir_grafo.py --params "$PARAMS"
+              python motor/modulos/04_generar_semillas.py --params "$PARAMS"
+              python motor/modulos/05_optimizar_distritos.py --params "$PARAMS"
+              python motor/modulos/06_consolidar_distritos.py --params "$PARAMS"
             '
 
       - name: Validar regresión Castilla y León
@@ -63,13 +63,13 @@ jobs:
         run: |
           set -euo pipefail
           docker run --rm \
-            -v "$PWD/territorios/castilla_y_leon:/app/territorios/castilla_y_leon" \
+            -v "$PWD/territorios/castilla_y_leon:/app/motor/territorios/castilla_y_leon" \
             --entrypoint python \
             ddd-reg-cyl:${GITHUB_SHA} -c '
           import io, json, pathlib, zipfile
           import geopandas as gpd
           import pandas as pd
-          base=pathlib.Path("/app/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025")
+          base=pathlib.Path("/app/motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025")
           def load_zip(path):
               with zipfile.ZipFile(path) as z:
                   n=next(n for n in z.namelist() if n.endswith(".geojson"))
@@ -125,10 +125,10 @@ jobs:
         with:
           name: castilla-y-leon-regresion-M06-${{ github.run_id }}
           path: |
-            territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m03_grafo.json
-            territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m05_informe.json
-            territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_resumen_distritos.csv
-            territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_catalogo_distritos.csv
-            territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_composicion_distritos.csv
-            territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_secciones.geojson.zip
-            territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_distritos.geojson.zip
+            motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m03_grafo.json
+            motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m05_informe.json
+            motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_resumen_distritos.csv
+            motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_catalogo_distritos.csv
+            motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_composicion_distritos.csv
+            motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_secciones.geojson.zip
+            motor/territorios/castilla_y_leon/.cache/ddd/preparacion/castilla_y_leon_2025/castilla_y_leon_2025_m06_distritos.geojson.zip

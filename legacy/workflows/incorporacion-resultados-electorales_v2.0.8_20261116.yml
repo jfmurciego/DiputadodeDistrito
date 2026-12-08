@@ -8,7 +8,7 @@
 # QUÉ HACE: consume un producto territorial certificado y resultados electorales preparados.
 # NO HACE: generar distritos, repetir auditorías geométricas ni publicar el visor.
 # CAMBIOS 2.0.3: opción del territorio piloto «Congreso Huesca».
-# CAMBIOS 2.0.4: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
+# CAMBIOS 2.0.4: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 2.0.5: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 2.0.6: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # ANTERIOR: legacy/workflows/incorporacion-resultados-electorales_v2.0.7_20261110.yml
@@ -206,7 +206,7 @@ jobs:
           ELECTORAL_DIGEST: ${{ inputs.electoral_package_artifact_digest }}
         run: |
           set -euo pipefail
-          python herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
           explicit=0
           [[ -n "$ELECTORAL_RUN_ID" ]] && explicit=$((explicit + 1))
           [[ -n "$ELECTORAL_ARTIFACT" ]] && explicit=$((explicit + 1))
@@ -216,10 +216,10 @@ jobs:
             exit 46
           fi
           if (( explicit == 3 )); then
-            row="$(python herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+            row="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
             route=validated_gate_evidence
           else
-            row="$(python herramientas/catalogo_preparacion.py resolve --mode electoral_application --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+            row="$(python motor/herramientas/catalogo_preparacion.py resolve --mode electoral_application --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
             route=catalog_accredited
           fi
           territory_id="$(jq -r '.territory_id' <<<"$row")"
@@ -347,7 +347,7 @@ jobs:
               exit 46
             }
 
-            python herramientas/validar_paquete_electoral.py               --package "$tmp/package" --params "$PARAMS" --territory-id "$TERRITORY_ID"               --edition "$EDITION" --root-dir . >/dev/null || {
+            python motor/herramientas/validar_paquete_electoral.py               --package "$tmp/package" --params "$PARAMS" --territory-id "$TERRITORY_ID"               --edition "$EDITION" --root-dir . >/dev/null || {
                 rm -rf "$tmp"
                 echo "::error::ELECTORAL_GATE_BLOCK: el paquete electoral no supera validación profunda."
                 exit 46
@@ -370,7 +370,7 @@ jobs:
             for artifact_name in "${names[@]}"; do
               tmp="$(mktemp -d)"
               if gh run download "$run_id" --repo "$GITHUB_REPOSITORY" --name "$artifact_name" --dir "$tmp" >/dev/null 2>&1 &&
-                 python herramientas/validar_paquete_electoral.py                    --package "$tmp" --params "$PARAMS" --territory-id "$TERRITORY_ID"                    --edition "$EDITION" --root-dir . >/dev/null 2>&1; then
+                 python motor/herramientas/validar_paquete_electoral.py                    --package "$tmp" --params "$PARAMS" --territory-id "$TERRITORY_ID"                    --edition "$EDITION" --root-dir . >/dev/null 2>&1; then
                 echo "run_id=$run_id" >> "$GITHUB_OUTPUT"
                 echo "artifact_name=$artifact_name" >> "$GITHUB_OUTPUT"
                 rm -rf "$tmp"

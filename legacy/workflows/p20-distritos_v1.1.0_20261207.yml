@@ -2,7 +2,7 @@
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
 # VERSIÓN: 1.1.0
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
-#   herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
+#   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
 #   Quien lo recibe lo baja de R2 y comprueba la identidad. Credenciales de R2 del repositorio en el paso; sin secretos nuevos. Un
 #   producto de un run anterior a T-598b se sigue leyendo de Actions (solo lectura). Reanudación, paquete de fuentes, checkpoint,
@@ -11,7 +11,7 @@
 # ANTERIOR (1.0.17): legacy/workflows/p20-distritos_v1.0.17_20261204.yml
 # CAMBIOS 1.0.17: T-686: «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz), sin artefacto de
 #   evidencia explícito, compara la fuente del catálogo con SOURCE_PACKAGE_RUN_ID/ARTIFACT_NAME/ARTIFACT_SHA256
-#   (herramientas/puerta_paquete_p20.py); sin paquete o sin coincidencia en run, artefacto o sha256 para cerrada con
+#   (motor/herramientas/puerta_paquete_p20.py); sin paquete o sin coincidencia en run, artefacto o sha256 para cerrada con
 #   GENERATION_CONTRACT_BLOCK: P20_PUERTA_PAQUETE. Con artefacto explícito, como la 1.0.16.
 # MOTIVO 1.0.17: nac43 (catálogo con evidencia 2023 frente a paquete 2025): la puerta validaba el catálogo contra sí mismo.
 # ANTERIOR (1.0.16): legacy/workflows/p20-distritos_v1.0.16_20261204.yml
@@ -25,11 +25,11 @@
 # MOTIVO 1.0.16: ensayo de cadena de T-715 (sin run real: en la campaña real todas las provincias tenían producto);
 #   puede afectar a Toledo (nac45) y Las Palmas (nac35) en la ronda final.
 # ANTERIOR (1.0.15): legacy/workflows/p20-distritos_v1.0.15_20261204.yml
-# CAMBIOS 1.0.15: T-721: toda descarga de artefactos de este workflow pasa por `herramientas/descargar_artefacto.py`
+# CAMBIOS 1.0.15: T-721: toda descarga de artefactos de este workflow pasa por `motor/herramientas/descargar_artefacto.py`
 #   (cuota de Actions reintentada con esperas acotadas y presupuesto bajo el timeout del job; agotada, copia de R2 con
 #   sha256 verificado o fallo cerrado ARTIFACT_EGRESS_QUOTA). Sustituye a `actions/download-artifact`, `gh run
 #   download` y `gh api …/zip` sueltos; los pasos convertidos llevan GH_TOKEN y las variables de R2 en su `env`.
-#   Revisión de #1335: en los bucles de selección de candidatos (`herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
+#   Revisión de #1335: en los bucles de selección de candidatos (`motor/herramientas/descargar_candidato.sh`) un 75 (cuota) o un 45 (sha256 de R2)
 #   paran el paso con su causa y no saltan a un run más viejo; el tope de cuota es acumulado por job y los jobs con descargas llevan
 #   `timeout-minutes` explícito (las evidencias opcionales, `--sin-respaldo`). Nada más cambia.
 # MOTIVO 1.0.15: P00 47186701552, job 144557629411 (nac43): `ServerBusy: Egress is over the account limit` al bajar
@@ -52,7 +52,7 @@
 #   (3.13.18)» (igual en los jobs 143904675317 y 143904894752).
 # ANTERIOR (1.0.12): legacy/workflows/p20-distritos_v1.0.12_20261203.yml
 # CAMBIOS 1.0.12: T-698: en campaña, «Validar puerta efectiva antes de Formación inicial» (resolver_interfaz) lee catálogo,
-#   contrato y evidencia del estado de ESTA campaña (herramientas/campana_registro.py vista: main + capturas del territorio
+#   contrato y evidencia del estado de ESTA campaña (motor/herramientas/campana_registro.py vista: main + capturas del territorio
 #   hasta P24, orden 20) y no los de main: P11 rematerializa el contrato con el paquete de este run y P24 lo habilita con
 #   la evidencia de este run en el ensayo, que solo llega a main en el cierre. El checkout y git no cambian; sin campaña,
 #   como la 1.0.11. En campaña sin capturas del territorio (orden <21) para cerrada: 26 «P20_VISTA_CAMPANA_VACIA».
@@ -91,34 +91,34 @@
 # ANTERIOR (1.0.7): legacy/workflows/p20-distritos_v1.0.7_20261202.yml
 # CAMBIOS 1.0.7: T-634: el «Registro en ensayo» de `registrar` guarda el SHA del checkout antes del ensayo
 #   (`checkout_original`), y el manifiesto M06 y el registro del producto lo comparan con el commit autorizado y
-#   obtienen el commit de código con herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
+#   obtienen el commit de código con motor/herramientas/checkout_inmovil.py: en campaña, el «Registro en ensayo» confirma encima del commit autorizado las capturas
 #   re-aplicadas; ese único commit, con el asunto del ensayo y solo rutas de registro (RUTAS_ROBOT o el catálogo de
 #   preparación), no cuenta como código. Cualquier otro cambio sigue saliendo con 48.
 # MOTIVO 1.0.7: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado».
 # ANTERIOR (1.0.6): legacy/workflows/p20-distritos_v1.0.6_20261202.yml
 # CAMBIOS 1.0.6: T-632: (a) P27 («Restaurar estado M06») alinea el contrato con el paquete durable del estado M06
-#   (herramientas/contrato_m01_desde_paquete.py), como M01-M06: el informe geométrico guarda el contract_sha256 de 2025.
+#   (motor/herramientas/contrato_m01_desde_paquete.py), como M01-M06: el informe geométrico guarda el contract_sha256 de 2025.
 #   (b) La puerta de generación avisa (::warning::, no bloquea) si la evidencia del catálogo es de otro año que el producto
-#   (herramientas/anios_evidencia_generacion.py); acreditar con la de 2025 queda acotado en el registro de T-632.
+#   (motor/herramientas/anios_evidencia_generacion.py); acreditar con la de 2025 queda acotado en el registro de T-632.
 # MOTIVO 1.0.6: ensayo local de la cadena nac43 (T-629): P27 auditaba con el contrato de 2023 y la puerta acreditaba con
 #   la evidencia pre-M04 de 2023 (run 43788811870).
 # ANTERIOR (1.0.5): legacy/workflows/p20-distritos_v1.0.5_20261201.yml
 # CAMBIOS 1.0.5: T-629: «Instalar fuentes en sus rutas contractuales» corre en cada etapa (y P24 unidades internas al restaurar):
-#   herramientas/contrato_m01_desde_paquete.py rematerializa en el runner el contrato si sus años no son los del paquete durable
+#   motor/herramientas/contrato_m01_desde_paquete.py rematerializa en el runner el contrato si sus años no son los del paquete durable
 #   (en campaña, main conserva el contrato de 2023 hasta el cierre y el paquete es de 2025); en M01, además, comprueba las rutas.
 #   Con contrato y paquete del mismo año, el contrato no cambia.
-# MOTIVO 1.0.5: run 46695828840 (nac43): «Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2023.zip».
+# MOTIVO 1.0.5: run 46695828840 (nac43): «Fuentes aprobadas no llegaron a rutas M01: motor/inputs/seccionado_2023.zip».
 # ANTERIOR (1.0.4): p20-distritos_v1.0.4_20261201.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.4: T-625: «Resolver paquete territorial preparado» baja el ZIP del paquete por REST y compara el sha256 de sus bytes con
 #   `source_package_artifact_sha256` (o, sin él, con el digest que GitHub registró) ANTES de extraerlo y validarlo
-#   (herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
+#   (motor/herramientas/verificar_bytes_paquete.py): si no casan, sale con 52 sin probar otro candidato. Con checkpoint, el paquete declarado
 #   se verifica igual antes de salir con 0 (sus salidas siguen vacías). Un paquete explícito sin digest sale con 52. El digest verificado
 #   pasa por `entrada` (source_package_artifact_sha256) al motor, que verifica igual los bytes que baja antes de extraerlos.
 #   Sustituye la comprobación que hacía la 00 antigua.
 # ANTERIOR (1.0.3): p20-distritos_v1.0.3_20261201.yml (copia podada en T-598b; en la historia de git)
 # CAMBIOS 1.0.3: T-379 PR 3b (diseño P00 §5-§6, opción A del Planificador del 19-11): con campaña, los jobs de registro (pre_m04_evidence, pre_m04_diagnostic, registrar)
 #   YA NO se saltan: corren igual, con la credencial de la app saltada y `origin` en un repositorio local («Registro en ensayo
-#   (campaña)», herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
+#   (campaña)», motor/herramientas/campana_registro.py ensayo), de modo que sus herramientas empujan ahí y nunca a GitHub; al final,
 #   «Capturar el registro (campaña)» sube el cambio a R2 y el cierre de P00 lo re-aplica en un solo commit. 
 #   Sin campaña, idéntico a la 1.0.2 (tests/_t379_3b.deshacer, test_t379_3b_workflows).
 # ANTERIOR (1.0.2): p20-distritos_v1.0.2_20261129.yml (copia podada en T-598b; en la historia de git)
@@ -214,7 +214,7 @@ permissions:
 # tres que registran en main (`pre_m04_evidence`, `pre_m04_diagnostic`, `registrar`: sin grupo único, T-360) lleva
 # `ddd-territorial-prod-<id canónico>-<edición>`, con el `territory_id` que `resolve` saca del contrato (aut12 llegue el código del botón o el nombre de
 # la 00) y la edición 2025 si no se pasa. Así P10 (P11) y P20 del mismo territorio se excluyen, vengan del botón o de la 00. Es por job: dos ejecuciones
-# pueden alternar jobs; el registro en main (los tres sin grupo) lo re-deriva y reintenta herramientas/registrar_en_main.py (T-360), como antes.
+# pueden alternar jobs; el registro en main (los tres sin grupo) lo re-deriva y reintenta motor/herramientas/registrar_en_main.py (T-360), como antes.
 jobs:
   interfaz:
     name: P20 Territorio y modo
@@ -249,7 +249,7 @@ jobs:
             # workflow_call (la 00): lo mismo que recibía produccion-distritos.yml.
             territory_id="$IN_TERRITORY_ID"; data_edition="$IN_DATA_EDITION"; execution_mode="$IN_EXECUTION_MODE"
           else
-            fila="$(python3 herramientas/p20_territorios.py territorio --territorio "$BOTON_TERRITORIO" --edicion 2025)"
+            fila="$(python3 motor/herramientas/p20_territorios.py territorio --territorio "$BOTON_TERRITORIO" --edicion 2025)"
             territory_id="$(jq -r .nombre <<<"$fila")"; data_edition=2025
             if [[ "$BOTON_DE_CERO" == true ]]; then execution_mode='Ejecutar desde el principio'; else execution_mode='Reutilizar progreso existente'; fi
             echo "- $(jq -r .codigo <<<"$fila") · $territory_id · $execution_mode" >> "$GITHUB_STEP_SUMMARY"
@@ -309,26 +309,26 @@ jobs:
           set -euo pipefail
           mkdir -p .ddd-checkpoint-selection
           printf '{"status":"INITIALIZED","run_id":"%s"}\n' "$GITHUB_RUN_ID" > .ddd-checkpoint-selection/resolucion_inicial.json
-          python herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
           # T-716: en campaña, el catálogo es el de ESTA campaña (la vista de T-698: main + capturas del territorio hasta P24,
           # orden 20), el mismo que lee la puerta; main no tiene la habilitación ni el contrato de este run hasta el cierre.
           # El territorio llega como nombre: su id (identidad, no estado) sale de `lookup`, que es el de las capturas.
-          CATALOGO=configuracion/catalogo_preparacion.yaml
+          CATALOGO=motor/configuracion/catalogo_preparacion.yaml
           VISTA_CAMPANA=''
           if [[ -n "${CAMPANA:-}" ]]; then
-            id_campana="$(python herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION" | jq -r '.territory_id')"
+            id_campana="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$UI_TERRITORY" --edition "$UI_EDITION" | jq -r '.territory_id')"
             VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-resolver-$id_campana"
-            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            tocadas="$(python3 motor/herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
               --territorio "$id_campana" --antes 21 --destino "$VISTA_CAMPANA")"
             [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $id_campana anteriores a P24 incluido (orden <21); el recorrido no lee main."; exit 26; }
           fi
           vista_de() { python3 -c 'import sys; from pathlib import Path; from herramientas.campana_registro import ruta_en_vista; print(ruta_en_vista(Path("."), sys.argv[1], sys.argv[2]))' "$VISTA_CAMPANA" "$1"; }
           CATALOGO="$(vista_de "$CATALOGO")"
-          row="$(python herramientas/catalogo_preparacion.py --catalog "$CATALOGO" resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
+          row="$(python motor/herramientas/catalogo_preparacion.py --catalog "$CATALOGO" resolve --mode generation --territory "$UI_TERRITORY" --edition "$UI_EDITION")"
           territory_id="$(jq -r '.territory_id' <<<"$row")"
           params="$(jq -r '.contract_path // empty' <<<"$row")"
           [[ -n "$params" && -f "$(vista_de "$params")" ]] || { echo "::error::Contrato productivo no materializado: $params"; exit 3; }
-          route="$(python herramientas/resolver_producto_produccion.py --product "$UI_PRODUCT")"
+          route="$(python motor/herramientas/resolver_producto_produccion.py --product "$UI_PRODUCT")"
           {
             echo "territory_id=$territory_id"
             echo "params=$params"
@@ -359,7 +359,7 @@ jobs:
           DDD_MOTOR: ${{ inputs.motor || 'motor2' }}
         run: |
           set -euo pipefail
-          source herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido
+          source motor/herramientas/descargar_candidato.sh  # T-721: 75 y 45 paran; 44/42 = candidato no válido
           checkpoint_run_id=''
           from_stage=M01
           mode="$EXECUTION_MODE"
@@ -414,7 +414,7 @@ jobs:
           # T-598b: cada producto se trae de R2 (identidad verificada); un run anterior a T-598b, de Actions como antes.
           traer() {  # $1 run, $2 nombre, $3 directorio → 0 lo trae; 44 no existe; 1 existe en Actions pero no se pudo traer
             local r=0
-            GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --destino "$3" >/dev/null || r=$?
+            GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$1" --nombre "$2" --destino "$3" >/dev/null || r=$?
             [[ "$r" != 0 ]] || return 0
             # Solo 44 es «no está en R2». Identidad distinta (45), sin claves (2) o R2 caído (tras los reintentos de la CLI): se
             # para; reanudar en silencio desde un checkpoint anterior escondería el fallo. Las decisiones de OTRO territorio se
@@ -425,7 +425,7 @@ jobs:
           }
           ajena() {  # $1 run, $2 nombre → 0 si R2 dice que la decisión es de otro territorio (no se baja); 1 si es la nuestra o no se sabe
             local f="" r=0 t=""
-            f="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --run "$1" --nombre "$2")" || r=$?
+            f="$(GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --ficha --run "$1" --nombre "$2")" || r=$?
             [[ "$r" == 0 || "$r" == 44 ]] || { echo "::error::CHECKPOINT_R2_NO_UTILIZABLE: $2 (run $1), rc $r"; exit "$r"; }
             [[ "$r" == 0 ]] || return 1
             t="$(jq -r '.metadatos.territorio // empty' <<<"$f")"
@@ -493,7 +493,7 @@ jobs:
                 cp "$candidate_json" .ddd-checkpoint-selection/checkpoint_seleccionado.json
                 if [[ "$requires_derivation" == true ]]; then
                   rm -rf .ddd-derived-checkpoint
-                  python herramientas/derivar_checkpoint_acumulado.py \
+                  python motor/herramientas/derivar_checkpoint_acumulado.py \
                     --params "$PARAMS" --state-root "$tmp_state" \
                     --target-stage M04 --output .ddd-derived-checkpoint \
                     > .ddd-checkpoint-selection/derivacion_checkpoint.json
@@ -556,7 +556,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-state-${{ github.run_id }}-M04${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-derived-checkpoint"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
       - name: "Recuperar evidencia pre-M04 explícita"
         if: "${{ inputs.generation_preflight_artifact_name != '' }}"
@@ -570,7 +570,7 @@ jobs:
           PRODUCTO: "${{ inputs.generation_preflight_artifact_name }}"
           RUN_PRODUCTO: "${{ github.run_id }}"
           PRODUCTO_DESTINO: ".ddd-generation-preflight"
-        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
+        run: python3 motor/herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
 
       - name: Validar puerta efectiva antes de Formación inicial
         if: ${{ inputs.require_generation_gate }}
@@ -596,7 +596,7 @@ jobs:
           VISTA_CAMPANA=''
           if [[ -n "${CAMPANA:-}" ]]; then
             VISTA_CAMPANA="$RUNNER_TEMP/ddd-vista-campana-$TERRITORY_ID"
-            tocadas="$(python3 herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+            tocadas="$(python3 motor/herramientas/campana_registro.py vista --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
               --territorio "$TERRITORY_ID" --antes 21 --destino "$VISTA_CAMPANA")"
             # Sin capturas de este territorio no hay estado de campaña: leer main sería el fallo que se arregla.
             [[ "$tocadas" != "[]" ]] || { echo "::error::P20_VISTA_CAMPANA_VACIA: la campaña $CAMPANA no tiene capturas de $TERRITORY_ID anteriores a P24 incluido (orden <21); la puerta no lee main."; exit 26; }
@@ -612,7 +612,7 @@ jobs:
           root = Path(".")
           env = __import__("os").environ
           vista = env.get("VISTA_CAMPANA", "")
-          catalog = yaml.safe_load(ruta_en_vista(root, vista, "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
+          catalog = yaml.safe_load(ruta_en_vista(root, vista, "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}
           territory_id = env["TERRITORY_ID"]
           edition = env["EDITION"]
           row = next(r for r in (catalog.get("territories") or []) if r.get("territory_id") == territory_id)
@@ -699,7 +699,7 @@ jobs:
         run: |
           set -euo pipefail
           # La declaración efectiva es la que acredita el catálogo; config/ es solo el valor por omisión.
-          SOURCE_DECLARATION="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.territorial_source_declaration // empty')"
+          SOURCE_DECLARATION="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.territorial_source_declaration // empty')"
           SOURCE_DECLARATION="${SOURCE_DECLARATION:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
           export SOURCE_DECLARATION
           # T-625: validate_candidate <run> <artefacto> <digest esperado> <emitir 1|0> devuelve 0 (válido), 52 (los bytes del ZIP
@@ -709,7 +709,7 @@ jobs:
             [[ -n "$run_id" && -n "$artifact_name" ]] || return 1
             tmp="$(mktemp -d)"
             # T-598b: R2 con la identidad del índice; un paquete anterior, de Actions con el digest de su ZIP.
-            vout="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --run "$run_id" --nombre "$artifact_name" \
+            vout="$(GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$run_id" --nombre "$artifact_name" \
               --identidad "$expected" --destino "$tmp" --respaldo-actions)" || vrc=$?
             [[ -z "$vout" ]] || echo "$vout" >&2
             if [[ "$vrc" != 0 ]]; then
@@ -813,7 +813,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-checkpoint-selection-${{ github.run_id }}${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-checkpoint-selection"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   entrada:
     name: P20 Entrada del motor
@@ -914,7 +914,7 @@ jobs:
           # T-694: en campaña la P00 reparte sus territorios en el MISMO run; cada artefacto del motor lleva el espacio del
           # territorio («acreditar»: ranura 00; «generar»: 01). Sin él cada territorio baja el de otro (run 46961719612).
           if [[ -n "${IN_CAMPANA:-}" ]]; then
-            tid=''; [[ "$params" =~ ^territorios/([a-z0-9_]+)/ ]] && tid="${BASH_REMATCH[1]}"
+            tid=''; [[ "$params" =~ ^motor/territorios/([a-z0-9_]+)/ ]] && tid="${BASH_REMATCH[1]}"
             ns_ok=false
             if [[ -n "$tid" && "$IN_ARTIFACT_NAMESPACE" =~ ^campaign-([0-9]+)-[1-9][0-9]*--[0-9]{2}--([a-z0-9_]+)$ ]]; then
               [[ "${BASH_REMATCH[1]}" == "$GITHUB_RUN_ID" && "${BASH_REMATCH[2]}" == "$tid" ]] && ns_ok=true
@@ -988,7 +988,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          python herramientas/resolver_ejecucion_territorial.py \
+          python motor/herramientas/resolver_ejecucion_territorial.py \
             --params "$PARAMS" --run-id "$DDD_RUN_ID" --output decision.json
           python - <<'PY' >> "$GITHUB_OUTPUT"
           import json, os
@@ -1050,7 +1050,7 @@ jobs:
           PRODUCTO_RUTA: "decision.json"
           TERRITORIO_DECISION: ${{ steps.resolve.outputs.territory_id }}
         # El territorio va como metadato: la búsqueda de checkpoints descarta decisiones ajenas sin bajarlas (revisión de #1205).
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error --meta "territorio=$TERRITORIO_DECISION"
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error --meta "territorio=$TERRITORIO_DECISION"
 
   official_sources:
     name: P21 Verificar datos territoriales preparados
@@ -1085,7 +1085,7 @@ jobs:
           print((d.get("meta") or {}).get("year",""))
           PY
           )"
-          declaration="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$edition" | jq -r '.territorial_source_declaration // empty')"
+          declaration="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$edition" | jq -r '.territorial_source_declaration // empty')"
           declaration="${declaration:-territorios/$TERRITORY_ID/config/fuentes_oficiales.yaml}"
           test -f "$declaration" || { echo "::error::No existe declaración de fuentes: $declaration"; exit 40; }
           echo "SOURCE_DECLARATION=$declaration" >> "$GITHUB_ENV"
@@ -1119,7 +1119,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash inputs/partes/reconstruir_fuentes.sh
+          bash motor/inputs/partes/reconstruir_fuentes.sh
       - name: Recuperar datos territoriales preparados
         if: ${{ needs.entrada.outputs.source_package_run_id != '' && needs.entrada.outputs.checkpoint_run_id == '' }}
         shell: bash
@@ -1139,7 +1139,7 @@ jobs:
           # T-598b: de R2 con la identidad del índice canónico; un paquete anterior, de Actions con el digest de su ZIP.
           [[ -n "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" ]] || echo "::warning::SOURCE_PACKAGE_DIGEST_NOT_DECLARED: sin identidad declarada para $SOURCE_PACKAGE_ARTIFACT_NAME; se verifica contra la que registró R2 (o GitHub)."
           brc=0
-          python3 herramientas/producto_r2.py bajar --run "$SOURCE_PACKAGE_RUN_ID" --nombre "$SOURCE_PACKAGE_ARTIFACT_NAME" \
+          python3 motor/herramientas/producto_r2.py bajar --run "$SOURCE_PACKAGE_RUN_ID" --nombre "$SOURCE_PACKAGE_ARTIFACT_NAME" \
             --identidad "${SOURCE_PACKAGE_ARTIFACT_SHA256:-}" --destino .ddd-prepared-source-package --respaldo-actions || brc=$?
           [[ "$brc" != 45 ]] || exit 52
           [[ "$brc" == 0 ]] || exit "$brc"
@@ -1180,7 +1180,7 @@ jobs:
           mkdir -p .ddd-source-resume .ddd-state/in/sources
           # T-598b: de R2; un checkpoint anterior a T-598b, de Actions.
           rrc=0
-          python3 herramientas/producto_r2.py bajar --run "$CHECKPOINT_RUN_ID" --prefijo "ddd-state-$CHECKPOINT_RUN_ID-" --destino .ddd-source-resume || rrc=$?
+          python3 motor/herramientas/producto_r2.py bajar --run "$CHECKPOINT_RUN_ID" --prefijo "ddd-state-$CHECKPOINT_RUN_ID-" --destino .ddd-source-resume || rrc=$?
           [[ "$rrc" == 0 || "$rrc" == 44 ]] || exit "$rrc"
           [[ "$rrc" == 0 ]] || python3 -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$CHECKPOINT_RUN_ID" --pattern 'ddd-state-*' --dir .ddd-source-resume  # T-721
           source_dir="$(find .ddd-source-resume -type f -path '*/sources/manifest.json' -printf '%h\n' | sort | head -1)"
@@ -1217,7 +1217,7 @@ jobs:
         shell: bash
         run: |
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-            /app/herramientas/evaluar_preparacion_territorial.py \
+            /app/motor/herramientas/evaluar_preparacion_territorial.py \
             --territory "/app/$SOURCE_DECLARATION" \
             --evidence-dir "/app/$EVIDENCE_DIR" \
             --environment production \
@@ -1232,7 +1232,7 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-fuentes-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base .ddd-sources inventario_fuentes.json manifiesto_procedencia.json decision_preparacion.json informe_preparacion.md declaracion_materializacion.json decision_adquisicion.json source_execution.json --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base .ddd-sources inventario_fuentes.json manifiesto_procedencia.json decision_preparacion.json informe_preparacion.md declaracion_materializacion.json decision_adquisicion.json source_execution.json --si-vacio error
       - name: "Publicar entradas consumibles"
         if: "always()"
         shell: bash
@@ -1244,7 +1244,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-sources/materialized"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
       - name: "Publicar paquete durable de fuentes"
         if: "always()"
         shell: bash
@@ -1256,7 +1256,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-source-package"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Aplicar puerta de preparación
         if: always()
         shell: bash
@@ -1323,7 +1323,7 @@ jobs:
           set -euo pipefail
           # T-726: el mismo contrato que la acreditación pre-M04 (ensayo --antes 20): capturas de P10-P24 re-aplicadas
           # en el checkout, sin git. P11 rematerializa ahí el contrato con el paquete de este run.
-          tocadas="$(python3 herramientas/campana_registro.py superponer --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+          tocadas="$(python3 motor/herramientas/campana_registro.py superponer --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --antes 20)"
           echo "Contrato de la campaña $CAMPANA para $CAMPANA_TERRITORIO: $tocadas"
       - id: state
@@ -1353,7 +1353,7 @@ jobs:
           RUN_PRODUCTO: "${{ steps.state.outputs.run_id }}"
           GH_TOKEN: ${{ github.token }}
           PRODUCTO_DESTINO: ".ddd-state/in"
-        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
+        run: python3 motor/herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
       - name: Restaurar estado contractual
         if: ${{ env.PREVIOUS_STAGE != '' }}
         shell: bash
@@ -1381,7 +1381,7 @@ jobs:
           PRODUCTO: "ddd-official-inputs-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           RUN_PRODUCTO: "${{ github.run_id }}"
           PRODUCTO_DESTINO: ".ddd-sources/materialized"
-        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
+        run: python3 motor/herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
       - name: "Recuperar paquete durable para M01"
         if: "${{ env.STAGE == 'M01' }}"
         shell: bash
@@ -1394,7 +1394,7 @@ jobs:
           PRODUCTO: "ddd-source-package-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           RUN_PRODUCTO: "${{ github.run_id }}"
           PRODUCTO_DESTINO: ".ddd-source-package"
-        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
+        run: python3 motor/herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO"
       - name: Instalar fuentes en sus rutas contractuales
         shell: bash
         run: |
@@ -1412,13 +1412,13 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          tid="${PARAMS#territorios/}"; tid="${tid%%/*}"
+          tid="${PARAMS#motor/territorios/}"; tid="${tid%%/*}"
           ambito="$(python3 -m ddd_core.territorio_ids ambito "$tid" 2>/dev/null || true)"
           [[ "$ambito" == NAC ]] || { echo "Sin huella de puentes: no es un ámbito nacional."; exit 0; }
           m01="$(find "$CACHE_DIR" -maxdepth 1 -name '*_m01_secciones_poblacion.geojson.zip' | head -1)"
           [[ -n "$m01" ]] || { echo "::warning::Sin M01 en $CACHE_DIR; la huella de puentes no se comprueba."; exit 0; }
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-            herramientas/verificar_puentes_congreso.py --params "$PARAMS" --sections-geojson "$m01" \
+            motor/herramientas/verificar_puentes_congreso.py --params "$PARAMS" --sections-geojson "$m01" \
             || { echo "::error::Puentes de M02 que no casan con las secciones de M01 (ver arriba); corrige el contrato antes de relanzar."; exit 1; }
       - name: Ejecutar módulo
         shell: bash
@@ -1475,7 +1475,7 @@ jobs:
         run: |
           set -euo pipefail
           sudo chown -R "$(id -u):$(id -g)" "$CACHE_DIR" "$RUNS_DIR"
-          # N y función: las constantes de ddd_motor2/produccion.py (las mismas que entran en la huella motor2).
+          # N y función: las constantes de motor/ddd_motor2/produccion.py (las mismas que entran en la huella motor2).
           DDD_RUN_ID="$RUN_ID" python -m ddd_motor2.produccion competir --params "$PARAMS" --runs-dir "$RUNS_DIR" \
             2>&1 | tee ".ddd-logs/P30.log"
           p30="$RUNS_DIR/p30_motor2/P30.json"
@@ -1529,11 +1529,11 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-diag-poblacion-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-diag-poblacion"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
       - name: Publicar diagnóstico automático (M01, grafo M03 e informe M05)
         if: ${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}
         shell: bash
-        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage "$STAGE" --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
+        run: python3 motor/herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage "$STAGE" --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
       - name: "Subir diagnóstico automático (M04/M05)"
         if: "${{ failure() && (env.STAGE == 'M04' || env.STAGE == 'M05') }}"
         shell: bash
@@ -1545,7 +1545,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-diagnostico-auto-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-diagnostico-auto"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
       - name: Conservar fallo explícito de GerryChain 50
         if: ${{ failure() && env.STAGE == 'M05' && needs.entrada.outputs.optimization_algorithm == 'GerryChain 50' }}
         shell: bash
@@ -1590,7 +1590,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-gerrychain50-diagnostic-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-gerrychain50-diagnostic"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Conservar diagnóstico estructurado de bloqueo M03
         if: ${{ failure() && env.STAGE == 'M03' }}
         shell: bash
@@ -1652,7 +1652,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-generation-diagnostic-${{ github.run_id }}-M03${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-generation-diagnostic/classification.json"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Empaquetar checkpoint acumulado del módulo
         shell: bash
         run: |
@@ -1665,7 +1665,7 @@ jobs:
           test -f .ddd-source-package/manifest.json || { echo '::error::El checkpoint perdería el paquete durable de fuentes.'; exit 24; }
           cp -a .ddd-source-package/. .ddd-state/out/sources/
           if [[ "$STAGE" == M05 || "$STAGE" == M06 ]]; then
-            python herramientas/huella_checkpoint_m05.py --params "$PARAMS" --root-dir . \
+            python motor/herramientas/huella_checkpoint_m05.py --params "$PARAMS" --root-dir . \
               --output .ddd-state/out/compatibility/m05.json
           fi
           if [[ "$STAGE" == M04 || "$STAGE" == M05 || "$STAGE" == M06 ]]; then
@@ -1683,7 +1683,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-state-${{ github.run_id }}-${{ env.STAGE }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-state/out"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   m02:
     name: P22 Adyacencias territoriales
@@ -1773,7 +1773,7 @@ jobs:
           RUN_PRODUCTO: "${{ steps.state.outputs.run_id }}"
           GH_TOKEN: ${{ github.token }}
           PRODUCTO_DESTINO: ".ddd-state/in"
-        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
+        run: python3 motor/herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
       - name: Restaurar entrada contractual
         shell: bash
         run: |
@@ -1806,7 +1806,7 @@ jobs:
               --job-report /app/.ddd-internal-units/job.json
           else
             docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-              /app/herramientas/preparar_unidades_internas.py \
+              /app/motor/herramientas/preparar_unidades_internas.py \
               --params "/app/$PARAMS" --run-id "$RUN_ID" \
               --job-report /app/.ddd-internal-units/job.json
           fi
@@ -1842,7 +1842,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-state-${{ github.run_id }}-M03U${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-state/out"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: "Publicar preparación de unidades internas"
         if: "always()"
         shell: bash
@@ -1854,7 +1854,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-internal-units-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-internal-units"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
 
   pre_m04_evidence:
     name: P24 Acreditar evidencia durable previa a Formación inicial
@@ -1916,7 +1916,7 @@ jobs:
         run: |
           set -euo pipefail
           # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
-          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+          base="$(python3 motor/herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 20)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
@@ -1932,8 +1932,8 @@ jobs:
           set -euo pipefail
           suffix=''; [[ -n "${ARTIFACT_NAMESPACE:-}" ]] && suffix="-$ARTIFACT_NAMESPACE"
           rm -rf .ddd-pre-m04-m03 .ddd-pre-m04-partition
-          python3 herramientas/producto_r2.py bajar --nombre "ddd-state-$GITHUB_RUN_ID-M03$suffix" --destino .ddd-pre-m04-m03
-          python3 herramientas/producto_r2.py bajar --nombre "ddd-internal-units-$GITHUB_RUN_ID$suffix" --destino .ddd-pre-m04-partition
+          python3 motor/herramientas/producto_r2.py bajar --nombre "ddd-state-$GITHUB_RUN_ID-M03$suffix" --destino .ddd-pre-m04-m03
+          python3 motor/herramientas/producto_r2.py bajar --nombre "ddd-internal-units-$GITHUB_RUN_ID$suffix" --destino .ddd-pre-m04-partition
       - id: persist
         name: Vincular fuente, contrato, implementación, grafo y particionado
         shell: bash
@@ -1948,7 +1948,7 @@ jobs:
           suffix=''; [[ -n "${ARTIFACT_NAMESPACE:-}" ]] && suffix="-$ARTIFACT_NAMESPACE"
           digest(){  # T-598b: identidad del índice canónico en R2 (vacía si no está)
             local i=""
-            i="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --nombre "$1")" || return 0
+            i="$(GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --nombre "$1")" || return 0
             echo "sha256:$i"
           }
           m03_digest="$(digest "ddd-state-$GITHUB_RUN_ID-M03$suffix")"
@@ -1965,7 +1965,7 @@ jobs:
           if [[ -n "$SOURCE_EVIDENCE_RUN_ID$SOURCE_EVIDENCE_ARTIFACT_NAME$SOURCE_EVIDENCE_ARTIFACT_SHA256$SOURCE_EVIDENCE_PACKAGE_SHA256" ]]; then
             [[ "$SOURCE_EVIDENCE_RUN_ID" =~ ^[1-9][0-9]*$ ]] || { echo "::error::run_id de fuente explícita inválido"; exit 52; }
             [[ -n "$SOURCE_EVIDENCE_ARTIFACT_NAME" && -n "$SOURCE_EVIDENCE_ARTIFACT_SHA256" && -n "$SOURCE_EVIDENCE_PACKAGE_SHA256" ]] || { echo "::error::evidencia de fuente explícita incompleta"; exit 52; }
-            row="$(python herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$edition")"
+            row="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$edition")"
             jq '.preparation_evidence' <<<"$row" > .ddd-source-evidence.json
             [[ "$(jq -r '.run_id // 0' .ddd-source-evidence.json)" == "$SOURCE_EVIDENCE_RUN_ID" ]] || { echo "::error::run_id de fuente no coincide con el commit acreditado"; exit 52; }
             [[ "$(jq -r '.artifact_name // empty' .ddd-source-evidence.json)" == "$SOURCE_EVIDENCE_ARTIFACT_NAME" ]] || { echo "::error::artefacto de fuente no coincide con el commit acreditado"; exit 52; }
@@ -1976,7 +1976,7 @@ jobs:
             [[ "$(jq -r '.section_year // empty' .ddd-source-evidence.json)" =~ ^20[0-9]{2}$ ]] || { echo "::error::fuente sin section_year"; exit 52; }
             source_args=(--preparation-evidence-json .ddd-source-evidence.json)
           fi
-          evidence_path="territorios/$TERRITORY_ID/evidencia/catalogo/generation_preflight_$edition.json"
+          evidence_path="motor/territorios/$TERRITORY_ID/evidencia/catalogo/generation_preflight_$edition.json"
           candidate_path="$RUNNER_TEMP/ddd-pre-m04-candidate-$GITHUB_RUN_ID.json"
           handoff="$RUNNER_TEMP/ddd-pre-m04-evidence-$GITHUB_RUN_ID.json"
           handoff_meta="$RUNNER_TEMP/ddd-pre-m04-handoff-$GITHUB_RUN_ID.json"
@@ -2018,7 +2018,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-pre-m04-persistence-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
           PRODUCTO_RUTA: "${{ runner.temp }}/ddd-pre-m04-persistence-${{ github.run_id }}.json"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
       - name: "Publicar evidencia pre-M04 inmutable"
         shell: bash
         env:
@@ -2029,7 +2029,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-generation-preflight-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
           PRODUCTO_RUTA: "${{ runner.temp }}/ddd-pre-m04-evidence-${{ github.run_id }}.json"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Capturar el registro (campaña)
         if: ${{ success() && inputs.campana }}
         shell: bash
@@ -2044,7 +2044,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+          python3 motor/herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
             --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 20 --nombre pre_m04_evidence --intento "$GITHUB_RUN_ATTEMPT"
 
   pre_m04_diagnostic:
@@ -2109,7 +2109,7 @@ jobs:
         run: |
           set -euo pipefail
           # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
-          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+          base="$(python3 motor/herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 21)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
@@ -2139,7 +2139,7 @@ jobs:
 
           if [[ "$M03_RESULT" == failure ]]; then
             name="ddd-generation-diagnostic-$GITHUB_RUN_ID-M03${suffix}"
-            if GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --nombre "$name" --destino .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
+            if GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --nombre "$name" --destino .ddd-generation-diagnostic-download >/dev/null 2>&1               && [[ -s .ddd-generation-diagnostic-download/classification.json ]]; then
               status="$(jq -r '.status' .ddd-generation-diagnostic-download/classification.json)"
               stage="$(jq -r '.stage' .ddd-generation-diagnostic-download/classification.json)"
               capability="$(jq -r '.capability' .ddd-generation-diagnostic-download/classification.json)"
@@ -2150,7 +2150,7 @@ jobs:
             fi
           elif [[ "$INTERNAL_RESULT" == failure ]]; then
             name="ddd-internal-units-$GITHUB_RUN_ID${suffix}"
-            if GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py bajar --nombre "$name" --destino .ddd-generation-diagnostic-download >/dev/null 2>&1; then
+            if GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --nombre "$name" --destino .ddd-generation-diagnostic-download >/dev/null 2>&1; then
               job="$(find .ddd-generation-diagnostic-download -name job.json -type f | head -1 || true)"
             else
               job=''
@@ -2193,7 +2193,7 @@ jobs:
           [[ "$edition" =~ ^20[0-9]{2}$ ]] || { echo "::error::Edición no resoluble para diagnóstico pre-generación."; exit 60; }
 
           # T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.
-          code_commit="$(python3 herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"
+          code_commit="$(python3 motor/herramientas/checkout_inmovil.py --esperado "$SOURCE_REF")"
           python - "$TERRITORY_ID" "$edition" "$GITHUB_RUN_ID" "$status" "$stage" "$capability" "$reason" "$code_commit" <<'PY'
           import json,sys
           from pathlib import Path
@@ -2246,7 +2246,7 @@ jobs:
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-generation-evaluation-${{ needs.resolve.outputs.territory_id }}-${{ github.run_id }}"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base . .ddd-generation-evaluation.json .ddd-generation-evaluation-persistence.json --si-vacio aviso
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --base . .ddd-generation-evaluation.json .ddd-generation-evaluation-persistence.json --si-vacio aviso
       - name: Capturar el registro (campaña)
         if: ${{ success() && inputs.campana }}
         shell: bash
@@ -2261,7 +2261,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+          python3 motor/herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
             --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 21 --nombre pre_m04_diagnostic --intento "$GITHUB_RUN_ATTEMPT"
 
   m04:
@@ -2362,7 +2362,7 @@ jobs:
           RUN_PRODUCTO: "${{ steps.state.outputs.run_id }}"
           GH_TOKEN: ${{ github.token }}
           PRODUCTO_DESTINO: ".ddd-state/in"
-        run: python3 herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
+        run: python3 motor/herramientas/producto_r2.py bajar --nombre "$PRODUCTO" --run "$RUN_PRODUCTO" --destino "$PRODUCTO_DESTINO" --respaldo-actions
       - name: Restaurar estado M06
         shell: bash
         run: |
@@ -2421,7 +2421,7 @@ jobs:
           output="${sections%_secciones.geojson.zip}_contiguedad_geometrica.json"
           set +e
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-production:${GITHUB_SHA} \
-            /app/herramientas/auditar_componentes_geometricos.py --sections "/app/$sections" \
+            /app/motor/herramientas/auditar_componentes_geometricos.py --sections "/app/$sections" \
             --section-field CUSEC_KEY --district-field district_id --working-crs EPSG:3035 \
             --expected-districts "$expected" "${policy_args[@]}" --output "/app/$output"
           audit_rc=$?
@@ -2455,7 +2455,7 @@ jobs:
             audit_missing=true
             echo '::error::No existe informe geométrico M06; certificación bloqueada.'
           fi
-          python herramientas/estado_produccion.py \
+          python motor/herramientas/estado_produccion.py \
             --params "$PARAMS" \
             --territory-id "$TERRITORY_ID" \
             --run-id "$RUN_ID" \
@@ -2507,7 +2507,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-audit-${{ github.run_id }}${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-audit"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
       - name: Aplicar puerta de certificación territorial
         if: always()
         shell: bash
@@ -2522,7 +2522,7 @@ jobs:
       - name: Publicar diagnóstico automático (certificación)
         if: ${{ failure() }}
         shell: bash
-        run: python3 herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage CERTIFICACION --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
+        run: python3 motor/herramientas/publicar_diagnostico_auto.py --params "$PARAMS" --run-id "$GITHUB_RUN_ID" --stage CERTIFICACION --checkpoint-run-id "$CHECKPOINT_RUN_ID" --dry-run --stage-dir .ddd-diagnostico-auto
       - name: "Subir diagnóstico automático (certificación)"
         if: "${{ failure() }}"
         shell: bash
@@ -2534,7 +2534,7 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           PRODUCTO: "ddd-diagnostico-auto-${{ github.run_id }}-CERTIFICACION${{ needs.entrada.outputs.artifact_namespace != '' && format('-{0}', needs.entrada.outputs.artifact_namespace) || '' }}"
           PRODUCTO_RUTA: ".ddd-diagnostico-auto"
-        run: python3 herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
+        run: python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio aviso
 
   registrar:
     name: P26 Registrar producto territorial
@@ -2603,7 +2603,7 @@ jobs:
           # T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.
           # T-634: SHA del checkout ANTES del ensayo (el ensayo confirma capturas encima); registrar compara con él.
           echo "checkout_original=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
-          base="$(python3 herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
+          base="$(python3 motor/herramientas/campana_registro.py ensayo --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" \
             --territorio "$CAMPANA_TERRITORIO" --destino "$RUNNER_TEMP/ensayo-campana.git" --rama "$GITHUB_REF_NAME" --antes 22)"
           echo "base=$base" >> "$GITHUB_OUTPUT"
       - run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
@@ -2613,8 +2613,8 @@ jobs:
           set -euo pipefail
           suffix=''
           [[ -n "$ARTIFACT_NAMESPACE" ]] && suffix="-$ARTIFACT_NAMESPACE"
-          python3 herramientas/producto_r2.py bajar --nombre "ddd-state-$GITHUB_RUN_ID-M06$suffix" --destino .ddd-m06-state
-          python3 herramientas/producto_r2.py bajar --nombre "ddd-audit-$GITHUB_RUN_ID$suffix" --destino .ddd-m06-audit
+          python3 motor/herramientas/producto_r2.py bajar --nombre "ddd-state-$GITHUB_RUN_ID-M06$suffix" --destino .ddd-m06-state
+          python3 motor/herramientas/producto_r2.py bajar --nombre "ddd-audit-$GITHUB_RUN_ID$suffix" --destino .ddd-m06-audit
       - name: Resolver referencias de artefactos inmutables
         shell: bash
         env:
@@ -2630,7 +2630,7 @@ jobs:
           from urllib.parse import quote
           def artifacts(run_id, name):
               # T-598b: el producto de R2 como artefacto (ficha: id e identidad); un run anterior, de la API de Actions.
-              r=subprocess.run(["python3","herramientas/producto_r2.py","existe","--ficha","--run",str(run_id),"--nombre",name],
+              r=subprocess.run(["python3","motor/herramientas/producto_r2.py","existe","--ficha","--run",str(run_id),"--nombre",name],
                                text=True,capture_output=True,env={**os.environ,"GITHUB_OUTPUT":"/dev/null"})
               if r.returncode==0: return [json.loads(r.stdout)]
               if r.returncode!=44: raise SystemExit(f"R2 no responde para {name} (rc {r.returncode}): {r.stderr.strip()[:300]}")
@@ -2720,21 +2720,21 @@ jobs:
             territory_name="$(python - "$TERRITORY_ID" <<'PY'
           import sys,yaml
           from pathlib import Path
-          rows=(yaml.safe_load(Path("configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}).get("territories",[])
+          rows=(yaml.safe_load(Path("motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8")) or {}).get("territories",[])
           print(next((r.get("name","") for r in rows if r.get("territory_id")==sys.argv[1]),""))
           PY
           )"
           fi
           [[ -n "$territory_name" ]] || { echo '::error::Nombre territorial no resuelto.'; exit 48; }
-          manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
+          manifest="motor/territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
           # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
-          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
+          checkout_sha="$(python3 motor/herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           if [[ "$FROM_STAGE" == M01 ]]; then CHECKPOINT_RUN_ID=""; fi
           checkpoint_args=(); [[ -n "$CHECKPOINT_RUN_ID" ]] && checkpoint_args=(--checkpoint-run-id "$CHECKPOINT_RUN_ID")
           unique_args=(); [[ "$REQUIRE_UNIQUE_HASHES" == true ]] && unique_args=(--require-unique-hashes)
-          python herramientas/manifest_generacion_territorial.py \
+          python motor/herramientas/manifest_generacion_territorial.py \
             --root-dir . --state-dir .ddd-m06-state --audit-dir .ddd-m06-audit \
             --artifact-index .ddd-artifact-index.json --artifact-roles .ddd-artifact-roles.json \
             --territory-id "$TERRITORY_ID" --territory-name "$territory_name" \
@@ -2770,25 +2770,25 @@ jobs:
           [[ -n "$status" ]] || { echo '::error::Falta production_status.json.'; exit 48; }
           decision="$(jq -r '.decision // empty' "$status")"
           case "$decision" in PASS|PASS_WITH_EXCEPTIONS) ;; *) echo "::error::M06 no certificable: $decision"; exit 48;; esac
-          artifact="$(GITHUB_OUTPUT=/dev/null python3 herramientas/producto_r2.py existe --ficha --nombre "$artifact_name")"  # T-598b
+          artifact="$(GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py existe --ficha --nombre "$artifact_name")"  # T-598b
           digest="$(jq -r '.digest // empty' <<<"$artifact")"
           [[ -n "$digest" ]] || { echo "::error::Artefacto M06 sin digest: $artifact_name"; exit 48; }
-          manifest="territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
+          manifest="motor/territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
           expected_checkout="${{ needs.entrada.outputs.source_ref || github.sha }}"
           # T-634: en campaña, el ensayo deja un commit de datos de registro encima del autorizado; no cuenta como código.
-          checkout_sha="$(python3 herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
+          checkout_sha="$(python3 motor/herramientas/checkout_inmovil.py --esperado "$expected_checkout" --original "${CHECKOUT_ORIGINAL:-}")"
           [[ "$checkout_sha" =~ ^[0-9a-f]{40}$ && "$checkout_sha" == "$expected_checkout" ]] || { echo '::error::SHA de checkout distinto del commit inmóvil autorizado.'; exit 48; }
           # T-360: la promoción se re-deriva desde el HEAD remoto en cada intento (sin rebase del catálogo YAML);
           # los valores (sha de checkout, digest, decisión) quedan fijados aquí, antes del primer intento.
-          promote="python herramientas/promover_catalogo_operacional.py --kind territorial_product"
+          promote="python motor/herramientas/promover_catalogo_operacional.py --kind territorial_product"
           promote+=" --territory-id '$TERRITORY_ID' --edition '$edition' --run-id '$GITHUB_RUN_ID'"
           promote+=" --artifact-name '$artifact_name' --artifact-sha256 '$digest' --source-commit '$checkout_sha'"
           promote+=" --decision '$decision' --producer-manifest-path '$manifest'"
-          promote+=" && python herramientas/catalogo_preparacion.py --root-dir . validate"
+          promote+=" && python motor/herramientas/catalogo_preparacion.py --root-dir . validate"
           rc=0
           python -m herramientas.registrar_en_main --rama "$GITHUB_REF_NAME" --aplicar "$promote" \
-            --ruta configuracion/catalogo_preparacion.yaml \
-            --ruta "territorios/$TERRITORY_ID/evidencia/catalogo/territorial_product_$edition.json" --ruta "$manifest" \
+            --ruta motor/configuracion/catalogo_preparacion.yaml \
+            --ruta "motor/territorios/$TERRITORY_ID/evidencia/catalogo/territorial_product_$edition.json" --ruta "$manifest" \
             --mensaje "chore: registrar producto territorial de $TERRITORY_ID" || rc=$?
           [[ "$rc" == 0 ]] || { echo "::error::No se pudo registrar el producto territorial (rc=$rc)."; exit 48; }
       - name: Archivo en origen — M06 a R2 y composición a git
@@ -2800,14 +2800,14 @@ jobs:
           t0=$(date +%s)
           suffix=''; [[ -n "$ARTIFACT_NAMESPACE" ]] && suffix="-$ARTIFACT_NAMESPACE"
           artifact_name="ddd-state-$GITHUB_RUN_ID-M06$suffix"
-          python herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
-            --estado-dir .ddd-m06-state --extra .ddd-m06-audit --extra "territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
+          python motor/herramientas/archivo_origen.py r2 --run-id "$GITHUB_RUN_ID" --artefacto "$artifact_name" --territorio "$TERRITORY_ID" \
+            --estado-dir .ddd-m06-state --extra .ddd-m06-audit --extra "motor/territorios/$TERRITORY_ID/evidencia/generaciones_m06/$GITHUB_RUN_ID.json"
           t1=$(date +%s)
-          python herramientas/archivo_origen.py composicion --estado .ddd-m06-state --territorio "$TERRITORY_ID" --run-id "$GITHUB_RUN_ID"
+          python motor/herramientas/archivo_origen.py composicion --estado .ddd-m06-state --territorio "$TERRITORY_ID" --run-id "$GITHUB_RUN_ID"
           echo "ARCHIVO_ORIGEN_TIEMPOS: r2=$((t1-t0))s composicion=$(( $(date +%s)-t1 ))s"
           rc=0
           python -m herramientas.registrar_en_main --rama "$GITHUB_REF_NAME" \
-            --ruta orchestracion/archivo_r2.json --ruta datos/composicion/MANIFEST.json --ruta datos/composicion/runs \
+            --ruta motor/orchestracion/archivo_r2.json --ruta motor/datos/composicion/MANIFEST.json --ruta motor/datos/composicion/runs \
             --mensaje "chore(archivo): M06 de $TERRITORY_ID en R2 y composición del run $GITHUB_RUN_ID" || rc=$?
           [[ "$rc" == 0 ]] || { echo '::error title=ARCHIVO_ORIGEN_FAILED::No se pudo registrar el archivo en origen en main.'; exit 1; }
       - name: Capturar el registro (campaña)
@@ -2824,5 +2824,5 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: |
           set -euo pipefail
-          python3 herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
+          python3 motor/herramientas/campana_registro.py capturar --almacen "${ALMACEN:-r2}" --campana "$CAMPANA" --territorio "$CAMPANA_TERRITORIO" \
             --base "$BASE" --rama "$GITHUB_REF_NAME" --orden 22 --nombre registrar --intento "$GITHUB_RUN_ATTEMPT"

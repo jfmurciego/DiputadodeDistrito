@@ -16,7 +16,7 @@
 #   1.0.1: exclusión mutua y hasta 100 ejecuciones pendientes con queue: max.
 # MOTIVO: el 00 encadena la activación del par y debe esperar a la suya, no a la de otro territorio.
 # CAMBIOS 1.0.3: opción del territorio piloto «Congreso Huesca».
-# CAMBIOS 1.0.4: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
+# CAMBIOS 1.0.4: alta de 48 provincias del Congreso con motor/herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 1.0.5: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
 # CAMBIOS 1.0.6: Baleares y Las Palmas con islas agrupadas y reparto fijado por el propietario.
 # CAMBIOS 1.0.7: T-10, paso «Credencial de registro» antes de registrar en main: con los secretos
@@ -197,7 +197,7 @@ jobs:
             echo "::error::prepare_one exige un territorio concreto; Todos es sólo lectura/planificación."
             exit 40
           fi
-          python herramientas/resolver_preparacion_legislatura.py             --root-dir . --territory "$TERRITORY"             --output ddd-current-legislature-plan.json
+          python motor/herramientas/resolver_preparacion_legislatura.py             --root-dir . --territory "$TERRITORY"             --output ddd-current-legislature-plan.json
           jq -e '.ok == true and (.plans|length) >= 1' ddd-current-legislature-plan.json >/dev/null
 
       - name: Acreditar paquete remoto antes de reutilizar
@@ -351,7 +351,7 @@ jobs:
           set -euo pipefail
           git fetch origin "$TARGET_BRANCH"
           git reset --hard "origin/$TARGET_BRANCH"
-          python herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORY" --output .ddd-pair-plan.json
+          python motor/herramientas/resolver_preparacion_legislatura.py --root-dir . --territory "$TERRITORY" --output .ddd-pair-plan.json
           jq -e '.plans|length==1' .ddd-pair-plan.json >/dev/null
           jq -e '.plans[0].territorial_action == "REUSE" or .plans[0].territorial_action == "REUSE_TEMPORAL_SUBSTITUTION"' .ddd-pair-plan.json >/dev/null || {
             echo "::error::La fuente territorial efectiva no quedó acreditada."; exit 60;
@@ -392,7 +392,7 @@ jobs:
         name: Materializar receipt versionado del par
         run: |
           set -euo pipefail
-          python herramientas/registrar_par_fuentes_legislatura.py \
+          python motor/herramientas/registrar_par_fuentes_legislatura.py \
             --root-dir . --territory "$TERRITORY" \
             --remote-verification .ddd-pair-verification.json \
             --persist --target-branch "$TARGET_BRANCH" --max-attempts 4 \
@@ -405,10 +405,10 @@ jobs:
             echo "::error::El par preparado no quedó en un commit durable verificable."
             exit 66
           }
-          python herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
           echo "receipt_path=$receipt" >> "$GITHUB_OUTPUT"
           echo "pair_sha256=$pair_sha" >> "$GITHUB_OUTPUT"
-          python herramientas/registrar_par_fuentes_legislatura.py \
+          python motor/herramientas/registrar_par_fuentes_legislatura.py \
             --root-dir . --territory "$TERRITORY" \
             --remote-verification .ddd-pair-verification.json --verify-only >/dev/null
 

@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 120
     env:
-      PARAMS: territorios/aragon/config/aragon_2025.yaml
+      PARAMS: motor/territorios/aragon/config/aragon_2025.yaml
       DDD_RUN_ID: regresion-m06-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - name: Obtener código
@@ -32,9 +32,9 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          bash inputs/partes/reconstruir_fuentes.sh
-          test -s inputs/seccionado_2025.zip
-          test -s inputs/65034.csv.zip
+          bash motor/inputs/partes/reconstruir_fuentes.sh
+          test -s motor/inputs/seccionado_2025.zip
+          test -s motor/inputs/65034.csv.zip
 
       - name: Construir entorno reproducible
         run: docker build --pull -t ddd-reg-m06:${GITHUB_SHA} .
@@ -51,12 +51,12 @@ jobs:
             -v "$PWD/ejecuciones:/app/ejecuciones" \
             --entrypoint bash ddd-reg-m06:${GITHUB_SHA} -lc '
               set -euo pipefail
-              python modulos/01_preparar_base_territorial.py --params "$PARAMS"
-              python modulos/02_construir_adyacencias.py --params "$PARAMS"
-              python modulos/03_construir_grafo.py --params "$PARAMS"
-              python modulos/04_generar_semillas.py --params "$PARAMS"
-              python modulos/05_optimizar_distritos.py --params "$PARAMS"
-              python modulos/06_consolidar_distritos.py --params "$PARAMS"
+              python motor/modulos/01_preparar_base_territorial.py --params "$PARAMS"
+              python motor/modulos/02_construir_adyacencias.py --params "$PARAMS"
+              python motor/modulos/03_construir_grafo.py --params "$PARAMS"
+              python motor/modulos/04_generar_semillas.py --params "$PARAMS"
+              python motor/modulos/05_optimizar_distritos.py --params "$PARAMS"
+              python motor/modulos/06_consolidar_distritos.py --params "$PARAMS"
             '
 
       - name: Validar Aragón R020 M06
@@ -118,7 +118,7 @@ jobs:
             -e DDD_RUN_ID="$DDD_RUN_ID" \
             -v "$PWD/ejecuciones:/app/ejecuciones" \
             --entrypoint python ddd-reg-m06:${GITHUB_SHA} \
-            /app/herramientas/auditar_componentes_geometricos.py \
+            /app/motor/herramientas/auditar_componentes_geometricos.py \
             --sections "/app/ejecuciones/$DDD_RUN_ID/aragon_2025_m06_secciones.geojson.zip" \
             --section-field CUSEC_KEY \
             --district-field district_id \
