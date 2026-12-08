@@ -1872,23 +1872,28 @@
     },
     {
       "buscar": "discover -s tests -t . ",
-      "por": "discover -s pruebas/tests -t pruebas "
+      "por": "discover -s pruebas/tests -t pruebas ",
+      "tambien_legacy": true
     },
     {
       "buscar": "discover -s tests -p ",
-      "por": "discover -s pruebas/tests -t pruebas -p "
+      "por": "discover -s pruebas/tests -t pruebas -p ",
+      "tambien_legacy": true
     },
     {
       "buscar": "Path(\"tests\").glob(",
-      "por": "Path(\"pruebas/tests\").glob("
+      "por": "Path(\"pruebas/tests\").glob(",
+      "tambien_legacy": true
     },
     {
-      "buscar": "PYTHONPATH=/app/motor:/app/tests ",
-      "por": "PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests "
+      "buscar": "PYTHONPATH=/app/motor:/app/tests",
+      "por": "PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests",
+      "tambien_legacy": true
     },
     {
-      "buscar": "PYTHONPATH=/app/motor:/app/tests ",
-      "por": "PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests "
+      "buscar": "PYTHONPATH=/app/motor:/app/tests",
+      "por": "PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests",
+      "tambien_legacy": true
     }
   ],
   "profundidad_raiz": [

@@ -586,7 +586,7 @@ jobs:
           set -euo pipefail
           python motor/herramientas/preparar_portada_v3.py --site=/tmp/site-candidate
           node --check /tmp/site-candidate/v3/v3.js
-          python -m unittest discover -s tests -p test_preparar_portada_v3.py
+          python -m unittest discover -s pruebas/tests -t pruebas -p test_preparar_portada_v3.py
 
       - name: Promocionar la V4 como portada oficial (T-428)
         shell: bash

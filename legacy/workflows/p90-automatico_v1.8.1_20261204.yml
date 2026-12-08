@@ -260,7 +260,7 @@ jobs:
           ayudantes = sorted(p.stem for p in leen if not p.name.startswith("test_"))
           if ayudantes:  # un test que importa o cita un ayudante que lee la documentación también entra
               patron = re.compile(r"\b(" + "|".join(map(re.escape, ayudantes)) + r")\b")
-              mods |= {p.stem for p in Path("tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
+              mods |= {p.stem for p in Path("pruebas/tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
           mods = sorted(mods)
           tiempos = json.load(open("pruebas/tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
           for g in repartir(pesos_de(mods, tiempos), 2):
@@ -611,7 +611,7 @@ jobs:
           python -m pip install --disable-pip-version-check -q "$(grep -E '^PyYAML==' operacion/requirements.lock)"
           # Todos los test_visor_v4* (un test nuevo de la web entra solo) y los demás tests de la batería que leen web/visor/v4/ o recorren web/visor/
           # (grep de «web/visor/v4» y «web/visor/» en pruebas/tests/, 23-11; lista en el registro). Más tests que lean la web: añadirlos aquí.
-          python -m unittest discover -s tests -t . -p 'test_visor_v4*.py'
+          python -m unittest discover -s pruebas/tests -t pruebas -p 'test_visor_v4*.py'
           python -m unittest -v tests.test_t621_portada_solape  # T-623: Chromium real; el log muestra «ok», no «skipped»
           python -m unittest tests.test_t428_v4_raiz tests.test_t429_textos_v4 tests.test_t419_publicar_doble_vuelta tests.test_visor_analitica \
             tests.test_visor_sin_terceros tests.test_t220_renombrado tests.test_t430_pruebas_web tests.test_t430_web_fusion

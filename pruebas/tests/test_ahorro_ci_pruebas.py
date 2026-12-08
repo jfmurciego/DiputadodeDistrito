@@ -83,7 +83,7 @@ class EstructuraAhorro(unittest.TestCase):
         self.assertNotIn("estado_vivo", jobs["pruebas"]["needs"])  # no entra en el check requerido
         for modulo in j["env"]["MODULOS"].split():
             with self.subTest(modulo=modulo):
-                self.assertTrue((ROOT / (modulo.replace(".", "/") + ".py")).is_file())
+                self.assertTrue((ROOT / "pruebas" / (modulo.replace(".", "/") + ".py")).is_file())  # T-762: el paquete `tests` vive en pruebas/
         for paso in j["steps"]:
             if "run" in paso:
                 subprocess.run(["bash", "-n"], input=paso["run"], text=True, check=True)
@@ -158,7 +158,7 @@ class ClasificacionRobot(unittest.TestCase):
         j = yaml.safe_load(WF.read_text(encoding="utf-8"))["jobs"]["web"]
         self.assertEqual(j["steps"][1]["with"]["python-version"], "3.11.13")
         run = j["steps"][-1]["run"]
-        self.assertIn("discover -s tests -t . -p 'test_visor_v4*.py'", run)
+        self.assertIn("discover -s pruebas/tests -t pruebas -p 'test_visor_v4*.py'", run)
         for t in ("test_t428_v4_raiz", "test_t429_textos_v4", "test_t419_publicar_doble_vuelta", "test_visor_analitica",
                   "test_visor_sin_terceros", "test_t220_renombrado", "test_t430_pruebas_web"):
             self.assertIn("tests." + t, run)

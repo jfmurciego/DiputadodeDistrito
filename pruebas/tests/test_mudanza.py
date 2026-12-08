@@ -2,17 +2,21 @@
 """Mudanza del repositorio (T-750, D-293): no queda ninguna ruta vieja y la herramienta es idempotente.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2
+VERSIÓN: 1.0.3
 NOMBRE DE VERSIÓN: Prueba de la mudanza
-FECHA: 2026-12-07
+FECHA: 2026-12-08
 ESTADO: candidato
-CAMBIOS: 1.0.2 (T-750b): test ligero de huellas contra la rama destino (solo con `.git`, `origin/main` y un diff que toque el mapa o la base) y texto de la excepción sin prometer una
+CAMBIOS: 1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 fija las huellas con su ruta en motor/ (se
+  acepta el nombre con o sin `motor/`); pruebas de `ajuste_raiz` (solo lo que llega a la raíz desde el propio fichero, nunca
+  dentro de una cadena ni `x.__file__`) y de los sha256 refijados de las copias de workflows como reescritura mecánica.
+  1.0.2 (T-750b): test ligero de huellas contra la rama destino (solo con `.git`, `origin/main` y un diff que toque el mapa o la base) y texto de la excepción sin prometer una
   guarda de máquina que no existe.
   1.0.1: la excepción R015 no es un candado (un fichero de la lista cambiado después deja de estar exento y lo juzga la regla normal) y el control de huellas contra
   un sha fijo pasa a `mudanza.py huellas --ref` (el test conserva su control negativo).
   1.0.0: fichero nuevo.
 MOTIVO: la mudanza de la raíz (herramientas/mudanza.py) debe fallar si algún fichero conserva una ruta vieja.
-ANTERIOR: legacy/tests/test_mudanza_v1.0.1_20261207.py
+ANTERIOR: legacy/tests/test_mudanza_v1.0.2_20261208.py
+ANTERIOR (1.0.2): legacy/tests/test_mudanza_v1.0.1_20261207.py
 """
 import importlib.util
 import json
@@ -71,11 +75,30 @@ class Mudanza(unittest.TestCase):
         self.assertEqual(malos, [])
         mapa = mudanza.cargar_mapa()
         self.assertIn("resultados", mapa["nombres_no_en"])
-        self.assertEqual(mudanza.ajuste_profundidad('R = Path(__file__).resolve().parents[4]\n', "docs/AUDITORIAS/X/s.py", "archivo/docs/AUDITORIAS/X/s.py"),
-                         'R = Path(__file__).resolve().parents[5]\n')
+        self.assertEqual(mudanza.ajuste_profundidad('R = Path(__file__).resolve().parents[3]\n', "docs/AUDITORIAS/X/s.py", "archivo/docs/AUDITORIAS/X/s.py"),
+                         'R = Path(__file__).resolve().parents[4]\n')
         orig = {"resultados": "datos/resultados", "dashboard": "web/dashboard"}
         txt = "HERE / 'resultados' / 'a.json'\n"
         self.assertEqual(mudanza.reescribir(txt, "archivo/docs/ESTUDIOS/T1/s.py", mapa, orig)[0], txt)
+
+    def test_ajuste_raiz_solo_lo_que_llega_a_la_raiz(self):
+        """T-762: `tests/` → `pruebas/tests/` sube una carpeta solo donde el fichero llega a la raíz desde sí mismo."""
+        t = ('ROOT = Path(__file__).resolve().parents[1]\n'
+             'A = Path(__file__).resolve().parent.parent / "x"\n'
+             'B = Path(__file__).parent / "fixtures"\n'
+             'C = WF.parents[1] / "legacy"\n'
+             'D = Path(esp.__file__).resolve().parents[2]\n'
+             'E = "R = Path(__file__).resolve().parents[3]"\n'
+             'const F = require("../web/x.js"), G = path.join(__dirname, "../web");\n')
+        e = ('ROOT = Path(__file__).resolve().parents[2]\n'
+             'A = Path(__file__).resolve().parent.parent.parent / "x"\n'
+             'B = Path(__file__).parent / "fixtures"\n'
+             'C = WF.parents[1] / "legacy"\n'
+             'D = Path(esp.__file__).resolve().parents[2]\n'
+             'E = "R = Path(__file__).resolve().parents[3]"\n'
+             'const F = require("../../web/x.js"), G = path.join(__dirname, "../../web");\n')
+        self.assertEqual(mudanza.ajuste_raiz(t, 1), e)
+        self.assertEqual(mudanza.ajuste_raiz(t, 0), t)
 
     def test_el_sitio_publicado_conserva_sus_urls(self):
         p40 = (RAIZ / ".github/workflows/p40-publicacion.yml").read_text(encoding="utf-8")
@@ -163,7 +186,7 @@ class Mudanza(unittest.TestCase):
         base = json.loads((RAIZ / "motor/herramientas/mudanza_base.json").read_text(encoding="utf-8"))
         for esperado in ("modulos/05_optimizar_distritos.py", "ddd_core/config.py", "paquetes/deslinde/src/deslinde/formacion.py",
                          "configuracion/m04_engine.json", "herramientas/huella_checkpoint_motor.py"):
-            self.assertIn(esperado, base["huellas"])
+            self.assertTrue(esperado in base["huellas"] or "motor/" + esperado in base["huellas"], esperado)  # T-762: base tras T-754
         # El sha fijo NO se exige sobre el árbol vivo (bloquearía todo cambio legítimo posterior del motor, T-754/fase 2): la PR de mudanza ejecuta
         # `python herramientas/mudanza.py huellas --ref origin/main`, que compara el árbol con la rama destino.
 

@@ -9,7 +9,7 @@ FECHA: 2026-12-08
 ESTADO: candidato
 CAMBIOS: 1.4.0 (T-762, fase 3 de D-293: tests/ → pruebas/tests): `profundidad_raiz` del mapa (en esos orígenes solo se
   ajustan las formas que llegan a la RAÍZ desde el propio fichero: `__file__…parents[k]`, `Path(__file__)….parent.parent`,
-  `__dirname, "../`; no un `.parents[n]` de otra variable, como `WF.parents[1]`) y `sin_profundidad` (ficheros movidos que no
+  `__dirname, "../`, `require("../`; no un `.parents[n]` de otra variable, como `WF.parents[1]`) y `sin_profundidad` (ficheros movidos que no
   cambian un byte: fixtures, la huella N08 de Cáceres); con `pruebas/tests` en el mapa, el PYTHONPATH de workflows, `docker
   run` y Dockerfile lleva también `pruebas/` (el paquete sigue llamándose `tests`); `reescribir --solo GLOB` (acotado: tras
   fusionar, no reescribe todo el árbol); la marca `mudanza:vieja` en una línea conserva una ruta vieja a propósito (p. ej.
@@ -227,11 +227,17 @@ def reescribir(texto: str, rel: str, mapa: dict, orig: dict[str, str]) -> tuple[
             sig = r"""(?=\s*[/,]\s*["'](?:""" + hs + r""")["'/.])"""
             res = re.sub(_RE_LITERAL_BARRA.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_barra, res)
             res = re.sub(_RE_LITERAL_PATH.pattern.replace("{alt}", re.escape(nombre)).replace(_NO_V2, sig), lit_path, res)
-    if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/")):
-        for r in mapa.get("reemplazos_workflows", []):  # filtros de rutas con regex que la reescritura por prefijos no alcanza (docs/ ya no es una sola carpeta)
+    if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/", "legacy/workflows/")) or (
+            rel.startswith("pruebas/tests/") and rel.endswith(".py")):  # T-762: legacy/workflows (≡ main + reescritura) y los tests que citan el workflow
+        for r in mapa.get("reemplazos_workflows", []):
+            if rel.startswith(("legacy/workflows/", "pruebas/tests/")) and not rel.startswith("pruebas/tests/fixtures/") \
+                    and not r.get("tambien_legacy"):
+                continue  # solo los reemplazos marcados `tambien_legacy` (T-762); los anteriores nunca se aplicaron allí
+            # filtros de rutas con regex que la reescritura por prefijos no alcanza (docs/ ya no es una sola carpeta)
             if r["buscar"] in res:
                 res = res.replace(r["buscar"], r["por"])
                 cuenta["reemplazo: " + r["buscar"][:30]] += 1
+    if rel.startswith((".github/workflows/", "tests/fixtures/", "pruebas/tests/fixtures/")):
         # RUTAS_ROBOT de P90: la carpeta local `publicado/` (no la clave de R2) pasa a `datos/publicado/`
         res, k = re.subn(r"(\|)(?<!datos/)publicado/\.\+\\\.json", r"\1datos/publicado/.+\\.json", res)
         if k:
@@ -331,10 +337,19 @@ def ajuste_raiz(texto: str, extra: int) -> str:
     """T-762 (`profundidad_raiz`): sube `extra` carpetas más solo donde el fichero llega a la raíz desde sí mismo."""
     if extra <= 0:
         return texto
-    res = re.sub(r"(__file__[^\n]*?\.parents\[)(\d+)\]", lambda m: f"{m.group(1)}{int(m.group(2)) + extra}]", texto)
-    res = re.sub(r"(Path\(__file__\)(?:\.resolve\(\))?(?:\.absolute\(\))?)((?:\.parent)+)",
+
+    def fuera_de_cadena(m: re.Match) -> bool:  # `'R = Path(__file__)…parents[3]'` dentro de una cadena es un dato, no código
+        previo = m.string[m.string.rfind("\n", 0, m.start()) + 1: m.start()]
+        return previo.count('"') % 2 == 0 and previo.count("'") % 2 == 0
+
+    def sub(patron: str, f, t: str) -> str:
+        return re.sub(patron, lambda m: f(m) if fuera_de_cadena(m) else m.group(0), t)
+
+    res = sub(r"((?<![\w.])__file__[^\n]*?\.parents\[)(\d+)\]", lambda m: f"{m.group(1)}{int(m.group(2)) + extra}]", texto)
+    res = sub(r"(Path\(__file__\)(?:\.resolve\(\))?(?:\.absolute\(\))?)((?:\.parent)+)",
                  lambda m: m.group(1) + m.group(2) + ".parent" * extra if m.group(2).count(".parent") >= 2 else m.group(0), res)
-    res = re.sub(r"""(__dirname,\s*["'])((?:\.\./)*\.\.)(?=["'/])""", lambda m: m.group(1) + m.group(2) + "/.." * extra, res)
+    res = sub(r"""(__dirname,\s*["'])((?:\.\./)*\.\.)(?=["'/])""", lambda m: m.group(1) + m.group(2) + "/.." * extra, res)
+    res = sub(r"""(\brequire\(\s*["'])((?:\.\./)+)""", lambda m: m.group(1) + m.group(2) + "../" * extra, res)
     return res
 
 
@@ -505,16 +520,16 @@ LISTA = Path(__file__).with_name("mudanza_ficheros_reescritos.txt")
 BASE = Path(__file__).with_name("mudanza_base.json")
 
 
-def shas_refijados(commit: str, mapa: dict, orig: dict[str, str]) -> dict[str, str]:
+def shas_refijados(commit: str, mapa: dict, orig: dict[str, str], raiz: Path = RAIZ) -> dict[str, str]:
     """T-762: sha256 viejo → nuevo de las copias de workflows de las fixtures que `refijar` reescribe a partir de `commit`
     (los tests que las fijan cambian solo en esos sha256: reescritura mecánica)."""
     import hashlib
     res = {}
-    for ruta in _git("ls-tree", "-r", "--name-only", commit).split("\n"):
+    for ruta in subprocess.check_output(["git", "ls-tree", "-r", "--name-only", commit], cwd=raiz, text=True).split("\n"):
         if not (ruta.startswith(("tests/fixtures/", "pruebas/tests/fixtures/")) and ruta.endswith((".yml", ".yaml"))) or "/raiz_congelada" in ruta:
             continue
         try:
-            t = subprocess.check_output(["git", "show", f"{commit}:{ruta}"], cwd=RAIZ).decode("utf-8")
+            t = subprocess.check_output(["git", "show", f"{commit}:{ruta}"], cwd=raiz).decode("utf-8")
         except (subprocess.CalledProcessError, UnicodeDecodeError):
             continue
         if not re.search(r"(?m)^jobs:", t):
@@ -568,7 +583,7 @@ def comprobar_lista(raiz: Path = RAIZ, lista: Path = LISTA, base: Path = BASE, m
     orig = origenes(mapa, list(datos["ficheros"]) + [e["origen"] for e in datos["ficheros"].values()])
     con_git = (raiz / ".git").exists() and subprocess.call(["git", "cat-file", "-e", datos["commit_base"] + "^{commit}"], cwd=raiz,
                                                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL) == 0
-    refijados = shas_refijados(datos["commit_base"], mapa, orig) if con_git else {}
+    refijados = shas_refijados(datos["commit_base"], mapa, orig, raiz) if con_git else {}
     for ruta, info in sorted(datos["ficheros"].items()):
         f = raiz / ruta
         if not f.is_file() or hashlib.sha256(f.read_bytes()).hexdigest() != info["sha256"]:

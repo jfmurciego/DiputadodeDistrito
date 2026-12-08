@@ -1,8 +1,10 @@
 """T-706: reparte en N fragmentos los módulos que leen el catálogo vivo y los repite en la copia en estado final.
 
-VERSIÓN: 1.0.1 · FECHA: 2026-12-03
-CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: legacy/tests/_t696_fragmentos_v1.0.0_20261207.py
+VERSIÓN: 1.0.2 · FECHA: 2026-12-08
+CAMBIOS: 1.0.2 (T-762, D-293 fase 3): la copia ejecuta `tests.<m>` con pruebas/ en PYTHONPATH (el paquete vive en pruebas/tests).
+CAMBIOS 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/_t696_fragmentos_v1.0.1_20261208.py
+ANTERIOR (1.0.1): legacy/tests/_t696_fragmentos_v1.0.0_20261207.py
 ANTERIOR (1.0.0): — (nuevo; test auxiliar, sin copia en legacy/)
 CAMBIOS 1.0.0: antes un solo módulo (`test_t696_estado_final_catalogo`, ~516 s) repetía los 62 módulos y el reparto LPT de la CI
 no podía dividirlo. Ahora hay N ficheros `test_t706_estado_final_<k>.py`, cada uno con su parte (partición LPT determinista
@@ -62,7 +64,7 @@ class Fragmento:
 
     def test_los_modulos_del_fragmento_pasan(self):
         mods = particion()[self.K - 1]
-        env = {**os.environ, ENV_COPIA: "1", "PYTHONPATH": str(self.copia / "motor")}  # T-754: el código de la copia, no el del repositorio vivo
+        env = {**os.environ, ENV_COPIA: "1", "PYTHONPATH": os.pathsep.join((str(self.copia / "motor"), str(self.copia / "pruebas")))}  # T-754: el código de la copia, no el del repositorio vivo
 
         def correr(m: str):
             r = subprocess.run([sys.executable, "-m", "unittest", f"tests.{m}"], cwd=self.copia, env=env,

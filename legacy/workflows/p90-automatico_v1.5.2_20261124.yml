@@ -474,7 +474,7 @@ jobs:
           python -m pip install --disable-pip-version-check -q "$(grep -E '^PyYAML==' operacion/requirements.lock)"
           # Todos los test_visor_v4* (un test nuevo de la web entra solo) y los demás tests de la batería que leen web/visor/v4/ o recorren web/visor/
           # (grep de «web/visor/v4» y «web/visor/» en pruebas/tests/, 23-11; lista en el registro). Más tests que lean la web: añadirlos aquí.
-          python -m unittest discover -s tests -t . -p 'test_visor_v4*.py'
+          python -m unittest discover -s pruebas/tests -t pruebas -p 'test_visor_v4*.py'
           python -m unittest tests.test_t428_v4_raiz tests.test_t429_textos_v4 tests.test_t419_publicar_doble_vuelta tests.test_visor_analitica \
             tests.test_visor_sin_terceros tests.test_t220_renombrado tests.test_t430_pruebas_web tests.test_t430_web_fusion
 

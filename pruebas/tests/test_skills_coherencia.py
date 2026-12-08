@@ -10,7 +10,7 @@ REGLAS = RAIZ / ".claude" / "rules"
 TOPE_CLAUDE_MD = 8 * 1024
 TOPE_REGLA = 12 * 1024
 # Reglas que ya superaban el tope al crear el test: no pueden crecer (se parten en tareas aparte).
-REGLAS_SOBREDIMENSIONADAS = {"workflows.md": 49108, "contratos.md": 20798}  # T-754: +84 B cada una, solo por el prefijo motor/ de las rutas movidas
+REGLAS_SOBREDIMENSIONADAS = {"workflows.md": 49300, "contratos.md": 20805}  # T-754: +84 B cada una por el prefijo motor/; T-762: +192 y +7 B por pruebas/ (solo rutas)
 
 # (skill, frase vetada): cada una era la mitad de una contradicción de C-7.
 VETADAS = (

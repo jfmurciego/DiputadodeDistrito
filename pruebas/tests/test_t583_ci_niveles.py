@@ -237,7 +237,7 @@ class Jobs(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             args = (d / "args").read_text().split()
             self.assertEqual(args[-4:], ["unittest", "-v", "test_a", "test_b"])
-            self.assertIn("PYTHONPATH=/app/motor:/app/tests", args)  # T-754: los paquetes del motor viven en motor/
+            self.assertIn("PYTHONPATH=/app/motor:/app/pruebas:/app/pruebas/tests", args)  # T-754: los paquetes del motor viven en motor/
             self.assertNotEqual(bash(paso["run"], {**base, "MODULOS": ""}, cwd=d).returncode, 0)  # grupo vacío: falla cerrado
             self.assertNotEqual(bash(paso["run"], {**base, "MODULOS": "test_a", "RC_DOCKER": "1"}, cwd=d).returncode, 0)
 
