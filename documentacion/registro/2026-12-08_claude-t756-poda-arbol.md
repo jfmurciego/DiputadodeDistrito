@@ -1,0 +1,6 @@
+## 2026-12-08 — T-756 — Árbol por debajo del tope de 820 MB: 42 copias retiradas y t546 con git
+
+- **Causa.** El árbol de `main` sumaba 861,7 MB (821,7 MiB) sobre el tope de 820 de `test_t546`, que quedaba oculto: la imagen de la suite no trae `.git` y `TopesDeTamano` se salta «sin git».
+- **Cambio.** (1) Se retiran del árbol los 42 zips `archivo/docs/AUDITORIAS/F04_F10_20261009/*/materialized/inputs/` (125,3 MB; copias exactas del seccionado INE 2025, que nada lee: solo los citan los `MANIFEST*.json` por sha). Filas con sha256, bytes y ruta en `motor/configuracion/retirados_del_arbol.tsv` con su commit de recuperación (`git show <commit>:<ruta>`); sin R2 ni claves. Se quitan sus 21 líneas de `excepciones_tamano_ficheros.tsv`. (2) `test_t546` comprueba todos los `# commit=` del índice. (3) P90 1.11.0: el guardián (con checkout) ejecuta `tests.test_t546_retirados_arbol`. El tope no se sube.
+- **Pruebas.** t546, t544, t545, `GovernanceHeaders`, `test_f10_receipt_contract`, `test_f10_preparacion_aislada` en verde; `test_ddd_auto` falla un caso por falta de `geopandas` en local, igual en `origin/main`. Árbol 821,7 → 702 MiB.
+- **Riesgos.** Toca un workflow compartido (turno exclusivo). No toca motor, huellas, `inputs/` ni `territorios/`. `no-automerge`.
