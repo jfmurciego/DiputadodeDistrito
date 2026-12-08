@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1008
+Versión: 1.0.1009
 Fecha: 2026-12-08
-Alcance: T-767 — DOI de la versión 1.1.0 en la citación y el README
+Alcance: T-769 — El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t767-doi-1-1-0.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ef49656a49fdd1da7013e396e9ffa3dc88600c45
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t769-espejo-r2-primero.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:43d0c34515a305dc47ddced52ca15efa8eafe682
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ef49656a49fdd1da7013e396e9ffa3dc88600c45
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1009 · [2026-12-08 — T-769 — El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo](registro/2026-12-08_t769-espejo-r2-primero.md)
 - 1.0.1008 · [2026-12-08 — T-767 — DOI de la versión 1.1.0 en la citación y el README](registro/2026-12-08_t767-doi-1-1-0.md)
 - 1.0.1007 · [2026-12-08 — T-766 — El job de documentación no carga el test del árbol plano](registro/2026-12-08_claude-t766-doc-excluidos.md)
 - 1.0.1006 · [2026-12-08 — T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS](registro/2026-12-08_claude-t762-pr5-espejo-tabla.md)
