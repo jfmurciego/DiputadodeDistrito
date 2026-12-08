@@ -1771,7 +1771,8 @@
   "no_mover_prefijos": [],
   "no_mecanicos": [
     "motor/herramientas/ver_visor_v2_local.py",
-    "pruebas/tests/test_skills_coherencia.py"
+    "pruebas/tests/test_skills_coherencia.py",
+    "web/visor/v2/construir_vista_previa.py"
   ],
   "generados": [
     "orchestracion/*.json",
