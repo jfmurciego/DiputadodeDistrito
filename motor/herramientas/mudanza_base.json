@@ -257,7 +257,7 @@
   },
   ".github/workflows/p90-automatico.yml": {
    "origen": ".github/workflows/p90-automatico.yml",
-   "sha256": "6634f09a26af5789530836a3455f5e6473c2a27ef66991a854cf94c3830ef015"
+   "sha256": "51fb6e4a2102ab190526cbf7f084fa04c7f265360890566d1dbad5086792e6d8"
   },
   "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml": {
    "origen": "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml",
@@ -349,23 +349,27 @@
   },
   "legacy/workflows/p90-automatico_v1.10.0_20261208.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.10.0_20261208.yml",
-   "sha256": "8068e153bb6f553dfeaee3cefe437f2545031217c191c3680861585217d162ec"
+   "sha256": "6ea0bbd4389caf4ba946e7ebb853137264aa380762a1c6170271476f43088981"
   },
   "legacy/workflows/p90-automatico_v1.8.2_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.2_20261205.yml",
-   "sha256": "65bc6802362912ce42f10de8f28894be162a571e8d30dc7997c1ee00e4f39f42"
+   "sha256": "eec75d40eeae37e85f9a3982038612c5af1f01fefe770eb4c52e44a953b4d76b"
   },
   "legacy/workflows/p90-automatico_v1.8.3_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.3_20261205.yml",
-   "sha256": "3bfff7652a519fa807993eeacbfc7090ebe0a1523b80593ffbc2d2398c237b44"
+   "sha256": "05b7cb78757d5d8ed001b6539536101a6c538dbdba8ae2dd0eb6ef833780fa6c"
   },
   "legacy/workflows/p90-automatico_v1.9.0_20261207.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.9.0_20261207.yml",
-   "sha256": "95352deed9b163832f987cb4191be107d9bd1adbd98bad07db43be6d64432072"
+   "sha256": "aeb888ade3faa02161895a0ad7dc6b5c72f74d04b49db9bb260324106c75cc60"
   },
   "legacy/workflows/retirados_20261031/congreso-piloto-leon.yml": {
    "origen": "legacy/workflows/retirados_20261031/congreso-piloto-leon.yml",
    "sha256": "7da99372a99828af9eff84b3424ca0c16a99436d6bb6fb141bc56e4c3ba06892"
+  },
+  "pruebas/tests/_t724c.py": {
+   "origen": "pruebas/tests/_t724c.py",
+   "sha256": "86640e2dd4fdf94246e11eb4f628361a18f30c2d40c17e106c5394103c43ea4e"
   },
   "pruebas/tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml": {
    "origen": "pruebas/tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml",
@@ -445,7 +449,7 @@
   },
   "pruebas/tests/test_t724c_espejo_en_p90.py": {
    "origen": "pruebas/tests/test_t724c_espejo_en_p90.py",
-   "sha256": "987681ca3e690f17ae1ea69083482c77d67b08db545590d2dd1fae26a90d7e5b"
+   "sha256": "dba8fea68a9eca3b195c877cf85c5e8b9ef475cdff4145ade3f78588c8d41481"
   }
  },
  "adaptados": {}
