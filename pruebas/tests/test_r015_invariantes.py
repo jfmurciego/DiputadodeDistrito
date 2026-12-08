@@ -3,17 +3,17 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: suite de regresión R015
-VERSIÓN: 1.2.4
-NOMBRE DE VERSIÓN: Contrato de Aragón gobernado por su manifiesto M06
+VERSIÓN: 1.2.5
+NOMBRE DE VERSIÓN: Cabecera del README al final del fichero
 FECHA: 2026-12-08
 ESTADO: candidato
 FUNCIÓN: proteger las invariantes territoriales R012/R014, el determinismo de M05 y la trazabilidad activa hacia legacy.
-CAMBIOS: retira motor/territorios/aut02/config/aut02_2025.yaml de las cabeceras obligatorias; no cambia invariantes.
-MOTIVO: el contrato lo materializa 01 y el M06 durable del run 40656036271 fija su SHA-256; una cabecera añadida invalidaría ese producto. Su trazabilidad la acreditan el manifiesto M06 y test_m06_product_reuse_integration.
+CAMBIOS: el «Anterior:» del README se busca en todo el fichero (los demás documentos canónicos, en los 5000 primeros caracteres como antes); ninguna otra comprobación cambia.
+MOTIVO: T-765: el README público ya no empieza con la cabecera de versión, que pasa a un comentario HTML al final.
 CAMBIOS 1.2.4 (T-762 4/4): las copias viven en archivo/legacy/; un ANTERIOR «legacy» + «/x» (nombre lógico, en ficheros de huella o
   archivados que no se reescriben) se resuelve en archivo/legacy/x.
 CAMBIOS 1.2.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/tests/test_r015_invariantes_v1.2.3_20261208.py
+ANTERIOR: archivo/legacy/tests/test_r015_invariantes_v1.2.4_20261208.py
 ANTERIOR (1.2.3): archivo/legacy/tests/test_r015_invariantes_v1.2.2_20261112.py
 """
 from __future__ import annotations
@@ -304,7 +304,9 @@ class GovernanceHeaders(unittest.TestCase):
 
     def test_documentos_canonicos_versionados_tienen_predecesor_real(self):
         for rel in self.CANONICAL_VERSIONED_DOCS:
-            text = (ROOT / rel).read_text(encoding="utf-8")[:5000]
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            if rel != "README.md":
+                text = text[:5000]  # T-765: solo la cabecera del README va al final del fichero
             m = re.search(r"(?mi)^\s*(?:\*\*)?Anterior:(?:\*\*)?\s*`?([^`\s]+)`?\s*$", text)
             self.assertIsNotNone(m, f"{rel}: falta referencia Anterior parseable")
             prev_rel = m.group(1)

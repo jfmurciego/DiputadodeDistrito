@@ -1,13 +1,23 @@
 # Diputado de Distrito
 
-**README rev. 5.0.0-r4** (T-751: reescrito para el público; la licencia del código es PolyForm Strict 1.0.0, T-557)  
-**Anterior:** `archivo/legacy/docs/README_v5.0.0-r3.md`
-
 [![DOI de concepto](https://zenodo.org/badge/DOI/10.5281/zenodo.24448721.svg)](https://doi.org/10.5281/zenodo.24448721)
 
 **¿Y si cada diputado respondiera ante una zona concreta y no ante una lista de partido?** Diputado de Distrito dibuja, con datos oficiales y de forma que cualquiera pueda comprobarla, una España dividida en distritos de un solo diputado, y muestra qué habría pasado con los votos reales de unas elecciones ya celebradas.
 
 Es un estudio de investigación. **Los mapas no tienen valor oficial** y no son una propuesta de ningún organismo.
+
+## Qué hay en cada carpeta
+
+- archivo — versiones antiguas y documentos históricos; no hace falta para usar el proyecto.
+- datos — los datos de entrada y los resultados: censo, votos y mapas.
+- documentacion — explicación del método, decisiones y guías.
+- motor — el programa que dibuja los distritos y cuenta los votos.
+- operacion — lo necesario para ejecutar el programa en los servidores.
+- pruebas — las comprobaciones automáticas que garantizan que todo funciona.
+- web — el visor: la página donde se ven los mapas.
+- .github y .claude — configuración técnica que GitHub y el asistente exigen en la raíz; no hace falta abrirlas.
+
+En la raíz quedan además `README.md`, `LICENSE`, `CITATION.cff` y el `CLAUDE.md` de las sesiones de trabajo.
 
 ## Qué es
 
@@ -86,30 +96,8 @@ Proyecto: Jesus Murciego (Independent researcher). *Diputado de Distrito: motor 
 
 Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la serie es [10.5281/zenodo.24448721](https://doi.org/10.5281/zenodo.24448721) y lleva siempre a la última versión; no es la cita del proyecto entero. Para citar un mapa concreto usa el DOI de su versión; el de la primera, el mapa de Huesca, es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968).
 
-## Mapa de carpetas
-
-La raíz se está ordenando en carpetas temáticas. Lo que ya está en su sitio:
-
-| Carpeta | Qué contiene |
-|---|---|
-| `web/` | El visor público (la web con el mapa), el panel de seguimiento y la página de error |
-| `datos/` | Datos abiertos por provincia, mapas vigentes, resultados electorales y esquemas |
-| `operacion/` | Lo necesario para ejecutar el motor y publicar con orden: scripts, infraestructura y entorno de ejecución |
-| `pruebas/` | El conjunto de referencia con el que se contrastan los resultados |
-| `documentacion/` | La documentación pública (método, fuentes y cómo citar), los avisos de licencia y la propiedad intelectual |
-| `archivo/` | Material histórico y de trabajos ya cerrados |
-| `.github/` | Automatismos de comprobación y publicación, y normas de conducta y contribución |
-| `.claude/` | Reglas de trabajo de los asistentes que colaboran en el proyecto |
-
-Lo que sigue en la raíz hasta la siguiente fase, para no invalidar las huellas de los mapas ya calculados:
-
-| Carpeta | Qué contiene | Destino |
-|---|---|---|
-| `motor/modulos/`, `motor/ddd_core/`, `motor/ddd_motor2/`, `motor/ddd_ensemble/`, `motor/paquetes/` | El programa que dibuja los distritos y comprueba que cumplen las reglas | `motor/` |
-| `datos/fuentes/`, `motor/inputs/`, `motor/configuracion/`, `motor/territorios/`, `datos/publicado/` | Catálogo de fuentes oficiales con su huella, entradas y configuración de cada territorio | `datos/` |
-| `motor/herramientas/`, `motor/orchestracion/` | Herramientas de operación y campañas | `operacion/` |
-| `pruebas/tests/` | Las pruebas que vigilan que todo siga funcionando | `pruebas/` |
-| `web/visor/v2/` | Una versión anterior del visor que aún usa la publicación | `web/` |
-| `docs/`, `archivo/legacy/` | Arquitectura, guías, registro de cambios y versiones anteriores | `documentacion/` y `archivo/` |
-
-En la raíz quedan además `README.md`, `LICENSE`, `CITATION.cff` y el `CLAUDE.md` de las sesiones de trabajo.
+<!--
+README rev. 5.0.0-r5 (T-765: guía de carpetas en lenguaje claro; cabecera de versión al final; la licencia del código es PolyForm Strict 1.0.0, T-557)
+**README rev. 5.0.0-r5**
+Anterior: archivo/legacy/docs/README_v5.0.0-r4.md
+-->
