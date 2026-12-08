@@ -1,9 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.11.0
-# CAMBIOS: 1.11.0 (T-756): el guardián (con git y checkout, no la imagen de la suite) ejecuta `tests.test_t546_retirados_arbol` para que los topes de tamaño del árbol (820 MB, sin subirlo) dejen de saltarse «sin git».
+# VERSIÓN: 1.12.0
+# CAMBIOS: 1.12.0 (T-766): en el job `cambios`, el cálculo de los grupos de `documentacion` pasa a `repartir_tests.grupos_documentacion`, que descarta los módulos de EXCLUIDOS_DESCUBRIMIENTO (`test_preflight_caceres_n08`, que lee la disposición plana y fallaba en toda PR de solo documentación). Nada más cambia.
+# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.11.0_20261208.yml
+# CAMBIOS 1.11.0 (T-756): el guardián (con git y checkout, no la imagen de la suite) ejecuta `tests.test_t546_retirados_arbol` para que los topes de tamaño del árbol (820 MB, sin subirlo) dejen de saltarse «sin git».
 # CAMBIOS 1.10.0 (T-754, D-295): paso nuevo del guardián «Guardián de la mudanza del motor» (condición d: si la PR mueve ficheros a motor/ o toca el mapa, `mudanza.py huellas` y `blobs` contra la base); rutas de datos y PYTHONPATH con motor/; `revisor_comprobar` usa `exigir_revision.py` de main en motor/herramientas/ o, si main es anterior a la mudanza, en la raíz (`${E#motor/}`). D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.10.0_20261208.yml
+# ANTERIOR (1.10.0): archivo/legacy/workflows/p90-automatico_v1.10.0_20261208.yml
 # CAMBIOS 1.9.0: T-550 (D-287, propietario 05-12; excepción a T-293): la revisión independiente es obligatoria en toda PR que toque una ruta protegida,
 #   con o sin la etiqueta `revisar-ia`. `revisor_comprobar` decide con motor/herramientas/exigir_revision.py (código de `main`, sobre GET pulls/<n>/files; lista
 #   ausente, ilegible o de 3.000 ficheros = obligatoria) y da `listo` si hay etiqueta u obligación; sin `CLAUDE_CODE_OAUTH_TOKEN` o desde un fork, con
@@ -283,19 +285,11 @@ jobs:
               grupos=""
               if (( rc == 0 )) && [[ -n "$lectores" ]]; then
                 rc=0; grupos="$(python3 - $lectores $BARRIDOS_DOC <<'PY'
-          import json, re, sys
-          from pathlib import Path
+          import json, sys
           sys.path.insert(0, "motor/herramientas")
-          from repartir_tests import pesos_de, repartir
-          leen = [Path(a) for a in sys.argv[1:]]
-          mods = {p.stem for p in leen if p.name.startswith("test_")}
-          ayudantes = sorted(p.stem for p in leen if not p.name.startswith("test_"))
-          if ayudantes:  # un test que importa o cita un ayudante que lee la documentación también entra
-              patron = re.compile(r"\b(" + "|".join(map(re.escape, ayudantes)) + r")\b")
-              mods |= {p.stem for p in Path("pruebas/tests").glob("test_*.py") if patron.search(p.read_text(encoding="utf-8"))}
-          mods = sorted(mods)
+          from repartir_tests import grupos_documentacion  # T-766: sin EXCLUIDOS_DESCUBRIMIENTO
           tiempos = json.load(open("pruebas/tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
-          for g in repartir(pesos_de(mods, tiempos), 2):
+          for g in grupos_documentacion(sys.argv[1:], tiempos, 2):
               print(" ".join(g))
           PY
                 )" || rc=$?
