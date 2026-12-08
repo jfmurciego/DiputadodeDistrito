@@ -1,5 +1,5 @@
 {
- "commit_base": "9fd209313a0020f7c0a593060bc53432da3e15fa",
+ "commit_base": "c7f3f959f70d983c867ec2586925f9d78f143a6b",
  "huellas": {
   "docs/ESTUDIOS/N08_M05_TOPOLOGIA_20261013/INFORME.md": "f4c0d7f5d60e9766bb52dff35af8b498b69e28967e18824957d903917d3a2058",
   "docs/ESTUDIOS/N08_PILOTO_PROVINCIAL_20261026/AUDITORIA_GEOMETRICA_20261026.md": "267ffdcce09fb6029405dbd0d7bb95a188a1ae2d6698740087987d3122d3f7c4",
@@ -248,3352 +248,420 @@
   "motor/paquetes/deslinde/src/deslinde/semilla.py": "1b93d61f728c335c9b8b0a0b0876e8792b5d0edad03b9351e61e8f0232cafd53",
   "motor/paquetes/deslinde/src/deslinde/tablas.py": "b9334e389c401f2a180f8336cbe3e446895fba49f38adb751ad74105aea4ee33",
   "motor/paquetes/deslinde/src/deslinde/territorio.py": "d483e7d199615a87e043d4a30d604f7d18425cf0ff852dad6c52d2c2e9e48617",
-  "tests/test_preflight_caceres_n08.py": "d5bde02da7d40f2898f3f47efe895bee4999d53259d6a176f04afdbbf94fc2e0"
+  "pruebas/tests/test_preflight_caceres_n08.py": "d5bde02da7d40f2898f3f47efe895bee4999d53259d6a176f04afdbbf94fc2e0"
  },
  "ficheros": {
-  ".claude/rules/cadena-campana.md": {
-   "origen": ".claude/rules/cadena-campana.md",
-   "sha256": "bea65e553234db55fb6d54d18175e15aa4630116eec1c36f7ca1777cbd8bdc92"
-  },
-  ".claude/rules/ci-lecciones.md": {
-   "origen": ".claude/rules/ci-lecciones.md",
-   "sha256": "0032a40b3af0f0687d5a6eb45771af7ec075f2271a2b9ae6864faffe277c1a1d"
-  },
-  ".claude/rules/contratos.md": {
-   "origen": ".claude/rules/contratos.md",
-   "sha256": "a9a97ca1c5e44f49046f52e949ec05e6e77e23849133758e6a4139799f19ff36"
-  },
   ".claude/rules/diagnostico-local.md": {
    "origen": ".claude/rules/diagnostico-local.md",
-   "sha256": "a75602315470e68ff955dc9b0a021341de01d141e02df7abceaac4c3ab8a18ce"
-  },
-  ".claude/rules/gobernanza.md": {
-   "origen": ".claude/rules/gobernanza.md",
-   "sha256": "7cc8ecd50b06285605ee973f73661de676b6e6c2bd9da79e73252ac0d06a8da4"
-  },
-  ".claude/rules/huellas.md": {
-   "origen": ".claude/rules/huellas.md",
-   "sha256": "dfbe91abb9cbdc5476b684e6ca16e1e538b713b7d1bf659f2505705068a0169e"
-  },
-  ".claude/rules/motor2.md": {
-   "origen": ".claude/rules/motor2.md",
-   "sha256": "e3da27dcff63bdb06d4bdfee9dd2b13ed2783f7235c93aab913c9cdddf64224e"
+   "sha256": "7d488e44c95f67687b0871eb3462416188cdb855756470140b4b60249d695bfa"
   },
   ".claude/rules/workflows.md": {
    "origen": ".claude/rules/workflows.md",
-   "sha256": "9efed6b7a850641f353ec5b578e8237c578f50a8f6da44e9c119a9b5d74dab5c"
-  },
-  ".github/CONTRIBUTING.md": {
-   "origen": ".github/CONTRIBUTING.md",
-   "sha256": "15c6c13dcea0e8e9fb3d01e01e25b145cdbe1f52ae8c92272112f6538cab8411"
-  },
-  ".github/workflows/_reutilizable-puerta-validacion.yml": {
-   "origen": ".github/workflows/_reutilizable-puerta-validacion.yml",
-   "sha256": "e94cbb7468e5eaef5defda2c5f1869c852f4e7240fd74eb8847f2a1f3ba57547"
-  },
-  ".github/workflows/p00-cadena.yml": {
-   "origen": ".github/workflows/p00-cadena.yml",
-   "sha256": "1d799a4458f634d4a4410f9232d461971d275a333ec6390a48c6b43011d663d9"
-  },
-  ".github/workflows/p00-campana.yml": {
-   "origen": ".github/workflows/p00-campana.yml",
-   "sha256": "5676250b1cd4f618634e7229a2baaa7345ee206c1aa401d45656a70c3ec9c654"
-  },
-  ".github/workflows/p10-fuentes.yml": {
-   "origen": ".github/workflows/p10-fuentes.yml",
-   "sha256": "e4a24f0c24ad2a2f422f6516cb7048c04f481c0b2408739015882400bce80a71"
-  },
-  ".github/workflows/p20-distritos.yml": {
-   "origen": ".github/workflows/p20-distritos.yml",
-   "sha256": "7af6656feb1ea9f772337a47f29f25a242c05d7e8abffc4e684947f6a2c98d1d"
-  },
-  ".github/workflows/p30-resultados-electorales.yml": {
-   "origen": ".github/workflows/p30-resultados-electorales.yml",
-   "sha256": "e07fc41e92d6b986835e3a3d686315933c1213f3065f65b1b9cbceca809076d7"
+   "sha256": "9f36dbcb68599032688579811888c4ed702c78b2380e3c7e17566affb5603f7a"
   },
   ".github/workflows/p40-publicacion.yml": {
    "origen": ".github/workflows/p40-publicacion.yml",
-   "sha256": "68f889ecc6ed79a501fe38c2b44595d6e5dc6d2b79eee1804b8566ce00a1be31"
-  },
-  ".github/workflows/p50-publicacion-academica.yml": {
-   "origen": ".github/workflows/p50-publicacion-academica.yml",
-   "sha256": "78f33b5c48ea5179b4b4acbc682c03a6a7b23a4e2c3d2a0753819a6f694fc935"
-  },
-  ".github/workflows/p70-archivo.yml": {
-   "origen": ".github/workflows/p70-archivo.yml",
-   "sha256": "2bb57dba58e8e0a4ac290591fdbee14dbd097ffe0f4f532919fee6b296a41320"
-  },
-  ".github/workflows/p80-verificacion-motor.yml": {
-   "origen": ".github/workflows/p80-verificacion-motor.yml",
-   "sha256": "e43e241bfd123dfe968cec223f5f8c3cdb403068c6382ee3d0550ee303fd4d72"
+   "sha256": "04cf4b179d7d346ed87ea62c02978a420f365fce30bad812934d44bc4274285e"
   },
   ".github/workflows/p90-automatico.yml": {
    "origen": ".github/workflows/p90-automatico.yml",
-   "sha256": "b51fcd0a663b7e9b6df403edf11bd4a113542f230be7f180a86966bd5687f575"
+   "sha256": "62e78b15e21fa45c9a2e78620b29e8968fdcc85632ba98b3972f54519c9a040d"
   },
-  ".ignore": {
-   "origen": ".ignore",
-   "sha256": "7b0a3e20a91bd0c49e33d5503c33406381cca7ea0e7b4091a741b3ac4e611404"
+  ".gitignore": {
+   "origen": ".gitignore",
+   "sha256": "1466610ab63fdc83c5c95c0ea346b36291c0e6afca7c59b3804736bf104938b6"
   },
   "README.md": {
    "origen": "README.md",
-   "sha256": "fa6c28f0d7f9dfb020f5e6fcefd947e56caa74e6d7d2ec7dd01b182ea2696a60"
+   "sha256": "6f9f1f4d63ac2a406eea3d11afb732973e45f17cd52176c7a990ed05fb01dab3"
   },
-  "archivo/LEEME_KIT.md": {
-   "origen": "archivo/LEEME_KIT.md",
-   "sha256": "74992808521f5d7b7d1b74fddbdb46259032980ec728453c3ef0323aafb3db3b"
+  "documentacion/AVISOS_LICENCIA.md": {
+   "origen": "documentacion/AVISOS_LICENCIA.md",
+   "sha256": "5172ee5609f18e6a858e0f42691102efc514d871a07e2be5b18dbe338ddfa840"
   },
-  "documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md": {
-   "origen": "documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md",
-   "sha256": "8d9c95b6c9237fdd72db8c0814ea2fe10a26f7554f9271b4450d9b03b1f44764"
-  },
-  "documentacion/ARQUITECTURA/CORTE_5_0_0.md": {
-   "origen": "documentacion/ARQUITECTURA/CORTE_5_0_0.md",
-   "sha256": "220ed580b6a5d0c0427b734613cd72fe366186f8594fa2488040df9565dd86f1"
-  },
-  "documentacion/ARQUITECTURA/DESLINDE_1_0.md": {
-   "origen": "documentacion/ARQUITECTURA/DESLINDE_1_0.md",
-   "sha256": "9902085779d738966f9b50c33eb3f1f49e213faf8cb74015ce1478385bb57924"
-  },
-  "documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md": {
-   "origen": "documentacion/ARQUITECTURA/EQUIVALENCIAS_5_0_0.md",
-   "sha256": "52660f6811f63866ff00085051ff6f5030589374b3b79c121357da90d142f977"
-  },
-  "documentacion/ARQUITECTURA/EQUIVALENCIAS_D129.md": {
-   "origen": "documentacion/ARQUITECTURA/EQUIVALENCIAS_D129.md",
-   "sha256": "ac764d7c4ec8d42e24b9e8bb3335da86acfb9355fdc59b342757408ed45d0b19"
-  },
-  "documentacion/ARQUITECTURA/GOBIERNO_RUNTIME.md": {
-   "origen": "documentacion/ARQUITECTURA/GOBIERNO_RUNTIME.md",
-   "sha256": "d847be3f149ff6ed2ff77b1416a9122f9ee7a305d64e7c3282c2d87ecd02fe47"
-  },
-  "documentacion/ARQUITECTURA/MADUREZ.md": {
-   "origen": "documentacion/ARQUITECTURA/MADUREZ.md",
-   "sha256": "386bc608bbfd1441a42f5033fb9aac2ff817d71564cb0e2056b888f50a62f8c1"
-  },
-  "documentacion/ARQUITECTURA/referencias/META_AGENTE_ARQUITECTO_CONSTRUCTOR_v1.0.md": {
-   "origen": "documentacion/ARQUITECTURA/referencias/META_AGENTE_ARQUITECTO_CONSTRUCTOR_v1.0.md",
-   "sha256": "177920f4a19e3f3dec9f52f0c6ddc58df0a6bd57aee165b6b4e1ed6b326d2093"
-  },
-  "documentacion/ARQUITECTURA_MULTI_TERRITORIO.md": {
-   "origen": "documentacion/ARQUITECTURA_MULTI_TERRITORIO.md",
-   "sha256": "17aa867a4f2d5f92dcf3c5eb0aa1b5ecbd0165d6e12841b8b7eadf017acaf964"
-  },
-  "documentacion/ARTICULO_JOSS/REQUISITOS_Y_PENDIENTES.md": {
-   "origen": "documentacion/ARTICULO_JOSS/REQUISITOS_Y_PENDIENTES.md",
-   "sha256": "e52487077efd20f837486f6283579c02a5c744c64561e15bab4bc2826f90c0fd"
-  },
-  "documentacion/PREINSCRIPCION_OSF.md": {
-   "origen": "documentacion/PREINSCRIPCION_OSF.md",
-   "sha256": "1bd69efac944ec01f740bac06fdd21c915422dfa725880db3a39dd52a87537b9"
+  "documentacion/documentacion_publica/docs/metodo.md": {
+   "origen": "documentacion/documentacion_publica/docs/metodo.md",
+   "sha256": "38b8ee842fa6fac3a8d60ee67ac9fa186f60d36b9cf9c4f1a0df753d3ef0f384"
   },
   "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml": {
    "origen": "legacy/workflows/_reutilizable-publicar-sitio_v3.17.0_20261116.yml",
-   "sha256": "02414839ac27be26733aaeba0a1c508b90bfa2069af3d28bc6750496b87f4201"
-  },
-  "legacy/workflows/espejo-guiones-so_v1.0.0_20261204.yml": {
-   "origen": "legacy/workflows/espejo-guiones-so_v1.0.0_20261204.yml",
-   "sha256": "7caa067c582b84cf51d95f6569d6da65e903c79405776d031fa998772f36e039"
-  },
-  "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml": {
-   "origen": "legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml",
-   "sha256": "a3874d59b0ca2ef168b731e3676969bc23181495d883188fe16089d75b2766c8"
-  },
-  "legacy/workflows/generar-alternativas-territoriales_v2.6.1_20261116.yml": {
-   "origen": "legacy/workflows/generar-alternativas-territoriales_v2.6.1_20261116.yml",
-   "sha256": "512e46a1e67135bba1aaf4795b1a524c2e090a5fc8cd166efbf8e412c3b9193f"
-  },
-  "legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml": {
-   "origen": "legacy/workflows/generar-alternativas-territoriales_v2.6.2_20261116.yml",
-   "sha256": "6e21a91ff6c3ae7568a147021a180633e0fa90c0089744484be3d36b0dda97ed"
-  },
-  "legacy/workflows/gestor-campanas_v1.11.3_20261117.yml": {
-   "origen": "legacy/workflows/gestor-campanas_v1.11.3_20261117.yml",
-   "sha256": "a5cbce3edb1ce0157bc211fa9af54aa7fda611f9a24873fa75d544833a9719c3"
-  },
-  "legacy/workflows/orquestacion-control_v1.2.1_20261110.yml": {
-   "origen": "legacy/workflows/orquestacion-control_v1.2.1_20261110.yml",
-   "sha256": "d7ff467b22e37e0c0b95da3cc5b38100aab19ef74fdb06495c0fffb5790d5f2f"
-  },
-  "legacy/workflows/p10-fuentes_v1.0.10_20261202.yml": {
-   "origen": "legacy/workflows/p10-fuentes_v1.0.10_20261202.yml",
-   "sha256": "05e91790bade3dae9d14872bfa74c5b3e415c496306301765f36508da75f5018"
-  },
-  "legacy/workflows/p10-fuentes_v1.0.11_20261202.yml": {
-   "origen": "legacy/workflows/p10-fuentes_v1.0.11_20261202.yml",
-   "sha256": "79b47d3fa7812cc4fcccea515f4f65bdf57b5197d13c96877ad3a326e8e50729"
-  },
-  "legacy/workflows/p10-fuentes_v1.0.12_20261203.yml": {
-   "origen": "legacy/workflows/p10-fuentes_v1.0.12_20261203.yml",
-   "sha256": "046fb4d414d811e968d8abd0d25b4e8d0832c361614cf66a3df02e38aa339495"
-  },
-  "legacy/workflows/p10-fuentes_v1.0.13_20261204.yml": {
-   "origen": "legacy/workflows/p10-fuentes_v1.0.13_20261204.yml",
-   "sha256": "e0b182ae83145ec81f6c476f1d30abc6dd18c712e65246474525f78c95ee0f75"
-  },
-  "legacy/workflows/p10-fuentes_v1.0.14_20261204.yml": {
-   "origen": "legacy/workflows/p10-fuentes_v1.0.14_20261204.yml",
-   "sha256": "8423cb879782221bab744038420170491cdbb507212d6e045d35dc2ab8b96fab"
-  },
-  "legacy/workflows/p10-fuentes_v1.0.9_20261201.yml": {
-   "origen": "legacy/workflows/p10-fuentes_v1.0.9_20261201.yml",
-   "sha256": "81c4ac2e0227b19f9a75ea21203dc88fdcaeb989ae6770532652fd53bc27b38e"
-  },
-  "legacy/workflows/p10-fuentes_v1.1.0_20261205.yml": {
-   "origen": "legacy/workflows/p10-fuentes_v1.1.0_20261205.yml",
-   "sha256": "e8831905ba0b47f17613c7fde30f524ca13c737173a02a2e63e9edaf16164248"
-  },
-  "legacy/workflows/p20-distritos_v1.0.10_20261203.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.10_20261203.yml",
-   "sha256": "bc80c503b9983a3f8ca99ed7bcfc1808c3f9e4f5a5c9978fe62752d2cb20a21f"
-  },
-  "legacy/workflows/p20-distritos_v1.0.11_20261203.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.11_20261203.yml",
-   "sha256": "a23684767a4241d2a9b96e8412358602a18ef64e07a9c2010b4b41e1393194c3"
-  },
-  "legacy/workflows/p20-distritos_v1.0.12_20261203.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.12_20261203.yml",
-   "sha256": "61e59fcf4ae11a72fb55f45e01ddd9dd3056153f0cd039f553403a3024db0ae9"
-  },
-  "legacy/workflows/p20-distritos_v1.0.13_20261204.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.13_20261204.yml",
-   "sha256": "7fc981cd7679653a1c415901ecd9c1deb0e6dad4045a698afee26fefe87fcd78"
-  },
-  "legacy/workflows/p20-distritos_v1.0.14_20261204.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.14_20261204.yml",
-   "sha256": "d0b0e374995e1c1f9dfe7e59509b5a23f6c1ffa86a2499bbaa8118c099074326"
-  },
-  "legacy/workflows/p20-distritos_v1.0.15_20261204.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.15_20261204.yml",
-   "sha256": "03352d58d873cf22ba750d4731a2bd488bdb43cbca4db6d38b1aa4a16073db47"
-  },
-  "legacy/workflows/p20-distritos_v1.0.16_20261204.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.16_20261204.yml",
-   "sha256": "f5b193141328373d6c1bb450ee0463812ff434f755be3c426b77cbfbfc9dc635"
-  },
-  "legacy/workflows/p20-distritos_v1.0.17_20261204.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.17_20261204.yml",
-   "sha256": "58ac5967055733ca63b0ef5df0f30e2717530dfcd9d6bf8c486e9be5179057a0"
-  },
-  "legacy/workflows/p20-distritos_v1.0.5_20261201.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.5_20261201.yml",
-   "sha256": "48dd04e1c66f918e61caaf9da629d86a079315904cec4f4235e1dd815f0de8dc"
-  },
-  "legacy/workflows/p20-distritos_v1.0.6_20261202.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.6_20261202.yml",
-   "sha256": "aba8bb4153621bb5714f5deb5c5683cc4eea90017b025c2710cc08c20d3df542"
-  },
-  "legacy/workflows/p20-distritos_v1.0.7_20261202.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.7_20261202.yml",
-   "sha256": "744c0e5b90c9dcfd08caf564b3abc2673dea07ceb8e79706cc254025daaff10c"
-  },
-  "legacy/workflows/p20-distritos_v1.0.8_20261202.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.8_20261202.yml",
-   "sha256": "9f8276764d301d1c6aa56f98342151c1eb91db9992f3a8d87c228b5e316a2f3f"
-  },
-  "legacy/workflows/p20-distritos_v1.0.9_20261202.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.0.9_20261202.yml",
-   "sha256": "6a858df18370b3f1b5837de84dd1fa444b8aae9febae49bca8f08996691c60a9"
-  },
-  "legacy/workflows/p20-distritos_v1.1.0_20261207.yml": {
-   "origen": "legacy/workflows/p20-distritos_v1.1.0_20261207.yml",
-   "sha256": "7e930b913928488dbf1b339d0bab8c5b508743c2fd746f651a58f83d86af3940"
-  },
-  "legacy/workflows/p30-resultados-electorales_v1.0.6_20261130.yml": {
-   "origen": "legacy/workflows/p30-resultados-electorales_v1.0.6_20261130.yml",
-   "sha256": "26a06452d63aeb152bdac9590a0b34c6b60409f8d34dd4e707126f6df78a3410"
-  },
-  "legacy/workflows/p30-resultados-electorales_v1.0.7_20261202.yml": {
-   "origen": "legacy/workflows/p30-resultados-electorales_v1.0.7_20261202.yml",
-   "sha256": "872815455d080b386445fb1c1f8ee111f893fe7ebd7ddcf7313570169b524829"
-  },
-  "legacy/workflows/p30-resultados-electorales_v1.0.8_20261204.yml": {
-   "origen": "legacy/workflows/p30-resultados-electorales_v1.0.8_20261204.yml",
-   "sha256": "e7bf5336ad3dc2116a90a596db3a6e7e98b63afc3208aad9594fc5826b76bf55"
-  },
-  "legacy/workflows/p30-resultados-electorales_v1.0.9_20261204.yml": {
-   "origen": "legacy/workflows/p30-resultados-electorales_v1.0.9_20261204.yml",
-   "sha256": "c89a2dfd214a2d928ad4bf924d448c026861e8cb8c638b72571fc4e3be5143fc"
-  },
-  "legacy/workflows/p30-resultados-electorales_v1.1.0_20261207.yml": {
-   "origen": "legacy/workflows/p30-resultados-electorales_v1.1.0_20261207.yml",
-   "sha256": "3d2ca5b40e6cf913625c512e391f0b3406b93c7310720671be9eccd4a3fa944f"
+   "sha256": "07563538b4053a6b2d2b98c72fb153825649ff28360d4d0fe6a98a5e513c2d9a"
   },
   "legacy/workflows/p40-publicacion_v1.0.0_20261116.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.0.0_20261116.yml",
-   "sha256": "95b2d985a900519267f18e9c2d24dc34e9aee4feefd6cc7d277601e5fed008e9"
+   "sha256": "831bb3c64aee35d920015b1e6a0fc073341d4c7d457f0e9c923eb69d49cd181c"
   },
   "legacy/workflows/p40-publicacion_v1.1.0_20261119.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.1.0_20261119.yml",
-   "sha256": "2cae2966bea720447b31c39b428cb47aea4f2456a01a3415fcdd55b36a1b7f7e"
+   "sha256": "b2f58f6f747eef27a9c2aa228a147e59357bfe83c15c57167c0518399ac32372"
   },
   "legacy/workflows/p40-publicacion_v1.10.0_20261201.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.10.0_20261201.yml",
-   "sha256": "c5990b3874fbe1a810165bd37f80d0fa1c3394e4f2ab38fc0e6ba20616d37659"
+   "sha256": "6b759083e215e21d474b44d466b4b379ae0fdf186535847b278ce516606cdb19"
   },
   "legacy/workflows/p40-publicacion_v1.11.0_20261201.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.11.0_20261201.yml",
-   "sha256": "c0f78f9f898b9eebd0559a5c9de498b47891304e50110448a1391d40ae363f7d"
+   "sha256": "04bd95832569446359e80236b1dc34ba9b08121f868cb8f293d2802e709f7c69"
   },
   "legacy/workflows/p40-publicacion_v1.11.1_20261203.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.11.1_20261203.yml",
-   "sha256": "aeea1b6f92e620fe90527b329557b7c9a42f6fd0c4626f0b415b55e876195cc9"
+   "sha256": "aa3c1f8c939b61939a95eec23fe8baba44ce270820b42a6b27a6a172e9412eba"
   },
   "legacy/workflows/p40-publicacion_v1.12.0_20261203.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.12.0_20261203.yml",
-   "sha256": "5b045fa939830be33ce123886dc4b686f53f7f0804b373146176df377fbaa5cf"
+   "sha256": "8c8649de09791b3df48e13e30516435566c52004ba7f3c198e55bcaeb3bc08b1"
   },
   "legacy/workflows/p40-publicacion_v1.12.1_20261204.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.12.1_20261204.yml",
-   "sha256": "021ec30fcb383d79ffc6abb1e7384bf7429922f65451e494039d4faad9eb9329"
+   "sha256": "2b35dee00bbef79516aa4960b793ab12a6fcdc8fe31bcefcf2a0a207ea852fcd"
   },
   "legacy/workflows/p40-publicacion_v1.13.0_20261204.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.13.0_20261204.yml",
-   "sha256": "9b047afb2b7f9df8c1b22b3a4263666f64699f0aec80e96fad2738bf6d405d9f"
+   "sha256": "4435a652f18c770177e97031303754f1f39db9778df891c627a0e2b2130d34f7"
   },
   "legacy/workflows/p40-publicacion_v1.14.0_20261206.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.14.0_20261206.yml",
-   "sha256": "ee020cfa2578716831fad5584866a00e8b56b7b5bb63618505f0546ff49172e5"
+   "sha256": "af58fa520afa04f187dab1d26f09260bdb4ada8ad835bb0adea10f7156f0ddae"
   },
   "legacy/workflows/p40-publicacion_v1.2.0_20261120.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.2.0_20261120.yml",
-   "sha256": "798d05850cf2efc87a222192d43a94b7bf253ab10d5831826de3d6baf2e855d1"
+   "sha256": "bf356198d88071c60a92191981e252d856a70496b38d1eb304446a0d62a90e13"
   },
   "legacy/workflows/p40-publicacion_v1.3.0_20261120.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.3.0_20261120.yml",
-   "sha256": "d567af64693c3bd32d70607297bc216bb1ea15281b9a7921345f4830124a0843"
+   "sha256": "75958ffe5cc49ab6d83c5d49dce78f470ab9fb59bbd6e4847bfe17a594347571"
   },
   "legacy/workflows/p40-publicacion_v1.4.0_20261122.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.4.0_20261122.yml",
-   "sha256": "982bdb110e019bbbd1e1f3329fa9b229f2e087555618a7c8fb6a6cdeb299a1da"
+   "sha256": "9b5606c69ab360957874097bcf58b19d02fff7c9088c37ff345c4f07dca47226"
   },
   "legacy/workflows/p40-publicacion_v1.5.0_20261123.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.5.0_20261123.yml",
-   "sha256": "de951ad83d865d74021656a33d4fb3b476e47c3386d99231e6eeda72408c4191"
+   "sha256": "e0399760cf6186cdd8afc922350cf1e423457d1e68c7e6ec0ddc6deb301978fa"
   },
   "legacy/workflows/p40-publicacion_v1.5.1_20261123.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.5.1_20261123.yml",
-   "sha256": "abeb84762885219acf808a7cadcb764f000110ff7c451f5a2c74694b913a2e40"
+   "sha256": "c2f6eac0c1853f5aa0314fee2c93ed7e2dd80439f85302bdb82d200d772de7bd"
   },
   "legacy/workflows/p40-publicacion_v1.6.0_20261124.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.6.0_20261124.yml",
-   "sha256": "b4232608ba3f2b9b74d420c29152c9d6a658846b0ee0de18b71a8a0df3c6798d"
+   "sha256": "2b7fe142651b8190d7150799f445c1905188c3a7fb85b9bbf0932c71439b0794"
   },
   "legacy/workflows/p40-publicacion_v1.7.0_20261127.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.7.0_20261127.yml",
-   "sha256": "498044a35f8db8f6d83bf8cfbac990713783025df257ef6523269b85b1d0cf5a"
+   "sha256": "36f4e1102e9213c7f4b0057d182f8e793fe002e9fb95c6763b40935b84acacf8"
   },
   "legacy/workflows/p40-publicacion_v1.8.0_20261129.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.8.0_20261129.yml",
-   "sha256": "218fb8e9fe39b7ab63cfc7356c4f569cb0c0dedec466c48c7e6d2b97bd7f8f15"
+   "sha256": "07f42c00c167d64287107c3043ab40953c478805e2279103e56ab0fb7c4b925d"
   },
   "legacy/workflows/p40-publicacion_v1.8.1_20261129.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.8.1_20261129.yml",
-   "sha256": "27f50ca12cc0c5c4acd38ae063dbc3f53f31fe0a83c357fc346bd6dbfb27db1a"
+   "sha256": "15219eed136354dec0f0851c60a9c3c0ce8f44dbdf26114e1e95ad8c0badcf9d"
   },
   "legacy/workflows/p40-publicacion_v1.8.2_20261130.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.8.2_20261130.yml",
-   "sha256": "cc760eb2b4116bbe1ab9dc392a64407adfa2a5d915f33f386557ac0e12563a12"
+   "sha256": "c40db2d3cdd681c122d77d3fb6b4b43b5d903118278b389ae17aa9848b938787"
   },
   "legacy/workflows/p40-publicacion_v1.9.0_20261116.yml": {
    "origen": "legacy/workflows/p40-publicacion_v1.9.0_20261116.yml",
-   "sha256": "743136f3342ae32ef566f63c241475b49087b2f604b1c291c03f0bee076b23da"
-  },
-  "legacy/workflows/p70-archivo_v1.5.0_20261206.yml": {
-   "origen": "legacy/workflows/p70-archivo_v1.5.0_20261206.yml",
-   "sha256": "e5f2ad5aef8d2eadf77e467d8a49eda2b91786f92d8a1b1a2f54beee73c7a3fc"
-  },
-  "legacy/workflows/p70-archivo_v1.6.0_20261206.yml": {
-   "origen": "legacy/workflows/p70-archivo_v1.6.0_20261206.yml",
-   "sha256": "e31a35411d6b9c5d7b1f6b99b66b1303b51ed65d6d8047d043928fd8e9052123"
+   "sha256": "9331733037d59ccec119fa634051f15da8372c64bdb07ebf7ce5e4c9f508cca5"
   },
   "legacy/workflows/p90-automatico_v1.10.0_20261208.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.10.0_20261208.yml",
-   "sha256": "e97810634fccd865d2ad28ee378d5673de0bb318e04fbeb284b3273634dcf447"
+   "sha256": "87bd9db1aa0fa1a783f4d4edeea7cfdb7169cb39d92b89e8d15bed6948fa4bc6"
   },
   "legacy/workflows/p90-automatico_v1.3.0_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.3.0_20261123.yml",
-   "sha256": "b535e4b90905e8531e3bccabfb5938969665903eaee401634aed43f5fe4250c2"
+   "sha256": "1846a3801c6ea2514f3367add5cb598d38d151a9fda8a5419f0d082cca405552"
   },
   "legacy/workflows/p90-automatico_v1.4.0_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.4.0_20261123.yml",
-   "sha256": "5dfb701dd5d94b1a2a87d8112158f9f062991a1e7f691e514919dffde767a2c0"
+   "sha256": "4c3fa6475246833da774ac1957bce1183e7ce175e2f14268930bdcf534c7f955"
   },
   "legacy/workflows/p90-automatico_v1.4.1_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.4.1_20261123.yml",
-   "sha256": "7697c1db4b017cd1aa0b3bdadd5ac0bbc7223c26ba3bac58b0e5f2f9188b7b1b"
+   "sha256": "8ef9b0def0c89cf3187cd4c1e939fcf730baef28d410db348a756043744eefc1"
   },
   "legacy/workflows/p90-automatico_v1.5.0_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.0_20261123.yml",
-   "sha256": "b32a762b309724da3718b5b6a49aa3ebdbb56eabd25b718a1dbd283a66a886a5"
+   "sha256": "49953cf054e54b94b6e9b3c930620a445a38bf2534b09f2da5d72fdb384a3682"
   },
   "legacy/workflows/p90-automatico_v1.5.1_20261123.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.1_20261123.yml",
-   "sha256": "11cd4bf86946ea8096edcf437bac4b76182d23c2451d35751fe3bae0bb17d234"
+   "sha256": "81a3338506224c67e04aacdff96f3f6597c16cf2ea16ff64879f296c723315c5"
   },
   "legacy/workflows/p90-automatico_v1.5.2_20261124.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.2_20261124.yml",
-   "sha256": "655acd08101f6a2d024f098e72f3cccd531502e775104c7c5e00a88ba9fbdb2d"
+   "sha256": "634fb8887652400c86d9f8f6bc0aa6dbb37731751ef4c2af1ad35a620679943c"
   },
   "legacy/workflows/p90-automatico_v1.5.3_20261126.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.3_20261126.yml",
-   "sha256": "85889832ee0463adefada3ecf56a52071cc3907de1f7cf4c1f679ded54edbb64"
+   "sha256": "d0644b744ca18a7cb1aefac29ae6e837406114cd7a837e07c361d8515bfc0bb9"
   },
   "legacy/workflows/p90-automatico_v1.5.4_20261130.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.4_20261130.yml",
-   "sha256": "532f2011f54f49f0e1dbe682549b9a713150b6a56fb37d3d53286d3f6a2e9155"
+   "sha256": "9c25f5a3cb21dfc4dcbfa0268d12898dbf568dd408545453f502f06813d04cfa"
   },
   "legacy/workflows/p90-automatico_v1.5.5_20261130.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.5_20261130.yml",
-   "sha256": "5e03856604283e6badee9dcbb0c25539c2695f082eef723080b6f6f20147f8fa"
+   "sha256": "ff163784ceee74a8e650ce47b4309caf94a4b2726654b3ca6788d730b9044217"
   },
   "legacy/workflows/p90-automatico_v1.5.6_20261130.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.5.6_20261130.yml",
-   "sha256": "af8a073d10144bb9f2786a2e3cbfebd1e43e18cf90fd1afddb3e3d94d6cda7c4"
+   "sha256": "a57f37d6e765b1bf4d7307aaab92fdfdf74025f5af44bee9747fc9970d957e93"
   },
   "legacy/workflows/p90-automatico_v1.6.0_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.6.0_20261201.yml",
-   "sha256": "9d837d73a558eed5c6754aad050b2de9510cff7a3b627fcc0fe244e760dd9259"
+   "sha256": "7d32c7d4bf44400831aa025a86fb0f77938de5fba83eee0724b3000e132183a8"
   },
   "legacy/workflows/p90-automatico_v1.7.0_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.0_20261201.yml",
-   "sha256": "b0c9ede57a49349c6088dcabd0599fad267e3e375dce68793238968e4d4e73bd"
+   "sha256": "03dfe4c7dbbefcd5fd9bac650f7fca1458a548010de2dd84068c1f147dc99176"
   },
   "legacy/workflows/p90-automatico_v1.7.1_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.1_20261201.yml",
-   "sha256": "f5f0d9577aa5496704c8be2b741644b3764838a635519b14c5a095bff282ebc0"
+   "sha256": "05b5df8a8877c2add4d2516c6eae2d23966271559c0c26fde0da3dd3775a5af5"
   },
   "legacy/workflows/p90-automatico_v1.7.2_20261201.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.2_20261201.yml",
-   "sha256": "ca07fe3ba2ab5ae59aa113d12f66a687e377d1dbe50e7447a67fae75d02e2058"
+   "sha256": "bb1bba9e81b5a25b5e5fe72d03c1467ea1b2b08da26bafb0c98e71c76b88814e"
   },
   "legacy/workflows/p90-automatico_v1.7.3_20261202.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.3_20261202.yml",
-   "sha256": "dae6508ff99890cec9302c60c23173653e0586101a997e86cc264372222544b4"
+   "sha256": "2a30ad7d18dcfc4eb2f198765fda83aa263f1e2641bea0430218794876ea4055"
   },
   "legacy/workflows/p90-automatico_v1.7.4_20261203.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.4_20261203.yml",
-   "sha256": "8af4133251dbffb6dc8db57627335864542847e68be5572ddc7f6f7ffe7808b3"
+   "sha256": "444ac6ee67c5eebc9fbdb58f2da5eaed76da7055c618bdbaec0c89cf125c2921"
   },
   "legacy/workflows/p90-automatico_v1.7.5_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.5_20261204.yml",
-   "sha256": "1294830a8401eaff3b42605ac15b25aa1fe7d1ac937925ac9afa85525eedee7d"
+   "sha256": "0546b06652272c1290803dc92bc99698cb164302e8d5ecfe0299e9403d32d59c"
   },
   "legacy/workflows/p90-automatico_v1.7.6_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.7.6_20261204.yml",
-   "sha256": "c8037b1a05567b1dd57c1040cd5e4e32c7c0e6abf403cc8ee3af05892a3e474d"
+   "sha256": "9d4f4f834f065ef8d8e99cb3e5c4bbca01270426d6de68a5464cdba3f45572aa"
   },
   "legacy/workflows/p90-automatico_v1.8.0_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.0_20261204.yml",
-   "sha256": "2d3639202b1edd5567aee73504285c4e55606fc4e2f14c9fc48d344774260bf6"
+   "sha256": "0dfce5421a48c5bdbff76805ce5d8a7ecd83ada94ae550940b573c50b67213dc"
   },
   "legacy/workflows/p90-automatico_v1.8.1_20261204.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.1_20261204.yml",
-   "sha256": "3dafc87eb081a2146561def127c76670dce079f3b5a6ded3b205edae8b2fa84a"
+   "sha256": "31d1e12498222d6c6f6774664dff2bb57c40af9f0f98e8680f1b412e015629b5"
   },
   "legacy/workflows/p90-automatico_v1.8.2_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.2_20261205.yml",
-   "sha256": "c1c8057eff885596c0b432f0df1bf4469177fee35705bb0cc66ddd34946e8b19"
+   "sha256": "eeb67b9d2c9fdd6ecbbdac7e1ddd4bb37eb707cf09c06be8e824834b17daa0bc"
   },
   "legacy/workflows/p90-automatico_v1.8.3_20261205.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.8.3_20261205.yml",
-   "sha256": "941d4601e681e400b16653bea3ac3559ae95088009c65720502927a51d0b25d4"
+   "sha256": "b0e55fb327e6002b612c61bc95f09fddf792a8374fd5d1b1f21adbf2e4bfb957"
   },
   "legacy/workflows/p90-automatico_v1.9.0_20261207.yml": {
    "origen": "legacy/workflows/p90-automatico_v1.9.0_20261207.yml",
-   "sha256": "79005aba6568a89d1b8034787282548052997cb6c7b385a04aefce87eb4c8c7a"
+   "sha256": "31419d6b50558618096e12ed253a1cc4160e0843e9e8297ade77143b7ea727f3"
   },
   "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml": {
    "origen": "legacy/workflows/pruebas-plataforma_v1.10.4_20261116.yml",
-   "sha256": "01a2dacf5891531077825e9fec009d9a9356b9df737f1c33e1f2cff0bf2fc216"
-  },
-  "legacy/workflows/retirados_20261031/congreso-piloto-leon.yml": {
-   "origen": "legacy/workflows/retirados_20261031/congreso-piloto-leon.yml",
-   "sha256": "6060b9e97765503fa103a7517dd1c6f00d616e42ebc849ad4b9b3b138a319f26"
-  },
-  "legacy/workflows/retirados_20261031/diagnostico-eleccionesdb-grupo-a.yml": {
-   "origen": "legacy/workflows/retirados_20261031/diagnostico-eleccionesdb-grupo-a.yml",
-   "sha256": "7fcf6667d8ec4876d6dc7be8b53fc55697786e1e5d00c04bb2e5dac8e386677d"
-  },
-  "legacy/workflows/retirados_20261031/f10-electoral-receipts-asturias-galicia.yml": {
-   "origen": "legacy/workflows/retirados_20261031/f10-electoral-receipts-asturias-galicia.yml",
-   "sha256": "2a9308427f06d853991b9553317c01e835c448cb76c31cec9390520662163b9f"
-  },
-  "legacy/workflows/retirados_20261031/f10-electoral-source-validation.yml": {
-   "origen": "legacy/workflows/retirados_20261031/f10-electoral-source-validation.yml",
-   "sha256": "905e849cee386044ce8012e7f7cb2e3b48ff670077c1be5d53dcba97db04c9a4"
-  },
-  "legacy/workflows/retirados_20261031/p0-verificacion-remota.yml": {
-   "origen": "legacy/workflows/retirados_20261031/p0-verificacion-remota.yml",
-   "sha256": "01eadbed412aec4b1f6d0a3c70f33314f00f564e7a49c8e13639da0567d1b03d"
-  },
-  "legacy/workflows/retirados_20261031/verificar-andalucia-2026-provisional.yml": {
-   "origen": "legacy/workflows/retirados_20261031/verificar-andalucia-2026-provisional.yml",
-   "sha256": "5718aca6275fe5b6b57961ce4dddfd7fcba745922b3850e14ff3988b4050a3f3"
-  },
-  "legacy/workflows/retirados_20261031/verificar-cataluna-2024.yml": {
-   "origen": "legacy/workflows/retirados_20261031/verificar-cataluna-2024.yml",
-   "sha256": "8f5fb5128ddab9e6878cc11aa55d6162d6013900c0a45e8b40f6325540c254da"
-  },
-  "legacy/workflows/retirados_20261031/verificar_ign_temporal_2025.yml": {
-   "origen": "legacy/workflows/retirados_20261031/verificar_ign_temporal_2025.yml",
-   "sha256": "09e36240b8a79b9f4b1e09c4d65624265fde1980a0c97c566ae11dcd239abfdb"
-  },
-  "legacy/workflows/validar-contratos-territoriales_v1.2.2_20261110.yml": {
-   "origen": "legacy/workflows/validar-contratos-territoriales_v1.2.2_20261110.yml",
-   "sha256": "f9586711989a1dc5b709c6f5cc2e8bb467dad129476da81d05546d0ab945326f"
-  },
-  "legacy/workflows/verificar-andalucia-2026-provisional_pre_excepcion_20261029.yml": {
-   "origen": "legacy/workflows/verificar-andalucia-2026-provisional_pre_excepcion_20261029.yml",
-   "sha256": "156d9353304aa5529bd3b86df33cfb5da3b1bb1ad05f4564007863c7b4a665a9"
-  },
-  "motor/herramientas/modulos_catalogo_vivo.py": {
-   "origen": "motor/herramientas/modulos_catalogo_vivo.py",
-   "sha256": "ddb7ca421ed483968b7679833aa807471847fd9822f9f194a8dacc02e0bf8731"
-  },
-  "motor/herramientas/tiempos_ci.py": {
-   "origen": "motor/herramientas/tiempos_ci.py",
-   "sha256": "9a4acd213505dfd5bf21976f8d68edf72f85c4f7cc12d452ec0651937b016606"
-  },
-  "operacion/Dockerfile": {
-   "origen": "operacion/Dockerfile",
-   "sha256": "e36373819a6bbd6d819c93fdd5e26f0a0f513392f12acee44ea344434ae08ece"
-  },
-  "operacion/infraestructura/ordenes-manuales/ENTREGA.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/ENTREGA.json",
-   "sha256": "4d51aa370a72f45a0cf065b1a986ac37bd4a2040cc0504a7eccb19702b5b1fbc"
-  },
-  "operacion/infraestructura/ordenes-manuales/auto-policy.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/auto-policy.json",
-   "sha256": "a47b5539040082a67d223453e2f81867c7df7c0bf1fbea64d2a481685facf229"
-  },
-  "operacion/infraestructura/ordenes-manuales/evidencias/preflight-1.2.0.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/evidencias/preflight-1.2.0.json",
-   "sha256": "98cb7c7253d6eede39f721d16d365c645e8dcf6a032805010befe9c1159fb472"
-  },
-  "operacion/infraestructura/ordenes-manuales/evidencias/revision-1.2.0.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/evidencias/revision-1.2.0.json",
-   "sha256": "b9a5e687c569ce1c20b2d5c4d56242b989851af3cbf42ca37ca57646b2108081"
-  },
-  "operacion/infraestructura/ordenes-manuales/evidencias/validacion-1.2.0.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/evidencias/validacion-1.2.0.json",
-   "sha256": "20ad07b0ceeb09b7bf12539e65b2311c2bdcfe2211365e6839f9a63eaa5ec12b"
-  },
-  "operacion/infraestructura/ordenes-manuales/evidencias/validacion-1.2.1.json": {
-   "origen": "operacion/infraestructura/ordenes-manuales/evidencias/validacion-1.2.1.json",
-   "sha256": "957c460f1cb08e5b03237188c4c8b83531d19d3fb309a2e1a3c0f6a85a6ea7c5"
-  },
-  "pruebas/tests/__init__.py": {
-   "origen": "tests/__init__.py",
-   "sha256": "48125e6259e2d6ab5dcc0d471563837c8791f89a8f275bca77b9665a2ca73178"
-  },
-  "pruebas/tests/_catalogo_estado_final.py": {
-   "origen": "tests/_catalogo_estado_final.py",
-   "sha256": "5beb5b84e84c407645107d1bf56da8cc0f1eba26f5186f3cb8370c54ff98ae27"
-  },
-  "pruebas/tests/_estados_vivos.py": {
-   "origen": "tests/_estados_vivos.py",
-   "sha256": "ba029c96cbab9fff2255a5f7ccb471ab1b5961ef271fe38b3d06157882a9af27"
-  },
-  "pruebas/tests/_linaje_historico.py": {
-   "origen": "tests/_linaje_historico.py",
-   "sha256": "aa01e94e2eaa218c06bcb465f71622c3800dcfff6c2a1e7de970a9cca07d600a"
-  },
-  "pruebas/tests/_raiz_congelada.py": {
-   "origen": "tests/_raiz_congelada.py",
-   "sha256": "e82d1cf94d055e3e0576c32d5b014ee19cfa6f69e5007f7245fda76d70802fb7"
-  },
-  "pruebas/tests/_t379_2a.py": {
-   "origen": "tests/_t379_2a.py",
-   "sha256": "596527749455435f9552725e0a4d3a84401bffd3558ac513cc84dcebfcf052e3"
-  },
-  "pruebas/tests/_t379_2b.py": {
-   "origen": "tests/_t379_2b.py",
-   "sha256": "edd2d1e617398294fd749cc2908b287ff3f6f71873c31ce6f61f67d9d10408ca"
-  },
-  "pruebas/tests/_t379_3b.py": {
-   "origen": "tests/_t379_3b.py",
-   "sha256": "7a34d2c8961dfa379d3d182ada93e7b7d3bcbf285e900c2863ee4ed66d34c35b"
-  },
-  "pruebas/tests/_t554.py": {
-   "origen": "tests/_t554.py",
-   "sha256": "97d9c3f63d50cedd9ef38e3825956880f94ab413b4bb401745a0b098f80cbbfd"
-  },
-  "pruebas/tests/_t583.py": {
-   "origen": "tests/_t583.py",
-   "sha256": "f5ef7eb201172c0cd0d1ec022565b226069a85d00d0cc678756592ec2d93d2ed"
-  },
-  "pruebas/tests/_t591a.py": {
-   "origen": "tests/_t591a.py",
-   "sha256": "235df06ad20a3f1d6239ef00fb070369ad7af09450bb5ad08b20566209cf3128"
-  },
-  "pruebas/tests/_t591b.py": {
-   "origen": "tests/_t591b.py",
-   "sha256": "cb69e478e288a2d4ff74de99abcea5386ab15358e4cb111c38404613e86ac8b2"
-  },
-  "pruebas/tests/_t598a.py": {
-   "origen": "tests/_t598a.py",
-   "sha256": "44ca5c4494787c6260f9fb1bc8e501c22da868a3dbf5b13f85c3867e51474764"
-  },
-  "pruebas/tests/_t598b.py": {
-   "origen": "tests/_t598b.py",
-   "sha256": "aeec5329d42d3cdd836a9148003772bdde2adfef76f28ed4853cc803fdb55d5e"
-  },
-  "pruebas/tests/_t599b.py": {
-   "origen": "tests/_t599b.py",
-   "sha256": "b05456e920da68b40cc5422366fa03063f06bb224f237142fc1bbad394a1c2f3"
-  },
-  "pruebas/tests/_t612b.py": {
-   "origen": "tests/_t612b.py",
-   "sha256": "c8d05b426aea9130e0bf6dca7871b6d0449258064b101c5c283919ab568a21f0"
-  },
-  "pruebas/tests/_t613.py": {
-   "origen": "tests/_t613.py",
-   "sha256": "8eb058b8bade84c57eebf3ae23cbc12b2d6bb8fd738eb54004a0af6c63915319"
-  },
-  "pruebas/tests/_t623.py": {
-   "origen": "tests/_t623.py",
-   "sha256": "8e6c67a616d4ba87c2d1162f7f9e5227cfd95cafd8fe2e185cd3a0d3fb7fad79"
-  },
-  "pruebas/tests/_t625.py": {
-   "origen": "tests/_t625.py",
-   "sha256": "00258ce64973452f88156460258d81b8539d5fa24499f89dfed9dc71a54bd71e"
-  },
-  "pruebas/tests/_t628.py": {
-   "origen": "tests/_t628.py",
-   "sha256": "4898fcc0ff543b4d62f6c4bebc2dc28f3e1967b822cc355dde20a168c8394819"
-  },
-  "pruebas/tests/_t629.py": {
-   "origen": "tests/_t629.py",
-   "sha256": "88bc79e272cde2736884cf5885fcaef7b73e82d6db241b0e565b071b6894ab84"
-  },
-  "pruebas/tests/_t630.py": {
-   "origen": "tests/_t630.py",
-   "sha256": "578c8821095873440bb47572cf61b4d7b369c4e950a0b22062e489d69754fcc3"
-  },
-  "pruebas/tests/_t632.py": {
-   "origen": "tests/_t632.py",
-   "sha256": "ac5e0711de295a171147f20e6384a8ae4e8bb05a396089d33caec367bc5d34ae"
-  },
-  "pruebas/tests/_t634.py": {
-   "origen": "tests/_t634.py",
-   "sha256": "540be4b2fd0dd41c743f613e76d0cb0cfdbb811251713afc1d0ad29d75d6a51a"
-  },
-  "pruebas/tests/_t637.py": {
-   "origen": "tests/_t637.py",
-   "sha256": "bbe2038560cb309e3be021965142ece07d3742aed0dca0504ba91e46dd983c09"
-  },
-  "pruebas/tests/_t670.py": {
-   "origen": "tests/_t670.py",
-   "sha256": "0b3c779a7d00fd43d7d134f39a84eb8eca8b50fad2d9cee81def35649eae3af9"
-  },
-  "pruebas/tests/_t695.py": {
-   "origen": "tests/_t695.py",
-   "sha256": "eb54d76149150fe4d4647242989cf27e837183bf6f42376df202ec9efb5df5ad"
-  },
-  "pruebas/tests/_t697.py": {
-   "origen": "tests/_t697.py",
-   "sha256": "ca4eaa87b0970b6158a32fa9d0d6c96f6658a254a5e635cc20a2911f5025c6d0"
-  },
-  "pruebas/tests/_t706b.py": {
-   "origen": "tests/_t706b.py",
-   "sha256": "ac52a72261ca064c6770710be4a9f6ba512cea096de2f864d75ec431feab23d4"
-  },
-  "pruebas/tests/_t707.py": {
-   "origen": "tests/_t707.py",
-   "sha256": "9edb0725961eb9f926356eaa8c5baa4b72287c928b9aebd0332c636a85891b9e"
-  },
-  "pruebas/tests/_t709.py": {
-   "origen": "tests/_t709.py",
-   "sha256": "883a6a07d5e859207135e781555035c21c5b3e31611ad8f98683c370236f62d6"
-  },
-  "pruebas/tests/_t713.py": {
-   "origen": "tests/_t713.py",
-   "sha256": "c4737b209e1c4a8b9fe8cf1c0119987d8ba8ec700ab7269fbaab0d29a1959ec2"
-  },
-  "pruebas/tests/_t716.py": {
-   "origen": "tests/_t716.py",
-   "sha256": "34186d9dcf8c1aa07c3665482937056c51ffb74f96c5b1a8f5fc5cb798aae6ba"
-  },
-  "pruebas/tests/_t721.py": {
-   "origen": "tests/_t721.py",
-   "sha256": "f115c03b0c7d9daaced18a8fe4215ae0ba08a3d8800de24a475cc6e808c44629"
-  },
-  "pruebas/tests/_t724c.py": {
-   "origen": "tests/_t724c.py",
-   "sha256": "2f8e9c990ac1ea1a6fc0e01b3bacf00e79929fbbea34d7575c0ec0fb5d27c83d"
-  },
-  "pruebas/tests/_t733.py": {
-   "origen": "tests/_t733.py",
-   "sha256": "ef91cd423beacdefa0ddbda377eeab8daf62c5cf297a4bee79fe07ae1d051233"
-  },
-  "pruebas/tests/_t735.py": {
-   "origen": "tests/_t735.py",
-   "sha256": "8d4f8cdae2b1758cb2b72cf0a65e0b2107367d454d78062b6d2a964f168b0619"
-  },
-  "pruebas/tests/_t746b.py": {
-   "origen": "tests/_t746b.py",
-   "sha256": "ef596fbac44726b0fd6f632c8d97cc38926b90565c6bb0369d36fe14032a014e"
-  },
-  "pruebas/tests/_t747a.py": {
-   "origen": "tests/_t747a.py",
-   "sha256": "698d97801289f40744a470782c37c78ab9e187d5b9e04a2c2ea84f79410e5366"
-  },
-  "pruebas/tests/_t748.py": {
-   "origen": "tests/_t748.py",
-   "sha256": "d6c35e2145faf9e44370da0063cd054a44f9925b303b0fa0c6597325f4dcc500"
-  },
-  "pruebas/tests/_t754.py": {
-   "origen": "tests/_t754.py",
-   "sha256": "df562274737db34586a42ed4da529e842dbaf47549e1451e73483d64c65c235a"
-  },
-  "pruebas/tests/_test_gestor_campana_core.py": {
-   "origen": "tests/_test_gestor_campana_core.py",
-   "sha256": "aafb3dd77f32f23c5c7a69273430ff99b1c21ec78c4304396c61efb3df72bbfe"
-  },
-  "pruebas/tests/_uses_sin_version.py": {
-   "origen": "tests/_uses_sin_version.py",
-   "sha256": "97e91f4a5bc32effbb5822ff43b2ccbb84c338c08a479de32ee68b161eff3d05"
-  },
-  "pruebas/tests/fixtures/p10_vistas/_p11-territoriales.yml": {
-   "origen": "tests/fixtures/p10_vistas/_p11-territoriales.yml",
-   "sha256": "97d47e993bd8af4496dd072c34dacb157b954f8428adc5b7f1d34a8479b458f7"
-  },
-  "pruebas/tests/fixtures/p10_vistas/_p12-electorales.yml": {
-   "origen": "tests/fixtures/p10_vistas/_p12-electorales.yml",
-   "sha256": "8059ce967e62caac80f1a88d79c238a923264d1aae16b0c0641f9d9fd6dd604b"
-  },
-  "pruebas/tests/fixtures/preparacion_resultados_electorales_main_1.0.16.yml": {
-   "origen": "tests/fixtures/preparacion_resultados_electorales_main_1.0.16.yml",
-   "sha256": "656666a1a9ad67da7102355f8e0d8059aacd3d6b47e53ace9bc0fa7ede72c457"
-  },
-  "pruebas/tests/fixtures/t366_workflows/auto-merge_1.2.1.yml": {
-   "origen": "tests/fixtures/t366_workflows/auto-merge_1.2.1.yml",
-   "sha256": "9e126a37cd853ddef0f05cea916b5f7f76e43012d2442989f4a2e7d368ea15a3"
-  },
-  "pruebas/tests/fixtures/t366_workflows/forense-00_1.0.2.yml": {
-   "origen": "tests/fixtures/t366_workflows/forense-00_1.0.2.yml",
-   "sha256": "13d79b3d8bae795afd2cc823c7e741732b845c791770608dbf0489166e4e0393"
-  },
-  "pruebas/tests/fixtures/t366_workflows/mantenimiento-programado_1.0.3.yml": {
-   "origen": "tests/fixtures/t366_workflows/mantenimiento-programado_1.0.3.yml",
-   "sha256": "41f9a31c43c16979d2d70320c761243ec8af795b1566c97bd54e7d259c18623d"
+   "sha256": "7bb22fefc7237bd5c75abb08d7e7cfedf677dfa4183877f096dd1c92e75b452e"
+  },
+  "legacy/workflows/validar-productos-publicos_v1.0.3_20261110.yml": {
+   "origen": "legacy/workflows/validar-productos-publicos_v1.0.3_20261110.yml",
+   "sha256": "0159483eeb549ed75705280bfd5acebb09a368eddb055bcafac32a5eb7035ede"
+  },
+  "motor/herramientas/generar_rotacion_visor.py": {
+   "origen": "motor/herramientas/generar_rotacion_visor.py",
+   "sha256": "155e99e443ac511b999f2b9fc265d62f0dcf526a1cb7145b2be334172ed7a565"
+  },
+  "motor/herramientas/generar_territorial_visor.py": {
+   "origen": "motor/herramientas/generar_territorial_visor.py",
+   "sha256": "45e0ca349684d6465e4302babbf64d944a7bceee8da26cf5f9e6a76911b3bb7b"
   },
   "pruebas/tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml": {
-   "origen": "tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml",
-   "sha256": "2b695ee0d46d804c71200a08270df5c666e88bf26ebc792be7664372805e4a7e"
-  },
-  "pruebas/tests/fixtures/t368_workflows/mantenimiento-programado_1.1.0.yml": {
-   "origen": "tests/fixtures/t368_workflows/mantenimiento-programado_1.1.0.yml",
-   "sha256": "9aa59aa9554dc1f5db6e80d3dec36327fcd6e547d9d18d6288933b9af0c58e69"
-  },
-  "pruebas/tests/fixtures/t368_workflows/podar-r2_1.0.1.yml": {
-   "origen": "tests/fixtures/t368_workflows/podar-r2_1.0.1.yml",
-   "sha256": "e579e4823f850f16e0f3aaeeb24e8ca2c221f0eb6ec87dc5ce71803ebcaa69ef"
-  },
-  "pruebas/tests/fixtures/t368_workflows/recuperar-producto-electoral-durable_1.0.5.yml": {
-   "origen": "tests/fixtures/t368_workflows/recuperar-producto-electoral-durable_1.0.5.yml",
-   "sha256": "21a8a3ea0351d23f48ee8096d4a6be134876b7f4836741986b453ee8a4ea95a6"
-  },
-  "pruebas/tests/fixtures/t369_workflows/bateria-motor_1.3.1.yml": {
-   "origen": "tests/fixtures/t369_workflows/bateria-motor_1.3.1.yml",
-   "sha256": "42cedf60477054b2a324450501407765b2b7e73d6790223246306b4962327e21"
-  },
-  "pruebas/tests/fixtures/t370_workflows/publicar-version-mapa_1.1.2.yml": {
-   "origen": "tests/fixtures/t370_workflows/publicar-version-mapa_1.1.2.yml",
-   "sha256": "e945c56f4c24f35a4128f26b1de63490ed46941736e2bf2cf6ad61dc3c2e6939"
-  },
-  "pruebas/tests/fixtures/t372_workflows/cadena-publicacion_1.1.0.yml": {
-   "origen": "tests/fixtures/t372_workflows/cadena-publicacion_1.1.0.yml",
-   "sha256": "a71649bdb03c4e48ea27d06ba9e28260b3f2ff0a8d1e7325ab83ca4955d225ab"
-  },
-  "pruebas/tests/fixtures/t372_workflows/desplegar-visor-publico_3.6.0.yml": {
-   "origen": "tests/fixtures/t372_workflows/desplegar-visor-publico_3.6.0.yml",
-   "sha256": "73a32eceb4b2c54fc5b4e0cf572d48ddb9547d485869dfbb407b39cab1ff9b99"
+   "origen": "pruebas/tests/fixtures/t366_workflows/pruebas-plataforma_1.10.4.yml",
+   "sha256": "f529a369c34342e474b7e4c0770c5b4d699008bdffe3450fb4358c9c289accaa"
   },
   "pruebas/tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml": {
-   "origen": "tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml",
-   "sha256": "fa4fae881de574ac2c4431a96ce07dc3d8d53ee6cd92416b81c3585f8a97ca8d"
-  },
-  "pruebas/tests/fixtures/t375_workflows/preparacion-fuentes_1.4.14.yml": {
-   "origen": "tests/fixtures/t375_workflows/preparacion-fuentes_1.4.14.yml",
-   "sha256": "5e2784dd7e44af2ab8920f247931a07e0e27cd01b366fe4936b39c5a31972988"
-  },
-  "pruebas/tests/fixtures/t375_workflows/preparacion-resultados-electorales_1.0.17.yml": {
-   "origen": "tests/fixtures/t375_workflows/preparacion-resultados-electorales_1.0.17.yml",
-   "sha256": "98980b51cfcca6f5582517e135b0b19953b326be074c7aeb30642c1e55d6788b"
-  },
-  "pruebas/tests/fixtures/t376_workflows/incorporacion-resultados-electorales_2.0.8.yml": {
-   "origen": "tests/fixtures/t376_workflows/incorporacion-resultados-electorales_2.0.8.yml",
-   "sha256": "67e2fb9a487d0c5a8abd7bdccfed2c20ccb8d254aae78af36e4bc80966582f6c"
-  },
-  "pruebas/tests/fixtures/t376_workflows/reutilizable-incorporacion-electoral_1.3.0.yml": {
-   "origen": "tests/fixtures/t376_workflows/reutilizable-incorporacion-electoral_1.3.0.yml",
-   "sha256": "f5dc4c9bef0f6ca0798e1fcf84439bd7c16878fae7e457ebd08f8a384bcb048b"
-  },
-  "pruebas/tests/fixtures/t377_workflows/generar-alternativas-territoriales_2.6.2.yml": {
-   "origen": "tests/fixtures/t377_workflows/generar-alternativas-territoriales_2.6.2.yml",
-   "sha256": "c1d706f856f76c2ef3177daa66fe022c853a0266686fc99afee1cae67a28fc5a"
+   "origen": "pruebas/tests/fixtures/t372_workflows/reutilizable-publicar-sitio_3.17.0.yml",
+   "sha256": "f6e247570bcb75216450bc3dcbdfb2a7eee4204061a6c019c7fb0c1db8c88ea7"
   },
   "pruebas/tests/fixtures/t377_workflows/p40-publicacion_1.0.0.yml": {
-   "origen": "tests/fixtures/t377_workflows/p40-publicacion_1.0.0.yml",
-   "sha256": "83489b7500ffc2fb64c436ea36897830ea9a459a074dea0f8aec69a6db8f149c"
-  },
-  "pruebas/tests/fixtures/t377_workflows/produccion-distritos_8.3.0.yml": {
-   "origen": "tests/fixtures/t377_workflows/produccion-distritos_8.3.0.yml",
-   "sha256": "e46d5dbff55e8fe75bf6f9c308f18aa9ee5d24c8f661e2ee5437daa579c7a2cb"
-  },
-  "pruebas/tests/fixtures/t377_workflows/reutilizable-generacion-territorial_1.6.0.yml": {
-   "origen": "tests/fixtures/t377_workflows/reutilizable-generacion-territorial_1.6.0.yml",
-   "sha256": "eea92feb250e5c2144ae7f90e35e80a064734402d97162792ba167660aa591fd"
-  },
-  "pruebas/tests/fixtures/t379_2a_workflows/auto-merge_1.3.2.yml": {
-   "origen": "tests/fixtures/t379_2a_workflows/auto-merge_1.3.2.yml",
-   "sha256": "c21b17a8bfc4468d4c6f85adc08ba18eff5c7b959d04e8d463e4e98b50b1cef8"
-  },
-  "pruebas/tests/fixtures/t379_2a_workflows/p10-fuentes_1.0.1.yml": {
-   "origen": "tests/fixtures/t379_2a_workflows/p10-fuentes_1.0.1.yml",
-   "sha256": "b9a8f0df2df6cd7860b172ce9a9a94ccaede163bfad9e8913c904015018610e7"
-  },
-  "pruebas/tests/fixtures/t379_2a_workflows/p20-distritos_1.0.1.yml": {
-   "origen": "tests/fixtures/t379_2a_workflows/p20-distritos_1.0.1.yml",
-   "sha256": "3cea437fa961ac2b9e3dedfac05e5851d6900c2968dc44e3c7f6595a13377dbe"
-  },
-  "pruebas/tests/fixtures/t379_2a_workflows/p30-resultados-electorales_1.0.3.yml": {
-   "origen": "tests/fixtures/t379_2a_workflows/p30-resultados-electorales_1.0.3.yml",
-   "sha256": "871f47b41eeff31ea1281bb912c53552a886149f68d8603c54a4d056ea67f9f5"
+   "origen": "pruebas/tests/fixtures/t377_workflows/p40-publicacion_1.0.0.yml",
+   "sha256": "f236e6583580935d478f17ee9ba589aac7794889ea61fdeefd1bc0d48629f145"
   },
   "pruebas/tests/fixtures/t379_2a_workflows/p40-publicacion_1.5.0.yml": {
-   "origen": "tests/fixtures/t379_2a_workflows/p40-publicacion_1.5.0.yml",
-   "sha256": "4dc5e73f0382f5988b8cce59a747bcb8cf40e1e250efae19263bd969475475b1"
-  },
-  "pruebas/tests/fixtures/t379_2a_workflows/p70-archivo_1.1.5.yml": {
-   "origen": "tests/fixtures/t379_2a_workflows/p70-archivo_1.1.5.yml",
-   "sha256": "95e34d8342af4bb17c32de16f06757c466df0704ebebe12480058a384b1f5369"
+   "origen": "pruebas/tests/fixtures/t379_2a_workflows/p40-publicacion_1.5.0.yml",
+   "sha256": "a91cd7873cff8980f7423697fc5624cdae0b10903fa80302be69bd48700d758a"
   },
   "pruebas/tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml": {
-   "origen": "tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml",
-   "sha256": "9c567d14c89c4f39b2163d97f0096dd9dbb154ca2b0ebfff07b022ada0c1d4fb"
-  },
-  "pruebas/tests/fixtures/t379_2b_workflows/p10-fuentes_1.0.0.yml": {
-   "origen": "tests/fixtures/t379_2b_workflows/p10-fuentes_1.0.0.yml",
-   "sha256": "63bce8bbe6f090ac7ebf64f795c0f446f137eff2735398060eee225cc1797d6f"
-  },
-  "pruebas/tests/fixtures/t379_2b_workflows/p20-distritos_1.0.0.yml": {
-   "origen": "tests/fixtures/t379_2b_workflows/p20-distritos_1.0.0.yml",
-   "sha256": "bb03f6a6b915cff8d78a1b5dad564e54aa65e04c502bc1021ddcba8d07a9cd51"
-  },
-  "pruebas/tests/fixtures/t379_2b_workflows/p30-resultados-electorales_1.0.0.yml": {
-   "origen": "tests/fixtures/t379_2b_workflows/p30-resultados-electorales_1.0.0.yml",
-   "sha256": "272d241a3ec0637e8910a7ca918fae632bcbd57644db4a3c80377f4634f4b814"
-  },
-  "pruebas/tests/fixtures/t379_3b_workflows/p10-fuentes_1.0.8.yml": {
-   "origen": "tests/fixtures/t379_3b_workflows/p10-fuentes_1.0.8.yml",
-   "sha256": "e742536912b0821fac7efb2f9d2b58f832f9b6422c84c208d5c6702a5b942e8e"
-  },
-  "pruebas/tests/fixtures/t379_3b_workflows/p20-distritos_1.0.2.yml": {
-   "origen": "tests/fixtures/t379_3b_workflows/p20-distritos_1.0.2.yml",
-   "sha256": "d592de728ba95f25658305ec9a4a87ce4937f6c9540017b44170bc27f2686c0c"
-  },
-  "pruebas/tests/fixtures/t379_3b_workflows/p30-resultados-electorales_1.0.5.yml": {
-   "origen": "tests/fixtures/t379_3b_workflows/p30-resultados-electorales_1.0.5.yml",
-   "sha256": "66652f08af8dcef3474d41ec07804450063ba758280fa1948e6ef5b765ed9dcc"
-  },
-  "pruebas/tests/fixtures/t379_3c_workflows/p00-cadena_1.0.0.yml": {
-   "origen": "tests/fixtures/t379_3c_workflows/p00-cadena_1.0.0.yml",
-   "sha256": "0730a5892797f2c122bc6858698cd6b53d16a92c3dee3f7ca791dcbc54a57d22"
-  },
-  "pruebas/tests/fixtures/t379_3c_workflows/p00-campana_1.0.0.yml": {
-   "origen": "tests/fixtures/t379_3c_workflows/p00-campana_1.0.0.yml",
-   "sha256": "1b8cf3133360017a9bc2b0b1039878163bd40a5409f5929cfe90f9e792b517a0"
-  },
-  "pruebas/tests/fixtures/t409_workflows/p30-resultados-electorales_1.0.1.yml": {
-   "origen": "tests/fixtures/t409_workflows/p30-resultados-electorales_1.0.1.yml",
-   "sha256": "ee1c6a136008ba036f35e1819ec9075aa90639938e294201124c048cf564746f"
-  },
-  "pruebas/tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml": {
-   "origen": "tests/fixtures/t418_workflows/p70-archivo_1.0.0.yml",
-   "sha256": "bb40fcce7213d2898cbc668cc966b678166015a1f3026291148eb890f5d86cf0"
-  },
-  "pruebas/tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml": {
-   "origen": "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml",
-   "sha256": "a1ae743b53c40fd7388a4ca1707aeaafd808aec7abf206799cb2f11a8d9728db"
-  },
-  "pruebas/tests/fixtures/t432_p70-archivo_1.1.3.yml": {
-   "origen": "tests/fixtures/t432_p70-archivo_1.1.3.yml",
-   "sha256": "c77968bde31546adae37f949157a3e4dfd8c9534f85f110346133e0ae7684fd0"
-  },
-  "pruebas/tests/fixtures/t437_p70-archivo_1.1.4.yml": {
-   "origen": "tests/fixtures/t437_p70-archivo_1.1.4.yml",
-   "sha256": "a0a29bd1ed75131d9402287f000d3cbd4d1d5db06629bd08a1b54d17df26b6ee"
-  },
-  "pruebas/tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml": {
-   "origen": "tests/fixtures/t438_p50-publicacion-academica_1.2.0.yml",
-   "sha256": "128fdda73f6a6b46e4b9516fe5a20bfd2a2bd33cf84d65246b5c0f784e6e9ab0"
+   "origen": "pruebas/tests/fixtures/t379_2a_workflows/p90-automatico_1.4.0.yml",
+   "sha256": "f4a436f91dfa7d5e2563cb002563fb42ca91b36dfcb9af8a604232245c14a196"
   },
   "pruebas/tests/fixtures/t510/p40-publicacion_1.7.0.yml": {
-   "origen": "tests/fixtures/t510/p40-publicacion_1.7.0.yml",
-   "sha256": "1543f9121fa6846c094c89c5d083b7557a0911bedace74ade3aa9618f4fb404e"
+   "origen": "pruebas/tests/fixtures/t510/p40-publicacion_1.7.0.yml",
+   "sha256": "5a06441ad09bc2ef08896cb003af7b6bdc106d865b78c2d9e03f47a509b0d176"
   },
   "pruebas/tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml": {
-   "origen": "tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml",
-   "sha256": "de58c804e28289dda860b8f5d8ae3944759389ae4fabf8319bce7ccb80053452"
-  },
-  "pruebas/tests/fixtures/t697/p80-verificacion-motor_1.2.0.yml": {
-   "origen": "tests/fixtures/t697/p80-verificacion-motor_1.2.0.yml",
-   "sha256": "aae390fb56f02980f323a301ed99e47ede5758efd0d95f6b721a38edf46102c5"
-  },
-  "pruebas/tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml": {
-   "origen": "tests/fixtures/t724c/espejo-guiones-so_v1.0.0.yml",
-   "sha256": "55ba50315f49fa118e57fc83a558e1e418010076fad2a4319da9fe7f4352516c"
-  },
-  "pruebas/tests/generar_equivalencias_5_0_0.py": {
-   "origen": "tests/generar_equivalencias_5_0_0.py",
-   "sha256": "21d260979236ad6acc02faeaae5523b168ebf44a16d0c761148983b343adf13b"
-  },
-  "pruebas/tests/generar_vistas_p10.py": {
-   "origen": "tests/generar_vistas_p10.py",
-   "sha256": "cf1dc4ab22869f447ddc475cc7bf3a9b1e680a8dbbdae1c93b3516f11a55b2ec"
-  },
-  "pruebas/tests/herramienta_busca_tramos.js": {
-   "origen": "tests/herramienta_busca_tramos.js",
-   "sha256": "ca1174cd381139ad90a0c3e01fd143b2beec9d7c02fdf5ee1212d02d9c5e93e0"
-  },
-  "pruebas/tests/legacy/1.2.0/test_ddd_auto.py": {
-   "origen": "tests/legacy/1.2.0/test_ddd_auto.py",
-   "sha256": "b341469511d63d063360cde9f00ec5852191efe3236ef4463a610ad06e6c311a"
-  },
-  "pruebas/tests/legacy/ci_followup_20261026/test_continuar_ultimo_resultado_valido_cff5d3c.py": {
-   "origen": "tests/legacy/ci_followup_20261026/test_continuar_ultimo_resultado_valido_cff5d3c.py",
-   "sha256": "77f053adaf4efb9ecfb79d3401704499dde99cc93f434c3c41c66ed02da0629e"
-  },
-  "pruebas/tests/legacy/ci_followup_20261026/test_ejecucion_completa_cff5d3c.py": {
-   "origen": "tests/legacy/ci_followup_20261026/test_ejecucion_completa_cff5d3c.py",
-   "sha256": "4c0dbb63066ea5ab747c85d90fa25efe4bdb0b6f3a618bf6cdaa1df50564795d"
-  },
-  "pruebas/tests/legacy/ci_followup_20261026/test_gestor_campana_nacional_cff5d3c.py": {
-   "origen": "tests/legacy/ci_followup_20261026/test_gestor_campana_nacional_cff5d3c.py",
-   "sha256": "04d69c162537358222a7a0d4de24d091ec402cc55e6ff702b6a609331bdf72eb"
-  },
-  "pruebas/tests/legacy/ci_followup_20261026/test_materializacion_contratos_nacionales_cff5d3c.py": {
-   "origen": "tests/legacy/ci_followup_20261026/test_materializacion_contratos_nacionales_cff5d3c.py",
-   "sha256": "67e4a652ac821ed4ccd4c8b2b146ab321096367ad5bfd5748f0867713956a82e"
-  },
-  "pruebas/tests/test_00_manifest_scope.py": {
-   "origen": "tests/test_00_manifest_scope.py",
-   "sha256": "3ff930477c51eab6a2c17f55bd722d9921b54042caf6595328ca1b7af10e1e76"
-  },
-  "pruebas/tests/test_00_reuse_real_regressions.py": {
-   "origen": "tests/test_00_reuse_real_regressions.py",
-   "sha256": "7d3c6810cce5c27f61b2441eb5207f09e6be723609650cc12e2c371e2e80cb88"
-  },
-  "pruebas/tests/test_acreditacion_historica_territorial.py": {
-   "origen": "tests/test_acreditacion_historica_territorial.py",
-   "sha256": "db5e829b30baeb6d40405e338475f8270acbaf87f4bd3a59f6b5cc5247f7f973"
-  },
-  "pruebas/tests/test_adaptador_clm_2023.py": {
-   "origen": "tests/test_adaptador_clm_2023.py",
-   "sha256": "44900481da937e5c4053fa844dc688bef0c2bdf2a42e662a2b89803ca772db34"
-  },
-  "pruebas/tests/test_adaptador_crem_murcia_2023.py": {
-   "origen": "tests/test_adaptador_crem_murcia_2023.py",
-   "sha256": "e5b936cecc0711959307ff1dbd4d4ea87e0bbc984a46cc445a4b9ca874b87b7f"
-  },
-  "pruebas/tests/test_adaptador_eleccionesdb.py": {
-   "origen": "tests/test_adaptador_eleccionesdb.py",
-   "sha256": "3bf83317cb69850a8d92931fb1cac18fea164e77151dc31ff0069c2c472a31b1"
-  },
-  "pruebas/tests/test_adaptador_minsait_csv.py": {
-   "origen": "tests/test_adaptador_minsait_csv.py",
-   "sha256": "53dae616ab38985b50af1846d3109c0f920e07cbbae5a90dedeb9c6ce8d808d0"
-  },
-  "pruebas/tests/test_adaptador_sadei_asturias_2023.py": {
-   "origen": "tests/test_adaptador_sadei_asturias_2023.py",
-   "sha256": "951fd725fa96c5a8b657d1a0e66d47eea76a1e224c3c5e9ffa3f8c25823b6604"
-  },
-  "pruebas/tests/test_adaptador_siel_andalucia_2026.py": {
-   "origen": "tests/test_adaptador_siel_andalucia_2026.py",
-   "sha256": "fca927c4e6389c750f37d4e362d1de32363a808005af50e32ed23fd105016244"
-  },
-  "pruebas/tests/test_adquirir_siel_andalucia_2026.py": {
-   "origen": "tests/test_adquirir_siel_andalucia_2026.py",
-   "sha256": "0fc1de518bcf75928ba9b8f01d95eac48337777eccd3f019f1ba4242be496f1e"
-  },
-  "pruebas/tests/test_adquisicion_electoral_especial.py": {
-   "origen": "tests/test_adquisicion_electoral_especial.py",
-   "sha256": "e9eb3c4fc1b1d44990f45f206738727494d9481f7abdcb7d72fd1c424cd077ed"
-  },
-  "pruebas/tests/test_agentes_ci.py": {
-   "origen": "tests/test_agentes_ci.py",
-   "sha256": "e8b69a6e17e7198a67ff658c474abebf8127f841609f9e67beaa19dce00d89ca"
-  },
-  "pruebas/tests/test_archivar_artefactos_r2.py": {
-   "origen": "tests/test_archivar_artefactos_r2.py",
-   "sha256": "7128adebcad747abcd2cb477744fe5619344a9ef385513492b650b22b3cdf694"
-  },
-  "pruebas/tests/test_archivo_origen.py": {
-   "origen": "tests/test_archivo_origen.py",
-   "sha256": "71016f73c8c7228054f5e8c341b94cf6a300e4661b4db63ff0b22631fda6035a"
-  },
-  "pruebas/tests/test_artefactos_ci_cuota.py": {
-   "origen": "tests/test_artefactos_ci_cuota.py",
-   "sha256": "e5ae23aabf8eb2df10dc0925b6ac5542574a9d52b0d0168c4718dce8edf5206d"
-  },
-  "pruebas/tests/test_asturias_electoral_reconciliation.py": {
-   "origen": "tests/test_asturias_electoral_reconciliation.py",
-   "sha256": "9e2ad05ac27cbc77cf2750659e97d4077dfdb276329d504b6c13943fb576f3a6"
-  },
-  "pruebas/tests/test_asturias_m04_partitioning.py": {
-   "origen": "tests/test_asturias_m04_partitioning.py",
-   "sha256": "7b8427edfbbf271caa5b806287200d5ddbc36c1b5f793db2ffd145b6ffef983b"
-  },
-  "pruebas/tests/test_auditar_componentes_archipielago.py": {
-   "origen": "tests/test_auditar_componentes_archipielago.py",
-   "sha256": "320993d1afd5fda9acd734fb07653a909082a4e939627bb2d57b06efbd7845c5"
-  },
-  "pruebas/tests/test_auditar_componentes_geometricos.py": {
-   "origen": "tests/test_auditar_componentes_geometricos.py",
-   "sha256": "5477f2e152ee56171eaf287fd610fd4d1c772958afefaf5067cb23c35c475fe7"
-  },
-  "pruebas/tests/test_auditar_sesgo_reparto_k.py": {
-   "origen": "tests/test_auditar_sesgo_reparto_k.py",
-   "sha256": "521354acf098a814f3ea1c62715e6850a6f210d90f776e72a9330cc12bd36e68"
-  },
-  "pruebas/tests/test_auditar_topologia_geometrica.py": {
-   "origen": "tests/test_auditar_topologia_geometrica.py",
-   "sha256": "943393cdb1f0cb79cbbfca5339767e5fba93ade90b60b89ec8dc7ee4612dd7fb"
-  },
-  "pruebas/tests/test_auto_merge.py": {
-   "origen": "tests/test_auto_merge.py",
-   "sha256": "919c517704cc941cc4610f471bb170212014eb31d903635d70baa7b2fb7f40fd"
-  },
-  "pruebas/tests/test_barrido_comarca_surcharge.py": {
-   "origen": "tests/test_barrido_comarca_surcharge.py",
-   "sha256": "ad2b6169bdee246df423f4d51f2f695228721988e25da31357da0dfba8400eb3"
-  },
-  "pruebas/tests/test_bateria_motor.py": {
-   "origen": "tests/test_bateria_motor.py",
-   "sha256": "92a7785fdffaf5fa6cb9b92e48fbb6d98e304690372251193b0c9256ed7a4130"
-  },
-  "pruebas/tests/test_binding_lineage_architecture.py": {
-   "origen": "tests/test_binding_lineage_architecture.py",
-   "sha256": "85f80c4b1039d0c7b0d4243454e93e0c44716bbf08242b9736a3b28065607520"
-  },
-  "pruebas/tests/test_calendario_autonomicas.py": {
-   "origen": "tests/test_calendario_autonomicas.py",
-   "sha256": "0a7ee2c4656b176a00f0d331210cf4c17f4750389a938b65e253d0e89c85689a"
-  },
-  "pruebas/tests/test_campaign_no_temp_dependencies.py": {
-   "origen": "tests/test_campaign_no_temp_dependencies.py",
-   "sha256": "abd124b98427d792d006b8e775c3dc245c9529177b41dbd43850670d1ddd3342"
-  },
-  "pruebas/tests/test_capitales_partidos_judiciales.py": {
-   "origen": "tests/test_capitales_partidos_judiciales.py",
-   "sha256": "94dc1b23374e3ca07f52b2ab72d20e5f706d95b0d580e3e0fd047fcec884900f"
-  },
-  "pruebas/tests/test_castilla_y_leon_electoral_reuse.py": {
-   "origen": "tests/test_castilla_y_leon_electoral_reuse.py",
-   "sha256": "64b5a75a5fa4fe76d970f9e7296075e0b13d56372ab127bf3f9ce5e269e481b4"
-  },
-  "pruebas/tests/test_catalogo_preparacion_cli.py": {
-   "origen": "tests/test_catalogo_preparacion_cli.py",
-   "sha256": "74c5a6642611cc30dd55ebb06f785e3a6523281d3c16f0d3e3dd46b22fac4fad"
-  },
-  "pruebas/tests/test_catalogo_procedencia.py": {
-   "origen": "tests/test_catalogo_procedencia.py",
-   "sha256": "14ee84df8e74852036e2bc3ffecac1a7d49ce440a2e590c133a39b80f2cec23f"
-  },
-  "pruebas/tests/test_catalogo_territorios_espana.py": {
-   "origen": "tests/test_catalogo_territorios_espana.py",
-   "sha256": "089d0fb59eccabe376b1132e0f2065ee4d75f08d0dffa6cdf626ee7fd65c84f8"
-  },
-  "pruebas/tests/test_checkpoint_productivo_selector.py": {
-   "origen": "tests/test_checkpoint_productivo_selector.py",
-   "sha256": "250dae9e7d59e20a524562e4965f477d6b2349c933e65383b14da4a3c1582f76"
-  },
-  "pruebas/tests/test_cierre_c1_c2_c3.py": {
-   "origen": "tests/test_cierre_c1_c2_c3.py",
-   "sha256": "7f6831e8ad16fec5bb1c170d68824b57447ac0593fb8c744e62961527127ca56"
-  },
-  "pruebas/tests/test_clave_eleccion.py": {
-   "origen": "tests/test_clave_eleccion.py",
-   "sha256": "7e01c4a178b94707ff314ecd8e80388984a6febeb73ddb638bd84c6808e5d40b"
-  },
-  "pruebas/tests/test_cnig_official_inquiry.py": {
-   "origen": "tests/test_cnig_official_inquiry.py",
-   "sha256": "0aba32c22f78490a8ccfe674333ac2369ff4bc87f33dd08e36eca177b69db64d"
-  },
-  "pruebas/tests/test_codauto_preparation_contract.py": {
-   "origen": "tests/test_codauto_preparation_contract.py",
-   "sha256": "bc41b00dc1981cca4d0849e6f4ed38fdd9eb47d016980a88cecd9cf7e64dc68c"
-  },
-  "pruebas/tests/test_codex_simulado_readonly.py": {
-   "origen": "tests/test_codex_simulado_readonly.py",
-   "sha256": "8b2d28b75860549b54651447796e90e747f97de3a75c3acec943c337657c171c"
-  },
-  "pruebas/tests/test_comarcas_local_first.py": {
-   "origen": "tests/test_comarcas_local_first.py",
-   "sha256": "331425d60b5ea3d01a6dbd9757ed583041a48d8216748f82655565c9abaaf2ac"
-  },
-  "pruebas/tests/test_comunidades_interes_contract.py": {
-   "origen": "tests/test_comunidades_interes_contract.py",
-   "sha256": "0c0b8863f1608cd78a9f91eaba9329911400db6d292cf508ae34730bfb32cfd7"
-  },
-  "pruebas/tests/test_congreso_candidate_certifier.py": {
-   "origen": "tests/test_congreso_candidate_certifier.py",
-   "sha256": "e75475cf7a1af022bf30a7bd540a149c23d55784a0904ff262d29d75eb90a846"
-  },
-  "pruebas/tests/test_congreso_contract.py": {
-   "origen": "tests/test_congreso_contract.py",
-   "sha256": "0c92303f47de062d94b882b1210db16f1212c47a906ab6d6dbc96244808f6daf"
-  },
-  "pruebas/tests/test_congreso_national_composer.py": {
-   "origen": "tests/test_congreso_national_composer.py",
-   "sha256": "74923ef563770a09d0fed7cd601a2ade5e7d5e1a66378973bc9991c865dea6c5"
-  },
-  "pruebas/tests/test_congreso_pilot_adapter.py": {
-   "origen": "tests/test_congreso_pilot_adapter.py",
-   "sha256": "43d284899c4744b81610b6f768d7e52fe89961d0b05526efde727e6a5a3a25a9"
-  },
-  "pruebas/tests/test_congreso_piloto_leon.py": {
-   "origen": "tests/test_congreso_piloto_leon.py",
-   "sha256": "56f9b0500c8334b0f2798c7d7bf2f0f34bcd6edb1e68f7ef1f110307d301dfb5"
-  },
-  "pruebas/tests/test_congreso_politica_aprobada.py": {
-   "origen": "tests/test_congreso_politica_aprobada.py",
-   "sha256": "c7329e506a1915e71b69cce66dc37138a6d85ec9ccacfda1698e417b785abfe3"
-  },
-  "pruebas/tests/test_congreso_politica_propuesta.py": {
-   "origen": "tests/test_congreso_politica_propuesta.py",
-   "sha256": "ba264efd798a59c2907fdd37da7f3606584a351a2abfb3275b2147180464ba21"
-  },
-  "pruebas/tests/test_congreso_preflight_adapter.py": {
-   "origen": "tests/test_congreso_preflight_adapter.py",
-   "sha256": "0d5e5b93d19815dfff1386ae587816290b3bb73d14edd1fb726ff3a92ed696bd"
-  },
-  "pruebas/tests/test_congreso_product_manifest.py": {
-   "origen": "tests/test_congreso_product_manifest.py",
-   "sha256": "c7929b2fc87f30edd4969956eafa7827df221edb163d9cbc92bc11005312c7ae"
-  },
-  "pruebas/tests/test_congreso_readiness.py": {
-   "origen": "tests/test_congreso_readiness.py",
-   "sha256": "c78dc17bfa65f654af11bcd6a130b01e5ce1b02eb4ba68f90d4c6897b45bacf4"
-  },
-  "pruebas/tests/test_congreso_topology.py": {
-   "origen": "tests/test_congreso_topology.py",
-   "sha256": "4a57da35921553774188726ef1b697a839bf457a51a2db383f47f4aea8d94b4b"
-  },
-  "pruebas/tests/test_congreso_visor.py": {
-   "origen": "tests/test_congreso_visor.py",
-   "sha256": "611ee6788ccdae9d42a9b40ddbb0c0539e077b66107aa150753c71a2ebcbc31d"
+   "origen": "pruebas/tests/fixtures/t556_workflows/p90-automatico_1.5.5.yml",
+   "sha256": "c5902a653e061a8b2a3744b3d65d1600ca4e0e2a3459e5fe314aaae31c61ee62"
   },
   "pruebas/tests/test_contador_worker.py": {
-   "origen": "tests/test_contador_worker.py",
-   "sha256": "6b5576adb9dd0cc16dc6b4837b3a95e8ded1b2eeaaec4d9789955c83b5d46f6c"
-  },
-  "pruebas/tests/test_continuar_ultimo_resultado_valido.py": {
-   "origen": "tests/test_continuar_ultimo_resultado_valido.py",
-   "sha256": "9b45809fd92ac1659cefcb850c0db39e2cc832d8741ef1886842fead62e65ad9"
-  },
-  "pruebas/tests/test_contratos_minsait_provisionales.py": {
-   "origen": "tests/test_contratos_minsait_provisionales.py",
-   "sha256": "592798dc500f4ba2614a18638c557233db637c45e0c9e9e67620879064281a7e"
-  },
-  "pruebas/tests/test_controles_obligatorios.py": {
-   "origen": "tests/test_controles_obligatorios.py",
-   "sha256": "b74a416134cd73d2ac383cab712e7a311525adaf173dc4baca1c71d5ff1fa436"
-  },
-  "pruebas/tests/test_corte_5_0_0_equivalencias.py": {
-   "origen": "tests/test_corte_5_0_0_equivalencias.py",
-   "sha256": "075ff5df7b578df084de88e61bb5ab42d79b339aee2fc7427146bbe2d1dcc999"
-  },
-  "pruebas/tests/test_credencial_registro.py": {
-   "origen": "tests/test_credencial_registro.py",
-   "sha256": "3b518f8ea44b20eb1cff6509cc63ede8d01ac675d21d6416976082fb6c16e738"
-  },
-  "pruebas/tests/test_cyl_electoral_2026.py": {
-   "origen": "tests/test_cyl_electoral_2026.py",
-   "sha256": "ebc1b5d725ee2689f229007ee9c6808171c9d57b25c98925eaa4c388184e0411"
-  },
-  "pruebas/tests/test_dashboard_activation_alternative.py": {
-   "origen": "tests/test_dashboard_activation_alternative.py",
-   "sha256": "10664796d4c088433b222f1f66e0aac13c322a15a33c01a5a91e90900e1f1a06"
-  },
-  "pruebas/tests/test_dashboard_pages.py": {
-   "origen": "tests/test_dashboard_pages.py",
-   "sha256": "e49a20fc06e117d1d2f6680ddaeb01fb2701530d0f07eb410e12fe7f9827a162"
-  },
-  "pruebas/tests/test_dashboard_source_readiness.py": {
-   "origen": "tests/test_dashboard_source_readiness.py",
-   "sha256": "d79a4f31459f38e2e219f6953b1985809197856eb6a714625e45e48479958a3e"
-  },
-  "pruebas/tests/test_datos_abiertos.py": {
-   "origen": "tests/test_datos_abiertos.py",
-   "sha256": "6291dcc6e645c7fa59b73ed5762e53692910752b560cc2bd5ad340213f23bb2f"
-  },
-  "pruebas/tests/test_datos_ensayo_congreso_t333.py": {
-   "origen": "tests/test_datos_ensayo_congreso_t333.py",
-   "sha256": "51222d28623b99a8bb09542aa0d6197117aec113887a79762442b8069a4089e6"
-  },
-  "pruebas/tests/test_ddd_auto.py": {
-   "origen": "tests/test_ddd_auto.py",
-   "sha256": "5ac3ebd04ff03c5403cb588ef605ad32ab81b5a62e4f7303d2acf646569b5d23"
-  },
-  "pruebas/tests/test_desajuste_d17.py": {
-   "origen": "tests/test_desajuste_d17.py",
-   "sha256": "c04390df499b89210ca847c8e11f14bb062504617aad48bdd04a228220b9dc56"
-  },
-  "pruebas/tests/test_descargar_artefacto.py": {
-   "origen": "tests/test_descargar_artefacto.py",
-   "sha256": "86abfdd7c8c8443c9204d6408efd10161b14c00af53c6334fa5e75379706df99"
-  },
-  "pruebas/tests/test_design_a_catalogo.py": {
-   "origen": "tests/test_design_a_catalogo.py",
-   "sha256": "7f46156aaf2c28440cc84a1432a27e31cd31a4e64ee4e4c6d43b936554a83f2e"
-  },
-  "pruebas/tests/test_design_a_matriz_sintetica.py": {
-   "origen": "tests/test_design_a_matriz_sintetica.py",
-   "sha256": "4b36d48cbc197529b44006e9ca9e8703995796c65d6f60a69533ee6f60e4625b"
-  },
-  "pruebas/tests/test_design_a_product_routing.py": {
-   "origen": "tests/test_design_a_product_routing.py",
-   "sha256": "ef87ea517b09bcce97acd8a8ac5d8fbcaa41b3361fc581e5ab75e4599d254a3e"
-  },
-  "pruebas/tests/test_doble_vuelta_votos_aut.py": {
-   "origen": "tests/test_doble_vuelta_votos_aut.py",
-   "sha256": "932c431760ea9af105213396b65d73e644da27d91e65ad5ce8d059a9d6211e9c"
-  },
-  "pruebas/tests/test_ejecucion_completa.py": {
-   "origen": "tests/test_ejecucion_completa.py",
-   "sha256": "501f60252452842f1cf55983a77931c54c6b6207730726a00f22fb60235fb0f3"
-  },
-  "pruebas/tests/test_elecciones_generales_2026.py": {
-   "origen": "tests/test_elecciones_generales_2026.py",
-   "sha256": "615ad385ed6cf8d55bdd4bc37a46b9848bb69b4eb6d3fd0c8ff53d51a7edcb54"
-  },
-  "pruebas/tests/test_eleccionesdb_provisional_guard.py": {
-   "origen": "tests/test_eleccionesdb_provisional_guard.py",
-   "sha256": "8f9731ff6c7c8d733e19dac57db051e8b39c177f24bd1db283a88bf9d0bdb0e9"
-  },
-  "pruebas/tests/test_eleccionesdb_retrieved_at.py": {
-   "origen": "tests/test_eleccionesdb_retrieved_at.py",
-   "sha256": "477ea588d81393064348eaa1cc7ae28104ae0bdb12d2fcdc207758889774881b"
-  },
-  "pruebas/tests/test_electoral_gap_filler_integration.py": {
-   "origen": "tests/test_electoral_gap_filler_integration.py",
-   "sha256": "50e06b755e1d142ad3e65fc66a8313a06ee632ee521a03c176e51b23c4cffff0"
-  },
-  "pruebas/tests/test_electoral_gap_filler_real_evidence.py": {
-   "origen": "tests/test_electoral_gap_filler_real_evidence.py",
-   "sha256": "98739dfb186226bd09ce8330b2534344fdeb44b62c290e043f226356c1fc8d65"
-  },
-  "pruebas/tests/test_electoral_no_redistribution.py": {
-   "origen": "tests/test_electoral_no_redistribution.py",
-   "sha256": "a1d67350d57a902ade637b945d939370bd17037550d38024d54b661bc8e780f8"
-  },
-  "pruebas/tests/test_electoral_polling_aggregate_records.py": {
-   "origen": "tests/test_electoral_polling_aggregate_records.py",
-   "sha256": "009e2a3dbfc924433d79ed91247579f9ad8c5b93c925f31fb46e584d9704e7c2"
-  },
-  "pruebas/tests/test_electoral_reconciliation.py": {
-   "origen": "tests/test_electoral_reconciliation.py",
-   "sha256": "74ca4538f25e4aab14ffde8127f8ba9032a50f59a4cbe5dc892667626af95e34"
-  },
-  "pruebas/tests/test_ensayo_03_t332.py": {
-   "origen": "tests/test_ensayo_03_t332.py",
-   "sha256": "55deea928e5c5f500ddbb8646b926de3da1b988b9009623610ea0ed3eee9a41c"
-  },
-  "pruebas/tests/test_ensayo_carga_resultados_2026.py": {
-   "origen": "tests/test_ensayo_carga_resultados_2026.py",
-   "sha256": "2a201acf57fc3060cc98630ab6ebeee3e64f1e090a6ac220f77c0d174dc59f4e"
-  },
-  "pruebas/tests/test_ensemble_exencion_suelo.py": {
-   "origen": "tests/test_ensemble_exencion_suelo.py",
-   "sha256": "22b283eea5b20923d3c7d2a1f93a53ce9cc7f5a420e3eb09ce5011032e4ad937"
-  },
-  "pruebas/tests/test_ensemble_integration.py": {
-   "origen": "tests/test_ensemble_integration.py",
-   "sha256": "3510e3361be852a6c77d9c3ae4f04193fe5e1c91b4051809533dc473737ac7e3"
-  },
-  "pruebas/tests/test_ensemble_multipart_salamanca.py": {
-   "origen": "tests/test_ensemble_multipart_salamanca.py",
-   "sha256": "ced146f4ce6a0037d5924186e85c44ea73af05358980834874111a55babec0a9"
-  },
-  "pruebas/tests/test_ensemble_multiterritorio.py": {
-   "origen": "tests/test_ensemble_multiterritorio.py",
-   "sha256": "d5449ec35627cf7d68015f1aa8f348d24e3166444a37512e4030e2f9cd69d2db"
+   "origen": "pruebas/tests/test_contador_worker.py",
+   "sha256": "92238fe97924b12485819a17dc72f0f41ec3e97fb221a60c630f7cdbc6c3674e"
   },
   "pruebas/tests/test_ensemble_toolkit.py": {
-   "origen": "tests/test_ensemble_toolkit.py",
-   "sha256": "3bc623ec4dddb826ace3ff63508e1f7dc06182d0a5e8a042c0ebfbbc3c33f993"
-  },
-  "pruebas/tests/test_equivalencia_congreso.py": {
-   "origen": "tests/test_equivalencia_congreso.py",
-   "sha256": "771d0e3667ceeb24dfe1c11fc2382cb9a173ba9d5945abd22f5089fbaf31f9be"
-  },
-  "pruebas/tests/test_equivalencia_seccionados.py": {
-   "origen": "tests/test_equivalencia_seccionados.py",
-   "sha256": "448de4e6d9eaa332f846fd80a8f0f94405ec05f5963f8d345c94060adedd6d3b"
-  },
-  "pruebas/tests/test_escenarios_fase_c.py": {
-   "origen": "tests/test_escenarios_fase_c.py",
-   "sha256": "4a8b6403afa2f795775ed8b2db8681f3b1da4a560a5ba3d7243ed024a9967e55"
-  },
-  "pruebas/tests/test_estado_operativo_entrypoint.py": {
-   "origen": "tests/test_estado_operativo_entrypoint.py",
-   "sha256": "655eac964b1d5f6cc7ba0129364320b1d619138fec60d3d9df5196dece509533"
-  },
-  "pruebas/tests/test_estado_operativo_parada_publicacion.py": {
-   "origen": "tests/test_estado_operativo_parada_publicacion.py",
-   "sha256": "65695deb21f830a344baa9f7ec773b56019ffe919534457b953a102adc1cdff4"
-  },
-  "pruebas/tests/test_estado_operativo_reintento_push.py": {
-   "origen": "tests/test_estado_operativo_reintento_push.py",
-   "sha256": "ab7e8c51879e113cf102507b91fc5b2a7ddf425aa849cc84c9775eadeea8aa94"
-  },
-  "pruebas/tests/test_estado_operativo_unico.py": {
-   "origen": "tests/test_estado_operativo_unico.py",
-   "sha256": "c33c7a8edbe9ecaaff6eed09f719e48a43e955b72ba461806b25ef918d7a50be"
-  },
-  "pruebas/tests/test_estado_produccion_motor2.py": {
-   "origen": "tests/test_estado_produccion_motor2.py",
-   "sha256": "9e32dea674e0d9bdd9e96b0774f7d292c3c45ce4f93f142d0d6b911feb8979bd"
-  },
-  "pruebas/tests/test_estado_produccion_y_visor.py": {
-   "origen": "tests/test_estado_produccion_y_visor.py",
-   "sha256": "455a6e2d59216df58553c8213eb3bb0047f0f3c9f37a83bb4d82812b985f1faa"
-  },
-  "pruebas/tests/test_etiquetas_territoriales_humanas.py": {
-   "origen": "tests/test_etiquetas_territoriales_humanas.py",
-   "sha256": "3373bbd666a5c1dc55186613749a5df75e145509da5221c4e281537158f17e2c"
-  },
-  "pruebas/tests/test_evaluacion_alternativas_nacionales.py": {
-   "origen": "tests/test_evaluacion_alternativas_nacionales.py",
-   "sha256": "2edc4928d4061f9eaa27e20a805fe4cc0a782fe309b9fced3af63940b62132a4"
-  },
-  "pruebas/tests/test_evaluar_oro.py": {
-   "origen": "tests/test_evaluar_oro.py",
-   "sha256": "b662b2eeb5e897149aaabbdd3b78c9a5bb8b710f6d16e69c37e70920d043fa3e"
-  },
-  "pruebas/tests/test_exencion_suelo_municipal.py": {
-   "origen": "tests/test_exencion_suelo_municipal.py",
-   "sha256": "3e564b2ed81387f88d4d8c66da5559ff80e4936bedc42fc3ed2569de98110245"
-  },
-  "pruebas/tests/test_exencion_techo_particion.py": {
-   "origen": "tests/test_exencion_techo_particion.py",
-   "sha256": "381ef0feae6703c897eab1f8c67f79fabd7f49e963d7e6eb6e34cece78511c62"
-  },
-  "pruebas/tests/test_extremadura_preparacion_declarativa.py": {
-   "origen": "tests/test_extremadura_preparacion_declarativa.py",
-   "sha256": "f373ccd45420d2e3a6e68e03ed7988fa8eb12b3416ca71a59641e8fcccc0486e"
-  },
-  "pruebas/tests/test_f10_2025_independent_territorial_receipts.py": {
-   "origen": "tests/test_f10_2025_independent_territorial_receipts.py",
-   "sha256": "d4acd4a3bbbdc26bcfb9d76e141bb09d710358b1542ab05768665fc85c98b329"
-  },
-  "pruebas/tests/test_f10_andalucia_candidatos_geometricos_34.py": {
-   "origen": "tests/test_f10_andalucia_candidatos_geometricos_34.py",
-   "sha256": "d63694ba1bce5c156906697dc0728f22995cc4845d5651762fec59e3037df463"
-  },
-  "pruebas/tests/test_f10_andalucia_cortegana_bop_oce.py": {
-   "origen": "tests/test_f10_andalucia_cortegana_bop_oce.py",
-   "sha256": "7714a579dc9b8b9130ca16349ab653edef88304210f0eb0ef0c3857d01263417"
-  },
-  "pruebas/tests/test_f10_andalucia_cortegana_riesgo_gate.py": {
-   "origen": "tests/test_f10_andalucia_cortegana_riesgo_gate.py",
-   "sha256": "91af5475ed5427fd72a3af7420ea2f03f674da3be747d1fa00b76fd80afa7cdf"
-  },
-  "pruebas/tests/test_f10_andalucia_ine_tram_tres_periodos.py": {
-   "origen": "tests/test_f10_andalucia_ine_tram_tres_periodos.py",
-   "sha256": "6a6b644312d0e612f09ad142e98de5a52aa22d0a83db85b6eadb3570f6ccbd98"
-  },
-  "pruebas/tests/test_f10_andalucia_persistent_cusec_geometries.py": {
-   "origen": "tests/test_f10_andalucia_persistent_cusec_geometries.py",
-   "sha256": "ef9333d32b3787c6bdc43377aca67e6ac7ea9ee417067218f9bb8eaa9ac3374d"
-  },
-  "pruebas/tests/test_f10_andalucia_siel_votos_25.py": {
-   "origen": "tests/test_f10_andalucia_siel_votos_25.py",
-   "sha256": "40018c7558a87eb9b468506c0460d5f1a8dd042455ba077c8da4af4e0f70794d"
-  },
-  "pruebas/tests/test_f10_aragon_precision_contact.py": {
-   "origen": "tests/test_f10_aragon_precision_contact.py",
-   "sha256": "7f07a3886f4373faecd8ac3c94d6ea3db87c7c25476fd15e2f6fead616799100"
-  },
-  "pruebas/tests/test_f10_asturias_galicia_receipt_candidates.py": {
-   "origen": "tests/test_f10_asturias_galicia_receipt_candidates.py",
-   "sha256": "fee34708bca2e530f84505032dcdd2878d810abf798e504f45e31b297759ed4a"
-  },
-  "pruebas/tests/test_f10_auto_task_cards.py": {
-   "origen": "tests/test_f10_auto_task_cards.py",
-   "sha256": "9b402b61beb65820c5ba0ce5be8e374cdb4bbaee76e4e921212eb40e3d363ca3"
-  },
-  "pruebas/tests/test_f10_derived_doors.py": {
-   "origen": "tests/test_f10_derived_doors.py",
-   "sha256": "fed476883e0d3f822c0f0396ee6365ebff70a859ed6447f343341245c16d0d00"
-  },
-  "pruebas/tests/test_f10_electoral_three_territories.py": {
-   "origen": "tests/test_f10_electoral_three_territories.py",
-   "sha256": "715e05bf51fcd04dcd1b87bdd33c54ba15d0b6085020015199b7e60bfabb3364"
-  },
-  "pruebas/tests/test_f10_ine_65034_empty_rows.py": {
-   "origen": "tests/test_f10_ine_65034_empty_rows.py",
-   "sha256": "f166159f5382c8399d00653bf43ce6c1dc25e855370e79c17aada0c208f177fc"
-  },
-  "pruebas/tests/test_f10_ine_wfs_siel_evidencia_contractual.py": {
-   "origen": "tests/test_f10_ine_wfs_siel_evidencia_contractual.py",
-   "sha256": "1ffcfec466e1de77dc8d67efdcdf6940c562d6d84ff9dbd86f0260fc0e223e21"
-  },
-  "pruebas/tests/test_f10_preparacion_aislada.py": {
-   "origen": "tests/test_f10_preparacion_aislada.py",
-   "sha256": "3b117343f81ec090b4f18844e2435acce6d26d679b18cc193d5a4ff3b6d970db"
-  },
-  "pruebas/tests/test_f10_valencia_2023_durable_receipt.py": {
-   "origen": "tests/test_f10_valencia_2023_durable_receipt.py",
-   "sha256": "a1dc738b2bb4ceda0c7bfd25ae7ac6687ab73551d63b5f3868e924d92080bcb9"
-  },
-  "pruebas/tests/test_f10_valencia_2023_fuente_crs.py": {
-   "origen": "tests/test_f10_valencia_2023_fuente_crs.py",
-   "sha256": "79edfce1712545c846064e8a942670fa25d0f1d161988ab8249d81d709d90818"
-  },
-  "pruebas/tests/test_f10_valencia_2023_universe.py": {
-   "origen": "tests/test_f10_valencia_2023_universe.py",
-   "sha256": "c6feb9cddac9871de8ddb57ef096d6746ba41f513c757e7da214d898ce081486"
-  },
-  "pruebas/tests/test_f10_valencia_independent_evidence.py": {
-   "origen": "tests/test_f10_valencia_independent_evidence.py",
-   "sha256": "42ec3505234ac7e4f78b824bed09721e269703339ebb83234fa6600cb747e560"
-  },
-  "pruebas/tests/test_f10_valencia_reprojection_sensitivity.py": {
-   "origen": "tests/test_f10_valencia_reprojection_sensitivity.py",
-   "sha256": "7ea1fddc8f0d55d0815c8d644b88f89f0a91fa49a2eec3ef234217f9baeba6e7"
-  },
-  "pruebas/tests/test_factory_production_interface.py": {
-   "origen": "tests/test_factory_production_interface.py",
-   "sha256": "909e3c876430a35cc19f7d7a025825822f0c3cd27301c03139de0918ab6bbffc"
-  },
-  "pruebas/tests/test_fijos_r2_sin_huecos.py": {
-   "origen": "tests/test_fijos_r2_sin_huecos.py",
-   "sha256": "9dcc8735df6675262d63fc5ce02f5abfd9d7d584bca019b834ea783d4e058603"
-  },
-  "pruebas/tests/test_fuente_electoral_oficial_sintetica.py": {
-   "origen": "tests/test_fuente_electoral_oficial_sintetica.py",
-   "sha256": "6ee14ecc851da0b0029c5dd635a11e28f4c9b0584edf59d252a20e14e43f68ef"
-  },
-  "pruebas/tests/test_fuente_infoelectoral_mesas.py": {
-   "origen": "tests/test_fuente_infoelectoral_mesas.py",
-   "sha256": "2d4d414d4fb6b45f9edfb9de1576af3f7574fa46fbabb36e48e4d9bed77b577a"
-  },
-  "pruebas/tests/test_fuente_nazioenbehatokia.py": {
-   "origen": "tests/test_fuente_nazioenbehatokia.py",
-   "sha256": "239d1a674a19ed07a0d4b3e5b498b33e7cceb9e83f3a160ee53deebaee6988aa"
-  },
-  "pruebas/tests/test_fuentes_oficiales_preparacion.py": {
-   "origen": "tests/test_fuentes_oficiales_preparacion.py",
-   "sha256": "7108a99acab32a852105bea6cdd8157a41106d4817ac053c939d92932c1c2956"
-  },
-  "pruebas/tests/test_galicia_electoral_identity_gate.py": {
-   "origen": "tests/test_galicia_electoral_identity_gate.py",
-   "sha256": "ff0ed4a0353730f183f399356919297f9fc902472fe2849670ed78ab193949ad"
-  },
-  "pruebas/tests/test_galicia_electoral_vigente.py": {
-   "origen": "tests/test_galicia_electoral_vigente.py",
-   "sha256": "0642ef9c23c67e772d404bdd64441cc3ebacced904ac10aeba1e499f1fdadda5"
-  },
-  "pruebas/tests/test_galicia_incorporacion_electoral.py": {
-   "origen": "tests/test_galicia_incorporacion_electoral.py",
-   "sha256": "afaf02a797881a8c475523c091832e4731713ed537939209f564476d0623c959"
-  },
-  "pruebas/tests/test_galicia_local_e2e_regression.py": {
-   "origen": "tests/test_galicia_local_e2e_regression.py",
-   "sha256": "09816dfeb505f79c49325e8c2486535fe044b858cf9a4720609db434b1cc4014"
-  },
-  "pruebas/tests/test_generar_hemiciclo.py": {
-   "origen": "tests/test_generar_hemiciclo.py",
-   "sha256": "1c72ef1767f9c5c9e28321ef5e5457454b32813c40b18981a48b88e8a3c50fd1"
-  },
-  "pruebas/tests/test_generar_provincias_congreso.py": {
-   "origen": "tests/test_generar_provincias_congreso.py",
-   "sha256": "41f7c121a130d1bc90f770d35d80de6936f4c477ab96320702760b6889bdb1f6"
-  },
-  "pruebas/tests/test_generar_provincias_congreso_350.py": {
-   "origen": "tests/test_generar_provincias_congreso_350.py",
-   "sha256": "6e9dac64eeadd1373be89ad3224c7c4b3b5a85132c8e7e06f64eaea6efc61db2"
-  },
-  "pruebas/tests/test_geospatial_package_validation_environment.py": {
-   "origen": "tests/test_geospatial_package_validation_environment.py",
-   "sha256": "162797eeb12b9367635a91de75764a0c9dc2f7bd99a96d489d58952d652904ee"
-  },
-  "pruebas/tests/test_gerrychain50_cuatro_familias.py": {
-   "origen": "tests/test_gerrychain50_cuatro_familias.py",
-   "sha256": "96c9f442443bdb04f4403a6b4b5fad7fafd782a94e068a4492e1c2f37372c71f"
-  },
-  "pruebas/tests/test_gerrychain50_failure_diagnostic_contract.py": {
-   "origen": "tests/test_gerrychain50_failure_diagnostic_contract.py",
-   "sha256": "092ec8ce436e76b67993f911a35caa672e64ff67b326b107feed8f9d3d87aa25"
-  },
-  "pruebas/tests/test_gestor_campana_nacional.py": {
-   "origen": "tests/test_gestor_campana_nacional.py",
-   "sha256": "ad1d6eb8005e4ce55976d4c8e6d7a8e2deb899a0c57f719b87e22470082f5347"
-  },
-  "pruebas/tests/test_gestor_campana_provincias.py": {
-   "origen": "tests/test_gestor_campana_provincias.py",
-   "sha256": "7250578ab9aba6a99184f5455d5977cf65cda423ee6d5677e50b0e6dd7afe857"
-  },
-  "pruebas/tests/test_gestor_campanas_2.py": {
-   "origen": "tests/test_gestor_campanas_2.py",
-   "sha256": "19858dd2e0496f3c01f27aea6bf728954c0e475a2ff26225e53a87e500f14f03"
-  },
-  "pruebas/tests/test_guardia_estado_vivo.py": {
-   "origen": "tests/test_guardia_estado_vivo.py",
-   "sha256": "4db5b33dc1148ef84e90f5d5ac06e1edb3d4b26c27ad9fba891ee639fefd9bf1"
-  },
-  "pruebas/tests/test_hemiciclo_sitio.py": {
-   "origen": "tests/test_hemiciclo_sitio.py",
-   "sha256": "3d9891c2c70139b2a4af89e9f738c05a3f3855c6cb355b8b5b20b76d8fdfe9df"
-  },
-  "pruebas/tests/test_historico_autonomico.py": {
-   "origen": "tests/test_historico_autonomico.py",
-   "sha256": "e5751328e70a8772f4a5f754102edc23b8ed9dd1c324d2c687acaffd17edc65a"
-  },
-  "pruebas/tests/test_homologacion_candidaturas_2026.py": {
-   "origen": "tests/test_homologacion_candidaturas_2026.py",
-   "sha256": "f5eb2c7c5a7165854dd135e2a167bd32e1b009fd0947a7fa32f1616e790e464b"
-  },
-  "pruebas/tests/test_homologacion_siglas.py": {
-   "origen": "tests/test_homologacion_siglas.py",
-   "sha256": "232ef681bbbe581e879f82b0bb0c614826e1d1eb92243e48d49e4d886a897989"
-  },
-  "pruebas/tests/test_homologacion_siglas_autonomicas.py": {
-   "origen": "tests/test_homologacion_siglas_autonomicas.py",
-   "sha256": "f388692f10f5cb79b5678302a2ffcbe5b0566d440a17e5203684363e05cd63dc"
-  },
-  "pruebas/tests/test_hooks_claude.py": {
-   "origen": "tests/test_hooks_claude.py",
-   "sha256": "cbfc09f47cae7206ff2cb8b80a5692d820ece210e5a79037a9238aac7b854fc7"
-  },
-  "pruebas/tests/test_huella_m05_motor_activo.py": {
-   "origen": "tests/test_huella_m05_motor_activo.py",
-   "sha256": "9f499ddc69bd2aa3c08ebf64a4f2bf6d639d66423fd5def92490ed43e73d026f"
-  },
-  "pruebas/tests/test_incorporacion_electoral_gate.py": {
-   "origen": "tests/test_incorporacion_electoral_gate.py",
-   "sha256": "ae0a39dfeb3b010a91d98e733596719338bfb57bb3809cc865cf18635a654291"
-  },
-  "pruebas/tests/test_ine_wfs_aragon_multiyear_diagnostico.py": {
-   "origen": "tests/test_ine_wfs_aragon_multiyear_diagnostico.py",
-   "sha256": "17f4a6a589102903bff44d24e53397987ec8a1f4afe5431b9807c1f8f46752ed"
-  },
-  "pruebas/tests/test_ine_wfs_cyl_multiyear_diagnostico.py": {
-   "origen": "tests/test_ine_wfs_cyl_multiyear_diagnostico.py",
-   "sha256": "774bcc9c73fcca4599faa72018b86293498d31a288b4f41eec3ac6eb2e2f0c72"
-  },
-  "pruebas/tests/test_informe_ejecucion_sintetico.py": {
-   "origen": "tests/test_informe_ejecucion_sintetico.py",
-   "sha256": "a71823fdd90cf63ea1a8b0ee931f3f34c541b5c46c81bc68000f02f45770162c"
-  },
-  "pruebas/tests/test_inspeccionar_variaciones_callejero_f10.py": {
-   "origen": "tests/test_inspeccionar_variaciones_callejero_f10.py",
-   "sha256": "71ae28398b35a95b7bd820622de4f5fccc85f2ae82582cec2b4fbbe424530f96"
-  },
-  "pruebas/tests/test_inventario_cartografico_historico.py": {
-   "origen": "tests/test_inventario_cartografico_historico.py",
-   "sha256": "c456a487b42ab6cb8791c0efdf49d078353d3dd934a10dc4be2f3950319ef3f0"
-  },
-  "pruebas/tests/test_inventario_fuentes_historico.py": {
-   "origen": "tests/test_inventario_fuentes_historico.py",
-   "sha256": "278aa3cfe4fea47197703ec60fbf8740df61e7ed27f2a7e65e28479c3eeca39e"
-  },
-  "pruebas/tests/test_legislatura_vigente.py": {
-   "origen": "tests/test_legislatura_vigente.py",
-   "sha256": "a0383f0f17fb0e61738092801a30b7b2eb23de840f21fc239d4f62a8cec03935"
-  },
-  "pruebas/tests/test_local_launcher.py": {
-   "origen": "tests/test_local_launcher.py",
-   "sha256": "b527e2a29a490e06e0425286a3e75ba26c12356cdd2510d906246e3d58c1a4fb"
-  },
-  "pruebas/tests/test_localizar_artefacto_durable.py": {
-   "origen": "tests/test_localizar_artefacto_durable.py",
-   "sha256": "75cfc60212805ff4f2fcc3a274eda9fa0a0d919327fd4f2af40bb0efcda4e5a7"
-  },
-  "pruebas/tests/test_m02_candidate_completeness.py": {
-   "origen": "tests/test_m02_candidate_completeness.py",
-   "sha256": "fa0891c89eeb7c50b615d6f38080e42a4f203165453067ff7046293ea9dbd1d8"
-  },
-  "pruebas/tests/test_m02_wfs_contact_regression.py": {
-   "origen": "tests/test_m02_wfs_contact_regression.py",
-   "sha256": "1426b356ec00a2938c38861dc1710c19f4ecb65cd1eff7c94eb2e2e49f7c286d"
-  },
-  "pruebas/tests/test_m03_administrative_components.py": {
-   "origen": "tests/test_m03_administrative_components.py",
-   "sha256": "73dbadb46a2c3f1e5410f75a694393a04b00befb0f6656f3519e5ffedecfa780"
-  },
-  "pruebas/tests/test_m03_degenerate_graph.py": {
-   "origen": "tests/test_m03_degenerate_graph.py",
-   "sha256": "fd7398891a61ba3434f863bd8f3913b70ded17b0ab7c9e55e897930f5f49ed08"
-  },
-  "pruebas/tests/test_m03_observability.py": {
-   "origen": "tests/test_m03_observability.py",
-   "sha256": "72c3c1eaabe649196bc847f5dd29fa5c9d0917c68dd9ef477804ee4e2d23e080"
-  },
-  "pruebas/tests/test_m04_administrative_atomic_groups.py": {
-   "origen": "tests/test_m04_administrative_atomic_groups.py",
-   "sha256": "b8874da0e8a7c64f7720d224480a7a22426ff4cb3f8b3e559efbd8a88e3133be"
-  },
-  "pruebas/tests/test_m04_default_certified_regression.py": {
-   "origen": "tests/test_m04_default_certified_regression.py",
-   "sha256": "e925f9b5f88b73ba981fcd4522626ebfa6d6a42b12c6e7a3846052010d86071b"
-  },
-  "pruebas/tests/test_m04_engine_contract.py": {
-   "origen": "tests/test_m04_engine_contract.py",
-   "sha256": "95d9e92ccee0c5dff7124af8615c445c026731ba42c58830496bc81e7d449df5"
-  },
-  "pruebas/tests/test_m04_frontera_flexible_multiseccion.py": {
-   "origen": "tests/test_m04_frontera_flexible_multiseccion.py",
-   "sha256": "e71af41d90674bf0687bc7892398fe3393689e97835b89994dea1c21b00caec0"
-  },
-  "pruebas/tests/test_m04_oversized_municipality_hard_bounds.py": {
-   "origen": "tests/test_m04_oversized_municipality_hard_bounds.py",
-   "sha256": "71b34f32a8949082b7b041933c02d606960d6c4150e631de28524ba1594d7439"
-  },
-  "pruebas/tests/test_m04_structural_formation.py": {
-   "origen": "tests/test_m04_structural_formation.py",
-   "sha256": "b9e1a89eef06b48fba506252ce9f31ac3e06ad69a6d2e7d132d6a38c0fabbefb"
-  },
-  "pruebas/tests/test_m05_atomic_output.py": {
-   "origen": "tests/test_m05_atomic_output.py",
-   "sha256": "77f30519bb4d516bef462310556e652ddf5b994def373a87aa06ac3c104ea3e0"
-  },
-  "pruebas/tests/test_m05_auto_population_repair.py": {
-   "origen": "tests/test_m05_auto_population_repair.py",
-   "sha256": "b2609751982ad6feb6a675b85df3346d65f6d06e235fb33ba4c9bf67041915bc"
-  },
-  "pruebas/tests/test_m05_gerrychain_engine.py": {
-   "origen": "tests/test_m05_gerrychain_engine.py",
-   "sha256": "6abd1d5116de9238143bf30fb00d46e7dfd88b65dc816bb60607dd7a54bc4cdc"
-  },
-  "pruebas/tests/test_m05_gerrychain_strategy.py": {
-   "origen": "tests/test_m05_gerrychain_strategy.py",
-   "sha256": "5f6947599c821a6dfb8817a283db56b9e3deb7a430960b6c6b2e0bf48fe4d0f9"
-  },
-  "pruebas/tests/test_m05_population_status_integrity.py": {
-   "origen": "tests/test_m05_population_status_integrity.py",
-   "sha256": "7317d3efe8112a275c69dbf5f8bbd45f30d4f802e56977b9b73524da76682034"
-  },
-  "pruebas/tests/test_m05_real_repro_evidence.py": {
-   "origen": "tests/test_m05_real_repro_evidence.py",
-   "sha256": "351656be7749a348ffcada83678b6da795ca9b83844b4942dd7cb6cc6008a428"
-  },
-  "pruebas/tests/test_m06_durable_manifest.py": {
-   "origen": "tests/test_m06_durable_manifest.py",
-   "sha256": "63dd6027b16fe9846364b34c345691d6784156b250dcbd0f95b881df65160e94"
-  },
-  "pruebas/tests/test_m06_geojson_precision.py": {
-   "origen": "tests/test_m06_geojson_precision.py",
-   "sha256": "c082c872b6122d4269b2bfc11e4e25f084f6bbf2fee2bf8515777000634f5cbf"
-  },
-  "pruebas/tests/test_m06_population_diagnostic.py": {
-   "origen": "tests/test_m06_population_diagnostic.py",
-   "sha256": "28e61d2b22d76fce13986cfdfc72c22b469b0a7944884fc2582c5e9c821a8f62"
-  },
-  "pruebas/tests/test_m06_schema_contract.py": {
-   "origen": "tests/test_m06_schema_contract.py",
-   "sha256": "2bf473e3c0a84681648a8a899ff7730cf01bd8cb27e1cc7438d7d4261e9f717c"
-  },
-  "pruebas/tests/test_m06_status_certification_integration.py": {
-   "origen": "tests/test_m06_status_certification_integration.py",
-   "sha256": "ce3b82b548a105093086ff573774202e736c9c6539fb8575505e9a1dac73e084"
-  },
-  "pruebas/tests/test_m07_section_reconciliation.py": {
-   "origen": "tests/test_m07_section_reconciliation.py",
-   "sha256": "bb2404eaf55eeab9eaa9f22dcf09b5700e17e0c0a6f12e9f8bbe1b06bdc34ebf"
-  },
-  "pruebas/tests/test_m08_map_only_gate.py": {
-   "origen": "tests/test_m08_map_only_gate.py",
-   "sha256": "09adbb7fdd10a251c370cf95c938a3450392fa08fe790963339d1ff13afaddd7"
-  },
-  "pruebas/tests/test_manifest_m06_reanudacion_m05.py": {
-   "origen": "tests/test_manifest_m06_reanudacion_m05.py",
-   "sha256": "c36ec75fd6515df6b793c78b1cc0e661ae78741d2caf617aaf1e52c4adf484e2"
-  },
-  "pruebas/tests/test_materializacion_contratos_nacionales.py": {
-   "origen": "tests/test_materializacion_contratos_nacionales.py",
-   "sha256": "b2894cbb4dbfcb09696946c5e99f3501e7e889cddb40c4ac926473adc8463806"
-  },
-  "pruebas/tests/test_materializar_fuentes_nacionales_ine.py": {
-   "origen": "tests/test_materializar_fuentes_nacionales_ine.py",
-   "sha256": "f79dea91a2b068b4ce77ed5e2ded010a5bf3b3bc9d6a0412faac5f30030b4975"
-  },
-  "pruebas/tests/test_medir_historico_autonomico.py": {
-   "origen": "tests/test_medir_historico_autonomico.py",
-   "sha256": "2726d152447ad26957a6e6e4a5b5a24d229ad42797346e114689700a0218e844"
-  },
-  "pruebas/tests/test_metricas_proceso.py": {
-   "origen": "tests/test_metricas_proceso.py",
-   "sha256": "285e4bdce689a709d704a31df79063a208c4bba0a4cd6cd6e11bf7b5ce0c46b7"
-  },
-  "pruebas/tests/test_modelo_cuantitativo_nacional.py": {
-   "origen": "tests/test_modelo_cuantitativo_nacional.py",
-   "sha256": "9c13c75c3e68c7bba842e805a47a3b3dfa461b7fb9c0b7075be65774c6a79284"
+   "origen": "pruebas/tests/test_ensemble_toolkit.py",
+   "sha256": "47ed313f87be1bd434ebf59d87bf2c5b0b080fa977732e126a25ba0ba56ae6de"
   },
   "pruebas/tests/test_modular_interface.py": {
-   "origen": "tests/test_modular_interface.py",
-   "sha256": "5a889db002b19e1e79f8f192037b1efc9a6b3481818a678a0490975bbdfd1375"
-  },
-  "pruebas/tests/test_motor2_aceptacion.py": {
-   "origen": "tests/test_motor2_aceptacion.py",
-   "sha256": "597a17b5c76fd6bbe67c322791d3e6ea13e36d705a6741d14b180e9dd24588da"
-  },
-  "pruebas/tests/test_motor2_adaptadores.py": {
-   "origen": "tests/test_motor2_adaptadores.py",
-   "sha256": "4d88c710275a7a6dd650d707acf58a107f011470f15cebd7834697296e663cbe"
-  },
-  "pruebas/tests/test_motor2_cadena_rapida.py": {
-   "origen": "tests/test_motor2_cadena_rapida.py",
-   "sha256": "d31a991356f328f44d137435b730828561bf7544c5965fb25c62e868cbaa4cba"
-  },
-  "pruebas/tests/test_motor2_competicion.py": {
-   "origen": "tests/test_motor2_competicion.py",
-   "sha256": "90943cb5ff5fc66c44c23a4daa40d9c0ac03f22d326aaca77065e954f125a3d2"
-  },
-  "pruebas/tests/test_motor2_competicion_d8.py": {
-   "origen": "tests/test_motor2_competicion_d8.py",
-   "sha256": "dbd0f42318db738ed43c99cf450d2ce6611e227134f6c8e6e878a30b4c16413e"
-  },
-  "pruebas/tests/test_motor2_competidor.py": {
-   "origen": "tests/test_motor2_competidor.py",
-   "sha256": "6bfe86cfe847dd0ea987fb3691beefe26d3f10293dd5b4db5bf5ab8a7065941e"
-  },
-  "pruebas/tests/test_motor2_competir.py": {
-   "origen": "tests/test_motor2_competir.py",
-   "sha256": "d54913f7ec743c8184297e48d16938c0738ea4fc29f473546b901ba29c25bc50"
-  },
-  "pruebas/tests/test_motor2_cota_nodos.py": {
-   "origen": "tests/test_motor2_cota_nodos.py",
-   "sha256": "191f7d084d24cab6b9ab898259a8addd433856f05d7e51b2439276e4b9b2bad5"
-  },
-  "pruebas/tests/test_motor2_exhaustivo.py": {
-   "origen": "tests/test_motor2_exhaustivo.py",
-   "sha256": "f895dac8014525d661284539a48b00e2ec9655b0b6fbccdb94fa7a27b5e6407d"
-  },
-  "pruebas/tests/test_motor2_informe.py": {
-   "origen": "tests/test_motor2_informe.py",
-   "sha256": "f1a82db952b1ecc7a90136ad7e19e669c9a563915b0c76fd83c16c8f677b7c43"
-  },
-  "pruebas/tests/test_motor2_naturalidad.py": {
-   "origen": "tests/test_motor2_naturalidad.py",
-   "sha256": "382237af9ac948ae3582140ae93e4fca7e2e707967c3e586d13d3adb1b14ca03"
-  },
-  "pruebas/tests/test_motor2_poda_constantes.py": {
-   "origen": "tests/test_motor2_poda_constantes.py",
-   "sha256": "9c387875ec5e5a81311914e5bc617fe6f4934f05dec18c6cb4600c574b1c5e1b"
-  },
-  "pruebas/tests/test_motor2_reglas.py": {
-   "origen": "tests/test_motor2_reglas.py",
-   "sha256": "b0b2802bf52771937059a76e1d7418389114462645f1590bae0d033009fb417a"
-  },
-  "pruebas/tests/test_motor2_semilla.py": {
-   "origen": "tests/test_motor2_semilla.py",
-   "sha256": "aaa1ba2263005be438a6eb16063f03f431bba766ec25903565a2d4c1afd2f7aa"
-  },
-  "pruebas/tests/test_movilidad_em_union.py": {
-   "origen": "tests/test_movilidad_em_union.py",
-   "sha256": "c9dbc813e34a6a92143b0494b9905a6044f15fa08bad5b2649332c15a182700e"
-  },
-  "pruebas/tests/test_murcia_m02_native_crs.py": {
-   "origen": "tests/test_murcia_m02_native_crs.py",
-   "sha256": "758bb995561b762bc8c4eb3d0c1c6defe044673d381d627026e5a26038821fa5"
-  },
-  "pruebas/tests/test_n1_integridad.py": {
-   "origen": "tests/test_n1_integridad.py",
-   "sha256": "62f6d32bb936b10ef3e0586b17830f1a6c0ced25a2363d154a2b02299ecfe6d5"
-  },
-  "pruebas/tests/test_national_boundary_acquisition_ledger.py": {
-   "origen": "tests/test_national_boundary_acquisition_ledger.py",
-   "sha256": "83535e042b502db7e91f7fbccc2327cccf7b4c0bffb3b44b5268dc512b024b6c"
-  },
-  "pruebas/tests/test_national_campaign_registry.py": {
-   "origen": "tests/test_national_campaign_registry.py",
-   "sha256": "4595847b41999a086ae776e2924faf2e70e99fc805ff97d3ca1fa6ebc8166d35"
-  },
-  "pruebas/tests/test_national_ine_original_parts.py": {
-   "origen": "tests/test_national_ine_original_parts.py",
-   "sha256": "afed2875c1486142530e7e84498d4485ba133f277035255f2712ec74f3f79889"
-  },
-  "pruebas/tests/test_nombres_comunidades_nacional.py": {
-   "origen": "tests/test_nombres_comunidades_nacional.py",
-   "sha256": "4a5aa0cd0992177c595ddcfe993189708338efff252fa9ed08d634cc016f707f"
-  },
-  "pruebas/tests/test_nombres_distrito.py": {
-   "origen": "tests/test_nombres_distrito.py",
-   "sha256": "0a4e33915f4c2291e09d793a2c67b4fe914000387752b2285c4be305d1c28de8"
-  },
-  "pruebas/tests/test_notacion_territorial.py": {
-   "origen": "tests/test_notacion_territorial.py",
-   "sha256": "75cdde60a39a4ec67debed414aa03f29129de755dd598e02e8d921612ba78623"
+   "origen": "pruebas/tests/test_modular_interface.py",
+   "sha256": "112993f0f2cdbd04726a8b0f2f9f26efe43fa2d4561625c3245aba69f5d9f337"
   },
   "pruebas/tests/test_numeracion_publica.py": {
-   "origen": "tests/test_numeracion_publica.py",
-   "sha256": "08141b1e9b25fa3ce9b927f0ac57fc37c393784d1d3dfb3bf2123c8e63b8028c"
-  },
-  "pruebas/tests/test_numerar_registro.py": {
-   "origen": "tests/test_numerar_registro.py",
-   "sha256": "176361470b744e21e36e4189bcb11f1f8c2dd04614e61ff0e34e76dfdfd771a1"
-  },
-  "pruebas/tests/test_official_geometry_normalization.py": {
-   "origen": "tests/test_official_geometry_normalization.py",
-   "sha256": "2d45d0d7a4342a383891d218be906b4f41549c36b99d75f78c176d1c2e31821a"
-  },
-  "pruebas/tests/test_oleada_c_c1_foundations.py": {
-   "origen": "tests/test_oleada_c_c1_foundations.py",
-   "sha256": "9d6f7915001d669c9adcaf6773366afa1b5cd4afb5e9b22809d0b2a8c4f36a14"
-  },
-  "pruebas/tests/test_operational_concurrency_gerrychain50.py": {
-   "origen": "tests/test_operational_concurrency_gerrychain50.py",
-   "sha256": "dcaf66d49ce86ac055e68af2983729925bbc80df50ff1e4a64425b39fed270d9"
-  },
-  "pruebas/tests/test_p30_motor2_produccion.py": {
-   "origen": "tests/test_p30_motor2_produccion.py",
-   "sha256": "e47067d67c61e028e20f2207026bb58de66f42cc667693a25143a6ca541d5b3d"
-  },
-  "pruebas/tests/test_partidos_judiciales.py": {
-   "origen": "tests/test_partidos_judiciales.py",
-   "sha256": "3a9403ab8d9877e46578199d3c9008c8ee50a1d411fdc18141a13644ff59c40a"
-  },
-  "pruebas/tests/test_physical_components_source_identity.py": {
-   "origen": "tests/test_physical_components_source_identity.py",
-   "sha256": "c352625597754e839156a719c149ff616ca46b7b337830e73d542f093d015ef7"
-  },
-  "pruebas/tests/test_pipeline_adversarial_c07.py": {
-   "origen": "tests/test_pipeline_adversarial_c07.py",
-   "sha256": "e59d8463d9feada931022cdf88b20591bbcb02ccdfa233e3e120c4f02d1783e5"
-  },
-  "pruebas/tests/test_pipeline_sintetico_m01_m06.py": {
-   "origen": "tests/test_pipeline_sintetico_m01_m06.py",
-   "sha256": "ab31835e74a758605c0650edbcc89cd14fd42c6b843409eb47dc56d38f72468b"
-  },
-  "pruebas/tests/test_podar_r2.py": {
-   "origen": "tests/test_podar_r2.py",
-   "sha256": "c2f18cfe69d42c7d79335ae655d1e80330eef3a2d298e0c5b3aa7d51da8776fb"
-  },
-  "pruebas/tests/test_politica_topologica.py": {
-   "origen": "tests/test_politica_topologica.py",
-   "sha256": "d7a57a975324dd6cde7d18282eb484a22fad8505fdef3abe030297f3c6a0c4a3"
-  },
-  "pruebas/tests/test_portabilidad_cartografia_nacional.py": {
-   "origen": "tests/test_portabilidad_cartografia_nacional.py",
-   "sha256": "bc6c33b68b3b6a9294f7f429aed5e01d26fe2d3b5cae81628665b56b2cd71dce"
-  },
-  "pruebas/tests/test_pre_m04_evidence_pipeline.py": {
-   "origen": "tests/test_pre_m04_evidence_pipeline.py",
-   "sha256": "254c6cd43a57e23c066e60219c27f28da0756faf5842475b9f4653775029a9ca"
-  },
-  "pruebas/tests/test_pre_m04_persistencia_concurrente.py": {
-   "origen": "tests/test_pre_m04_persistencia_concurrente.py",
-   "sha256": "6a519178f1c08c6d6645a653c8aff4e06310f8a92b466cbb0867b90a7eaba267"
-  },
-  "pruebas/tests/test_preflight_preparacion_comun.py": {
-   "origen": "tests/test_preflight_preparacion_comun.py",
-   "sha256": "9f71b62f8339f1667ee7ca0ea6b485ffbf4b787fef86d66314568773513e7050"
-  },
-  "pruebas/tests/test_preparacion_andalucia_provisional_2026.py": {
-   "origen": "tests/test_preparacion_andalucia_provisional_2026.py",
-   "sha256": "34d1c4d2023d1e3ad3fa3031d801380ecb3dd7f78eb1fa3e1d201f4c13636e6a"
-  },
-  "pruebas/tests/test_preparacion_electoral_industrial.py": {
-   "origen": "tests/test_preparacion_electoral_industrial.py",
-   "sha256": "d4c835a2822a1d00787c5c75a2b1ca635f0f7bdacbe935e4169db904c30de1d9"
-  },
-  "pruebas/tests/test_preparacion_fuente_caducada.py": {
-   "origen": "tests/test_preparacion_fuente_caducada.py",
-   "sha256": "5efd4fe11c01894bee6001071ab13a70c7c2c236dc4790e313e707cd669bf87e"
-  },
-  "pruebas/tests/test_preparacion_fuentes_reutilizacion.py": {
-   "origen": "tests/test_preparacion_fuentes_reutilizacion.py",
-   "sha256": "6c0d2242076a39e46179a5b1ffbc8537c10c3b4f977db9407cac30afec25ab10"
-  },
-  "pruebas/tests/test_preparacion_legislatura_vigente.py": {
-   "origen": "tests/test_preparacion_legislatura_vigente.py",
-   "sha256": "041d8d947e5d460691ea8dd0f660c22a3c41cd0195fcb97c4b646f4ce2f38450"
-  },
-  "pruebas/tests/test_preparacion_recuperacion_huerfana.py": {
-   "origen": "tests/test_preparacion_recuperacion_huerfana.py",
-   "sha256": "83ad499b64303e8edd23eb4f6db4bc1edcc69ef44c70d220d1c66bbe048cf9e3"
-  },
-  "pruebas/tests/test_preparar_portada_v2.py": {
-   "origen": "tests/test_preparar_portada_v2.py",
-   "sha256": "11beacd5abd79a7cd2b25acf2b3f6018ab8b4fbd5cded2e7d0546b7446e3bfc9"
-  },
-  "pruebas/tests/test_preparar_portada_v3.py": {
-   "origen": "tests/test_preparar_portada_v3.py",
-   "sha256": "ca7d5ff8bb467aefcaef3aae4a2e632c6a980491b75406b92c758aaec68a5a53"
-  },
-  "pruebas/tests/test_prepared_source_pair_execution.py": {
-   "origen": "tests/test_prepared_source_pair_execution.py",
-   "sha256": "5a6105d4d5b84ee01d93eab10559931a10960df9f66eb849dcd9550c13ae310f"
-  },
-  "pruebas/tests/test_procedimiento_encadenado.py": {
-   "origen": "tests/test_procedimiento_encadenado.py",
-   "sha256": "98056f0a780374c4b190b78b8a6fbece697e7201a625f6c85038afaf70d76b33"
-  },
-  "pruebas/tests/test_production_status_durable.py": {
-   "origen": "tests/test_production_status_durable.py",
-   "sha256": "b6c5057c4d0397d04e6c95ad3c4101beca0d001c310e4a81c35e2808124fc646"
-  },
-  "pruebas/tests/test_promocion_automatica_catalogo.py": {
-   "origen": "tests/test_promocion_automatica_catalogo.py",
-   "sha256": "97cd006a53289e66c7e55e586416c8e9623514142c281ad7916021f0128d7ab8"
-  },
-  "pruebas/tests/test_promocion_ejecucion_directa.py": {
-   "origen": "tests/test_promocion_ejecucion_directa.py",
-   "sha256": "349492dd2139e6d676fd0f746f90867d4220018482532e16f8435d314bb49bd6"
-  },
-  "pruebas/tests/test_promocion_no_muta_workflows.py": {
-   "origen": "tests/test_promocion_no_muta_workflows.py",
-   "sha256": "f3f0d72ba4d5e48c5155f838837785881dca3a3fe4df1c669d3b1fb204c70b0a"
-  },
-  "pruebas/tests/test_pruebas_escritores_main.py": {
-   "origen": "tests/test_pruebas_escritores_main.py",
-   "sha256": "e4ab622725a418bd16058e5a033644f39e0a0f177b360b1a0e35f92a6d7024e4"
-  },
-  "pruebas/tests/test_publicabilidad_policy.py": {
-   "origen": "tests/test_publicabilidad_policy.py",
-   "sha256": "30d656218f1bf2c351871a2450cec00740697884ad2a1783956b12efd3c0de36"
-  },
-  "pruebas/tests/test_publicacion_multiterritorio.py": {
-   "origen": "tests/test_publicacion_multiterritorio.py",
-   "sha256": "5849487815fbab61a4d8773e537b973b270de9189aa3959e0d5371934f2253ad"
-  },
-  "pruebas/tests/test_publicacion_visor_identidad.py": {
-   "origen": "tests/test_publicacion_visor_identidad.py",
-   "sha256": "ade6eca35d1ab26bb369ec7d81a1eb6232001a0d0d6d1b81fc6a2428d3173767"
-  },
-  "pruebas/tests/test_publicador_reintentos.py": {
-   "origen": "tests/test_publicador_reintentos.py",
-   "sha256": "ed954027de0985cf75d11ac04ff230851dff868cdc2d7b2ebe0f0dc60bb5a0ea"
-  },
-  "pruebas/tests/test_publicador_release_draft.py": {
-   "origen": "tests/test_publicador_release_draft.py",
-   "sha256": "58c55170a88791cf537e7cf877a4d52e43818e789da6182b57f9e5d15b773bff"
-  },
-  "pruebas/tests/test_publicar_diagnostico_auto.py": {
-   "origen": "tests/test_publicar_diagnostico_auto.py",
-   "sha256": "1e42323a42529a021190fe2c7d58cf5410c08ed1190947c210dd10d7120fcce4"
-  },
-  "pruebas/tests/test_r015_invariantes.py": {
-   "origen": "tests/test_r015_invariantes.py",
-   "sha256": "163329d976ceb3e9c9b36161d428216dad4f78be8eb9c2f8a9ddef5b5ead84ae"
-  },
-  "pruebas/tests/test_r016_evidencia_publicada.py": {
-   "origen": "tests/test_r016_evidencia_publicada.py",
-   "sha256": "3a381c0b74ee29950117bd3c78c0ffe8bcd5183e038e3fce465c131acee90c8b"
-  },
-  "pruebas/tests/test_r038_operacion_limpia.py": {
-   "origen": "tests/test_r038_operacion_limpia.py",
-   "sha256": "fd457c365b37577429d828ad19c6db25602d16ee33eddcd3a4e9cb1ae0a48c06"
-  },
-  "pruebas/tests/test_r039_electoral_contract.py": {
-   "origen": "tests/test_r039_electoral_contract.py",
-   "sha256": "3faf8d6ab9af7fafad5e813d0f78d2f8285086fce5252bc2c5917aa2e7602c9b"
-  },
-  "pruebas/tests/test_reagregacion_autonomicas.py": {
-   "origen": "tests/test_reagregacion_autonomicas.py",
-   "sha256": "e70d933505070e09a5162cab3a6818a9ed4e834a36bc8952ee68efe409fd6014"
-  },
-  "pruebas/tests/test_reagregacion_historico.py": {
-   "origen": "tests/test_reagregacion_historico.py",
-   "sha256": "001bd7033026ba6e800d17ef2533e8ad71a81a80c8c4c6e042f749730ada299a"
-  },
-  "pruebas/tests/test_reanudacion_m08_huerfano.py": {
-   "origen": "tests/test_reanudacion_m08_huerfano.py",
-   "sha256": "e6e2b15864943b48a98e2e87d0089d63eb7ced278b7f4cb5409351689ce08e0f"
-  },
-  "pruebas/tests/test_recuperacion_producto_electoral.py": {
-   "origen": "tests/test_recuperacion_producto_electoral.py",
-   "sha256": "b25ffa566e47bb205142990a4c0d67f2a5b4bd9b7908ab532bff48ee8405c430"
-  },
-  "pruebas/tests/test_recuperar_composicion_ine.py": {
-   "origen": "tests/test_recuperar_composicion_ine.py",
-   "sha256": "f6392c08e099d4042bdb785c35763c24a356cbe6a33dced04af87503ce589171"
-  },
-  "pruebas/tests/test_registrar_anomalias_n08.py": {
-   "origen": "tests/test_registrar_anomalias_n08.py",
-   "sha256": "49edb2eda3156b739f5e8dd0970d4af5a32f473f9c7c9bbdef2956ba9535620c"
-  },
-  "pruebas/tests/test_registro_electoral_comun.py": {
-   "origen": "tests/test_registro_electoral_comun.py",
-   "sha256": "ea87c7b96b3fcc2e7a57f31cb28f1e5f3614fcc572227214a189e123c6a3a3c4"
-  },
-  "pruebas/tests/test_registro_escenarios.py": {
-   "origen": "tests/test_registro_escenarios.py",
-   "sha256": "56c03b484e4c55f8993dbfd41308d0ad8e830a05b367fa8c6639210e6944ade6"
-  },
-  "pruebas/tests/test_registro_producto_electoral_concurrencia.py": {
-   "origen": "tests/test_registro_producto_electoral_concurrencia.py",
-   "sha256": "1c82ce35c1f437691f9428e508f31b8c125127fb14311352f3085b3e06c078c8"
-  },
-  "pruebas/tests/test_relevo_motor2.py": {
-   "origen": "tests/test_relevo_motor2.py",
-   "sha256": "38df54ceecd14d82b3b7016d607a0de16f6c9f21d2eb25288a9c43ada47a75ef"
-  },
-  "pruebas/tests/test_repartir_tests.py": {
-   "origen": "tests/test_repartir_tests.py",
-   "sha256": "dfa5c8c18fdef7c0337aeac9cf4acc1c165fb5d534f414865c46b387d4737f2e"
-  },
-  "pruebas/tests/test_reparto_art162.py": {
-   "origen": "tests/test_reparto_art162.py",
-   "sha256": "6c8208d85de31f009b0a19e39f3215fc4655716493786a4a889263099c7c7159"
-  },
-  "pruebas/tests/test_resolved_source_contract_consumers.py": {
-   "origen": "tests/test_resolved_source_contract_consumers.py",
-   "sha256": "545f21b9b202c4f2098e81f1faa8b77424e70254edf6ec2fac6fb4bc688705fa"
-  },
-  "pruebas/tests/test_resolver_cadena_publicacion.py": {
-   "origen": "tests/test_resolver_cadena_publicacion.py",
-   "sha256": "cdb49b29816a028cf506ae3c4c8967fd788bd730baa7c023c9b129bcfdc9f45e"
-  },
-  "pruebas/tests/test_resolver_territorio.py": {
-   "origen": "tests/test_resolver_territorio.py",
-   "sha256": "1cb3bc3c491a245a834ed0269746ac5604f024085f195e2248812777b22c1bf2"
-  },
-  "pruebas/tests/test_resultados_ligeros.py": {
-   "origen": "tests/test_resultados_ligeros.py",
-   "sha256": "7fc09f0fed15ec14ed2a06239e2012631b2142e60063b90e22d4f01793417776"
-  },
-  "pruebas/tests/test_resultados_partidos.py": {
-   "origen": "tests/test_resultados_partidos.py",
-   "sha256": "a345730415c35bc2d24ac660c1c0e73c90fcc9f4d5a815d4c328811f52335012"
-  },
-  "pruebas/tests/test_source_preparation_generation_decoupling.py": {
-   "origen": "tests/test_source_preparation_generation_decoupling.py",
-   "sha256": "ee30fb226d952cd22222ee6a51ada3f35eab044109181d94985276538cfbfaaf"
-  },
-  "pruebas/tests/test_source_sha_pinning.py": {
-   "origen": "tests/test_source_sha_pinning.py",
-   "sha256": "168bccc4ac3a95b7e19c29a7681a17e8fd63dbef7bee4b1f5750201a9ccabfa5"
-  },
-  "pruebas/tests/test_source_test_package.py": {
-   "origen": "tests/test_source_test_package.py",
-   "sha256": "d707fc98afc2fe1598ea559f6d2c98fc5ee27e3249dcb2707da81c6289f64c04"
-  },
-  "pruebas/tests/test_strict_electoral_vote_boundary.py": {
-   "origen": "tests/test_strict_electoral_vote_boundary.py",
-   "sha256": "d28847804327942c1cf0b8b31925714434e0ec444effb3ecc503f8452cfae1ec"
-  },
-  "pruebas/tests/test_t110_rotacion_espana.py": {
-   "origen": "tests/test_t110_rotacion_espana.py",
-   "sha256": "5666c7095a53a54b32676a740002bb7269dd3cfa92cb62d589005445626b905a"
-  },
-  "pruebas/tests/test_t113_gestor_historico.py": {
-   "origen": "tests/test_t113_gestor_historico.py",
-   "sha256": "d9d785919d394e314ae493663244872ced71d516bf2055a65279542e85ac49f2"
-  },
-  "pruebas/tests/test_t125_mapa_350_no_publica.py": {
-   "origen": "tests/test_t125_mapa_350_no_publica.py",
-   "sha256": "22919ea24509f1bd93f33be15e451d5134c4b00ffe165fe1751e744e50ba4341"
-  },
-  "pruebas/tests/test_t126_registro_sin_mapa_350.py": {
-   "origen": "tests/test_t126_registro_sin_mapa_350.py",
-   "sha256": "42dac9798fd26d81626554cf5b6ea80ff637a497f2c35e5a2be4c496cd8c171d"
-  },
-  "pruebas/tests/test_t127_metadatos_zenodo.py": {
-   "origen": "tests/test_t127_metadatos_zenodo.py",
-   "sha256": "a62aee94b15ecc73f1edf45365a6056336edf09120f4453875dfba4f89be22b6"
-  },
-  "pruebas/tests/test_t166_cadena_m08_linaje.py": {
-   "origen": "tests/test_t166_cadena_m08_linaje.py",
-   "sha256": "3212b780edc2386221152f94fd755ebaf24b92b8ee9afda1a331991a4bc64702"
-  },
-  "pruebas/tests/test_t194b_datos_reales_soria.py": {
-   "origen": "tests/test_t194b_datos_reales_soria.py",
-   "sha256": "6dc68a38944dd93d853ff631022be12bd969c4ed07dcebf76906c2667f9e097a"
-  },
-  "pruebas/tests/test_t199_eleccion_registro_fecha.py": {
-   "origen": "tests/test_t199_eleccion_registro_fecha.py",
-   "sha256": "62d8808e43c2434de6a602e623f2d06c565313451f917dbfac7bd712ae60a972"
-  },
-  "pruebas/tests/test_t201_vigente_por_eleccion.py": {
-   "origen": "tests/test_t201_vigente_por_eleccion.py",
-   "sha256": "a47de0e2ba4e829b27e2c0023ab9006b7eeb3ff01592b33b2302a52b5c8a8a26"
-  },
-  "pruebas/tests/test_t201b_mantenimiento_eleccion.py": {
-   "origen": "tests/test_t201b_mantenimiento_eleccion.py",
-   "sha256": "eafe2e3e25fcb0f737163712ac05bf8e6259f81a2e1d67162e6403eba8dc24f1"
+   "origen": "pruebas/tests/test_numeracion_publica.py",
+   "sha256": "0ecf548e27018e607c88c517a9220c76085c1c095c10c23556c8d4cb760c7432"
   },
   "pruebas/tests/test_t206_texto_padron_2026.py": {
-   "origen": "tests/test_t206_texto_padron_2026.py",
-   "sha256": "bc4cebd27822b45608fd398bc285a6d8477c324d6e9e602cea6e5f84373d60b6"
-  },
-  "pruebas/tests/test_t220_huella_puentes_shell.py": {
-   "origen": "tests/test_t220_huella_puentes_shell.py",
-   "sha256": "0fe7b699948b2dff3893e0fb7c9ed3ebee9b31b76f107f5fbd2f3ec0063f406b"
-  },
-  "pruebas/tests/test_t220_renombrado.py": {
-   "origen": "tests/test_t220_renombrado.py",
-   "sha256": "8d901ffc8759f54c3db2f2e8b1bc2115646d1664159883e75aedf5fd79b9bfed"
-  },
-  "pruebas/tests/test_t225_congreso_2025.py": {
-   "origen": "tests/test_t225_congreso_2025.py",
-   "sha256": "07d5e594ef0e652668e53856b64470cde2b4bf00e268f29c7ed3078924032b28"
-  },
-  "pruebas/tests/test_t230b_par_idempotente.py": {
-   "origen": "tests/test_t230b_par_idempotente.py",
-   "sha256": "076e82793a791693398ca69d3a6c7a16c8072e3a0c4b3e2b9fe29add10b0d5c9"
-  },
-  "pruebas/tests/test_t237_publicacion_lotes.py": {
-   "origen": "tests/test_t237_publicacion_lotes.py",
-   "sha256": "2bb2db7348640ddaa8cd76a541ac1c7bee5fd4605afe57502668392f73e0ad4c"
-  },
-  "pruebas/tests/test_t238_informe_publicacion_lote.py": {
-   "origen": "tests/test_t238_informe_publicacion_lote.py",
-   "sha256": "3dcc35f41060951b8b499e1491ee0b92be16245b1d9059384b5f9678464e9b72"
-  },
-  "pruebas/tests/test_t244_andalucia_receipt_vigente.py": {
-   "origen": "tests/test_t244_andalucia_receipt_vigente.py",
-   "sha256": "f46485d5faf20d38bd09f488e0baf692b43359de7d5ffb69b8e5da1a31eb7f3e"
-  },
-  "pruebas/tests/test_t249_par_linaje.py": {
-   "origen": "tests/test_t249_par_linaje.py",
-   "sha256": "4289c24f0712d6a9185d117e6ca420cd6aab014b82789a1a01b186326bb7f502"
-  },
-  "pruebas/tests/test_t257_paquete_deslinde.py": {
-   "origen": "tests/test_t257_paquete_deslinde.py",
-   "sha256": "ad258cd3978a3c36aa5c0ae58aa1dcd2222e716e22bf29429c024bbb74d1a2aa"
-  },
-  "pruebas/tests/test_t258_vigente_unico.py": {
-   "origen": "tests/test_t258_vigente_unico.py",
-   "sha256": "d23c7bbbe5ec4208145307d696e9afaf2e64d068e6fc4e5a1a592c808bb468f0"
-  },
-  "pruebas/tests/test_t268_guarda_350.py": {
-   "origen": "tests/test_t268_guarda_350.py",
-   "sha256": "0c844f9d2093fc432d466249d02e79c3e057e7f4682f8e1841daf7cd3c1d5ed4"
-  },
-  "pruebas/tests/test_t291_03_equivalencia.py": {
-   "origen": "tests/test_t291_03_equivalencia.py",
-   "sha256": "e91087fd12294f0cfe0e072838d3ddf13268b52ef2ddfba4258a7d7e068a6a10"
-  },
-  "pruebas/tests/test_t291_adaptador_equivalencia.py": {
-   "origen": "tests/test_t291_adaptador_equivalencia.py",
-   "sha256": "95b9ce7848e5e5aed1a93516d00f6d058eaf48ba983bb8db2e8a663b08f600f7"
-  },
-  "pruebas/tests/test_t291_equivalencia_m07.py": {
-   "origen": "tests/test_t291_equivalencia_m07.py",
-   "sha256": "e11bcc2d3d037bb5bf41cf9112b7edefbcf85446576654e2d636f45224e151ef"
-  },
-  "pruebas/tests/test_t291_partidos_2026.py": {
-   "origen": "tests/test_t291_partidos_2026.py",
-   "sha256": "2a94b20fa035dbe46a354ab273525939e40efb8b5573e98b78e5629b402f9335"
-  },
-  "pruebas/tests/test_t297_deslinde_1_1.py": {
-   "origen": "tests/test_t297_deslinde_1_1.py",
-   "sha256": "990fca050a9bb04d61ef1172ae4bd8d41c73744555fd4b430d2b90a9d0984732"
-  },
-  "pruebas/tests/test_t298_espejo_ine.py": {
-   "origen": "tests/test_t298_espejo_ine.py",
-   "sha256": "63284ff5bc7fd35cdd576cdc865c7027dd8c95eca78b8510ca979f2c18884b68"
-  },
-  "pruebas/tests/test_t299_fuente_r2.py": {
-   "origen": "tests/test_t299_fuente_r2.py",
-   "sha256": "86de3150d37803ae549c15667f333bc72f217a8636742be133f48abce304a416"
-  },
-  "pruebas/tests/test_t301_composicion_p50.py": {
-   "origen": "tests/test_t301_composicion_p50.py",
-   "sha256": "d15e5fa55e24960a86cae824b78b11db121823e504303efe86c03cde013ae23d"
-  },
-  "pruebas/tests/test_t302_permisos_almacen.py": {
-   "origen": "tests/test_t302_permisos_almacen.py",
-   "sha256": "9b61a55c6a0ab2bb4c0e46dba0301803505060f29e9f5869520452bf458a2fcf"
-  },
-  "pruebas/tests/test_t305_restaurar_estado_r2.py": {
-   "origen": "tests/test_t305_restaurar_estado_r2.py",
-   "sha256": "27f0ff39b31ea0c5a7ca90aba1957a996518c4dce09ac70d29978c982063d1e0"
-  },
-  "pruebas/tests/test_t323_p10_desde_r2.py": {
-   "origen": "tests/test_t323_p10_desde_r2.py",
-   "sha256": "014fadd52f5fbde2957b6eec89db3d581e880a126b18806484b0e2513cd9885c"
+   "origen": "pruebas/tests/test_t206_texto_padron_2026.py",
+   "sha256": "091b7c6b92515c09bc209569c6e85466810a6aba84a3e1315323a251fe65b9ea"
   },
   "pruebas/tests/test_t325_licencia_terceros.py": {
-   "origen": "tests/test_t325_licencia_terceros.py",
-   "sha256": "924b890bdf5fe8e812130eacc97cb4d67644bea7ab26ecb977543d4c19a3fe92"
-  },
-  "pruebas/tests/test_t328_historico_2023.py": {
-   "origen": "tests/test_t328_historico_2023.py",
-   "sha256": "829099393e5a26c3c605ceb16d067b734014827b01cd5587de44ac25b160011b"
-  },
-  "pruebas/tests/test_t329_paso_a_mapa_2023.py": {
-   "origen": "tests/test_t329_paso_a_mapa_2023.py",
-   "sha256": "c69df2e9cda70c497151e2ca6ac6828ee773294f1647fabd1133103bbcac6217"
-  },
-  "pruebas/tests/test_t330_resultados_boe.py": {
-   "origen": "tests/test_t330_resultados_boe.py",
-   "sha256": "e6d62fec290015d9bcec82b8e8b3677a754053bf90ffc6e454ce33774e79ca1c"
-  },
-  "pruebas/tests/test_t334_seguimiento_paso_a.py": {
-   "origen": "tests/test_t334_seguimiento_paso_a.py",
-   "sha256": "23f27b3200dcc16735ee28a5272ebb348599786ac030c63bc1582e5ffc7169df"
-  },
-  "pruebas/tests/test_t336_evidencia_id_canonico.py": {
-   "origen": "tests/test_t336_evidencia_id_canonico.py",
-   "sha256": "70b2a69a31ebf4bb2f05f033d63709f57b839262b527ff5843bcd8054991c0b2"
-  },
-  "pruebas/tests/test_t338_cargador_territorio_ids.py": {
-   "origen": "tests/test_t338_cargador_territorio_ids.py",
-   "sha256": "8708abeab3f2e34f5381179c754cadc3b759836688c05d04eb0211c32b5efe22"
-  },
-  "pruebas/tests/test_t339_smoke_entrypoints.py": {
-   "origen": "tests/test_t339_smoke_entrypoints.py",
-   "sha256": "e8210a4929aa08395368b885043d7d4f99eb0e0843d69718391bb11beb8f4bbb"
-  },
-  "pruebas/tests/test_t342_puerta_historico.py": {
-   "origen": "tests/test_t342_puerta_historico.py",
-   "sha256": "1b46c47d5ee80a6935a4a600e60b9a1899ca12bc5ee736aef5b820ffd31c6353"
-  },
-  "pruebas/tests/test_t343_alias_boe_espejo.py": {
-   "origen": "tests/test_t343_alias_boe_espejo.py",
-   "sha256": "43eefa16f5ee06ca06602ca83fcb03aaeaa035b588edb6246a36688db22d5d21"
-  },
-  "pruebas/tests/test_t345_composicion_boe.py": {
-   "origen": "tests/test_t345_composicion_boe.py",
-   "sha256": "52dd6a80441ab913ced036b23effff20eb19f799bbca21eb62b182d8c597fcdc"
-  },
-  "pruebas/tests/test_t349_electoral_id_canonico.py": {
-   "origen": "tests/test_t349_electoral_id_canonico.py",
-   "sha256": "8b467371488202a61cb318944e5a85444e5d9434ea6f02949d53b64df5537da1"
-  },
-  "pruebas/tests/test_t349_flujo_id_canonico.py": {
-   "origen": "tests/test_t349_flujo_id_canonico.py",
-   "sha256": "b71c47c15971343a02837cd50850c5c21305a4551ffd3d62f82113f0d61d06c6"
-  },
-  "pruebas/tests/test_t353_config_id_canonico.py": {
-   "origen": "tests/test_t353_config_id_canonico.py",
-   "sha256": "2b3119a405a9452f1d0bbfe660e316b067d6cc9960e6b934fa212244448de9ac"
-  },
-  "pruebas/tests/test_t354_espejo_galicia.py": {
-   "origen": "tests/test_t354_espejo_galicia.py",
-   "sha256": "ba6be818c30bcfec0032228b86859c4269a143259163170580324908d84b4cf4"
-  },
-  "pruebas/tests/test_t356_espejo_ine_observatorio.py": {
-   "origen": "tests/test_t356_espejo_ine_observatorio.py",
-   "sha256": "d32225a014e883101a48649eb453aaa9eab35170fea60ebd07de0cda0b91a871"
-  },
-  "pruebas/tests/test_t360_registro_concurrente.py": {
-   "origen": "tests/test_t360_registro_concurrente.py",
-   "sha256": "b08f8760daf385f27f0e85aca494cafb8fe2ba10501178736a16ddf0920072c2"
-  },
-  "pruebas/tests/test_t361_catalogo_procedencia_publico.py": {
-   "origen": "tests/test_t361_catalogo_procedencia_publico.py",
-   "sha256": "fa6e862084b09974272d0d3e81db8f75a9122027975112de0f67dc94e318563c"
-  },
-  "pruebas/tests/test_t364_poblacion_seccion_historica.py": {
-   "origen": "tests/test_t364_poblacion_seccion_historica.py",
-   "sha256": "5536a565f5ceee0a88c1d5f0caa1f7f0de4fa89554908e2be41b4ce7540c70be"
-  },
-  "pruebas/tests/test_t365_historico_epoca.py": {
-   "origen": "tests/test_t365_historico_epoca.py",
-   "sha256": "7d3dfe3f386a0cf3c7c2b6204fc02264232fc7b29cf4ec2cbe5c4331bf100037"
+   "origen": "pruebas/tests/test_t325_licencia_terceros.py",
+   "sha256": "658e4fc99c7ab6633a0abe5a680d28d9d7fcc8c8e8380913bcdec42e952274c7"
   },
   "pruebas/tests/test_t366_p90_equivalencia.py": {
-   "origen": "tests/test_t366_p90_equivalencia.py",
-   "sha256": "46e568006e650d76b06a45c4c41fe24318c3e77628348596fd4ada49be5d1e5b"
-  },
-  "pruebas/tests/test_t368_p70_equivalencia.py": {
-   "origen": "tests/test_t368_p70_equivalencia.py",
-   "sha256": "e24d14ebd9960e529bec9fca9c5734176a9f631fd1ff34bf29372816257a19b6"
-  },
-  "pruebas/tests/test_t368_p70_resolver.py": {
-   "origen": "tests/test_t368_p70_resolver.py",
-   "sha256": "cbbfe01ab1f66e95d4de0d80e645fe317986ca82e279cf854552c07053d245fe"
-  },
-  "pruebas/tests/test_t369_p80_equivalencia.py": {
-   "origen": "tests/test_t369_p80_equivalencia.py",
-   "sha256": "1c34c82d30c827e6e8bc4ad5c0cf8e5d29cc7c00a8cfce520caf8b2a14457d12"
-  },
-  "pruebas/tests/test_t370_p50_equivalencia.py": {
-   "origen": "tests/test_t370_p50_equivalencia.py",
-   "sha256": "b915179bc79f8f19ac5d8b2dd480797ae76eb2999266c518351ff4fd8f047723"
+   "origen": "pruebas/tests/test_t366_p90_equivalencia.py",
+   "sha256": "a68424d576461876d8df8aa2a4ad6307da1978dc4549a762b0503e91e5d55ecd"
   },
   "pruebas/tests/test_t372_p40_equivalencia.py": {
-   "origen": "tests/test_t372_p40_equivalencia.py",
-   "sha256": "c71fce6948b666de3ad6f2c93b3954c85166aec64ecd60c351c8c2682898d7e6"
-  },
-  "pruebas/tests/test_t375_p10_equivalencia.py": {
-   "origen": "tests/test_t375_p10_equivalencia.py",
-   "sha256": "1d1b2dc7e282ec0e186046869dbef0068afc5dd08ff6393853e4403cf1d15493"
-  },
-  "pruebas/tests/test_t376_p30_equivalencia.py": {
-   "origen": "tests/test_t376_p30_equivalencia.py",
-   "sha256": "eb678615a3ffce03db1c7b04fd61c0a9e45bc0ee556b29bab8d19b2391073b9c"
+   "origen": "pruebas/tests/test_t372_p40_equivalencia.py",
+   "sha256": "6798fe1a0f955ef2d8f2136b4fdc4df64085e8bf78ee8dd5342221e4f56103b1"
   },
   "pruebas/tests/test_t377_p20_equivalencia.py": {
-   "origen": "tests/test_t377_p20_equivalencia.py",
-   "sha256": "19208a1327ef6f4aeffe6019fcf287dd4979119482c674002e6fcd4f01eff3ca"
+   "origen": "pruebas/tests/test_t377_p20_equivalencia.py",
+   "sha256": "67d32ba4c170815b5ef435cf1182c9756a35c8e4c024b51450454141b51a6b5d"
   },
   "pruebas/tests/test_t379_2a_entorno_registro.py": {
-   "origen": "tests/test_t379_2a_entorno_registro.py",
-   "sha256": "b799253e3e4a6ee87e14dfcc9c9398d20a8aded1391d3050b18279716962ad28"
-  },
-  "pruebas/tests/test_t379_2b_campana.py": {
-   "origen": "tests/test_t379_2b_campana.py",
-   "sha256": "7e1c56401755b347b90f5e683a7609a14196c582067b1d31f3dbb2595fe350dd"
-  },
-  "pruebas/tests/test_t379_3_campana_concurrencia.py": {
-   "origen": "tests/test_t379_3_campana_concurrencia.py",
-   "sha256": "22408bb1d5379227e227e205af43d7e6bfb3caa552de92c93882a5b8ec4e86c0"
-  },
-  "pruebas/tests/test_t379_3_p00_yaml.py": {
-   "origen": "tests/test_t379_3_p00_yaml.py",
-   "sha256": "d5d8cb21509e18dce5cc87d9efc7539437f4d3de56608036a32a75dfe19c92ea"
-  },
-  "pruebas/tests/test_t379_3b_campana_registro.py": {
-   "origen": "tests/test_t379_3b_campana_registro.py",
-   "sha256": "2a1e5a2e5f7011da9b77847e70f3d109c61488888bbe0e7a074477b3f66b2f70"
-  },
-  "pruebas/tests/test_t379_3b_workflows.py": {
-   "origen": "tests/test_t379_3b_workflows.py",
-   "sha256": "181e4c3e86bdd74ceaf421bd9bdb8b8ada01e69ca6f78e7d729855ce8904b308"
-  },
-  "pruebas/tests/test_t379_3c_manifiesto.py": {
-   "origen": "tests/test_t379_3c_manifiesto.py",
-   "sha256": "617ff39e5937f8d0212f60af8b6f1720b7ba6d37d48c9de307c0e87d95fbbd96"
-  },
-  "pruebas/tests/test_t379_3c_publicar.py": {
-   "origen": "tests/test_t379_3c_publicar.py",
-   "sha256": "bc53483ba745c8de57fb11ed51b4bc6dae03076989454740bdb5ccc0ce3580a7"
-  },
-  "pruebas/tests/test_t379_campana_estado.py": {
-   "origen": "tests/test_t379_campana_estado.py",
-   "sha256": "42873d8ecc176389f35acd7d919d5bcbf8ad043e79693e43bfd82ecca4d26055"
-  },
-  "pruebas/tests/test_t379_p90_ia_cierre.py": {
-   "origen": "tests/test_t379_p90_ia_cierre.py",
-   "sha256": "f83b7e61c499d974ae14135bdb8a142b50de0d28926be67e87ee5ddd727c5de9"
-  },
-  "pruebas/tests/test_t388_zenodo_deposito.py": {
-   "origen": "tests/test_t388_zenodo_deposito.py",
-   "sha256": "5171bb0defa7338f524c68bf8b822644af5a4a2b1485f1370775585664af225e"
-  },
-  "pruebas/tests/test_t396_sin_seccionado.py": {
-   "origen": "tests/test_t396_sin_seccionado.py",
-   "sha256": "621b3998a88e9184e51b97d55923efec25cf33d4868f877a298af8f6e997633c"
-  },
-  "pruebas/tests/test_t397_nombres_workflows.py": {
-   "origen": "tests/test_t397_nombres_workflows.py",
-   "sha256": "9db57dcabe015f1f792952304935346f8b041fdbb8e430427a42465e12b88c2d"
-  },
-  "pruebas/tests/test_t399_sin_poblacion.py": {
-   "origen": "tests/test_t399_sin_poblacion.py",
-   "sha256": "12cd2589eef75b4a1ae11d8f22ed235483b390be37df1525b802c15cc54ea1f4"
-  },
-  "pruebas/tests/test_t403_relevo_skills.py": {
-   "origen": "tests/test_t403_relevo_skills.py",
-   "sha256": "296304f43489368cf1fac5f5476adc61cea21bd82bd43c0b4c5bf66440eb8b9d"
-  },
-  "pruebas/tests/test_t409_alias_partidos.py": {
-   "origen": "tests/test_t409_alias_partidos.py",
-   "sha256": "9e792095e7f15ea607be1777e0ce0eea1c295271ada4e295cbd5a30411097993"
-  },
-  "pruebas/tests/test_t409_doble_vuelta.py": {
-   "origen": "tests/test_t409_doble_vuelta.py",
-   "sha256": "5a8d387bc3fba8b11d6304007ed54a99a7f9f635fb175706814f4610c5bf34f6"
-  },
-  "pruebas/tests/test_t409_enganche_p30.py": {
-   "origen": "tests/test_t409_enganche_p30.py",
-   "sha256": "718c67ea09297e36e5428885aff698d2269530b9d62d087436c9ff62e5c9e257"
-  },
-  "pruebas/tests/test_t418_p75.py": {
-   "origen": "tests/test_t418_p75.py",
-   "sha256": "76531561349af01b2a9b6c538651518d61dc52bf772ca137956eb872c66e13c7"
+   "origen": "pruebas/tests/test_t379_2a_entorno_registro.py",
+   "sha256": "bb1dee441fcc1bfaa1133c513b019d72c2fce754d3e048044e8c15f2119e5b07"
   },
   "pruebas/tests/test_t419_publicar_doble_vuelta.py": {
-   "origen": "tests/test_t419_publicar_doble_vuelta.py",
-   "sha256": "ffd8584e35b8f86215e8dc323e1ebb0f88e609b6cb8019ad5954528d35856f24"
-  },
-  "pruebas/tests/test_t420_duplicidades_r2.py": {
-   "origen": "tests/test_t420_duplicidades_r2.py",
-   "sha256": "acc659b0ffacf2884da7fc1d5a3fe6b0511a7c1d441e899dc72e5b4629774814"
-  },
-  "pruebas/tests/test_t420b_p74_duplicados.py": {
-   "origen": "tests/test_t420b_p74_duplicados.py",
-   "sha256": "b1d31ae6fd451fe659ee7d4ae573b4c98c2f668e44ca25b7707df2f6b8ce435d"
-  },
-  "pruebas/tests/test_t421_bloques_autonomicas.py": {
-   "origen": "tests/test_t421_bloques_autonomicas.py",
-   "sha256": "b5e1058a733c7695258b81579c2a24af3ed6d8595112c935800d5119cf3af005"
-  },
-  "pruebas/tests/test_t427_p75_aut.py": {
-   "origen": "tests/test_t427_p75_aut.py",
-   "sha256": "fac3c7a3a11d22b870c0b74a1728a0fbf891e71e0a84095031af61d6c4f374e5"
-  },
-  "pruebas/tests/test_t427_publicar_aut.py": {
-   "origen": "tests/test_t427_publicar_aut.py",
-   "sha256": "d2b03df9892a77205c9b29ce75321efbeb5ecd273b20dd0d0c93a032dd70bf15"
+   "origen": "pruebas/tests/test_t419_publicar_doble_vuelta.py",
+   "sha256": "8f7d52c1ac0a5147f61542ddcba53976d236df419e21e7e84d681b456f959072"
   },
   "pruebas/tests/test_t428_v4_raiz.py": {
-   "origen": "tests/test_t428_v4_raiz.py",
-   "sha256": "9e38dd416084add80955766174690d84514159740512553a20819227a88f1691"
-  },
-  "pruebas/tests/test_t429_textos_v4.py": {
-   "origen": "tests/test_t429_textos_v4.py",
-   "sha256": "0b70e38f80b74d3ebff11a315c34ff640c5bd2fd662477c4395ac773d175d96e"
-  },
-  "pruebas/tests/test_t430_datos_web.py": {
-   "origen": "tests/test_t430_datos_web.py",
-   "sha256": "d6e1975b77e96046970049c2b21d30cec955f33002fde4c153af05005d1528d5"
-  },
-  "pruebas/tests/test_t430_pruebas_web.py": {
-   "origen": "tests/test_t430_pruebas_web.py",
-   "sha256": "0df3f9bffc1dad6e7957e80b9f44ffdc26afe1cf7a90bc95b5e0d0caf812073f"
-  },
-  "pruebas/tests/test_t430_sitio_r2.py": {
-   "origen": "tests/test_t430_sitio_r2.py",
-   "sha256": "c21ab0a8f17a8a69d5e78f3d2eebd4662e537ae0b6652ec19c982e3a760a89ca"
-  },
-  "pruebas/tests/test_t430_web_fusion.py": {
-   "origen": "tests/test_t430_web_fusion.py",
-   "sha256": "f7a8be48531e079308362fce34b6fa1929fe7d477df7f725fd54e56a19c05525"
-  },
-  "pruebas/tests/test_t432_inventario_r2.py": {
-   "origen": "tests/test_t432_inventario_r2.py",
-   "sha256": "c3e3ef895e17defeed56ddb542d142ef5b901598d6145cf846e726edf386e444"
-  },
-  "pruebas/tests/test_t434_p50_retomar.py": {
-   "origen": "tests/test_t434_p50_retomar.py",
-   "sha256": "ff174af13df61afd53f804989b06707896e79239362df4ca4507aee7b23d7074"
-  },
-  "pruebas/tests/test_t437_p74_log.py": {
-   "origen": "tests/test_t437_p74_log.py",
-   "sha256": "714cdac731215be1c01833c798aff602d2a85bb079d9a3eede0b4235a9c3987e"
-  },
-  "pruebas/tests/test_t438_p50_informe_log.py": {
-   "origen": "tests/test_t438_p50_informe_log.py",
-   "sha256": "c4f7e6e0ed513c85d41d2da116cc81eca44645fdc2355cff5667f57826f71898"
-  },
-  "pruebas/tests/test_t440_medir_web.py": {
-   "origen": "tests/test_t440_medir_web.py",
-   "sha256": "0013eddcb1c01c5f7157f6bbffb09fb10b7e58159fa26876a884841ce604e6ac"
-  },
-  "pruebas/tests/test_t443_escritores_r2.py": {
-   "origen": "tests/test_t443_escritores_r2.py",
-   "sha256": "c0d2842ffd1667c92a723628f742a36643f820f2b750c1fff929644b9203a262"
-  },
-  "pruebas/tests/test_t443_indices_r2.py": {
-   "origen": "tests/test_t443_indices_r2.py",
-   "sha256": "5bc07dccf09463f4cb07b477fc871a4e222e726b729afd36697350dc496bdf94"
-  },
-  "pruebas/tests/test_t443_promover_mapas.py": {
-   "origen": "tests/test_t443_promover_mapas.py",
-   "sha256": "de675e58d8a5f9326035af8f01ded1e8e093ebb20ffabd0e4807a36f0883c877"
-  },
-  "pruebas/tests/test_t443_rutas_r2.py": {
-   "origen": "tests/test_t443_rutas_r2.py",
-   "sha256": "a5617a8ec7af01cc479b520c1ef6233d55c624aed6f4ab6fa24d841a231dfa20"
-  },
-  "pruebas/tests/test_t448_espejo_1mun00.py": {
-   "origen": "tests/test_t448_espejo_1mun00.py",
-   "sha256": "587bb9dca2bfb7b1e77fb2aa4c8b0c2ecc77b6557c7cf6857a724db57ed922d9"
-  },
-  "pruebas/tests/test_t449_espejo_fuente_oficial.py": {
-   "origen": "tests/test_t449_espejo_fuente_oficial.py",
-   "sha256": "da5774a2927b61b6e9703d1ec36a1b5964fd814cb70290c2a514734bf199dd97"
-  },
-  "pruebas/tests/test_t454_esperar_artefacto_pages.py": {
-   "origen": "tests/test_t454_esperar_artefacto_pages.py",
-   "sha256": "65ee3f7667367edf586d454325a5a196334e4c08c85ddc6eb16d9b996b04edbd"
-  },
-  "pruebas/tests/test_t460_derecha_nacional.py": {
-   "origen": "tests/test_t460_derecha_nacional.py",
-   "sha256": "7a9953f2c88a8622c6458aa6f55b70a50452beecd69d24da9e2cab960d3ac0fa"
-  },
-  "pruebas/tests/test_t461b_espejo_capitalidad.py": {
-   "origen": "tests/test_t461b_espejo_capitalidad.py",
-   "sha256": "a2aa349131e265b829b9f349f0e3cc02c6d5218ad36cfeb3f8ea8a9a33980863"
-  },
-  "pruebas/tests/test_t462_imagenes_distritos.py": {
-   "origen": "tests/test_t462_imagenes_distritos.py",
-   "sha256": "a530e01cde0453554e74812fbc98d3152ef2ad8108b12ae3c4c99f87a6734a99"
-  },
-  "pruebas/tests/test_t476_datos_abiertos_votos.py": {
-   "origen": "tests/test_t476_datos_abiertos_votos.py",
-   "sha256": "02c296c4a84050335555635b1ba3a374c1d4416b5ec1fe7e9b9892b354712d64"
-  },
-  "pruebas/tests/test_t478_indicadores.py": {
-   "origen": "tests/test_t478_indicadores.py",
-   "sha256": "f67224fbf54741fb15b456555d05b691a4281c8ef6422e9ced02a3a72f7529b8"
-  },
-  "pruebas/tests/test_t502_sevilla_exacto.py": {
-   "origen": "tests/test_t502_sevilla_exacto.py",
-   "sha256": "ca4aea7859d194c10186f0a6b3c5c6dc202ac4d941e017dd552e785b9b123ce2"
-  },
-  "pruebas/tests/test_t503_exacto_tamano.py": {
-   "origen": "tests/test_t503_exacto_tamano.py",
-   "sha256": "0f38dd58d36ab326ebd10e74e2a75d6fe986d404c177f21f42247716dd4498ab"
+   "origen": "pruebas/tests/test_t428_v4_raiz.py",
+   "sha256": "5784af6b61fd9511dca03a5a6d4cee332d2819fa0ddfac1b0c9b5c4d5096bb24"
   },
   "pruebas/tests/test_t510_p40_r2_publicacion.py": {
-   "origen": "tests/test_t510_p40_r2_publicacion.py",
-   "sha256": "280394d5c517b928e3efde7a56cd875e4f617593319308c36751771422ed3d5e"
-  },
-  "pruebas/tests/test_t511_presupuesto_ventana.py": {
-   "origen": "tests/test_t511_presupuesto_ventana.py",
-   "sha256": "0ba086e22aaa1436d9945445a4056bb7e949e9fbd6f3afbcc253d22d5788549d"
-  },
-  "pruebas/tests/test_t514_fichas.py": {
-   "origen": "tests/test_t514_fichas.py",
-   "sha256": "bdf66e30b92057343a193606f6276a9c7e2c17c5790ac02dab27e2668fb776ec"
-  },
-  "pruebas/tests/test_t516_guion_lanzar.py": {
-   "origen": "tests/test_t516_guion_lanzar.py",
-   "sha256": "be5e1870f2cee4c30a0efa6e207ccce46f63f2817f5779120a541efbf9beea81"
-  },
-  "pruebas/tests/test_t527_espejo_registro.py": {
-   "origen": "tests/test_t527_espejo_registro.py",
-   "sha256": "4e530f073ad7cd1e591fdd4c172f06cd6c9894e3a4dff517e345ce7ecbb3b43b"
-  },
-  "pruebas/tests/test_t529_mapa_almacenamiento.py": {
-   "origen": "tests/test_t529_mapa_almacenamiento.py",
-   "sha256": "a452dc2b1ecbe09e15d19d81ecf5a1e07badde4132cd388e78b9a80bb711c557"
-  },
-  "pruebas/tests/test_t530_catalogo_licencias.py": {
-   "origen": "tests/test_t530_catalogo_licencias.py",
-   "sha256": "ff42d34407d5662a93989ec28d7487a3fbe50a2fbd74addb65132de39216c0d9"
-  },
-  "pruebas/tests/test_t531_paquete_datos_abiertos.py": {
-   "origen": "tests/test_t531_paquete_datos_abiertos.py",
-   "sha256": "02fbd2f2331885cbfca22f7e74ce428e8f631b35479dbb66fa4a5cd2706aa0af"
-  },
-  "pruebas/tests/test_t541a_reanudacion.py": {
-   "origen": "tests/test_t541a_reanudacion.py",
-   "sha256": "fc3b0ccb28990d4144fb73cd7309e27a9182cfaf80bb2159920d2c774010f022"
-  },
-  "pruebas/tests/test_t544_tamano_ficheros.py": {
-   "origen": "tests/test_t544_tamano_ficheros.py",
-   "sha256": "62d1086db02693a495f60c3a393491a1fddad05f9fa19a11677e1ac6dfcfdf66"
-  },
-  "pruebas/tests/test_t545_legacy.py": {
-   "origen": "tests/test_t545_legacy.py",
-   "sha256": "f4d84029c6cd7dbd9d82831b0ca0025504e3e9c57c262f23c5bd01c679002055"
-  },
-  "pruebas/tests/test_t546_retirados_arbol.py": {
-   "origen": "tests/test_t546_retirados_arbol.py",
-   "sha256": "c5ec212a685a9ed2390df7cd66a001299bc0884176ecfb02c4eb0e11ea4b5eeb"
-  },
-  "pruebas/tests/test_t548_aserciones_texto.py": {
-   "origen": "tests/test_t548_aserciones_texto.py",
-   "sha256": "8a4c2d01b6c1df774f089a40d5c19eb17ded12ee6a26525d42121958b0469e38"
-  },
-  "pruebas/tests/test_t548_codigo_sin_cita.py": {
-   "origen": "tests/test_t548_codigo_sin_cita.py",
-   "sha256": "92dac0af5195e87e2259a8bd6c544d26f55f6a77b9f3d63c15f337166cf597c0"
-  },
-  "pruebas/tests/test_t550_enganche_revisor.py": {
-   "origen": "tests/test_t550_enganche_revisor.py",
-   "sha256": "2cac1a4831ab7b3c897e5935675525d0617a0ba0dfb8c0984afcc4f97c78574b"
-  },
-  "pruebas/tests/test_t550_exigir_revision.py": {
-   "origen": "tests/test_t550_exigir_revision.py",
-   "sha256": "00944b2851740116b7da41c7978979ce4b2b755edad82354fbfec80b86c5b526"
-  },
-  "pruebas/tests/test_t552_llaves_r2.py": {
-   "origen": "tests/test_t552_llaves_r2.py",
-   "sha256": "6f7b6c2b041667b93e3e1f0c079dc0cc3bea11305094b8acdf7e4ff52d24d8ac"
-  },
-  "pruebas/tests/test_t553_permisos_workflows.py": {
-   "origen": "tests/test_t553_permisos_workflows.py",
-   "sha256": "5fa240c3b03c70b6e0c50fa38de20f8a59fae4e6e605f2221e647f97438c90a9"
-  },
-  "pruebas/tests/test_t554_irreversibles.py": {
-   "origen": "tests/test_t554_irreversibles.py",
-   "sha256": "f2ec14d811ff95b2cecf4e06e91d7ff3724c121891ed0b72fdeefe730b08cf89"
+   "origen": "pruebas/tests/test_t510_p40_r2_publicacion.py",
+   "sha256": "2eed0d63d4785eaf921ba3f1f46ffb604595636afd3c97d4176002d67739b968"
   },
   "pruebas/tests/test_t556_p90_entorno_publicacion.py": {
-   "origen": "tests/test_t556_p90_entorno_publicacion.py",
-   "sha256": "e4c877f3e44a01ce825e914b228b2f8c204428321619aa511ad3122773325628"
-  },
-  "pruebas/tests/test_t557_licencia_polyform.py": {
-   "origen": "tests/test_t557_licencia_polyform.py",
-   "sha256": "b88d023f2071f216c0fd03f15e65854f8065f772703029501b1a9fac937cc728"
-  },
-  "pruebas/tests/test_t561_exacto_modelo.py": {
-   "origen": "tests/test_t561_exacto_modelo.py",
-   "sha256": "5ba648e5b40632423a2feb13e2e4ce417dccb6c3fa3b6418e6bfaad27053e716"
-  },
-  "pruebas/tests/test_t562_pulido.py": {
-   "origen": "tests/test_t562_pulido.py",
-   "sha256": "b1564032337a84c62f0f50846eaeb6b302100c6b20a6e116cc004decb4629b74"
-  },
-  "pruebas/tests/test_t564_contratos_2026.py": {
-   "origen": "tests/test_t564_contratos_2026.py",
-   "sha256": "2ded90e673f465d5aad01e9d86aa2499f7f3015b5d563958def7a85a43a4f696"
-  },
-  "pruebas/tests/test_t568_vigente_2026.py": {
-   "origen": "tests/test_t568_vigente_2026.py",
-   "sha256": "78414341215114de067fad7178f6b647e1223fd2177ed83da26e58f3ee415964"
-  },
-  "pruebas/tests/test_t570_linaje_nac_catalogo.py": {
-   "origen": "tests/test_t570_linaje_nac_catalogo.py",
-   "sha256": "4dfa58379b69a50fa09db7309c130481e25118a06905512a20d6dbc96229475f"
-  },
-  "pruebas/tests/test_t572_plan_vigente.py": {
-   "origen": "tests/test_t572_plan_vigente.py",
-   "sha256": "e920b1814f5d2259c708c54d0ce12b1edfd2a6b0272380dad0b03b00a01042e8"
-  },
-  "pruebas/tests/test_t573_cierre_conserva.py": {
-   "origen": "tests/test_t573_cierre_conserva.py",
-   "sha256": "f31e937a49d6552a942869f3558cf5292b66f39800e86a232ae1e2134605441d"
-  },
-  "pruebas/tests/test_t573_lectura_r2.py": {
-   "origen": "tests/test_t573_lectura_r2.py",
-   "sha256": "9661ea53837079013429f98e81ed41af910f6b267b0c1d691f41bada17c82948"
-  },
-  "pruebas/tests/test_t576_manifiesto_eleccion.py": {
-   "origen": "tests/test_t576_manifiesto_eleccion.py",
-   "sha256": "918780d9af6d06098a8838f207c4ec285611107f634a548edd76a95b94664ec1"
-  },
-  "pruebas/tests/test_t582_publicar_vuelta_atras.py": {
-   "origen": "tests/test_t582_publicar_vuelta_atras.py",
-   "sha256": "0d5f8be0245fcb99186de743c43d94c5b4624de2db49ecbb5f63763069dfdbed"
-  },
-  "pruebas/tests/test_t583_ci_niveles.py": {
-   "origen": "tests/test_t583_ci_niveles.py",
-   "sha256": "b42b61a1a9f3df2e4858a2954f0dd096a95e2c9399be0b1d421df3ee1e476380"
-  },
-  "pruebas/tests/test_t583_tiempos_ci.py": {
-   "origen": "tests/test_t583_tiempos_ci.py",
-   "sha256": "b32148b5b28e26c0b279d2bd4ed3e15d7d03a9a8368caddb7c1ea77288b75f0c"
-  },
-  "pruebas/tests/test_t585_lista_workflows.py": {
-   "origen": "tests/test_t585_lista_workflows.py",
-   "sha256": "706fa9d25721439ebcef07ad726d0051180ad560ac7a13a7004a193a3ef0331a"
-  },
-  "pruebas/tests/test_t585_poda_legacy_workflows.py": {
-   "origen": "tests/test_t585_poda_legacy_workflows.py",
-   "sha256": "a0e10322a35e09efac9f1f76227933fa0c0fa3bf12acd4a57cf638a0b1febd75"
-  },
-  "pruebas/tests/test_t586_decisiones_territoriales.py": {
-   "origen": "tests/test_t586_decisiones_territoriales.py",
-   "sha256": "a97be2a7e41e4dbebea538cece1bc4e706d41d8c44261691c7972d0078671594"
-  },
-  "pruebas/tests/test_t586_manifiesto_sin_fecha.py": {
-   "origen": "tests/test_t586_manifiesto_sin_fecha.py",
-   "sha256": "f5fcfd69ce7fb8bb9481ae5e20d302a88a78a27d0fa1b14e62f3ea51a077a441"
-  },
-  "pruebas/tests/test_t591a_paridad_historica.py": {
-   "origen": "tests/test_t591a_paridad_historica.py",
-   "sha256": "23fa0be3170d34903d1f406415e2431c51d6fe078d2efa30ae1fa45c042697ab"
-  },
-  "pruebas/tests/test_t591b_cadena_huecos.py": {
-   "origen": "tests/test_t591b_cadena_huecos.py",
-   "sha256": "369130b81dbf47f18ffc046b08a975b2fa87f91422e42606d805bd691bffcf92"
-  },
-  "pruebas/tests/test_t594_datos_oficiales_pendientes.py": {
-   "origen": "tests/test_t594_datos_oficiales_pendientes.py",
-   "sha256": "b5c52761d8c33551fc363950adda822160d2f58690c2f3728da4b8513d3e60ef"
-  },
-  "pruebas/tests/test_t596_paut.py": {
-   "origen": "tests/test_t596_paut.py",
-   "sha256": "0fb98e4b4accb84905fcfbeb328a51da585f2562d0f49af7eda25ea8e410589c"
-  },
-  "pruebas/tests/test_t598a_sin_artefactos_r2.py": {
-   "origen": "tests/test_t598a_sin_artefactos_r2.py",
-   "sha256": "2a061d7105eda50fe45b7615694830a19d9a66e1639a3e57f60474c1dab6feab"
-  },
-  "pruebas/tests/test_t598b_ensayo_campana.py": {
-   "origen": "tests/test_t598b_ensayo_campana.py",
-   "sha256": "3bc7604e5199c7d2c337274705a40381afe26f54243fb6923305491c9467e22a"
-  },
-  "pruebas/tests/test_t598b_producto_r2.py": {
-   "origen": "tests/test_t598b_producto_r2.py",
-   "sha256": "1acf61ad64d68144b677382b8496870bf998927f2f1bf3175abec53c3eecd57f"
-  },
-  "pruebas/tests/test_t599_bajar_fuentes_r2.py": {
-   "origen": "tests/test_t599_bajar_fuentes_r2.py",
-   "sha256": "6aae5c444c04d451c95c82adb0ccbaa3c79e23441687decaddc2ad97bbb2dea5"
-  },
-  "pruebas/tests/test_t599_catalogo_antes_que_historico.py": {
-   "origen": "tests/test_t599_catalogo_antes_que_historico.py",
-   "sha256": "697274ba454d1c6fb3cd4a42fdc3c4ff7cdc298587c5eed0bc514a7d1ca5e301"
-  },
-  "pruebas/tests/test_t599_catalogo_historico.py": {
-   "origen": "tests/test_t599_catalogo_historico.py",
-   "sha256": "e32d599970865a18b79766c73c12cc356df8486efd2c29e7bc6af9446071c4ad"
-  },
-  "pruebas/tests/test_t599_control_t364.py": {
-   "origen": "tests/test_t599_control_t364.py",
-   "sha256": "4249468f2b85e596b503bc6a4c9176209320ace557912e59c46acaff09996655"
-  },
-  "pruebas/tests/test_t599_ensayo_en_seco.py": {
-   "origen": "tests/test_t599_ensayo_en_seco.py",
-   "sha256": "4036ab35d036c9102372814fd106720c91050b634bb6b440d86aa4f30fc049f2"
-  },
-  "pruebas/tests/test_t599_ids_historico.py": {
-   "origen": "tests/test_t599_ids_historico.py",
-   "sha256": "344eda687fb200c893ad617dd839a69d28c84aa2762b811fd7e52dca7111fd2a"
-  },
-  "pruebas/tests/test_t599_p00_epoca.py": {
-   "origen": "tests/test_t599_p00_epoca.py",
-   "sha256": "c2cd7a8210750641fe9d122a86b1331d0bf12e2d9343a0f9b1c4988f93be6199"
-  },
-  "pruebas/tests/test_t599_padron_29005.py": {
-   "origen": "tests/test_t599_padron_29005.py",
-   "sha256": "f03fb70795755ece857492c3c06eda1d98ac911db11c64b68c960aaf8d83491a"
-  },
-  "pruebas/tests/test_t599_procedencia_historico.py": {
-   "origen": "tests/test_t599_procedencia_historico.py",
-   "sha256": "9d0bb86b165d7237a0d9eb471fccf2ae72c99c3fe616f16688372b51b0ee3cce"
-  },
-  "pruebas/tests/test_t599_registro_historico.py": {
-   "origen": "tests/test_t599_registro_historico.py",
-   "sha256": "1bf2eddcbf729bd893c85c45768af73c0cf7a9bfe1a24400afe914cecdc334be"
-  },
-  "pruebas/tests/test_t599_visor_datos_historico.py": {
-   "origen": "tests/test_t599_visor_datos_historico.py",
-   "sha256": "e4405d0cf74dacbe173c622b9983c5672d404ceb43bc330ce3288c922eea8fc1"
-  },
-  "pruebas/tests/test_t600_paquete_fuentes_otra_referencia.py": {
-   "origen": "tests/test_t600_paquete_fuentes_otra_referencia.py",
-   "sha256": "2b4e1acb92bde30fa8663d0b937e24596349cdb5289b103c62793fe522b8c60a"
-  },
-  "pruebas/tests/test_t608_scripts_por_ruta_sin_pythonpath.py": {
-   "origen": "tests/test_t608_scripts_por_ruta_sin_pythonpath.py",
-   "sha256": "f8ecf092a556686126fdcc4e44381955134eb4e4a3d50411306cdc7dc1721bac"
-  },
-  "pruebas/tests/test_t609_p80_referencia.py": {
-   "origen": "tests/test_t609_p80_referencia.py",
-   "sha256": "601d2fb516a186dd599f0e8b4f204acfffb47ccfdc96a7f6be1ee1b1e41aa81d"
-  },
-  "pruebas/tests/test_t610_p10_r2_referencia.py": {
-   "origen": "tests/test_t610_p10_r2_referencia.py",
-   "sha256": "66fe4cab639edf4abd7c3f7d9a1b3e4a4e8c71c7e6f06e80681d841eadae96f6"
-  },
-  "pruebas/tests/test_t612_catalogo_maestro.py": {
-   "origen": "tests/test_t612_catalogo_maestro.py",
-   "sha256": "5db11cf30153dd68a44c2c3d551f44a9c5b8a6ffe339b86e0c19e1992ad57a85"
-  },
-  "pruebas/tests/test_t612b_rutas_robot.py": {
-   "origen": "tests/test_t612b_rutas_robot.py",
-   "sha256": "d6ba213f50f73c63dad3b896a7243937aa71a13c8c57420386c6faaccbd8b8d3"
-  },
-  "pruebas/tests/test_t613_funciones_p00.py": {
-   "origen": "tests/test_t613_funciones_p00.py",
-   "sha256": "310a2eb4ea25c2660dc18cbcf7a151febd4291ce83077fadc6be70caa451526b"
-  },
-  "pruebas/tests/test_t613b_cobertura_p00.py": {
-   "origen": "tests/test_t613b_cobertura_p00.py",
-   "sha256": "4fd12f9d4e82c406d721e9a7db35d3d6e851aba4821be4831be7615fcdfc4619"
-  },
-  "pruebas/tests/test_t614_escuchas_workflow_run.py": {
-   "origen": "tests/test_t614_escuchas_workflow_run.py",
-   "sha256": "c9f9f176cb4deb4b843783fc50b902b66c3a2de3bddc4f29226a1efc4c82202c"
-  },
-  "pruebas/tests/test_t621_portada_solape.js": {
-   "origen": "tests/test_t621_portada_solape.js",
-   "sha256": "1a451d12c538890c891bccef7ca98a4d8f93384dfbca854c0ab441c188b81bbb"
-  },
-  "pruebas/tests/test_t621_portada_solape.py": {
-   "origen": "tests/test_t621_portada_solape.py",
-   "sha256": "abce0f69b50c905119acda8df478a8fb0a202e8b112f4d9e5ed671cb0b6dcc95"
-  },
-  "pruebas/tests/test_t623_playwright_ci.py": {
-   "origen": "tests/test_t623_playwright_ci.py",
-   "sha256": "51b873e900e57739894359e4039c8459e226078623f0b7b9ff4df7b37cf350cb"
-  },
-  "pruebas/tests/test_t625_p20_bytes_paquete.py": {
-   "origen": "tests/test_t625_p20_bytes_paquete.py",
-   "sha256": "c97ee5e14c99ecd2974592aa164603c34dd43795bcce2dad953148d69240bad4"
-  },
-  "pruebas/tests/test_t626_par_falla.py": {
-   "origen": "tests/test_t626_par_falla.py",
-   "sha256": "60ddab78a4b2a51ba8a1e8d4662d7a74a604210c17cb881b36548b42a7c387a8"
-  },
-  "pruebas/tests/test_t629_contrato_m01_paquete.py": {
-   "origen": "tests/test_t629_contrato_m01_paquete.py",
-   "sha256": "b12fbb5bdb6568f4c1ab1cfff5929b1875395f79ba6408c509eaf690e0709206"
-  },
-  "pruebas/tests/test_t630_paut_sin_artefactos.py": {
-   "origen": "tests/test_t630_paut_sin_artefactos.py",
-   "sha256": "b2024abc2d94d84ac43dca20799a769209db6694d6559ae3b9fbe7589d9c1c22"
-  },
-  "pruebas/tests/test_t632_p27_puerta_2025.py": {
-   "origen": "tests/test_t632_p27_puerta_2025.py",
-   "sha256": "4192af6206c9797a33b0d1d1d22764fcd9cf90c34e07a17f1bc212cea67160d1"
-  },
-  "pruebas/tests/test_t634_checkout_tras_ensayo.py": {
-   "origen": "tests/test_t634_checkout_tras_ensayo.py",
-   "sha256": "a9926e226667e36fc23b5db33fdad5aeac6fe968687b9080877616d413a672be"
-  },
-  "pruebas/tests/test_t637_robot_contrato_con_pruebas.py": {
-   "origen": "tests/test_t637_robot_contrato_con_pruebas.py",
-   "sha256": "131c43c0286245d9139326961bca062eee2117ca84a0673559cc42d0fe573685"
-  },
-  "pruebas/tests/test_t638_ci_main_preflight.py": {
-   "origen": "tests/test_t638_ci_main_preflight.py",
-   "sha256": "890f4f93d518fc84287f691df6ffd1ac5c557f378e2f0921e81e662a0b047158"
-  },
-  "pruebas/tests/test_t646_oficial_aut.py": {
-   "origen": "tests/test_t646_oficial_aut.py",
-   "sha256": "524801940a3cb42679d30a4e11c3721e5982a470a3cc9da4d286b3b7a6d6254e"
-  },
-  "pruebas/tests/test_t651_cataluna_oficial.py": {
-   "origen": "tests/test_t651_cataluna_oficial.py",
-   "sha256": "3c4f5879911c01f8bafe78b00efd0f1b5c3c0f5ee82056bfbc1ba84fa02f02fa"
-  },
-  "pruebas/tests/test_t651_galicia_oficial.py": {
-   "origen": "tests/test_t651_galicia_oficial.py",
-   "sha256": "9f408ae0b39e3514286e9f13e83a6399ac708d895bdc0ef84fa4fc524ade9904"
-  },
-  "pruebas/tests/test_t651_guarda_oficial.py": {
-   "origen": "tests/test_t651_guarda_oficial.py",
-   "sha256": "a4a3776841a6eb300a37aaf01079345ad8cc11536618b2ef4809c3f8a79eda2f"
-  },
-  "pruebas/tests/test_t664_contratos_en_indice.py": {
-   "origen": "tests/test_t664_contratos_en_indice.py",
-   "sha256": "ebb7ff466a44768717edb06a60ba4672aa17d92505db08bd884b96a3cc1ebf30"
-  },
-  "pruebas/tests/test_t666_formacion_global.py": {
-   "origen": "tests/test_t666_formacion_global.py",
-   "sha256": "5ffb0863bdf582756b8591c1db48d2a84e918fb39305612826da471a5e712e78"
-  },
-  "pruebas/tests/test_t666b_componentes.py": {
-   "origen": "tests/test_t666b_componentes.py",
-   "sha256": "5e8db65663e90ad76b184356d64ac3d6ef8d8c49082fa3465af8ef0b5a59bede"
-  },
-  "pruebas/tests/test_t666b_entradas.py": {
-   "origen": "tests/test_t666b_entradas.py",
-   "sha256": "fa0ab6352fcc73f3ab9a0628ebe2e9e60e83b255f44921236ad9ee5de33ca9f6"
-  },
-  "pruebas/tests/test_t666b_escalera.py": {
-   "origen": "tests/test_t666b_escalera.py",
-   "sha256": "7e39c37bdb1659804fd592b3a476a4d2429cc989238fe64781df70e32fd57875"
-  },
-  "pruebas/tests/test_t666c_entradas_m01_m02.py": {
-   "origen": "tests/test_t666c_entradas_m01_m02.py",
-   "sha256": "eeb1c107e78fadc6de713e2c9725127647bbfd004e850ec77d265ee806e3f20e"
-  },
-  "pruebas/tests/test_t670_subir_fuentes_r2.py": {
-   "origen": "tests/test_t670_subir_fuentes_r2.py",
-   "sha256": "6b662d55064980452341f3e3fa650b0809824a5d47a68384df0060da9baeecbc"
-  },
-  "pruebas/tests/test_t676_asambleas_ceuta_melilla.py": {
-   "origen": "tests/test_t676_asambleas_ceuta_melilla.py",
-   "sha256": "52f3a05537be76cb734a7e2284cd90d684fd86c452edd7be763288d5e7b4307e"
-  },
-  "pruebas/tests/test_t678_doi_versiones.py": {
-   "origen": "tests/test_t678_doi_versiones.py",
-   "sha256": "61c810266b8360906cdb8bdef14fe1bf968270c4249ff1272ac5925a4d71c902"
-  },
-  "pruebas/tests/test_t682_p75_apartadas.py": {
-   "origen": "tests/test_t682_p75_apartadas.py",
-   "sha256": "9018f0766841621c8d304a1c032bdb6c9e698ebb6d3be4440c66667a83838a7f"
-  },
-  "pruebas/tests/test_t683_espejo_windows.py": {
-   "origen": "tests/test_t683_espejo_windows.py",
-   "sha256": "4396c978907090ccaf360d864ca6589782ac1071696e51463829992d9718e355"
-  },
-  "pruebas/tests/test_t683e_guiones_so.py": {
-   "origen": "tests/test_t683e_guiones_so.py",
-   "sha256": "bbd2e1826a2064ac5daad41b7fb62ea95582df13a935738ef9a0a0746cf67fe6"
-  },
-  "pruebas/tests/test_t684_ruta_acreditar.py": {
-   "origen": "tests/test_t684_ruta_acreditar.py",
-   "sha256": "46483fe6f9bd6c6f9763d1c85624d6e2db2b0482668f62c9affb888f638c368f"
-  },
-  "pruebas/tests/test_t685_entorno_fijo.py": {
-   "origen": "tests/test_t685_entorno_fijo.py",
-   "sha256": "848c4bd9e579527e1bd3a7d7381b735ef2fb024e14dbbd1e0e7d03462e041d5d"
-  },
-  "pruebas/tests/test_t686_puerta_paquete.py": {
-   "origen": "tests/test_t686_puerta_paquete.py",
-   "sha256": "ec77a6465e874812d70f4c3ac064e6d21ef6e1162ba0e7f82b618d459aa9df47"
-  },
-  "pruebas/tests/test_t687_escalera_certificado.py": {
-   "origen": "tests/test_t687_escalera_certificado.py",
-   "sha256": "541e6fbafca51f6e4be413f105d54813dfeaa0d870e9bcb99999834096030c33"
-  },
-  "pruebas/tests/test_t689_ogc_paginacion.py": {
-   "origen": "tests/test_t689_ogc_paginacion.py",
-   "sha256": "be733ad85c74a94b8ad00b5f28b5a90bb362e6e5d7e6919db11bd6cabe5c08dd"
-  },
-  "pruebas/tests/test_t690_acreditar_campana.py": {
-   "origen": "tests/test_t690_acreditar_campana.py",
-   "sha256": "3e6db784096043fbb4a5e66e4cf35832bb666e7abb3dce7c061e0b49e8348b21"
-  },
-  "pruebas/tests/test_t690_ensayo_campana.py": {
-   "origen": "tests/test_t690_ensayo_campana.py",
-   "sha256": "bef30d7244041d3d7a41a3875cfe2473e5c2b684f61c3f5df8345c4f516feda4"
-  },
-  "pruebas/tests/test_t691_espejo_censo2011.py": {
-   "origen": "tests/test_t691_espejo_censo2011.py",
-   "sha256": "83da8f259a908f30bf8662563734c48fe8ed6e10531732192ad297c43ee6f43d"
-  },
-  "pruebas/tests/test_t692_sin_bloques.py": {
-   "origen": "tests/test_t692_sin_bloques.py",
-   "sha256": "e850b819e96492ccfe464d5d022cdc0b9aa97374a749b1d9a399e7a6a410257a"
-  },
-  "pruebas/tests/test_t695_workflows_artefactos.py": {
-   "origen": "tests/test_t695_workflows_artefactos.py",
-   "sha256": "8bde91632338e32174b77fb0001cceabfdcd68a079f00ed641f8972685fafcc7"
-  },
-  "pruebas/tests/test_t696_estado_final_catalogo.py": {
-   "origen": "tests/test_t696_estado_final_catalogo.py",
-   "sha256": "80f99794ab8463cc37b9988b70bd3fd471d62f25ca37c6db66bfea1cc1e8d83b"
-  },
-  "pruebas/tests/test_t697_p80_imagen.py": {
-   "origen": "tests/test_t697_p80_imagen.py",
-   "sha256": "7954bd79beec7a55e56049239d97731644bbc8b86aa52365f14efdc9a426292a"
-  },
-  "pruebas/tests/test_t698_habilitacion_campana.py": {
-   "origen": "tests/test_t698_habilitacion_campana.py",
-   "sha256": "cb436d66067344e975a673406aead8dd7fc530fae0ae617c12731eef0eb05ebe"
-  },
-  "pruebas/tests/test_t702_lecturas_r2_campana.py": {
-   "origen": "tests/test_t702_lecturas_r2_campana.py",
-   "sha256": "3c9bdf7ef6f0fe24358e4cc4db9443d2e1ae17a138c55c9420e33f611ce3c289"
-  },
-  "pruebas/tests/test_t703_puentes_2025.py": {
-   "origen": "tests/test_t703_puentes_2025.py",
-   "sha256": "7b22434987ca6c4976b8dd826dc8fc7ff28239b3610c1d26e33cee6e6a1480c3"
-  },
-  "pruebas/tests/test_t704_p26_python_fijo.py": {
-   "origen": "tests/test_t704_p26_python_fijo.py",
-   "sha256": "f8489278b7d762fc9c0cd0f445d338f938b08f1330017544056d5161db490c71"
-  },
-  "pruebas/tests/test_t706_estado_final_1.py": {
-   "origen": "tests/test_t706_estado_final_1.py",
-   "sha256": "fd7faa9bd1503e21bd173333a53fc7ab44ce61a4c1ca3b17b03a28e3994f4179"
-  },
-  "pruebas/tests/test_t706_estado_final_2.py": {
-   "origen": "tests/test_t706_estado_final_2.py",
-   "sha256": "5a35f4a8071e02c08e7be2deee78e0b78411acbb4c6931564559d7f2d4ab054d"
-  },
-  "pruebas/tests/test_t706_estado_final_3.py": {
-   "origen": "tests/test_t706_estado_final_3.py",
-   "sha256": "8dcceb0e31e5de07e284b7993b67254620fae5173fd9a291ffe97a5ea70e9988"
-  },
-  "pruebas/tests/test_t706_estado_final_4.py": {
-   "origen": "tests/test_t706_estado_final_4.py",
-   "sha256": "b0e535ac31636c580e538c17de5a797f38619cd53651fc3e9c7e03709795bbda"
-  },
-  "pruebas/tests/test_t706_estado_final_5.py": {
-   "origen": "tests/test_t706_estado_final_5.py",
-   "sha256": "af1cebf8cbe34a2c4fa1ddb256144532925f5711eeaae0ade3d130d987a7c750"
-  },
-  "pruebas/tests/test_t706_pesos_ci.py": {
-   "origen": "tests/test_t706_pesos_ci.py",
-   "sha256": "b0fa293c778cf8b12ff161314e1b6e4fc769cbf3607a444f1d26fc47c602babf"
-  },
-  "pruebas/tests/test_t707_skips_declarados.py": {
-   "origen": "tests/test_t707_skips_declarados.py",
-   "sha256": "968889e6a335136d292f9c6dc53c95c33dc0cb7dfb9d459e2f5fedc2a63afbc5"
-  },
-  "pruebas/tests/test_t709_p40_respaldo_r2.py": {
-   "origen": "tests/test_t709_p40_respaldo_r2.py",
-   "sha256": "d88ea405d6209b021e408c47dc5a7535ae80e559cb7ae8ca0c977e622819de3f"
-  },
-  "pruebas/tests/test_t710_m05_exentos.py": {
-   "origen": "tests/test_t710_m05_exentos.py",
-   "sha256": "2fb24d29eec29298a1f713c7514ddffc54f60531d4a9f3fe80a7bcb8a3348c1d"
-  },
-  "pruebas/tests/test_t711_espejo_unico.py": {
-   "origen": "tests/test_t711_espejo_unico.py",
-   "sha256": "d57b7fb41e0a84bc17966cceca180a6775fcf3e6c496f6de68339ccd1032867c"
-  },
-  "pruebas/tests/test_t712_p12_sin_datos_oficiales.py": {
-   "origen": "tests/test_t712_p12_sin_datos_oficiales.py",
-   "sha256": "cb22d744143a04b978199e58be37fde765f718ed7ddc0fa23d71c3d60160e55d"
-  },
-  "pruebas/tests/test_t713_concurrencia_pr.py": {
-   "origen": "tests/test_t713_concurrencia_pr.py",
-   "sha256": "0945155ba59f083e2b18189e4a6bd43c62ce04480bcd857e7d628b6ec4de6eea"
-  },
-  "pruebas/tests/test_t714_muestra_poblacion.py": {
-   "origen": "tests/test_t714_muestra_poblacion.py",
-   "sha256": "4c855acac3c107f06f79a8e29b663cb14ab0de527abd754409cddb0305122370"
-  },
-  "pruebas/tests/test_t717_aws_con_tope.py": {
-   "origen": "tests/test_t717_aws_con_tope.py",
-   "sha256": "6f15f337c86f602e74b385d82f3a6c1be48ba16912350a1242635c370ffe7ca3"
-  },
-  "pruebas/tests/test_t718b_nac47_puente_tudela.py": {
-   "origen": "tests/test_t718b_nac47_puente_tudela.py",
-   "sha256": "ea9275617b1fed13da492c645fabfdba89e84f615ac7c786d9c4bb27ca999133"
-  },
-  "pruebas/tests/test_t721_descarga_cuota.py": {
-   "origen": "tests/test_t721_descarga_cuota.py",
-   "sha256": "cb6871222e70c995dba0e9e9927f30162fe7c703f483c6332b8bd78ebfa7b580"
-  },
-  "pruebas/tests/test_t724c_espejo_en_p90.py": {
-   "origen": "tests/test_t724c_espejo_en_p90.py",
-   "sha256": "9632824fe4f88aa94a2f053228cd3b1f52e2c9fcb0e05346e67c6244c442fc54"
-  },
-  "pruebas/tests/test_t726_identidad_particion_campana.py": {
-   "origen": "tests/test_t726_identidad_particion_campana.py",
-   "sha256": "7a5230cbbe0260b2b47e124c04b6f33dd533153de00286a307f9a7b577157c2d"
-  },
-  "pruebas/tests/test_t728_guardian_tests_vivos.py": {
-   "origen": "tests/test_t728_guardian_tests_vivos.py",
-   "sha256": "b4666e91dcdf6c184cc1cad15d14b77d459f25d338c83eea320b422b9a0e8652"
-  },
-  "pruebas/tests/test_t733_p40_minimo_m06_r2.py": {
-   "origen": "tests/test_t733_p40_minimo_m06_r2.py",
-   "sha256": "8f82c1abd4b5adbbfbc4b8a61709c3d9cc37c37c569c8614397ffafdbebcf33b"
-  },
-  "pruebas/tests/test_t735_rutas_robot_aut.py": {
-   "origen": "tests/test_t735_rutas_robot_aut.py",
-   "sha256": "45a43a2f3b3982b78f6afab539b900177f65181f2a98eb9beb29dafc552a3edf"
-  },
-  "pruebas/tests/test_t737_snapshot_eleccionesdb.py": {
-   "origen": "tests/test_t737_snapshot_eleccionesdb.py",
-   "sha256": "b73bb1b4ff53afc067070e7ab6404bd51476eee301ce72adb3508c3b0f5b83c9"
-  },
-  "pruebas/tests/test_t741_asambleas_p12.py": {
-   "origen": "tests/test_t741_asambleas_p12.py",
-   "sha256": "5f046555d0fd1bf5c60f164468fccc99ed4fb13580ea5aab1b6e321c388bd916"
-  },
-  "pruebas/tests/test_t742c_pin_intermedio.py": {
-   "origen": "tests/test_t742c_pin_intermedio.py",
-   "sha256": "9c38890e1641b9b81c0c6075245eaacba60b2eb151d7c847939636bc999589c8"
-  },
-  "pruebas/tests/test_t745_larioja_p12.py": {
-   "origen": "tests/test_t745_larioja_p12.py",
-   "sha256": "7f384183edd4d69ce7853155a2ce0f2d503a233a9cdda1cd6fa1d3e7ca36cc95"
-  },
-  "pruebas/tests/test_t746b_p00_resultado.py": {
-   "origen": "tests/test_t746b_p00_resultado.py",
-   "sha256": "f01d142c2f5617e7e17e5468efdbf5e3acf314ac2cb8397c13148a967299ad39"
-  },
-  "pruebas/tests/test_t746c_indice_r2_campana.py": {
-   "origen": "tests/test_t746c_indice_r2_campana.py",
-   "sha256": "0e8c1982d8c3b393be87d24669b9247c3a495e907fb7a41a49a98f372ab0dd01"
-  },
-  "pruebas/tests/test_t747a_job_p77.py": {
-   "origen": "tests/test_t747a_job_p77.py",
-   "sha256": "d0beb1513f2f5f02cb767c5d6f311d4711fc4186cc12279e43d7ac2c089f301b"
-  },
-  "pruebas/tests/test_t747a_reagregar_votos_aut.py": {
-   "origen": "tests/test_t747a_reagregar_votos_aut.py",
-   "sha256": "c4cc349741c217d1b72ae64af87692b0d504be933b8e2e950d5a73fec5d2d81f"
-  },
-  "pruebas/tests/test_t747c_fuentes_del_repo.py": {
-   "origen": "tests/test_t747c_fuentes_del_repo.py",
-   "sha256": "dde2379e282eac8b71c929a6d83a6c70b4e40d38a672efa241f6e1012648c643"
-  },
-  "pruebas/tests/test_t747d_homologacion_ids.py": {
-   "origen": "tests/test_t747d_homologacion_ids.py",
-   "sha256": "3f6d2886493df36f488e31de578c6e7ac325ac95eb95aab3e59cd93c939d0d17"
-  },
-  "pruebas/tests/test_t747f_homologacion_aut17.py": {
-   "origen": "tests/test_t747f_homologacion_aut17.py",
-   "sha256": "0cf23968fcdd9ab76442dacac1cb10b2ae3142218abd958e89136055504be464"
-  },
-  "pruebas/tests/test_t747g_homologacion_autonomicas.py": {
-   "origen": "tests/test_t747g_homologacion_autonomicas.py",
-   "sha256": "556c49f9ca05f1bbcbf288702e09f782fafa3ccfcf059785fa0ec46ed1f1852e"
-  },
-  "pruebas/tests/test_t747h_fuentes_oficiales_autonomicas.py": {
-   "origen": "tests/test_t747h_fuentes_oficiales_autonomicas.py",
-   "sha256": "6f48f2d209ba0c99fa9d9dee80eef6ecea398df7369105f2b0a74de1acbf4846"
-  },
-  "pruebas/tests/test_t748_comparar_particion_p30.py": {
-   "origen": "tests/test_t748_comparar_particion_p30.py",
-   "sha256": "f69f4fdc52d1c35a0a63d3cb50082351fd3631ae8f5cb54715429e94b0c5f3aa"
-  },
-  "pruebas/tests/test_t749_buscar_campana.py": {
-   "origen": "tests/test_t749_buscar_campana.py",
-   "sha256": "42dc8f63cc1e7b9f18b1a63091341a9d336ab78ae20480f23a3dc8eee578625c"
-  },
-  "pruebas/tests/test_t750b_claves_r2.py": {
-   "origen": "tests/test_t750b_claves_r2.py",
-   "sha256": "14cdc66e653e82bcaddedb1c9a163d85516d5cabfc6966f615f5639de290e27b"
-  },
-  "pruebas/tests/test_t751_readme_sin_estado.py": {
-   "origen": "tests/test_t751_readme_sin_estado.py",
-   "sha256": "5f4caa398387e2c07683e1155c52a0a68bdcadbe93166ae5e5d45edda6c3e23a"
-  },
-  "pruebas/tests/test_t754_guardian_mudanza.py": {
-   "origen": "tests/test_t754_guardian_mudanza.py",
-   "sha256": "809a96df315c348714c7f17a5c4cf840d03b9f775ed4fafbb5dc3826506b1779"
-  },
-  "pruebas/tests/test_t757_bases_congeladas.py": {
-   "origen": "tests/test_t757_bases_congeladas.py",
-   "sha256": "aa2040779cc0a6b633d4a45f8036e3c98eafa6d19d092a12e99be468b868f523"
-  },
-  "pruebas/tests/test_t758_p40_votos_aut.py": {
-   "origen": "tests/test_t758_p40_votos_aut.py",
-   "sha256": "f5ab987457edd2966e69c4da07e11fcb3e1c3a14b09ddc54f25be5a5cbd2b863"
-  },
-  "pruebas/tests/test_t78_rol_herramientas.py": {
-   "origen": "tests/test_t78_rol_herramientas.py",
-   "sha256": "c2344204d114308eef2f10cf59788318ad25a314ede85fd2e3137d6b80ba0aee"
-  },
-  "pruebas/tests/test_t83a_historico_m07.py": {
-   "origen": "tests/test_t83a_historico_m07.py",
-   "sha256": "8a0375e514965d7962f0f8cb6ba00089b8e274d378d3dfcb4fda7236d254a9d4"
-  },
-  "pruebas/tests/test_tb_ensayo_historico_r2.py": {
-   "origen": "tests/test_tb_ensayo_historico_r2.py",
-   "sha256": "9d284c0a9407b07dae01838e9169b711675c05f5a26ceb00af4cc80e22bd0a5b"
-  },
-  "pruebas/tests/test_temporal_source_preflight_contract.py": {
-   "origen": "tests/test_temporal_source_preflight_contract.py",
-   "sha256": "4e7fa80bbe8e8732730e60a8248844ac7d2425565633d9b0aaf86caf9bfd4012"
-  },
-  "pruebas/tests/test_territorial_data_boundaries.py": {
-   "origen": "tests/test_territorial_data_boundaries.py",
-   "sha256": "1919a76f339196688f7e6aa27d7b07cdcb46c824d06860788f0ade8519165489"
-  },
-  "pruebas/tests/test_territorial_electoral_independence.py": {
-   "origen": "tests/test_territorial_electoral_independence.py",
-   "sha256": "3cf558d43fca696a2f5c5cb1cc984ecdac7ac6d0318d94c65f3a549f302f017a"
-  },
-  "pruebas/tests/test_territorial_only_selector.py": {
-   "origen": "tests/test_territorial_only_selector.py",
-   "sha256": "db2fb8b715113629a7379814dc758663bf881092dda6e0f2fb85f55fb1853cfb"
-  },
-  "pruebas/tests/test_territory_contract_admission.py": {
-   "origen": "tests/test_territory_contract_admission.py",
-   "sha256": "df34cd21b82935223f608ac49ec332e82bfd69f9afe477a3b72f48d6c239691a"
-  },
-  "pruebas/tests/test_topology_bridge_contracts.py": {
-   "origen": "tests/test_topology_bridge_contracts.py",
-   "sha256": "3f33b06009c4ef02a6c5559d0881a612be3d52395deafee3820adddfded31da0"
-  },
-  "pruebas/tests/test_topology_preflight.py": {
-   "origen": "tests/test_topology_preflight.py",
-   "sha256": "fe7bbca5908079c51e5efbbeb9d120dee4e2f7065db31a4b660cc79e4abaf262"
-  },
-  "pruebas/tests/test_unidades_internas_sintetico.py": {
-   "origen": "tests/test_unidades_internas_sintetico.py",
-   "sha256": "d46382a0a9b0d4fe0b50566af7c8e02b3ef55324dd1bf29cd813fefe6f67915a"
-  },
-  "pruebas/tests/test_uses_sin_version.py": {
-   "origen": "tests/test_uses_sin_version.py",
-   "sha256": "57c83b85bf173127e338b4394ea6dd2825215f0bb534d47068859fcb54d8851d"
-  },
-  "pruebas/tests/test_valencia_m02_native_crs.py": {
-   "origen": "tests/test_valencia_m02_native_crs.py",
-   "sha256": "baea8ef9ad09b68e7822a43d15ca9b53d1ee65b2a6aeaaa0c2e8421fd6cac7b6"
-  },
-  "pruebas/tests/test_valencia_wfs_2023_diagnostico.py": {
-   "origen": "tests/test_valencia_wfs_2023_diagnostico.py",
-   "sha256": "493985506422f8c5f43dd9b02b5c5ed6b26e83ed1f248ee0d8e982a907e3787e"
-  },
-  "pruebas/tests/test_verificador_independiente.py": {
-   "origen": "tests/test_verificador_independiente.py",
-   "sha256": "7828e21c79c63523bef8f3018fe8d5ace7a6e51cfe6b652635fd2029258ae880"
-  },
-  "pruebas/tests/test_verificar_evidencia_n08_readonly.py": {
-   "origen": "tests/test_verificar_evidencia_n08_readonly.py",
-   "sha256": "7a5d9a1222d2f50e41526f9140a38a33c2820117df64e7125de0d2e083d5dbe3"
-  },
-  "pruebas/tests/test_verificar_puentes_congreso.py": {
-   "origen": "tests/test_verificar_puentes_congreso.py",
-   "sha256": "e0ae840de60762aa78acb10e8507e33e4770830284f2f3f22e9be2dac6a398c5"
+   "origen": "pruebas/tests/test_t556_p90_entorno_publicacion.py",
+   "sha256": "33f0783b65be604f4a5a9da9b49ad48c14debb3fa0a553e825f5cf8573ca30d1"
   },
   "pruebas/tests/test_visor_analitica.py": {
-   "origen": "tests/test_visor_analitica.py",
-   "sha256": "b178e63008ed3830b523f6ee483fcfcc001b87a603e91a966e12a9084da732bf"
-  },
-  "pruebas/tests/test_visor_escenarios.py": {
-   "origen": "tests/test_visor_escenarios.py",
-   "sha256": "22d05a6891138610692714b0d51c96fec47f5ed97728c8b61bb6c17303e22088"
+   "origen": "pruebas/tests/test_visor_analitica.py",
+   "sha256": "d8e32f36b774cd4b2cb3f769535855d9f22ca9e090c6ad1eb49b59c2f5c78404"
   },
   "pruebas/tests/test_visor_galeria.js": {
-   "origen": "tests/test_visor_galeria.js",
-   "sha256": "a457e355ad8654d1936db93ba0f0da6dc4160b65e483aa74c3869842d611eed0"
+   "origen": "pruebas/tests/test_visor_galeria.js",
+   "sha256": "7a4976692717d5d6dfc6ab159d6a7faa50ceb73386ee320844aeefe41e6f2930"
   },
   "pruebas/tests/test_visor_galeria_catalogo.py": {
-   "origen": "tests/test_visor_galeria_catalogo.py",
-   "sha256": "49a842c97c898efdf694339163e51b8b084a19414bdb8e8242849a8768d9c5df"
+   "origen": "pruebas/tests/test_visor_galeria_catalogo.py",
+   "sha256": "c8758d5118929adcc52b4dd11868c8a63d46f1304d3d95a9464212a55dd70dd9"
   },
   "pruebas/tests/test_visor_galeria_integracion.py": {
-   "origen": "tests/test_visor_galeria_integracion.py",
-   "sha256": "ed9cac554e28bad8a0de23ec4054f2adf011c3d3c1af137b1686675498caccc8"
-  },
-  "pruebas/tests/test_visor_leyendas.py": {
-   "origen": "tests/test_visor_leyendas.py",
-   "sha256": "de9917dfb9b736e200d7765a449e95481ec6b1fad9208fc48af8e32531fd09c2"
-  },
-  "pruebas/tests/test_visor_nacional.py": {
-   "origen": "tests/test_visor_nacional.py",
-   "sha256": "676d8fadb14afa3418da5e05e6495c1f6745fd1ffbee5c9de90671927c92a80f"
+   "origen": "pruebas/tests/test_visor_galeria_integracion.py",
+   "sha256": "5504c89b09d0ebb28b8104217b6da8c6155cb5dc1bbd555035c0af9a357591c7"
   },
   "pruebas/tests/test_visor_sin_terceros.py": {
-   "origen": "tests/test_visor_sin_terceros.py",
-   "sha256": "de3761e7dce1ee6477ef59a46e94755f2ccda949a01d0e50c7c8b69d9d4808c9"
+   "origen": "pruebas/tests/test_visor_sin_terceros.py",
+   "sha256": "1244e14da4974c8ae0d8fd2b68b3339a14fd9254ef89306662ff083701856d7c"
   },
   "pruebas/tests/test_visor_v2_botones.py": {
-   "origen": "tests/test_visor_v2_botones.py",
-   "sha256": "a371e8c3e87caf155c6c4402dd7f6d7c9254889c49880a627054a3c6bebfb3a0"
+   "origen": "pruebas/tests/test_visor_v2_botones.py",
+   "sha256": "325bd976c2cb984034dd28de6ea0ee501f48253d48b1833e7805dcc641b0f34f"
   },
   "pruebas/tests/test_visor_v2_pulido.py": {
-   "origen": "tests/test_visor_v2_pulido.py",
-   "sha256": "d254a3386b49a77f43f44495fca74b7246f8d04ab093b574c642f0bc498b9f53"
+   "origen": "pruebas/tests/test_visor_v2_pulido.py",
+   "sha256": "c805f5f446b7d0efd6554c4e9bef8db535646e88644e02c03bd9316b62549bc5"
   },
   "pruebas/tests/test_visor_v2_secciones.py": {
-   "origen": "tests/test_visor_v2_secciones.py",
-   "sha256": "45d5fcb1f983fe814364ae5f6fc7ef697467a0d0d7a585c2a2eab62d9f829f3a"
+   "origen": "pruebas/tests/test_visor_v2_secciones.py",
+   "sha256": "34059f0923741dee025d4573666573b43f4d435c5cb75dd8914f1994a598fa84"
   },
   "pruebas/tests/test_visor_v2_territorial.py": {
-   "origen": "tests/test_visor_v2_territorial.py",
-   "sha256": "5a6eb8f357748868296db90ce0a756a93a4a8eecd58cc69354de2916bd3eef37"
+   "origen": "pruebas/tests/test_visor_v2_territorial.py",
+   "sha256": "54a8a541ddc4bdf6dadc5440e3b318005e13db382c9eba46d8b91db890028171"
   },
   "pruebas/tests/test_visor_v3_ui.js": {
-   "origen": "tests/test_visor_v3_ui.js",
-   "sha256": "25145e359532db128961c1137159d5b7872a36998774958550c20eb679f8299a"
+   "origen": "pruebas/tests/test_visor_v3_ui.js",
+   "sha256": "35d85e23b7d71b1f33c1ae1bf2186d711a981c3894c429b0230c15d2726916b6"
   },
   "pruebas/tests/test_visor_v4_base.py": {
-   "origen": "tests/test_visor_v4_base.py",
-   "sha256": "81c036c79d880dfdc825077d428ae17d3c5826dc2d1c6b375fbecccd6e1dff21"
-  },
-  "pruebas/tests/test_visor_v4_beacon.js": {
-   "origen": "tests/test_visor_v4_beacon.js",
-   "sha256": "8b386899d63bdf324b78e7f481d9ffac9d44b7d7536ee52ae3301ca60690e194"
-  },
-  "pruebas/tests/test_visor_v4_beacon.py": {
-   "origen": "tests/test_visor_v4_beacon.py",
-   "sha256": "f4e9731d766e9fd16a53fefa4c592563531642e26b1b8b89b3856cdf04f3e8ee"
-  },
-  "pruebas/tests/test_visor_v4_busca.js": {
-   "origen": "tests/test_visor_v4_busca.js",
-   "sha256": "c624cd4b5cc9a3964fd1cf4f923ef67357198fca7d385e7c1441a477e4eedd49"
-  },
-  "pruebas/tests/test_visor_v4_busca.py": {
-   "origen": "tests/test_visor_v4_busca.py",
-   "sha256": "647948f3c24204d466fa9bf04d2bdf02c718cbb7801912a490b820f4517c28b5"
-  },
-  "pruebas/tests/test_visor_v4_busca_encendido.py": {
-   "origen": "tests/test_visor_v4_busca_encendido.py",
-   "sha256": "8f08ee589826f65afece714caa9a56aeb7b8e78d7b092eaa020d3b382dc8ab2b"
-  },
-  "pruebas/tests/test_visor_v4_compartir.py": {
-   "origen": "tests/test_visor_v4_compartir.py",
-   "sha256": "42ca10731bbadcdd9df2f6ec90f3b573938bb99272d062baf401dd8c44c613a4"
+   "origen": "pruebas/tests/test_visor_v4_base.py",
+   "sha256": "7383857088b1e3ef77c1f5e2b759ba285cd57249c0797c3791dcfdd150310d59"
   },
   "pruebas/tests/test_visor_v4_datos_caidos.js": {
-   "origen": "tests/test_visor_v4_datos_caidos.js",
-   "sha256": "3f70462d5b82e7c3a11778275c2d9fa4d4910e6af6551cae737a007b677388c7"
-  },
-  "pruebas/tests/test_visor_v4_datos_caidos.py": {
-   "origen": "tests/test_visor_v4_datos_caidos.py",
-   "sha256": "22975407e0b063f977d7e005013fbd4cbc04fbd6fdc356e44fc36b1193010e3c"
+   "origen": "pruebas/tests/test_visor_v4_datos_caidos.js",
+   "sha256": "b47c0df65512bcda45c306aacf77d2cba022097aeb11a2cb535fa0a598fa2b7c"
   },
   "pruebas/tests/test_visor_v4_datos_caidos_sitio_r2.py": {
-   "origen": "tests/test_visor_v4_datos_caidos_sitio_r2.py",
-   "sha256": "07506d80e6557130c245b233eefd4a40456f98f676122579a24e7f4e19f1fbc1"
-  },
-  "pruebas/tests/test_visor_v4_datos_json.py": {
-   "origen": "tests/test_visor_v4_datos_json.py",
-   "sha256": "52a41935d43998a282a9f1a6a9d14a8db9e66e4c3b4e9bce23b71616dc3f2220"
-  },
-  "pruebas/tests/test_visor_v4_datos_puntos.py": {
-   "origen": "tests/test_visor_v4_datos_puntos.py",
-   "sha256": "5de4f66775d46bbbce7a2f2064b4ce2e00fcee89c715eb2101da81190b309787"
-  },
-  "pruebas/tests/test_visor_v4_doi.js": {
-   "origen": "tests/test_visor_v4_doi.js",
-   "sha256": "24b1c87181efe39f0f740f99c486abe5f621fc33ab3b69c50419f8e431ade3e9"
-  },
-  "pruebas/tests/test_visor_v4_doi.py": {
-   "origen": "tests/test_visor_v4_doi.py",
-   "sha256": "9043639fbbe78e48afdb62147a71738708f81a6222f11902173f12055ea206b3"
+   "origen": "pruebas/tests/test_visor_v4_datos_caidos_sitio_r2.py",
+   "sha256": "b9cf339fc81c89092ae2cbe050febff0118c6a4e5b82f19e6555fa245dc53d8a"
   },
   "pruebas/tests/test_visor_v4_epoca.js": {
-   "origen": "tests/test_visor_v4_epoca.js",
-   "sha256": "fdd0f4261999fac97739aa5333de9fc0f5d8690608b22abd478ee08e90e6f321"
-  },
-  "pruebas/tests/test_visor_v4_epoca.py": {
-   "origen": "tests/test_visor_v4_epoca.py",
-   "sha256": "9162789b686b2195f71af6647dacfa805c78fcdb8551c36c1148098753e626cf"
+   "origen": "pruebas/tests/test_visor_v4_epoca.js",
+   "sha256": "684310344f0e0286f38cbd330b2ed95ad52c6140ab191be23e7bc1605423a0b3"
   },
   "pruebas/tests/test_visor_v4_explorar.js": {
-   "origen": "tests/test_visor_v4_explorar.js",
-   "sha256": "1a26d0b859402ea7889e261493e048d94678d05925bc3f9b391af1002c366c02"
+   "origen": "pruebas/tests/test_visor_v4_explorar.js",
+   "sha256": "d32a42463b4e724e9aba807f7f55141264e0920854dc4eb8b7aa08f3a766ec97"
   },
   "pruebas/tests/test_visor_v4_explorar_aut.js": {
-   "origen": "tests/test_visor_v4_explorar_aut.js",
-   "sha256": "0d3e4134e63175b550fee110ab5fb0ee9a1d6b896cfd14924311c96107ffd892"
+   "origen": "pruebas/tests/test_visor_v4_explorar_aut.js",
+   "sha256": "cb82311d15cc5b2af7be96ce95aa7db8b65aa69215766eeaf8a4f26f7a8fc44d"
   },
   "pruebas/tests/test_visor_v4_explorar_red.js": {
-   "origen": "tests/test_visor_v4_explorar_red.js",
-   "sha256": "1c4e1bf9c9b76a126179f5daa1c4cade9dc809338ec31e692c863d1590f5332a"
-  },
-  "pruebas/tests/test_visor_v4_explorar_red.py": {
-   "origen": "tests/test_visor_v4_explorar_red.py",
-   "sha256": "02e606098bb741064f50fb95f5a887228a3b1b4b91a9b909d7b415ab9b6a7d0e"
+   "origen": "pruebas/tests/test_visor_v4_explorar_red.js",
+   "sha256": "2a96cc0f1917a90b7984d67ff4f0e3a5f7d1b967d9f7fc665661b5219ee8b36a"
   },
   "pruebas/tests/test_visor_v4_fotos.js": {
-   "origen": "tests/test_visor_v4_fotos.js",
-   "sha256": "32a3de845c6f7b9f3391345609c9f55082adbec97800d86007a4b44cdba34fd8"
+   "origen": "pruebas/tests/test_visor_v4_fotos.js",
+   "sha256": "ae2b54048a06147f56d6bbd27a58e1e2634c15e55f2b99044304884043bcf8c7"
   },
   "pruebas/tests/test_visor_v4_fotos.py": {
-   "origen": "tests/test_visor_v4_fotos.py",
-   "sha256": "408ab35ddb1df626085f8a2187a9df0d451627401ef59b5c8f2cf3dfa2998a49"
+   "origen": "pruebas/tests/test_visor_v4_fotos.py",
+   "sha256": "e5d443c6a7b7c66236a4d27a83734688cbc8937c4a729d9b29644aedba2c5edc"
   },
   "pruebas/tests/test_visor_v4_fuente_no_oficial.js": {
-   "origen": "tests/test_visor_v4_fuente_no_oficial.js",
-   "sha256": "02ef6e0925243a3d92503e1415e502ea69896241f4e07db11dbdc2031094a6b1"
-  },
-  "pruebas/tests/test_visor_v4_fuente_no_oficial.py": {
-   "origen": "tests/test_visor_v4_fuente_no_oficial.py",
-   "sha256": "14329456f20373d30e8ade28302790b9fb88d5f1ad18cda6cdb25f5a08dd0c67"
+   "origen": "pruebas/tests/test_visor_v4_fuente_no_oficial.js",
+   "sha256": "b1ed8bab63ba60843dc25b7d7636322ca7f9598dc1d8043363bbad1fac3d13f8"
   },
   "pruebas/tests/test_visor_v4_historico.js": {
-   "origen": "tests/test_visor_v4_historico.js",
-   "sha256": "33ad79afb2263594157a719b6dca311bdc8bdf3e4a9a40a53e69a340c8a6093a"
-  },
-  "pruebas/tests/test_visor_v4_historico.py": {
-   "origen": "tests/test_visor_v4_historico.py",
-   "sha256": "7f5b86337a5d1aa9264583bafa607e083638cf03e64917dffe9bbc5515c5c047"
-  },
-  "pruebas/tests/test_visor_v4_mapa.js": {
-   "origen": "tests/test_visor_v4_mapa.js",
-   "sha256": "c373100bf549ad9bdcad0d9e321885e5676aed47bd01055cca5233782627fe38"
-  },
-  "pruebas/tests/test_visor_v4_mapa.py": {
-   "origen": "tests/test_visor_v4_mapa.py",
-   "sha256": "9eb64ad4052335a38027ec5571bfec6c66bc604acc6c62e52494bdf984b1cccf"
+   "origen": "pruebas/tests/test_visor_v4_historico.js",
+   "sha256": "3079eb7773c685a4997a6f489c6b659aa7f87bb74a3f6744a303d056106c11ac"
   },
   "pruebas/tests/test_visor_v4_peso.py": {
-   "origen": "tests/test_visor_v4_peso.py",
-   "sha256": "c71627e339a516290c5385a891a6e65493c5155ced50ea98914df5faeb70b2b0"
+   "origen": "pruebas/tests/test_visor_v4_peso.py",
+   "sha256": "e361db5f54906b70b9a3273f5a22c8b7db784d832971d71fcd4ae7d72e922428"
   },
   "pruebas/tests/test_visor_v4_puntos.js": {
-   "origen": "tests/test_visor_v4_puntos.js",
-   "sha256": "ad2cb9f52e2f2f0a6cccadaf2f61eb0d11e416e453bf75d60fda7ac1556b5fa5"
+   "origen": "pruebas/tests/test_visor_v4_puntos.js",
+   "sha256": "05c4e1665d1aa314f27b79422a8095884cd6358851238dd5216713c0e711dc15"
   },
   "pruebas/tests/test_visor_v4_texto_padron_2026.py": {
-   "origen": "tests/test_visor_v4_texto_padron_2026.py",
-   "sha256": "273e634026c5386dce4451a91522e86eb0c3067b6076c0676ec602facbc57264"
-  },
-  "pruebas/tests/test_visor_v4_video.js": {
-   "origen": "tests/test_visor_v4_video.js",
-   "sha256": "29bd2a57584a1f67eea17b7cb7c0f93d4d91005698f31bd9cce6da221b1a2e51"
+   "origen": "pruebas/tests/test_visor_v4_texto_padron_2026.py",
+   "sha256": "a7dd4b1eb841bbe55eb89396d9b5809b8d5af99df6fc24948f371cbc6ad418c9"
   },
   "pruebas/tests/test_visor_wgs84.py": {
-   "origen": "tests/test_visor_wgs84.py",
-   "sha256": "4ed8208c39c0e09dc58511a9243b94755ef98df28432ad9e12416db1a7accb28"
-  },
-  "pruebas/tests/test_worker_pagina_404.py": {
-   "origen": "tests/test_worker_pagina_404.py",
-   "sha256": "7f2e9459567417d51debdc387ba8b3bb3906ee766f9c1a2b7135236b764753bf"
-  },
-  "pruebas/tests/test_workflow_interfaz_institucional.py": {
-   "origen": "tests/test_workflow_interfaz_institucional.py",
-   "sha256": "280157df8d6add126fad0ed3a06e300477173fe4cf6804f823d98088dca53b36"
-  },
-  "pruebas/tests/test_workflow_safety.py": {
-   "origen": "tests/test_workflow_safety.py",
-   "sha256": "42385bebf52469ab21752ae61c47f576c982f77afba27cf499969cb1fce42e9c"
-  },
-  "pruebas/tests/test_workflow_shell_syntax.py": {
-   "origen": "tests/test_workflow_shell_syntax.py",
-   "sha256": "b9458c47989c0978dcb7946f6d054abc5e769cac8a90dfe19b4d9098b1e2a18b"
-  },
-  "pruebas/tests/test_workflows_principales_ligeros.py": {
-   "origen": "tests/test_workflows_principales_ligeros.py",
-   "sha256": "797b1a600a9735fb9125535163e5fbf343bee96473cfd068f2669a8cdcfa2815"
-  },
-  "pruebas/tests/test_workflows_regresion_manual.py": {
-   "origen": "tests/test_workflows_regresion_manual.py",
-   "sha256": "4f5fb3395d734487bdf9564be7124fac6e00d91b262f0ad0b71f78d39c2ea7b8"
+   "origen": "pruebas/tests/test_visor_wgs84.py",
+   "sha256": "b404431ab74317bce55ae5987590da0ae4ca4f52fca11b10e2648a48164776b5"
   }
  },
  "adaptados": {}
