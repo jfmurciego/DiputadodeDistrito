@@ -11,7 +11,7 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "herramientas"))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "motor/herramientas"))
 import listar_r2 as lr  # noqa: E402
 
 

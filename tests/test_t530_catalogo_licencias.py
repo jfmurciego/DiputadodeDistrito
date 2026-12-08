@@ -3,9 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del catálogo veraz y de las licencias de fuentes (T-530, E-7 y E-8)
-VERSIÓN: 1.3.0 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.3.1 · FECHA: 2026-12-06 · ESTADO: candidato
+CAMBIOS: 1.3.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t530_catalogo_licencias_v1.3.0_20261207.py
 CAMBIOS: 1.3.0 (T-599): 654 fuentes, 631 sin acreditar (padrón 29005 del INE). 1.2.0 (T-664): 653 fuentes, 630 sin acreditar (cartografía del Censo 2011). 1.1.0 (T-605): 652 fuentes, 23 acreditadas (callejero del INE). 1.0.0: fichero nuevo.
-ANTERIOR: legacy/tests/test_t530_catalogo_licencias_v1.2.0_20261202.py
+ANTERIOR (1.3.0): legacy/tests/test_t530_catalogo_licencias_v1.2.0_20261202.py
 FUNCIÓN: E-7: el catálogo del repositorio no da avisos SIN_COPIA_R2 y avisa si se quita del índice de R2 la copia de un producto.
   E-8: las 654 fuentes llevan licencia; los totales (23 acreditadas, 631 sin acreditar) son literales contados a mano por proveedor
   (Interior 1, seccionado INE 17, Xunta 4, callejero INE 1; Observatorio 625, 5 tablas estadísticas (la 29005 entre ellas) y la cartografía del Censo 2011 del INE, sin acreditar).
@@ -18,16 +20,17 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import catalogo_procedencia as cp  # noqa: E402
 import licencias_fuentes as lf  # noqa: E402
 
 
 def raiz_con_entradas(tmp: Path) -> Path:
+    (tmp / "motor").mkdir()  # T-754: árbol como el del repositorio (lo del motor bajo motor/)
     for rel in cp.ENTRADAS.values():
-        destino = tmp / rel
+        destino = cp._fisica(tmp, rel)
         destino.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copy(ROOT / rel, destino)
+        shutil.copy(cp._fisica(ROOT, rel), destino)
     return tmp
 
 
@@ -39,7 +42,7 @@ class CatalogoVeraz(unittest.TestCase):
     def test_quitar_la_copia_del_indice_hace_avisar(self):
         with tempfile.TemporaryDirectory() as d:
             raiz = raiz_con_entradas(Path(d))
-            ruta = raiz / cp.ENTRADAS["r2"]
+            ruta = cp._fisica(raiz, cp.ENTRADAS["r2"])
             idx = json.loads(ruta.read_text(encoding="utf-8"))
             # aut01 es «andalucia» en la ruta vieja: se quitan las copias de las dos rutas
             claves = [k for k, v in idx["artefactos"].items() if v["territorio"] in ("aut01", "andalucia")]
@@ -52,7 +55,7 @@ class CatalogoVeraz(unittest.TestCase):
 
 
 class LicenciasFuentes(unittest.TestCase):
-    FUENTES = json.loads((ROOT / "orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+    FUENTES = json.loads((ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
 
     def test_651_con_licencia_y_conteo_por_estado(self):
         r = lf.resumen({"fuentes": self.FUENTES})
@@ -62,7 +65,8 @@ class LicenciasFuentes(unittest.TestCase):
         for nombre, f in self.FUENTES.items():
             lic = f["licencia"]
             if lic["estado"] == "acreditada":
-                self.assertTrue(lic["texto"] and (ROOT / lic["fuente"]).exists(), nombre)
+                # T-754: la fuente es del motor (relativa a motor/) o de fuera (docs/, datos/fuentes)
+                self.assertTrue(lic["texto"] and ((ROOT / "motor" / lic["fuente"]).exists() or (ROOT / lic["fuente"]).exists()), nombre)
             else:
                 self.assertEqual(lic["estado"], "sin acreditar", nombre)
                 self.assertNotIn("texto", lic, nombre)
@@ -81,7 +85,7 @@ class LicenciasFuentes(unittest.TestCase):
     def test_comprobar_falla_si_la_frase_ya_no_consta(self):
         with tempfile.TemporaryDirectory() as d:
             raiz = Path(d)
-            for rel in (lf.INDICE, lf.TABLA, lf.CONTRATOS):
+            for rel in (lf.INDICE, lf.TABLA, "motor/" + lf.CONTRATOS):  # T-754: CONTRATOS es relativa a motor/
                 (raiz / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(ROOT / rel, raiz / rel)
             (raiz / lf.TABLA).write_text("sin licencias", encoding="utf-8")

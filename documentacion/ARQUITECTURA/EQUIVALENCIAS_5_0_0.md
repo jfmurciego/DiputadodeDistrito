@@ -1,7 +1,7 @@
 # Equivalencias viejo → nuevo del corte 5.0.0 (T-198)
 
 GENERADO por `python tests/generar_equivalencias_5_0_0.py`; no editar a mano (lo comprueba
-`tests/test_corte_5_0_0_equivalencias.py`). Fuente de los ids: `configuracion/notacion_territorial.csv` y el
+`tests/test_corte_5_0_0_equivalencias.py`). Fuente de los ids: `motor/configuracion/notacion_territorial.csv` y el
 catálogo; el resto, `documentacion/ARQUITECTURA/CORTE_5_0_0.md` §a-c. Ids nuevos en minúsculas (DECISIÓN 5, pendiente).
 
 Nota: el test de entorno `produccion` (`tests/test_corte_5_0_0_equivalencias.py`) cubre solo la 05 y la 06.

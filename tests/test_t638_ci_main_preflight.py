@@ -1,9 +1,11 @@
 """T-638 — el preflight de «P00 Campaña» consulta la batería de main antes de lanzar.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-QUÉ PRUEBA (lógica real de `herramientas/campana_estado.py` 1.4.0 y los pasos reales de `p00-campana.yml` 1.4.0):
+VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t638_ci_main_preflight_v1.0.0_20261207.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
+QUÉ PRUEBA (lógica real de `motor/herramientas/campana_estado.py` 1.4.0 y los pasos reales de `p00-campana.yml` 1.4.0):
   `pruebas` de «P90 Automático» sobre main en ROJO → la campaña se para (CI_MAIN_ROJO, rc 3); en VERDE → sigue; EN CURSO →
   espera y después decide (verde → sigue, rojo → se para, sigue en curso al agotar el tope → CI_MAIN_EN_CURSO, rc 3).
   Un push de robot (suite saltada) no tapa un rojo anterior; un run cancelado no es evidencia; sin lectura solo avisa (T-246).
@@ -24,7 +26,7 @@ from pathlib import Path
 import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 
 import campana_estado as ce  # noqa: E402
 
@@ -253,7 +255,8 @@ class Entorno(unittest.TestCase):
         self.bin = escribir_gh_falso(self.dir)
         self.trabajo = self.dir / "trabajo"
         self.trabajo.mkdir()
-        (self.trabajo / "herramientas").symlink_to(ROOT / "herramientas")
+        (self.trabajo / "motor").mkdir()
+        (self.trabajo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         self.env = {**os.environ, "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}", "FAKE_GH_DIR": str(self.api),
                     "GITHUB_REPOSITORY": "o/r", "GITHUB_SHA": SHA, "GH_TOKEN": "x"}
 
@@ -262,7 +265,7 @@ class CliReal(Entorno):
     """`campana_estado.py ci-main` como proceso, con el `gh` falso: código de salida y mensajes reales."""
 
     def cli(self, *extra):
-        return subprocess.run([sys.executable, str(ROOT / "herramientas/campana_estado.py"), "ci-main", "--repo", "o/r",
+        return subprocess.run([sys.executable, str(ROOT / "motor/herramientas/campana_estado.py"), "ci-main", "--repo", "o/r",
                                "--intervalo", "1", *extra], capture_output=True, text=True, env=self.env, cwd=self.trabajo)
 
     def test_rojo_para_con_rc_3(self):

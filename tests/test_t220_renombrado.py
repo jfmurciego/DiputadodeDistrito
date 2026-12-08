@@ -20,19 +20,19 @@ if str(ROOT) not in sys.path:
 
 from ddd_core import territorio_ids as ti  # noqa: E402
 
-TABLA = ROOT / "configuracion" / "notacion_territorial.csv"
-EQUIV = ROOT / "configuracion" / "equivalencias_territorios.csv"
+TABLA = ROOT / "motor/configuracion" / "notacion_territorial.csv"
+EQUIV = ROOT / "motor/configuracion" / "equivalencias_territorios.csv"
 SHA_TABLA = "13299081885c5d2736af5cbb86251641e962f63b91ad38914c694de1c3e621ee"  # literal: sha256 de la tabla maestra
 
 # config/elecciones: contratos electorales con sha256 anclado en evidencias electorales (no cambian de contenido).
 # Rutas donde un id viejo es histórico o trazabilidad (se leen vía ddd_core.territorio_ids.resolver_id).
 EXENTOS = (
-    "legacy/", "docs/", "documentacion/", "archivo/docs/", "tests/fixtures/", "tests/legacy/", "orchestracion/", "datos/", "datos/abiertos/",
+    "legacy/", "docs/", "documentacion/", "archivo/docs/", "motor/docs/", "tests/fixtures/", "tests/legacy/", "motor/orchestracion/", "datos/", "motor/datos/", "datos/abiertos/",  # T-754: motor/docs y motor/datos eran docs/ y datos/
     "datos/resultados/", "publicado/", "pruebas/evals/", "diagnostico/", "datos/fuentes/observatorio_autonomicas/",
     "web/dashboard/", "operacion/infraestructura/ordenes-manuales/",  # generado (estado operativo) e histórico (órdenes manuales)
-    "configuracion/notacion_territorial.csv", "configuracion/equivalencias_territorios.csv",
-    "configuracion/equivalencia_secciones_congreso_2023.json",  # derivado de datos/ (equivalencia_congreso_2023.py)
-    "ddd_core/territorio_ids.py", "tests/test_t220_renombrado.py", "tests/test_resolver_territorio.py",
+    "motor/configuracion/notacion_territorial.csv", "motor/configuracion/equivalencias_territorios.csv",
+    "motor/configuracion/equivalencia_secciones_congreso_2023.json",  # derivado de datos/ (equivalencia_congreso_2023.py)
+    "motor/ddd_core/territorio_ids.py", "tests/test_t220_renombrado.py", "tests/test_resolver_territorio.py",
     "tests/test_notacion_territorial.py", "tests/test_motor2_semilla.py", "tests/generar_equivalencias_5_0_0.py",
     # Regresiones sobre la raíz congelada de aee8215e o sobre evidencias históricas: sus ids son los de entonces.
     "tests/test_f10_asturias_galicia_receipt_candidates.py", "tests/test_f10_preparacion_aislada.py",
@@ -74,13 +74,13 @@ EXENTOS = (
 )
 # Ficheros donde la palabra es otra cosa (slug de provincia, clave de un informe de población, zona del mapa).
 NO_ES_ID = {
-    "herramientas/generar_hemiciclo.py": "slugs de provincia de PROVINCIAS (el id se resuelve con territorio_ids)",
-    "herramientas/generar_nombres_comunidades_nacional.py": "slugs de provincia",
-    "herramientas/crosswalk_nacional.py": "claves ceuta/melilla del informe de población",
-    "herramientas/materializar_fuentes_nacionales_ine.py": "claves ceuta/melilla del informe de población",
-    "herramientas/resumir_preflight_nacional.py": "nombre de variable",
-    "herramientas/procesar_f10_resultados_aragon_cyl.py": "variables y carpetas de originales F10 (evidencia histórica)",
-    "herramientas/preflight_caceres_n08.py": "herramienta N08 con su sha256 anclado en la campaña nacional (histórica)",
+    "motor/herramientas/generar_hemiciclo.py": "slugs de provincia de PROVINCIAS (el id se resuelve con territorio_ids)",
+    "motor/herramientas/generar_nombres_comunidades_nacional.py": "slugs de provincia",
+    "motor/herramientas/crosswalk_nacional.py": "claves ceuta/melilla del informe de población",
+    "motor/herramientas/materializar_fuentes_nacionales_ine.py": "claves ceuta/melilla del informe de población",
+    "motor/herramientas/resumir_preflight_nacional.py": "nombre de variable",
+    "motor/herramientas/procesar_f10_resultados_aragon_cyl.py": "variables y carpetas de originales F10 (evidencia histórica)",
+    "motor/herramientas/preflight_caceres_n08.py": "herramienta N08 con su sha256 anclado en la campaña nacional (histórica)",
     "web/visor/nacional/nacional.js": "zona del mapa", "web/visor/nacional/index.html": "zona del mapa",
     # T-423: copias exactas de la V3 dentro del Explorar de la V4 (mismos datos públicos e ids, D-61). Solo estos tres ficheros:
     # dv.js, el código nuevo y cualquier fichero que se añada a web/visor/v4/mapa/ siguen vigilados (test_explorar_v4_solo_copias_de_v3).
@@ -88,9 +88,9 @@ NO_ES_ID = {
     "web/visor/v4/mapa/calendario.json": "copia de web/visor/v3/calendario.json (ids públicos de la V3)",
     "web/visor/v4/mapa/index.html": "copia de web/visor/v3/index.html (botón «canarias» del encuadre)",
 }
-EXENTOS_RE = re.compile(r"^territorios/[^/]+/(evidencia|resultados|inputs|docs|config/elecciones)/|^territorios/[^/]+/[^/]+\.md$"
-                        r"|^territorios/congreso350_|^territorios/congreso/")
-CODIGO = ("herramientas/", "ddd_core/", "ddd_motor2/", "ddd_ensemble/", "modulos/", ".github/", "operacion/procedimiento.sh",
+EXENTOS_RE = re.compile(r"^motor/territorios/[^/]+/(evidencia|resultados|inputs|docs|config/elecciones)/|^motor/territorios/[^/]+/[^/]+\.md$"
+                        r"|^motor/territorios/congreso350_|^motor/territorios/congreso/")
+CODIGO = ("motor/herramientas/", "motor/ddd_core/", "motor/ddd_motor2/", "motor/ddd_ensemble/", "motor/modulos/", ".github/", "operacion/procedimiento.sh",
           "web/visor/")
 
 
@@ -159,7 +159,7 @@ class Ambito(unittest.TestCase):
 
 class CarpetasRenombradas(unittest.TestCase):
     def test_carpetas_igual_a_tabla_mas_350_y_congreso(self):
-        carpetas = {p.name for p in (ROOT / "territorios").iterdir() if p.is_dir()}
+        carpetas = {p.name for p in (ROOT / "motor/territorios").iterdir() if p.is_dir()}
         nuevos = {r["nuevo"] for r in _equivalencias()}
         resto = carpetas - nuevos
         self.assertTrue(nuevos <= carpetas, sorted(nuevos - carpetas))
@@ -168,7 +168,7 @@ class CarpetasRenombradas(unittest.TestCase):
 
     def test_contratos_con_id_nuevo(self):
         for r in _equivalencias():
-            cfg = ROOT / "territorios" / r["nuevo"] / "config" / f"{r['nuevo']}_2025.yaml"
+            cfg = ROOT / "motor/territorios" / r["nuevo"] / "config" / f"{r['nuevo']}_2025.yaml"
             self.assertTrue(cfg.exists(), cfg)
             self.assertRegex(cfg.read_text(encoding="utf-8"), rf"(?m)^  territory_id: {r['nuevo']}$")
 
@@ -240,8 +240,8 @@ class SinDeteccionPorPrefijo(unittest.TestCase):
     def test_codigo_y_workflows_usan_el_ambito_del_resolutor(self):
         malos = []
         for f in _ls_files():
-            if (not f.startswith(CODIGO) or f.endswith(".md") or f == "ddd_core/territorio_ids.py"
-                    or f == "herramientas/preflight_caceres_n08.py"):  # N08 histórica: sha256 anclado en la campaña
+            if (not f.startswith(CODIGO) or f.endswith(".md") or f == "motor/ddd_core/territorio_ids.py"
+                    or f == "motor/herramientas/preflight_caceres_n08.py"):  # N08 histórica: sha256 anclado en la campaña
                 continue
             try:
                 texto = (ROOT / f).read_text(encoding="utf-8")
@@ -252,7 +252,7 @@ class SinDeteccionPorPrefijo(unittest.TestCase):
         self.assertEqual(malos, [], "\n".join(malos))
 
     def test_el_vigilante_detecta_el_prefijo(self):
-        for caso in ('t.startswith("congreso_")', "case territorios/congreso_*)", 'f"congreso_{slug}"'):
+        for caso in ('t.startswith("congreso_")', "case motor/territorios/congreso_*)", 'f"congreso_{slug}"'):
             self.assertRegex(caso, self.PREFIJO)
         self.assertNotRegex("congreso350_alava equivalencia_secciones_congreso_2023 congreso_alava", self.PREFIJO)
 

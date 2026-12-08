@@ -20,8 +20,11 @@ FUENTE_B = "b" * 64
 FUENTE_NAC43 = "f36561673844a23192795d1f39b836286a20191131c12bec2a18412c3901ea42"
 
 
-def _arbol(base: Path) -> Path:
-    """Árbol mínimo: seis módulos, un ddd_core compartido por M04 y M05, y el contrato de `tx` 2026."""
+def _arbol(repo: Path) -> Path:
+    """Árbol mínimo: seis módulos, un ddd_core compartido por M04 y M05, y el contrato de `tx` 2026. Devuelve la raíz del
+    motor (T-754: `repo/motor`; `operacion/` queda en `repo`, nombre lógico `../operacion/...`)."""
+    base = repo / "motor"
+    base.mkdir()
     (base / "modulos").mkdir()
     (base / "ddd_core").mkdir()
     (base / "ddd_core" / "comun.py").write_text("X = 1\n", encoding="utf-8")
@@ -30,8 +33,8 @@ def _arbol(base: Path) -> Path:
         (base / rel).write_text(cuerpo, encoding="utf-8")
     (base / "territorios" / "tx" / "config").mkdir(parents=True)
     (base / "ddd_core" / "m05_gerrychain_engine.py").write_text("G = 1\n", encoding="utf-8")
-    (base / "operacion").mkdir()
-    (base / "operacion/requirements.lock").write_text("ortools==9.14.6206\n", encoding="utf-8")
+    (repo / "operacion").mkdir()
+    (repo / "operacion/requirements.lock").write_text("ortools==9.14.6206\n", encoding="utf-8")
     (base / "territorios" / "tx" / "config" / "tx_2026.yaml").write_text(
         "meta: {territory_id: tx}\nsource: {package_sha256: " + FUENTE_A + "}\n", encoding="utf-8")
     return base
@@ -185,7 +188,7 @@ class Reanudacion(unittest.TestCase):
     def test_cambiar_requirements_lock_lo_repite_todo(self):
         almacen = R.AlmacenMemoria()
         self._hacer_todo(almacen)
-        (self.root / "operacion/requirements.lock").write_text("ortools==9.15\n", encoding="utf-8")
+        (self.root.parent / "operacion/requirements.lock").write_text("ortools==9.15\n", encoding="utf-8")
         self.assertEqual(_acciones(self._plan(almacen)), ["ejecutar"] * 6)
 
     def test_clave_con_territorio_edicion_contrato_y_etapa(self):
@@ -266,7 +269,7 @@ class PlanEnSecoNac43(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             hechas = Path(d) / "hechas.json"
             hechas.write_text(json.dumps({e["clave"]: "0" * 64 for e in p["etapas"][:3]}), encoding="utf-8")
-            r = R.plan(RAIZ, "nac43", "2026", R.AlmacenFichero(hechas), fuentes=FUENTE_NAC43,
+            r = R.plan(RAIZ / "motor", "nac43", "2026", R.AlmacenFichero(hechas), fuentes=FUENTE_NAC43,
                        parametros={"M05": {"motor": "m05", "algoritmo": "GerryChain 50"}})
         self.assertEqual(_acciones(r), ["saltar"] * 3 + ["ejecutar"] * 3)
 

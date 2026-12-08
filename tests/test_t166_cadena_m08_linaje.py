@@ -19,7 +19,7 @@ from herramientas.resolver_ejecucion_completa import build_plan
 
 ROOT = Path(__file__).resolve().parents[1]
 FX = ROOT / "tests/fixtures/t166_encadenado_m08"
-CATALOGO = "configuracion/catalogo_preparacion.yaml"
+CATALOGO = "configuracion/catalogo_preparacion.yaml"  # fixtures congeladas planas
 CASOS = {
     "cantabria_42651881625": "Cantabria",
     "cantabria_42720255020": "Cantabria",

@@ -3,9 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: test de la CI por niveles (T-583, D-232; diseño T-547) en «P90 Automático» 1.6.0
-VERSIÓN: 1.0.0
-FECHA: 2026-11-30
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t583_ci_niveles_v1.0.0_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 CAMBIOS: 1.0.0 — fichero nuevo.
 MOTIVO: una PR solo de documentación pasa el nivel 1 (los módulos que leen la documentación, en 2 grupos) y un push a `main`
   solo de documentación pasa solo el guardián (opción M). El riesgo grave es un clasificador que deje pasar código por el
@@ -44,9 +46,9 @@ class Clasificador(unittest.TestCase):
             repo = Path(raw)
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
-            (repo / "tests").mkdir(); (repo / "herramientas").mkdir()
+            (repo / "tests").mkdir(parents=True); (repo / "motor/herramientas").mkdir(parents=True)
             if repartidor:
-                shutil.copy(ROOT / "herramientas" / "repartir_tests.py", repo / "herramientas" / "repartir_tests.py")
+                shutil.copy(ROOT / "motor/herramientas" / "repartir_tests.py", repo / "motor/herramientas" / "repartir_tests.py")
             shutil.copy(ROOT / "tests" / "tiempos_ci.json", repo / "tests" / "tiempos_ci.json")
             (repo / "tests" / "test_lee_docs.py").write_text(self.LECTOR if lectores else "x = 1\n")
             (repo / "tests" / "test_lee_claude.py").write_text('R = ROOT / ".claude/rules/workflows.md"\n' if lectores else "y = 1\n")
@@ -81,7 +83,7 @@ class Clasificador(unittest.TestCase):
 
     def test_control_negativo_todo_lo_demas_bateria_completa(self):
         casos = {
-            "docs + código": ("pull_request", ["docs/a.md", "herramientas/x.py"]),
+            "docs + código": ("pull_request", ["docs/a.md", "motor/herramientas/x.py"]),
             "docs + test": ("pull_request", ["docs/a.md", "tests/test_x.py"]),
             "hook": ("pull_request", [".claude/hooks/guardia_git.py"]),
             "ajustes de .claude": ("pull_request", [".claude/settings.json"]),
@@ -94,7 +96,7 @@ class Clasificador(unittest.TestCase):
             "código en docs": ("pull_request", ["docs/ESTUDIOS/x.py"]),
             "script en docs": ("push", ["documentacion/registro/x.sh"]),
             "js en docs": ("pull_request", ["docs/a.js"]),
-            "push de código": ("push", ["docs/a.md", "modulos/x.py"]),
+            "push de código": ("push", ["docs/a.md", "motor/modulos/x.py"]),
         }
         for nombre, (evento, ficheros) in casos.items():
             with self.subTest(nombre):
@@ -169,11 +171,11 @@ class ControlLectores(Clasificador):
             repo = Path(raw)
             run = lambda *a: subprocess.run(a, cwd=repo, check=True, capture_output=True, text=True)
             run("git", "init", "-q"); run("git", "config", "user.email", "a@b"); run("git", "config", "user.name", "a")
-            (repo / "tests").mkdir(); (repo / "herramientas").mkdir()
+            (repo / "tests").mkdir(parents=True); (repo / "motor/herramientas").mkdir(parents=True)
             for p in reales:
                 shutil.copy(p, repo / "tests" / p.name)
             shutil.copy(ROOT / "tests" / "tiempos_ci.json", repo / "tests" / "tiempos_ci.json")
-            shutil.copy(ROOT / "herramientas" / "repartir_tests.py", repo / "herramientas" / "repartir_tests.py")
+            shutil.copy(ROOT / "motor/herramientas" / "repartir_tests.py", repo / "motor/herramientas" / "repartir_tests.py")
             run("git", "add", "-A"); run("git", "commit", "-qm", "0")
             (repo / "docs").mkdir(); (repo / "docs" / "a.md").write_text("1")
             run("git", "add", "-A"); run("git", "commit", "-qm", "1")
@@ -235,7 +237,7 @@ class Jobs(unittest.TestCase):
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             args = (d / "args").read_text().split()
             self.assertEqual(args[-4:], ["unittest", "-v", "test_a", "test_b"])
-            self.assertIn("PYTHONPATH=/app/tests", args)
+            self.assertIn("PYTHONPATH=/app/motor:/app/tests", args)  # T-754: los paquetes del motor viven en motor/
             self.assertNotEqual(bash(paso["run"], {**base, "MODULOS": ""}, cwd=d).returncode, 0)  # grupo vacío: falla cerrado
             self.assertNotEqual(bash(paso["run"], {**base, "MODULOS": "test_a", "RC_DOCKER": "1"}, cwd=d).returncode, 0)
 

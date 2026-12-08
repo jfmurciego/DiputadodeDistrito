@@ -64,7 +64,7 @@ class Arbol(unittest.TestCase):
         t = Path(self._t.name)
         self.raiz, self.r2, self.tmp = t / "raiz", t / "r2", t / "tmp"
         for d in ("archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA", "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020", "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA",
-                  "configuracion/historico_epoca", "herramientas", "orchestracion"):
+                  "motor/configuracion/historico_epoca", "motor/herramientas", "motor/orchestracion"):
             (self.raiz / d).mkdir(parents=True)
         self.r2.mkdir()
         sitio = subprocess.run(["python3", "-c", "import site;print(site.getusersitepackages())"], capture_output=True, text=True,
@@ -73,9 +73,9 @@ class Arbol(unittest.TestCase):
         (Path(sitio) / "modulo_de_usuario.py").write_text("", encoding="utf-8")
         self.tmp.mkdir()
         shutil.copy(SCRIPT, self.raiz / "archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh")
-        (self.raiz / "herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
-        (self.raiz / "herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLAS, encoding="utf-8")
-        (self.raiz / "orchestracion/fuentes_r2.json").write_text(json.dumps({"fuentes": {"29005.csv": {"sha256": _sha(CONTENIDO["29005.csv"]), "bytes": len(CONTENIDO["29005.csv"]),
+        (self.raiz / "motor/herramientas/fuente_r2.py").write_text(STUB_R2, encoding="utf-8")
+        (self.raiz / "motor/herramientas/poblacion_seccion_historica.py").write_text(STUB_TABLAS, encoding="utf-8")
+        (self.raiz / "motor/orchestracion/fuentes_r2.json").write_text(json.dumps({"fuentes": {"29005.csv": {"sha256": _sha(CONTENIDO["29005.csv"]), "bytes": len(CONTENIDO["29005.csv"]),
                                                                                                 "origen_url": "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/29005.csv"}}}), encoding="utf-8")
         (self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/informe_provincias.csv").write_text(
             "elección,provincia,secciones,población,estado,motivo\n2019-11,08,3613,5622654,ok,\n2019-11,28,4417,6641046,ok,\n2019-11,22,300,220000,ok,\n", encoding="utf-8")
@@ -90,7 +90,7 @@ class Arbol(unittest.TestCase):
                  "provincias": {"22": {"votos": {"ruta": "data/22.json", "sha256": _sha(CONTENIDO["22.json"])}}},
                  "poblacion": {"fuentes": {"30832.csv": _sha(CONTENIDO["30832.csv"]), "indicadores_seccion_censal_csv.zip": _sha(CONTENIDO["indicadores_seccion_censal_csv.zip"])},
                                "fichero": f"poblacion_seccion_{e}.csv", "sha256": _sha(_tabla(e)), "origen": "T-364b stub"}}
-            (self.raiz / f"configuracion/historico_epoca/contrato_{e.replace('-', '_')}.json").write_text(json.dumps(c), encoding="utf-8")
+            (self.raiz / f"motor/configuracion/historico_epoca/contrato_{e.replace('-', '_')}.json").write_text(json.dumps(c), encoding="utf-8")
         # curl simulado: sirve 22.json (los votos no van por R2)
         self.bin = t / "bin"
         self.bin.mkdir()
@@ -249,7 +249,7 @@ class ConHerramientaReal(Arbol):
 
     def setUp(self):
         super().setUp()
-        shutil.copy(ROOT / "herramientas/poblacion_seccion_historica.py", self.raiz / "herramientas/poblacion_seccion_historica.py")
+        shutil.copy(ROOT / "motor/herramientas/poblacion_seccion_historica.py", self.raiz / "motor/herramientas/poblacion_seccion_historica.py")
         shutil.copy(ROOT / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt",
                     self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt")
         extra = "".join(f"{_sha(CONTENIDO[n])}  1  https://x/{n}\n" for n in ("30832.csv", "indicadores_seccion_censal_csv.zip"))
@@ -269,7 +269,7 @@ class ConHerramientaReal(Arbol):
         d.mkdir()
         for n in ("30832.csv", "indicadores_seccion_censal_csv.zip", "29005.csv"):
             shutil.copy(self.r2 / n, d / n)
-        r = subprocess.run(["python3", "-I", str(self.raiz / "herramientas/poblacion_seccion_historica.py"), "--atlas", str(d / "30832.csv"),
+        r = subprocess.run(["python3", "-I", str(self.raiz / "motor/herramientas/poblacion_seccion_historica.py"), "--atlas", str(d / "30832.csv"),
                             "--censo", str(d / "indicadores_seccion_censal_csv.zip"), "--oficial", str(d / "29005.csv"), "--seccionados", str(d),
                             "--sumas", str(self.raiz / "archivo/docs/ESTUDIOS/T357_PADRON_SECCION_2011_2020/SHA256SUMS.txt"),
                             str(self.raiz / "archivo/docs/ESTUDIOS/T364_POBLACION_SECCION_INTERPOLADA/SHA256SUMS.txt"), "--salida", str(d / "o")],

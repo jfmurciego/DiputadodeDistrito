@@ -1,8 +1,9 @@
 """T-737 (regresión de T-598b): el snapshot de EleccionesDB que lee el P12 desde R2 tiene productor, y todo producto «fijo» leído de R2 también.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-FECHA: 2026-12-05
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: ninguna (fichero nuevo)
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: la P00 de aut18 y aut19 (run 47507292269) salió con 51 en P12: sin el snapshot en R2 ni en Actions y sin ningún paso que lo subiera.
@@ -30,8 +31,8 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
-HERR = ROOT / "herramientas" / "regenerar_snapshot_eleccionesdb.py"
-REGISTRO = ROOT / "configuracion" / "procedencia_eleccionesdb_legacy.json"
+HERR = ROOT / "motor/herramientas" / "regenerar_snapshot_eleccionesdb.py"
+REGISTRO = ROOT / "motor/configuracion" / "procedencia_eleccionesdb_legacy.json"
 PIN_REAL = "668f8eeefe0c19f427367ee2b44f0050c30b93d39f7300fad3d6f381966d91fc"  # literal: ELECCIONESDB_SNAPSHOT_SHA256 de P10
 
 # Productos fijos de R2 (ci-productos/fijos/<nombre>): quién los produce y quién los lee. Literal, no recalculado del código.
@@ -205,9 +206,9 @@ class EnsayoP12Aut18(unittest.TestCase):
 
     def _run_paso(self, job: str, nombre: str, **extra):
         run = next(p["run"] for p in self.doc["jobs"][job]["steps"] if p.get("name") == nombre)
-        if "configuracion/procedencia_eleccionesdb_legacy.json" in run:  # el pin del ensayo no es el real: su propio registro de procedencia
-            run = run.replace("configuracion/procedencia_eleccionesdb_legacy.json", str(_registro(self.tmp, self.pin)))
-        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT),
+        if "motor/configuracion/procedencia_eleccionesdb_legacy.json" in run:  # el pin del ensayo no es el real: su propio registro de procedencia
+            run = run.replace("motor/configuracion/procedencia_eleccionesdb_legacy.json", str(_registro(self.tmp, self.pin)))
+        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT / "motor"),
                "ELECCIONESDB_SNAPSHOT_SHA256": self.pin, "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": os.devnull,
                "GITHUB_STEP_SUMMARY": str(self.tmp / "resumen"), "RUNNER_TEMP": str(self.tmp / "rt")}
         env.update(extra)
@@ -219,7 +220,7 @@ class EnsayoP12Aut18(unittest.TestCase):
         run = next(p["run"] for p in self.doc["jobs"]["p12_electorales"]["steps"]
                    if p.get("name") == "Recuperar snapshot EleccionesDB durable y verificar huella")
         run = self._t.con_ruta_absoluta(run)
-        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT),
+        env = {**os.environ, **{k: v for k, v in self.r2.items() if k != "PATH_R2"}, "PATH": self.path, "PYTHONPATH": str(ROOT / "motor"),
                "ELECCIONESDB_SNAPSHOT_SHA256": self.pin, "GITHUB_REPOSITORY": "o/r", "GITHUB_OUTPUT": os.devnull}
         w = self.tmp / "w"
         if w.exists():
@@ -347,7 +348,7 @@ class ProductosFijos(unittest.TestCase):
                 self.assertTrue(productores.get(fijo), f"{fijo}: sin productor")
 
     def test_nadie_mas_lee_ci_productos_fijos(self):
-        permitidos = {"herramientas/producto_r2.py", "herramientas/regenerar_snapshot_eleccionesdb.py"}
+        permitidos = {"motor/herramientas/producto_r2.py", "motor/herramientas/regenerar_snapshot_eleccionesdb.py"}
         for base in ("herramientas", ".github/workflows"):
             for f in sorted((ROOT / base).rglob("*")):
                 if not f.is_file() or f.suffix not in {".py", ".yml", ".sh"} or f.relative_to(ROOT).as_posix() in permitidos:

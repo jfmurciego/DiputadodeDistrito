@@ -200,7 +200,7 @@ class ControlesNegativos(unittest.TestCase):
     def test_job_nuevo_con_poda_sin_puerta(self):
         def f(d):
             d["p70-archivo.yml"]["jobs"]["otra_poda"] = {"runs-on": "ubuntu-24.04", "permissions": {"contents": "read"},
-                                                          "steps": [{"run": "python3 herramientas/podar_r2.py --ejecutar"}]}
+                                                          "steps": [{"run": "python3 motor/herramientas/podar_r2.py --ejecutar"}]}
         malos = self.mutar(f)
         self.assertTrue(any("otra_poda" in m and "sin una puerta" in m for m in malos), malos)
 

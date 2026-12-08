@@ -2,8 +2,10 @@
 """T-396 (D-153): secciones con población sin geometría en el seccionado del año → asignada / excluida / APARTADA.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-11-23 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t396_sin_seccionado_v1.1.0_20261123.py
+VERSIÓN: 1.2.1 · FECHA: 2026-11-23 · ESTADO: candidato
+CAMBIOS: 1.2.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t396_sin_seccionado_v1.2.0_20261207.py
+ANTERIOR (1.2.0): legacy/tests/test_t396_sin_seccionado_v1.1.0_20261123.py
 CAMBIOS: 1.2.0: T-448 (D-200): sucesora sin fila que contiene la sección al 100 % con el centroide y en el mismo municipio → asignada y
   la sucesora nace `reasignada`; controles negativos (contención parcial, otro municipio, punto representativo). 1.1.0: T-402: `materializar` normaliza la geometría; con zip falso se parchea `_normalizar_seccionado`. 1.0.0: fichero nuevo.
 MOTIVO: T-396. Geometrías y tabla sintéticas (valores esperados escritos a mano, no recalculados); sin red.
@@ -20,7 +22,7 @@ from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import contrato_historico_epoca as che  # noqa: E402
 from test_t365_historico_epoca import BASE, _contrato_sintetico, _sha  # noqa: E402
@@ -156,9 +158,9 @@ class MaterializarConSinSeccionado(unittest.TestCase):
     def _arbol(self, d: Path, resuelto: dict | None, sin_resolver: list, estado: str = "LISTA"):
         import yaml
         root, fuentes = d / "root", d / "fuentes"
-        (root / "territorios/nac22/config").mkdir(parents=True)
+        (root / "motor/territorios/nac22/config").mkdir(parents=True)
         fuentes.mkdir()
-        base = root / "territorios/nac22/config/nac22_2025.yaml"
+        base = root / "motor/territorios/nac22/config/nac22_2025.yaml"
         base.write_text(yaml.safe_dump(BASE), encoding="utf-8")
         (fuentes / "seccionado_2020.zip").write_bytes(b"zip")
         (fuentes / "tabla.csv").write_text(
@@ -189,7 +191,7 @@ class MaterializarConSinSeccionado(unittest.TestCase):
                 out = che.materializar("2019-11", "nac22", fuentes, root, cpath)
             import yaml
             cfg = yaml.safe_load(out.read_text(encoding="utf-8"))
-            pob = root / cfg["io"]["input"]["population_cip"]["paths"][0]
+            pob = root / "motor" / cfg["io"]["input"]["population_cip"]["paths"][0]  # valor relativo a motor/
             self.assertEqual(pob.read_text(encoding="utf-8").splitlines()[1:],
                              ["2020,2200101001,17,dato", "2020,2200101002,20,dato"])
 

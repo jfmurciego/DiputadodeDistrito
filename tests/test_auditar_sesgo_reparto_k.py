@@ -29,7 +29,7 @@ class RepartoKTest(unittest.TestCase):
 
     def test_governed_evidence_closes_c04(self):
         payload = json.loads(
-            (ROOT / "configuracion/auditoria_reparto_k.json").read_text(encoding="utf-8")
+            (ROOT / "motor/configuracion/auditoria_reparto_k.json").read_text(encoding="utf-8")
         )
         report = build_report(payload)
         self.assertEqual(report["decision"], "CLOSED_MEASURED_AND_PUBLISHED")

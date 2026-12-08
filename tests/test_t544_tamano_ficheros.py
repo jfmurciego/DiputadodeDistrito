@@ -11,7 +11,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-LISTA = ROOT / "configuracion" / "excepciones_tamano_ficheros.tsv"
+LISTA = ROOT / "motor/configuracion" / "excepciones_tamano_ficheros.tsv"
 LIMITE = 1_000_000  # bytes
 
 
@@ -44,6 +44,11 @@ def leer_excepciones(lista: Path) -> dict[str, int]:
     return excepciones
 
 
+def _logico(ruta: str) -> str:
+    """T-754: la lista (dato del motor) nombra lo que vive bajo motor/ sin ese prefijo; lo demás, por su ruta en el repo."""
+    return ruta[len("motor/"):] if ruta.startswith("motor/") else ruta
+
+
 def infracciones(raiz: Path, excepciones: dict[str, int], versionados: list[str] | None = None) -> list[str]:
     """Con índice de git (el parámetro o `git ls-files`) se comprueba todo. Sin él (imagen de la CI, que no trae `.git`
     ni los ficheros que `.dockerignore` excluye) solo se miden los ficheros presentes: «ya no existe» no se puede
@@ -60,14 +65,15 @@ def infracciones(raiz: Path, excepciones: dict[str, int], versionados: list[str]
         tamano = ruta_abs.stat().st_size
         if tamano <= LIMITE:
             continue
-        if ruta not in excepciones:
+        nombre = _logico(ruta)
+        if nombre not in excepciones:
             fallos.append(f"{ruta}: {tamano} bytes, más de {LIMITE} y fuera de la lista")
-        elif tamano > excepciones[ruta]:
-            fallos.append(f"{ruta}: crece de {excepciones[ruta]} a {tamano} bytes")
+        elif tamano > excepciones[nombre]:
+            fallos.append(f"{ruta}: crece de {excepciones[nombre]} a {tamano} bytes")
     if con_indice:
-        indice = set(versionados)
+        indice = {_logico(r): r for r in versionados}
         for ruta in sorted(excepciones):
-            ruta_abs = raiz / ruta
+            ruta_abs = raiz / indice.get(ruta, ruta)
             if ruta not in indice or not ruta_abs.is_file():
                 fallos.append(f"{ruta}: está en la lista y ya no existe; borra la línea")
             elif ruta_abs.stat().st_size <= LIMITE:

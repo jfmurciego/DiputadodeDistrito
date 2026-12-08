@@ -6,9 +6,9 @@ on:
     paths:
       - '.github/workflows/diagnostico-fuentes-electorales-pendientes.yml'
       - '.github/workflows/verificar-andalucia-2026-provisional.yml'
-      - 'herramientas/adaptador_minsait_csv.py'
-      - 'territorios/extremadura/config/elecciones/fuentes_oficiales_2025.yaml'
-      - 'territorios/extremadura/config/elecciones/bloqueo_fuente_oficial_2025.json'
+      - 'motor/herramientas/adaptador_minsait_csv.py'
+      - 'motor/territorios/extremadura/config/elecciones/fuentes_oficiales_2025.yaml'
+      - 'motor/territorios/extremadura/config/elecciones/bloqueo_fuente_oficial_2025.json'
 
 permissions:
   contents: read

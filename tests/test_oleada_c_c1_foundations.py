@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class OleadaCC1Foundations(unittest.TestCase):
     def test_campaign_example_is_declarative_and_inherits_territorial_method(self):
-        data=yaml.safe_load((ROOT/"orchestracion/campanas/c1-ejemplo.yaml").read_text(encoding="utf-8"))
+        data=yaml.safe_load((ROOT/"motor/orchestracion/campanas/c1-ejemplo.yaml").read_text(encoding="utf-8"))
         self.assertEqual(data["schema"],"ddd-campaign/1.0")
         self.assertEqual(data["environment"],"test")
         self.assertFalse(data["publish_result"])
@@ -25,7 +25,7 @@ class OleadaCC1Foundations(unittest.TestCase):
             self.assertNotIn("optimization_algorithm",row)
 
     def test_aragon_candidate_only_adds_missing_semantics_and_metrics(self):
-        data=yaml.safe_load((ROOT/"configuracion/oleada_c/comunidades_interes_candidatas.yaml").read_text(encoding="utf-8"))
+        data=yaml.safe_load((ROOT/"motor/configuracion/oleada_c/comunidades_interes_candidatas.yaml").read_text(encoding="utf-8"))
         aragon=data["territories"]["aut02"]
         self.assertEqual(aragon["semantics"],"SOFT_OBJECTIVE")
         self.assertEqual(aragon["integration_status"],"DESIGN_ONLY")
@@ -47,16 +47,16 @@ class OleadaCC1Foundations(unittest.TestCase):
         self.assertEqual(coi["semantics"],"SOFT_OBJECTIVE")
 
     def test_source_hash_matches_real_file_when_present(self):
-        source=ROOT/"inputs/COMARCAS.csv"
+        source=ROOT/"motor/inputs/COMARCAS.csv"
         expected="ac750499cc180c1241465a42b089044cd3095850b078113bc900b1a33538899a"
         if source.is_file():
             self.assertEqual(hashlib.sha256(source.read_bytes()).hexdigest(),expected)
-        manifest=(ROOT/"inputs/MANIFEST.sha256").read_text(encoding="utf-8")
+        manifest=(ROOT/"motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
         self.assertIn(f"{expected}  inputs/COMARCAS.csv",manifest)
 
     def test_read_model_has_lineage_and_publications(self):
         payload=build(ROOT,"2025")
-        self.assertEqual(len(payload["territories"]),19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(payload["territories"]),19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
         self.assertGreaterEqual(len(payload["publications"]),1)
         for row in payload["territories"]:
             for key in ("source_commit","artifact_sha256","release_tag","doi","attestation_verified","osf_registration"):
@@ -68,11 +68,11 @@ class OleadaCC1Foundations(unittest.TestCase):
     def test_side_effect_free_in_temporary_tree(self):
         with tempfile.TemporaryDirectory() as td:
             root=Path(td)
-            (root/"configuracion/oleada_c").mkdir(parents=True)
-            (root/"orchestracion/campanas").mkdir(parents=True)
-            (root/"inputs").mkdir(parents=True)
-            (root/"territorios/demo/config").mkdir(parents=True)
-            (root/"configuracion/catalogo_preparacion.yaml").write_text(
+            (root/"motor/configuracion/oleada_c").mkdir(parents=True)
+            (root/"motor/orchestracion/campanas").mkdir(parents=True)
+            (root/"motor/inputs").mkdir(parents=True)
+            (root/"motor/territorios/demo/config").mkdir(parents=True)
+            (root/"motor/configuracion/catalogo_preparacion.yaml").write_text(
                 """schema: ddd-preparation-catalog/1.1
 default_edition: '2025'
 territories:
@@ -88,13 +88,13 @@ territories:
       production_authorization: NONE
       territorial_certification: NOT_CERTIFIED
 """,encoding="utf-8")
-            (root/"territorios/demo/config/demo_2025.yaml").write_text(
+            (root/"motor/territorios/demo/config/demo_2025.yaml").write_text(
                 "io:\n  input: {}\nmodulos: {}\n",encoding="utf-8")
-            (root/"configuracion/oleada_c/comunidades_interes_candidatas.yaml").write_text(
+            (root/"motor/configuracion/oleada_c/comunidades_interes_candidatas.yaml").write_text(
                 "schema: ddd-community-interest-candidates/1.0\nterritories: {}\n",encoding="utf-8")
-            (root/"configuracion/publicaciones.yaml").write_text(
+            (root/"motor/configuracion/publicaciones.yaml").write_text(
                 "schema: ddd-publication-catalog/1.0\npublications: []\n",encoding="utf-8")
-            (root/"inputs/MANIFEST.sha256").write_text("",encoding="utf-8")
+            (root/"motor/inputs/MANIFEST.sha256").write_text("",encoding="utf-8")
             def fingerprint():
                 return {p.relative_to(root).as_posix():hashlib.sha256(p.read_bytes()).hexdigest() for p in root.rglob("*") if p.is_file()}
             before=fingerprint()

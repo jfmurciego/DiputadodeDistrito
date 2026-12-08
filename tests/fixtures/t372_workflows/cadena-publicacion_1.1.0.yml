@@ -38,6 +38,9 @@ concurrency:
   cancel-in-progress: false
   queue: max
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   resolver:
     name: Resolver run origen y comprobar artefactos
@@ -63,7 +66,7 @@ jobs:
           MODO: ${{ inputs.modo }}
         run: |
           set -euo pipefail
-          if ! out="$(python3 herramientas/resolver_cadena_publicacion.py --root . --run-id "$RUN")"; then
+          if ! out="$(python3 motor/herramientas/resolver_cadena_publicacion.py --root . --run-id "$RUN")"; then
             echo "::error::CADENA_BLOQUEADA: $(jq -r '.reasons | join(", ")' <<<"$out")"; exit 1
           fi
           echo "$out" | jq .

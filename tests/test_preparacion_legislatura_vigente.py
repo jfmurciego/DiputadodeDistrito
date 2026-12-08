@@ -30,10 +30,10 @@ from herramientas.resolver_preparacion_legislatura import _electoral_plan, resol
 from herramientas.catalogo_territorios import load_pilot_territories  # noqa: E402
 from ddd_core.territorio_ids import ruta_existente  # noqa: E402  (T-220)
 ROOT = Path(__file__).resolve().parents[1]
-MATRIX = ROOT / "configuracion/preparacion_legislatura_vigente.yaml"
-REGISTRY = ROOT / "configuracion/registro_electoral.yaml"
-TEMPORAL = ROOT / "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
-CATALOG = ROOT / "configuracion/catalogo_preparacion.yaml"
+MATRIX = ROOT / "motor/configuracion/preparacion_legislatura_vigente.yaml"
+REGISTRY = ROOT / "motor/configuracion/registro_electoral.yaml"
+TEMPORAL = ROOT / "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
+CATALOG = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
 
 
 _RAIZ_T349 = None
@@ -48,8 +48,8 @@ def _raiz_congelada_t349() -> Path:
         atexit.register(shutil.rmtree, td, True)
         raiz = td / "r"
         shutil.copytree(ROOT / "tests/fixtures/t349_flujo/raiz", raiz)
-        for d in ("modulos", "herramientas", "ddd_core"):
-            os.symlink(ROOT / d, raiz / d)
+        for d in ("modulos", "herramientas", "ddd_core"):  # T-754: el código vive en motor/; la raíz congelada es plana
+            os.symlink(ROOT / "motor" / d, raiz / d)
         _RAIZ_T349 = raiz
     return _RAIZ_T349
 
@@ -59,7 +59,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         completed = subprocess.run(
             [
                 sys.executable,
-                "herramientas/resolver_preparacion_legislatura.py",
+                "motor/herramientas/resolver_preparacion_legislatura.py",
                 "--root-dir",
                 ".",
                 "--territory",
@@ -136,10 +136,10 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_2026_temporal_decision_fails_closed_without_approval(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            shutil.copy2(MATRIX, root / "configuracion/preparacion_legislatura_vigente.yaml")
-            shutil.copy2(REGISTRY, root / "configuracion/registro_electoral.yaml")
-            shutil.copy2(TEMPORAL, root / "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json")
+            (root / "motor/configuracion").mkdir(parents=True)
+            shutil.copy2(MATRIX, root / "motor/configuracion/preparacion_legislatura_vigente.yaml")
+            shutil.copy2(REGISTRY, root / "motor/configuracion/registro_electoral.yaml")
+            shutil.copy2(TEMPORAL, root / "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json")
             with self.assertRaisesRegex(ValueError, "TERRITORIAL_REFERENCE_DECISION_MISSING"):
                 validate_matrix(root)
 
@@ -175,21 +175,21 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_temporal_substitution_without_preserved_evidence_blocks(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            shutil.copy2(MATRIX, root / "configuracion/preparacion_legislatura_vigente.yaml")
-            shutil.copy2(REGISTRY, root / "configuracion/registro_electoral.yaml")
+            (root / "motor/configuracion").mkdir(parents=True)
+            shutil.copy2(MATRIX, root / "motor/configuracion/preparacion_legislatura_vigente.yaml")
+            shutil.copy2(REGISTRY, root / "motor/configuracion/registro_electoral.yaml")
             with self.assertRaisesRegex(ValueError, "TEMPORAL_EVIDENCE_MISSING"):
                 validate_matrix(root)
 
     def test_temporal_response_digest_mismatch_blocks(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            shutil.copy2(MATRIX, root / "configuracion/preparacion_legislatura_vigente.yaml")
-            shutil.copy2(REGISTRY, root / "configuracion/registro_electoral.yaml")
+            (root / "motor/configuracion").mkdir(parents=True)
+            shutil.copy2(MATRIX, root / "motor/configuracion/preparacion_legislatura_vigente.yaml")
+            shutil.copy2(REGISTRY, root / "motor/configuracion/registro_electoral.yaml")
             evidence = json.loads(TEMPORAL.read_text(encoding="utf-8"))
             evidence["checks"]["population_by_section"]["preserved_response"] += " alterado"
-            target = root / "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
+            target = root / "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
             target.write_text(json.dumps(evidence), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "TEMPORAL_EVIDENCE_DIGEST_MISMATCH"):
                 validate_matrix(root)
@@ -382,7 +382,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
             "aut07": (35889595424, 35610439734, "37eecb1a37e7bde56246a04866b09056e73088c91064043604d9ba22bf015752"),
         }
         for territory, (product_run, source_run, package_sha) in cases.items():
-            path = ROOT / f"territorios/{territory}/evidencia/linaje_producto_territorial/{product_run}.json"
+            path = ROOT / f"motor/territorios/{territory}/evidencia/linaje_producto_territorial/{product_run}.json"
             lineage = json.loads(path.read_text(encoding="utf-8"))
             observation = lineage["producer_observation"]
             with self.subTest(territory=territory):
@@ -647,12 +647,12 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_failed_source_promotion_preserves_previous_product_receipt(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            (root / "territorios/demo/config").mkdir(parents=True)
-            product = root / "territorios/demo/evidencia/catalogo/territorial_product_2025.json"
+            (root / "motor/configuracion").mkdir(parents=True)
+            (root / "motor/territorios/demo/config").mkdir(parents=True)
+            product = root / "motor/territorios/demo/evidencia/catalogo/territorial_product_2025.json"
             product.parent.mkdir(parents=True)
             product.write_text('{"schema":"ddd.catalog-evidence/1.0","kind":"territorial_product"}\n', encoding="utf-8")
-            declaration = root / "territorios/demo/config/fuentes_oficiales.yaml"
+            declaration = root / "motor/territorios/demo/config/fuentes_oficiales.yaml"
             declaration.write_text(
                 "territory:\n  id: demo\n  business_name: Demo\n  edition: 2025\n  source_year: 2025\n",
                 encoding="utf-8",
@@ -670,7 +670,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                     }},
                 }],
             }
-            catalog_path = root / "configuracion/catalogo_preparacion.yaml"
+            catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog_path.write_text(yaml.safe_dump(catalog, sort_keys=False), encoding="utf-8")
             before_product = product.read_bytes()
             before_catalog = catalog_path.read_bytes()
@@ -694,11 +694,11 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
     def test_synthetic_pair_contains_effective_receipts_and_separate_geometry_key(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            (root / "configuracion").mkdir()
-            temporal = root / "configuracion/temporal.json"
+            (root / "motor/configuracion").mkdir(parents=True)
+            temporal = root / "motor/configuracion/temporal.json"
             temporal.write_text('{"ok":true}\n', encoding="utf-8")
             temporal_sha = hashlib.sha256(temporal.read_bytes()).hexdigest()
-            (root / "configuracion/catalogo_preparacion.yaml").write_text(
+            (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(
                 yaml.safe_dump({
                     "territories": [{
                         "territory_id": "demo",
@@ -796,7 +796,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
 
     def test_plan_exposes_package_state_and_precise_reason_for_all_19(self):
         plans = resolve(ROOT, "Todos")["plans"]
-        self.assertEqual(len(plans), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(plans), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
         for plan in plans:
             with self.subTest(territory=plan["territory_id"]):
                 self.assertIn(

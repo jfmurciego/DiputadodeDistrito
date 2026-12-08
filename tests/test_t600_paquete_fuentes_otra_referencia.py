@@ -28,7 +28,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 from herramientas import campana_estado as ce  # noqa: E402
 from herramientas import preflight_preparacion_fuente as pf  # noqa: E402
 import legislatura_vigente as lv  # noqa: E402
@@ -42,7 +42,7 @@ EVIDENCIA_2023_NAC43 = {
     "run_id": 43788811870, "artifact_name": "ddd-source-package-nac43-2025-43788811870",
     "artifact_sha256": "5174b3168e13504c903fcc4af736ed624fb2a068965fd699f8518ff6126620b8",
     "package_sha256": "39e68085a35ac7c4462d05d8c5960eb8dcaf0ab4cd36350153237f5954ee0608",
-    "receipt_path": "territorios/nac43/evidencia/fuentes_territoriales/2025/d12abc836856bbc046e1f255d710db720329aa8cc465edb0e6983bdd75ca7cae/43788811870/receipt.json",
+    "receipt_path": "motor/territorios/nac43/evidencia/fuentes_territoriales/2025/d12abc836856bbc046e1f255d710db720329aa8cc465edb0e6983bdd75ca7cae/43788811870/receipt.json",
     "territorial_identity_sha256": "d12abc836856bbc046e1f255d710db720329aa8cc465edb0e6983bdd75ca7cae",
     "compatibility_report_sha256": "88d633ac2f9eea7b0eb6448693dbde959499453e46382d4bdcb48b2fd2151236",
     "compatibility_identity_sha256": "a1f22be080fa0b3e66cd9138e5bdd58d6c8d60d0dead1ec9c7356d7df3282bb9",
@@ -75,10 +75,10 @@ class PreflightTerritorial(unittest.TestCase):
     def test_un_paquete_de_2025_verificado_se_reutiliza(self):
         with tempfile.TemporaryDirectory() as td:
             r = Path(td)
-            shutil.copytree(ROOT / "configuracion", r / "configuracion")
-            (r / "territorios/nac43/config").mkdir(parents=True)
-            shutil.copyfile(ROOT / "territorios/nac43/config/fuentes_oficiales.yaml", r / "territorios/nac43/config/fuentes_oficiales.yaml")
-            cat_path = r / "configuracion/catalogo_preparacion.yaml"
+            shutil.copytree(ROOT / "motor/configuracion", r / "motor/configuracion")
+            (r / "motor/territorios/nac43/config").mkdir(parents=True)
+            shutil.copyfile(ROOT / "motor/territorios/nac43/config/fuentes_oficiales.yaml", r / "motor/territorios/nac43/config/fuentes_oficiales.yaml")
+            cat_path = r / "motor/configuracion/catalogo_preparacion.yaml"
             cat = yaml.safe_load(cat_path.read_text(encoding="utf-8"))
             ev = next(t for t in cat["territories"] if t["territory_id"] == "nac43")["editions"]["2025"]["preparation_evidence"]
             ev.update(run_id=900, artifact_name="ddd-source-package-nac43-2025-900", artifact_sha256="a" * 64,
@@ -92,7 +92,7 @@ class PreflightTerritorial(unittest.TestCase):
     def test_la_cli_que_usa_p10_tampoco_lo_ofrece(self):
         with tempfile.TemporaryDirectory() as td:
             r = raiz_con_evidencia(Path(td), EVIDENCIA_2023_NAC43)
-            p = subprocess.run([sys.executable, str(ROOT / "herramientas/preflight_preparacion_fuente.py"), "--root-dir", str(r),
+            p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/preflight_preparacion_fuente.py"), "--root-dir", str(r),
                                 "--kind", "territorial", "--territory", "nac43", "--edition", "2025"],
                                capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(p.returncode, 0, p.stderr)
@@ -116,11 +116,11 @@ class SoloComprobar(unittest.TestCase):
 
 
 def raiz_con_evidencia(td: Path, cambios: dict, quitar=(), recibo: str | None = None) -> Path:
-    """Copia temporal (sin enlaces) de configuracion/ y de la declaración de nac43, con su preparation_evidence cambiada."""
-    shutil.copytree(ROOT / "configuracion", td / "configuracion")
-    (td / "territorios/nac43/config").mkdir(parents=True)
-    shutil.copyfile(ROOT / "territorios/nac43/config/fuentes_oficiales.yaml", td / "territorios/nac43/config/fuentes_oficiales.yaml")
-    cat_path = td / "configuracion/catalogo_preparacion.yaml"
+    """Copia temporal (sin enlaces) de motor/configuracion/ y de la declaración de nac43, con su preparation_evidence cambiada."""
+    shutil.copytree(ROOT / "motor/configuracion", td / "motor/configuracion")
+    (td / "motor/territorios/nac43/config").mkdir(parents=True)
+    shutil.copyfile(ROOT / "motor/territorios/nac43/config/fuentes_oficiales.yaml", td / "motor/territorios/nac43/config/fuentes_oficiales.yaml")
+    cat_path = td / "motor/configuracion/catalogo_preparacion.yaml"
     cat = yaml.safe_load(cat_path.read_text(encoding="utf-8"))
     ev = next(t for t in cat["territories"] if t["territory_id"] == "nac43")["editions"]["2025"]["preparation_evidence"]
     for k in quitar:
@@ -178,7 +178,7 @@ class PlanEnSecoTarragona(unittest.TestCase):
         self.assertEqual((fila["territory_id"], fila["accion"], fila["publicar"]), ("nac43", "solo_mapas", False))
         p = subprocess.run([sys.executable, "-m", "herramientas.resolver_ejecucion_completa", "--territory", "nac43", "--edition",
                             "2025", "--execution-mode", "from_start", "--root-dir", str(ROOT),
-                            "--catalog", str(ROOT / "configuracion/catalogo_preparacion.yaml")],
+                            "--catalog", str(ROOT / "motor/configuracion/catalogo_preparacion.yaml")],
                            capture_output=True, text=True, cwd=ROOT)
         self.assertEqual(p.returncode, 0, p.stderr[-400:])
         o = json.loads(p.stdout)

@@ -23,13 +23,13 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_2a_workflows"
 HUELLAS = {
-    "auto-merge": ("1.3.2", "893d08a77c02ad5fedd30c68d6c2b934567d0f3f21f383dc6f768d312f8228b1"),
-    "p10-fuentes": ("1.0.1", "7140bb4c99deb250d062d87bfedc8a90994a125dd24ca337b90e9c60f15a14f4"),
-    "p20-distritos": ("1.0.1", "2bccf96fe5a383e2d62fbe56084dc499fe49f63f92a632ded09253695c6b6db9"),
-    "p30-resultados-electorales": ("1.0.3", "a96802328fc7eb5cf9a0cc989ac0097f7b877067822b60ce13797d607f9947bb"),
-    "p40-publicacion": ("1.5.0", "f9bfc9012415b23bd47ac7cd8880846976f5d50789eb1f225117af3677bb3084"),
-    "p70-archivo": ("1.1.5", "0092333609053c45d365a17580ae71391d919ecbd3c93df1a4e8c6726ac5af1e"),
-    "p90-automatico": ("1.4.0", "ee91184ec9592f0b86da3c65755922ffb71687e36d64d8218967a9f60f91d7fa"),
+    "auto-merge": ("1.3.2", "a3de4bbdffc7d7e482a21967746e7f9d412eb681042e5b5c5435b6e9343a37f8"),
+    "p10-fuentes": ("1.0.1", "f88b708b070ded1796ec64de2ff235f4620ba1714016e57ce10bd9a4c24564bf"),
+    "p20-distritos": ("1.0.1", "813b45fe00501a606dff9f6bf64547bf27f9f22dca546f6967a78f316e247482"),
+    "p30-resultados-electorales": ("1.0.3", "7c3bffbce7ef737712e90cfb214c885339bc6ccce6af59dd576df68373b697bd"),
+    "p40-publicacion": ("1.5.0", "645733621a503317cd36ec5ded26706119278140ee6d11d0f68e0aa6f490693f"),
+    "p70-archivo": ("1.1.5", "baf383083b79cab93349a85cb35e645c71b176b176d50d8e79f6ac5266f3f5ff"),
+    "p90-automatico": ("1.4.0", "39d5edd44c3713d04df9ede06d5f1e802f7d8429e1ad1068e40a2a6e9b563c2e"),
 }
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {
@@ -91,6 +91,9 @@ class Huellas(Base):
             with self.subTest(workflow=n):
                 antes = cargar((FIX / f"{n}_{v}.yml").read_text(encoding="utf-8"))
                 texto = (WF / f"{n}.yml" if n != "auto-merge" else WF.parents[1] / "legacy" / "workflows" / "auto-merge_v1.3.5_20261201.yml").read_text(encoding="utf-8")  # T-596: retirado
+                if n == "auto-merge":  # T-754: la copia de legacy/ es de antes de la mudanza; la congelada está refijada con motor/
+                    from tests import _t754
+                    texto = _t754.a_motor_texto(texto, ".github/workflows/auto-merge.yml")
                 if n == "p30-resultados-electorales":  # T-460 (P30 1.0.5), posterior a la 2a: se deshace solo la tabla de bloques nacional
                     texto = texto.replace("bloques_partidos_2*.csv", "bloques_partidos_*.csv")
                 if n == "p40-publicacion":  # T-709 (P40 1.12.0), posterior a T-695: respaldo de R2 de la descarga completa

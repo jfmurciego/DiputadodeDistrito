@@ -16,12 +16,12 @@ on:
     paths:
       - '.github/workflows/f10-electoral-receipts-asturias-galicia.yml'
       - 'archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/**'
-      - 'territorios/principado_de_asturias/config/**'
-      - 'territorios/galicia/config/**'
-      - 'configuracion/catalogo_preparacion.yaml'
-      - 'herramientas/validar_paquete_electoral.py'
-      - 'herramientas/promover_catalogo_operacional.py'
-      - 'herramientas/estado_derivado_f10.py'
+      - 'motor/territorios/principado_de_asturias/config/**'
+      - 'motor/territorios/galicia/config/**'
+      - 'motor/configuracion/catalogo_preparacion.yaml'
+      - 'motor/herramientas/validar_paquete_electoral.py'
+      - 'motor/herramientas/promover_catalogo_operacional.py'
+      - 'motor/herramientas/estado_derivado_f10.py'
       - 'tests/test_f10_asturias_galicia_receipt_candidates.py'
 
 permissions:
@@ -36,9 +36,9 @@ jobs:
       matrix:
         include:
           - territory_id: principado_de_asturias
-            params: territorios/principado_de_asturias/config/principado_de_asturias_2025.yaml
+            params: motor/territorios/principado_de_asturias/config/principado_de_asturias_2025.yaml
           - territory_id: galicia
-            params: territorios/galicia/config/galicia_2025.yaml
+            params: motor/territorios/galicia/config/galicia_2025.yaml
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -53,7 +53,7 @@ jobs:
         run: |
           set -euo pipefail
           package="archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/$TERRITORY_ID"
-          python herramientas/validar_paquete_electoral.py \
+          python motor/herramientas/validar_paquete_electoral.py \
             --package "$package" --params "$PARAMS" \
             --territory-id "$TERRITORY_ID" --edition 2025 --root-dir . \
             --output "$RUNNER_TEMP/$TERRITORY_ID-validation.json"
@@ -87,8 +87,8 @@ jobs:
           set -euo pipefail
           python -m unittest tests.test_f10_asturias_galicia_receipt_candidates -v
           python -m unittest tests.test_catalogo_promocion_operacional tests.test_f10_derived_doors -v
-          python herramientas/catalogo_preparacion.py --root-dir . validate
-          python herramientas/estado_derivado_f10.py --root . > "$RUNNER_TEMP/f10-derived.json"
+          python motor/herramientas/catalogo_preparacion.py --root-dir . validate
+          python motor/herramientas/estado_derivado_f10.py --root . > "$RUNNER_TEMP/f10-derived.json"
           python - "$RUNNER_TEMP/f10-derived.json" <<'PY'
           import json, sys
           result = json.load(open(sys.argv[1], encoding="utf-8"))

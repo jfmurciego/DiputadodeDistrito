@@ -30,7 +30,7 @@ No repetir estos paquetes salvo que cambie materialmente su contrato o evidencia
 
 - [ ] **R040 — Prueba ciega.** Permanece bloqueada hasta autorización explícita del usuario.
 
-Cuando se autorice, la prueba debe demostrar si un territorio nuevo puede recorrer la misma cadena sin tocar `.github/workflows/`, `modulos/` ni `ddd_core`. No se permite introducir lógica específica para forzar un PASS. La Rioja y después Cantabria eran los casos previstos históricamente, pero su ejecución no se deduce de este documento: requiere orden expresa en la sesión activa.
+Cuando se autorice, la prueba debe demostrar si un territorio nuevo puede recorrer la misma cadena sin tocar `.github/workflows/`, `motor/modulos/` ni `ddd_core`. No se permite introducir lógica específica para forzar un PASS. La Rioja y después Cantabria eran los casos previstos históricamente, pero su ejecución no se deduce de este documento: requiere orden expresa en la sesión activa.
 
 ## 4. Trabajo permitido mientras R040 esté bloqueado
 

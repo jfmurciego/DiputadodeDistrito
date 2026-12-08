@@ -1,7 +1,8 @@
 """T-703: los puentes de los contratos nac*_2025 solo usan códigos que existen en la edición del contrato.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 """
 import hashlib
@@ -113,7 +114,7 @@ class ContratosRepositorio(unittest.TestCase):
     def test_los_puentes_retirados_ya_no_estan_en_el_contrato_vigente(self):
         self.assertEqual({t for t, _, _ in self._retirados()}, {"nac25", "congreso350_lerida"})
         for terr, _, _ in self._retirados():
-            actual = yaml.safe_load((ROOT / "territorios" / terr / "config" / f"{terr}_2025.yaml").read_text(encoding="utf-8"))
+            actual = yaml.safe_load((ROOT / "motor/territorios" / terr / "config" / f"{terr}_2025.yaml").read_text(encoding="utf-8"))
             self.assertEqual(actual["modulos"]["modulo_02_construir_adyacencias"]["topology_bridges"], [])
 
     def test_la_copia_anterior_en_legacy_conserva_el_puente_retirado(self):
@@ -139,18 +140,18 @@ class ContratosRepositorio(unittest.TestCase):
             self.assertNotEqual(f["naturaleza"], "sin clasificar", f)
         apartadas = {(f["territorio"], f["u"]) for f in self.tabla["puentes"] if f["tipo"].startswith("administrative_components")}
         self.assertEqual(apartadas, {("aut09", "2523403001")})
-        self.assertIn("2523403001", (ROOT / "territorios/aut09/config/aut09_2025.yaml").read_text(encoding="utf-8"))
+        self.assertIn("2523403001", (ROOT / "motor/territorios/aut09/config/aut09_2025.yaml").read_text(encoding="utf-8"))
 
     def test_las_fuentes_de_la_tabla_son_las_versionadas(self):
         # Estable frente a cambios del manifiesto del espejo (T-683c lo reescribe al añadir ediciones): lo que fija la
         # edición son los sha256 de sus 52 piezas, inmutables, que la tabla congela; el sha256 del manifiesto entero
         # solo es la constancia de con cuál se generó y no se compara con el fichero vivo.
         f = self.tabla["fuentes"]
-        release, piezas = cp.piezas_de_edicion(json.loads((ROOT / "orchestracion/espejo_ine_ogc_secciones.json").read_text(encoding="utf-8")))
+        release, piezas = cp.piezas_de_edicion(json.loads((ROOT / "motor/orchestracion/espejo_ine_ogc_secciones.json").read_text(encoding="utf-8")))
         self.assertEqual(f["espejo"]["release"], release)
         self.assertEqual(f["espejo"]["piezas"], {p["cpro"]: p["sha256"] for p in piezas if p["cpro"] != "padron"})
         self.assertEqual(len(f["espejo"]["piezas"]), 52)
-        self.assertEqual(f["tabla"]["sha256"], hashlib.sha256((ROOT / f["tabla"]["csv"]).read_bytes()).hexdigest())
+        self.assertEqual(f["tabla"]["sha256"], hashlib.sha256((ROOT / "motor" / f["tabla"]["csv"]).read_bytes()).hexdigest())
 
     def test_tremp_retirado_con_contacto_y_solape_geometrico_comprobados(self):
         tremp = [f for f in self.puentes if f["accion"] == "retirar"]

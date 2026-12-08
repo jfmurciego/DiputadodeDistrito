@@ -77,7 +77,7 @@ incrementales y se adoptan por PR propia si el planificador las encarga.
 
 ## Validación y reconsideración
 
-Se comprueba con `documentacion/ARQUITECTURA/MADUREZ.md` y las métricas de `orchestracion/metricas_proceso.json`
+Se comprueba con `documentacion/ARQUITECTURA/MADUREZ.md` y las métricas de `motor/orchestracion/metricas_proceso.json`
 (`metricas-proceso.yml`). Reconsiderar si:
 - la capa E (Coordinador y planificador como chats separados) no muestra beneficio medido en dos olas: menos
   fusiones indebidas o menos tiempo de cierre por tarea frente a la semana del 02 al 07-11;

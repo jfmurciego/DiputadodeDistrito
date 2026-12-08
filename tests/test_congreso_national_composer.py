@@ -172,7 +172,7 @@ class NationalCompositionTests(unittest.TestCase):
             root = Path(temporary)
             contract = root / "contract.json"
             original = json.loads((Path(__file__).resolve().parents[1]
-                                   / "territorios/congreso/contrato_congreso_2026.json").read_text())
+                                   / "motor/territorios/congreso/contrato_congreso_2026.json").read_text())
             rows = original["quotas_by_origin_unit"]
             row01, row02 = next(row for row in rows if row["code"] == "01"), next(
                 row for row in rows if row["code"] == "02")

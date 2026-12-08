@@ -26,9 +26,9 @@ Seguir afinando Aragón entra ya en grano fino. La siguiente prueba de madurez e
 ### Decisiones
 - un solo repositorio;
 - una sola rama permanente `main`;
-- un solo motor común en `ddd_core/`, `modulos/`, `herramientas/`;
-- cada territorio vive en `territorios/<id>/` con configuración, inputs, docs y tests;
-- Aragón pasa a `territorios/aragon/` como referencia validada;
+- un solo motor común en `motor/ddd_core/`, `motor/modulos/`, `motor/herramientas/`;
+- cada territorio vive en `motor/territorios/<id>/` con configuración, inputs, docs y tests;
+- Aragón pasa a `motor/territorios/aragon/` como referencia validada;
 - Castilla y León se crea como segundo paquete y prueba de generalización;
 - Extremadura será la siguiente prueba de reutilización;
 - rutas raíz históricas de Aragón se mantienen temporalmente como compatibilidad hasta generalizar el workflow.
@@ -69,7 +69,7 @@ Con `chunk_ratio=0.20` se construyen 521 unidades de partición sobre las 964 se
 Frente al enfoque abierto por sección, el estado entregado a M05 reduce fuertemente el churn y la fragmentación municipal.
 
 ### EXT-05 / EXT-06 — swap-polish 1×1
-EXT-05 demostró que el estado c020 después del motor M05 v7.4.0 estaba en un mínimo de movimientos simples pero todavía tenía swaps 1×1 válidos. Se creó `ddd_core/m05_swap_polish.py`, fase C determinista y opt-in.
+EXT-05 demostró que el estado c020 después del motor M05 v7.4.0 estaba en un mínimo de movimientos simples pero todavía tenía swaps 1×1 válidos. Se creó `motor/ddd_core/m05_swap_polish.py`, fase C determinista y opt-in.
 
 M05 wrapper evoluciona a v7.5.2 manteniendo el motor base v7.4.0. El informe distingue explícitamente `version=7.4.0` del motor y `wrapper_version=7.5.2`. R015 vuelve a PASS completo tras esta corrección semántica.
 
@@ -120,7 +120,7 @@ Run `34646703254` prueba ocho semillas M04 sobre el mismo c020 manteniendo M05 e
 Decisión: no se implanta un falso multistart. Antes de introducir aleatoriedad hay que definir variantes reales y una función explícita para compararlas.
 
 ### EXT-11 — métrica global de fragilidad
-Se crea `herramientas/auditar_fragilidad_topologica.py`. La firma topológica es:
+Se crea `motor/herramientas/auditar_fragilidad_topologica.py`. La firma topológica es:
 `[distritos_con_articulaciones, unidades_articulacion, suma_lobulos_minimos/target, max_lobulo_minimo/target]`.
 
 Run `34647283785` mide:
@@ -149,7 +149,7 @@ Run `34647645087` aplica únicamente `10:10059:P` y ejecuta después M05. Result
 Conclusión: una intervención topológica mínima sobre M04 sobrevive a M05 y mejora claramente robustez, pero no resuelve los dos outliers y paga una pequeña penalización poblacional.
 
 ### EXT-13 iterativo — pulido topológico protegido antes de M05
-Se crea `herramientas/pulir_topologia_m04.py` v1.0.0 como herramienta experimental, fuera del motor productivo. Aplica iterativamente solo movimientos que:
+Se crea `motor/herramientas/pulir_topologia_m04.py` v1.0.0 como herramienta experimental, fuera del motor productivo. Aplica iterativamente solo movimientos que:
 - preservan provincia y contigüidad;
 - mantienen `hard=0`;
 - no aumentan el número de outliers;

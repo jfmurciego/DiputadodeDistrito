@@ -15,7 +15,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import doble_vuelta as dv  # noqa: E402
 
 BL = {"A": "Izquierdas", "B": "Izquierdas", "C": "Derecha nacional", "D": "Derecha nacional", "E": "Nacionalistas"}
@@ -148,7 +148,7 @@ class SinCasar(unittest.TestCase):
 
 class Tabla(unittest.TestCase):
     def test_tabla_versionada_un_partido_un_bloque(self):
-        p = ROOT / "configuracion/bloques_partidos_2026-11-25.csv"
+        p = ROOT / "motor/configuracion/bloques_partidos_2026-11-25.csv"
         por = {}
         for f in csv.DictReader(open(p, encoding="utf-8")):
             por.setdefault(f["siglas"], set()).add(f["bloque_propuesto"])

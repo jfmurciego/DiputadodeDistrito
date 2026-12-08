@@ -14,7 +14,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import numeracion_publica as n  # noqa: E402
 
 
@@ -66,7 +66,7 @@ class ProductosPublicos(unittest.TestCase):
 
     def test_generadores_del_visor_usan_la_funcion(self):
         for f in ("generar_rotacion_visor", "generar_territorial_visor", "generar_secciones_visor"):
-            t = (ROOT / "herramientas" / f"{f}.py").read_text(encoding="utf-8")
+            t = (ROOT / "motor/herramientas" / f"{f}.py").read_text(encoding="utf-8")
             self.assertTrue("numero_publico" in t or 'p["distrito"]' in t, f)
         for js in ("visor/v2/v2.js",):
             self.assertNotRegex((ROOT / js).read_text(encoding="utf-8"), r"\.d\s*\)?\s*\+\s*1")

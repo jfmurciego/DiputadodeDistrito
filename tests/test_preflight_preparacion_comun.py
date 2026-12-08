@@ -16,7 +16,7 @@ WF03 = ROOT / ".github" / "workflows" / "../../tests/fixtures/p10_vistas/_p12-el
 
 
 def write_catalog(root: Path, state: dict):
-    path = root / "configuracion" / "catalogo_preparacion.yaml"
+    path = root / "motor/configuracion" / "catalogo_preparacion.yaml"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(
         yaml.safe_dump(
@@ -80,7 +80,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
     def test_electoral_registered_source_requires_receipt(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            receipt = root / "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+            receipt = root / "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
             receipt.parent.mkdir(parents=True)
             receipt.write_text(
                 json.dumps(
@@ -115,7 +115,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
     def test_electoral_receipt_for_previous_election_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            receipt = root / "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+            receipt = root / "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
             receipt.parent.mkdir(parents=True)
             receipt.write_text(json.dumps({
                 "schema": "ddd.catalog-evidence/1.0",
@@ -134,7 +134,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                     "electoral_source": "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
                 },
             })
-            (root / "configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
+            (root / "motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
                 "schema": "ddd-election-registry/1.0",
                 "edition": "2025",
                 "territories": {
@@ -154,7 +154,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
     def test_legacy_electoral_provenance_allows_contract_fallback_without_registered_artifact(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            receipt = root / "territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
+            receipt = root / "motor/territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
             receipt.parent.mkdir(parents=True)
             receipt.write_text(json.dumps({
                 "schema": "ddd-election-source-provenance/1.0",
@@ -169,7 +169,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                     "electoral_source": "territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
                 },
             })
-            (root / "configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
+            (root / "motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
                 "schema": "ddd-election-registry/1.0",
                 "edition": "2025",
                 "territories": {
@@ -189,7 +189,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
     def test_legacy_electoral_provenance_for_previous_election_is_rejected(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            receipt = root / "territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
+            receipt = root / "motor/territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
             receipt.parent.mkdir(parents=True)
             receipt.write_text(json.dumps({
                 "schema": "ddd-election-source-provenance/1.0",
@@ -204,7 +204,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
                     "electoral_source": "territorios/demo/evidencia/fuente_electoral_2026_procedencia.json"
                 },
             })
-            (root / "configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
+            (root / "motor/configuracion/registro_electoral.yaml").write_text(yaml.safe_dump({
                 "schema": "ddd-election-registry/1.0",
                 "edition": "2025",
                 "territories": {

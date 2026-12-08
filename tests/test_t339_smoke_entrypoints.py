@@ -25,14 +25,15 @@ DECLARA_ARGS = re.compile(r"argparse|parse_args|sys\.argv")
 SIN_ARGS_NO_EJECUTADOS = {}
 # Entrypoints con args pero que no responden a --help con código 0 (motivo obligatorio).
 HELP_RC_DISTINTO_DE_0 = {
-    "ddd_core/territorio_ids.py": "CLI mínima con sys.argv: --help imprime el uso y sale con 64 (sin efectos)",
-    "ddd_core/m04_seed_engine_v7412.py": "envoltorio con add_help=False y --params obligatorio: sale con 2 sin Traceback "
+    "motor/ddd_core/territorio_ids.py": "CLI mínima con sys.argv: --help imprime el uso y sale con 64 (sin efectos)",
+    "motor/ddd_core/m04_seed_engine_v7412.py": "envoltorio con add_help=False y --params obligatorio: sale con 2 sin Traceback "
                                          "(motor M04: no se toca; cambiarlo invalida huellas)",
 }
 TIMEOUT_S = 180
-# Resto de scripts con ``if __name__ == "__main__"`` que ningún workflow invoca (herramientas/, módulos, núcleo): con
+# Resto de scripts con ``if __name__ == "__main__"`` que ningún workflow invoca (motor/herramientas/, módulos, núcleo): con
 # argparse se prueba su --help; sin él, solo se carga sin ejecutar el main (runpy con run_name distinto de __main__).
-DIRS_EXTRA = ("herramientas", "ddd_core", "ddd_ensemble", "ddd_motor2", "modulos", "orchestracion", "infraestructura", "scripts")
+DIRS_EXTRA = ("motor/herramientas", "motor/ddd_core", "motor/ddd_ensemble", "motor/ddd_motor2", "motor/modulos", "motor/orchestracion",
+              "infraestructura", "scripts")
 GUARDA_MAIN = re.compile(r"if\s+__name__\s*==\s*['\"]__main__['\"]")
 ARGPARSE = re.compile(r"argparse|parse_args")
 CARGA_SIN_MAIN = "import runpy,sys; runpy.run_path(sys.argv[1], run_name='ddd_smoke_t339')"
@@ -40,8 +41,8 @@ CARGA_SIN_MAIN = "import runpy,sys; runpy.run_path(sys.argv[1], run_name='ddd_sm
 
 def _es_del_repo(modulo):
     top = modulo.split(".")[0]
-    return (ROOT / top).is_dir() or (ROOT / f"{top}.py").is_file() or any(
-        (ROOT / d / f"{top}.py").is_file() for d in ("herramientas", "ddd_core", "modulos"))
+    return (ROOT / top).is_dir() or (ROOT / "motor" / top).is_dir() or (ROOT / f"{top}.py").is_file() or any(
+        (ROOT / "motor" / d / f"{top}.py").is_file() for d in ("herramientas", "ddd_core", "modulos"))
 
 
 def entrypoints():
@@ -53,7 +54,7 @@ def entrypoints():
             if modulo:
                 if modulo in EXCLUIDOS:
                     continue
-                fichero = modulo.replace(".", "/") + ".py"
+                fichero = "motor/" + modulo.replace(".", "/") + ".py"  # T-754: -m con PYTHONPATH=<raíz>/motor
                 args = ["-m", modulo]
             else:
                 fichero, args = ruta, [ruta]
@@ -81,7 +82,7 @@ def _entorno(fuentes):
     env = {k: v for k, v in os.environ.items() if k not in ("PYTHONPATH", "PYTHONSTARTUP")}
     # Como el workflow: solo se añade PYTHONPATH si TODAS las fuentes que lo invocan lo fijan.
     if all("PYTHONPATH" in f.read_text(encoding="utf-8", errors="replace") for f in fuentes):
-        env["PYTHONPATH"] = str(ROOT)
+        env["PYTHONPATH"] = str(ROOT / "motor")  # T-754: los workflows fijan PYTHONPATH=<workspace>/motor
     return env
 
 
@@ -111,10 +112,10 @@ def _probar(item):
 def _probar_extra(item):
     fichero, modo = item
     env = {k: v for k, v in os.environ.items() if k != "PYTHONSTARTUP"}
-    env["PYTHONPATH"] = str(ROOT)
+    env["PYTHONPATH"] = str(ROOT / "motor")
     # Dentro de un paquete (con __init__.py) los imports relativos exigen -m / import_module.
     paquete = (ROOT / fichero).with_name("__init__.py").is_file()
-    modulo = fichero[:-3].replace("/", ".")
+    modulo = fichero[:-3].removeprefix("motor/").replace("/", ".")
     if modo == "help":
         cmd = [sys.executable, "-m", modulo, "--help"] if paquete else [sys.executable, fichero, "--help"]
     elif paquete:
@@ -174,8 +175,8 @@ class SmokeEntrypoints(unittest.TestCase):
         # por la puerta esperada, nunca por el cargador (T-338).
         import tempfile
         with tempfile.TemporaryDirectory() as paquete:
-            r = subprocess.run([sys.executable, "herramientas/validar_fuentes_reanudacion.py",
-                                "--params", "territorios/aut11/config/aut11_2025.yaml",
+            r = subprocess.run([sys.executable, "motor/herramientas/validar_fuentes_reanudacion.py",
+                                "--params", "motor/territorios/aut11/config/aut11_2025.yaml",
                                 "--package", paquete, "--root-dir", "."],
                                cwd=ROOT, capture_output=True, text=True, stdin=subprocess.DEVNULL)
         self.assertNotEqual(r.returncode, 0)

@@ -6,7 +6,7 @@
 # MOTIVO: D-245 retira la 00 (`ejecucion-completa-proyecto.yml`) y la Legislatura (`preparacion-legislatura-vigente.yml`).
 #   Las cuatro funciones que el Planificador conserva y FROM_START_CONTRACT_BLOCK tienen sitio en p00-campana.yml o
 #   p00-cadena.yml; aquí, los equivalentes de las aserciones de la 00 que las fijaban (las de la 00 siguen en sus tests
-#   mientras el fichero exista). Sin red, sin R2 y sin escribir en territorios/: almacén y git temporales.
+#   mientras el fichero exista). Sin red, sin R2 y sin escribir en motor/territorios/: almacén y git temporales.
 import json
 import subprocess
 import sys
@@ -135,7 +135,7 @@ class FromStartContractBlock(Base):
         with tempfile.TemporaryDirectory() as d:
             plan = Path(d) / "plan.json"
             plan.write_text(json.dumps({**self.PLAN, "run_generate": False}), encoding="utf-8")
-            r = subprocess.run([sys.executable, str(ROOT / "herramientas/p00_funciones.py"), "plan", "--plan", str(plan),
+            r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/p00_funciones.py"), "plan", "--plan", str(plan),
                                 "--reutilizar", "false", "--modo-p20", "Ejecutar desde el principio", "--acreditar", "true"],
                                capture_output=True, text=True, cwd=d)
         self.assertEqual(r.returncode, 2)
@@ -144,7 +144,7 @@ class FromStartContractBlock(Base):
 
     def test_la_cadena_lo_ejecuta_antes_de_cualquier_fase(self):
         f = paso(self.j["plan"], "funciones")
-        self.assertIn("herramientas/p00_funciones.py plan --plan .ddd-cadena/plan.json", f["run"])
+        self.assertIn("motor/herramientas/p00_funciones.py plan --plan .ddd-cadena/plan.json", f["run"])
         self.assertEqual(self.j["p11"]["needs"], "plan")
         self.assertIn('"Ejecutar desde el principio") modo=from_start; reutilizar=false', paso(self.j["plan"], "plan")["run"])
 
@@ -173,7 +173,7 @@ class Replanificacion(Base):
         with tempfile.TemporaryDirectory() as d:  # por la CLI: código 2 y la causa impresa, sin salidas
             ruta = Path(d) / "plan.json"
             ruta.write_text(json.dumps(plan), encoding="utf-8")
-            r = subprocess.run([sys.executable, str(ROOT / "herramientas/p00_funciones.py"), "plan", "--plan", str(ruta),
+            r = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/p00_funciones.py"), "plan", "--plan", str(ruta),
                                 "--reutilizar", "true", "--modo-p20", "Reutilizar progreso existente", "--acreditar", "false",
                                 "--root-dir", str(ROOT)], capture_output=True, text=True, cwd=d)
         self.assertEqual((r.returncode, r.stdout), (2, ""))
@@ -183,7 +183,7 @@ class Replanificacion(Base):
         self.assertIsNone(pf.recibo_territorial(plan, root_dir=ROOT))
 
     def test_misma_funcion_que_la_00(self):
-        texto = (ROOT / "herramientas/p00_funciones.py").read_text(encoding="utf-8")
+        texto = (ROOT / "motor/herramientas/p00_funciones.py").read_text(encoding="utf-8")
         self.assertIn("from herramientas.resolver_ejecucion_completa import replan_generation_for_incompatible_product", texto)
         self.assertIn("resolve_territorial_source", texto)  # el recibo territorial, como `resolve-territorial` de la 00
 
@@ -243,12 +243,12 @@ class ParLegislaturaP00(Base):
         self.assertIn("--antes 20)", p20)  # P20 re-aplica el par (13 < 20)
 
     def test_las_rutas_del_par_se_pueden_capturar(self):
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import campana_estado as ce
         import campana_registro as cr
         patron = ce.rutas_robot(ROOT)
-        self.assertTrue(cr._admitida("territorios/aut11/evidencia/pares_fuentes/2025/" + "a" * 64 + ".json", patron))
-        self.assertTrue(cr._admitida("configuracion/catalogo_preparacion.yaml", patron))
+        self.assertTrue(cr._admitida("motor/territorios/aut11/evidencia/pares_fuentes/2025/" + "a" * 64 + ".json", patron))
+        self.assertTrue(cr._admitida("motor/configuracion/catalogo_preparacion.yaml", patron))
 
 
 class RecuperacionP00(Base):
@@ -299,7 +299,7 @@ class ManifiestoTerritorial(unittest.TestCase):
 
     def test_argumentos_del_manifiesto(self):
         import tempfile
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import campana_estado as ce
         import campana_registro as cr
         from tests.test_t379_3b_campana_registro import huellas_cadena

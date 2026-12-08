@@ -1,6 +1,8 @@
 """T-113: «histórico: generales 2019-11» del Gestor 2.0 planifica el paso A de T-83 por provincia.
 
-VERSIÓN: 1.1.3 · FECHA: 2026-12-07
+VERSIÓN: 1.1.4 · FECHA: 2026-12-07
+CAMBIOS: 1.1.4 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t113_gestor_historico_v1.1.3_20261207.py
 CAMBIOS 1.1.3 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS: 1.1.2 (T-591a-3c): `gestor_campanas_2 lanzar` ya no existe (se retiró con el Gestor): argparse lo rechaza con 2.
 ANTERIOR (1.1.1): legacy/tests/test_t113_gestor_historico_v1.1.1_20261112.py
@@ -8,7 +10,7 @@ CAMBIOS: 1.1.0 (T-247): el plan se evalúa sobre una raíz con el INDEX de M06 p
   tests/fixtures/t247_m06_publicados_52.json) y composiciones presentes; antes leía datos/abiertos/INDEX.json vivo, que
   reescribe la 05 del bot (9c0cab12 lo dejó en 17 territorios, sin Huesca) y ponía main en rojo sin tocar este código.
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: legacy/tests/test_t113_gestor_historico_v1.1.2_20261201.py
+ANTERIOR (1.1.3): legacy/tests/test_t113_gestor_historico_v1.1.2_20261201.py
 Valores esperados de fuentes independientes: códigos INE de provincia (Huesca 22, Teruel 44, Zaragoza 50) y las 52
 circunscripciones del Congreso. No se fija cuántas tienen M06 publicado (cambia con cada 00): lo no soportado se prueba
 con un territorio inexistente.
@@ -21,7 +23,7 @@ import unittest
 from pathlib import Path
 
 ROOT = REPO = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import gestor_campanas_2 as g  # noqa: E402
 import historico_campana as hc  # noqa: E402
 from ddd_core.territorio_ids import es_nacional, mismo_territorio  # noqa: E402  (T-220)
@@ -36,8 +38,15 @@ M06_PUBLICADOS = json.loads((REPO / "tests/fixtures/t247_m06_publicados_52.json"
 def raiz_congelada(m06: list[str], tmp: Path) -> Path:
     """Raíz enlazada al repositorio con el estado que lee el plan fijado: INDEX con ``m06`` y su composición."""
     for e in REPO.iterdir():
-        if e.name not in {".git", "datos"}:
+        if e.name not in {".git", "datos", "motor"}:
             (tmp / e.name).symlink_to(e)
+    (tmp / "motor/datos").mkdir(parents=True)  # T-754: la composición vive en motor/datos
+    for e in (REPO / "motor").iterdir():
+        if e.name != "datos":
+            (tmp / "motor" / e.name).symlink_to(e)
+    for e in (REPO / "motor/datos").iterdir():
+        if e.name != "composicion":
+            (tmp / "motor/datos" / e.name).symlink_to(e)
     (tmp / "datos").mkdir()
     for e in (REPO / "datos").iterdir():
         if e.name not in {"composicion", "abiertos"}:
@@ -47,9 +56,9 @@ def raiz_congelada(m06: list[str], tmp: Path) -> Path:
         if e.name != "INDEX.json":
             (tmp / "datos/abiertos" / e.name).symlink_to(e)
     (tmp / "datos/abiertos/INDEX.json").write_text(json.dumps({"territorios": {t: {} for t in m06}}), encoding="utf-8")
-    (tmp / "datos/composicion").mkdir()
+    (tmp / "motor/datos/composicion").mkdir()
     for t in m06:
-        (tmp / f"datos/composicion/{t}.csv").write_text("seccion,distrito,poblacion\n", encoding="utf-8")
+        (tmp / f"motor/datos/composicion/{t}.csv").write_text("seccion,distrito,poblacion\n", encoding="utf-8")
     return tmp
 
 
@@ -67,7 +76,7 @@ class Plan(unittest.TestCase):
         # Invariante: un territorio fuera de datos/abiertos/INDEX.json no entra en el plan aunque tenga composición.
         with tempfile.TemporaryDirectory() as td:
             root = raiz_congelada([t for t in M06_PUBLICADOS if not mismo_territorio(t, "nac22")], Path(td))
-            (root / "datos/composicion/congreso_huesca.csv").write_text("x\n", encoding="utf-8")
+            (root / "motor/datos/composicion/congreso_huesca.csv").write_text("x\n", encoding="utf-8")
             h = hc.plan(H["eleccion"], [{"territory_id": "nac22", "codigo": "22"},
                                         {"territory_id": "nac44", "codigo": "44"}], False, root)
             self.assertEqual(h["include"], [{"territorio": "nac44", "provincia": "44"}])
@@ -117,7 +126,7 @@ class Plan(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d) / "plan.json"
             p.write_text(json.dumps(plan, ensure_ascii=False), encoding="utf-8")
-            r = subprocess.run([sys.executable, "herramientas/gestor_campanas_2.py", "lanzar", "--plan", str(p)],
+            r = subprocess.run([sys.executable, "motor/herramientas/gestor_campanas_2.py", "lanzar", "--plan", str(p)],
                                cwd=REPO, capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)  # T-591a-3c: `lanzar` retirado; argparse rechaza la acción (antes: «jobs «histórico»»)
         self.assertIn("invalid choice: 'lanzar'", r.stderr)
@@ -131,7 +140,7 @@ class Fuentes(unittest.TestCase):
                 self.assertEqual(e["fuentes"]["historicos"], hc.HISTORICOS)
 
     def test_reagregacion_rechaza_eleccion_desconocida(self):
-        r = subprocess.run([sys.executable, "herramientas/reagregacion_historico.py", "--espejo", ".", "--historicos",
+        r = subprocess.run([sys.executable, "motor/herramientas/reagregacion_historico.py", "--espejo", ".", "--historicos",
                             ".", "--seccionado", "x", "--padron", "x", "--territorio", "nac22",
                             "--provincia", "22", "--distritos", "x", "--elecciones", "209901"],
                            cwd=ROOT, capture_output=True, text=True)

@@ -1,8 +1,10 @@
 """T-625: P20 compara el sha256 de los bytes del paquete de fuentes con su digest antes de usarlo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
-FECHA: 2026-12-04
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t625_p20_bytes_paquete_v1.0.1_20261207.py
+FECHA: 2026-12-07
 ESTADO: candidato
 QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de p20-distritos.yml bajo `bash -eo pipefail`
   (como `shell: bash` en Actions) con un `gh` falso que sirve el ZIP del artefacto desde un directorio temporal:
@@ -13,11 +15,11 @@ QUÉ PRUEBA: ejecuta el paso real «Resolver paquete territorial preparado» de 
   5. el paso del motor «Recuperar datos territoriales preparados» usa solo bytes verificados: alterado → 52 sin extraer nada
      ni llamar a docker; correcto → copia en .ddd-state/in/sources (docker falso que ejecuta el python local).
   El digest esperado es un literal fijado aquí (sha256 de los bytes que se declaran), no se recalcula como el código.
-  Nada escribe en territorios/: todo va a directorios temporales.
-CAMBIOS 1.0.1: T-598b: los pasos leen el paquete con `herramientas/producto_r2.py` (R2 primero; un run anterior, de Actions con
+  Nada escribe en motor/territorios/: todo va a directorios temporales.
+CAMBIOS 1.0.1: T-598b: los pasos leen el paquete con `motor/herramientas/producto_r2.py` (R2 primero; un run anterior, de Actions con
   el digest de su ZIP): se ejecutan con la herramienta por ruta absoluta (el directorio de trabajo es temporal).
 ANTERIOR (1.0.0): legacy/tests/test_t625_p20_bytes_paquete_v1.0.0_20261204.py
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR (1.0.1): ninguna (fichero nuevo)
 """
 from __future__ import annotations
 
@@ -178,11 +180,11 @@ class P20BytesPaquete(unittest.TestCase):
     def _motor(self, *, zip_servido: Path, digest: str) -> tuple[int, list[str], str, str]:
         with tempfile.TemporaryDirectory(prefix="ddd_t625_motor_") as td:
             cwd = Path(td)
-            shutil.copy(ROOT / "territorios/aut17/config/fuentes_oficiales.yaml", cwd / "declaracion.yaml")
+            shutil.copy(ROOT / "motor/territorios/aut17/config/fuentes_oficiales.yaml", cwd / "declaracion.yaml")
             log_docker = cwd / "docker.log"
             env = {**os.environ,
                    "PATH": f"{self.bin}{os.pathsep}{os.environ['PATH']}",
-                   "PYTHONPATH": str(ROOT), "GITHUB_REPOSITORY": "dueno/repo", "GH_TOKEN": "x", "GITHUB_SHA": "x",
+                   "PYTHONPATH": os.pathsep.join([str(ROOT / "motor"), str(ROOT)]), "GITHUB_REPOSITORY": "dueno/repo", "GH_TOKEN": "x", "GITHUB_SHA": "x",
                    "TERRITORY_ID": "aut17", "SOURCE_DECLARATION": "declaracion.yaml",
                    "SOURCE_PACKAGE_RUN_ID": RUN_ID, "SOURCE_PACKAGE_ARTIFACT_NAME": NAME,
                    "SOURCE_PACKAGE_ARTIFACT_SHA256": digest, "FAKE_DOCKER_LOG": str(log_docker),

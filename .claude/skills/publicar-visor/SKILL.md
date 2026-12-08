@@ -10,7 +10,7 @@ Lee antes `.claude/rules/ejecucion-00-visor.md` (no se carga sola: el Operador l
 1. Permiso explícito del propietario en este chat, con la lista de territorios o escenarios; o autorización de campaña
    vigente (D-52, `documentacion/autorizaciones/`) cuya ficha diga «publica: sí» y nombre esos territorios. Sin ese «sí», no se publica.
 2. Comprueba que cada territorio tiene una 00 completa (M06 + 04 en success) y anota su `production_run_id`.
-   El visor solo muestra lo que está en `orchestracion/publicaciones_visor.json`.
+   El visor solo muestra lo que está en `motor/orchestracion/publicaciones_visor.json`.
 3. Lanza por REST un dispatch (todo o nada para varios territorios): `que_publicar=Territorios`, `territorios=aut01,nac42` (el código toma del
    registro la última 00 completa con la 04 en verde de cada uno) y `simular=false`; `que_publicar=Solo el sitio` no toca el registro.
    Con `simular=true` (por defecto) solo resuelve y comprueba.

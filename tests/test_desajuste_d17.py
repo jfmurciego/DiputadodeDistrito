@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la tolerancia D-17 del archivista (T-101)
-VERSIÓN: 1.2.0 · FECHA: 2026-11-08 · ESTADO: candidato
+VERSIÓN: 1.2.1 · FECHA: 2026-11-08 · ESTADO: candidato
+CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.2.0 (T-104): partida con todas sus secciones M06 en un mismo distrito = «contenida_distrito», fuera del
   tope (caso sintético y Valencia/Bétera con la composición versionada); caso negativo: partida entre dos distritos.
   1.1.0 (T-103): recodificada (1:1), contenida y partida; solo las partidas cuentan para el tope; cifras de
@@ -25,7 +26,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT / "tests"))
 import archivo_origen as ao  # noqa: E402
 import resultados_partidos as rp  # noqa: E402
@@ -129,10 +130,10 @@ class Tolerancia(unittest.TestCase):
 
     def test_archivista_deja_evidencia(self):
         root = self.d / "repo"
-        rc = root / "datos/composicion/runs/congreso_huesca_77.csv"
+        rc = root / "motor/datos/composicion/runs/congreso_huesca_77.csv"
         rc.parent.mkdir(parents=True)
         rc.write_text("seccion,distrito,poblacion\n" + "".join(f"{s},{d},{POB[s]}\n" for s, d in COMP.items()))
-        (root / "datos/composicion/MANIFEST.json").write_text(json.dumps({"runs": {"congreso_huesca/77": {
+        (root / "motor/datos/composicion/MANIFEST.json").write_text(json.dumps({"runs": {"congreso_huesca/77": {
             "ruta": "datos/composicion/runs/congreso_huesca_77.csv", "sha256_csv": ao.cm.sha256(rc.read_bytes())}}}))
         eq = self.d / "eq.csv"
         eq.write_text("seccion_zip,seccion_m06,tipo,peso_area,frac_m06\n2200301009,2200301001,reparto,1.000000,0.700000\n")

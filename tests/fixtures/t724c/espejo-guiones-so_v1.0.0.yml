@@ -17,13 +17,16 @@ on:
     paths:
       - "docs/ESTUDIOS/**/espejo_mac.sh"
       - "docs/ESTUDIOS/**/espejo_windows.ps1"
-      - "herramientas/espejo_unico.py"
+      - "motor/herramientas/espejo_unico.py"
       - "tests/test_t683e_guiones_so.py"
       - "tests/test_t711_espejo_unico.py"
       - ".github/workflows/espejo-guiones-so.yml"
 
 permissions:
   contents: read
+
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
 
 jobs:
   macos:

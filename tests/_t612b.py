@@ -3,8 +3,8 @@ de 2025) para comparar con las copias congeladas. Lo aplica `tests/_t583.deshace
 exactamente una vez, falla."""
 import copy
 
-ANADIDO = ("|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\\3_2025|fuentes_oficiales)\\.yaml"
-           "|territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\\.yaml")
+ANADIDO = ("|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/config/(nac\\3_2025|fuentes_oficiales)\\.yaml"
+           "|motor/territorios/nac(0[1-9]|[1-4][0-9]|5[0-2])/evidencia/fuentes_territoriales/2025/[0-9a-f]{64}/[0-9]+/fuentes_oficiales\\.yaml")
 
 
 def deshacer(p90):

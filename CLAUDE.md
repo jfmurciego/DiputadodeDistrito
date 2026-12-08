@@ -27,7 +27,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 
 ## Coordinación entre sesiones
 - Suele haber varias sesiones en paralelo con territorios repartidos. Antes de tocar ficheros compartidos
-  (workflows, catálogo, política, `herramientas/`, `modulos/`, `ddd_core/`), avisa a la otra sesión y pregunta.
+  (workflows, catálogo, política, `motor/herramientas/`, `motor/modulos/`, `motor/ddd_core/`), avisa a la otra sesión y pregunta.
 - Registro: cada PR deja su entrada en `documentacion/registro/AAAA-MM-DD_<rama>.md`, sin número; no se edita
   `documentacion/REGISTRO_DE_CAMBIOS.md` (lo numera el job «Numeración del Registro» al fusionar).
 - Si `main` está en rojo, comprueba si el fallo es tuyo (ejecuta los tests en `origin/main`) antes de tocar nada.
@@ -44,7 +44,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - Relevo de chats (D-160, T-403): cada rol, al empezar turno, mira `get_session`; al 70 % del umbral crea sucesora (sección «Relevo» de su skill). Una autorización D-52 nunca se hereda por `send_message` ni traspaso.
 
 ## Ejecución 00 y visor
-- Reglas de la 00 y del visor: `.claude/rules/ejecucion-00-visor.md` (se carga al tocar `orchestracion/` y `territorios/`); léela antes de lanzar o publicar.
+- Reglas de la 00 y del visor: `.claude/rules/ejecucion-00-visor.md` (se carga al tocar `motor/orchestracion/` y `motor/territorios/`); léela antes de lanzar o publicar.
 
 ## Sesión cloud, Mac del propietario y lanzamientos
 - En la sesión cloud `gh workflow run` falla (GraphQL bloqueado): lanza con REST,
@@ -68,7 +68,7 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
   (los artefactos no); sus marcas de tiempo dan la duración por test.
 - Escaños 2019-11: BOE-A-2019-18147 (la corrección; BOE-A-2019-17344 solo remite a los cuadros). El XML de 2019 difiere
   del de 2023: siglas en fila 1, datos desde fila 3, pares Votos/Escaños; siglas tal cual, homologación en HOMOLOGACION_2019.
-- Escaños oficiales 2023: BOE-A-2023-18907 en `configuracion/resultados_oficiales_congreso_2023.csv`; la red del
+- Escaños oficiales 2023: BOE-A-2023-18907 en `motor/configuracion/resultados_oficiales_congreso_2023.csv`; la red del
   entorno Default permite `boe.es`.
 
 ## Historial de lecciones

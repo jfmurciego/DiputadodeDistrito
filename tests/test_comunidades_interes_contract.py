@@ -5,7 +5,7 @@ from pathlib import Path
 import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
-CONTRACT=ROOT/"configuracion/comunidades_interes.json"
+CONTRACT=ROOT/"motor/configuracion/comunidades_interes.json"
 EVIDENCE=ROOT/"datos/resultados/fase1/EVIDENCIA_PUBLICABILIDAD.json"
 
 class ComunidadesInteresContract(unittest.TestCase):
@@ -20,8 +20,8 @@ class ComunidadesInteresContract(unittest.TestCase):
 
     def test_rutas_comarcales_se_declaran_en_yaml_territorial_vigente(self):
         for relative in (
-            "territorios/aut02/config/aut02_2025.yaml",
-            "territorios/aut07/config/aut07_2025.yaml",
+            "motor/territorios/aut02/config/aut02_2025.yaml",
+            "motor/territorios/aut07/config/aut07_2025.yaml",
         ):
             cfg=yaml.safe_load((ROOT/relative).read_text(encoding="utf-8")) or {}
             comarcas=(((cfg.get("io") or {}).get("input") or {}).get("comarcas") or {})
@@ -33,7 +33,7 @@ class ComunidadesInteresContract(unittest.TestCase):
     def test_source_enabled_coincide_con_yaml_territorial(self):
         contract=json.loads(CONTRACT.read_text(encoding="utf-8"))
         for territory_id, territory in contract["territories"].items():
-            cfg=yaml.safe_load((ROOT/territory["configuration"]).read_text(encoding="utf-8")) or {}
+            cfg=yaml.safe_load((ROOT/"motor"/territory["configuration"]).read_text(encoding="utf-8")) or {}
             comarcas=(((cfg.get("io") or {}).get("input") or {}).get("comarcas") or {})
             expected=bool(comarcas.get("enabled",False))
             self.assertIs(

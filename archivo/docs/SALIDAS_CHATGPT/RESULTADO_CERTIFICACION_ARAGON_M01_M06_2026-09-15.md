@@ -150,7 +150,7 @@ No se ha relajado la tolerancia política/metodológica de ±12 %. El nuevo `max
 Se han realizado exclusivamente los cambios necesarios para fijar el baseline y conservar sus predecesores:
 
 - `legacy/configuracion/aragon_2025_v7.12.0.yaml` — copia exacta de la configuración sustituida.
-- `territorios/aragon/config/aragon_2025.yaml` — versión 7.13.0, baseline M01–M06 con topología métrica certificada y nuevo maxdev.
+- `motor/territorios/aragon/config/aragon_2025.yaml` — versión 7.13.0, baseline M01–M06 con topología métrica certificada y nuevo maxdev.
 - `legacy/workflows/regresion-m06-aragon_v1.5.0.yml` — copia exacta del workflow de regresión sustituido.
 - `.github/workflows/regresion-m06-aragon.yml` — versión 1.6.0, trinquete actualizado a `0.118204248652`.
 - `archivo/docs/SALIDAS_CHATGPT/RESULTADO_CERTIFICACION_ARAGON_M01_M06_2026-09-15.md` — este informe de cierre.
@@ -167,7 +167,7 @@ Ese primer run abortó antes de M01 y, por tanto, no constituye una ejecución t
 
 En esta certificación no se ha modificado:
 
-- `ddd_ensemble/**`;
+- `motor/ddd_ensemble/**`;
 - código GerryChain;
 - `archivo/docs/ESTADO_MAESTRO_PROYECTO.md`;
 - BITACORA;
@@ -183,7 +183,7 @@ No se ha ejecutado **Aragón-10** ni **Aragón-50**.
 
 - territorio: Aragón 2025;
 - run: **`34960965537`**;
-- configuración: **`territorios/aragon/config/aragon_2025.yaml` v7.13.0**;
+- configuración: **`motor/territorios/aragon/config/aragon_2025.yaml` v7.13.0**;
 - topología: `touches` + `min_shared_border_m=1.0`;
 - grafo: **1.463 nodos / 4.063 aristas / 0 aislados**;
 - K: **67**;

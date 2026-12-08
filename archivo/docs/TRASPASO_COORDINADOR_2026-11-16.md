@@ -48,7 +48,7 @@ Los cierres de T-389/T-391/T-392 incluyen lecciones ≤6 líneas: pedirlas y arc
 - **T-379 PR 2a/2b/3/4** (Opus): detrás de T-377 y del conforme del diseño (ya dado, `archivo/docs/ESTUDIOS/T378_P00_CAMPANA/` 1.1.4, decisiones D-143/D-145/D-147). 2a = entorno `registro` limitado a main con humo real ANTES de borrar secretos del repo; si no hay humo verde antes del 28-11, la 2a va después del ensayo. La 00 actual es el caso base de la noche del 29-11.
 - **T-383** (docs renumerada, la última), **T-381** (detección de checkpoints incompatibles, tras T-377).
 - **T-385/T-386** hechas (T-386 = comprobación del check `pruebas`).
-- La **PR 1 de T-379** (estado de campaña, `herramientas/campana_estado.py`) está fusionada (#861).
+- La **PR 1 de T-379** (estado de campaña, `motor/herramientas/campana_estado.py`) está fusionada (#861).
 
 ## 5. Lecciones aún no guardadas (para la PR de lecciones de CLAUDE.md/`.claude/rules/`; las de hoy ya fusionadas fueron #828, #835, #837, #844)
 # Lecciones recibidas (15-11) para la PR de lecciones
@@ -63,7 +63,7 @@ Pendiente: contrastar el extracto con un paquete real aut11 r4 antes de la P50. 
 1. La 00 en «Generar desde fuente»/«Desde el principio» no pasa por validate_durable_assets: lee recibos en crudo; el filtro de id va en build_plan antes de planificar, para todos los modos.
 2. Descarta solo alias conocidos (variantes()): un recibo sin territory_id (fixture sintética) no es alias.
 3. territorial_identity con esperado devuelve territory_id=variante: comparar identity["territory_id"]==canónico reconoce la huella vieja sin habilitar reuso.
-4. Fixtures de flujo: git show <base>:config+evidencia por territorio (sin inputs/ ni datos/resultados/, ~140 MB→4 MB) + enlaces a modulos/herramientas/ddd_core en raíz temporal.
+4. Fixtures de flujo: git show <base>:config+evidencia por territorio (sin motor/inputs/ ni datos/resultados/, ~140 MB→4 MB) + enlaces a motor/modulos/herramientas/ddd_core en raíz temporal.
 5. Antes de atribuirte un fallo, compáralo con el commit anterior y con main en worktrees aparte.
 6. Suite como CI local: repartir_tests.py --grupos 5 --grupo N en paralelo con DDD_EN_PR=1 (~8 min).
 ## T-325 (#820@d44c371)

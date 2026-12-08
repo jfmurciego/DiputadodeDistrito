@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de los CSV oficiales de resultados 2011, 2015, 2016 y 2019-04 desde el BOE (T-330)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-14 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-14 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: cada convocatoria tiene 52 circunscripciones y 350 escaños; los escaños por partido de cada circunscripción suman los
   suyos; la suma de cada partido coincide con la fila «Total estatal» del BOE (guardada en el JSON) y el sha256 del CSV, con el de
@@ -19,14 +20,14 @@ from collections import defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import resultados_oficiales_boe as b  # noqa: E402
 
 ELECCIONES = ("2011_11", "2015_12", "2016_06", "2019_04")
 
 
 def leer(e):
-    ruta = ROOT / f"configuracion/resultados_oficiales_congreso_{e}.csv"
+    ruta = ROOT / f"motor/configuracion/resultados_oficiales_congreso_{e}.csv"
     with open(ruta, encoding="utf-8", newline="") as f:
         filas = list(csv.DictReader(f))
     return ruta, filas, json.loads(ruta.with_suffix(".json").read_text(encoding="utf-8"))
@@ -68,7 +69,7 @@ class Convocatorias(unittest.TestCase):
         self.assertEqual({k: (a[k], c[k]) for k in a if a[k] != c[k]}, {"24": (5, 4), "46": (15, 16)})
 
     def test_fuente_con_sha256_y_toponimos_en_espanol(self):
-        ident = json.loads((ROOT / "configuracion/identificadores_boe_resultados_congreso.json").read_text("utf-8"))["elecciones"]
+        ident = json.loads((ROOT / "motor/configuracion/identificadores_boe_resultados_congreso.json").read_text("utf-8"))["elecciones"]
         for e in ELECCIONES:
             _, filas, meta = leer(e)
             clave = e.replace("_", "-")

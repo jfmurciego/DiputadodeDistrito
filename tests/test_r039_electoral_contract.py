@@ -1,8 +1,9 @@
 """
 PRUEBAS: Contrato electoral común R039
-VERSIÓN: 1.0.4
+VERSIÓN: 1.0.5
+CAMBIOS: 1.0.5 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Verificación coherente y normalización de district_id
-FECHA: 2026-11-12
+FECHA: 2026-12-07
 ESTADO: vigente — R039
 CAMBIOS: añade regresión para IDs de distrito leídos por pandas como float entero (1.0) frente a IDs geométricos textuales ("1").
 MOTIVO: impedir que una representación de tipo convierta una cobertura electoral completa en un falso faltante 67/67.
@@ -37,14 +38,14 @@ def load_module(relative_path: str, name: str):
     return module
 
 
-M07 = load_module("modulos/07_agregar_resultados_electorales.py", "ddd_m07_r039")
-M08 = load_module("modulos/08_integrar_resultados.py", "ddd_m08_r039")
+M07 = load_module("motor/modulos/07_agregar_resultados_electorales.py", "ddd_m07_r039")
+M08 = load_module("motor/modulos/08_integrar_resultados.py", "ddd_m08_r039")
 
 
 class R039ElectoralContract(unittest.TestCase):
     # foto: 2026-12-05 contrato electoral de Aragón 2023: sha256 anclado y 15 siglas del diccionario de partidos; la elección es histórica
     def test_contrato_aragon_verifica_hash_y_todas_las_siglas(self):
-        config_path = ROOT / "territorios/aut02/config/aut02_2025.yaml"
+        config_path = ROOT / "motor/territorios/aut02/config/aut02_2025.yaml"
         config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
         m07 = config["modulos"]["modulo_07_agregar_resultados_electorales"]
         self.assertEqual(
@@ -56,14 +57,14 @@ class R039ElectoralContract(unittest.TestCase):
                 "out_sections_enriched_geojson",
             },
         )
-        contract_path = ROOT / m07["election_contract"]
+        contract_path = ROOT / "motor" / m07["election_contract"]
         declared = json.loads(contract_path.read_text(encoding="utf-8"))
         source_record = declared["sources"][0]
-        source_path = ROOT / source_record["path"]
+        source_path = ROOT / "motor" / source_record["path"]
         if source_path.is_file():
             contract, parties = load_election_contract(
                 contract_path,
-                project_root=ROOT,
+                project_root=ROOT / "motor",
                 expected_territory_id="aut02",
             )
             frames = [
@@ -74,13 +75,13 @@ class R039ElectoralContract(unittest.TestCase):
             self.assertEqual(len(observed), 15)
             self.assertIn("IU_MOVIMIENTO_SUMAR", observed)
         else:
-            manifest = (ROOT / "territorios/aut02/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
+            manifest = (ROOT / "motor/territorios/aut02/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
             self.assertIn(
                 f"{source_record['sha256']}  {source_record['path']}",
                 manifest,
             )
             dictionary_record = declared["party_dictionary"]
-            dictionary_path = ROOT / ti.ruta_nueva(dictionary_record["path"])  # el contrato (sha256 anclado) conserva la ruta vieja
+            dictionary_path = ROOT / "motor" / ti.ruta_nueva(dictionary_record["path"])  # el contrato (sha256 anclado) conserva la ruta vieja
             self.assertEqual(
                 hashlib.sha256(dictionary_path.read_bytes()).hexdigest(),
                 dictionary_record["sha256"],
@@ -159,8 +160,8 @@ class R039ElectoralContract(unittest.TestCase):
             M08.integrate_results(geometry, pd.concat([complete, complete.iloc[:1]]))
 
     def test_modulos_no_contienen_tablas_ni_nombres_territoriales(self):
-        m07_text = (ROOT / "modulos/07_agregar_resultados_electorales.py").read_text(encoding="utf-8")
-        m08_text = (ROOT / "modulos/08_integrar_resultados.py").read_text(encoding="utf-8")
+        m07_text = (ROOT / "motor/modulos/07_agregar_resultados_electorales.py").read_text(encoding="utf-8")
+        m08_text = (ROOT / "motor/modulos/08_integrar_resultados.py").read_text(encoding="utf-8")
         for forbidden in ("RTVE", "aut02", "PP", "PSOE", "PODEMOS"):
             self.assertNotIn(forbidden, m07_text + m08_text)
 

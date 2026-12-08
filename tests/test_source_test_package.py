@@ -49,7 +49,7 @@ class FakeResponse:
 class SourceTestPackageTests(unittest.TestCase):
     def test_registry_covers_all_spanish_territories(self):
         rows = territories()
-        self.assertEqual(len(rows), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")))
+        self.assertEqual(len(rows), 19 + len(__import__("herramientas.catalogo_territorios",fromlist=["x"]).load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")))
         self.assertEqual(matrix("Todos"), [r["name"] for r in rows])
         self.assertIn("La Rioja", matrix("Todos"))
         self.assertIn("Ceuta", matrix("Todos"))
@@ -128,17 +128,17 @@ class SourceTestPackageTests(unittest.TestCase):
         )["sources"]["secciones_censales"]
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            config = root / "configuracion"
-            config.mkdir()
+            config = root / "motor/configuracion"
+            config.mkdir(parents=True)
             matrix = yaml.safe_load(
-                (ROOT / "configuracion/preparacion_legislatura_vigente.yaml").read_text(
+                (ROOT / "motor/configuracion/preparacion_legislatura_vigente.yaml").read_text(
                     encoding="utf-8"
                 )
             )
             evidence = json.loads(
                 (
                     ROOT
-                    / "configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
+                    / "motor/configuracion/evidencia_disponibilidad_fuentes_territoriales_2026-09-30.json"
                 ).read_text(encoding="utf-8")
             )
             check = evidence["checks"]["census_sections"]

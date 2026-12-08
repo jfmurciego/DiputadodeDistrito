@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 WORKFLOWS=ROOT/".github"/"workflows"
 GEN=WORKFLOWS/"p20-distritos.yml"
 ELECTORAL=WORKFLOWS/"p30-resultados-electorales.yml"
-ALL_TERRITORIES=selector_labels(ROOT/"configuracion/catalogo_territorios_espana_2025.yaml")
+ALL_TERRITORIES=selector_labels(ROOT/"motor/configuracion/catalogo_territorios_espana_2025.yaml")
 
 class WorkflowInterfaceInstitutional(unittest.TestCase):
     @staticmethod

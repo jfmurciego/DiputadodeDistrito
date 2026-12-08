@@ -39,7 +39,7 @@ from herramientas.gestor_campana import (
 )
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / "configuracion/campanas/campana_cinco_territorios_v1.json"
+MANIFEST = ROOT / "motor/configuracion/campanas/campana_cinco_territorios_v1.json"
 WORKFLOW = ROOT / ".github/workflows/p00-campana.yml"  # T-591a-2: el Gestor se retira; lo que sigue existiendo se comprueba en la P00 nueva
 
 
@@ -270,8 +270,8 @@ class CampaignManagerTests(unittest.TestCase):
         self.assertNotIn("reuse_artifact_name: ${{ matrix.", manager)
         self.assertNotIn("reuse_artifact_sha256: ${{ matrix.", manager)
         self.assertNotIn("reuse_source_sha: ${{ matrix.", manager)
-        self.assertIn("prepared_source_pair", (ROOT / "herramientas/gestor_campana_nacional.py").read_text(encoding="utf-8"))
-        self.assertIn("territorial_source_receipt", (ROOT / "herramientas/gestor_campana_nacional.py").read_text(encoding="utf-8"))
+        self.assertIn("prepared_source_pair", (ROOT / "motor/herramientas/gestor_campana_nacional.py").read_text(encoding="utf-8"))
+        self.assertIn("territorial_source_receipt", (ROOT / "motor/herramientas/gestor_campana_nacional.py").read_text(encoding="utf-8"))
         # T-591a-3c: `apply_explicit_territorial_source(` en la 00 era la hija del Gestor (retirada sin uso, D-245 4 (2)).
         self.assertIn('if [[ -n "$OVERRIDE_SOURCE_RUN_ID" || -n "$OVERRIDE_SOURCE_ARTIFACT_NAME" ]]', production)
         self.assertLess(production.index("se prohíbe sustituirlo por el catálogo"),
@@ -280,7 +280,7 @@ class CampaignManagerTests(unittest.TestCase):
     def test_fixed_manifest_source_a_wins_over_live_catalog_b_for_three_strategies(self):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
-            contract = root / "territorios/aut03/config/contract.yaml"
+            contract = root / "motor/territorios/aut03/config/contract.yaml"
             contract.parent.mkdir(parents=True)
             contract.write_text(yaml.safe_dump({
                 "meta": {
@@ -391,7 +391,7 @@ class CampaignManagerTests(unittest.TestCase):
         self.assertEqual(plan, before)
 
     def test_generation_gate_real_territories_and_both_entry_paths(self):
-        catalog_path = ROOT / "configuracion/catalogo_preparacion.yaml"
+        catalog_path = ROOT / "motor/configuracion/catalogo_preparacion.yaml"
         catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
         rows = {row["territory_id"]: row["editions"]["2025"] for row in catalog["territories"]}
 
@@ -509,7 +509,7 @@ class CampaignManagerTests(unittest.TestCase):
 
     def test_first_generation_preflight_is_structural_and_cannot_fallback_to_declaration(self):
         base = raiz_previo_r3(canonico=True)  # T-322: aut12 previo a r3; T-349: ids canónicos (la evidencia con id viejo no habilita)
-        catalog = yaml.safe_load((base / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        catalog = yaml.safe_load((base / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))  # raíz congelada plana
         rows = {row["territory_id"]: row["editions"]["2025"] for row in catalog["territories"]}
         row = rows["aut12"]
         evidence = json.loads(
@@ -647,7 +647,7 @@ class CampaignManagerTests(unittest.TestCase):
                 ("aut03", "partition input", lambda c: c["modulos"]["modulo_04_generar_semillas"].update(in_geojson="source-B")),
             ):
                 with self.subTest(territory=territory_id, alteration=alteration):
-                    original = ROOT / f"territorios/{territory_id}/config/{territory_id}_2025.yaml"
+                    original = ROOT / f"motor/territorios/{territory_id}/config/{territory_id}_2025.yaml"
                     contract = yaml.safe_load(original.read_text(encoding="utf-8"))
                     break_contract(contract)
                     path.write_text(yaml.safe_dump(contract), encoding="utf-8")

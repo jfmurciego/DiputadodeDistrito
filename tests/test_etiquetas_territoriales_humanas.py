@@ -24,11 +24,11 @@ from herramientas.resolver_fuentes_territorio import build_declaration
 from herramientas.catalogo_territorios import load_pilot_territories  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 WORKFLOWS = ROOT / ".github" / "workflows"
-MASTER = ROOT / "configuracion" / "catalogo_territorios_espana_2025.yaml"
-CATALOG = ROOT / "configuracion" / "catalogo_preparacion.yaml"
+MASTER = ROOT / "motor/configuracion" / "catalogo_territorios_espana_2025.yaml"
+CATALOG = ROOT / "motor/configuracion" / "catalogo_preparacion.yaml"
 
 # Territorios piloto (no autonómicos) que los selectores ofrecen tras las 19 etiquetas CODAUTO.
-PILOTS = [row["name"] for row in load_pilot_territories(ROOT / "configuracion/catalogo_territorios_espana_2025.yaml")]
+PILOTS = [row["name"] for row in load_pilot_territories(ROOT / "motor/configuracion/catalogo_territorios_espana_2025.yaml")]
 # T-05: lo visible dice «Nacional …»; los selectores de los workflows siguen con el nombre interno.
 VISIBLE_PILOTS = ["Nacional " + name.removeprefix("Congreso ") for name in PILOTS]
 EXPECTED = [

@@ -31,7 +31,7 @@ import yaml
 from tests._uses_sin_version import cargar as cargar_sin_version
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 sys.path.insert(0, str(ROOT))
 import p50_resolver as res  # noqa: E402
 import zenodo_deposito as z  # noqa: E402
@@ -111,13 +111,17 @@ class Congelado(unittest.TestCase):
 
 # ---------------------------------------------------------------- (1) el paquete de Deslinde no entra
 class PasosDePublicar(Congelado):
-    """Ejecuta «Añadir contexto de linaje», «Manifiesto» y «Empaquetar» de cada versión sobre un árbol con `paquetes/deslinde`."""
+    """Ejecuta «Añadir contexto de linaje», «Manifiesto» y «Empaquetar» de cada versión sobre un árbol con `motor/paquetes/deslinde`."""
 
-    def _arbol(self, d: Path, ts):
-        for n in ("territorios", "configuracion", "CITATION.cff"):
-            (d / n).symlink_to(ROOT / n)
-        (d / "paquetes" / "deslinde" / "src").mkdir(parents=True)  # el directorio versionado del repo (código)
-        (d / "paquetes" / "deslinde" / "README.md").write_text("Deslinde\n")
+    def _arbol(self, d: Path, ts, *, plano: bool = False):
+        # T-754: la 1.1.0 congelada corre sobre el árbol plano de su época; la vigente, con el motor en motor/
+        m = d if plano else d / "motor"
+        m.mkdir(exist_ok=True)
+        for n in ("territorios", "configuracion"):
+            (m / n).symlink_to(ROOT / "motor" / n)
+        (d / "CITATION.cff").symlink_to(ROOT / "CITATION.cff")
+        (m / "paquetes" / "deslinde" / "src").mkdir(parents=True)  # el directorio versionado del repo (código)
+        (m / "paquetes" / "deslinde" / "README.md").write_text("Deslinde\n")
         plan = {"modo": "nueva", "version": "9.9.0", "tag": "mapas-v9.9.0", "mapa": {t: H.get(t, "0" * 64) for t in ts},
                 "territorios": [{"territory_id": t, "run_id": "1", "blob_sha": "a" * 40, "sha256": H.get(t, "0" * 64)} for t in ts]}
         (d / "plan.json").write_text(json.dumps(plan))
@@ -158,7 +162,7 @@ class PasosDePublicar(Congelado):
         with tempfile.TemporaryDirectory() as a, tempfile.TemporaryDirectory() as b, \
                 tempfile.TemporaryDirectory() as ta, tempfile.TemporaryDirectory() as tb:
             da, db = Path(a), Path(b)
-            self._arbol(da, ts)
+            self._arbol(da, ts, plano=True)
             self._arbol(db, ts)
             # la 1.1.0 trabaja en `paquetes/` del árbol: el M06 se deja allí, como hacía su paso de descarga
             viejo = self._publicar(self.viejo, da, Path(ta), str(da / "paquetes"))
@@ -169,7 +173,7 @@ class PasosDePublicar(Congelado):
             # equivalencia: cada paquete de territorio tiene el mismo contenido (salvo la hora de published_at)
             for n in nuevo:
                 self.assertEqual(self._miembros(da / "salida" / n), self._miembros(db / "salida" / n), n)
-            self.assertFalse((db / "paquetes" / "deslinde" / "SHA256SUMS").exists())  # el código del repo no se toca
+            self.assertFalse((db / "motor/paquetes" / "deslinde" / "SHA256SUMS").exists())  # el código del repo no se toca
             # y el lote de la 1.2.0 pasa el `preparar` del depósito
             self.assertEqual(len(z.preparar(db / "salida", "9.9.0", db / "zen")), len(ts))
 
@@ -205,7 +209,7 @@ class PasosDePublicar(Congelado):
     def test_ningun_paso_usa_el_directorio_paquetes_del_repo(self):
         for s in self.nuevo["jobs"]["publicar"]["steps"]:
             run = s.get("run", "")
-            self.assertNotRegex(run, r'(?<![/\w])paquetes/', s.get("name"))
+            self.assertNotRegex(run, r'(?<![/\w])motor/paquetes/', s.get("name"))
 
 
 class Preparar(unittest.TestCase):
@@ -268,7 +272,7 @@ class Preparar(unittest.TestCase):
 
     def test_cli(self):
         lote = lote_release(self.d / "lote")
-        p = subprocess.run([sys.executable, str(ROOT / "herramientas" / "zenodo_deposito.py"), "preparar", "--lote", str(lote),
+        p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas" / "zenodo_deposito.py"), "preparar", "--lote", str(lote),
                             "--version", "1.0.0", "--salida", str(self.d / "zen")], capture_output=True, text=True)
         self.assertEqual((p.returncode, p.stdout), (0, ""), p.stderr)
         self.assertIn("excluido del depósito: ddd-deslinde", p.stderr)
@@ -300,9 +304,9 @@ class Retomar(Congelado):
         """Ejecuta el paso «Resolver» con un `gh` simulado que sirve la Release mapas-v1.0.0 y su MAPAS.json."""
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
-            (d / "herramientas").symlink_to(ROOT / "herramientas")
-            for n in ("orchestracion", "ddd_core"):
-                (d / n).symlink_to(ROOT / n)
+            (d / "motor").mkdir()
+            for n in ("herramientas", "orchestracion", "ddd_core"):
+                (d / "motor" / n).symlink_to(ROOT / "motor" / n)
             (d / "MAPAS_srv.json").write_text(json.dumps(mapas_previo))
             bin_ = d / "bin"
             bin_.mkdir()
@@ -363,7 +367,8 @@ class Retomar(Congelado):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             srv = lote_release(d / "srv")
-            for n in ("herramientas", "documentacion"):
+            for n in ("motor/herramientas", "documentacion"):
+                (d / n).parent.mkdir(parents=True, exist_ok=True)
                 (d / n).symlink_to(ROOT / n)
             bin_ = d / "bin"
             bin_.mkdir()
@@ -427,7 +432,8 @@ class PruebaSinRelease(Congelado):
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             lote_release(d / "lote", con_deslinde=False)
-            for n in ("herramientas", "documentacion"):
+            for n in ("motor/herramientas", "documentacion"):
+                (d / n).parent.mkdir(parents=True, exist_ok=True)
                 (d / n).symlink_to(ROOT / n)
             bin_ = d / "bin"
             bin_.mkdir()
@@ -452,11 +458,17 @@ NUEVOS = {("publicar", "Guardar el lote de prueba (sin Release)"), ("zenodo", "L
 JOBS_NUEVOS = {"registrar_doi"}  # T-678
 
 
+def _a_motor(texto: str) -> str:
+    """T-754: la copia congelada (árbol plano) con las rutas del motor movidas a motor/, para compararla con la vigente."""
+    return re.sub(r"(^|[^A-Za-z0-9_/.$-])(herramientas|territorios|configuracion|orchestracion|modulos|ddd_core|paquetes|inputs)/",
+                  r"\1motor/\2/", texto, flags=re.M)
+
+
 class EquivalenciaResto(Congelado):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.v = cargar_sin_version(FIX.read_text(encoding="utf-8"))
+        cls.v = cargar_sin_version(_a_motor(FIX.read_text(encoding="utf-8")))
         cls.n = cargar_sin_version(WF.read_text(encoding="utf-8"))
 
     def test_cabecera_de_workflow_igual(self):
@@ -507,7 +519,7 @@ class EquivalenciaResto(Congelado):
     def test_pasos_cambiados_conservan_lo_esencial(self):
         pv, pn = self.v["jobs"]["publicar"], self.n["jobs"]["publicar"]
         for nombre in ("Crear Release", "Descargar M06 del visor (sha256 verificado)"):
-            self.assertEqual(paso(pv, nombre)["run"].replace('"paquetes/$T', '"$RUNNER_TEMP/p50/paquetes/$T'),
+            self.assertEqual(paso(pv, nombre)["run"].replace('"motor/paquetes/$T', '"$RUNNER_TEMP/p50/paquetes/$T'),
                              paso(pn, nombre)["run"], nombre)
             self.assertEqual(paso(pv, nombre).get("env"), paso(pn, nombre).get("env"))
         lv, ln = paso(pv, "Añadir contexto de linaje")["run"], paso(pn, "Añadir contexto de linaje")["run"]
@@ -515,8 +527,8 @@ class EquivalenciaResto(Congelado):
         self.assertEqual(py(lv), py(ln))  # mismo LINAJE.json
         r = paso(self.n["jobs"]["resolver"], "Resolver")["run"]
         rv = paso(self.v["jobs"]["resolver"], "Resolver")["run"]
-        self.assertIn('python3 herramientas/p50_resolver.py plan --territorios "$TERRITORIOS" --tags tags.txt --previo "$previo" > plan.json', r)
-        self.assertEqual(rv[:rv.index("python3 herramientas/p50_resolver.py plan")],
+        self.assertIn('python3 motor/herramientas/p50_resolver.py plan --territorios "$TERRITORIOS" --tags tags.txt --previo "$previo" > plan.json', r)
+        self.assertEqual(rv[:rv.index("python3 motor/herramientas/p50_resolver.py plan")],
                          r[:r.index('if [[ "$ACCION"')])  # tags, última versión y MAPAS previo: igual
 
     def test_bash_n_y_sin_tildes_en_las_claves(self):

@@ -1,6 +1,6 @@
 <#
-PROYECTO: Diputado de Distrito - T-711 - VERSION 1.0.4 - 2026-12-07 - ANTERIOR: legacy/espejo_unico_windows_t711_v1.0.3_20261207.ps1
-CAMBIOS 1.0.4 (T-750b): solo el sha256 de herramientas/espejo_unico.py (1.0.4, por el de espejo_ine_ogc.py: su ruta al catalogo pasa a datos/fuentes/). 1.0.3 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.3, por el de subir_fuentes_r2.py 1.3.1). 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo. Version para Windows (PowerShell 5.1+) del guion unico de espejo_mac.sh: sustituye a los de T-683 y T-691. Baja SOLO lo que falte de las fuentes que declaran
+PROYECTO: Diputado de Distrito - T-711 - VERSION 1.0.5 - 2026-12-07 - ANTERIOR: legacy/espejo_unico_windows_t711_v1.0.4_20261207.ps1
+CAMBIOS 1.0.5 (T-754, D-295): trae motor/herramientas/espejo_unico.py y fija su sha256 nuevo (mudanza del motor a motor/). 1.0.4 (T-750b): solo el sha256 de herramientas/espejo_unico.py (1.0.4, por el de espejo_ine_ogc.py: su ruta al catalogo pasa a datos/fuentes/). 1.0.3 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.3, por el de subir_fuentes_r2.py 1.3.1). 1.0.2 (T-747c): solo el sha256 de herramientas/espejo_unico.py (1.0.2, por el de subir_fuentes_r2.py 1.3.0). 1.0.1 (T-599): solo el sha256 de herramientas/espejo_unico.py (1.0.1, por el de subir_fuentes_r2.py 1.2.0). 1.0.0: fichero nuevo. Version para Windows (PowerShell 5.1+) del guion unico de espejo_mac.sh: sustituye a los de T-683 y T-691. Baja SOLO lo que falte de las fuentes que declaran
 orchestracion/espejo_ine_ogc_secciones.json y orchestracion/fuentes_r2.json. Todo lo hace herramientas/espejo_unico.py; este guion lo trae de main con gh, comprueba su sha256 (el de abajo) y lo ejecuta.
 MOTIVO: Interior, el INE y otros portales rechazan la nube.
 Necesita: gh con sesion (y permiso de escritura para subir), curl.exe (Windows 10 1803+) y Python 3.8+ (py -3 o python). No usa WSL.
@@ -20,7 +20,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'
 $REPO = 'jfmurciego/DiputadodeDistrito'
-$UNICO_SHA256 = 'b7d5077d7d9bb330bf7d24af99b4e86a904e7957678760c3eb9b03bf76fde245'
+$UNICO_SHA256 = '6151f94d1e17c054f6ccbbb15d33d005f7be03cc5110f8f0754735217867a1d6'
 
 function Fallo([string]$m) { Write-Host "ERROR: $m"; exit 1 }
 
@@ -38,13 +38,13 @@ $carpeta = Join-Path $Trabajo 'codigo\herramientas'
 New-Item -ItemType Directory -Force -Path $carpeta | Out-Null
 $unico = Join-Path $carpeta 'espejo_unico.py'
 $ErrorActionPreference = 'Continue'
-$b64 = (& gh api "repos/$REPO/contents/herramientas/espejo_unico.py?ref=main" --jq '.content' 2>&1) -join ''
+$b64 = (& gh api "repos/$REPO/contents/motor/herramientas/espejo_unico.py?ref=main" --jq '.content' 2>&1) -join ''
 $traido = $LASTEXITCODE
 $ErrorActionPreference = 'Stop'
-if ($traido -ne 0) { Fallo "no pude traer herramientas/espejo_unico.py de main: $b64" }
+if ($traido -ne 0) { Fallo "no pude traer motor/herramientas/espejo_unico.py de main: $b64" }
 [IO.File]::WriteAllBytes($unico, [Convert]::FromBase64String($b64))
 $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $unico).Hash.ToLower()
-if ($hash -ne $UNICO_SHA256) { Fallo "UNICO_CAMBIADO: herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo" }
+if ($hash -ne $UNICO_SHA256) { Fallo "UNICO_CAMBIADO: motor/herramientas/espejo_unico.py de main no tiene el sha256 que fija este guion ($UNICO_SHA256); pide al Coordinador un guion nuevo" }
 
 $args2 = @('-I', $unico, '--fuera-del-repositorio', '--trabajo', $Trabajo)
 if ($EnSeco) { $args2 += '--en-seco' }

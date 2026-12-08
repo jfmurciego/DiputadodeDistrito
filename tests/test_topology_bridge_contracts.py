@@ -11,7 +11,7 @@ REQUIRED = {"u", "v", "admin_scope", "edge_type", "reason", "source"}
 class TopologyBridgeContractTests(unittest.TestCase):
     def test_all_active_topology_bridges_are_fully_declarative_and_scope_matches_endpoints(self):
         checked = 0
-        for path in sorted((ROOT / "territorios").glob("*/config/*_2025.yaml")):
+        for path in sorted((ROOT / "motor/territorios").glob("*/config/*_2025.yaml")):
             cfg = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
             bridges = (
                 (cfg.get("modulos") or {})

@@ -17,7 +17,7 @@ class AtomicOutputTests(unittest.TestCase):
         import geopandas as gpd
         from shapely.geometry import Point
 
-        source = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
+        source = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
         spec = importlib.util.spec_from_file_location("m05_noop_gate_test", source)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -55,7 +55,7 @@ class AtomicOutputTests(unittest.TestCase):
                     self.assertEqual(original.district_id.tolist(), [0, 1])
 
     def test_official_gate_failure_and_timeout_never_replace_durable_candidate(self):
-        source = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
+        source = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
         spec = importlib.util.spec_from_file_location("m05_official_gate_atomic_test", source)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -99,7 +99,7 @@ class AtomicOutputTests(unittest.TestCase):
                 self.assertEqual(list(root.glob("ddd_m05_private_gate_*")), [])
 
     def test_private_cli_runs_base_in_staging_before_rejection(self):
-        source = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
+        source = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
         yaml_stub = ModuleType("yaml")
         yaml_stub.safe_load = lambda value: json.loads(value)
         yaml_stub.safe_dump = lambda value, **_kw: json.dumps(value)
@@ -132,7 +132,7 @@ class AtomicOutputTests(unittest.TestCase):
                 self.assertEqual(report.read_bytes(),b"previous report")
 
     def test_official_validation_rejection_and_timeout_preserve_durable_outputs(self):
-        source = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
+        source = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
         yaml_stub = ModuleType("yaml")
         yaml_stub.safe_load = lambda value: json.loads(value)
         yaml_stub.safe_dump = lambda value, **_kw: json.dumps(value)
@@ -200,7 +200,7 @@ class AtomicOutputTests(unittest.TestCase):
             self.assertEqual(report.read_bytes(), b"accepted report")
 
     def test_rejection_diagnostic_reports_timeout_cause_without_assignments(self):
-        source = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
+        source = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
         spec = importlib.util.spec_from_file_location("m05_rejection_diagnostic_test", source)
         module = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(module)
@@ -286,7 +286,7 @@ class AtomicOutputTests(unittest.TestCase):
             self.assertEqual(report.read_bytes(),b"old report")
 
     def test_explicit_m06_diagnostic_is_staged_and_rejection_preserves_all_durable_outputs(self):
-        source = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
+        source = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
         spec=importlib.util.spec_from_file_location("m05_diagnostic_staging_test",source)
         module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as raw:
@@ -351,7 +351,7 @@ class AtomicOutputTests(unittest.TestCase):
                     self.assertFalse((root/"ejecuciones").exists())
 
     def test_validator_operational_report_is_cleaned_after_private_gate_failure(self):
-        source = Path(__file__).resolve().parents[1] / "modulos" / "05_optimizar_distritos.py"
+        source = Path(__file__).resolve().parents[1] / "motor/modulos" / "05_optimizar_distritos.py"
         spec=importlib.util.spec_from_file_location("m05_private_operational_report_test",source)
         module=importlib.util.module_from_spec(spec); spec.loader.exec_module(module)
         with tempfile.TemporaryDirectory() as raw:

@@ -33,7 +33,7 @@ class DeclaredReceiptTests(unittest.TestCase):
     def test_catalog_directory_receipt_keeps_precedence(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
-            path = root / "territorios/demo/evidencia/catalogo/electoral_source_2025.json"
+            path = root / "motor/territorios/demo/evidencia/catalogo/electoral_source_2025.json"
             path.parent.mkdir(parents=True)
             path.write_text(json.dumps({"run_id": 7}), encoding="utf-8")
             self.assertEqual(7, _receipt(root, "demo", "2025", "electoral_source")["run_id"])

@@ -64,7 +64,7 @@ Por tanto el problema no requiere relajar topología ni contrato territorial.
 
 ## 5. Cambio implementado
 
-Se añade `ddd_core/m04_seed_engine_v746.py` — **v7.4.6, Fallback determinista de crecimiento directo**.
+Se añade `motor/ddd_core/m04_seed_engine_v746.py` — **v7.4.6, Fallback determinista de crecimiento directo**.
 
 Regla nueva, deliberadamente acotada:
 
@@ -77,7 +77,7 @@ Regla nueva, deliberadamente acotada:
 
 No se abren municipios atómicos, no se crean aristas, no se cruzan provincias y no se modifica K.
 
-El wrapper canónico `ddd_core/m04_seed_engine.py` sube a **7.6.1** y pasa a componer el núcleo 7.4.6. Su predecesor 7.6.0 queda preservado en `legacy/ddd_core/m04_seed_engine_v7.6.0.py`.
+El wrapper canónico `motor/ddd_core/m04_seed_engine.py` sube a **7.6.1** y pasa a componer el núcleo 7.4.6. Su predecesor 7.6.0 queda preservado en `legacy/ddd_core/m04_seed_engine_v7.6.0.py`.
 
 Commits de implementación:
 

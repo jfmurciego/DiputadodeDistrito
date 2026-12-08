@@ -3,8 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la regla COMPOSICION_BOE del mapa espejo→sigla BOE (T-345)
-VERSIÓN: 1.1.0 · FECHA: 2026-11-15 · ESTADO: candidato
-ANTERIOR: legacy/tests/test_t345_composicion_boe_v1.0.0_20261115.py
+VERSIÓN: 1.1.1 · FECHA: 2026-11-15 · ESTADO: candidato
+CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t345_composicion_boe_v1.1.0_20261207.py
+ANTERIOR (1.1.0): legacy/tests/test_t345_composicion_boe_v1.0.0_20261115.py
 CAMBIOS: 1.1.0 (D-121): casos de la regla DECISION_PROPIETARIO (solo las 13 provincias de la decisión; cualquier otra no acredita por esa vía).
 FUNCIÓN: fixtures congelados (tests/fixtures/t345_composicion, sin estado vivo): la composición del rótulo del BOE de proclamadas acredita la sigla
   del espejo solo si contiene todas sus partes; rótulo ausente, ambiguo o sin las partes → no acreditada con motivo; el extractor aplica las
@@ -21,9 +23,10 @@ from pathlib import Path
 from unittest import mock
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import alias_boe_espejo as ab  # noqa: E402
 
+MOTOR = ROOT / "motor"  # T-754: las constantes de ab son relativas a motor/
 FX = ROOT / "tests/fixtures/t345_composicion"
 ELEC = {"201512": "2015_12"}
 PROCLAMADAS = {"201111": "BOE-A-2011-16745", "201512": "BOE-A-2015-12734"}  # ids localizados en el sumario del día de publicación
@@ -109,7 +112,7 @@ class DecisionPropietario(unittest.TestCase):
 
     def test_tabla_versionada_tiene_exactamente_las_13_filas_de_d121(self):
         self.assertEqual(ab.comprobar(), [])
-        with (ROOT / ab.ACREDITADOS).open(encoding="utf-8", newline="") as fh:
+        with (MOTOR / ab.ACREDITADOS).open(encoding="utf-8", newline="") as fh:
             filas = [r for r in csv.DictReader(fh) if r["fuerza"] == "DECISION_PROPIETARIO"]
         self.assertEqual(sorted(f["provincia"] for f in filas), D121)
         self.assertEqual({(f["eleccion"], f["sigla_boe"], f["siglas_espejo"], f["fuente_boe"]) for f in filas},
@@ -121,9 +124,9 @@ class DecisionPropietario(unittest.TestCase):
             raiz = Path(t)
             for rel in ("orchestracion/fuente_nazioenbehatokia.json", ab.DECISION, ab.ACREDITADOS):
                 (raiz / rel).parent.mkdir(parents=True, exist_ok=True)
-                shutil.copy(ROOT / rel, raiz / rel)
-            for rel in list((ROOT / "configuracion").glob("resultados_oficiales_congreso_*")) + list((ROOT / ab.COMPOS).glob("*.json")):
-                dest = raiz / rel.relative_to(ROOT)
+                shutil.copy(MOTOR / rel, raiz / rel)
+            for rel in list((MOTOR / "configuracion").glob("resultados_oficiales_congreso_*")) + list((MOTOR / ab.COMPOS).glob("*.json")):
+                dest = raiz / rel.relative_to(MOTOR)
                 dest.parent.mkdir(parents=True, exist_ok=True)
                 shutil.copy(rel, dest)
             self.assertEqual(ab.comprobar(raiz), [])
@@ -136,7 +139,7 @@ class DecisionPropietario(unittest.TestCase):
 
 class TablaVersionada(unittest.TestCase):
     """La tabla viva solo se revalida con `comprobar` (estado vivo por diseño, como en T-343); los recuentos y la validación por votos
-    leen copias congeladas de las filas COMPOSICION_BOE y de los no acreditados (fixtures), no `configuracion/`."""
+    leen copias congeladas de las filas COMPOSICION_BOE y de los no acreditados (fixtures), no `motor/configuracion/`."""
 
     def leer(self, nombre):
         with (FX / nombre).open(encoding="utf-8", newline="") as fh:

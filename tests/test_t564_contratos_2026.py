@@ -1,7 +1,8 @@
 """T-564: generador de los 52 contratos Infoelectoral 2026 (T-90 pasos 3-4), probado sin lanzar nada.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-29 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-29 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 QUÉ PRUEBA: (1) con un ZIP sintético de prefijo 02202611 (cifras escritas a mano en el test), el generador da contratos que
   la 03 acepta (resolve + convert), los escribe con VERSIÓN y legacy, y falla cerrado ante un formato que no encaja;
@@ -97,11 +98,11 @@ def _disfrazar(origen: Path, destino: Path) -> Path:
 
 
 def _raiz_temporal(td: Path) -> Path:
-    (td / "configuracion").mkdir()
-    shutil.copyfile(ROOT / g.CONTRATOS, td / g.CONTRATOS)
+    (td / "motor/configuracion").mkdir(parents=True)
+    shutil.copyfile(ROOT / "motor" / g.CONTRATOS, td / "motor" / g.CONTRATOS)
     # T-594: la carga falla cerrado sin registro; aquí, el registro con los datos ya llegados (sin la marca de pendiente).
-    (td / "configuracion/registro_electoral.yaml").write_text(
-        (ROOT / "configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
+    (td / "motor/configuracion/registro_electoral.yaml").write_text(
+        (ROOT / "motor/configuracion/registro_electoral.yaml").read_text(encoding="utf-8").replace(", datos_oficiales: PENDIENTES}", "}"),
         encoding="utf-8")
     return td
 
@@ -110,7 +111,7 @@ class FicherosYTotales(unittest.TestCase):
     def test_nombres_de_fichero_por_prefijo(self):
         self.assertEqual(g.ficheros("02202611"), {"mesas": "09022611.DAT", "candidaturas_mesa": "10022611.DAT",
                                                   "candidaturas": "03022611.DAT"})
-        c23 = yaml.safe_load((ROOT / g.CONTRATOS).read_text(encoding="utf-8"))["contracts"][g.PLANTILLA]
+        c23 = yaml.safe_load((ROOT / "motor" / g.CONTRATOS).read_text(encoding="utf-8"))["contracts"][g.PLANTILLA]
         self.assertEqual(g.ficheros(c23["election_prefix"]), c23["files"])  # misma regla que los contratos 2023 reales
 
     def test_totales_a_mano_sin_cera(self):
@@ -136,9 +137,9 @@ class ContratosSinteticos(unittest.TestCase):
             self.assertEqual(c["mirror"], {"release_tag": "fuente-infoelectoral-02202611", "asset": "02202611_MESA.zip"})
             self.assertEqual(c["source_bytes"], z.stat().st_size)
             self.assertEqual(g.verificar(z, cs), {})  # resolve + convert de la 03 sobre los dos
-            antes = (raiz / g.CONTRATOS).read_text(encoding="utf-8")
+            antes = (raiz / "motor" / g.CONTRATOS).read_text(encoding="utf-8")
             legacy = g.escribir(cs, raiz, hoy="2026-11-29")
-            despues = (raiz / g.CONTRATOS).read_text(encoding="utf-8")
+            despues = (raiz / "motor" / g.CONTRATOS).read_text(encoding="utf-8")
             self.assertTrue(despues.startswith(antes.split("# VERSIÓN:")[0]))
             self.assertIn("# VERSIÓN: 1.3.0 · FECHA: 2026-11-29", despues)
             self.assertIn(f"# ANTERIOR: legacy/configuracion/{legacy.name}", despues)
@@ -213,7 +214,7 @@ class ZipDe2023DisfrazadoDe2026(unittest.TestCase):
         self.assertEqual(len(self.cs), 52)
         uni = yaml.safe_load((ROOT / g.UNIVERSO).read_text(encoding="utf-8"))["circunscripciones"]
         self.assertEqual(sorted(self.cs), sorted(c["election_id"] for c in uni))
-        c23 = yaml.safe_load((ROOT / g.CONTRATOS).read_text(encoding="utf-8"))["contracts"]
+        c23 = yaml.safe_load((ROOT / "motor" / g.CONTRATOS).read_text(encoding="utf-8"))["contracts"]
         por_prov = {v["province"]: v for k, v in c23.items() if k.startswith("congreso_") and k.endswith("_2023-07-23")}
         self.assertEqual(len(por_prov), 52)
         for c in self.cs.values():
@@ -238,7 +239,7 @@ class ZipDe2023DisfrazadoDe2026(unittest.TestCase):
         ct = fim.resolve(election_id=eid, territory_id="nac22", election_date="2026-11-29", root_dir=d, contract_path=Path("c.yaml"))
         res = fim.convert(self.zip, ct, d / "m.csv")
         self.assertEqual((res["sections"], res["polling_stations"], res["candidate_votes"]), (286, 403, 117735))
-        tabla = ROOT / "configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
+        tabla = ROOT / "motor/configuracion/equivalencia_seccionado_ine_2026_a_2023.csv"
         adaptador.build(d / "m.csv", d / "pkg", territory_id="nac22", election_id=eid, election_date="2026-11-29", edition="2025",
                         expected_sha256=res["csv_sha256"], expected_ccaa=ct["expected"]["ccaa"], expected_provinces=1,
                         expected_sections=ct["expected"]["sections"], expected_polling_stations=ct["expected"]["polling_stations"],
@@ -256,7 +257,7 @@ class ZipDe2023DisfrazadoDe2026(unittest.TestCase):
         m08 = json.loads((ROOT / "datos/resultados/MANIFEST.json").read_text(encoding="utf-8"))["territorios"]["nac22"]
         gan = rl.ganadores(ROOT / "datos/resultados", "nac22", {"blob_sha": m08["blob_sha"]})
         self.assertIsNotNone(gan)
-        comp = rp.leer_composicion(ROOT / "datos/composicion/congreso_huesca.csv")
+        comp = rp.leer_composicion(ROOT / "motor/datos/composicion/congreso_huesca.csv")
         cuerpo, inf = rp.agregar_informe(self.zip, {"election_id": eid, **ct}, comp, gan, mayoria=rp.leer_equivalencia_mayoria())
         filas = list(csv.DictReader(io.StringIO(cuerpo.decode("utf-8"))))
         self.assertTrue(filas)

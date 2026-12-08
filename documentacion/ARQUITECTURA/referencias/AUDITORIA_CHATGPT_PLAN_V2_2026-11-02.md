@@ -56,7 +56,7 @@ En paralelo **solo en lectura**: preparar un pequeño estudio de factibilidad de
 
 ## 1.1 Qué se ha verificado y qué no
 
-**Corte de repositorio consultado:** último commit visible `92b221f28167cebcebf502d51d5a925bf78f93bb`; los dos últimos cambios conocidos son #396 y #397 fusionadas. **Corte del estado durable:** `orchestracion/estado_operativo.json`, generado el `2026-11-01T22:23:42.208962+00:00`, anterior a esos merges.
+**Corte de repositorio consultado:** último commit visible `92b221f28167cebcebf502d51d5a925bf78f93bb`; los dos últimos cambios conocidos son #396 y #397 fusionadas. **Corte del estado durable:** `motor/orchestracion/estado_operativo.json`, generado el `2026-11-01T22:23:42.208962+00:00`, anterior a esos merges.
 
 | Indicador de la fotografía | Valor | Alcance de la afirmación |
 |---|---:|---|
@@ -166,7 +166,7 @@ Estos ejes no se compactan en un solo estado `COMPLETO` para consumo técnico. E
 ## 3.1 Hechos observados (no hipótesis)
 
 - Run: <https://github.com/jfmurciego/DiputadodeDistrito/actions/runs/41358199178>.
-- Manifiesto durable: `territorios/congreso_las_palmas/evidencia/ejecuciones_completas/41358199178.json`.
+- Manifiesto durable: `motor/territorios/congreso_las_palmas/evidencia/ejecuciones_completas/41358199178.json`.
 - En el manifiesto, **M06 se reutiliza** del run `41336103808`; se registra certificado territorial (`PASS_WITH_EXCEPTIONS`), no se regenera.
 - M07 devuelve `OK ... unassigned_votes=0`; M08 genera `..._m08_distritos_resultados.geojson.zip` y posteriormente la validación da `distritos bajo límite poblacional=1`, código de salida 3.
 - La PR #394 ya estaba fusionada al producirse ese intento: había añadido tratamiento de identificadores municipales de la forma `35012:35-C01` y recálculo de exenciones por secciones.
@@ -194,7 +194,7 @@ Estos ejes no se compactan en un solo estado `COMPLETO` para consumo técnico. E
 2. Descargar o recuperar **solo** los artefactos mínimos del run M06 `41336103808`, del M08 `41358199178` y la certificación/política/contrato consumidos. Si una evidencia falta, registrar `MISSING_EVIDENCE`, no reconstruirla de otra edición.
 3. Comprobar SHA-256, tamaño y nombres declarados en el manifiesto. El producto M06 tiene una identidad distinta de un M08 fallido aún no certificado.
 4. Obtener para cada distrito del M08: población agregada exacta, suelo normal, suelo efectivo, exención aplicada (`municipio`, `partición`, `ninguna`), conjunto de municipios y secciones. Distinguir las exenciones por **pertenencia** de una autorización general.
-5. Reproducir **solo el validador** (`herramientas/validar_ejecucion.py`) en un entorno equivalente, con configuración y ficheros congelados, sin llamar a 00, M04 ni M05.
+5. Reproducir **solo el validador** (`motor/herramientas/validar_ejecucion.py`) en un entorno equivalente, con configuración y ficheros congelados, sin llamar a 00, M04 ni M05.
 6. Identificar una única causa raíz o emitir `INDETERMINATE` con razón concreta. Construir fixture mínimo conservando el caso real de regresión.
 7. Si se confirma defecto de código, demostrar **rojo en el código previo y verde en el corregido**; añadir prueba negativa que rechace un municipio o componente sin exención.
 8. Solo después: PR acotada, revisor independiente, CI, autorización de merge y verificación de `main`; para la prueba productiva, solicitar autorización explícita del propietario y reutilizar el producto existente cuando sea compatible.
@@ -225,7 +225,7 @@ Estos ejes no se compactan en un solo estado `COMPLETO` para consumo técnico. E
 
 ## 4.1 Situación real y alcance del cambio propuesto
 
-La PR <https://github.com/jfmurciego/DiputadodeDistrito/pull/397> ya se integró mediante `92b221f28167cebcebf502d51d5a925bf78f93bb`. Añadió `herramientas/publicar_diagnostico_auto.py` y pasos de fallo en `_reutilizable-generacion-territorial.yml`. Selecciona M01, grafo M03 e informe M05 desde la caché, comprime el grafo, aplica un techo de 50 MiB y publica en la rama `diagnostico/auto/<territorio>/<run>/`. El archivo `ORIGEN.txt` contiene únicamente territorio y run. El helper opera en modo best-effort para no ocultar el fallo original.
+La PR <https://github.com/jfmurciego/DiputadodeDistrito/pull/397> ya se integró mediante `92b221f28167cebcebf502d51d5a925bf78f93bb`. Añadió `motor/herramientas/publicar_diagnostico_auto.py` y pasos de fallo en `_reutilizable-generacion-territorial.yml`. Selecciona M01, grafo M03 e informe M05 desde la caché, comprime el grafo, aplica un techo de 50 MiB y publica en la rama `diagnostico/auto/<territorio>/<run>/`. El archivo `ORIGEN.txt` contiene únicamente territorio y run. El helper opera en modo best-effort para no ocultar el fallo original.
 
 **Decisión:** no deshacer la mejora sin prueba, pero tampoco certificarla por una suite verde. Abrir una tarea de **endurecimiento de producto integrado** solo si la auditoría confirma que persisten los riesgos identificados. La meta no es «reescribir T-14», sino **convertir la salida en evidencia fiable y su fallo en un evento visible**.
 
@@ -776,7 +776,7 @@ No iniciar migración mientras las carreras de escritura actuales puedan resolve
 | Carril | Máximo WIP recomendado | Por qué |
 |---|---:|---|
 | Diagnóstico y documentación solo lectura | 3 | Tiene bajo riesgo de colisión |
-| Código sobre `ddd_core/`, `modulos/`, workflows o política | 2 | Evita rebases interminables y pruebas obsoletas |
+| Código sobre `motor/ddd_core/`, `motor/modulos/`, workflows o política | 2 | Evita rebases interminables y pruebas obsoletas |
 | PR en revisión independiente para causa compartida | 2 | Permite revisar con rigor sin acumular cola invisible |
 | Campañas de 00 autorizadas en curso | Límite del operador, definido por recursos y permisos del lote | Evita duplicados y carreras sobre catálogo/estado |
 | Publicación de visor | 1 campaña de promoción a la vez | Release coherente y reversible |
@@ -1139,7 +1139,7 @@ Actúa como Revisor de arquitectura y seguridad de la PR #397
 (fusionada al main mediante 92b221f...). Work dirige.
 Esta orden NO autoriza PR, escritura ni runs.
 
-Inspecciona herramientas/publicar_diagnostico_auto.py y su cableado
+Inspecciona motor/herramientas/publicar_diagnostico_auto.py y su cableado
 real en _reutilizable-generacion-territorial.yml.
 Evalúa T14-01…T14-08 e INT-01…INT-11 de la V2.
 
@@ -1263,15 +1263,15 @@ coste de error sin relajar contratos de forma implícita.
 | PR #397 | <https://github.com/jfmurciego/DiputadodeDistrito/pull/397> | Diagnóstico automático, código y pruebas declaradas |
 | PR #394 | <https://github.com/jfmurciego/DiputadodeDistrito/pull/394> | Exención municipal con partición física |
 | Run 41358199178 | <https://github.com/jfmurciego/DiputadodeDistrito/actions/runs/41358199178> | Fallo M08 validado de Las Palmas |
-| Manifiesto del run | `territorios/congreso_las_palmas/evidencia/ejecuciones_completas/41358199178.json` | M06 reutilizado, resultado de fases, código y estado del intento |
-| Contrato Las Palmas | `territorios/congreso_las_palmas/config/congreso_las_palmas_2025.yaml` | Exenciones, límites y campos (contrato **actual**, no automáticamente el del run) |
-| Código exenciones | `ddd_core/population_floor_exemptions.py` | Comparación de municipio y sufijo de partición |
-| Validador | `herramientas/validar_ejecucion.py` | Aplicación de floor efectivo a secciones y resumen |
-| Estado durable | `orchestracion/estado_operativo.json` | Fotografía de 61/71 y clasificación de producto |
-| Registro visor | `orchestracion/publicaciones_visor.json` | Registro de activos/entradas, distinto de despliegue público |
+| Manifiesto del run | `motor/territorios/congreso_las_palmas/evidencia/ejecuciones_completas/41358199178.json` | M06 reutilizado, resultado de fases, código y estado del intento |
+| Contrato Las Palmas | `motor/territorios/congreso_las_palmas/config/congreso_las_palmas_2025.yaml` | Exenciones, límites y campos (contrato **actual**, no automáticamente el del run) |
+| Código exenciones | `motor/ddd_core/population_floor_exemptions.py` | Comparación de municipio y sufijo de partición |
+| Validador | `motor/herramientas/validar_ejecucion.py` | Aplicación de floor efectivo a secciones y resumen |
+| Estado durable | `motor/orchestracion/estado_operativo.json` | Fotografía de 61/71 y clasificación de producto |
+| Registro visor | `motor/orchestracion/publicaciones_visor.json` | Registro de activos/entradas, distinto de despliegue público |
 | Plan operativo | `documentacion/PLAN.md` | Tareas T-01…T-14 y reglas de coordinación |
 | Memoria Claude | `CLAUDE.md` | Aprendizajes y cautelas de checkpoint y operador |
-| Política territorial | `configuracion/politica_generacion_territorial_2025.yaml` | Límites efectivos y excepciones particulares |
+| Política territorial | `motor/configuracion/politica_generacion_territorial_2025.yaml` | Límites efectivos y excepciones particulares |
 | PR #391 | <https://github.com/jfmurciego/DiputadodeDistrito/pull/391> | Bloqueos por población y cambios de límite de Cádiz/Pontevedra |
 | PR #383 | <https://github.com/jfmurciego/DiputadodeDistrito/pull/383> | Álava, Murcia, CRS y M04 multisección |
 | PR #389 | <https://github.com/jfmurciego/DiputadodeDistrito/pull/389> | Encadenamiento condicionado a puerta 02 |

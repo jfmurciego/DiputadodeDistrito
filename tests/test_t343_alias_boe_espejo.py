@@ -3,7 +3,8 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del mapa espejo→sigla BOE acreditado con ficheros y su uso en la puerta del histórico (T-343)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-15 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-11-15 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: ninguna (fichero nuevo)
 FUNCIÓN: fixtures congelados (tests/fixtures/t343_alias, sin estado vivo): el generador acredita por etiqueta y por familia y lista lo no
   acreditado; la puerta compara la sigla del BOE con la suma de las siglas del alias; sin alias, con sha256 de espejo distinto o sin
@@ -18,7 +19,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import alias_boe_espejo as ab  # noqa: E402
 import historico_campana as hc  # noqa: E402
 
@@ -60,12 +61,12 @@ class Generador(unittest.TestCase):
 class PuertaConAlias(unittest.TestCase):
     def raiz(self, t, filas=True, editar=None):
         raiz = Path(t) / "raiz"
-        shutil.copytree(FX / "raiz", raiz)
+        shutil.copytree(FX / "raiz", raiz / "motor")  # T-754: fixture plana = raíz del motor
         if filas:
             ok, _ = generado()
             if editar:
                 editar(ok)
-            with (raiz / hc.ALIAS_CSV).open("w", encoding="utf-8", newline="") as fh:
+            with (raiz / "motor" / hc.ALIAS_CSV).open("w", encoding="utf-8", newline="") as fh:
                 w = csv.writer(fh, lineterminator="\n")
                 w.writerow(ab.CAB)
                 w.writerows(ok)
@@ -122,21 +123,21 @@ class PuertaConAlias(unittest.TestCase):
             doc["r"]["0200100001"][3] = [[0, 295000], [1, 195000], [2, 2500]]
             esp.write_text(json.dumps(doc), encoding="utf-8")
             import hashlib
-            with (raiz / hc.ALIAS_CSV).open(encoding="utf-8") as fh:
+            with (raiz / "motor" / hc.ALIAS_CSV).open(encoding="utf-8") as fh:
                 fila = next(f for f in csv.reader(fh) if f[1] == "02")
-            texto = (raiz / hc.ALIAS_CSV).read_text(encoding="utf-8").replace(fila[6], hashlib.sha256(esp.read_bytes()).hexdigest())
-            (raiz / hc.ALIAS_CSV).write_text(texto, encoding="utf-8")
+            texto = (raiz / "motor" / hc.ALIAS_CSV).read_text(encoding="utf-8").replace(fila[6], hashlib.sha256(esp.read_bytes()).hexdigest())
+            (raiz / "motor" / hc.ALIAS_CSV).write_text(texto, encoding="utf-8")
             c = hc.contraste_boe("201911", "02", esp, raiz)
             self.assertEqual((c["ok"], c["motivo"]), (False, "DEFECTO_SOBRE_TOLERANCIA"))  # ZZZ: 2.500 frente a 25.000 = 90 %
 
     def test_una_sigla_del_espejo_no_acredita_a_dos_del_boe(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t) / "raiz"
-            shutil.copytree(FX / "raiz", raiz)
+            shutil.copytree(FX / "raiz", raiz / "motor")  # T-754: fixture plana = raíz del motor
             esp = Path(t) / "espejo"
             shutil.copytree(FX / "espejo", esp)
             # el BOE de la provincia 01 pasa a tener dos coaliciones de las que «ZZZ-COALICI» es prefijo de ambas (prefijo ambiguo)
-            csvp = raiz / "configuracion/resultados_oficiales_congreso_2019_11.csv"
+            csvp = raiz / "motor/configuracion/resultados_oficiales_congreso_2019_11.csv"
             csvp.write_text(csvp.read_text(encoding="utf-8") + "01,P01,4,ZZZ-COALICION DOS,100,0\n", encoding="utf-8")
             man = json.loads((FX / "manifiesto.json").read_text(encoding="utf-8"))
             ok, no = ab.generar(esp, raiz, man, ELEC)
@@ -149,16 +150,16 @@ class PuertaConAlias(unittest.TestCase):
     def test_comprobar_detecta_sigla_de_espejo_duplicada(self):
         with tempfile.TemporaryDirectory() as t:
             raiz = Path(t)
-            (raiz / "orchestracion").mkdir()
-            (raiz / "configuracion").mkdir()
-            shutil.copy(ROOT / ab.MANIFIESTO, raiz / ab.MANIFIESTO)
+            (raiz / "motor/orchestracion").mkdir(parents=True)
+            (raiz / "motor/configuracion").mkdir(parents=True)
+            shutil.copy(ROOT / "motor" / ab.MANIFIESTO, raiz / "motor" / ab.MANIFIESTO)  # T-754: constantes relativas a motor/
             for rel in ab.ELECCIONES.values():
                 for ext in ("csv", "json"):
-                    shutil.copy(ROOT / f"configuracion/resultados_oficiales_congreso_{rel}.{ext}", raiz / "configuracion")
-            with (ROOT / ab.ACREDITADOS).open(encoding="utf-8") as fh:
+                    shutil.copy(ROOT / f"motor/configuracion/resultados_oficiales_congreso_{rel}.{ext}", raiz / "motor/configuracion")
+            with (ROOT / "motor" / ab.ACREDITADOS).open(encoding="utf-8") as fh:
                 filas = list(csv.reader(fh))
             filas.append(list(filas[1][:2]) + ["OTRA SIGLA BOE"] + filas[1][3:])  # misma sigla del espejo, otra sigla del BOE
-            with (raiz / ab.ACREDITADOS).open("w", encoding="utf-8", newline="") as fh:
+            with (raiz / "motor" / ab.ACREDITADOS).open("w", encoding="utf-8", newline="") as fh:
                 csv.writer(fh, lineterminator="\n").writerows(filas)
             self.assertTrue(any(e.startswith("SIGLA_ESPEJO_DUPLICADA") for e in ab.comprobar(raiz)))
 

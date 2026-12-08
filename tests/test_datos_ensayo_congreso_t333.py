@@ -15,7 +15,7 @@ from herramientas import adaptador_minsait_csv as adaptador
 from herramientas import generar_datos_ensayo_congreso as gen
 
 ROOT = Path(__file__).resolve().parents[1]
-MANIFEST = ROOT / gen.MANIFEST
+MANIFEST = gen.raiz_motor(ROOT) / gen.MANIFEST
 ZIP_OFICIAL_SHA = "e78fc231326a03cf67bbec87b7100ea0c8c46859daa1b2a631c06daaaf1717f8"
 TABLA_SHA = "d57d5fcfd80372b4842edc914bd43f89a655c91f996d4bd8bbceb5fd6fbfb35e"
 # Literales independientes: votos a candidaturas del ZIP oficial Infoelectoral 2023 por provincia (contratos_infoelectoral.yaml,
@@ -25,7 +25,7 @@ PARTIDAS = {"nac22": ["2221301002"], "nac42": [], "nac52": ["5200108002"]}  # So
 
 
 def _m07():
-    spec = importlib.util.spec_from_file_location("ddd_m07_t333", ROOT / "modulos/07_agregar_resultados_electorales.py")
+    spec = importlib.util.spec_from_file_location("ddd_m07_t333", ROOT / "motor/modulos/07_agregar_resultados_electorales.py")
     mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
     return mod
@@ -77,7 +77,7 @@ class Manifest(unittest.TestCase):
 
     def test_cuadra_con_los_contratos_de_ensayo_si_estan(self):
         # Con #800 (T-332) fusionada, expected del contrato = totales del MANIFEST y la huella es la del MANIFEST (T-391: sin pendientes).
-        contratos = (yaml.safe_load((ROOT / "configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")) or {})["contracts"]
+        contratos = (yaml.safe_load((ROOT / "motor/configuracion/contratos_minsait_provisionales.yaml").read_text(encoding="utf-8")) or {})["contracts"]
         for tid, f in self.m["files"].items():
             c = contratos.get(f["election_id_ensayo"])
             if c is None:
@@ -104,7 +104,7 @@ class Reparto(unittest.TestCase):
                 gen.cargar_tabla(falsa)
 
     def _tabla(self):
-        return gen.cargar_tabla(ROOT / gen.EQUIVALENCIA)
+        return gen.cargar_tabla(gen.raiz_motor(ROOT) / gen.EQUIVALENCIA)
 
     def test_huesca_la_partida_recibe_los_votos_de_sus_dos_secciones_2023(self):
         # 2221301002 (2026, «partida») = partes de 2221301002 y 2221301003 (2023): en el fixture lleva los votos de ambas.
@@ -140,7 +140,7 @@ class SalidaM07(unittest.TestCase):
         self.m07 = _m07()
         record = {"path": gen.EQUIVALENCIA.as_posix(), "sha256": TABLA_SHA, "source_column": "seccion_2026",
                   "target_column": "seccion_2023", "decision": "D-65"}
-        self.tabla, _ = self.m07.load_section_equivalence(record, project_root=ROOT)
+        self.tabla, _ = self.m07.load_section_equivalence(record, project_root=gen.raiz_motor(ROOT))
 
     def _aplicar(self, votos: dict[str, int], distritos: dict[str, str]):
         pd = self.pd
@@ -179,7 +179,7 @@ class PaqueteDelAdaptador(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             entrada, salida, paquete = Path(tmp) / "in.csv", Path(tmp) / "ensayo_x.csv", Path(tmp) / "pkg"
             _escribir(entrada, [_fila("42", "095", "01", "001", "U", "PSOE", 57, "08"), _fila("42", "095", "01", "001", "U", "PP", 43, "08")])
-            res = gen.repartir_claves_2026(entrada, salida, gen.cargar_tabla(ROOT / gen.EQUIVALENCIA))
+            res = gen.repartir_claves_2026(entrada, salida, gen.cargar_tabla(gen.raiz_motor(ROOT) / gen.EQUIVALENCIA))
             self.assertEqual(res["candidate_votes"], 100)
             adaptador.build(
                 salida, paquete, territory_id="nac42", election_id="congreso_soria_2026-11-29", election_date="2026-11-29",
@@ -188,7 +188,7 @@ class PaqueteDelAdaptador(unittest.TestCase):
                 source_url="x", publisher="ENSAYO", source_status="PROVISIONAL", definitive_reference_publisher="r",
                 definitive_reference_url="u", definitive_candidate_votes=100, expected_delta_definitive_minus_provisional=0,
                 source_class="rehearsal", adapter_label="minsait_provisional/ensayo/1.0",
-                section_equivalence=ROOT / gen.EQUIVALENCIA,
+                section_equivalence=gen.raiz_motor(ROOT) / gen.EQUIVALENCIA,
             )
             manifest = json.loads((paquete / "manifest.json").read_text(encoding="utf-8"))
         self.assertIs(manifest["production_eligible"], False)

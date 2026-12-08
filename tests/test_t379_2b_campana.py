@@ -26,9 +26,9 @@ ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t379_2b_workflows"
 HUELLAS = {
-    "p10-fuentes": "7158168671f75febb32cdf593cd817d369f01e8e2796ea65c7997be3935bb010",
-    "p20-distritos": "28c053f3a3f293afef49b80895500778f003c17a6511e9ea1ce1167fb0cf4992",
-    "p30-resultados-electorales": "5a7fc072d9a18f56ef6ec4a390a36e1f7f3d9630bebf09e02c145368bb9e9195",
+    "p10-fuentes": "8790e7ecbe66b022084766d08d96381cd4abf23a1e8dcb96c0f34e40b0d0603b",
+    "p20-distritos": "d9e25afba84061d95451ee41836c0fb4ef6d875383b84de3219d25b2d1137823",
+    "p30-resultados-electorales": "e4766bcc432cca5150b58a9d312716d523ec2b36a96f4dbb46d788604daf483f",
 }
 REGISTRO = re.compile(r"promover_catalogo_tras_preparacion|promover_catalogo_operacional|registrar_par_fuentes_legislatura|"
                       r"persistir_estado_operativo_compartido|persistir_producto_electoral_operacional|persistir_evidencia_pre_m04_operacional|"
@@ -198,7 +198,7 @@ class Persistencia(Base):
         import sys
         import json
         def terminal(persist):
-            r = subprocess.run([sys.executable, "herramientas/evaluar_persistencia_preparacion.py", "terminal", "--preparation-result", "success",
+            r = subprocess.run([sys.executable, "motor/herramientas/evaluar_persistencia_preparacion.py", "terminal", "--preparation-result", "success",
                                 "--registration-result", "skipped", "--persist-state", persist], cwd=ROOT, capture_output=True, text=True)
             return r.returncode, r.stdout
         rc, out = terminal("false")

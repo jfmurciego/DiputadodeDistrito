@@ -30,7 +30,7 @@ from tests.test_registro_producto_electoral_concurrencia import (
 
 def _add_pilot(root: Path, territory_id: str, name: str, pilot_code: str) -> None:
     """Crear un segundo universo válido en fixtures, sin generar distritos."""
-    master_path = root / "configuracion/catalogo_territorios_espana_2025.yaml"
+    master_path = root / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
     master = yaml.safe_load(master_path.read_text(encoding="utf-8"))
     master.setdefault("pilot_territories", []).append(
         {"territory_id": territory_id, "name": name, "pilot_code": pilot_code, "scope": "congreso"}
@@ -40,7 +40,7 @@ def _add_pilot(root: Path, territory_id: str, name: str, pilot_code: str) -> Non
         encoding="utf-8",
     )
 
-    catalog_path = root / "configuracion/catalogo_preparacion.yaml"
+    catalog_path = root / "motor/configuracion/catalogo_preparacion.yaml"
     catalog = yaml.safe_load(catalog_path.read_text(encoding="utf-8"))
     catalog["territories"].append(territory_state(territory_id, name))
     catalog_path.write_text(
@@ -50,8 +50,8 @@ def _add_pilot(root: Path, territory_id: str, name: str, pilot_code: str) -> Non
 
     # Fuente y contrato ficticios: se comprueba integridad del catálogo,
     # no se crea un producto M04/M05/M06/M08 para el piloto.
-    previous = root / "territorios/beta"
-    target = root / "territorios" / territory_id
+    previous = root / "motor/territorios/beta"
+    target = root / "motor/territorios" / territory_id
     shutil.copytree(previous, target)
     for file in list(target.rglob("*")):
         if not file.is_file():
@@ -121,7 +121,7 @@ class CatalogPilotM08EvolutionTests(unittest.TestCase):
             self.assertEqual(git(verify, "rev-parse", "HEAD"), persisted_head)
             self.assertEqual(validate_repository(root_dir=verify), [])
             master = yaml.safe_load(
-                (verify / "configuracion/catalogo_territorios_espana_2025.yaml")
+                (verify / "motor/configuracion/catalogo_territorios_espana_2025.yaml")
                 .read_text(encoding="utf-8")
             )
             self.assertEqual(
@@ -133,7 +133,7 @@ class CatalogPilotM08EvolutionTests(unittest.TestCase):
                 {"alpha", "beta"},
             )
             receipt = json.loads(
-                (verify / "territorios/alpha/evidencia/catalogo/electoral_product_2025.json")
+                (verify / "motor/territorios/alpha/evidencia/catalogo/electoral_product_2025.json")
                 .read_text(encoding="utf-8")
             )
             self.assertEqual(receipt["source_commit"], source_sha)
@@ -168,7 +168,7 @@ class CatalogPilotM08EvolutionTests(unittest.TestCase):
             source_sha = git(writer, "rev-parse", "HEAD")
             broken = base / "broken"
             clone(remote, broken)
-            master_path = broken / "configuracion/catalogo_territorios_espana_2025.yaml"
+            master_path = broken / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
             master = yaml.safe_load(master_path.read_text(encoding="utf-8"))
             master["pilot_territories"] = [
                 {"territory_id": "alpha", "name": "Falso Congreso Alpha", "pilot_code": "A01"}
@@ -193,7 +193,7 @@ class CatalogPilotM08EvolutionTests(unittest.TestCase):
             clone(remote, verify)
             self.assertEqual(git(verify, "rev-parse", "HEAD"), broken_head)
             self.assertFalse(
-                (verify / "territorios/alpha/evidencia/catalogo/electoral_product_2025.json")
+                (verify / "motor/territorios/alpha/evidencia/catalogo/electoral_product_2025.json")
                 .exists()
             )
 
@@ -206,7 +206,7 @@ class CatalogPilotM08EvolutionTests(unittest.TestCase):
             source_sha = git(writer, "rev-parse", "HEAD")
             broken = base / "broken"
             clone(remote, broken)
-            master_path = broken / "configuracion/catalogo_territorios_espana_2025.yaml"
+            master_path = broken / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
             master = yaml.safe_load(master_path.read_text(encoding="utf-8"))
             master["pilot_territories"] = [
                 {"territory_id": "congreso_sin_nombre", "name": "", "pilot_code": "H22"}
@@ -234,7 +234,7 @@ class CatalogPilotM08EvolutionTests(unittest.TestCase):
             writer = root / "writer"
             clone(remote, writer)
             _add_pilot(writer, "nac22", "Congreso Huesca", "H22")
-            master_path = writer / "configuracion/catalogo_territorios_espana_2025.yaml"
+            master_path = writer / "motor/configuracion/catalogo_territorios_espana_2025.yaml"
             baseline = yaml.safe_load(master_path.read_text(encoding="utf-8"))
             self.assertEqual(validate_repository(root_dir=writer), [])
             # El fixture no tiene 19 autonómicas, por eso se prueba el contrato
@@ -268,7 +268,7 @@ class ElectoralSourceRecoveryPrecedenceTests(unittest.TestCase):
         from herramientas.detectar_producto_electoral_huerfano import _receipt
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            catalog = root / "configuracion/catalogo_preparacion.yaml"
+            catalog = root / "motor/configuracion/catalogo_preparacion.yaml"
             catalog.parent.mkdir(parents=True)
             declared = (
                 "territorios/demo/evidencia/fuentes_electorales/2025/"
@@ -286,10 +286,10 @@ class ElectoralSourceRecoveryPrecedenceTests(unittest.TestCase):
                 encoding="utf-8",
             )
             legacy = (
-                root / "territorios/demo/evidencia/catalogo/"
+                root / "motor/territorios/demo/evidencia/catalogo/"
                 "electoral_source_2025.json"
             )
-            active = root / declared
+            active = root / "motor" / declared
             for p in (legacy, active):
                 p.parent.mkdir(parents=True, exist_ok=True)
             legacy.write_text(json.dumps({"run_id": 100}), encoding="utf-8")

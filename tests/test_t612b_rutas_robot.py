@@ -5,8 +5,8 @@ VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
 ANTERIOR: legacy/tests/test_t612b_rutas_robot_v1.0.0_20261205.py
 CAMBIOS 1.1.0: T-735: aut09 deja de ser ruta rechazada (RUTAS_ROBOT admite aut01..aut19 desde P90 1.8.3); el control negativo pasa a aut20.
 QUÉ PRUEBA: con P90 1.7.1 (D-249, orden del propietario), la lista que leen la captura y el cierre de «P00 Campaña»
-  (`campana_estado.rutas_robot`) y el `grep -E` del job `cambios` admiten `territorios/nacNN/config/nacNN_2025.yaml`,
-  `territorios/nacNN/config/fuentes_oficiales.yaml` y `territorios/nacNN/evidencia/fuentes_territoriales/2025/<sha256>/<run>/
+  (`campana_estado.rutas_robot`) y el `grep -E` del job `cambios` admiten `motor/territorios/nacNN/config/nacNN_2025.yaml`,
+  `motor/territorios/nacNN/config/fuentes_oficiales.yaml` y `motor/territorios/nacNN/evidencia/fuentes_territoriales/2025/<sha256>/<run>/
   fuentes_oficiales.yaml` (nac01..nac52), y siguen rechazando las rutas vecinas. Rutas literales; Tarragona = nac43.
 """
 from __future__ import annotations
@@ -19,38 +19,38 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 
 import campana_estado as ce  # noqa: E402
 
 SHA = "0123456789abcdef" * 4
 ADMITIDAS = [
-    "territorios/nac43/config/nac43_2025.yaml",
-    "territorios/nac43/config/fuentes_oficiales.yaml",
-    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/46600000001/fuentes_oficiales.yaml",
-    "territorios/nac01/config/nac01_2025.yaml",
-    "territorios/nac52/config/fuentes_oficiales.yaml",
-    f"territorios/nac52/evidencia/fuentes_territoriales/2025/{SHA}/1/fuentes_oficiales.yaml",
+    "motor/territorios/nac43/config/nac43_2025.yaml",
+    "motor/territorios/nac43/config/fuentes_oficiales.yaml",
+    f"motor/territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/46600000001/fuentes_oficiales.yaml",
+    "motor/territorios/nac01/config/nac01_2025.yaml",
+    "motor/territorios/nac52/config/fuentes_oficiales.yaml",
+    f"motor/territorios/nac52/evidencia/fuentes_territoriales/2025/{SHA}/1/fuentes_oficiales.yaml",
 ]
 RECHAZADAS = [
-    "territorios/aut20/config/aut20_2025.yaml",                      # fuera de aut01..aut19 (aut01..19: T-735)
-    "territorios/aut20/config/fuentes_oficiales.yaml",
-    "territorios/nac53/config/nac53_2025.yaml",                      # fuera de nac01..nac52
-    "territorios/nac00/config/fuentes_oficiales.yaml",
-    "territorios/nac43/config/nac43_2023.yaml",                      # otra edición
-    "territorios/nac43/config/contrato.yaml",                        # otro fichero de config/
-    "territorios/nac43/config/sub/fuentes_oficiales.yaml",
-    f"territorios/nac43/evidencia/otra_carpeta/2025/{SHA}/1/fuentes_oficiales.yaml",  # .yaml en otra carpeta de evidencia
-    f"territorios/nac43/evidencia/fuentes_territoriales/2023/{SHA}/1/fuentes_oficiales.yaml",
-    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA[:-1]}/1/fuentes_oficiales.yaml",
-    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA.upper()}/1/fuentes_oficiales.yaml",
-    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/x1/fuentes_oficiales.yaml",
-    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/1/otro.yaml",
-    "territorios/nac43/evidencia/fuentes_oficiales.yaml",
-    "territorios/nac43/config/nac01_2025.yaml",                      # NN del nombre distinto del de la carpeta
-    "territorios/nac01/config/nac43_2025.yaml",
-    "territorios/nac43/config/../../herramientas/x.yaml",           # salida con «..»
-    f"territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/1/../../../../../../herramientas/fuentes_oficiales.yaml",
+    "motor/territorios/aut20/config/aut20_2025.yaml",                      # fuera de aut01..aut19 (aut01..19: T-735)
+    "motor/territorios/aut20/config/fuentes_oficiales.yaml",
+    "motor/territorios/nac53/config/nac53_2025.yaml",                      # fuera de nac01..nac52
+    "motor/territorios/nac00/config/fuentes_oficiales.yaml",
+    "motor/territorios/nac43/config/nac43_2023.yaml",                      # otra edición
+    "motor/territorios/nac43/config/contrato.yaml",                        # otro fichero de config/
+    "motor/territorios/nac43/config/sub/fuentes_oficiales.yaml",
+    f"motor/territorios/nac43/evidencia/otra_carpeta/2025/{SHA}/1/fuentes_oficiales.yaml",  # .yaml en otra carpeta de evidencia
+    f"motor/territorios/nac43/evidencia/fuentes_territoriales/2023/{SHA}/1/fuentes_oficiales.yaml",
+    f"motor/territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA[:-1]}/1/fuentes_oficiales.yaml",
+    f"motor/territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA.upper()}/1/fuentes_oficiales.yaml",
+    f"motor/territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/x1/fuentes_oficiales.yaml",
+    f"motor/territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/1/otro.yaml",
+    "motor/territorios/nac43/evidencia/fuentes_oficiales.yaml",
+    "motor/territorios/nac43/config/nac01_2025.yaml",                      # NN del nombre distinto del de la carpeta
+    "motor/territorios/nac01/config/nac43_2025.yaml",
+    "motor/territorios/nac43/config/../../motor/herramientas/x.yaml",           # salida con «..»
+    f"motor/territorios/nac43/evidencia/fuentes_territoriales/2025/{SHA}/1/../../../../../../motor/herramientas/fuentes_oficiales.yaml",
 ]
 
 
@@ -72,9 +72,9 @@ class RutasRobotPython(unittest.TestCase):
                 self.assertIsNone(self.patron.match(r))
 
     def test_lo_anterior_sigue_igual(self):
-        self.assertTrue(self.patron.match("territorios/nac43/evidencia/x/y.json"))
-        self.assertIsNone(self.patron.match("configuracion/catalogo_preparacion.yaml"))
-        self.assertIsNone(self.patron.match("herramientas/intruso.py"))
+        self.assertTrue(self.patron.match("motor/territorios/nac43/evidencia/x/y.json"))
+        self.assertIsNone(self.patron.match("motor/configuracion/catalogo_preparacion.yaml"))
+        self.assertIsNone(self.patron.match("motor/herramientas/intruso.py"))
 
 
 @unittest.skipUnless(shutil.which("grep"), "sin grep")

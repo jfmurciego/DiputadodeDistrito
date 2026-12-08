@@ -22,7 +22,7 @@ from tests._uses_sin_version import cargar as cargar_sin_version
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github" / "workflows"
 FIX = ROOT / "tests" / "fixtures" / "t370_workflows" / "publicar-version-mapa_1.1.2.yml"
-SHA = "722943e760bc4fe83b41893c79712a75d198b79fe133e501751b88e01dab750b"
+SHA = "2c936c52793f6685e363c5d84df2d56558a6d5808677b915615bf24448208f89"
 TAR = "tar --sort=name --mtime='1980-01-01 00:00Z' --owner=0 --group=0 --numeric-owner"
 FIND = "find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS"
 
@@ -115,7 +115,7 @@ class Equivalencia(Congelado):
 
     def test_paquete_mismo_contenido(self):
         run = paso(self.p["jobs"]["publicar"], "Añadir contexto de linaje")["run"]
-        for frag in ('cp -r "territorios/$T/config"', "configuracion/controles_obligatorios.yaml", "CITATION.cff",
+        for frag in ('cp -r "motor/territorios/$T/config"', "motor/configuracion/controles_obligatorios.yaml", "CITATION.cff",
                      '"schema": "ddd.version-mapa/1.0"', '"oficial": False', '"source_commit"', "LINAJE.json"):
             self.assertIn(frag, run)
         self.assertIn("ddd-${T}-v${V}.tar.gz", paso(self.p["jobs"]["publicar"], "Empaquetar de forma determinista")["run"])
@@ -128,7 +128,7 @@ class Equivalencia(Congelado):
         self.assertNotIn('"production_run_id": None', run)
         # blob_sha, sha256 y run salen del plan, que sale del registro del visor
         import sys
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         sys.path.insert(0, str(ROOT))
         import p50_resolver as r
         for t, p in r.vigentes(ROOT).items():
@@ -199,7 +199,7 @@ class Negativos(Congelado):
 class Resolutor(unittest.TestCase):
     def setUp(self):
         import sys
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         sys.path.insert(0, str(ROOT))
         import p50_resolver as r
         self.r = r
@@ -235,12 +235,12 @@ class Resolutor(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             t = Path(d) / "t.txt"
             t.write_text("", encoding="utf-8")
-            p = subprocess.run(["python3", str(ROOT / "herramientas" / "p50_resolver.py"), "plan", "--territorios", "xx9", "--tags", str(t)],
+            p = subprocess.run(["python3", str(ROOT / "motor/herramientas" / "p50_resolver.py"), "plan", "--territorios", "xx9", "--tags", str(t)],
                                capture_output=True, text=True)
             self.assertEqual(p.returncode, 1)
             self.assertEqual(p.stdout, "")
             self.assertIn("P50_TERRITORIO_DESCONOCIDO", p.stderr)
-            ok = subprocess.run(["python3", str(ROOT / "herramientas" / "p50_resolver.py"), "plan", "--territorios", "todos", "--tags", str(t)],
+            ok = subprocess.run(["python3", str(ROOT / "motor/herramientas" / "p50_resolver.py"), "plan", "--territorios", "todos", "--tags", str(t)],
                                 capture_output=True, text=True)
             self.assertEqual(ok.returncode, 0)
             self.assertEqual(json.loads(ok.stdout)["version"], "1.0.0")
@@ -299,8 +299,8 @@ class PasosBash(Congelado):
                     self.assertEqual(r.returncode, 0, r.stderr)
         # la secuencia del resolver con tags vacíos (sin Release previa) no aborta bajo `bash -eo pipefail`
         with tempfile.TemporaryDirectory() as d:
-            sh = (f'cd {d}; : > tags.txt; ult="$(python3 {ROOT}/herramientas/p50_resolver.py ultima --tags tags.txt)"; '
-                  f'python3 {ROOT}/herramientas/p50_resolver.py plan --territorios todos --tags tags.txt --previo "" > plan.json; '
+            sh = (f'cd {d}; : > tags.txt; ult="$(python3 {ROOT}/motor/herramientas/p50_resolver.py ultima --tags tags.txt)"; '
+                  f'python3 {ROOT}/motor/herramientas/p50_resolver.py plan --territorios todos --tags tags.txt --previo "" > plan.json; '
                   f'test -z "$ult"; jq -r .version plan.json')
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", sh], capture_output=True, text=True)
             self.assertEqual((r.returncode, r.stdout.strip()), (0, "1.0.0"), r.stderr)

@@ -1,7 +1,8 @@
 """T-594 — elección de 2026 registrada con «datos oficiales pendientes»: tres cerrojos, plan en seco y tolerancia.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-01 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 ANTERIOR: legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.0_20261130.py
 QUÉ PRUEBA (D-237, diseño de T-593): el Gestor solo ofrece rehacer los mapas, sin publicar; la carga de resultados se
@@ -25,15 +26,15 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import legislatura_vigente as lv  # noqa: E402
 from herramientas import evaluar_publicacion_visor as epv  # noqa: E402
 from herramientas import fuente_infoelectoral_mesas as fim  # noqa: E402
 
 HOY = date(2026, 11, 30)
 SORIA_CADIZ_MADRID = {"nac42": "Congreso Soria", "nac11": "Congreso Cádiz", "nac28": "Congreso Madrid"}
-CONTRASTE = ROOT / "configuracion/contraste_poblacion_seccion_2025_rd1117.csv"
-RD1117 = ROOT / "configuracion/poblacion_oficial_provincias_2025-01-01.csv"
+CONTRASTE = ROOT / "motor/configuracion/contraste_poblacion_seccion_2025_rd1117.csv"
+RD1117 = ROOT / "motor/configuracion/poblacion_oficial_provincias_2025-01-01.csv"
 
 
 def _filas(path: Path) -> list[dict]:
@@ -43,7 +44,7 @@ def _filas(path: Path) -> list[dict]:
 def plan_00(tid: str) -> dict:
     p = subprocess.run([sys.executable, "-m", "herramientas.resolver_ejecucion_completa", "--territory", tid, "--edition",
                         "2025", "--execution-mode", "from_start", "--root-dir", str(ROOT),
-                        "--catalog", str(ROOT / "configuracion/catalogo_preparacion.yaml")],
+                        "--catalog", str(ROOT / "motor/configuracion/catalogo_preparacion.yaml")],
                        capture_output=True, text=True, cwd=ROOT)
     assert p.returncode == 0, p.stderr[-400:]
     return json.loads(p.stdout)
@@ -63,11 +64,11 @@ class CerrojoCargaDeResultados(unittest.TestCase):
     def test_la_03_se_para_sin_leer_contratos_ni_escribir(self):
         with tempfile.TemporaryDirectory() as td:
             r = Path(td)
-            (r / "configuracion").mkdir()
-            shutil.copyfile(ROOT / "configuracion/registro_electoral.yaml", r / "configuracion/registro_electoral.yaml")
+            (r / "motor/configuracion").mkdir(parents=True)
+            shutil.copyfile(ROOT / "motor/configuracion/registro_electoral.yaml", r / "motor/configuracion/registro_electoral.yaml")
             antes = sorted(p.relative_to(r) for p in r.rglob("*"))  # sin contratos: si los leyera, fallaría de otro modo
             out = r / "contrato.json"
-            p = subprocess.run([sys.executable, str(ROOT / "herramientas/fuente_infoelectoral_mesas.py"), "resolve",
+            p = subprocess.run([sys.executable, str(ROOT / "motor/herramientas/fuente_infoelectoral_mesas.py"), "resolve",
                                 "--root-dir", str(r), "--election-id", "congreso_soria_2026-11-29", "--territory-id", "nac42",
                                 "--election-date", "2026-11-29", "--output", str(out)], capture_output=True, text=True, cwd=r)
             self.assertEqual(p.returncode, 4, p.stderr)
@@ -80,11 +81,11 @@ class CerrojoCargaDeResultados(unittest.TestCase):
     def test_sin_registro_legible_falla_cerrado(self):
         with tempfile.TemporaryDirectory() as td:
             r = Path(td)
-            (r / "configuracion").mkdir()
-            shutil.copyfile(ROOT / "configuracion/contratos_infoelectoral.yaml", r / "configuracion/contratos_infoelectoral.yaml")
+            (r / "motor/configuracion").mkdir(parents=True)
+            shutil.copyfile(ROOT / "motor/configuracion/contratos_infoelectoral.yaml", r / "motor/configuracion/contratos_infoelectoral.yaml")
             with self.assertRaisesRegex(fim.DatosOficialesPendientes, "registro electoral ilegible"):
                 fim.resolve(election_id="congreso_huesca_2023-07-23", territory_id="nac22", election_date="2023-07-23", root_dir=r)
-            (r / "configuracion/registro_electoral.yaml").write_text("territories: [\n", encoding="utf-8")
+            (r / "motor/configuracion/registro_electoral.yaml").write_text("territories: [\n", encoding="utf-8")
             with self.assertRaisesRegex(fim.DatosOficialesPendientes, "registro electoral ilegible"):
                 fim.resolve(election_id="congreso_huesca_2023-07-23", territory_id="nac22", election_date="2023-07-23", root_dir=r)
 
@@ -106,7 +107,7 @@ class CerrojoPublicacion(unittest.TestCase):
                                             phase="source", territory_id="nac28", election_registry=registro)
 
     def test_rechaza_el_producto_de_una_eleccion_pendiente(self):
-        out = self.evaluar(ROOT / "configuracion/registro_electoral.yaml")
+        out = self.evaluar(ROOT / "motor/configuracion/registro_electoral.yaml")
         self.assertEqual(out["status"], "BLOCK")
         self.assertIn("ELECCION_CON_DATOS_OFICIALES_PENDIENTES", out["reasons"])
 

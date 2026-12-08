@@ -21,13 +21,13 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from ddd_core.territorio_ids import es_nacional, ids_nuevos, id_legacy  # noqa: E402  (T-220)
-IDS = sorted(p.name for p in (ROOT / "territorios").iterdir() if es_nacional(p.name))
-DECISION = ROOT / "configuracion/decisiones/congreso_referencia_territorial_2025_2026.json"
-TABLA = ROOT / "configuracion/equivalencia_seccionado_ine_2026_a_2025.csv"
+IDS = sorted(p.name for p in (ROOT / "motor/territorios").iterdir() if es_nacional(p.name))
+DECISION = ROOT / "motor/configuracion/decisiones/congreso_referencia_territorial_2025_2026.json"
+TABLA = ROOT / "motor/configuracion/equivalencia_seccionado_ine_2026_a_2025.csv"
 
 
 def _c(t: str, edicion: str) -> dict:
-    return yaml.safe_load((ROOT / f"territorios/{t}/config/{t}_{edicion}.yaml").read_text(encoding="utf-8"))
+    return yaml.safe_load((ROOT / f"motor/territorios/{t}/config/{t}_{edicion}.yaml").read_text(encoding="utf-8"))
 
 
 class Contratos2026(unittest.TestCase):
@@ -49,11 +49,11 @@ class Contratos2026(unittest.TestCase):
         from ddd_core.territory_contract import validate_production_contract
         for t in IDS:
             with self.subTest(territorio=t):
-                r = validate_production_contract(ROOT / f"territorios/{t}/config/{t}_2026.yaml", expected_territory=t)
+                r = validate_production_contract(ROOT / f"motor/territorios/{t}/config/{t}_2026.yaml", expected_territory=t)
                 self.assertEqual(r.get("status"), "ADMITTED", r.get("errors"))
 
     def test_contratos_2025_coherentes_con_su_preparacion(self):
-        cat = yaml.safe_load((ROOT / "configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
+        cat = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         prep = {r["territory_id"]: ((r.get("editions") or {}).get("2025") or {}).get("preparation_evidence") or {}
                 for r in cat["territories"]}
         for t in IDS:
@@ -87,7 +87,7 @@ class Contratos2026(unittest.TestCase):
         self.assertEqual(d["status"], "OWNER_APPROVED_TERRITORIAL_REFERENCE_ONLY")  # T-586: D-231 y D-236 en el plan 1.0.88
 
     def test_inventario_insular_2025(self):
-        p = json.loads((ROOT / "configuracion/particiones_insulares_2025.json").read_text(encoding="utf-8"))["territories"]
+        p = json.loads((ROOT / "motor/configuracion/particiones_insulares_2025.json").read_text(encoding="utf-8"))["territories"]
         inv = {t: [i for i in p[t]["inventories"] if i["section_year"] == 2025] for t in
                ("nac07", "nac35", "nac38", "aut04")}
         self.assertTrue(all(len(v) == 1 for v in inv.values()))
@@ -106,8 +106,8 @@ class Equivalencia2026(unittest.TestCase):
     def test_tabla_con_sha256_y_fuentes(self):
         meta = json.loads(TABLA.with_suffix(".json").read_text(encoding="utf-8"))
         self.assertEqual(hashlib.sha256(TABLA.read_bytes()).hexdigest(), meta["csv"]["sha256"])
-        # el seccionado 2025 es el del par nacional versionado (inputs/MANIFEST.sha256), no uno cualquiera
-        manifiesto = (ROOT / "inputs/MANIFEST.sha256").read_text(encoding="utf-8")
+        # el seccionado 2025 es el del par nacional versionado (motor/inputs/MANIFEST.sha256), no uno cualquiera
+        manifiesto = (ROOT / "motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
         self.assertIn(f'{meta["fuentes"]["seccionado_2025"]["sha256"]}  inputs/seccionado_2025.zip', manifiesto)
         self.assertEqual(meta["fuentes"]["seccionado_2026"]["sha256"],
                          "3132a7ea07eaf6183b59f66bfbbf7d379662e9cf2759284358e88cedcc035ed2")
@@ -117,7 +117,7 @@ class Equivalencia2026(unittest.TestCase):
 
     def test_medir_contenida_y_partida(self):
         from shapely.geometry import box
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import equivalencia_seccionado_2026_2025 as eq
         s2025 = {"A": box(0, 0, 2, 1), "B": box(2, 0, 4, 1)}
         nuevas = {"N1": box(0, 0, 1, 1), "N2": box(1, 0, 3, 1)}  # N1 dentro de A; N2 mitad en A, mitad en B
@@ -129,7 +129,7 @@ class Equivalencia2026(unittest.TestCase):
         import tempfile
         import geopandas as gpd
         from shapely.geometry import box
-        sys.path.insert(0, str(ROOT / "herramientas"))
+        sys.path.insert(0, str(ROOT / "motor/herramientas"))
         import equivalencia_seccionado_2026_2025 as eq
         import equivalencia_seccionados as es
         with tempfile.TemporaryDirectory() as td:
@@ -147,10 +147,10 @@ class Equivalencia2026(unittest.TestCase):
             es.leer_padron = lambda *_: {"4200101001": 100, "4200101002": 100}
             try:
                 eq.main(["--s2026", str(d / "s26.zip"), "--s2025", str(d / "s25.zip"), "--padron", str(d / "x"),
-                         "--salida", str(ROOT / "configuracion" / f"_t225_prueba_{os.getpid()}.csv")])
+                         "--salida", str(ROOT / "motor/configuracion" / f"_t225_prueba_{os.getpid()}.csv")])
             finally:
                 es.leer_padron = orig
-            salida = ROOT / "configuracion" / f"_t225_prueba_{os.getpid()}.csv"
+            salida = ROOT / "motor/configuracion" / f"_t225_prueba_{os.getpid()}.csv"
             meta = json.loads(salida.with_suffix(".json").read_text(encoding="utf-8"))
             salida.unlink(); salida.with_suffix(".json").unlink()
         r = meta["provincias"]["42"]

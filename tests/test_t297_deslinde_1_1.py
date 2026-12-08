@@ -164,7 +164,7 @@ class ExactoEnLaCompeticion(unittest.TestCase):
 
 class RecuentoBateria(unittest.TestCase):
     def test_exacto_no_es_cadena_y_cuenta_en_el_esperado(self):
-        bm = runpy.run_path(str(ROOT / "herramientas/bateria_motor.py"))
+        bm = runpy.run_path(str(ROOT / "motor/herramientas/bateria_motor.py"))
         with tempfile.TemporaryDirectory() as d:
             cands = [{"id": "canonico", "generador": "canonico", "estado": "VALIDO"},
                      {"id": "ponderado-s1", "generador": "ponderado", "estado": "VALIDO"},
@@ -183,15 +183,15 @@ class InstalacionOrtools(unittest.TestCase):
         for nombre in pines:  # cada pin con al menos un --hash
             self.assertRegex(exacto, rf"(?s){re.escape(nombre)}=={re.escape(pines[nombre])} \\\n\s+--hash=sha256:[0-9a-f]{{64}}")
         paquete = dict(re.findall(r"(?m)^([A-Za-z0-9_.-]+)==(\S+)",
-                                  (ROOT / "paquetes/deslinde/requirements-deslinde.lock").read_text()))
+                                  (ROOT / "motor/paquetes/deslinde/requirements-deslinde.lock").read_text()))
         self.assertEqual({k: paquete[k] for k in pines}, pines)
 
     def test_workflows_y_dockerfile_lo_instalan_sin_dependencias_y_con_hashes(self):
         for f in (".github/workflows/p80-verificacion-motor.yml", ".github/workflows/p20-distritos.yml",
                   "operacion/Dockerfile"):
             texto = (ROOT / f).read_text()
-            if f.endswith("p80-verificacion-motor.yml"):  # T-697: la instalación pasó a herramientas/p80_cadenas.sh (dentro de la imagen)
-                texto = (ROOT / "herramientas/p80_cadenas.sh").read_text()
+            if f.endswith("p80-verificacion-motor.yml"):  # T-697: la instalación pasó a motor/herramientas/p80_cadenas.sh (dentro de la imagen)
+                texto = (ROOT / "motor/herramientas/p80_cadenas.sh").read_text()
             self.assertRegex(texto, r"pip install (--no-cache-dir )?--no-deps --require-hashes (--requirement|-r) "
                                     r"(/app/)?(operacion/)?requirements-exacto\.lock", f)
 
@@ -207,8 +207,8 @@ class InstalacionOrtools(unittest.TestCase):
 class FronteraM02M03(unittest.TestCase):
     def test_m02_escribe_y_m03_conserva_shared_border_m(self):
         from shapely.geometry import box
-        m02 = runpy.run_path(str(ROOT / "modulos/02_construir_adyacencias.py"))
-        m03 = runpy.run_path(str(ROOT / "modulos/03_construir_grafo.py"))
+        m02 = runpy.run_path(str(ROOT / "motor/modulos/02_construir_adyacencias.py"))
+        m03 = runpy.run_path(str(ROOT / "motor/modulos/03_construir_grafo.py"))
         self.assertEqual(m02["_shared_if_ok"](box(0, 0, 2, 1), box(2, 0, 3, 1), "contact", 0.5, 1.0), 1.0)
         self.assertIsNone(m02["_shared_if_ok"](box(0, 0, 1, 1), box(2, 0, 3, 1), "contact", 0.5, 1.0))
         with tempfile.TemporaryDirectory() as d:

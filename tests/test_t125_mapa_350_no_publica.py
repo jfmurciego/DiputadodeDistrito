@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-sys.path.insert(0, str(ROOT / "herramientas"))
+sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import generar_estado_operativo as geo  # noqa: E402
 from herramientas import registro_publicaciones_visor as rpv  # noqa: E402
 
@@ -40,7 +40,7 @@ class LatestValidated(unittest.TestCase):
 
 class Registro(unittest.TestCase):
     def setUp(self):
-        self.registro = json.loads((ROOT / "orchestracion/publicaciones_visor.json").read_text("utf-8"))
+        self.registro = json.loads((ROOT / "motor/orchestracion/publicaciones_visor.json").read_text("utf-8"))
 
     def test_anadir_territorio_350_se_rechaza(self):
         with self.assertRaisesRegex(ValueError, "mapa 350"):

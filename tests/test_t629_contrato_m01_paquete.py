@@ -1,13 +1,15 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-629, P21 alinea el contrato del runner con el paquete de fuentes antes de M01.
-VERSIÓN: 1.0.1
-FECHA: 2026-12-02
-ANTERIOR: legacy/tests/test_t629_contrato_m01_paquete_v1.0.0_20261202.py
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t629_contrato_m01_paquete_v1.0.1_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.1): legacy/tests/test_t629_contrato_m01_paquete_v1.0.0_20261202.py
 CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado antes del cierre de Tarragona
   (tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
   de reproducir la incoherencia. Lo que se comprueba no cambia.
 MOTIVO: run 46695828840, job 142861387643 (nac43, campaña): «Fuentes aprobadas no llegaron a rutas M01:
-  inputs/seccionado_2023.zip». El contrato de `main` sigue en 2023 y el paquete es de 2025.
+  motor/inputs/seccionado_2023.zip». El contrato de `main` sigue en 2023 y el paquete es de 2025.
 Todo en directorios temporales; el contrato real de nac43 solo se lee.
 """
 from __future__ import annotations
@@ -21,8 +23,8 @@ import yaml
 from tests.test_materializacion_contratos_nacionales import population_package, temp_root
 
 ROOT = Path(__file__).resolve().parents[1]
-REL = "territorios/nac43/config/nac43_2025.yaml"
-CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL  # T-637: previo al cierre de nac43
+REL = "motor/territorios/nac43/config/nac43_2025.yaml"
+CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL.removeprefix("motor/")  # fixture plana  # T-637: previo al cierre de nac43
 
 
 class ContratoM01DesdePaquete(unittest.TestCase):
@@ -32,7 +34,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
         params.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(CONTRATO_2023, params)
         # Lo que P21 instala desde ddd-official-inputs con la declaración de 2025.
-        for rel in ("inputs/seccionado_2025.zip", "inputs/65034.csv.zip"):
+        for rel in ("motor/inputs/seccionado_2025.zip", "motor/inputs/65034.csv.zip"):
             (root / rel).write_bytes(b"x")
         package = population_package(root, [("4300101001", 830_000)], population_year=2025, section_year=2025)
         return root, params, package
@@ -66,7 +68,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
 
         with temp_root("nac43", "Congreso Tarragona", ["43"]) as td:
             root, _params, package = self._raiz(td)
-            (root / "inputs/seccionado_2025.zip").unlink()
+            (root / "motor/inputs/seccionado_2025.zip").unlink()
             with self.assertRaisesRegex(SystemExit, "Fuentes aprobadas no llegaron a rutas M01: inputs/seccionado_2025.zip"):
                 main(["--root-dir", str(root), "--params", REL, "--package", str(package), "--comprobar-rutas"])
 
@@ -139,7 +141,7 @@ class PasoDelWorkflow(unittest.TestCase):
         for f in bin_dir.iterdir():
             f.chmod(0o755)
         env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}", PARAMS=REL, STAGE=stage, GITHUB_SHA="x",
-                   PYTHONPATH=str(ROOT))
+                   PYTHONPATH=os.pathsep.join((str(ROOT / "motor"), str(ROOT))))
         return subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=root, env=env,
                               capture_output=True, text=True)
 
@@ -178,7 +180,7 @@ class PasoDelWorkflow(unittest.TestCase):
             r = self._run(root, "M04")
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
             self.assertIn("REMATERIALIZADO", r.stdout)
-            self.assertFalse((root / "inputs/seccionado_2025.zip").exists())
+            self.assertFalse((root / "motor/inputs/seccionado_2025.zip").exists())
 
 
 if __name__ == "__main__":

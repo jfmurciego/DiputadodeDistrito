@@ -107,7 +107,7 @@ def f03(packet):
 
 
 def f04(repo):
-    sys.path.insert(0,str(repo))
+    sys.path.insert(0,str(repo/'motor' if (repo/'motor').is_dir() else repo))
     from herramientas.seleccionar_paquete_fuentes import validate_prepared_package
     from herramientas.compatibilidad_poblacion_seccionado import validate_compatibility_package
     from herramientas.identidad_fuentes_legislatura import territorial_identity

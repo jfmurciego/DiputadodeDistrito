@@ -7,7 +7,7 @@ from pathlib import Path
 
 from herramientas.huella_checkpoint_m05 import ENGINE_FILES, ENTRY
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[1] / "motor"  # T-754: ENTRY y ENGINE_FILES son nombres relativos a la raíz del motor
 
 SONDA = r"""
 import importlib.util, json, sys

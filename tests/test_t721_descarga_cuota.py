@@ -1,7 +1,7 @@
-"""T-721: toda descarga de la cadena pasa por herramientas/descargar_artefacto.py: cuota reintentada y respaldo en R2 con sha256.
+"""T-721: toda descarga de la cadena pasa por motor/herramientas/descargar_artefacto.py: cuota reintentada y respaldo en R2 con sha256.
 
 Respuestas de `gh`, de la API y de R2 simuladas; sin red ni esperas reales. Cada caso con su control negativo.
-T-598b (P20 1.1.0): los productos de la cadena van a R2 (`herramientas/producto_r2.py`). El paso de P20 del ensayo ya no baja de
+T-598b (P20 1.1.0): los productos de la cadena van a R2 (`motor/herramientas/producto_r2.py`). El paso de P20 del ensayo ya no baja de
 Actions: el ensayo con las provincias comprueba que lo lee de R2 y falla cerrado sin él (44), sin ir a Actions; los diagnósticos de
 P20 también se leen de R2 (0 descargas `--sin-respaldo`). Los respaldos de Actions que quedan (runs anteriores) van por el envoltorio.
 """
@@ -202,7 +202,7 @@ class EnsayoCadena(unittest.TestCase):
 
     def _territorios(self):
         import csv
-        filas = [l for l in (self.RAIZ / "configuracion" / "notacion_territorial.csv").read_text(encoding="utf-8").splitlines()
+        filas = [l for l in (self.RAIZ / "motor/configuracion" / "notacion_territorial.csv").read_text(encoding="utf-8").splitlines()
                  if not l.startswith("#")]
         return [r["codigo"].lower() for r in csv.DictReader(filas) if r["ambito"] == "NAC"]
 
@@ -229,7 +229,7 @@ class EnsayoCadena(unittest.TestCase):
             self._gh_falso(td, fallos)
             run = "123456"
             env = {k: str(v) for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_"))}
-            env.update({"PATH": f"{td}:{env['PATH']}", "GH_CONTADOR": f"{td}/n", "GITHUB_REPOSITORY": "o/r", "PYTHONPATH": str(self.RAIZ),
+            env.update({"PATH": f"{td}:{env['PATH']}", "GH_CONTADOR": f"{td}/n", "GITHUB_REPOSITORY": "o/r", "PYTHONPATH": os.pathsep.join([str(self.RAIZ / "motor"), str(self.RAIZ)]),
                         "DDD_DESCARGA_ESPERAS_S": "0,0,0", "ART_RUN_ID": run, "ART_NAME": f"ddd-source-package-{territorio}-2025-{run}",
                         "ART_DIR": f"{td}/destino"})
             p = subprocess.run(["bash", "-eo", "pipefail", "-c", paso["run"]], cwd=self.RAIZ, env=env, capture_output=True, text=True)
@@ -253,7 +253,7 @@ class EnsayoCadena(unittest.TestCase):
             env = {k: str(v) for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_"))}
             env.update({k: v for k, v in r2.items() if k != "PATH_R2"})
             env.update({"PATH": f"{r2['PATH_R2']}:{td}:{env['PATH']}", "GH_CONTADOR": f"{td}/n", "GITHUB_REPOSITORY": "o/r",
-                        "PYTHONPATH": str(self.RAIZ), "PRODUCTO": nombre, "RUN_PRODUCTO": run, "PRODUCTO_DESTINO": f"{td}/destino",
+                        "PYTHONPATH": os.pathsep.join([str(self.RAIZ / "motor"), str(self.RAIZ)]), "PRODUCTO": nombre, "RUN_PRODUCTO": run, "PRODUCTO_DESTINO": f"{td}/destino",
                         "GITHUB_OUTPUT": os.devnull})
             p = subprocess.run(["bash", "-eo", "pipefail", "-c", _t598b.con_ruta_absoluta(paso["run"])], cwd=td, env=env,
                                capture_output=True, text=True)
@@ -294,7 +294,7 @@ class BuclesDeCandidatos(unittest.TestCase):
             cmd.write_text('#!/bin/bash\necho "$@" >> "$LOG"\nn=$(wc -l < "$LOG"); '
                            'case "$n" in ' + " ".join(f"{i + 1}) echo causa-{c} >&2; exit {c};;" for i, c in enumerate(codigos)) + ' esac\n', encoding="utf-8")
             cmd.chmod(0o755)
-            script = ('set -euo pipefail\nsource herramientas/descargar_candidato.sh\nelegido=ninguno\n'
+            script = ('set -euo pipefail\nsource motor/herramientas/descargar_candidato.sh\nelegido=ninguno\n'
                       'for run in 301 302 303; do\n  if ! baja_candidato --repo o/r --run-id "$run" --name "ddd-x-$run" --dir "$TMPD/$run"; then continue; fi\n'
                       '  elegido=$run; break\ndone\necho "elegido=$elegido"\n')
             env = dict(os.environ, DDD_DESCARGA_CMD=str(cmd), LOG=f"{td}/log", TMPD=td)
@@ -328,7 +328,7 @@ class BuclesDeCandidatos(unittest.TestCase):
             # T-598b: los 2 diagnósticos de P20 (antes `--sin-respaldo`) se leen de R2 con producto_r2.py: ninguna queda aquí
             self.assertEqual(re.findall(r"descargar_artefacto[^\n]*>/dev/null 2>&1", texto).__len__(), 0, nombre)
             self.assertIn("baja_candidato", texto)
-            self.assertIn("source herramientas/descargar_candidato.sh", texto)
+            self.assertIn("source motor/herramientas/descargar_candidato.sh", texto)
 
 
 class PresupuestoPorJob(unittest.TestCase):
@@ -343,7 +343,7 @@ class PresupuestoPorJob(unittest.TestCase):
             gh.write_text('#!/bin/bash\necho x >> "$LOG"\necho "HTTP 503: Egress is over the account limit" >&2\nexit 1\n', encoding="utf-8")
             gh.chmod(0o755)
             env = {k: v for k, v in os.environ.items() if not k.startswith(("R2_", "AWS_", "RUNNER_TEMP"))}
-            env.update(PATH=f"{td}:{env['PATH']}", LOG=f"{td}/log", PYTHONPATH=str(self.RAIZ), DDD_DESCARGA_ESPERAS_S=esperas,
+            env.update(PATH=f"{td}:{env['PATH']}", LOG=f"{td}/log", PYTHONPATH=os.pathsep.join([str(self.RAIZ / "motor"), str(self.RAIZ)]), DDD_DESCARGA_ESPERAS_S=esperas,
                        DDD_DESCARGA_JOB_S=job_s, DDD_DESCARGA_ESTADO=str(estado))
             Path(f"{td}/log").write_text("")
             p = subprocess.run([sys.executable, "-m", "herramientas.descargar_artefacto", "--repo", "o/r", "--run-id", "1", "--name", "n",

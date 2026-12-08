@@ -1,7 +1,9 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # FICHERO: operacion/procedimiento.sh
-# VERSIÓN: 2.9.5
+# VERSIÓN: 2.9.6
+# CAMBIOS: 2.9.6 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# ANTERIOR: legacy/procedimiento.sh/procedimiento_v2.9.5_20261207.sh
 # NOMBRE DE VERSIÓN: Semilla M05 canónica reparada para GerryChain
 # FECHA: 2026-12-07
 # ESTADO: candidato
@@ -13,10 +15,12 @@
 #   semilla y se revalida; GerryChain arranca de ella (--initial). Sin semilla admisible falla cerrado.
 #   La inviabilidad de cardinalidad (una unidad por distrito) falla sin intentar la semilla canónica.
 # CAMBIOS 2.9.4 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: legacy/procedimiento.sh/procedimiento_v2.9.4_20261207.sh
+# ANTERIOR (2.9.5): legacy/procedimiento.sh/procedimiento_v2.9.4_20261207.sh
 set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; cd "$ROOT"
+export PYTHONPATH="$ROOT/motor${PYTHONPATH:+:$PYTHONPATH}"  # T-754: los paquetes del motor (herramientas, ddd_core) viven en motor/
 PARAMS="${DDD_PARAMS:-territorios/aut02/config/aut02_2025.yaml}"
+[[ -f "$PARAMS" || ! -f "motor/$PARAMS" ]] || PARAMS="motor/$PARAMS"  # T-754: el catálogo guarda la ruta del contrato relativa a motor/
 MODO="${DDD_MODO:-completo}"
 RUN_ID="${DDD_RUN_ID:-${GITHUB_RUN_ID:-local-$(date -u +%Y%m%dT%H%M%SZ)}}"
 FROM_STAGE="${DDD_FROM_STAGE:-TERRITORY_PREPARATION}"
@@ -50,15 +54,16 @@ PY
 )"
 [[ -n "$RUN_NAME" ]] || { echo "[FATAL] run_name vacío" >&2; exit 20; }
 CONTRACT_DIRS_TEXT="$(python - "$PARAMS" "$RUN_ID" <<'PY'
-import sys,yaml
+import os,sys,yaml
 from pathlib import Path
 cfg=yaml.safe_load(Path(sys.argv[1]).read_text(encoding="utf-8")) or {}
 io=cfg.get("io") or {}
 cache=((io.get("cache") or {}).get("dir") or ".cache/ddd/preparacion/{run_name}")
 runs=((io.get("runs") or {}).get("dir") or "ejecuciones/{run_id}")
 values={"run_name":(cfg.get("meta") or {}).get("run_name", Path(sys.argv[1]).stem),"run_id":sys.argv[2],"year":(cfg.get("meta") or {}).get("year","")}
-print(str(cache).format(**values))
-print(str(runs).format(**values))
+pr=(io.get("project_root") or {}).get("path"); base=Path(sys.argv[1]).parent/str(pr) if pr else Path(".")
+print(os.path.normpath(base/str(cache).format(**values)))
+print(os.path.normpath(base/str(runs).format(**values)))
 PY
 )"
 CACHE_DIR_FROM_CONTRACT="${CONTRACT_DIRS_TEXT%%$'\n'*}"
@@ -66,7 +71,7 @@ RUN_DIR="${CONTRACT_DIRS_TEXT#*$'\n'}"
 CACHE_DIR="${DDD_CHECKPOINT_CACHE_DIR:-$CACHE_DIR_FROM_CONTRACT}"
 LOG_DIR="$RUN_DIR/logs"
 mkdir -p "$RUN_DIR" "$LOG_DIR" "$CACHE_DIR"
-declare -a SCRIPTS=("" "modulos/01_preparar_base_territorial.py" "modulos/02_construir_adyacencias.py" "modulos/03_construir_grafo.py" "modulos/04_generar_semillas.py" "modulos/05_optimizar_distritos.py" "modulos/06_consolidar_distritos.py" "modulos/07_agregar_resultados_electorales.py" "modulos/08_integrar_resultados.py")
+declare -a SCRIPTS=("" "motor/modulos/01_preparar_base_territorial.py" "motor/modulos/02_construir_adyacencias.py" "motor/modulos/03_construir_grafo.py" "motor/modulos/04_generar_semillas.py" "motor/modulos/05_optimizar_distritos.py" "motor/modulos/06_consolidar_distritos.py" "motor/modulos/07_agregar_resultados_electorales.py" "motor/modulos/08_integrar_resultados.py")
 for n in $(seq "$FROM" "$TO"); do test -f "${SCRIPTS[$n]}" || { echo "[FATAL] Falta ${SCRIPTS[$n]}" >&2; exit 20; }; done
 BASE_OK="$CACHE_DIR/${RUN_NAME}_m03_grafo.json"
 if (( FROM > 1 )); then
@@ -83,7 +88,7 @@ if state.get("params") != expected_params:
 if completed < required:
     raise SystemExit(f"CHAIN_STATE incompleto: M{completed:02d}; se requiere al menos M{required:02d}")
 PY
-    python herramientas/validar_fuentes_reanudacion.py \
+    python motor/herramientas/validar_fuentes_reanudacion.py \
       --params "$PARAMS" \
       --package .ddd-source-package \
       --root-dir .
@@ -106,7 +111,7 @@ from pathlib import Path
 out,params,run_id,first,last,manifest,cache=map(str,sys.argv[1:])
 Path(out).write_text(json.dumps({"schema_version":"1.0","run_id":run_id,"params":params,"from_stage":first,"to_stage":last,"checkpoint_manifest":manifest or None,"checkpoint_cache_dir":cache,"created_at_utc":datetime.datetime.now(datetime.timezone.utc).isoformat()},ensure_ascii=False,indent=2),encoding="utf-8")
 PY
-python herramientas/registrar_ejecucion.py --params "$PARAMS" --phase start --run-id "$RUN_ID"
+python motor/herramientas/registrar_ejecucion.py --params "$PARAMS" --phase start --run-id "$RUN_ID"
 resolver_perfil_m05(){
   case "${DDD_OPTIMIZATION_ALGORITHM:-}" in
     "Canónico"|canonical) printf '%s|%s\n' canonical 0 ;;
@@ -192,7 +197,7 @@ ejecutar(){
         # incluso si el runtime aislado de GerryChain no está disponible.
         initial_args=()
         set +e
-        python ddd_core/m05_gerrychain_strategy.py \
+        python motor/ddd_core/m05_gerrychain_strategy.py \
           --params "$PARAMS" --run-id "$RUN_ID" --validate-baseline-only "${seed_args[@]}" \
           2>&1 | tee "$LOG_DIR/modulo_${n}_baseline_validation.log"
         baseline_rc=${PIPESTATUS[0]}
@@ -208,7 +213,7 @@ ejecutar(){
           if (( canonical_rc == 0 )) && [[ -s "$canonical_out" ]]; then
             cp "$canonical_out" "$canonical_seed"
             set +e
-            python ddd_core/m05_gerrychain_strategy.py \
+            python motor/ddd_core/m05_gerrychain_strategy.py \
               --params "$PARAMS" --run-id "$RUN_ID" --validate-baseline-only "${seed_args[@]}" \
               --initial "$canonical_seed" 2>&1 | tee -a "$LOG_DIR/modulo_${n}_baseline_validation.log"
             baseline_rc=${PIPESTATUS[0]}
@@ -226,7 +231,7 @@ ejecutar(){
 
         if [[ -x /opt/ddd-gerrychain/bin/python ]]; then
           set +e
-          PYTHONHASHSEED=0 /opt/ddd-gerrychain/bin/python ddd_core/m05_gerrychain_strategy.py \
+          PYTHONHASHSEED=0 /opt/ddd-gerrychain/bin/python motor/ddd_core/m05_gerrychain_strategy.py \
             --params "$PARAMS" --run-id "$RUN_ID" "${seed_args[@]}" "${initial_args[@]}" 2>&1 | tee -a "$LOG_DIR/modulo_${n}.log"
           gerry_rc=${PIPESTATUS[0]}
           set -e
@@ -312,7 +317,7 @@ fi
 if (( TO >= 4 )); then
   if (( FROM <= 4 )); then
     echo "===== PREPARACIÓN INTERNA: unidades declarativas previas a formación de distritos ====="
-    python herramientas/preparar_unidades_internas.py --params "$PARAMS" --run-id "$RUN_ID" --job-report "$RUN_DIR/preparacion_unidades_internas.json" 2>&1 | tee "$LOG_DIR/preparacion_unidades_internas.log"
+    python motor/herramientas/preparar_unidades_internas.py --params "$PARAMS" --run-id "$RUN_ID" --job-report "$RUN_DIR/preparacion_unidades_internas.json" 2>&1 | tee "$LOG_DIR/preparacion_unidades_internas.log"
   fi
   for n in $(seq "$(( FROM > 4 ? FROM : 4 ))" "$TO"); do
     ejecutar "$n" "${SCRIPTS[$n]}"
@@ -320,13 +325,13 @@ if (( TO >= 4 )); then
 fi
 if (( TO < 8 )); then
   echo "[PARCIAL] Tramo $FROM_STAGE → $TO_STAGE terminado; validación pública diferida hasta M08."
-  python herramientas/registrar_ejecucion.py --params "$PARAMS" --phase finish --run-id "$RUN_ID"
+  python motor/herramientas/registrar_ejecucion.py --params "$PARAMS" --phase finish --run-id "$RUN_ID"
   write_chain_state
   exit 0
 fi
 set +e
-python herramientas/validar_ejecucion.py --params "$PARAMS" --run-id "$RUN_ID"; VALIDATION_RC=$?
+python motor/herramientas/validar_ejecucion.py --params "$PARAMS" --run-id "$RUN_ID"; VALIDATION_RC=$?
 set -e
-python herramientas/registrar_ejecucion.py --params "$PARAMS" --phase finish --run-id "$RUN_ID"
+python motor/herramientas/registrar_ejecucion.py --params "$PARAMS" --phase finish --run-id "$RUN_ID"
 if (( VALIDATION_RC == 0 )); then write_chain_state; fi
 exit "$VALIDATION_RC"

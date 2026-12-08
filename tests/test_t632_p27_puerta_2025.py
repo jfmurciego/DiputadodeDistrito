@@ -1,8 +1,10 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-632, P27 audita con el contrato alineado y la puerta de generación avisa de evidencia de otro año.
-VERSIÓN: 1.0.1
-FECHA: 2026-12-02
-ANTERIOR: legacy/tests/test_t632_p27_puerta_2025_v1.0.0_20261202.py
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: legacy/tests/test_t632_p27_puerta_2025_v1.0.1_20261207.py
+FECHA: 2026-12-07
+ANTERIOR (1.0.1): legacy/tests/test_t632_p27_puerta_2025_v1.0.0_20261202.py
 CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado antes del cierre de Tarragona
   (tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
   de reproducir la incoherencia. Lo que se comprueba no cambia.
@@ -25,8 +27,8 @@ from tests.test_materializacion_contratos_nacionales import population_package, 
 from tests.test_t629_contrato_m01_paquete import DOCKER_FALSO
 
 ROOT = Path(__file__).resolve().parents[1]
-REL = "territorios/nac43/config/nac43_2025.yaml"
-CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL  # T-637: previo al cierre de nac43
+REL = "motor/territorios/nac43/config/nac43_2025.yaml"
+CONTRATO_2023 = ROOT / "tests/fixtures/t568_2023_evidencia" / REL.removeprefix("motor/")  # fixture plana  # T-637: previo al cierre de nac43
 WF = ROOT / ".github/workflows/p20-distritos.yml"
 
 
@@ -58,7 +60,7 @@ class P27AuditaConContratoAlineado(unittest.TestCase):
 
     def _run(self, root: Path):
         env = dict(os.environ, PATH=f"{root / '_bin'}:{os.environ['PATH']}", PARAMS=REL, GITHUB_SHA="x",
-                   CACHE_DIR="cache_out", RUNS_DIR="run_out", PYTHONPATH=str(ROOT))
+                   CACHE_DIR="cache_out", RUNS_DIR="run_out", PYTHONPATH=str(ROOT / "motor"))
         return subprocess.run(["bash", "-eo", "pipefail", "-c", _paso("auditoria", "Restaurar estado M06")["run"]],
                               cwd=root, env=env, capture_output=True, text=True)
 
@@ -90,11 +92,11 @@ class PuertaAvisaEvidenciaDeOtroAnio(unittest.TestCase):
     def _raiz(self, evid: tuple[int, int], decl: tuple[int, int]) -> tempfile.TemporaryDirectory:
         td = tempfile.TemporaryDirectory()
         root = Path(td.name)
-        (root / "configuracion").mkdir()
-        (root / "configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"territories": [{
+        (root / "motor/configuracion").mkdir(parents=True)
+        (root / "motor/configuracion/catalogo_preparacion.yaml").write_text(yaml.safe_dump({"territories": [{
             "territory_id": "nac43", "editions": {"2025": {"preparation_evidence": {
                 "run_id": 43788811870, "population_year": evid[0], "section_year": evid[1]}}}}]}), encoding="utf-8")
-        d = root / "territorios/nac43/config"
+        d = root / "motor/territorios/nac43/config"
         d.mkdir(parents=True)
         (d / "fuentes_oficiales.yaml").write_text(yaml.safe_dump({"territory": {
             "id": "nac43", "edition": 2025, "population_year": decl[0], "section_year": decl[1]}}), encoding="utf-8")
@@ -117,7 +119,7 @@ class PuertaAvisaEvidenciaDeOtroAnio(unittest.TestCase):
         ini = run.index("python -m herramientas.anios_evidencia_generacion")
         orden = run[ini:]
         with self._raiz((2023, 2023), (2025, 2025)) as td:
-            (Path(td) / "territorios/nac43/config/fuentes_oficiales.yaml").write_text("territory: [no: es: yaml", encoding="utf-8")
+            (Path(td) / "motor/territorios/nac43/config/fuentes_oficiales.yaml").write_text("territory: [no: es: yaml", encoding="utf-8")
             env = dict(os.environ, TERRITORY_ID="nac43", EDITION="2025", PYTHONPATH=str(ROOT))
             r = subprocess.run(["bash", "-eo", "pipefail", "-c", orden], cwd=td, env=env, capture_output=True, text=True)
             self.assertEqual(r.returncode, 0, r.stdout + r.stderr)

@@ -11,7 +11,7 @@ from tests import _t598a  # T-598a
 ROOT = Path(__file__).resolve().parents[1]
 WF = ROOT / ".github/workflows/p70-archivo.yml"
 ANT = ROOT / "tests/fixtures/t420b_workflows/p70-archivo_1.1.1.yml"  # copia congelada (en CI no hay legacy/)
-HUELLA = "facf0ab86b6cf9d340e650eded5d7edd156d707c0a1e4af4192c0efc3d3d7782"
+HUELLA = "0e9b3c767b54ccac97d7aa15568b3fff4decd4d9dbb36d76af5b835a5a1c24bb"
 
 
 def carga(p):
@@ -33,7 +33,7 @@ class P74Duplicados(unittest.TestCase):
 
     def test_llamada_y_artefacto(self):
         run = "\n".join(s.get("run", "") for s in self.j["steps"])
-        self.assertIn("python3 herramientas/listar_r2.py --duplicados --json salida_p74/duplicados_r2.json", run)
+        self.assertIn("python3 motor/herramientas/listar_r2.py --duplicados --json salida_p74/duplicados_r2.json", run)
         subida = [s for s in self.j["steps"] if str(s.get("uses", "")).startswith("actions/upload-artifact@")]
         subida = [x for x in subida if x["with"]["name"].startswith("p74-duplicados-")]
         self.assertEqual(1, len(subida))

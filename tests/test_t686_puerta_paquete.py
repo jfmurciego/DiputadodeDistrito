@@ -1,7 +1,8 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-686, la puerta de generación de P20 compara la fuente con SOURCE_PACKAGE_*, no el catálogo consigo mismo.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-03
+VERSIÓN: 1.0.1
+CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: ninguna (fichero nuevo)
 MOTIVO: nac43 (catálogo con evidencia 2023 frente a paquete 2025 del run): sin artefacto explícito, la puerta tomaba la
   fuente del propio catálogo y la validaba contra el contrato del mismo catálogo: verde por comparar algo consigo mismo.
@@ -53,7 +54,7 @@ class PuertaReal(unittest.TestCase):
         co = e.checkout(f"puerta-{len(list(e.base.iterdir()))}")
         if preflight:
             shutil.copytree(e.artefactos / preflight, co / ".ddd-generation-preflight")
-        env = dict(os.environ, PATH=f"{e.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT),
+        env = dict(os.environ, PATH=f"{e.bin}{os.pathsep}{os.environ.get('PATH', '')}", PYTHONPATH=str(ROOT / "motor"),
                    RUNNER_TEMP=str(e.temp("puerta")), GITHUB_OUTPUT=str(e.base / "out"), CAMPANA="", TERRITORY_ID=T,
                    EDITION="2025", GENERATION_PREFLIGHT_ARTIFACT_NAME=preflight,
                    SOURCE_PACKAGE_RUN_ID=paquete.get("run_id", ""), SOURCE_PACKAGE_ARTIFACT_NAME=paquete.get("artifact_name", ""),

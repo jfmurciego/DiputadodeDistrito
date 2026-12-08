@@ -1,7 +1,8 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-726, en campaña la partición física de P24 se sella y se acredita con el mismo contrato.
-VERSIÓN: 1.0.1
-FECHA: 2026-12-04
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+FECHA: 2026-12-07
 ANTERIOR: legacy/tests/test_t726_identidad_particion_campana_v1.0.0_20261204.py
 CAMBIOS 1.0.1 (T-727): el test de datos reales ya no fija el `package_sha256` vivo de nac35 (b8af7854…): el cierre
   de Las Palmas (b787fcca) lo cambió y puso main en rojo. Ahora se compara con el paquete del propio contrato.
@@ -38,7 +39,7 @@ from herramientas._resolver_ejecucion_completa_core import _hard_partition_spec
 ROOT = Path(__file__).resolve().parents[1]
 VIGENTE = ROOT / ".github/workflows/p20-distritos.yml"
 V1013 = ROOT / "legacy/workflows/p20-distritos_v1.0.13_20261204.yml"
-LOOKUP = "configuracion/particiones_insulares_2025.json"
+LOOKUP = "motor/configuracion/particiones_insulares_2025.json"
 CAMPANA = "47259703909"
 PAQUETE_P11 = "c" * 64
 PASO = "Contrato registrado en la campaña (T-726)"
@@ -50,7 +51,7 @@ CAMPOS = ("lookup", "lookup_sha256", "inventory_id", "source_identity", "partiti
 
 
 def _contrato_rel(t: str) -> str:
-    return f"territorios/{t}/config/{t}_2025.yaml"
+    return f"motor/territorios/{t}/config/{t}_2025.yaml"
 
 
 def _paquete(texto: str) -> str:
@@ -120,9 +121,9 @@ class EnsayoDeLaCadena(unittest.TestCase):
         repo = td / nombre
         (repo / _contrato_rel(t)).parent.mkdir(parents=True)
         shutil.copy2(ROOT / _contrato_rel(t), repo / _contrato_rel(t))
-        (repo / "configuracion").mkdir()
+        (repo / "motor/configuracion").mkdir(parents=True)
         shutil.copy2(ROOT / LOOKUP, repo / LOOKUP)
-        (repo / "herramientas").symlink_to(ROOT / "herramientas")
+        (repo / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         _git(repo, "init", "-q")
         _git(repo, "add", "-A")
         _git(repo, "commit", "-q", "-m", "SOURCE_REF")

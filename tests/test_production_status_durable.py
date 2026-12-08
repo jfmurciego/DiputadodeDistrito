@@ -14,7 +14,7 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[1]
-SCRIPT = ROOT / "herramientas" / "estado_produccion.py"
+SCRIPT = ROOT / "motor/herramientas" / "estado_produccion.py"
 
 
 def governed_geometry() -> dict:

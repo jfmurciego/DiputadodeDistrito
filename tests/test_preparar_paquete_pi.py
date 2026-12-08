@@ -17,16 +17,16 @@ TOKEN = "gh" + "p_" + "A" * 36
 
 CODIGO_LARGO = "".join(f"X{i} = {i}\n" for i in range(800))  # ~11 páginas de código
 FICHEROS = {
-    "paquetes/deslinde/pyproject.toml": "[project]\nname = 'deslinde'\n",
-    "paquetes/deslinde/README.md": "# Deslinde\n",
-    "paquetes/deslinde/src/deslinde/__init__.py": '__version__ = "1.1.0"\n',
-    "paquetes/deslinde/src/deslinde/a.py": "from ddd_core.x import f\nfrom deslinde import b\n",
-    "paquetes/deslinde/src/deslinde/b.py": "def g():\n    return 1\n",
-    "ddd_core/__init__.py": "",
-    "ddd_core/x.py": "import ddd_core.y\ndef f():\n    return 2\n",
-    "ddd_core/y.py": "Y = 3\n",
-    "ddd_core/no_usado.py": "Z = 4\n",
-    "ddd_motor2/viejo.py": "V = 1\n",
+    "motor/paquetes/deslinde/pyproject.toml": "[project]\nname = 'deslinde'\n",
+    "motor/paquetes/deslinde/README.md": "# Deslinde\n",
+    "motor/paquetes/deslinde/src/deslinde/__init__.py": '__version__ = "1.1.0"\n',
+    "motor/paquetes/deslinde/src/deslinde/a.py": "from ddd_core.x import f\nfrom deslinde import b\n",
+    "motor/paquetes/deslinde/src/deslinde/b.py": "def g():\n    return 1\n",
+    "motor/ddd_core/__init__.py": "",
+    "motor/ddd_core/x.py": "import ddd_core.y\ndef f():\n    return 2\n",
+    "motor/ddd_core/y.py": "Y = 3\n",
+    "motor/ddd_core/no_usado.py": "Z = 4\n",
+    "motor/ddd_motor2/viejo.py": "V = 1\n",
     "documentacion/ARQUITECTURA/DESLINDE_1_0.md": ("<!--\nVERSIÓN: 9.9.9\n-->\n# Deslinde\nTablas en `docs/ESTUDIOS/T64_*/c.csv`;"
                                          " estudio T-179 y T196; AUT17 no es un estudio.\n"),
     "docs/ARQUITECTURA/OTRO.md": "fuera\n",
@@ -43,13 +43,13 @@ FICHEROS = {
     "CLAUDE.md": "memoria\n",
     ".claude/rules/r.md": "regla\n",
 }
-ESPERADOS = [
-    "ddd_core/__init__.py", "ddd_core/x.py", "ddd_core/y.py",
+ESPERADOS = [  # T-754: orden de ruta; el motor va en motor/ (tras docs/ y documentacion/)
     "docs/ESTUDIOS/T179_nat/informe.md", "docs/ESTUDIOS/T196_bateria.md",
     "docs/ESTUDIOS/T64_comarcas.md", "docs/ESTUDIOS/T64_comarcas/c.csv", "documentacion/ARQUITECTURA/DESLINDE_1_0.md",
-    "paquetes/deslinde/README.md", "paquetes/deslinde/pyproject.toml",
-    "paquetes/deslinde/src/deslinde/__init__.py", "paquetes/deslinde/src/deslinde/a.py",
-    "paquetes/deslinde/src/deslinde/b.py",
+    "motor/ddd_core/__init__.py", "motor/ddd_core/x.py", "motor/ddd_core/y.py",
+    "motor/paquetes/deslinde/README.md", "motor/paquetes/deslinde/pyproject.toml",
+    "motor/paquetes/deslinde/src/deslinde/__init__.py", "motor/paquetes/deslinde/src/deslinde/a.py",
+    "motor/paquetes/deslinde/src/deslinde/b.py",
 ]
 SALIDAS = ("paquete_deslinde.zip", "COPIA_IDENTIFICATIVA.pdf", "NOTA_AUTORIA.pdf", "MANIFEST.json", "MANIFIESTO.txt",
            "SHA256SUMS", "README.md")
@@ -95,8 +95,8 @@ class PaquetePI(unittest.TestCase):
                                                          "T64_comarcas.md"])
         self.assertEqual((m["deslinde_version"], m["definicion_version"]), ("1.1.0", "9.9.9"))
         self.assertEqual(m["commit"], _git(raiz, "rev-parse", "HEAD").strip())
-        y = next(f for f in m["ficheros"] if f["ruta"] == "ddd_core/y.py")
-        self.assertEqual(y, {"ruta": "ddd_core/y.py", "bytes": 6, "sha256": hashlib.sha256(b"Y = 3\n").hexdigest()})
+        y = next(f for f in m["ficheros"] if f["ruta"] == "motor/ddd_core/y.py")
+        self.assertEqual(y, {"ruta": "motor/ddd_core/y.py", "bytes": 6, "sha256": hashlib.sha256(b"Y = 3\n").hexdigest()})
 
     def test_determinismo_zip_y_sha256(self):
         raiz = _repo(self.tmp)
@@ -116,15 +116,15 @@ class PaquetePI(unittest.TestCase):
         with zipfile.ZipFile(self.tmp / "a/paquete_deslinde.zip") as z:
             self.assertEqual(z.namelist(), ESPERADOS)
             self.assertEqual({i.date_time for i in z.infolist()}, {(1980, 1, 1, 0, 0, 0)})
-            self.assertEqual(z.read("ddd_core/y.py"), b"Y = 3\n")
+            self.assertEqual(z.read("motor/ddd_core/y.py"), b"Y = 3\n")
 
     def test_lee_del_commit_no_del_arbol_de_trabajo(self):
         raiz = _repo(self.tmp)
-        (raiz / "ddd_core/y.py").write_text("Y = 999\n", encoding="utf-8")
+        (raiz / "motor/ddd_core/y.py").write_text("Y = 999\n", encoding="utf-8")
         self.assertEqual(self._generar(raiz, "s", "--sin-zip"), 0)
         self.assertFalse((self.tmp / "s/paquete_deslinde.zip").exists())
         m = json.loads((self.tmp / "s/MANIFEST.json").read_text(encoding="utf-8"))
-        y = next(f for f in m["ficheros"] if f["ruta"] == "ddd_core/y.py")
+        y = next(f for f in m["ficheros"] if f["ruta"] == "motor/ddd_core/y.py")
         self.assertEqual(y["sha256"], hashlib.sha256(b"Y = 3\n").hexdigest())
 
     def test_ruta_personal_se_incluye_con_aviso(self):
@@ -135,7 +135,7 @@ class PaquetePI(unittest.TestCase):
         self.assertEqual(m["avisos"], [{"ruta": "docs/ESTUDIOS/T179_nat/log.txt", "tipo": "ruta_users"}])
 
     def test_falla_ante_secreto(self):
-        for extra in ({"paquetes/deslinde/src/deslinde/c.py": f"T = '{TOKEN}'\n"},
+        for extra in ({"motor/paquetes/deslinde/src/deslinde/c.py": f"T = '{TOKEN}'\n"},
                       {"docs/ESTUDIOS/T64_comarcas/k.txt": "-----BEGIN RSA " + "PRIVATE KEY-----\n"}):
             with self.subTest(extra=list(extra)):
                 sub = self.tmp / list(extra)[0].replace("/", "_")
@@ -165,7 +165,7 @@ class PaquetePI(unittest.TestCase):
         self.assertEqual(self._generar(raiz, "u", "--fecha", "1-12-2026"), 2)
 
     def test_extremos_omite_paginas_centrales_de_codigo(self):
-        raiz = _repo(self.tmp, {"paquetes/deslinde/src/deslinde/largo.py": CODIGO_LARGO})
+        raiz = _repo(self.tmp, {"motor/paquetes/deslinde/src/deslinde/largo.py": CODIGO_LARGO})
         self.assertEqual(self._generar(raiz, "todo"), 0)
         self.assertEqual(self._generar(raiz, "ext", "--extremos", "3"), 0)
         todo = json.loads((self.tmp / "todo/MANIFEST.json").read_text(encoding="utf-8"))["pdf"]

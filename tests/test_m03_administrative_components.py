@@ -14,7 +14,7 @@ import yaml
 from shapely.geometry import Polygon
 
 ROOT = Path(__file__).resolve().parents[1]
-_SPEC = importlib.util.spec_from_file_location("ddd_m03_admin_components", ROOT / "modulos" / "03_construir_grafo.py")
+_SPEC = importlib.util.spec_from_file_location("ddd_m03_admin_components", ROOT / "motor/modulos" / "03_construir_grafo.py")
 _M03 = importlib.util.module_from_spec(_SPEC)
 _SPEC.loader.exec_module(_M03)
 

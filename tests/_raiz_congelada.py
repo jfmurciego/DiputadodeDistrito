@@ -51,7 +51,8 @@ def _ruta_viva(rel: str) -> Path:
         viejo, partes[1] = partes[1], nuevo
         if len(partes) == 4 and partes[2] == "config" and re.fullmatch(re.escape(viejo) + r"_\d{4}\.yaml", partes[3]):
             partes[3] = nuevo + partes[3][len(viejo):]
-    return ROOT / "/".join(partes)
+    rel_vivo = "/".join(partes)
+    return ROOT / "motor" / rel_vivo if (ROOT / "motor" / rel_vivo).exists() else ROOT / rel_vivo
 
 
 def _materialize_frozen(relative: str, files: dict[str, str], root: Path) -> None:
@@ -74,25 +75,29 @@ def _materialize_frozen(relative: str, files: dict[str, str], root: Path) -> Non
             )
 
 
-def _mirror(src: Path, dst: Path, files: dict[str, str], root: Path, rel_src: str | None = None) -> None:
+def _mirror(srcs: list[Path], dst: Path, files: dict[str, str], root: Path, rel_src: str = "") -> None:
+    """Refleja en `dst` la unión de `srcs` (en la raíz: el repositorio sin motor/ y el contenido de motor/), plana como en aee8215e."""
     dst.mkdir(parents=True, exist_ok=True)
     viejos = {}
-    if src == ROOT / "territorios":  # T-220: cada carpeta renombrada vuelve a su id viejo
+    if rel_src == "territorios":  # T-220: cada carpeta renombrada vuelve a su id viejo
         viejos = {t.id: t.id_legacy for t in territorio_ids.tabla().values()}
-    for entry in src.iterdir():
-        if entry.name == ".git":
-            continue
-        nombre = viejos.get(entry.name, entry.name)
-        rel = f"{rel_src}/{nombre}" if rel_src else entry.relative_to(ROOT).as_posix()
-        if nombre != entry.name:
-            rel = f"territorios/{nombre}"
+    entradas: dict[str, list[Path]] = {}
+    for src in srcs:
+        for entry in src.iterdir():
+            if entry.name == ".git" or (src == ROOT and entry.name == "motor"):
+                continue
+            entradas.setdefault(entry.name, []).append(entry)
+    for nombre_vivo, entries in sorted(entradas.items()):
+        nombre = viejos.get(nombre_vivo, nombre_vivo)
+        rel = f"{rel_src}/{nombre}" if rel_src else nombre
         if FROZEN.match(rel):
             (root / rel).mkdir(parents=True, exist_ok=True)
             _materialize_frozen(rel, files, root)
-        elif entry.is_dir() and any(f.startswith(rel + "/") for f in files) and not entry.is_symlink():
-            _mirror(entry, dst / nombre, files, root, rel)
-        elif nombre == entry.name:
-            (dst / entry.name).symlink_to(entry)
+        elif all(e.is_dir() and not e.is_symlink() for e in entries) and (
+                len(entries) > 1 or any(f.startswith(rel + "/") for f in files)):
+            _mirror(entries, dst / nombre, files, root, rel)
+        elif nombre == nombre_vivo:
+            (dst / nombre).symlink_to(entries[0])
         # una carpeta renombrada sin ficheros de aee8215e no existía entonces: no aparece
 
 
@@ -108,7 +113,7 @@ def _modulos_de_la_epoca(tmp: Path) -> None:
     if destino.is_symlink():
         destino.unlink()
     destino.mkdir(exist_ok=True)
-    for item in sorted((ROOT / "modulos").iterdir()):
+    for item in sorted((ROOT / "motor" / "modulos").iterdir()):
         if (destino / item.name).exists() or (destino / item.name).is_symlink():
             continue
         archivado = MODULOS_DE_LA_EPOCA.get(item.name)
@@ -137,7 +142,7 @@ def _docs_de_la_epoca(tmp: Path) -> None:
     if destino.is_symlink():  # `_mirror` enlazó la docs/ viva: se sustituye por una carpeta propia
         destino.unlink()
     destino.mkdir(exist_ok=True)
-    for origen in (ROOT / "docs", ROOT / "documentacion", ROOT / "archivo" / "docs"):
+    for origen in (ROOT / "docs", ROOT / "motor" / "docs", ROOT / "documentacion", ROOT / "archivo" / "docs"):  # T-754: motor/docs era docs/
         if origen.is_dir():
             _unir_enlazando(destino, origen)
 
@@ -147,7 +152,7 @@ def frozen_root(codigo_vivo: bool = False) -> Path:
     files = json.loads((FIXTURE / "MANIFEST.json").read_text(encoding="utf-8"))["files"]
     tmp = Path(tempfile.mkdtemp(prefix="ddd-raiz-congelada-"))
     atexit.register(shutil.rmtree, tmp, True)
-    _mirror(ROOT, tmp, files, tmp)
+    _mirror([ROOT, ROOT / "motor"], tmp, files, tmp)
     _docs_de_la_epoca(tmp)
     if not codigo_vivo:
         _modulos_de_la_epoca(tmp)

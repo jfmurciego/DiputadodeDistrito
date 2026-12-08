@@ -28,7 +28,7 @@ from herramientas import registro_publicaciones_visor as rpv  # noqa: E402
 
 PUBLISHER = ROOT / ".github/workflows/p40-publicacion.yml"
 P50 = ROOT / ".github/workflows/p40-publicacion.yml"
-TOOL = ROOT / "herramientas/registro_publicaciones_visor.py"
+TOOL = ROOT / "motor/herramientas/registro_publicaciones_visor.py"
 
 
 def _steps():
@@ -77,7 +77,7 @@ class ListaDeRuns(unittest.TestCase):
 
     def test_cli_imprime_lista_normalizada(self):
         out = subprocess.run([sys.executable, str(TOOL), "parse-run-ids", "--value", "101,202 303"],
-                             capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
+                             capture_output=True, text=True, env={**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT / "motor"), str(ROOT)])})
         self.assertEqual(out.returncode, 0, out.stderr)
         self.assertEqual(out.stdout.strip(), "101 202 303")
 
@@ -107,7 +107,7 @@ class DescriptoresDelLote(unittest.TestCase):
         (tmp / "b.json").write_text(json.dumps([_desc("congreso350_soria", "202")]), encoding="utf-8")
         out = subprocess.run([sys.executable, str(TOOL), "merge-descriptors", "--inputs", str(tmp / "a.json"),
                               str(tmp / "b.json"), "--output", str(tmp / "todo.json")],
-                             capture_output=True, text=True, env={**os.environ, "PYTHONPATH": str(ROOT)})
+                             capture_output=True, text=True, env={**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT / "motor"), str(ROOT)])})
         self.assertNotEqual(out.returncode, 0)
         self.assertIn("congreso350_soria", out.stderr)
         self.assertFalse((tmp / "todo.json").exists())
@@ -119,7 +119,8 @@ class _Entorno(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp())
         self.addCleanup(shutil.rmtree, self.tmp)
-        (self.tmp / "herramientas").symlink_to(ROOT / "herramientas")
+        (self.tmp / "motor").mkdir()
+        (self.tmp / "motor/herramientas").symlink_to(ROOT / "motor/herramientas")
         (self.tmp / ".ddd-publication").mkdir()
         self.bin = self.tmp / "bin"
         self.bin.mkdir()
@@ -151,7 +152,7 @@ done
 
     def _bash(self, script, run_ids):
         script = script.replace("/tmp/production", str(self.prod))
-        env = {**os.environ, "PRODUCTION_RUN_ID": run_ids, "SCENARIO_ID": "", "PYTHONPATH": str(ROOT), "GITHUB_REPOSITORY": "o/r",
+        env = {**os.environ, "PRODUCTION_RUN_ID": run_ids, "SCENARIO_ID": "", "PYTHONPATH": os.pathsep.join([str(ROOT / "motor"), str(ROOT)]), "GITHUB_REPOSITORY": "o/r",
                "PATH": f"{self.bin}:{os.environ['PATH']}"}
         return subprocess.run(["bash", "-c", script], cwd=self.tmp, env=env, capture_output=True, text=True)
 
@@ -252,7 +253,7 @@ fi
 
     def _paso(self, nombre, ids):
         self.assertEqual(self._bash(_step("Normalizar lote de ejecuciones solicitadas").replace(
-            "python herramientas", f"{sys.executable} herramientas"), ids).returncode, 0)
+            "python motor/herramientas", f"{sys.executable} motor/herramientas"), ids).returncode, 0)
         script = _step(nombre).replace("/tmp/product-descriptors", str(self.tmp / "product-descriptors"))
         return self._bash(script, ids)
 
@@ -278,7 +279,7 @@ fi
         r = self._paso("Acreditar identidad de la ejecución descargada", "101")
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertEqual(self.llamadas.read_text(encoding="utf-8").split("\n")[-2],
-                         f"herramientas/evaluar_publicacion_visor.py --requested-run-id 101 --production-root {self.prod} "
+                         f"motor/herramientas/evaluar_publicacion_visor.py --requested-run-id 101 --production-root {self.prod} "
                          "--phase source --output .ddd-publication/publicacion_visor.json --strict-request")
 
 

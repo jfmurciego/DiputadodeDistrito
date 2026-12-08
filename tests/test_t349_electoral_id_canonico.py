@@ -22,6 +22,7 @@ from ddd_core import territorio_ids
 from herramientas import preflight_preparacion_fuente as pf
 from herramientas import resolver_preparacion_legislatura as rpl
 from herramientas.validar_puerta_ejecucion import _artifact_name_is_consistent
+from herramientas.rutas_logicas import raiz_motor  # T-754: raíz del motor bajo una raíz de repositorio
 
 ROOT = Path(__file__).resolve().parents[1]
 CANON = "aut11"
@@ -497,7 +498,7 @@ class ProductoM06EnElPar(unittest.TestCase):
         from tests._raiz_congelada import frozen_root
         root = frozen_root()  # aee8215e: CyL con M06 histórico e id viejo en su recibo
         from ddd_core.territorio_ids import ruta_existente
-        receipt = json.loads(ruta_existente(root, "territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json").read_text(encoding="utf-8"))
+        receipt = json.loads(ruta_existente(raiz_motor(root), "territorios/aut07/evidencia/fuentes_territoriales/2025/380dc48849ae078bf6c51144eb98e295be3306d9e66098f82a6b4e61cffa825c/35610439734/receipt.json").read_text(encoding="utf-8"))
         r = resolve_geometric_reuse(root_dir=root, territory_id="aut07", edition="2025", current_identity=receipt["territorial_identity_sha256"])
         self.assertFalse(r["compatible"])
         self.assertEqual(r["reason"], "PRODUCT_ID_NO_CANONICO")

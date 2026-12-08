@@ -30,6 +30,7 @@ from herramientas.persistir_producto_electoral_operacional import (
     recovery_context_fingerprint,
 )
 from herramientas.resolver_ejecucion_completa import build_plan
+from herramientas.rutas_logicas import raiz_motor
 from tests.test_registro_producto_electoral_concurrencia import (
     SOURCE_COMMIT,
     clone,
@@ -41,7 +42,7 @@ from tests.test_registro_producto_electoral_concurrencia import (
 ROOT = Path(__file__).resolve().parents[1]
 from tests._raiz_congelada import frozen_root  # noqa: E402
 from tests._previo_r3 import raiz_previo_r3  # noqa: E402
-MANIFEST_WRITER = ROOT / "herramientas" / "escribir_manifest_ejecucion_completa.py"
+MANIFEST_WRITER = ROOT / "motor/herramientas" / "escribir_manifest_ejecucion_completa.py"
 
 TERRITORY = "demo"
 EDITION = "2025"
@@ -58,7 +59,7 @@ def write_json(path: Path, payload: dict) -> None:
 
 
 def write_root(root: Path, *, registered_candidate: bool = False, ambiguous: bool = False) -> None:
-    registry = root / "configuracion" / "registro_electoral.yaml"
+    registry = root / "motor/configuracion" / "registro_electoral.yaml"
     registry.parent.mkdir(parents=True)
     registry.write_text(
         yaml.safe_dump(
@@ -77,7 +78,7 @@ def write_root(root: Path, *, registered_candidate: bool = False, ambiguous: boo
         encoding="utf-8",
     )
 
-    base = root / "territorios" / TERRITORY / "evidencia" / "catalogo"
+    base = root / "motor/territorios" / TERRITORY / "evidencia" / "catalogo"
     write_json(
         base / f"territorial_product_{EDITION}.json",
         {
@@ -123,7 +124,7 @@ def write_root(root: Path, *, registered_candidate: bool = False, ambiguous: boo
         },
     )
 
-    manifests = root / "territorios" / TERRITORY / "evidencia" / "ejecuciones_completas"
+    manifests = root / "motor/territorios" / TERRITORY / "evidencia" / "ejecuciones_completas"
     runs = [CANDIDATE_RUN, CANDIDATE_RUN + 1] if ambiguous else [CANDIDATE_RUN]
     for run_id in runs:
         write_json(
@@ -354,7 +355,7 @@ class OrphanM08DetectionTests(unittest.TestCase):
             write_root(root, ambiguous=True)
             manifest_path = (
                 root
-                / "territorios"
+                / "motor/territorios"
                 / TERRITORY
                 / "evidencia"
                 / "ejecuciones_completas"
@@ -392,7 +393,7 @@ class OrphanM08DetectionTests(unittest.TestCase):
         write_root(root, ambiguous=True)
         manifests = (
             root
-            / "territorios"
+            / "motor/territorios"
             / TERRITORY
             / "evidencia"
             / "ejecuciones_completas"
@@ -624,7 +625,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
                 territory=territory_name,
                 edition="2025",
                 execution_mode="reuse",
-                catalog=ROOT / "configuracion/catalogo_preparacion.yaml",
+                catalog=raiz_motor(ROOT) / "configuracion/catalogo_preparacion.yaml",
                 root_dir=ROOT,
                 optimization_algorithm="Canónico",
                 force_selected_algorithm=True,
@@ -649,7 +650,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
                     territory=territory_name,
                     edition="2025",
                     execution_mode="reuse",
-                    catalog=ROOT / "configuracion/catalogo_preparacion.yaml",
+                    catalog=raiz_motor(ROOT) / "configuracion/catalogo_preparacion.yaml",
                     root_dir=ROOT,
                     optimization_algorithm="Canónico",
                     force_selected_algorithm=True,
@@ -704,7 +705,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
         # se rechaza sin fabricar pareja. Vale para cualquier ejecución futura.
         # T-322: raíz congelada (aut08 previo a r3, sha256 en MANIFEST.json); un P10 nuevo no la toca.
         root = raiz_previo_r3(canonico=True)
-        evidence_root = root / "territorios" / "aut08" / "evidencia"
+        evidence_root = root / "territorios" / "aut08" / "evidencia"  # raíz congelada plana
         territorial = json.loads(
             (evidence_root / "catalogo" / "territorial_product_2025.json").read_text(encoding="utf-8")
         )
@@ -760,7 +761,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
     def test_baleares_36573474139_territorial_failure_never_becomes_m08_candidate(self):
         manifest_path = (
             ROOT
-            / "territorios"
+            / "motor/territorios"
             / "aut04"
             / "evidencia"
             / "ejecuciones_completas"
@@ -861,7 +862,7 @@ class OrphanM08RecoveryCollisionTests(unittest.TestCase):
             def before_push(attempt: int) -> None:
                 if attempt != 1:
                     return
-                path = contender / "territorios/alpha/evidencia/catalogo/electoral_source_2025.json"
+                path = contender / "motor/territorios/alpha/evidencia/catalogo/electoral_source_2025.json"
                 payload = json.loads(path.read_text(encoding="utf-8"))
                 payload["concurrent_marker"] = "changed"
                 write_json(path, payload)

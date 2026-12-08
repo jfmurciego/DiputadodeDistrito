@@ -36,6 +36,9 @@ on:
 permissions:
   contents: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor
+
 jobs:
   publicar:
     runs-on: ubuntu-latest
@@ -66,11 +69,11 @@ jobs:
           V: ${{ inputs.version }}
         run: |
           set -euo pipefail
-          test -d "territorios/$T" || { echo "::error::Territorio desconocido: $T"; exit 1; }
+          test -d "motor/territorios/$T" || { echo "::error::Territorio desconocido: $T"; exit 1; }
           mkdir -p paquete/contexto
           export SRC_SHA="$(git rev-parse HEAD)"
-          cp -r "territorios/$T/config" paquete/contexto/config
-          cp configuracion/controles_obligatorios.yaml paquete/contexto/
+          cp -r "motor/territorios/$T/config" paquete/contexto/config
+          cp motor/configuracion/controles_obligatorios.yaml paquete/contexto/
           cp CITATION.cff paquete/
           python3 - <<PY
           import json, os, datetime
