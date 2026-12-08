@@ -7,3 +7,5 @@
 **Pruebas.** `test_t769_espejo_r2_primero` (fichero de otra provincia → falla cerrado, desde R2 y desde el sitio; cuerpo medido en el fallo; sitio cambiado + espejo bueno → espejo; espejo ausente o con otro sha → falla cerrado con mensaje; espejo ausente + sitio igual → permitido), con `cp` simulado (sin credenciales de R2 en la nube).
 
 **Riesgos.** Los objetos de 201911 están «pendientes de subir a R2 (T-356)»: hasta que existan, el histórico sigue el sitio y, si este cambió, falla con mensaje claro. Subirlos con la fuente original (922d7718…) es del Operador. No cambia política ni criterios del motor.
+
+**Medición de la regla de provincia.** 312/312 ficheros `data/*/sekzioa/NN.json` del sitio vivo (6 elecciones × 52, con 51 y 52, ids de 10 cifras) cumplen `s[:2]` = provincia; no se midió sobre los originales fijados (no accesibles). Los 312 tienen hoy otro sha256 que el fijado; el 01.json de 201911 del sitio es Álava con otro diccionario de siglas. `FICHERO_DE_OTRA_PROVINCIA` informa provincia pedida, prefijos (5 primeros) y nº de secciones.

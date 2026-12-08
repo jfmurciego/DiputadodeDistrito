@@ -377,10 +377,11 @@ def _comprobar_provincia(fichero: Path, ruta: str) -> Path:
         secciones = list(json.loads(fichero.read_text(encoding="utf-8"))["r"])
     except (ValueError, KeyError, TypeError, OSError) as exc:
         raise SystemExit(f"FICHERO_ESPEJO_ILEGIBLE {ruta}: no es un fichero del Observatorio ({exc.__class__.__name__}: {exc})")
-    otras = sorted({s[:2] for s in secciones if s[:2] != cpro})
-    if not secciones or otras:
-        raise SystemExit(f"FICHERO_DE_OTRA_PROVINCIA {ruta}: se pidió la provincia {cpro} y el fichero trae secciones de "
-                         f"{', '.join(otras) or '(ninguna)'} (sha256 {sha256(fichero)}); no se usa")
+    prefijos = sorted({s[:2] for s in secciones})
+    if not secciones or prefijos != [cpro]:
+        raise SystemExit(f"FICHERO_DE_OTRA_PROVINCIA {ruta}: provincia pedida {cpro}; prefijos de sección encontrados "
+                         f"{prefijos[:5] or '(ninguno)'}{' …' if len(prefijos) > 5 else ''} en {len(secciones)} secciones "
+                         f"(sha256 {sha256(fichero)}); no se usa")
     return fichero
 
 

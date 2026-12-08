@@ -107,8 +107,9 @@ class EspejoR2Primero(unittest.TestCase):
             hc._bajar_espejo(RUTA, self.destino, sha(OTRA_PROVINCIA), cp=self.cp_con(OTRA_PROVINCIA), indice=self.indice)
         m = str(c.exception)
         self.assertIn("FICHERO_DE_OTRA_PROVINCIA", m)
-        self.assertIn("01", m)
-        self.assertIn("04", m)
+        self.assertIn("provincia pedida 01", m)
+        self.assertIn("['04']", m)
+        self.assertIn("en 1 secciones", m)
 
     def test_fichero_valido_de_otra_provincia_falla_cerrado_desde_el_sitio(self):
         self.escribir_indice(sha(OTRA_PROVINCIA))
