@@ -61,9 +61,9 @@
 20971520	inputs/partes/seccionado_2025.zip.part00
 20971520	inputs/partes/seccionado_2025.zip.part01
 18355515	inputs/partes/seccionado_2025.zip.part02
-1633870	archivo/legacy/publication/sitio_geometria/aragon_distritos.geojson.zip
-2998429	archivo/legacy/publication/sitio_geometria/castilla_y_leon_distritos.geojson.zip
-1497555	archivo/legacy/publication/sitio_geometria/extremadura_distritos.geojson.zip
+1633870	legacy/publication/sitio_geometria/aragon_distritos.geojson.zip
+2998429	legacy/publication/sitio_geometria/castilla_y_leon_distritos.geojson.zip
+1497555	legacy/publication/sitio_geometria/extremadura_distritos.geojson.zip
 5174880	datos/resultados/finales/aragon/distritos.geojson
 4051354	datos/resultados/finales/aragon/distritos_flourish.geojson
 9579477	datos/resultados/finales/castilla_y_leon/distritos.geojson

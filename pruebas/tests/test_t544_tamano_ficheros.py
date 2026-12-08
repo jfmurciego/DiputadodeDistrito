@@ -46,6 +46,8 @@ def leer_excepciones(lista: Path) -> dict[str, int]:
 
 def _logico(ruta: str) -> str:
     """T-754: la lista (dato del motor) nombra lo que vive bajo motor/ sin ese prefijo; lo demás, por su ruta en el repo."""
+    if ruta.startswith("archivo/legacy/"):  # T-762: la lista nombra las copias archivadas por su nombre lógico (mudanza:vieja)
+        return ruta[len("archivo/"):]
     return ruta[len("motor/"):] if ruta.startswith("motor/") else ruta
 
 

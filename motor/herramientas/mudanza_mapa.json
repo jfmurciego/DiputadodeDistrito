@@ -1792,8 +1792,7 @@
     "docs/AUDITORIAS/*.py",
     "docs/ESTUDIOS/T365_*/*.sh",
     "docs/ESTUDIOS/T710_*/*.sh",
-    "archivo/legacy/workflows/**",
-    "motor/configuracion/excepciones_tamano_ficheros.tsv"
+    "archivo/legacy/workflows/**"
   ],
   "contenido_sitio": [
     "web/visor/**/*.html",
@@ -2018,6 +2017,11 @@
     {
       "buscar": "self.assertTrue((ROOT / c[\"anterior\"]).is_file())",
       "por": "self.assertTrue((ROOT / \"archivo\" / c[\"anterior\"]).is_file())  # T-762: «anterior» del contrato fijado = nombre lógico (mudanza:vieja)",
+      "tambien_legacy": true
+    },
+    {
+      "buscar": "    \"\"\"T-754: la lista (dato del motor) nombra lo que vive bajo motor/ sin ese prefijo; lo demás, por su ruta en el repo.\"\"\"\n    return ruta[len(\"motor/\"):] if ruta.startswith(\"motor/\") else ruta\n",
+      "por": "    \"\"\"T-754: la lista (dato del motor) nombra lo que vive bajo motor/ sin ese prefijo; lo demás, por su ruta en el repo.\"\"\"\n    if ruta.startswith(\"archivo/legacy/\"):  # T-762: la lista nombra las copias archivadas por su nombre lógico (mudanza:vieja)\n        return ruta[len(\"archivo/\"):]\n    return ruta[len(\"motor/\"):] if ruta.startswith(\"motor/\") else ruta\n",
       "tambien_legacy": true
     }
   ],
