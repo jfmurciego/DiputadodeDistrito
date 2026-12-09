@@ -171,6 +171,7 @@ class ElectoralConSeccionFantasma(unittest.TestCase):
             man = json.loads((d / "salida/2019-11/nac22/MANIFEST.json").read_text(encoding="utf-8"))
             return rc, pu, rec, man
 
+    # foto: 2026-12-09 año del donante sintético del propio test (la cadena no lee ficheros vivos)
     def test_con_donante_perdidos_cero_y_el_caso_declarado(self):
         rc, pu, rec, man = self._correr({self.FANTASMA: box(2.2, 0.2, 2.8, 0.8)})  # cae en 2200101003 (distrito 1)
         self.assertEqual((rc, pu["estado"], pu["perdidos"]), (0, "PASS", 0))
