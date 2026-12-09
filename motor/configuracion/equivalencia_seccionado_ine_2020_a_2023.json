@@ -4,7 +4,7 @@
  "eleccion": "2019-11",
  "csv": {
   "ruta": "configuracion/equivalencia_seccionado_ine_2020_a_2023.csv",
-  "sha256": "5ce7bddfacb88272d4a1db12bb3e63617b6c8a67aaef78c8bef78eb6a6289e80"
+  "sha256": "6f7e36ea5791fd1a24651d028540cbebcccda44995bbd9cdae62b8bf46859e90"
  },
  "fuentes": {
   "seccionado_2020": {
@@ -152,7 +152,7 @@
   },
   "12": {
    "tipo_1:1": 1,
-   "tipo_contenida": 2,
+   "tipo_contenida": 3,
    "tipo_partida": 2,
    "tipo_sin_vigente": 0,
    "poblacion_2023": 604086,
@@ -174,7 +174,7 @@
   },
   "14": {
    "tipo_1:1": 9,
-   "tipo_contenida": 17,
+   "tipo_contenida": 18,
    "tipo_partida": 30,
    "tipo_sin_vigente": 0,
    "poblacion_2023": 775002,
@@ -317,7 +317,7 @@
   },
   "27": {
    "tipo_1:1": 0,
-   "tipo_contenida": 0,
+   "tipo_contenida": 1,
    "tipo_partida": 0,
    "tipo_sin_vigente": 0,
    "poblacion_2023": 324267,
@@ -372,7 +372,7 @@
   },
   "32": {
    "tipo_1:1": 0,
-   "tipo_contenida": 10,
+   "tipo_contenida": 11,
    "tipo_partida": 3,
    "tipo_sin_vigente": 0,
    "poblacion_2023": 304563,
@@ -559,7 +559,7 @@
   },
   "49": {
    "tipo_1:1": 0,
-   "tipo_contenida": 1,
+   "tipo_contenida": 2,
    "tipo_partida": 0,
    "tipo_sin_vigente": 0,
    "poblacion_2023": 166927,
@@ -570,7 +570,7 @@
   },
   "50": {
    "tipo_1:1": 1,
-   "tipo_contenida": 5,
+   "tipo_contenida": 8,
    "tipo_partida": 9,
    "tipo_sin_vigente": 0,
    "poblacion_2023": 979365,
@@ -601,5 +601,19 @@
    "secciones_hist_sin_2023": 0,
    "secciones_2023_sin_hist": 0
   }
+ },
+ "completada_desde_2019": {
+  "motivo": "T-775: el seccionado 2020 (ene-2020) ya tenía fusionadas 8 secciones que existen en las generales 2019-11; se añaden con su fila de la tabla 2019 (mismo método T-85, seccionado 2019 sha 656119dadadb57ef3fa9d20a8ba33399fe606e553c9fef3fc338786e52fae967), sin geometría nueva",
+  "secciones": [
+   "1205002001",
+   "1405504002",
+   "2702001002",
+   "3205101002",
+   "4925002001",
+   "5029703058",
+   "5029704046",
+   "5029706006"
+  ],
+  "sha256_csv_anterior": "5ce7bddfacb88272d4a1db12bb3e63617b6c8a67aaef78c8bef78eb6a6289e80"
  }
 }

@@ -1,0 +1,22 @@
+epoca	provincia	seccion	votos_candidaturas	estado	procedencia	pendiente
+201111	03	0301405021	348	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	03	0301407021	400	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	03	0301408020	466	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	03	0303101016	370	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	03	0306503022	293	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	24	2408905012	807	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	27	2701501005	369	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	27	2703401002	338	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	27	2706001004	421	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	32	3208601002	399	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	33	3301103001	275	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	33	3301901003	353	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201111	33	3304404017	913	declarada_sin_resolver	votos Observatorio (indicativo, sha web != fijado)	seccionado INE nov-2011 (no fijado) y verificar con espejo R2
+201911	12	1205002001	523	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
+201911	14	1405504002	756	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
+201911	27	2702001002	371	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
+201911	32	3205101002	505	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
+201911	49	4925002001	289	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
+201911	50	5029703058	338	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
+201911	50	5029704046	318	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
+201911	50	5029706006	363	completada_fila_tabla_2019	run 48166640465; votos Observatorio (indicativo, sha web != fijado)	verificar con espejo R2
