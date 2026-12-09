@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1022
+Versión: 1.0.1023
 Fecha: 2026-12-09
-Alcance: Coordinador — lecciones T-773 a T-782 y estado
+Alcance: T-760 — Lista de poda de R2 (ola 2) y poda de más prefijos
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-09_coordinador-lecciones-09-12-b.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:62b265b14e890dadd857a67b4a53cbe7ebe4cdde
+Cambios/motivo: entrada documentacion/registro/2026-12-09_t760-poda-r2-ola2.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:7af791c777b86565a2aaef081d41e30e57808aac
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:62b265b14e890dadd857a67b4a53cbe7ebe4cdde
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1023 · [2026-12-09 — T-760 — Lista de poda de R2 (ola 2) y poda de más prefijos](registro/2026-12-09_t760-poda-r2-ola2.md)
 - 1.0.1022 · [2026-12-09 — Coordinador — lecciones T-773 a T-782 y estado](registro/2026-12-09_coordinador-lecciones-09-12-b.md)
 - 1.0.1021 · [2026-12-09 — T-782 — El «Ensayo en seco de la época» mide las provincias apartadas por votos (D-158 con datos)](registro/2026-12-09_claude-t782-ensayo-apartadas.md)
 - 1.0.1020 · [2026-12-09 — T-781 — El Censo 2011 llega como donante a la 00 de 2011-11](registro/2026-12-09_claude-t781-censo2011-donante.md)
