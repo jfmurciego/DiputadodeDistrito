@@ -3,10 +3,11 @@
 """Reagregación de una autonómica vigente desde su fuente OFICIAL por mesa (T-651, D-259): Galicia (Xunta).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-787): la huella del calendario del MANIFEST se calcula contra motor/ (huella_calendario); antes `ROOT / configuracion/…` no existía y aut12 caía con FileNotFoundError (run 48423683789). El resto, idéntico.
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_oficial_v1.0.1_20261202.py
 MOTIVO: T-651 (D-259). Los votos por sección de aut12 salían del Observatorio (`rol: secundaria`) aunque la declaración
   motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml fija la fuente oficial (4 CSV por mesa de abertos.xunta.gal).
 QUÉ HACE: fuera de línea (no lanza ni publica). Como `reagregacion_autonomicas.py --mapa-vigente` (mismo seccionado histórico,
@@ -115,6 +116,11 @@ def leer_mesas(ficheros: list[Path]) -> dict:
     return {"votos": votos, "cera": dict(cera), "total": dict(total)}
 
 
+def huella_calendario(raiz: Path = ROOT) -> str:
+    """sha256 del calendario autonómico, que vive bajo motor/ (D-295, T-787)."""
+    return eqs.sha256(raiz_motor(raiz) / ra.CALENDARIO)
+
+
 def procesar(aut: str, a) -> dict:
     decl = declaracion(aut)
     ele = decl["election_date"][:7].replace("-", "")
@@ -175,7 +181,7 @@ def procesar(aut: str, a) -> dict:
                        "asignacion_por_geometria": {
                            "secciones": len(geom_asignadas), "habitantes": sum(pob.get(s, 0) for s, _ in geom_asignadas),
                            "metodo": "sección vigente ausente de la composición M06 → distrito de la unión de secciones conocidas más próxima; empate: mayor contacto"},
-                       "calendario": eqs.sha256(ROOT / ra.CALENDARIO), "historicos": {str(año): eqs.sha256(z)}},
+                       "calendario": huella_calendario(), "historicos": {str(año): eqs.sha256(z)}},
            "cuadre": c}
     (salida / ele / "MANIFEST.json").write_text(json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     (salida / "MANIFEST.json").write_text(json.dumps({

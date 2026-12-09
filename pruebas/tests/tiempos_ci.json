@@ -680,6 +680,7 @@
   "test_t748_comparar_particion_p30": 1.0,
   "test_t747a_reagregar_votos_aut": 0.3,
   "test_t747a_job_p77": 0.3,
+  "test_t787_calendario_oficial": 0.0,
   "test_t747c_fuentes_del_repo": 0.3,
   "test_t747d_homologacion_ids": 0.1,
   "test_t747f_homologacion_aut17": 0.1,
