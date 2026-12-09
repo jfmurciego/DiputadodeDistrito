@@ -4,7 +4,7 @@
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.1 · FECHA: 2026-12-09 · ESTADO: candidato
 CAMBIOS: 1.0.1 (T-781): dos casos que faltaban, con control negativo: sucesora de otra provincia → apartada; punto fuera de todo el seccionado → excluida.
-ANTERIOR: legacy/tests/test_t780_votos_sin_geometria_v1.0.0_20261209.py
+ANTERIOR: archivo/legacy/tests/test_t780_votos_sin_geometria_v1.0.0_20261209.py
 MOTIVO: T-780. Sin red ni ZIP: geometrías sintéticas y el literal del espejo del Observatorio
   (data/201911/sekzioa/12.json, «1205002001»: [723, 532, 523, …] = 523 votos a candidaturas; son los 523 perdidos del run 48195105330).
 """
