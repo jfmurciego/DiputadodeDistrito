@@ -2,11 +2,13 @@
 """T-399 (D-126/D-128): secciones del seccionado sin población en la tabla → rellenadas con el Atlas del año más cercano y ajuste municipal.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.2 · FECHA: 2026-12-08 · ESTADO: candidato
-CAMBIOS: 1.3.2 (T-762 3/4): la `fuente` del contrato 2011-11 es la ruta de siempre (fijada); el fichero vive en archivo/docs
+VERSIÓN: 1.3.3 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.3.3 (T-783, D-298): la nota de D-158 queda sustituida para 24, 27, 32 y 33 (pasan a LISTA); solo la 03 sigue APARTADA_VOTOS.
+ANTERIOR: archivo/legacy/tests/test_t399_sin_poblacion_v1.3.2_20261209.py
+CAMBIOS (1.3.2): 1.3.2 (T-762 3/4): la `fuente` del contrato 2011-11 es la ruta de siempre (fijada); el fichero vive en archivo/docs
   (`che.VOTOS_FUERA_FICHERO`): el sha256 se mide ahí.
 CAMBIOS 1.3.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t399_sin_poblacion_v1.3.1_20261208.py
+ANTERIOR (1.3.2): archivo/legacy/tests/test_t399_sin_poblacion_v1.3.1_20261208.py
 ANTERIOR (1.3.1): archivo/legacy/tests/test_t399_sin_poblacion_v1.2.0_20261123.py
 CAMBIOS: 1.3.0: T-448 (D-200): Barcelona (08) LISTA: 0804703001 recibe los 270 hab. del Censo de 0804702003 (contenida al 100 %); Las Palmas (35):
   3501603042 recibe los 730 de 3501602060 en lugar del relleno (1.681); D-201 (b): sin ajuste al total municipal, declarado (67 y 951). 1.2.0: T-448 (D-197): Ceuta (51, un diputado) exenta del 1 % y LISTA; clase ExencionRelleno con controles negativos. 1.1.0: T-400 (D-185): total municipal del Censo 2011: residuo para la única sección sin dato de un municipio (36059: 0) y 36 pasa a LISTA. 1.0.0: fichero nuevo.
@@ -289,21 +291,22 @@ class RepartirMadres(unittest.TestCase):
 
 
 class ApartadasPorVotos(unittest.TestCase):
-    """D-158: provincias de 2011-11 con votos sin asignar > 0,1 % quedan APARTADA_VOTOS; D-70 no se toca y no hay excepciones nuevas en la puerta."""
+    """D-158 (sustituida para 24, 27, 32 y 33 por D-298): de 2011-11 solo la 03 sigue APARTADA_VOTOS; D-70 no se toca y no hay excepciones nuevas en la puerta."""
 
-    APARTADAS = {"03": 1877, "24": 807, "27": 1128, "32": 399, "33": 1541}  # literal: votos fuera del seccionado 2012 (suma 5.752; máx. 0,54 % en 27)
+    APARTADAS = {"03": 1877}  # votos fuera del seccionado 2012 (0,2143 %)
+    D298 = ("24", "27", "32", "33")  # D-298: pasan a LISTA (reparto T-780 + Censo 2011 T-781)
 
-    def test_contrato_2011_11_declara_las_5(self):
+    def test_contrato_2011_11_declara_solo_la_03(self):
         c = json.loads(che.ruta_contrato("2011-11").read_text(encoding="utf-8"))
         ap = {k: p["poblacion"]["votos_sin_asignar"] for k, p in c["provincias"].items() if "votos_sin_asignar" in p["poblacion"]}
         self.assertEqual({k: v["votos_fuera_del_seccionado"] for k, v in ap.items()}, self.APARTADAS)
-        self.assertEqual(sum(self.APARTADAS.values()), 5752)
         for k, v in ap.items():
             self.assertEqual(v["fuente"], che.VOTOS_FUERA_CSV)  # T-762: la `fuente` fijada no cambia
             self.assertEqual(v["fuente_sha256"], _sha(ROOT / che.VOTOS_FUERA_FICHERO))
             self.assertEqual(c["provincias"][k]["estado"], "APARTADA_VOTOS")
-        self.assertEqual(max(float(v["pct"]) for v in ap.values()), 0.5369)
         self.assertEqual({k for k, p in c["provincias"].items() if p["estado"] == "APARTADA_VOTOS"}, set(self.APARTADAS))
+        for k in self.D298:
+            self.assertEqual(c["provincias"][k]["estado"], "LISTA", k)
         self.assertNotIn("excepciones_votos_sin_asignar", c["puerta"])  # sin excepciones nuevas en la puerta
 
     def test_control_negativo_otras_elecciones_y_d70_intacto(self):
@@ -346,7 +349,7 @@ class CriterioDelUnoPorCiento(unittest.TestCase):
             self.assertEqual(c["provincias"][k]["estado"], "LISTA", k)
         estados = {k: p["estado"] for k, p in c["provincias"].items()}
         self.assertEqual({e: sum(v == e for v in estados.values()) for e in set(estados.values())},
-                         {"LISTA": 47, "APARTADA_VOTOS": 5})  # D-185: 36 pasa a LISTA; D-197: 51; D-200: 08
+                         {"LISTA": 51, "APARTADA_VOTOS": 1})  # D-185: 36 pasa a LISTA; D-197: 51; D-200: 08; D-298: 24, 27, 32 y 33
 
     def test_las_otras_elecciones_no_cambian_de_criterio(self):
         for e in ("2015-12", "2016-06", "2019-04", "2019-11"):  # sin reparto madre/hijas: mismo cómputo que con D-126

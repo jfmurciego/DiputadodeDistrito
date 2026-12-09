@@ -1,4 +1,6 @@
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-09 · ESTADO: candidato
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-783, D-298): 24, 27, 32 y 33 pasan a LISTA; solo la 03 sigue APARTADA_VOTOS y la huella del contrato es la nueva.
+ANTERIOR: archivo/legacy/tests/test_t782_ensayo_apartadas_v1.0.0_20261209.py
 T-782 (D-158 con datos): el «Ensayo en seco de la época» acepta las provincias APARTADA_VOTOS SOLO en seco y deja la tabla de pérdidas
 antes/después del reparto de votos a la sucesora. Sin red; valores esperados literales."""
 import hashlib
@@ -21,7 +23,7 @@ import contrato_historico_epoca as ch  # noqa: E402
 import historico_epoca_r2 as h  # noqa: E402
 
 CONTRATO = ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json"
-APARTADAS = ["03", "24", "27", "32", "33"]  # foto: 2026-12-09 las cinco de D-158 (confirmada por el propietario el 17-11)
+APARTADAS = ["03"]  # foto: 2026-12-09 D-298: de las cinco de D-158 solo queda la 03 (24, 27, 32 y 33 pasan a LISTA)
 
 LATERAL = """territories:
 - territory_id: nac03_h2011_11
@@ -123,7 +125,7 @@ class ModoRealYSeco(unittest.TestCase):
 
     def test_el_contrato_y_el_catalogo_no_cambian_de_estado(self):
         # foto: 2026-12-09 huella del contrato 2011-11 declarada en el catálogo lateral: esta tarea no la mueve
-        self.assertEqual(hashlib.sha256(CONTRATO.read_bytes()).hexdigest(), "1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e")
+        self.assertEqual(hashlib.sha256(CONTRATO.read_bytes()).hexdigest(), "fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222")
         self.assertEqual(ch.APARTADAS_POR_VOTOS, ("2011-11",))
 
 

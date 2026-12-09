@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1023
+Versión: 1.0.1025
 Fecha: 2026-12-09
-Alcance: T-760 — Lista de poda de R2 (ola 2) y poda de más prefijos
+Alcance: T-783 — León, Lugo, Orense y Asturias pasan a LISTA en 2011-11 (D-298)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-09_t760-poda-r2-ola2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:7af791c777b86565a2aaef081d41e30e57808aac
+Cambios/motivo: entrada documentacion/registro/2026-12-09_t783-d298-cuatro-provincias-lista.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ed03bf85248a427a188c48af19b1cc38aa360883
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:7af791c777b86565a2aaef081d41e30e57808aac
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1025 · [2026-12-09 — T-783 — León, Lugo, Orense y Asturias pasan a LISTA en 2011-11 (D-298)](registro/2026-12-09_t783-d298-cuatro-provincias-lista.md)
+- 1.0.1024 · [2026-12-09 — T-000 — Operador: fichas de la campaña del histórico y de «semana autónoma 2»](registro/2026-12-09_operador-fichas-historico-semana-autonoma-2.md)
 - 1.0.1023 · [2026-12-09 — T-760 — Lista de poda de R2 (ola 2) y poda de más prefijos](registro/2026-12-09_t760-poda-r2-ola2.md)
 - 1.0.1022 · [2026-12-09 — Coordinador — lecciones T-773 a T-782 y estado](registro/2026-12-09_coordinador-lecciones-09-12-b.md)
 - 1.0.1021 · [2026-12-09 — T-782 — El «Ensayo en seco de la época» mide las provincias apartadas por votos (D-158 con datos)](registro/2026-12-09_claude-t782-ensayo-apartadas.md)
