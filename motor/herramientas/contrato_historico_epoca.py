@@ -6,7 +6,10 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.6.3 · FECHA: 2026-12-09 · ESTADO: candidato
 CAMBIOS: 1.6.3 (T-780): acción de SOLO LECTURA `votos-sin-geometria` (`informe_votos_sin_geometria`, `votos_sin_geometria`): por provincia, las secciones con votos
   del Observatorio que no están en el seccionado del año, el donante más cercano que tiene su geometría (año y sha256 de `_donantes`) y la sección del año
-  en la que cae su punto; no cambia contratos, votos, M07 ni la puerta (se usa para medir antes de decidir qué hacer con ellas). El resto, idéntico.
+  en la que cae su punto (mide, no cambia nada). `electoral` (D-125, época): los votos de una sección con votos que no está en el M06 ni en el seccionado del año se
+  suman a la sucesora (sección del M06 que contiene el centroide de su geometría en el donante más cercano, `fuentes/seccionados/`, misma provincia; `asignar_sin_seccionado`, T-396;
+  `repartir_votos_sin_geometria`); sin donante, punto fuera, otra provincia o sucesora fuera del M06 siguen como pérdida declarada. Cada caso (sección, votos, donante+sha256,
+  sucesora, motivo) va a `reconciliacion.json` y al MANIFEST (`votos_sin_geometria`). Contratos, M04, M05, huellas y criterio de validez, sin cambios. El resto, idéntico.
 ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.2_20261208.py
 CAMBIOS (1.6.2): 1.6.2 (T-762 3/4, D-293): el CSV de T399 vive en archivo/docs/ESTUDIOS/; se lee de ahí (VOTOS_FUERA_FICHERO) y la
   `fuente` que se escribe en el contrato 2011-11 sigue siendo la de siempre (VOTOS_FUERA_CSV): el contrato regenerado no cambia.
@@ -1113,6 +1116,35 @@ def puerta(c: dict, cpro: str, rec: dict, contraste: dict, distritos_m08: int) -
     return {**out, "estado": "PASS" if m07_ok and escanos_ok and contraste.get("ok") else "FAIL"}
 
 
+def repartir_votos_sin_geometria(sec: dict, candidatas: list[str], geo_anio: dict, donantes: list, validas: set,
+                                 shas: dict | None = None, campos: tuple = ("censo", "votantes", "votos_candidaturas")) -> tuple[dict, dict]:
+    """T-780: las secciones `candidatas` (con votos en `sec` {CUSEC: {"votos": {partido: n}, campo: n…}}, sin geometría en `geo_anio`) pasan sus votos
+    a la sección del seccionado del año (de `validas`, las del M06) que contiene el centroide de su geometría en el donante más cercano
+    (`asignar_sin_seccionado`, T-396; misma provincia). Sin donante, punto fuera, sucesora de otra provincia o fuera de `validas`: no se
+    asigna y queda como pérdida declarada. → (sec nuevo, informe con cada caso: sección, votos, donante+sha, sucesora, motivo)."""
+    shas = shas or {}
+    res = asignar_sin_seccionado(sorted(candidatas), {s: sum(sec[s]["votos"].values()) for s in candidatas}, geo_anio, donantes)
+    nuevo = {s: {**v, "votos": dict(v["votos"])} for s, v in sec.items()}
+    reasignados, no_resueltos = [], []
+    for s in sorted(candidatas):
+        r = res[s]
+        suc, anio = r.get("sucesora"), r.get("donante_anio")
+        fila = {"seccion": s, "votos": r["poblacion"], "donante_anio": anio, "donante_sha256": shas.get(anio), "sucesora": suc}
+        if r["destino"] == "asignada" and suc in validas:
+            dest = nuevo.setdefault(suc, {"votos": {}, **{k: 0 for k in campos}})
+            for k in campos:
+                dest[k] += int(sec[s][k])
+            for p, n in sec[s]["votos"].items():
+                dest["votos"][p] = dest["votos"].get(p, 0) + n
+            del nuevo[s]
+            reasignados.append({**fila, "motivo": f"geometría del donante {anio}: su {r['punto']} cae en la sucesora {suc}"})
+        else:
+            motivo = r.get("motivo") or f"la sucesora {suc} no está en el M06 de la provincia"
+            no_resueltos.append({**fila, "motivo": motivo})
+    return nuevo, {"reasignados": reasignados, "no_resueltos": no_resueltos,
+                   "votos_reasignados": sum(f["votos"] for f in reasignados), "votos_no_resueltos": sum(f["votos"] for f in no_resueltos)}
+
+
 def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root: Path = ROOT) -> int:
     import yaml
     import historico_campana as hc
@@ -1135,6 +1167,20 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     trabajo.mkdir(parents=True, exist_ok=True)
     votos = fnb.leer_provincia(json.loads(espejo.read_text(encoding="utf-8")))
     sec = {s: {"votos": r["votos"], **{k: int(r[k]) for k in rh.CAMPOS}} for s, r in votos.items()}
+    with open(m06["out_composition_csv"], encoding="utf-8", newline="") as f:
+        filas = list(csv.DictReader(f))
+    campo_s = next(k for k in filas[0] if k in (m06["id_field"], "CUSEC_KEY", "section_id"))
+    asign = {r[campo_s]: str(r[m06["district_field"]]) for r in filas}
+    informe_votos = None
+    candidatas = sorted(s for s, r in sec.items() if s[:2] == cpro and s not in asign and sum(r["votos"].values()) > 0)
+    if candidatas and "seccionado" in c:  # T-780: votos de secciones que no están en el M06 ni en el seccionado del año
+        secc = _fuente(fuentes, c["seccionado"]["fichero"], c["seccionado"]["sha256"])
+        candidatas = [s for s in candidatas if s not in _secciones_seccionado(secc, cpro)]
+        if candidatas:
+            don = _donantes_del_dir(eleccion, fuentes, root)
+            donantes = [(d["anio"], (lambda ruta=d["ruta"]: _geometrias_plano(ruta))) for d in don]
+            sec, informe_votos = repartir_votos_sin_geometria(sec, candidatas, _geometrias_plano(secc), donantes, set(asign),
+                                                              {d["anio"]: d["sha256"] for d in don}, tuple(rh.CAMPOS))
     paq = trabajo / "paquete"
     rh.escribir_paquete(paq, territorio, c["clave_espejo"], sec, rh.leer_oficial(c["clave_espejo"], cpro),
                         {"path": f"nazioenbehatokia/{p['votos']['ruta']}", "sha256": p["votos"]["sha256"], "manifest": ESPEJO})
@@ -1154,15 +1200,12 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     dest.mkdir(parents=True, exist_ok=True)
     shutil.copy(trabajo / "m07_resumen_electoral.csv", dest / "resumen_electoral.csv")
     shutil.copy(trabajo / "m07_resultados_partido.csv", dest / "resultados_partido.csv")
-    with open(m06["out_composition_csv"], encoding="utf-8", newline="") as f:
-        filas = list(csv.DictReader(f))
-    campo_s = next(k for k in filas[0] if k in (m06["id_field"], "CUSEC_KEY", "section_id"))
-    asign = {r[campo_s]: str(r[m06["district_field"]]) for r in filas}
     part, fuera = participacion(paq / "participacion.csv", asign)
     hm.escribir_participacion(dest / "participacion.csv", part)
     (dest / "reconciliacion.json").write_text(json.dumps(
-        {k: rec.get(k) for k in ("status", "source_votes", "incorporated_votes", "ddd_unassigned_votes", "ddd_loss_ratio",
-                                 "source_gap_to_definitive_votes", "source_gap_to_definitive_ratio", "errors", "warnings")},
+        {**{k: rec.get(k) for k in ("status", "source_votes", "incorporated_votes", "ddd_unassigned_votes", "ddd_loss_ratio",
+                                    "source_gap_to_definitive_votes", "source_gap_to_definitive_ratio", "errors", "warnings")},
+         **({"votos_sin_geometria": informe_votos} if informe_votos else {})},
         ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     escribir_json(salida / f"PUERTA_{territorio}_{eleccion.replace('-', '_')}.json", pu)
     m08 = trabajo / "m08_distritos_resultados.geojson.zip"
@@ -1173,6 +1216,7 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
            "m06": {"composicion_sha256": sha256(Path(m06["out_composition_csv"])),
                    "distritos_sha256": sha256(Path(m06["out_district_geojson"]))},
            "m08": {"sha256": sha256(m08)}, "votos_sha256": p["votos"]["sha256"], "secciones_votos_sin_distrito": fuera,
+           **({"votos_sin_geometria": informe_votos} if informe_votos else {}),
            "ganadores": {d: r["winner_party"] for d, r in sorted(resumen.items())}, "puerta": pu["estado"]}
     escribir_json(dest / "MANIFEST.json", man)
     print(json.dumps(pu, ensure_ascii=False), flush=True)
@@ -1237,6 +1281,11 @@ def informe_sin_poblacion(root: Path = ROOT) -> tuple[list[dict], list[dict]]:
     return prov, mun
 
 
+def _donantes_del_dir(eleccion: str, fuentes: Path, root: Path = ROOT) -> list[dict]:
+    """T-780: los seccionados donantes que bajar_fuentes.sh deja en `fuentes/seccionados/` (por cercanía, con sha256 verificado)."""
+    return _donantes(_eleccion(eleccion, root), _json(FUENTES_R2, raiz_motor(root))["fuentes"], fuentes / "seccionados", root)
+
+
 def votos_sin_geometria(votos: dict[str, int], geo_anio: dict, donantes: list, cpro: str) -> dict:
     """T-780, SOLO MEDICIÓN: de una provincia, las secciones con votos (`votos` {CUSEC: votos válidos}) que no están en `geo_anio`
     (el seccionado del año), con el donante más cercano que tiene su geometría y la sección del año en la que cae su punto
@@ -1255,11 +1304,9 @@ def informe_votos_sin_geometria(eleccion: str, fuentes: Path, root: Path = ROOT,
     (sha256 contra el contrato); seccionado del año en `fuentes/` y donantes en `fuentes/seccionados/` (como los deja bajar_fuentes.sh)."""
     import fuente_nazioenbehatokia as fnb
     c = json.loads(ruta_contrato(eleccion, root).read_text(encoding="utf-8"))
-    e = _eleccion(eleccion, root)
-    fr2 = _json(FUENTES_R2, raiz_motor(root))["fuentes"]
     secc = _fuente(fuentes, c["seccionado"]["fichero"], c["seccionado"]["sha256"])
     geo = _geometrias_plano(secc)
-    don = _donantes(e, fr2, fuentes / "seccionados", root)
+    don = _donantes_del_dir(eleccion, fuentes, root)
     donantes = [(d["anio"], (lambda ruta=d["ruta"]: _geometrias_plano(ruta))) for d in don]
     out: dict = {"eleccion": eleccion, "seccionado": c["seccionado"]["fichero"],
                  "donantes": [{k: d[k] for k in ("anio", "fichero", "sha256")} for d in don], "provincias": {}, "sin_fichero_de_votos": []}
