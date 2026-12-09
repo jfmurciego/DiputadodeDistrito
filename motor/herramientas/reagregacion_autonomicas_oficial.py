@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.2 · FECHA: 2026-12-09 · ESTADO: candidato
-CAMBIOS: 1.0.2 (T-787): la huella del calendario del MANIFEST se calcula contra motor/ (huella_calendario); antes `ROOT / configuracion/…` no existía y aut12 caía con FileNotFoundError (run 48423683789). El resto, idéntico.
+CAMBIOS: 1.0.2 (T-787): la huella del calendario del MANIFEST se calcula contra motor/ (huella_calendario); antes `ROOT / configuracion/…` no existía y aut12 caía con FileNotFoundError (run 48423683789). `composicion_ruta` del MANIFEST relativa a motor/ (como p75). El resto, idéntico.
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_oficial_v1.0.1_20261202.py
@@ -172,7 +172,7 @@ def procesar(aut: str, a) -> dict:
     rh.escribir(salida / ele, aut, red)
     paquete_rel = str(a.fuente.relative_to(ROOT)) if a.fuente.is_relative_to(ROOT) else a.fuente.name
     man = {"schema": ra.SCHEMA, "comunidad": aut, "eleccion": ele, "territorio": aut, "run_m08": run,
-           "composicion_ruta": str(ruta_comp.relative_to(ROOT)), "seccionado_historico": año, "peso": "poblacion (D-13)",
+           "composicion_ruta": ra.ruta_composicion(ruta_comp), "seccionado_historico": año, "peso": "poblacion (D-13)",
            "procedencia": "oficial",
            "fuentes": {"oficial": fuentes, "declaracion": {"ruta": decl["_ruta"], "sha256": eqs.sha256(ROOT / decl["_ruta"])},
                        "huellas_de_descarga": {"ruta": f"{paquete_rel}/manifest.json", "sha256": eqs.sha256(a.fuente / "manifest.json")},

@@ -13,6 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
+import reagregacion_autonomicas as ra  # noqa: E402
 import reagregacion_autonomicas_oficial as ro  # noqa: E402
 
 
@@ -29,6 +30,18 @@ class HuellaDelCalendario(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             with self.assertRaises(FileNotFoundError):
                 ro.huella_calendario(Path(td))
+
+
+class RutaDeLaComposicion(unittest.TestCase):
+    """P77 dejó `motor/datos/…` en 10 MANIFEST y p75 los apartó como VOTOS_DE_OTRO_MAPA: la ruta va relativa a motor/."""
+
+    def test_ruta_relativa_a_motor(self):
+        self.assertEqual(ra.ruta_composicion(ROOT / "motor/datos/composicion/runs/aut12_47557396352.csv"),
+                         "datos/composicion/runs/aut12_47557396352.csv")
+
+    def test_control_negativo_ruta_fuera_de_motor_falla(self):
+        with self.assertRaises(ValueError):
+            ra.ruta_composicion(ROOT / "otro/datos/composicion/runs/aut12_47557396352.csv")
 
 
 if __name__ == "__main__":
