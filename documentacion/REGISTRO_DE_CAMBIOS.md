@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1018
+Versión: 1.0.1019
 Fecha: 2026-12-09
-Alcance: Coordinador — lecciones 06-09/12
+Alcance: T-780 — Medir los votos de secciones sin geometría en el seccionado del año
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-09_coordinador-lecciones-09-12.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:f10cd88c20980e1e9811ad56d4319b151f6fe186
+Cambios/motivo: entrada documentacion/registro/2026-12-09_claude-t780-votos-sin-geometria.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:798537a4f3079aee61c80ce8a7d9b4c82392f7c7
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:f10cd88c20980e1e9811ad56d4319b151f6fe186
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1019 · [2026-12-09 — T-780 — Medir los votos de secciones sin geometría en el seccionado del año](registro/2026-12-09_claude-t780-votos-sin-geometria.md)
 - 1.0.1018 · [2026-12-09 — Coordinador — lecciones 06-09/12](registro/2026-12-09_coordinador-lecciones-09-12.md)
 - 1.0.1017 · [2026-12-08 — T-775 — Equivalencia 2020→2023: secciones con votos que faltaban](registro/2026-12-08_t775-huecos-equivalencia-2020.md)
 - 1.0.1016 · [2026-12-08 — T-773 — Los bajadores autonómicos del seccionado INE usan R2 antes que www.ine.es](registro/2026-12-08_t773-seccionados-r2-primero-autonomicas.md)
