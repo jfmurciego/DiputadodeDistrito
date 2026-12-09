@@ -442,5 +442,9 @@
  "test_t747h_fuentes_oficiales_autonomicas.py": {
   "motivo": "lecturas reales: requieren DDD_FUENTES_OFICIALES y los ficheros fuera del árbol (release fuente-*)",
   "n": 1
+ },
+ "test_t780_votos_sin_geometria.py": {
+  "motivo": "sin geopandas",
+  "n": 1
  }
 }
