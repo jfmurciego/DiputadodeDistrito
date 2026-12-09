@@ -1,8 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.12.0
+# VERSIÓN: 1.13.0
+# CAMBIOS: 1.13.0 (T-770): el job `documentacion` pasa de 2 a 3 grupos (`doc_grupo_3`, matriz [1, 2, 3]): con los pesos reales de los lectores el grupo 2 superaba los 15 min (run 48133564251). Nada más cambia.
+# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.12.0_20261208.yml
 # CAMBIOS: 1.12.0 (T-766): en el job `cambios`, el cálculo de los grupos de `documentacion` pasa a `repartir_tests.grupos_documentacion`, que descarta los módulos de EXCLUIDOS_DESCUBRIMIENTO (`test_preflight_caceres_n08`, que lee la disposición plana y fallaba en toda PR de solo documentación). Nada más cambia.
-# ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.11.0_20261208.yml
+# ANTERIOR (1.12.0): archivo/legacy/workflows/p90-automatico_v1.12.0_20261208.yml
+# ANTERIOR (1.11.0): archivo/legacy/workflows/p90-automatico_v1.11.0_20261208.yml
 # CAMBIOS 1.11.0 (T-756): el guardián (con git y checkout, no la imagen de la suite) ejecuta `tests.test_t546_retirados_arbol` para que los topes de tamaño del árbol (820 MB, sin subirlo) dejen de saltarse «sin git».
 # CAMBIOS 1.10.0 (T-754, D-295): paso nuevo del guardián «Guardián de la mudanza del motor» (condición d: si la PR mueve ficheros a motor/ o toca el mapa, `mudanza.py huellas` y `blobs` contra la base); rutas de datos y PYTHONPATH con motor/; `revisor_comprobar` usa `exigir_revision.py` de main en motor/herramientas/ o, si main es anterior a la mudanza, en la raíz (`${E#motor/}`). D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR (1.10.0): archivo/legacy/workflows/p90-automatico_v1.10.0_20261208.yml
@@ -220,6 +223,7 @@ jobs:
       documentacion: ${{ steps.f.outputs.documentacion }}
       doc_grupo_1: ${{ steps.f.outputs.doc_grupo_1 }}
       doc_grupo_2: ${{ steps.f.outputs.doc_grupo_2 }}
+      doc_grupo_3: ${{ steps.f.outputs.doc_grupo_3 }}
       espejo_so: ${{ steps.f.outputs.espejo_so }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -275,7 +279,7 @@ jobs:
           fi
           # T-583 (D-232): nivel 1 · documentación. Diff entero en RUTAS_DOC; cualquier duda (rc de grep > 1, sin módulos, reparto
           # fallido o un grupo vacío) -> batería completa. Push a main (opción M): solo guardián, como un robot. PR: job `documentacion`.
-          documentacion=false; doc_grupo_1=""; doc_grupo_2=""
+          documentacion=false; doc_grupo_1=""; doc_grupo_2=""; doc_grupo_3=""
           if [[ ( "$EVENTO" == "push" || "$EVENTO" == "pull_request" ) && "$files" != "todo" && -n "$files" && "$robot" != "true" ]]; then
             rc=0; ajeno="$(grep -vE "$RUTAS_DOC" <<<"$files")" || rc=$?  # 0: hay ajenos; 1: ninguno; >1: error -> batería completa
             if (( rc > 1 )); then echo "::notice::No se pudo clasificar como solo documentación (grep rc=$rc): batería completa."
@@ -289,20 +293,21 @@ jobs:
           sys.path.insert(0, "motor/herramientas")
           from repartir_tests import grupos_documentacion  # T-766: sin EXCLUIDOS_DESCUBRIMIENTO
           tiempos = json.load(open("pruebas/tests/tiempos_ci.json", encoding="utf-8")).get("modulos", {})
-          for g in grupos_documentacion(sys.argv[1:], tiempos, 2):
+          for g in grupos_documentacion(sys.argv[1:], tiempos, 3):
               print(" ".join(g))
           PY
                 )" || rc=$?
               fi
-              doc_grupo_1="$(sed -n 1p <<<"$grupos")"; doc_grupo_2="$(sed -n 2p <<<"$grupos")"
-              if (( rc == 0 )) && [[ -n "$doc_grupo_1" && -n "$doc_grupo_2" ]]; then documentacion=true
-              else echo "::notice::Sin lista de módulos de documentación (rc=$rc): batería completa."; doc_grupo_1=""; doc_grupo_2=""; fi
+              doc_grupo_1="$(sed -n 1p <<<"$grupos")"; doc_grupo_2="$(sed -n 2p <<<"$grupos")"; doc_grupo_3="$(sed -n 3p <<<"$grupos")"
+              if (( rc == 0 )) && [[ -n "$doc_grupo_1" && -n "$doc_grupo_2" && -n "$doc_grupo_3" ]]; then documentacion=true
+              else echo "::notice::Sin lista de módulos de documentación (rc=$rc): batería completa."; doc_grupo_1=""; doc_grupo_2=""; doc_grupo_3=""; fi
             fi
           fi
           echo "documentacion=$documentacion" >> "$GITHUB_OUTPUT"
           echo "doc_grupo_1=$doc_grupo_1" >> "$GITHUB_OUTPUT"
           echo "doc_grupo_2=$doc_grupo_2" >> "$GITHUB_OUTPUT"
-          echo "documentacion=$documentacion · grupo 1: $doc_grupo_1 · grupo 2: $doc_grupo_2"
+          echo "doc_grupo_3=$doc_grupo_3" >> "$GITHUB_OUTPUT"
+          echo "documentacion=$documentacion · grupo 1: $doc_grupo_1 · grupo 2: $doc_grupo_2 · grupo 3: $doc_grupo_3"
           echo "robot=$robot" >> "$GITHUB_OUTPUT"
           echo "robot=$robot (evento=$EVENTO, actor=$ACTOR)"
           # T-430 3b (D-194, P6): PR que solo toca la web (y toca web/visor/v4/): pruebas de la web en vez de la batería completa.
@@ -709,7 +714,7 @@ jobs:
             tests.test_visor_sin_terceros tests.test_t220_renombrado tests.test_t430_pruebas_web tests.test_t430_web_fusion
 
   documentacion:
-    # T-583 (D-232, nivel 1): PR solo de documentación. Los módulos que leen docs/, CLAUDE.md o .claude/ y los barridos fijos, en 2 grupos
+    # T-583 (D-232, nivel 1): PR solo de documentación. Los módulos que leen docs/, CLAUDE.md o .claude/ y los barridos fijos, en 3 grupos
     # (lista calculada por `cambios` en cada run); la batería completa no corre. `pruebas` exige este job en verde.
     permissions: {contents: read}
     needs: cambios
@@ -722,9 +727,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        grupo: [1, 2]
+        grupo: [1, 2, 3]
     env:
-      MODULOS: ${{ matrix.grupo == 1 && needs.cambios.outputs.doc_grupo_1 || needs.cambios.outputs.doc_grupo_2 }}
+      MODULOS: ${{ matrix.grupo == 1 && needs.cambios.outputs.doc_grupo_1 || matrix.grupo == 2 && needs.cambios.outputs.doc_grupo_2 || needs.cambios.outputs.doc_grupo_3 }}
     steps:
       - name: Obtener código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -732,7 +737,7 @@ jobs:
           persist-credentials: false
       - name: Construir entorno reproducible
         run: docker build -f operacion/Dockerfile --pull -t ddd-tests:${GITHUB_SHA} .
-      - name: Pruebas que leen la documentación (grupo ${{ matrix.grupo }} de 2)
+      - name: Pruebas que leen la documentación (grupo ${{ matrix.grupo }} de 3)
         shell: bash
         run: |
           read -r -a modulos <<<"$MODULOS"
@@ -1079,7 +1084,7 @@ jobs:
           ref: main
           persist-credentials: false
       - id: forense
-        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1
         env:
           GH_TOKEN: ${{ github.token }}
         with:
@@ -1540,7 +1545,7 @@ jobs:
           PR: ${{ github.event.pull_request.number }}
         run: git fetch --no-tags origin "+refs/pull/$PR/head:refs/remotes/origin/pr-head"
       - id: revisor
-        uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
+        uses: anthropics/claude-code-action@55f40d5a5f8e26ab89392273c9ba4aa91db07a19 # v1
         env:
           GH_TOKEN: ${{ github.token }}
         with:

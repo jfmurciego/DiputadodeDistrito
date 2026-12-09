@@ -3,7 +3,11 @@
 """Reagregación del histórico AUTONÓMICO a los distritos autonómicos vigentes (T-121, paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.2 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.7.0 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.7.0 (T-773): `bajar_seccionado_ine(año, destino)`: el seccionado INE que falta en caché se baja de R2 (clave y sha256 de fuentes_r2.json) antes que de www.ine.es (TLS sin intermedio FNMT; nunca se desactiva la verificación) y solo vale el sitio con ese sha256; sin huella en el índice o sin copia válida, ESPEJO_SIN_COPIA_VALIDA con URL y clave. Lo usa `main` y el script de Cataluña.
+CAMBIOS: 1.6.0 (T-771): control de provincia de cada `sekzioa/<cca>-<AAAAMM>/<cpro>.json` (sea de la caché fijada de R2 o del sitio) con `historico_autonomico.comprobar_provincia_obs`
+  (prefijo INE solo a ids de 10 cifras, pseudo-secciones declaradas): un fichero de otra provincia o ilegible falla cerrado (FICHERO_DE_OTRA_PROVINCIA / FICHERO_ESPEJO_ILEGIBLE) antes de
+  reagregar. Sin cambio de huellas, rutas ni workflows; esta herramienta mide las huellas, no las fija.
 CAMBIOS: 1.5.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.5.1 (T-747d): `homologacion()` normaliza la comunidad de cada fila de la tabla de siglas al id nuevo (`ddd_core.territorio_ids.resolver_id`: acepta `castilla_y_leon` o `aut07`): la tabla de T-121 usa los nombres viejos y `procesar` busca con `aut07`, así que NINGUNA sigla casaba y toda elección salía «sin homologar» (siglas_sin_homologar.json, P77 47662933638). (2, D-198) con `DDD_OBS_SOLO_CACHE=1` (lo pone `reagregar_votos_aut.py`) `bajar` NO descarga del Observatorio: un fichero que no esté ya en la copia fijada es `OBSERVATORIO_FUERA_DE_LA_COPIA_FIJADA`. Sin la variable, igual que antes.
 CAMBIOS: 1.5.0 (T-689b): el seccionado histórico del INE (`seccionado_<año>.zip`, bajado o en caché) se comprueba contra el sha256 de `motor/orchestracion/fuentes_r2.json`; sin huella medida (null) o distinta = SECCIONADO_SIN_HUELLA / SECCIONADO_HUELLA_DISTINTA y para. Los ficheros del Observatorio no cambian (fuente secundaria, sha256 en el MANIFEST).
@@ -18,7 +22,7 @@ CAMBIOS: 1.1.0 (T-131): excluye el voto CERA que La Rioja trae como pseudo-secci
 MOTIVO: orden del propietario (09-11): reproducir para las comunidades el paso B de las generales (T-83): votos de cada
   autonómica → distritos vigentes con la equivalencia de seccionados de T-85 y peso por población (D-13).
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_v1.5.0_20261206.py
+ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_v1.6.0_20261208.py
 QUÉ HACE: fuera de línea (no lanza ni publica). Por comunidad y elección en alcance de motor/configuracion/calendario_autonomicas.csv:
   (1) descarga del Observatorio data/autonomikoak/sekzioa/<cca>-<AAAAMM>/<provincia>.json y data/autonomikoak/hauteskundea/
   <cca>-<AAAAMM>.json (sha256 en el MANIFEST; la fuente no publica huellas previas); (2) lleva las secciones históricas
@@ -105,6 +109,17 @@ def verificar_seccionado_ine(año, ruta: Path, fuentes: dict | None = None) -> N
     real = sha(ruta.read_bytes())
     if real != esperado:
         raise SystemExit(f"SECCIONADO_HUELLA_DISTINTA seccionado_{año}.zip: {real} != {esperado}")
+
+
+def bajar_seccionado_ine(año, destino: Path, cp=None, indice: Path | None = None) -> Path:
+    """T-773: `seccionado_<año>.zip` con el sha256 de fuentes_r2.json: R2 primero, el sitio solo con ese sha256; sin huella, falla cerrado."""
+    import historico_campana as hc
+    fuentes = json.loads((indice or ROOT / "motor/orchestracion/fuentes_r2.json").read_text(encoding="utf-8"))["fuentes"]
+    ficha = fuentes.get(f"seccionado_{año}.zip") or {}
+    if not ficha.get("sha256"):
+        raise SystemExit(f"ESPEJO_SIN_COPIA_VALIDA seccionado_{año}.zip: sin sha256 ni copia medida en R2 (clave {ficha.get('clave')}, URL {INE.format(año)}); "
+                         "no se baja del sitio sin huella (T-356 pendiente)")
+    return hc._bajar_seccionado(str(año), destino, ficha["sha256"], cp, indice)
 
 
 def comunidades_oficiales(comunidades: list[str], salida: Path) -> list[str]:
@@ -278,6 +293,8 @@ def procesar(com: str, filas: list[dict], a, indice: dict, vig_all: dict, pob: d
         for c in provincias:
             ruta = f"sekzioa/{clave}/{c}.json"
             crudo = bajar(BASE + ruta, a.trabajo / "obs" / ruta)
+            import historico_autonomico as ha  # T-771: control de provincia sobre los mismos bytes (`crudo`, caché fijada o sitio) que se reagregan
+            ha.comprobar_provincia_obs(crudo, ruta)
             huellas[ruta] = sha(crudo)
             v = fnb.leer_provincia(json.loads(crudo))
             for x in v.values():  # el Observatorio deja sin censo algunas secciones (Canarias 2011): cuenta 0, se declara
@@ -366,7 +383,7 @@ def main(argv=None) -> int:
     for y in años:
         z = a.trabajo / "historicos" / f"seccionado_{y}.zip"
         if not z.exists():
-            bajar(INE.format(y), z)
+            bajar_seccionado_ine(y, z)
         verificar_seccionado_ine(y, z)
         todos[y] = eqs.leer_seccionado(z)
     vig_all, pob = eqs.leer_seccionado(a.seccionado), eqs.leer_padron(a.padron)

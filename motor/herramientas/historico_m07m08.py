@@ -3,7 +3,11 @@
 """Histórico de generales 2011-2023 por la cadena M07/M08 sobre los distritos vigentes (T-83, paso A).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1 · FECHA: 2026-11-15 · ESTADO: candidato
+VERSIÓN: 1.1.2 · FECHA: 2026-12-08 · ESTADO: candidato
+CAMBIOS: 1.1.2 (T-774): `participacion_y_fuera()` aparta de los distritos las secciones del CSV de participación que no están en la
+  asignación y que M07 declara no asignadas (`result_only_sections` de su reconciliación), con su censo y sus votantes
+  (`participacion_no_asignada` en reconciliacion.json); una sección fuera de la asignación y NO declarada por M07 falla cerrado
+  (`PARTICIPACION_SECCION_NO_DECLARADA`). `participacion()` conserva su contrato (sin declaradas = estricta).
 CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo.
 MOTIVO: D-10 y D-12 del propietario: los resultados históricos pasan por el mismo agregado electoral que 2023
@@ -13,7 +17,7 @@ CAMBIOS 1.1.0 (T-334): busca el M06 en datos/abiertos/INDEX.json con `en_mapa` (
   añade `mapa` (`--mapa`, por defecto 2025 como hasta ahora) y `tabla` (sha256 de la tabla de equivalencia declarada en el contrato de cada
   elección, o null); `huella_seccionado()` lee también `seccionado_2025` de las entradas ya escritas, que no se reescriben.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/historico_m07m08_v1.0.1_20261112.py
+ANTERIOR: archivo/legacy/herramientas/historico_m07m08_v1.1.1_20261208.py
 QUÉ HACE: fuera de línea (no lanza ni publica; no toca M01-M06). Por territorio y elección: (1) secciones M06 desde la
   composición publicada (`motor/datos/composicion/<t>.csv`, sección→distrito exacto del M06) y la geometría del seccionado
   INE 2025 (las secciones 2025 recodificadas frente al M06, p. ej. 6 en Badajoz, van al distrito de mayor solape); (2) params temporal con el contrato del paquete de `reagregacion_historico.py --paquete`; (3) ejecuta
@@ -144,14 +148,32 @@ def ejecutar(modulo: str, p: Path) -> None:
     print(r.stdout.strip().splitlines()[-1], flush=True)
 
 
-def participacion(path: Path, asign: dict) -> dict:
-    """{distrito: {censo, votantes, votos_candidaturas}} sumando las secciones del paquete por la asignación."""
+def participacion_y_fuera(path: Path, asign: dict, declaradas=()) -> tuple[dict, dict]:
+    """({distrito: {censo, votantes, votos_candidaturas}}, {sección: {...}}) del CSV de participación del paquete.
+    Las secciones que no están en la asignación y que M07 declara no asignadas (`declaradas`) van a la segunda parte, fuera de
+    los distritos; cualquier otra sección fuera de la asignación falla cerrado (T-774)."""
+    declaradas = set(declaradas)
     out: dict = defaultdict(Counter)
+    fuera: dict = defaultdict(Counter)
+    total: Counter = Counter()
     with open(path, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):
-            d = asign[r["section_id"]]
-            out[d].update({c: int(r[c]) for c in CAMPOS})
-    return out
+            sid, vals = r["section_id"], {c: int(r[c]) for c in CAMPOS}
+            total.update(vals)
+            if sid in asign:
+                out[asign[sid]].update(vals)
+            elif sid in declaradas:
+                fuera[sid].update(vals)
+            else:
+                raise SystemExit(f"PARTICIPACION_SECCION_NO_DECLARADA {sid}: no está en la asignación ni la declara M07 como no asignada")
+    for c in CAMPOS:
+        assert sum(v[c] for v in out.values()) + sum(v[c] for v in fuera.values()) == total[c], c
+    return out, {k: dict(v) for k, v in sorted(fuera.items())}
+
+
+def participacion(path: Path, asign: dict) -> dict:
+    """{distrito: {censo, votantes, votos_candidaturas}} sumando las secciones del paquete por la asignación (estricta)."""
+    return participacion_y_fuera(path, asign)[0]
 
 
 def escribir_participacion(path: Path, part: dict) -> None:
@@ -254,11 +276,14 @@ def main(argv=None) -> int:
         dest.mkdir(parents=True, exist_ok=True)
         shutil.copy(tr / "m07_resumen_electoral.csv", dest / "resumen_electoral.csv")
         shutil.copy(tr / "m07_resultados_partido.csv", dest / "resultados_partido.csv")
-        escribir_participacion(dest / "participacion.csv", participacion(paq / "participacion.csv", asign))
+        declaradas = {x["section_id"] for x in rec.get("result_only_sections") or []}  # T-774: las que M07 no asignó
+        part, fuera = participacion_y_fuera(paq / "participacion.csv", asign, declaradas)
+        escribir_participacion(dest / "participacion.csv", part)
         (dest / "reconciliacion.json").write_text(json.dumps(
-            {k: rec.get(k) for k in ("status", "source_votes", "incorporated_votes", "ddd_unassigned_votes",
-                                     "ddd_loss_ratio", "max_ddd_loss_ratio", "source_gap_to_definitive_votes",
-                                     "source_gap_to_definitive_ratio", "errors", "warnings")},
+            {**{k: rec.get(k) for k in ("status", "source_votes", "incorporated_votes", "ddd_unassigned_votes",
+                                        "ddd_loss_ratio", "max_ddd_loss_ratio", "source_gap_to_definitive_votes",
+                                        "source_gap_to_definitive_ratio", "errors", "warnings")},
+             **({"participacion_no_asignada": fuera} if fuera else {})},
             ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
         resumen = leer_resumen(dest / "resumen_electoral.csv")
         ganadores[clave] = {d: r["winner_party"] for d, r in resumen.items()}

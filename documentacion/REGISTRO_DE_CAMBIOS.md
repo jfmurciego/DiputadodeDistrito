@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1008
-Fecha: 2026-12-08
-Alcance: T-767 — DOI de la versión 1.1.0 en la citación y el README
+Versión: 1.0.1017
+Fecha: 2026-12-09
+Alcance: T-775 — Equivalencia 2020→2023: secciones con votos que faltaban
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t767-doi-1-1-0.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ef49656a49fdd1da7013e396e9ffa3dc88600c45
+Cambios/motivo: entrada documentacion/registro/2026-12-08_t775-huecos-equivalencia-2020.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4a175eb63e824abb2f3c3473a1477ffdef884673
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,15 @@ Anterior: git:ef49656a49fdd1da7013e396e9ffa3dc88600c45
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1017 · [2026-12-08 — T-775 — Equivalencia 2020→2023: secciones con votos que faltaban](registro/2026-12-08_t775-huecos-equivalencia-2020.md)
+- 1.0.1016 · [2026-12-08 — T-773 — Los bajadores autonómicos del seccionado INE usan R2 antes que www.ine.es](registro/2026-12-08_t773-seccionados-r2-primero-autonomicas.md)
+- 1.0.1015 · [2026-12-08 — T-774 — Histórico 2019-11: la participación aparta las secciones que M07 declara no asignadas](registro/2026-12-08_claude-t774-participacion-no-asignadas.md)
+- 1.0.1014 · [2026-12-08 — T-771 — Observatorio autonómico: R2 primero y control de provincia](registro/2026-12-08_t771b-obs-autonomikoak.md)
+- 1.0.1013 · [2026-12-08 — T-772 — El histórico toma los seccionados del INE del espejo de R2 antes que de www.ine.es](registro/2026-12-08_t772-seccionados-r2-primero.md)
+- 1.0.1012 · [2026-12-08 — T-771 — Espejo de R2 primero para la 202307 y aviso en `espejar`](registro/2026-12-08_t771-espejo-r2-202307.md)
+- 1.0.1011 · [2026-12-08 — T-765 — convención de títulos de PR en las skills](registro/2026-12-08_claude-t765-titulos-skills.md)
+- 1.0.1010 · [2026-12-08 — T-770 — El job de documentación de una PR de solo documentación reparte en 3 grupos y cabe en sus 15 minutos](registro/2026-12-08_claude-t770-reparto-documentacion.md)
+- 1.0.1009 · [2026-12-08 — T-769 — El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo](registro/2026-12-08_t769-espejo-r2-primero.md)
 - 1.0.1008 · [2026-12-08 — T-767 — DOI de la versión 1.1.0 en la citación y el README](registro/2026-12-08_t767-doi-1-1-0.md)
 - 1.0.1007 · [2026-12-08 — T-766 — El job de documentación no carga el test del árbol plano](registro/2026-12-08_claude-t766-doc-excluidos.md)
 - 1.0.1006 · [2026-12-08 — T-762 — Mudanza 5/5: la tabla de cobertura del espejo del INE, en archivo/docs/ESTUDIOS](registro/2026-12-08_claude-t762-pr5-espejo-tabla.md)
