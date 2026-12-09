@@ -103,6 +103,7 @@ class BajarFuentesDonanteCenso(unittest.TestCase):
         r = subprocess.run(["bash", str(self.raiz / SCRIPT_REL), "2011-11", "22", str(self.raiz / "fuentes")], capture_output=True, text=True, env=env)
         return r, self.log.read_text(encoding="utf-8").splitlines()
 
+    # foto: 2026-12-09 copia el script vivo a un árbol sintético; los años y el sha del contrato son del contrato sintético, no un cierre
     def test_el_dir_de_fuentes_incluye_el_censo_2011_con_su_sha_desde_r2(self):
         r, log = self.correr()
         self.assertEqual(r.returncode, 0, r.stderr)
@@ -142,6 +143,7 @@ class BajarFuentesDonanteCenso(unittest.TestCase):
 
 
 class ContratoRealYDonantes(unittest.TestCase):
+    # foto: 2026-12-09 huella y bytes del Censo 2011: fuente inmutable acreditada por T-357 (INFORME.md), no un dato que cambie con un cierre
     def test_el_contrato_2011_11_lista_el_censo_con_su_huella_y_el_indice_la_misma(self):
         c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
         d = next(x for x in c["seccionado"]["donantes"] if x["fichero"] == CENSO)
