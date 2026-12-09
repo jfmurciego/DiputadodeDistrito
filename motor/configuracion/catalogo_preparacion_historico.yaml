@@ -21,7 +21,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 4
 - territory_id: nac02_h2011_11
@@ -44,7 +44,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 4
 - territory_id: nac03_h2011_11
@@ -67,7 +67,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: APARTADA_VOTOS
         K: 12
 - territory_id: nac04_h2011_11
@@ -90,7 +90,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac05_h2011_11
@@ -113,7 +113,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac06_h2011_11
@@ -136,7 +136,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac07_h2011_11
@@ -159,7 +159,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 8
 - territory_id: nac08_h2011_11
@@ -182,7 +182,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 31
 - territory_id: nac09_h2011_11
@@ -205,7 +205,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 4
 - territory_id: nac10_h2011_11
@@ -228,7 +228,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 4
 - territory_id: nac11_h2011_11
@@ -251,7 +251,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 8
 - territory_id: nac12_h2011_11
@@ -274,7 +274,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 5
 - territory_id: nac13_h2011_11
@@ -297,7 +297,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 5
 - territory_id: nac14_h2011_11
@@ -320,7 +320,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac15_h2011_11
@@ -343,7 +343,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 8
 - territory_id: nac16_h2011_11
@@ -366,7 +366,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac17_h2011_11
@@ -389,7 +389,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac18_h2011_11
@@ -412,7 +412,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 7
 - territory_id: nac19_h2011_11
@@ -435,7 +435,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac20_h2011_11
@@ -458,7 +458,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac21_h2011_11
@@ -481,7 +481,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 5
 - territory_id: nac22_h2011_11
@@ -504,7 +504,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac23_h2011_11
@@ -527,20 +527,20 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac24_h2011_11
   name: Congreso León (2011-11)
   editions:
     2011-11:
-      territory_declared: false
-      preparation_status: PENDING_INCORPORATION
+      territory_declared: true
+      preparation_status: READY_INITIAL
       contract_path: territorios/nac24/config/nac24_h2011_11.yaml
-      territorial_source_declaration: null
+      territorial_source_declaration: configuracion/historico_epoca/contrato_2011_11.json
       electoral_source_declaration: null
       territorial_sources_prepared: false
-      territorial_contract_complete: false
+      territorial_contract_complete: true
       territorial_product_available: false
       electoral_source_prepared: false
       electoral_product_available: false
@@ -550,8 +550,8 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
-        estado: APARTADA_VOTOS
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
+        estado: LISTA
         K: 5
 - territory_id: nac25_h2011_11
   name: Congreso Lérida (2011-11)
@@ -573,7 +573,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 4
 - territory_id: nac26_h2011_11
@@ -596,20 +596,20 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 4
 - territory_id: nac27_h2011_11
   name: Congreso Lugo (2011-11)
   editions:
     2011-11:
-      territory_declared: false
-      preparation_status: PENDING_INCORPORATION
+      territory_declared: true
+      preparation_status: READY_INITIAL
       contract_path: territorios/nac27/config/nac27_h2011_11.yaml
-      territorial_source_declaration: null
+      territorial_source_declaration: configuracion/historico_epoca/contrato_2011_11.json
       electoral_source_declaration: null
       territorial_sources_prepared: false
-      territorial_contract_complete: false
+      territorial_contract_complete: true
       territorial_product_available: false
       electoral_source_prepared: false
       electoral_product_available: false
@@ -619,8 +619,8 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
-        estado: APARTADA_VOTOS
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
+        estado: LISTA
         K: 4
 - territory_id: nac28_h2011_11
   name: Congreso Madrid (2011-11)
@@ -642,7 +642,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 36
 - territory_id: nac29_h2011_11
@@ -665,7 +665,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 10
 - territory_id: nac30_h2011_11
@@ -688,7 +688,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 10
 - territory_id: nac31_h2011_11
@@ -711,20 +711,20 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 5
 - territory_id: nac32_h2011_11
   name: Congreso Orense (2011-11)
   editions:
     2011-11:
-      territory_declared: false
-      preparation_status: PENDING_INCORPORATION
+      territory_declared: true
+      preparation_status: READY_INITIAL
       contract_path: territorios/nac32/config/nac32_h2011_11.yaml
-      territorial_source_declaration: null
+      territorial_source_declaration: configuracion/historico_epoca/contrato_2011_11.json
       electoral_source_declaration: null
       territorial_sources_prepared: false
-      territorial_contract_complete: false
+      territorial_contract_complete: true
       territorial_product_available: false
       electoral_source_prepared: false
       electoral_product_available: false
@@ -734,20 +734,20 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
-        estado: APARTADA_VOTOS
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
+        estado: LISTA
         K: 4
 - territory_id: nac33_h2011_11
   name: Congreso Asturias (2011-11)
   editions:
     2011-11:
-      territory_declared: false
-      preparation_status: PENDING_INCORPORATION
+      territory_declared: true
+      preparation_status: READY_INITIAL
       contract_path: territorios/nac33/config/nac33_h2011_11.yaml
-      territorial_source_declaration: null
+      territorial_source_declaration: configuracion/historico_epoca/contrato_2011_11.json
       electoral_source_declaration: null
       territorial_sources_prepared: false
-      territorial_contract_complete: false
+      territorial_contract_complete: true
       territorial_product_available: false
       electoral_source_prepared: false
       electoral_product_available: false
@@ -757,8 +757,8 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
-        estado: APARTADA_VOTOS
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
+        estado: LISTA
         K: 8
 - territory_id: nac34_h2011_11
   name: Congreso Palencia (2011-11)
@@ -780,7 +780,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac35_h2011_11
@@ -803,7 +803,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 8
 - territory_id: nac36_h2011_11
@@ -826,7 +826,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 7
 - territory_id: nac37_h2011_11
@@ -849,7 +849,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 4
 - territory_id: nac38_h2011_11
@@ -872,7 +872,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 7
 - territory_id: nac39_h2011_11
@@ -895,7 +895,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 5
 - territory_id: nac40_h2011_11
@@ -918,7 +918,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac41_h2011_11
@@ -941,7 +941,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 12
 - territory_id: nac42_h2011_11
@@ -964,7 +964,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 2
 - territory_id: nac43_h2011_11
@@ -987,7 +987,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac44_h2011_11
@@ -1010,7 +1010,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac45_h2011_11
@@ -1033,7 +1033,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 6
 - territory_id: nac46_h2011_11
@@ -1056,7 +1056,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 16
 - territory_id: nac47_h2011_11
@@ -1079,7 +1079,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 5
 - territory_id: nac48_h2011_11
@@ -1102,7 +1102,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 8
 - territory_id: nac49_h2011_11
@@ -1125,7 +1125,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 3
 - territory_id: nac50_h2011_11
@@ -1148,7 +1148,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 7
 - territory_id: nac51_h2011_11
@@ -1171,7 +1171,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 1
 - territory_id: nac52_h2011_11
@@ -1194,7 +1194,7 @@ territories:
       historico_epoca:
         eleccion: 2011-11
         contrato: configuracion/historico_epoca/contrato_2011_11.json
-        contrato_sha256: 1f32d9d50874f5731eaf757679db0efb9727fdb44034b5b7814877109b49194e
+        contrato_sha256: fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222
         estado: LISTA
         K: 1
 - territory_id: nac01_h2015_12
