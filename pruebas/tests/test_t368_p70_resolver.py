@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """T-368: resolutores de P70 Archivo (`motor/herramientas/p70_resolver.py`) y listado de R2 (`motor/herramientas/listar_r2.py`).
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-16 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-09 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t368_p70_resolver_v1.0.0_20261116.py · CAMBIOS: 1.1.0 (T-760): el sha aprobado pasa a la lista ola2 (aprobada por el propietario el 09-12)
 Los valores esperados son literales; los datos de entrada son sintéticos (sin estado vivo del repositorio salvo la lista de poda aprobada).
 """
 import hashlib
@@ -85,7 +85,7 @@ class Resolutores(unittest.TestCase):
             pr.edicion(self.d, "aut01", "2026")
 
     def test_sha_de_poda_aprobado_y_control_negativo(self):
-        self.assertEqual(pr.sha_poda(ROOT), "40eef3b56c28625a1cb4a0eeef157f85de657fcebac744cc1e6a329858f0a98e")  # literal fijado por el propietario (T-145)
+        self.assertEqual(pr.sha_poda(ROOT), "5874c52bcd3244e4cab4cfec882b1c844c1b4ff9c527c933f9d1e5cb7855b3e3")  # literal fijado por el propietario (T-760, ola2, 09-12)
         for rel in (pr.LISTA_PODA, pr.SHA_PODA):
             (self.d / rel).parent.mkdir(parents=True, exist_ok=True)
         (self.d / pr.LISTA_PODA).write_bytes(b"clave\nx\n")
