@@ -74,3 +74,4 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 ## Historial de lecciones
 - 2026-10-29/11-16 · pilotos, cadenas sin Mac, Deslinde, R2/P10, robots, ids, D-125 a D-130 · #324–#843. Detalle en `.claude/rules/` (`workflows.md`).
 - 2026-11-30 · el mapa reutilizable caduca a los 14 días (noche electoral), secretos de R2 como variables, MCP de GitHub retirado · #1075, run 46423835988.
+- 2026-12-09 · bajadores R2 por clave+sha, tablas de equivalencia (en tabla O en mapa 2023), bot que fusiona PR «listas», guardas de test nuevo · #1443–#1478. Detalle en `.claude/rules/ci-lecciones.md` y `fuentes-oficiales.md`.
