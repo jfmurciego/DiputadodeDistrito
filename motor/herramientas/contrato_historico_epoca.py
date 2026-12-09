@@ -3,11 +3,15 @@
 """Histórico de las generales por época (T-365, D-125): contrato por elección, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.2 · FECHA: 2026-12-08 · ESTADO: candidato
-CAMBIOS: 1.6.2 (T-762 3/4, D-293): el CSV de T399 vive en archivo/docs/ESTUDIOS/; se lee de ahí (VOTOS_FUERA_FICHERO) y la
+VERSIÓN: 1.6.3 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.6.3 (T-780): acción de SOLO LECTURA `votos-sin-geometria` (`informe_votos_sin_geometria`, `votos_sin_geometria`): por provincia, las secciones con votos
+  del Observatorio que no están en el seccionado del año, el donante más cercano que tiene su geometría (año y sha256 de `_donantes`) y la sección del año
+  en la que cae su punto; no cambia contratos, votos, M07 ni la puerta (se usa para medir antes de decidir qué hacer con ellas). El resto, idéntico.
+ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.2_20261208.py
+CAMBIOS (1.6.2): 1.6.2 (T-762 3/4, D-293): el CSV de T399 vive en archivo/docs/ESTUDIOS/; se lee de ahí (VOTOS_FUERA_FICHERO) y la
   `fuente` que se escribe en el contrato 2011-11 sigue siendo la de siempre (VOTOS_FUERA_CSV): el contrato regenerado no cambia.
 CAMBIOS 1.6.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.1_20261208.py
+ANTERIOR (1.6.2): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.1_20261208.py
 ANTERIOR (1.6.1): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.0_20261207.py
 ANTERIOR (1.6.0): archivo/legacy/herramientas/contrato_historico_epoca_v1.5.0_20261123.py
 CAMBIOS: 1.6.0: T-448 (D-200, propietario, 23-11): una sección con población sin geometría en el seccionado del año cuya sucesora NO tiene
@@ -1233,6 +1237,47 @@ def informe_sin_poblacion(root: Path = ROOT) -> tuple[list[dict], list[dict]]:
     return prov, mun
 
 
+def votos_sin_geometria(votos: dict[str, int], geo_anio: dict, donantes: list, cpro: str) -> dict:
+    """T-780, SOLO MEDICIÓN: de una provincia, las secciones con votos (`votos` {CUSEC: votos válidos}) que no están en `geo_anio`
+    (el seccionado del año), con el donante más cercano que tiene su geometría y la sección del año en la que cae su punto
+    (las mismas reglas de punto que `asignar_sin_seccionado`). No mueve votos ni decide nada: `destino` es lo que haría la regla de T-396."""
+    sin_geo = sorted(s for s, v in votos.items() if s[:2] == cpro and v > 0 and s not in geo_anio)
+    res = asignar_sin_seccionado(sin_geo, votos, geo_anio, donantes)
+    filas = [{"seccion": s, "votos": r["poblacion"], "destino": r["destino"], "donante_anio": r.get("donante_anio"),
+              "sucesora": r.get("sucesora"), "motivo": r.get("motivo", "")} for s, r in res.items()]
+    return {"provincia": cpro, "votos_validos": sum(v for s, v in votos.items() if s[:2] == cpro),
+            "votos_sin_geometria": sum(f["votos"] for f in filas),
+            "votos_sin_donante_ni_sucesora": sum(f["votos"] for f in filas if f["destino"] != "asignada"), "secciones": filas}
+
+
+def informe_votos_sin_geometria(eleccion: str, fuentes: Path, root: Path = ROOT, provincias: list[str] | None = None) -> dict:
+    """T-780 (solo lectura): `votos_sin_geometria` de cada provincia del contrato cuyo fichero de votos está en `fuentes/nazioenbehatokia/`
+    (sha256 contra el contrato); seccionado del año en `fuentes/` y donantes en `fuentes/seccionados/` (como los deja bajar_fuentes.sh)."""
+    import fuente_nazioenbehatokia as fnb
+    c = json.loads(ruta_contrato(eleccion, root).read_text(encoding="utf-8"))
+    e = _eleccion(eleccion, root)
+    fr2 = _json(FUENTES_R2, raiz_motor(root))["fuentes"]
+    secc = _fuente(fuentes, c["seccionado"]["fichero"], c["seccionado"]["sha256"])
+    geo = _geometrias_plano(secc)
+    don = _donantes(e, fr2, fuentes / "seccionados", root)
+    donantes = [(d["anio"], (lambda ruta=d["ruta"]: _geometrias_plano(ruta))) for d in don]
+    out: dict = {"eleccion": eleccion, "seccionado": c["seccionado"]["fichero"],
+                 "donantes": [{k: d[k] for k in ("anio", "fichero", "sha256")} for d in don], "provincias": {}, "sin_fichero_de_votos": []}
+    for cpro, p in sorted(c["provincias"].items()):
+        if provincias and cpro not in provincias:
+            continue
+        f = fuentes / "nazioenbehatokia" / p["votos"]["ruta"]
+        if not f.is_file():
+            out["sin_fichero_de_votos"].append(cpro)
+            continue
+        _fuente(fuentes, f"nazioenbehatokia/{p['votos']['ruta']}", p["votos"]["sha256"])
+        v = fnb.leer_provincia(json.loads(f.read_text(encoding="utf-8")))
+        r = votos_sin_geometria({s: sum(x["votos"].values()) for s, x in v.items()}, geo, donantes, cpro)
+        out["provincias"][cpro] = {"territorio": p["territorio"], **r}
+    out["votos_sin_geometria_total"] = sum(r["votos_sin_geometria"] for r in out["provincias"].values())
+    return out
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="accion", required=True)
@@ -1252,6 +1297,11 @@ def main(argv=None) -> int:
     a3.add_argument("--eleccion", required=True, choices=sorted(ELECCIONES))
     a3.add_argument("--fuentes", type=Path, required=True)
     a3.add_argument("--salida", type=Path)
+    a4 = sub.add_parser("votos-sin-geometria", help="T-780: votos del Observatorio en secciones sin geometría en el seccionado del año (solo lectura)")
+    a4.add_argument("--eleccion", required=True, choices=sorted(ELECCIONES))
+    a4.add_argument("--fuentes", type=Path, required=True, help="carpeta de bajar_fuentes.sh (votos en nazioenbehatokia/, donantes en seccionados/)")
+    a4.add_argument("--provincias", help="CPRO separados por comas (por defecto, las que tengan fichero de votos)")
+    a4.add_argument("--salida", type=Path)
     a2 = sub.add_parser("informe")
     a2.add_argument("--salida", type=Path)
     a3 = sub.add_parser("informe_poblacion")
@@ -1292,6 +1342,12 @@ def main(argv=None) -> int:
             escribir_json(a.salida, inf)
         print(json.dumps({k: v for k, v in inf.items() if k != "provincias"} | {"provincias": {k: v["n"] for k, v in inf["provincias"].items()}},
                          ensure_ascii=False))
+        return 0
+    if a.accion == "votos-sin-geometria":
+        inf = informe_votos_sin_geometria(a.eleccion, a.fuentes, provincias=a.provincias.split(",") if a.provincias else None)
+        if a.salida:
+            escribir_json(a.salida, inf)
+        print(json.dumps(inf, ensure_ascii=False, indent=1))
         return 0
     if a.accion == "materializar":
         print(materializar(a.eleccion, a.territorio, a.fuentes))
