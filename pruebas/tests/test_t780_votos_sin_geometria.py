@@ -2,8 +2,9 @@
 """T-780: medición de los votos en secciones sin geometría en el seccionado del año (nac12, 2019-11: 1205002001).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-09 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-781): dos casos que faltaban, con control negativo: sucesora de otra provincia → apartada; punto fuera de todo el seccionado → excluida.
+ANTERIOR: archivo/legacy/tests/test_t780_votos_sin_geometria_v1.0.0_20261209.py
 MOTIVO: T-780. Sin red ni ZIP: geometrías sintéticas y el literal del espejo del Observatorio
   (data/201911/sekzioa/12.json, «1205002001»: [723, 532, 523, …] = 523 votos a candidaturas; son los 523 perdidos del run 48195105330).
 """
@@ -67,6 +68,29 @@ class VotosSinGeometria(unittest.TestCase):
         cerca, lejos = {SECCION: box(12, 2, 14, 4)}, {SECCION: box(2, 2, 4, 4)}
         f = che.votos_sin_geometria(_votos(), _seccionado_2020(), [(2019, lambda: cerca), (2016, lambda: lejos)], "12")["secciones"][0]
         self.assertEqual((f["donante_anio"], f["sucesora"]), (2019, "1205001002"))
+
+    def test_sucesora_de_otra_provincia_queda_apartada(self):
+        """Si la geometría del donante cae en una sección de OTRA provincia, la sección se aparta (la provincia no se genera); no se reasigna."""
+        geo = {**_seccionado_2020(), "4600000001": box(30, 0, 40, 10)}
+        votos = {**_votos(), "4600000001": 50}
+        fuera = che.votos_sin_geometria(votos, geo, [(2019, lambda: {SECCION: box(32, 2, 34, 4)})], "12")
+        f = fuera["secciones"][0]
+        self.assertEqual((f["destino"], f["sucesora"], f["donante_anio"]), ("apartada", "4600000001", 2019))
+        self.assertEqual(fuera["votos_sin_donante_ni_sucesora"], VOTOS_ESPEJO)
+        # control negativo: el mismo donante, pero cayendo en la sección de la propia provincia, la asigna
+        dentro = che.votos_sin_geometria(votos, geo, [(2019, lambda: {SECCION: box(12, 2, 14, 4)})], "12")["secciones"][0]
+        self.assertEqual((dentro["destino"], dentro["sucesora"]), ("asignada", "1205001002"))
+
+    def test_punto_fuera_de_todo_el_seccionado_queda_excluido(self):
+        """Centroide y punto representativo fuera de todas las secciones del año: excluida, con su motivo (no se inventa sucesora)."""
+        r = che.votos_sin_geometria(_votos(), _seccionado_2020(), [(2019, lambda: {SECCION: box(100, 100, 102, 102)})], "12")
+        f = r["secciones"][0]
+        self.assertEqual((f["destino"], f["sucesora"], f["donante_anio"]), ("excluida", None, 2019))
+        self.assertIn("fuera del seccionado", f["motivo"])
+        self.assertEqual(r["votos_sin_donante_ni_sucesora"], VOTOS_ESPEJO)
+        # control negativo: con el punto dentro de B se asigna
+        dentro = che.votos_sin_geometria(_votos(), _seccionado_2020(), [(2019, lambda: {SECCION: box(12, 2, 14, 4)})], "12")["secciones"][0]
+        self.assertEqual(dentro["destino"], "asignada")
 
     def test_seccion_en_el_seccionado_no_se_mide(self):
         geo = {**_seccionado_2020(), SECCION: box(15, 2, 16, 3)}

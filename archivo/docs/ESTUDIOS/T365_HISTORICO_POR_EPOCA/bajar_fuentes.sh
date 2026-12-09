@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.3.7 · FECHA: 2026-12-07 · ESTADO: candidato
+# VERSIÓN: 1.3.8 · FECHA: 2026-12-09 · ESTADO: candidato
+# CAMBIOS: 1.3.8 (T-781): si el contrato lista la cartografía del Censo 2011 (`cartografia_censo2011_nacional.zip`) entre los donantes del seccionado (hoy solo 2011-11), se baja
+#   también a `seccionados/` (donde la lee `_donantes`, el donante más cercano de 2011-11: T-780 deja 13 secciones y 6.797 votos sin resolver sin él). Solo R2 (`solo_r2`, sha256 del contrato): sin objeto
+#   o sin credenciales (rc 3) PARA con el aviso D-198; nunca el sitio vivo del INE ni TLS desactivado. El resto, idéntico.
 # CAMBIOS: 1.3.7 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.5_20261207.sh
+# ANTERIOR: legacy/bajar_fuentes_t365_v1.3.7_20261209.sh
 # CAMBIOS: 1.3.6: T-599 (ensayo 47807602073, diagnóstico de 1.3.5): las tablas 2016-06 y 2019-11 difieren del contrato por SECCIONADOS DONANTES que faltan, no por el padrón (la población de todas las provincias da +0). T-364b usó, además de los del año (2015, 2016, 2019, 2020), 2012, 2021 y 2022 como donantes de geometría (README de T-364, línea «Seccionados …»; sumas en T-357 y T-364): sin ellos, las secciones que la fuente tiene y el seccionado del año no (p. ej. 4622004005, 0301403041…) salen «sin sucesora única (sin_geometria)», la tabla conserva esas secciones y 1+14 provincias pasan a APARTADAS. Ahora se bajan los siete (huella de las sumas de T-357 y T-364, primero de R2; sin objeto, rc 3, falla cerrado como antes). El resto, idéntico.
 # CAMBIOS: 1.3.5: T-599 (ensayo 47796315674: el control D-198 paró en 2016-06 sin decir por qué; 2019-11 también difería y 14 provincias pasaron a APARTADAS): el control compara las CINCO tablas (no se detiene en la primera) y, SIEMPRE (también si pasa), vuelca al resumen del job y a stderr el diagnóstico: versiones del entorno (Python, shapely+GEOS, geopandas, pyproj, pyogrio), tabla por tabla sha real/esperado, las filas APARTADA del informe de provincias con su `motivo`, y para cada una el nº de secciones y la población (nueva y la de T-364) y las 5 provincias-elección con mayor diferencia de población respecto a T-364. Solo lee del temporal; nada se deja fuera; el D-198 sigue igual (exit 1, no copia nada). Un fallo del diagnóstico nunca cambia el resultado.
 # CAMBIOS: 1.3.4: T-599 (ensayo 47773874520: ModuleNotFoundError shapely con requirements.lock ya instalado): en el runner pip instala en el sitio del usuario («Defaulting to user installation») y `python3 -I` lo ignora; las dos llamadas a poblacion_seccion_historica.py (necesita geopandas/shapely) pasan de `-I` a `-E` (sigue ignorando PYTHON*, conserva el sitio del usuario). fuente_r2.py sigue con `-I` (sin dependencias). El resto, idéntico.
@@ -90,6 +93,12 @@ if [[ "$(leer "c['poblacion']['origen']")" == T-364* ]]; then
     [[ -n "$sha" ]] || { echo "ERROR sin huella del seccionado $y en las sumas de T-357/T-364" >&2; exit 1; }
     bajar "https://www.ine.es/prodyser/cartografia/seccionado_$y.zip" "$D/seccionados/seccionado_$y.zip" "$sha" "seccionado_$y.zip"
   done
+  # 1.3.8 (T-781): donante Censo 2011 (solo si el contrato lo lista; `_donantes` lo busca en seccionados/; el control D-198 solo lee `seccionado_*.zip`)
+  CENSO="cartografia_censo2011_nacional.zip"
+  SHA_CENSO="$(leer "next((d['sha256'] for d in c['seccionado'].get('donantes', []) if d['fichero'] == '$CENSO'), '')")"
+  if [[ -n "$SHA_CENSO" ]]; then
+    bajar "$(leer "next(d['origen_url'] for d in c['seccionado']['donantes'] if d['fichero'] == '$CENSO')")" "$D/seccionados/$CENSO" "$SHA_CENSO" "$CENSO" solo_r2
+  fi
   # Control de identidad (D-198) ANTES de dejar nada en $D: se genera en un directorio temporal y se comparan las CINCO tablas con las de los contratos (= T-364);
   # si alguna difiere (el INE habría revisado datos antiguos) se borra lo temporal y se PARA sin resultados parciales.
   CTRL="$(mktemp -d "${TMPDIR:-/tmp}/ddd_control_t364.XXXXXX")"
