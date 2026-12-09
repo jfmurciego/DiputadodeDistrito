@@ -1,6 +1,6 @@
 # Estado por temas
 
-Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `archivo/legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
+Fecha: 2026-12-09 (actualizado por el Coordinador) · Sustituye al tablero anterior, del 28-11 (copia en `archivo/legacy/docs/ESTADO_v_20261128.md`). Abarca los temas de las dos últimas semanas (17-11 a 01-12), comprobados contra `main` y no contra el plan.
 
 **Semáforo.** 🟢 cerrado: hay una comprobación real que se puede enseñar. 🟡 a medias: hay trabajo hecho y queda algo concreto. 🔴 abierto: sin empezar o parado sin motivo. ⚪ espera algo externo. Ningún tema pasa a verde solo porque esté hecho el código.
 
@@ -18,7 +18,7 @@ Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anter
 | 6 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha, ahora con la identidad de R2 y las imágenes de P80/P26; los artefactos siguen subiendo a GitHub; falta decidir la caducidad de la copia de productos |
 | 7 | Borrado de ejecuciones antiguas | 🟢 | A cero todo lo retirado cuyo fichero ya salió de `main` (confirmado por el Operador el 02-12) |
 | 8 | Histórico: votos sobre los distritos actuales | 🟢 | Las seis generales de 2011 a 2023 se ven en la web sobre los distritos actuales (comprobado por el propietario el 02-12) |
-| 9 | Histórico: mapas por época | 🟡 | El ensayo de época ya está en `main` (formulario, visor v4, descarga desde la copia de R2); falta ejecutarlo y subir a R2 el padrón y el Censo 2011 desde el Mac |
+| 9 | Histórico: mapas por época | 🟡 | Las cinco épocas están hechas en R2 y sin publicar (informe del Operador del 09-12); 2011-11 deja 5 provincias apartadas por votos: en el ensayo en seco 4 de ellas dan 0 votos perdidos y Alicante falla antes, en M04 (municipio sin enlace); falta la decisión del propietario sobre esa regla |
 | 10 | Roles y permisos | 🟡 | Entornos creados; faltan los chats nuevos y activar los límites |
 | 11 | Coste de la CI | 🟡 | Unos 860 USD brutos en noviembre, gratis por ser público; decisión abierta |
 | 12 | Nombres e imágenes de los distritos | 🟡 | Primera parte hecha; la hoja de imágenes se cerró con 284 de 295; la segunda espera una ejecución del Operador |
@@ -69,8 +69,8 @@ Fecha: 2026-12-06 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Verde cuando.** Hecho.
 
 ### 9. Histórico: mapas por época · 🟡
-- **Estado.** Cada elección con los distritos de su año: el ensayo (formulario, visor v4 «Distritos de su época», descarga desde la copia de R2) está en `main`. El primer ensayo (Huesca) falló el 06-12 porque el INE no manda el certificado intermedio desde la nube; la descarga ya lee antes de R2.
-- **Acciones.** El propietario ejecuta el guion del Mac para el padrón y sube el Censo 2011; después, relanzar el ensayo (Huesca, Madrid, Barcelona) dentro de la semanal.
+- **Estado.** Las cinco épocas se han generado en R2, sin publicar (informe del Operador del 09-12). Los votos sin geometría en el seccionado de su año se reparten ya a la sección sucesora más cercana con la geometría de un donante, y el Censo 2011 llega a la 00 de 2011-11. En 2011-11, cinco provincias (Alicante, León, Lugo, Ourense, Asturias) siguen apartadas por votos (D-158); el ensayo en seco da 0 votos perdidos en León, Lugo, Ourense y Asturias, y Alicante falla antes, en M04 (el municipio 03014 con trozos sin enlace declarado).
+- **Acciones.** (1) Propietario: decidir si las cuatro con 0 votos perdidos salen de «apartadas por votos» (cambia una regla que confirmó él); antes, el Planificador le lleva la tabla con los dos topes (0,1 % y el de la puerta, en votos). (2) Alicante: tarea de conectividad del contrato de la época. (3) Publicar con la etiqueta de su época cuando el propietario lo ordene.
 - **Verde cuando.** Las cinco elecciones, publicadas con la etiqueta de su época.
 
 ### 10. Roles y permisos · 🟡
