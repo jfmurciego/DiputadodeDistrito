@@ -3,10 +3,15 @@
 """Poda de R2 con lista aprobada (T-145): verifica cada clave y su copia, y solo entonces borra.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.1
+VERSIÓN: 1.3.0
+CAMBIOS: 1.3.0 (T-760, ola 2): la lista admite tres prefijos más, `ci-productos/territorial/<run>/…`, `arc-p/m06/…` y `versiones-web/<run>.<n>/…`. Se verifican
+  por tamaño y ETag del inventario contra el head-object de R2 (y el sha256 del metadato si la fila lo trae; no hay sidecar .sha256 en esos prefijos). Rechaza: run de
+  `ci-productos` de la semana (`RUN_DE_LA_SEMANA`) o citado por un MANIFEST, el catálogo, archivo_r2.json, doi_versiones.json o el paquete de mapas (`CLAVE_CITADA`);
+  una de las DOS versiones web más recientes (`VERSION_VIVA`); un `arc-p/m06/` sin su copia en Release anotada en `almacen_m06_r2.json` con el mismo sha256 y tamaño
+  (`COPIA_RELEASE_DISTINTA`). Columna opcional `etag` en la lista. Con cualquier desajuste no se borra nada; la simulación sigue por defecto. LISTA pasa a `ola2_borrar.csv`.
 CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Poda de R2 con lista aprobada
-FECHA: 2026-12-07
+FECHA: 2026-12-09
 ESTADO: candidato
 CAMBIOS: 1.2.0 (T-443, D-188/D-198, paso 6 del §c de archivo/docs/ESTUDIOS/T435_ESTRUCTURA_R2/DISENO.md): (a) protección del árbol nuevo: ninguna fila
   de la lista puede ser de `fuentes/`, `interno/` o `mapas/` (`CLAVE_PROTEGIDA`), ni de `arc-e/` salvo `arc-e/paquetes-p10/<package_sha256>.zip`. (b) Esas
@@ -23,7 +28,7 @@ CAMBIOS: 1.1.0 (T-304): la protección de M01/M02/M03/M03U pasa de ``bateria/ent
 CAMBIOS: 1.0.0: fichero nuevo (T-145; la copia ha de ser del mismo territorio).
 MOTIVO: R2 tiene 28 GB frente a 10 GB gratuitos; el propietario aprobó la lista archivo/docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv
   (234 claves). El borrado en R2 es irreversible: esta herramienta no borra nada fuera de esa lista.
-ANTERIOR: archivo/legacy/herramientas/podar_r2_v1.1.0_20261123.py
+ANTERIOR: archivo/legacy/herramientas/podar_r2_v1.2.1_20261209.py
 QUÉ HACE: lee la lista (el sha256 del fichero debe ser el fijado en la entrada), y por cada fila comprueba (1) que la clave es un
   ``ddd-state-<run>-M0x.zip``, (2) que R2 la tiene con el sha256 de la lista y el manifiesto la anota igual, (3) que la copia que
   conserva existe en R2 y en el manifiesto con su sha256 y que no está en la propia lista, y (4) para M01/M02/M03/M03U, que
@@ -52,9 +57,15 @@ import archivar_artefactos_r2 as ar  # noqa: E402
 import rutas_r2  # noqa: E402
 from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas del motor contra motor/)
 
-LISTA = "archivo/docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
+LISTA = "archivo/docs/ESTUDIOS/T145_PODA_R2/ola2_borrar.csv"  # la ola 1 ya se ejecutó el 10-11 (informes/podado_20261110T110029Z.json)
 _ESTADO = re.compile(r"^[a-z0-9_]+/\d+/ddd-state-\d+-(M0\d[A-Z]?)\.zip$")
 _P10 = re.compile(r"^arc-e/paquetes-p10/([0-9a-f]{64})\.zip$")
+_CI = re.compile(r"^ci-productos/territorial/(\d+)/[^/]+$")
+_ARCP = re.compile(r"^arc-p/m06/[^/]+$")
+_WEB = re.compile(r"^versiones-web/(\d+\.\d+)/(?:sitio\.tar|version\.json)$")
+RUNS_SEMANA = {"48166640465", "48215827985", "48217914128", "48220867743", "48223684009", "48228905122"}  # histórico de las cinco épocas: nunca
+VERSIONES_VIVAS = 2  # versiones web que se conservan: la viva y una para volver atrás
+INDICE_M06 = "orchestracion/almacen_m06_r2.json"
 _ETAPAS_BATERIA = {"M01", "M02", "M03", "M03U"}
 PROTEGIDAS = ("fuentes/", "interno/", "mapas/")  # árbol nuevo (D-188): nunca se poda con esta herramienta
 CATALOGO = "configuracion/catalogo_preparacion.yaml"
@@ -62,6 +73,69 @@ CATALOGO = "configuracion/catalogo_preparacion.yaml"
 
 def sha256_fichero(ruta: Path) -> str:
     return hashlib.sha256(ruta.read_bytes()).hexdigest()
+
+
+def es_nuevo(clave: str) -> bool:
+    return bool(_CI.match(clave) or _ARCP.match(clave) or _WEB.match(clave))
+
+
+def textos_citantes(root: Path = ROOT) -> list[tuple[str, str]]:
+    """Ficheros que citan lo vivo: MANIFEST*, catálogo, archivo_r2.json, doi_versiones.json y el paquete de mapas (mapas-v1.1.0). Excluye archivo/legacy y .git."""
+    out = []
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if x not in (".git", "node_modules") and not (Path(d) / x).as_posix().endswith("archivo/legacy")]
+        for n in files:
+            if n.startswith("MANIFEST") or n in ("catalogo_preparacion.yaml", "archivo_r2.json", "doi_versiones.json") or "mapas-v1.1.0" in n:
+                try:
+                    out.append((str(Path(d) / n), (Path(d) / n).read_text(encoding="utf-8", errors="ignore")))
+                except OSError:
+                    pass
+    return out
+
+
+def verificar_nuevos(filas: list[dict], cab: Callable[[str], Optional[dict]], citantes: list[tuple[str, str]],
+                     versiones: Callable[[], list[str]], indice: dict) -> list[dict]:
+    """Filas de ci-productos/territorial, arc-p/m06 y versiones-web (T-760). Solo lectura; falla cerrado."""
+    filas = [f for f in filas if es_nuevo(f["clave"])]
+    if not filas:
+        return []
+    vivas: set = set()
+    if any(_WEB.match(f["clave"]) for f in filas):
+        vs = sorted(set(versiones()), key=lambda v: tuple(int(x) for x in v.split(".")), reverse=True)
+        vivas = set(vs[:VERSIONES_VIVAS])
+        if len(vs) <= VERSIONES_VIVAS:
+            vivas = set(vs)
+    fallos = []
+    for f in filas:
+        k, err = f["clave"], None
+        ci, web, ap = _CI.match(k), _WEB.match(k), _ARCP.match(k)
+        if ci and ci.group(1) in RUNS_SEMANA:
+            err = "RUN_DE_LA_SEMANA"
+        elif ci and any(ci.group(1) in t for _, t in citantes):
+            err = "CLAVE_CITADA"
+        elif web and (web.group(1) in vivas or not vivas):
+            err = "VERSION_VIVA"
+        elif web and any(web.group(1).split(".")[0] in t for _, t in citantes):
+            err = "CLAVE_CITADA"
+        elif ap:
+            e = (indice.get("objetos") or {}).get(k) or {}
+            copia = f"release:{e.get('release_tag')}/{e.get('asset')}"
+            if not e or e.get("sha256") != f.get("copia_sha256") or f.get("copia_clave") != copia or e.get("bytes") != int(f["tamano_bytes"]) \
+                    or (f.get("sha256") and f["sha256"] != e["sha256"]):
+                err = "COPIA_RELEASE_DISTINTA"
+        if not err:
+            c = cab(k)
+            if c is None:
+                err = "AUSENTE_EN_R2"
+            elif int(c["size"]) != int(f["tamano_bytes"]):
+                err = "TAMANO_DISTINTO"
+            elif not f.get("etag") or c["etag"] != f["etag"]:
+                err = "ETAG_DISTINTO"
+            elif f.get("sha256") and c.get("sha256") and c["sha256"] != f["sha256"]:
+                err = "SHA_R2_DISTINTO"
+        if err:
+            fallos.append({"clave": k, "error": err})
+    return fallos
 
 
 def leer_lista(ruta: Path, sha_esperado: str) -> list[dict]:
@@ -76,8 +150,8 @@ def leer_lista(ruta: Path, sha_esperado: str) -> list[dict]:
     for f in filas:
         if f["clave"].startswith(PROTEGIDAS):
             raise ValueError(f"CLAVE_PROTEGIDA: {f['clave']} ({', '.join(PROTEGIDAS)} no se podan)")
-        if not (_ESTADO.match(f["clave"]) or _P10.match(f["clave"])):
-            raise ValueError(f"LISTA_INVALIDA: {f['clave']} no es un estado ddd-state-* ni un paquete arc-e/paquetes-p10/<sha256>.zip")
+        if not (_ESTADO.match(f["clave"]) or _P10.match(f["clave"]) or es_nuevo(f["clave"])):
+            raise ValueError(f"LISTA_INVALIDA: {f['clave']} no es un estado ddd-state-*, un paquete arc-e/paquetes-p10/<sha256>.zip ni un objeto de ci-productos/territorial, arc-p/m06 o versiones-web")
     return filas
 
 
@@ -165,7 +239,7 @@ def verificar_p10(filas: list[dict], sha: Callable[[str], Optional[str]], citado
 
 def verificar(filas: list[dict], man: dict, sha: Callable[[str], Optional[str]],
               tiene_entrada: Callable[[str], bool], citados: Optional[list[dict]] = None,
-              leer_json: Optional[Callable[[str], Optional[dict]]] = None) -> list[dict]:
+              leer_json: Optional[Callable[[str], Optional[dict]]] = None, nuevos: Optional[dict] = None) -> list[dict]:
     """Devuelve la lista de desajustes (vacía = todo verificado). Solo lectura."""
     arts, claves = man["artefactos"], {f["clave"] for f in filas}
     fallos = []
@@ -174,8 +248,13 @@ def verificar(filas: list[dict], man: dict, sha: Callable[[str], Optional[str]],
             fallos += [{"clave": f["clave"], "error": "ARC_E_P10_SIN_COPIA_POR_EDICION"} for f in filas if _P10.match(f["clave"])]
         else:
             fallos += verificar_p10(filas, sha, citados, leer_json)
+    if any(es_nuevo(f["clave"]) for f in filas):
+        if nuevos is None:  # sin los medios de verificación no se borra ninguna fila nueva
+            fallos += [{"clave": f["clave"], "error": "SIN_VERIFICACION_NUEVOS"} for f in filas if es_nuevo(f["clave"])]
+        else:
+            fallos += verificar_nuevos(filas, nuevos["cab"], nuevos["citantes"], nuevos["versiones"], nuevos["indice"])
     for f in filas:
-        if _P10.match(f["clave"]):
+        if _P10.match(f["clave"]) or es_nuevo(f["clave"]):
             continue
         k, h, ck, ch = f["clave"], f["sha256"], f["copia_clave"], f["copia_sha256"]
         err = None
@@ -202,9 +281,9 @@ def verificar(filas: list[dict], man: dict, sha: Callable[[str], Optional[str]],
 
 
 def podar(filas: list[dict], ruta_man: Path, sha, tiene_entrada, borrar, ejecutar: bool, citados: Optional[list[dict]] = None,
-          leer_json: Optional[Callable[[str], Optional[dict]]] = None) -> dict:
+          leer_json: Optional[Callable[[str], Optional[dict]]] = None, nuevos: Optional[dict] = None) -> dict:
     man = ar.cargar_manifiesto(ruta_man)
-    fallos = verificar(filas, man, sha, tiene_entrada, citados, leer_json)
+    fallos = verificar(filas, man, sha, tiene_entrada, citados, leer_json, nuevos)
     informe = {"ejecutar": ejecutar, "claves": len(filas), "bytes_lista": sum(int(f["tamano_bytes"]) for f in filas),
                "desajustes": fallos, "borradas": [], "error": None,
                "fecha": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
@@ -214,7 +293,7 @@ def podar(filas: list[dict], ruta_man: Path, sha, tiene_entrada, borrar, ejecuta
         for f in filas:
             k = f["clave"]
             borrar(k)
-            if sha(k) is not None:
+            if (nuevos["cab"](k) if es_nuevo(k) else sha(k)) is not None:
                 raise RuntimeError(f"BORRADO_NO_EFECTIVO {k}")
             man["artefactos"].pop(k, None)
             informe["borradas"].append({"clave": k, "tamano_bytes": int(f["tamano_bytes"]), "sha256": f["sha256"],
@@ -285,6 +364,32 @@ def clientes_r2(bucket: str, cuenta: str):
     return sha, tiene_entrada, borrar, leer_json
 
 
+def clientes_nuevos(bucket: str, cuenta: str):
+    """head-object y versiones web de R2 para las filas de ci-productos, arc-p/m06 y versiones-web (T-760)."""
+    ep = f"https://{cuenta}.r2.cloudflarestorage.com"
+
+    def cab(k: str) -> Optional[dict]:
+        def _h():
+            p = ar.aws_r2.ejecutar(["s3api", "head-object", "--bucket", bucket, "--key", k, "--output", "json"], ep, capture_output=True, text=True)
+            if p.returncode != 0:
+                if re.search(r"404|Not Found|NoSuchKey", p.stderr or ""):
+                    return None
+                raise subprocess.CalledProcessError(p.returncode, "head-object", stderr=p.stderr)
+            j = json.loads(p.stdout)
+            return {"size": j.get("ContentLength"), "etag": str(j.get("ETag") or "").strip('"'), "sha256": (j.get("Metadata") or {}).get("sha256")}
+        return ar.con_reintentos(_h, f"R2 head {k}")
+
+    def versiones() -> list[str]:
+        p = ar.aws_r2.ejecutar(["s3api", "list-objects-v2", "--bucket", bucket, "--prefix", "versiones-web/", "--delimiter", "/", "--output", "json"],
+                               ep, capture_output=True, text=True)
+        if p.returncode != 0:
+            raise subprocess.CalledProcessError(p.returncode, "list-objects-v2", stderr=p.stderr)
+        return [m.group(1) for c in (json.loads(p.stdout or "{}").get("CommonPrefixes") or [])
+                if (m := re.match(r"^versiones-web/(\d+\.\d+)/$", c["Prefix"]))]
+
+    return cab, versiones
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--root-dir", default=str(ROOT))
@@ -303,6 +408,14 @@ def main(argv=None) -> int:
         print(f"::error::{exc}")
         return 1
     sha, tiene_entrada, borrar, leer_json = clientes_r2(bucket, cuenta)
+    nuevos = None
+    if any(es_nuevo(f["clave"]) for f in filas):
+        try:
+            indice = json.loads((raiz_motor(root) / INDICE_M06).read_text(encoding="utf-8"))
+        except (OSError, ValueError):
+            indice = {}
+        cab, versiones = clientes_nuevos(bucket, cuenta)
+        nuevos = {"cab": cab, "citantes": textos_citantes(root), "versiones": versiones, "indice": indice}
     citados = None
     if any(_P10.match(f["clave"]) for f in filas):
         try:
@@ -310,7 +423,7 @@ def main(argv=None) -> int:
         except (OSError, ValueError) as exc:  # catálogo ilegible o incompleto: ninguna fila de paquete pasa
             print(f"::error::{exc}")
             citados = []
-    inf = podar(filas, raiz_motor(root) / ar.MANIFIESTO, sha, tiene_entrada, borrar, a.ejecutar, citados, leer_json)
+    inf = podar(filas, raiz_motor(root) / ar.MANIFIESTO, sha, tiene_entrada, borrar, a.ejecutar, citados, leer_json, nuevos)
     texto = json.dumps(inf, ensure_ascii=False, indent=2, sort_keys=True)
     if a.informe:
         Path(a.informe).parent.mkdir(parents=True, exist_ok=True)
