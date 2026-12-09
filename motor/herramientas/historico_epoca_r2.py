@@ -3,12 +3,13 @@
 """Producto de un mapa por época en R2: empaquetado, MANIFEST con identidad, semáforo y medidas del ensayo (T-599 PR 2; diseño T-395 §4, D-256).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.2
-CAMBIOS: 1.1.2 (T-763): `main()` registra el subcomando `desde-cadena` que ya llamaba p00-campana.yml (fallaba con «invalid choice»): --eleccion, --territorio, --run, --salida, --destino, --segundos (y --raiz solo para pruebas); imprime lo mismo que `empaquetar`. 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+VERSIÓN: 1.1.3
+CAMBIOS: 1.1.3 (T-782): `filtrar(en_seco=True)` / `filtrar --en-seco` (solo el «Ensayo en seco de la época»): deja pasar además las filas cuyo estado en el catálogo lateral es APARTADA_VOTOS (D-158); cualquier otro estado y el modo real, igual. No cambia el catálogo. 1.1.2 (T-763): `main()` registra el subcomando `desde-cadena` que ya llamaba p00-campana.yml (fallaba con «invalid choice»): --eleccion, --territorio, --run, --salida, --destino, --segundos (y --raiz solo para pruebas); imprime lo mismo que `empaquetar`. 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Producto histórico por época en R2
-FECHA: 2026-12-08
+FECHA: 2026-12-09
 ESTADO: candidato (ensayo: no publica)
-ANTERIOR: archivo/legacy/herramientas/historico_epoca_r2_v1.1.1_20261207.py
+ANTERIOR: archivo/legacy/herramientas/historico_epoca_r2_v1.1.2_20261208.py
+ANTERIOR (1.1.2): archivo/legacy/herramientas/historico_epoca_r2_v1.1.1_20261207.py
 CAMBIOS: 1.1.0 (T-599 PR 2b): `ids` (el campo «Territorios» de P00 con ids nacNN_hAAAA_MM pide los distritos de su época), `desde-cadena` (localiza lo que deja `contrato_historico_epoca.py cadena` y empaqueta), `filtrar` (deja en la matriz solo las provincias declaradas del catálogo lateral y lista las apartadas con su causa) y `eleccion-de-clave`. 1.0.0: fichero nuevo (T-599 PR 2a; revisor de #1399: subir con captura real, head-object que distingue «no existe», clave recompuesta y AwsFallo con mensaje de Actions).
 MOTIVO: la cadena `contrato_historico_epoca.py cadena` deja M06, M07/M08 y la PUERTA en carpetas locales del runner; P40 «Histórico» (PR 4)
   necesita leerlos de R2 con un manifiesto que acredite cada fichero, el linaje M06→M08 y el semáforo de D-154.
@@ -36,6 +37,7 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+ESTADO_APARTADA_VOTOS = "APARTADA_VOTOS"  # T-782: único estado que el ensayo en seco admite además de las declaradas
 if str(ROOT / "motor") not in sys.path:
     sys.path.insert(0, str(ROOT / "motor"))
 from ddd_core import territorio_ids  # noqa: E402
@@ -210,9 +212,10 @@ def desde_cadena(eleccion: str, territorio: str, run_id: str, salida: Path, dest
         resumen=salida / eleccion / territorio / "resumen_electoral.csv")
 
 
-def filtrar(clave: str, filas: list[dict], root: Path = ROOT) -> tuple[list[dict], list[dict]]:
+def filtrar(clave: str, filas: list[dict], root: Path = ROOT, en_seco: bool = False) -> tuple[list[dict], list[dict]]:
     """(lanzables, apartadas): una fila de la matriz de P00 (`territorio`, `provincia`) solo se lanza si su fila `<t>_hAAAA_MM` del catálogo
-    lateral está declarada (LISTA y sin secciones sin geometría); las demás se apartan con su causa, sin fallar la campaña."""
+    lateral está declarada (LISTA y sin secciones sin geometría); las demás se apartan con su causa, sin fallar la campaña.
+    T-782: con `en_seco` (solo el «Ensayo en seco de la época») pasan también las APARTADA_VOTOS (D-158), para medir el efecto del reparto de votos; el catálogo no se toca."""
     import yaml
     eleccion = eleccion_de_clave(clave)
     lateral = raiz_motor(root) / "configuracion/catalogo_preparacion_historico.yaml"
@@ -222,10 +225,11 @@ def filtrar(clave: str, filas: list[dict], root: Path = ROOT) -> tuple[list[dict
         hid = f"{f['territorio']}_h{eleccion.replace('-', '_')}"
         fila = catalogo.get(hid)
         estado = (fila or {}).get("editions", {}).get(eleccion) if fila else None
-        if estado and estado.get("territory_declared"):
+        causa = ((estado or {}).get("historico_epoca") or {}).get("estado")
+        if (estado and estado.get("territory_declared")) or (en_seco and causa == ESTADO_APARTADA_VOTOS):
             ok.append(f)
         else:
-            apartadas.append({**f, "causa": ((estado or {}).get("historico_epoca") or {}).get("estado") or "SIN_FILA_EN_EL_CATALOGO_HISTORICO"})
+            apartadas.append({**f, "causa": causa or "SIN_FILA_EN_EL_CATALOGO_HISTORICO"})
     return ok, apartadas
 
 
@@ -334,6 +338,7 @@ def main(argv: list[str] | None = None) -> int:
     f.add_argument("--filas", type=Path, required=True)
     f.add_argument("--salida", type=Path, required=True)
     f.add_argument("--apartadas", type=Path)
+    f.add_argument("--en-seco", action="store_true", help="T-782: admite APARTADA_VOTOS (solo el ensayo en seco)")
     s = sub.add_parser("subir")
     s.add_argument("carpeta", type=Path)
     r = sub.add_parser("resumen")
@@ -354,7 +359,7 @@ def main(argv: list[str] | None = None) -> int:
         elif a.cmd == "eleccion-de-clave":
             print(eleccion_de_clave(a.clave))
         elif a.cmd == "filtrar":
-            ok, fuera = filtrar(a.clave, json.loads(a.filas.read_text(encoding="utf-8")))
+            ok, fuera = filtrar(a.clave, json.loads(a.filas.read_text(encoding="utf-8")), en_seco=a.en_seco)
             a.salida.write_text(json.dumps(ok), encoding="utf-8")
             if a.apartadas:
                 a.apartadas.write_text(json.dumps(fuera, ensure_ascii=False), encoding="utf-8")

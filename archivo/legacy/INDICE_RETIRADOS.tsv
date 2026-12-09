@@ -1895,3 +1895,5 @@ d387fa01d22eff5507733fab99ef29d8275b4b4280adf1b2728bfcd3deb5642f	8864	archivo/le
 42a246e4842dffe34d74499d747da69ee89def96357eeaf4fc12e3620f6cf3f7	44095	archivo/legacy/workflows/producir-territorio-por-contrato_v2.9.1_20261110.yml
 # T-770: copia de archivo/legacy/workflows/ no citada y que no es la última de su workflow, retirada para dejar sitio a la copia de p90-automatico 1.12.0. Recuperar: git show 43d0c34515a305dc47ddced52ca15efa8eafe682:<ruta>.
 468dc652fb4fd37d65c712b6572a676faa1fde71b8914244f19df497e81f845b	109104	archivo/legacy/workflows/p90-automatico_v1.9.0_20261207.yml
+# T-782: copia de archivo/legacy/workflows/ no citada (retirada ya antes) para dejar sitio a la copia de p00-campana 1.5.5 (límite de test_t585). Recuperar: git show 9384f01aff03f5eaeef6593bf12136be6a23505d:<ruta>.
+d0454681f0a22dd6f0048e65cb4e0ca352c8aa59b4e82c11037579c90ef45a14	5090	archivo/legacy/workflows/_reutilizable-auditoria-topologica_v1.0.1_20261110.yml
