@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1017
+Versión: 1.0.1018
 Fecha: 2026-12-09
-Alcance: T-775 — Equivalencia 2020→2023: secciones con votos que faltaban
+Alcance: Coordinador — lecciones 06-09/12
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-08_t775-huecos-equivalencia-2020.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4a175eb63e824abb2f3c3473a1477ffdef884673
+Cambios/motivo: entrada documentacion/registro/2026-12-09_coordinador-lecciones-09-12.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f10cd88c20980e1e9811ad56d4319b151f6fe186
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:4a175eb63e824abb2f3c3473a1477ffdef884673
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1018 · [2026-12-09 — Coordinador — lecciones 06-09/12](registro/2026-12-09_coordinador-lecciones-09-12.md)
 - 1.0.1017 · [2026-12-08 — T-775 — Equivalencia 2020→2023: secciones con votos que faltaban](registro/2026-12-08_t775-huecos-equivalencia-2020.md)
 - 1.0.1016 · [2026-12-08 — T-773 — Los bajadores autonómicos del seccionado INE usan R2 antes que www.ine.es](registro/2026-12-08_t773-seccionados-r2-primero-autonomicas.md)
 - 1.0.1015 · [2026-12-08 — T-774 — Histórico 2019-11: la participación aparta las secciones que M07 declara no asignadas](registro/2026-12-08_claude-t774-participacion-no-asignadas.md)
