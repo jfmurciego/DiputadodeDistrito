@@ -33,3 +33,6 @@ paths:
 ## Lecciones 09-11 (Coordinador)
 - El control de seguridad bloquea fusionar con el permiso de una tarea programada o de otra sesión: hace falta la frase del propietario en el chat que ejecuta. Una PR fusionada no recibe commits posteriores: rama nueva desde `main` o fusionar `main` sin force. Una PR apilada solo corre `pruebas` si su base es `main`.
 - No pases a «lista» ni abras PR de ramas ajenas sin avisar a su autor. Un chat que dice «lanzado» sin run verificado: comprueba el id con `gh api actions/runs/<id>`.
+
+## Lecciones 08-09/12 (Coordinador)
+- El clasificador deniega cerrar PR (`PATCH state=closed`): las descartadas quedan en borrador y se avisa. Los retoques posteriores a un squash no llegan a `main`. El clon cloud llega superficial: `git fetch --unshallow origin` antes de inventariar ramas o buscar blobs por sha. El hook `rol_herramientas` bloquea cualquier Bash que nombre el fichero del plan (usa Read/Grep).
