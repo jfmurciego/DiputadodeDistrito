@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la poda de R2 (T-145)
-VERSIÓN: 1.1.1 · FECHA: 2026-11-23 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.2.0 (T-760): ola 2: un caso por prefijo nuevo (ci-productos, arc-p/m06, versiones-web), clave citada, run de la semana, versión viva y copia de Release distinta; la lista real es ola2.
 CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: ninguna (fichero nuevo; 1.1.0, T-443: árbol nuevo protegido y paquetes P10 de arc-e/ con su copia por edición)
+ANTERIOR: archivo/legacy/tests/test_podar_r2_v1.1.1_20261209.py (1.1.0, T-443: árbol nuevo protegido y paquetes P10 de arc-e/ con su copia por edición)
 FUNCIÓN: la poda verifica antes de borrar, no borra nada ante un desajuste, simula por defecto y se detiene al primer error.
 """
 import csv
@@ -273,15 +274,83 @@ class ArbolNuevo(unittest.TestCase):
         self.assertTrue(ks[1].startswith("arc-e/paquetes-p10/"))
 
 
+class Prefijos(unittest.TestCase):
+    """T-760: ci-productos/territorial, arc-p/m06 y versiones-web."""
+    CI, AP, W1, W2, W3 = ("ci-productos/territorial/100/a.tar.gz", "arc-p/m06/x_ab.zip", "versiones-web/1.1/sitio.tar",
+                          "versiones-web/2.1/sitio.tar", "versiones-web/3.1/sitio.tar")
+
+    def setUp(self):
+        self.r2 = {self.CI: (5, "e1"), self.AP: (7, "e2"), self.W1: (9, "e3"), self.W2: (9, "e4"), self.W3: (9, "e5")}
+        self.indice = {"objetos": {self.AP: {"sha256": "s1", "bytes": 7, "release_tag": "t", "asset": "x.zip"}}}
+
+    def fila(self, k, tam, etag, ck="", csha="", sha=""):
+        return {"clave": k, "territorio": "", "run_id": "", "etapa": "", "tamano_bytes": tam, "sha256": sha, "copia_clave": ck, "copia_sha256": csha, "etag": etag}
+
+    def ver(self, filas, citantes=(), vivas=("2.1", "3.1")):
+        cab = lambda k: ({"size": self.r2[k][0], "etag": self.r2[k][1], "sha256": None} if k in self.r2 else None)  # noqa: E731
+        return pr.verificar_nuevos(filas, cab, list(citantes), lambda: ["1.1", *vivas], self.indice)
+
+    def test_un_caso_por_prefijo_nuevo_pasa(self):
+        filas = [self.fila(self.CI, 5, "e1"), self.fila(self.AP, 7, "e2", "release:t/x.zip", "s1", "s1"), self.fila(self.W1, 9, "e3")]
+        self.assertEqual(self.ver(filas), [])
+        self.assertTrue(all(pr.es_nuevo(f["clave"]) for f in filas))
+
+    def test_run_citado_por_un_manifiesto_se_rechaza(self):
+        self.assertEqual(self.ver([self.fila(self.CI, 5, "e1")], [("MANIFEST.json", '{"run": "100"}')])[0]["error"], "CLAVE_CITADA")
+
+    def test_run_de_la_semana_se_rechaza(self):
+        k = "ci-productos/territorial/48166640465/a.tar.gz"
+        self.r2[k] = (5, "e1")
+        self.assertEqual(self.ver([self.fila(k, 5, "e1")])[0]["error"], "RUN_DE_LA_SEMANA")
+
+    def test_version_viva_se_rechaza_y_la_antigua_pasa(self):
+        self.assertEqual(self.ver([self.fila(self.W3, 9, "e5")])[0]["error"], "VERSION_VIVA")
+        self.assertEqual(self.ver([self.fila(self.W2, 9, "e4")])[0]["error"], "VERSION_VIVA")
+        self.assertEqual(self.ver([self.fila(self.W1, 9, "e3")]), [])
+
+    def test_sin_versiones_listadas_no_se_borra(self):
+        self.assertEqual(self.ver([self.fila(self.W1, 9, "e3")], vivas=())[0]["error"], "VERSION_VIVA")
+
+    def test_arcp_sin_copia_de_release_o_con_otro_sha_se_rechaza(self):
+        self.assertEqual(self.ver([self.fila(self.AP, 7, "e2")])[0]["error"], "COPIA_RELEASE_DISTINTA")
+        self.assertEqual(self.ver([self.fila(self.AP, 7, "e2", "release:t/x.zip", "otro")])[0]["error"], "COPIA_RELEASE_DISTINTA")
+
+    def test_tamano_etag_o_ausencia_se_rechazan(self):
+        self.assertEqual(self.ver([self.fila(self.CI, 6, "e1")])[0]["error"], "TAMANO_DISTINTO")
+        self.assertEqual(self.ver([self.fila(self.CI, 5, "otro")])[0]["error"], "ETAG_DISTINTO")
+        del self.r2[self.CI]
+        self.assertEqual(self.ver([self.fila(self.CI, 5, "e1")])[0]["error"], "AUSENTE_EN_R2")
+
+    def test_sin_medios_de_verificacion_no_se_borra(self):
+        man = {"artefactos": {}}
+        f = pr.verificar([self.fila(self.CI, 5, "e1")], man, lambda k: None, lambda t: True)
+        self.assertEqual(f[0]["error"], "SIN_VERIFICACION_NUEVOS")
+
+    def test_podar_ejecuta_y_comprueba_el_borrado_de_las_filas_nuevas(self):
+        td = Path(tempfile.mkdtemp())
+        man = td / "m.json"
+        man.write_text(json.dumps({"schema": "s", "artefactos": {}}))
+        borradas = []
+        nuevos = {"cab": lambda k: None if k in borradas else ({"size": 5, "etag": "e1", "sha256": None} if k == self.CI else None),
+                  "citantes": [], "versiones": lambda: [], "indice": {}}
+        inf = pr.podar([self.fila(self.CI, 5, "e1")], man, lambda k: None, lambda t: True, borradas.append, False, None, None, nuevos)
+        self.assertEqual((inf["desajustes"], inf["borradas"]), ([], []))  # simulación: no borra
+        inf = pr.podar([self.fila(self.CI, 5, "e1")], man, lambda k: None, lambda t: True, borradas.append, True, None, None, nuevos)
+        self.assertEqual(borradas, [self.CI])
+        self.assertIsNone(inf["error"])
+
+
 class ListaReal(unittest.TestCase):
     def test_lista_aprobada_es_coherente(self):
         filas = list(csv.DictReader((ROOT / pr.LISTA).open(encoding="utf-8", newline="")))
-        self.assertEqual(len(filas), 234)
-        self.assertEqual(sum(int(f["tamano_bytes"]) for f in filas), 26085405682)
+        self.assertEqual(len(filas), 155)
+        self.assertEqual(sum(int(f["tamano_bytes"]) for f in filas), 8284649249)
         claves = {f["clave"] for f in filas}
         for f in filas:
-            self.assertRegex(f["clave"], pr._ESTADO)
+            self.assertTrue(pr.es_nuevo(f["clave"]), f["clave"])
+            self.assertTrue(f["etag"])
             self.assertNotIn(f["copia_clave"], claves)
+            self.assertFalse(f["clave"].startswith(pr.PROTEGIDAS))
 
 
 if __name__ == "__main__":
