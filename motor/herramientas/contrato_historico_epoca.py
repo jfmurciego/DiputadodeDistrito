@@ -3,14 +3,20 @@
 """Histórico de las generales por época (T-365, D-125): contrato por elección, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.3 · FECHA: 2026-12-09 · ESTADO: candidato
-CAMBIOS: 1.6.3 (T-780): acción de SOLO LECTURA `votos-sin-geometria` (`informe_votos_sin_geometria`, `votos_sin_geometria`): por provincia, las secciones con votos
+VERSIÓN: 1.6.4 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.6.4 (T-782, D-158 con datos): `cadena`/`materializar`/`electoral` aceptan `en_seco` (`--en-seco`, solo el «Ensayo en seco de la época» de P00; por defecto False): una provincia
+  APARTADA_VOTOS pasa `_exigir_lista` y la cadena corre, SIN cambiar su estado ni escribir el contrato, el catálogo ni R2. Con él `electoral` escribe SIEMPRE (también si M07 o la PUERTA fallan)
+  `perdidas_antes_despues.json` y `.md` en la carpeta de la provincia y ambos (el JSON en un bloque desplegable) en $GITHUB_STEP_SUMMARY: ANTES (votos de secciones con votos que no están en el M06) y DESPUÉS del reparto
+  a la sucesora (T-780: `repartir_votos_sin_geometria`, sin duplicar lógica): votos, % sobre los votos de la provincia, tope 0,1 %, secciones repartidas y las no resueltas con su motivo, más la
+  reconciliación real de M07 y el tope de la PUERTA (D-70 si lo hay). Sin `--en-seco`, `_exigir_lista` falla como siempre. PUERTA, criterio de validez, D-70, contratos, M04, M05 y huellas, sin cambios.
+ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.3_20261209.py
+CAMBIOS (1.6.3): 1.6.3 (T-780): acción de SOLO LECTURA `votos-sin-geometria` (`informe_votos_sin_geometria`, `votos_sin_geometria`): por provincia, las secciones con votos
   del Observatorio que no están en el seccionado del año, el donante más cercano que tiene su geometría (año y sha256 de `_donantes`) y la sección del año
   en la que cae su punto (mide, no cambia nada). `electoral` (D-125, época): los votos de una sección con votos que no está en el M06 ni en el seccionado del año se
   suman a la sucesora (sección del M06 que contiene el centroide de su geometría en el donante más cercano, `fuentes/seccionados/`, misma provincia; `asignar_sin_seccionado`, T-396;
   `repartir_votos_sin_geometria`); sin donante, punto fuera, otra provincia o sucesora fuera del M06 siguen como pérdida declarada. Cada caso (sección, votos, donante+sha256,
   sucesora, motivo) va a `reconciliacion.json` y al MANIFEST (`votos_sin_geometria`). Contratos, M04, M05, huellas y criterio de validez, sin cambios. El resto, idéntico.
-ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.2_20261208.py
+ANTERIOR (1.6.3): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.2_20261208.py
 CAMBIOS (1.6.2): 1.6.2 (T-762 3/4, D-293): el CSV de T399 vive en archivo/docs/ESTUDIOS/; se lee de ahí (VOTOS_FUERA_FICHERO) y la
   `fuente` que se escribe en el contrato 2011-11 sigue siendo la de siempre (VOTOS_FUERA_CSV): el contrato regenerado no cambia.
 CAMBIOS 1.6.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
@@ -1000,13 +1006,16 @@ def _reparto_particiones(root: Path, base: dict, territorio: str, k: int, pob: d
                       "bajo el suelo queda exenta (una isla, un distrito)"}
 
 
-def _exigir_lista(p: dict, territorio: str, eleccion: str) -> None:
-    """D-126: una provincia con > 1 % de población estimada no se genera sin decisión del propietario (fallo cerrado)."""
+def _exigir_lista(p: dict, territorio: str, eleccion: str, en_seco: bool = False) -> None:
+    """D-126: una provincia con > 1 % de población estimada no se genera sin decisión del propietario (fallo cerrado).
+    T-782: solo en el ensayo en seco, una APARTADA_VOTOS (D-158) también pasa, para medir el reparto de votos; su estado no cambia."""
+    if en_seco and p.get("estado") == "APARTADA_VOTOS":
+        return
     if p.get("estado") != "LISTA":
         raise ErrorContrato(f"PROVINCIA_NO_LISTA {territorio} {eleccion}: {p.get('estado')} (D-126: decisión del propietario)")
 
 
-def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROOT, contrato: Path | None = None) -> Path:
+def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROOT, contrato: Path | None = None, en_seco: bool = False) -> Path:
     import yaml
     cpath = contrato or ruta_contrato(eleccion, root)
     c = json.loads(cpath.read_text(encoding="utf-8"))
@@ -1014,7 +1023,7 @@ def materializar(eleccion: str, territorio: str, fuentes: Path, root: Path = ROO
     if cpro is None:
         raise ErrorContrato(f"TERRITORIO_FUERA_DEL_CONTRATO {territorio}")
     p = c["provincias"][cpro]
-    _exigir_lista(p, territorio, eleccion)
+    _exigir_lista(p, territorio, eleccion, en_seco)
     base_path = raiz_motor(root) / p["contrato_base"]["ruta"]
     if sha256(base_path) != p["contrato_base"]["sha256"]:
         raise ErrorContrato(f"CONTRATO_BASE_HUELLA_DISTINTA {base_path}")
@@ -1145,7 +1154,71 @@ def repartir_votos_sin_geometria(sec: dict, candidatas: list[str], geo_anio: dic
                    "votos_reasignados": sum(f["votos"] for f in reasignados), "votos_no_resueltos": sum(f["votos"] for f in no_resueltos)}
 
 
-def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root: Path = ROOT) -> int:
+def tabla_perdidas_antes_despues(eleccion: str, territorio: str, cpro: str, sec_antes: dict, validas: set, informe_votos: dict | None,
+                                 rec: dict | None, tope: float, pu: dict | None = None) -> dict:
+    """T-782 (solo medición; no cambia nada): de una provincia, los votos que no llegan a ningún distrito ANTES del reparto a la sucesora (T-780: los de secciones con votos que
+    no están en el M06 `validas`) y DESPUÉS (restando lo repartido, `informe_votos` de `repartir_votos_sin_geometria`); votos, % sobre los votos de la provincia, tope general (`tope`,
+    fracción: 0,1 %), secciones repartidas y no resueltas con su motivo. `rec` (reconciliación de M07) y `pu` (PUERTA) añaden lo que mide el motor y el tope con el que decide
+    la PUERTA (D-70 en votos si lo hay)."""
+    prov = {s: sum(r["votos"].values()) for s, r in sec_antes.items() if s[:2] == cpro}
+    total = sum(prov.values())
+    fuera = {s: v for s, v in prov.items() if s not in validas and v > 0}
+    rep = (informe_votos or {}).get("reasignados", [])
+    no_res = (informe_votos or {}).get("no_resueltos", [])
+    v_rep = sum(f["votos"] for f in rep)
+    antes, despues = sum(fuera.values()), sum(fuera.values()) - v_rep
+    tope_pct = f"{tope * 100:g}"
+    out = {"schema": "ddd.perdidas-antes-despues/1.0", "eleccion": eleccion, "territorio": territorio, "provincia": cpro, "votos_provincia": total,
+           "tope_general_pct": tope_pct,
+           "antes": {"votos_sin_asignar": antes, "pct": pct(antes, total), "secciones": len(fuera), "supera_tope": antes > tope * total},
+           "reparto": {"secciones_repartidas": len(rep), "votos_repartidos": v_rep, "secciones_no_resueltas": len(no_res),
+                       "no_resueltas": [{"seccion": f["seccion"], "votos": f["votos"], "motivo": f["motivo"]} for f in no_res],
+                       "repartidas": [{"seccion": f["seccion"], "votos": f["votos"], "sucesora": f["sucesora"], "donante_anio": f["donante_anio"]} for f in rep]},
+           "despues": {"votos_sin_asignar": despues, "pct": pct(despues, total), "secciones": len(fuera) - len(rep), "supera_tope": despues > tope * total},
+           "m07": None, "puerta": None}
+    if rec:
+        perd, fuente = rec.get("ddd_unassigned_votes"), rec.get("source_votes")
+        out["m07"] = {"estado": rec.get("status"), "votos_sin_asignar": perd, "votos_fuente": fuente,
+                      "pct": pct(perd, fuente) if isinstance(perd, int) and isinstance(fuente, int) else None}
+    if pu:
+        out["puerta"] = {"estado": pu.get("estado"), "tope_perdidos": pu.get("tope_perdidos"), "excepcion_d70": pu.get("excepcion_d70")}
+    return out
+
+
+def tabla_md(t: dict) -> str:
+    a, d, r = t["antes"], t["despues"], t["reparto"]
+    m = t["m07"] or {}
+    pu = t["puerta"] or {}
+    sino = lambda b: "sí" if b else "no"  # noqa: E731
+    f = [f"### Pérdidas de votos antes/después del reparto · {t['territorio']} {t['eleccion']} (ensayo en seco, D-158)", "",
+         "| | votos sin asignar | % | tope general | secciones | supera el tope |", "|---|---:|---:|---:|---:|---|",
+         f"| ANTES | {a['votos_sin_asignar']} | {a['pct']} | {t['tope_general_pct']} % | {a['secciones']} | {sino(a['supera_tope'])} |",
+         f"| DESPUÉS | {d['votos_sin_asignar']} | {d['pct']} | {t['tope_general_pct']} % | {d['secciones']} | {sino(d['supera_tope'])} |", "",
+         f"Votos de la provincia: {t['votos_provincia']}. Repartidas a la sucesora: {r['secciones_repartidas']} secciones, {r['votos_repartidos']} votos. "
+         f"Sin repartir: {r['secciones_no_resueltas']}."]
+    f += [f"- {x['seccion']} · {x['votos']} votos · {x['motivo']}" for x in r["no_resueltas"]]
+    if m:
+        f.append(f"M07 (real): estado {m['estado']}, sin asignar {m['votos_sin_asignar']} de {m['votos_fuente']} ({m['pct']} %).")
+    if pu:
+        f.append(f"PUERTA: {pu['estado']} (tope {pu['tope_perdidos']}{' votos, excepción D-70' if pu['excepcion_d70'] else ' (fracción)'}).")
+    return "\n".join(f) + "\n"
+
+
+def escribir_tabla_seco(dest: Path, t: dict) -> None:
+    """T-782: `perdidas_antes_despues.json` y `.md` en la carpeta de la provincia y, en el resumen del job ($GITHUB_STEP_SUMMARY, si existe), el `.md` y el JSON
+    entero en un bloque desplegable (ningún workflow sube artefactos: test_artefactos_ci_cuota; el resumen es el registro del run)."""
+    import os
+    dest.mkdir(parents=True, exist_ok=True)
+    escribir_json(dest / "perdidas_antes_despues.json", t)
+    md = tabla_md(t)
+    (dest / "perdidas_antes_despues.md").write_text(md, encoding="utf-8")
+    resumen = os.environ.get("GITHUB_STEP_SUMMARY")
+    if resumen:
+        with open(resumen, "a", encoding="utf-8") as fh:
+            fh.write(md + "\n<details><summary>perdidas_antes_despues.json</summary>\n\n```json\n" + json.dumps(t, ensure_ascii=False, indent=1) + "\n```\n</details>\n\n")
+
+
+def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root: Path = ROOT, en_seco: bool = False) -> int:
     import yaml
     import historico_campana as hc
     import historico_m07m08 as hm
@@ -1157,7 +1230,7 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     if cpro is None:
         raise ErrorContrato(f"TERRITORIO_FUERA_DEL_CONTRATO {territorio}")
     p = c["provincias"][cpro]
-    _exigir_lista(p, territorio, eleccion)
+    _exigir_lista(p, territorio, eleccion, en_seco)
     espejo = _fuente(fuentes, f"nazioenbehatokia/{p['votos']['ruta']}", p["votos"]["sha256"])
     rn = run_name(territorio, eleccion)
     params = raiz_motor(root) / f"territorios/{territorio}/config/{rn}.yaml"
@@ -1172,6 +1245,7 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     campo_s = next(k for k in filas[0] if k in (m06["id_field"], "CUSEC_KEY", "section_id"))
     asign = {r[campo_s]: str(r[m06["district_field"]]) for r in filas}
     informe_votos = None
+    sec_antes = sec  # T-782: los votos tal como salen del espejo, antes del reparto
     candidatas = sorted(s for s, r in sec.items() if s[:2] == cpro and s not in asign and sum(r["votos"].values()) > 0)
     if candidatas and "seccionado" in c:  # T-780: votos de secciones que no están en el M06 ni en el seccionado del año
         secc = _fuente(fuentes, c["seccionado"]["fichero"], c["seccionado"]["sha256"])
@@ -1190,14 +1264,23 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     ce["historico_epoca"] = {"contrato": cpath.relative_to(raiz_motor(root)).as_posix(), "contrato_sha256": sha256(cpath)}
     con.write_text(json.dumps(ce, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     pm = _m07_params(territorio, trabajo, m06, con)
-    hm.ejecutar("07_agregar_resultados_electorales.py", pm)
-    hm.ejecutar("08_integrar_resultados.py", pm)
+    dest = salida / eleccion / territorio
+    try:
+        hm.ejecutar("07_agregar_resultados_electorales.py", pm)
+        hm.ejecutar("08_integrar_resultados.py", pm)
+    except SystemExit:
+        if en_seco:  # T-782: la tabla del reparto no depende de que M07 termine
+            fm = trabajo / "m07_reconciliacion.json"
+            escribir_tabla_seco(dest, tabla_perdidas_antes_despues(eleccion, territorio, cpro, sec_antes, set(asign), informe_votos,
+                                                                  json.loads(fm.read_text(encoding="utf-8")) if fm.is_file() else None, hc.MAX_PERDIDOS))
+        raise
     rec = json.loads((trabajo / "m07_reconciliacion.json").read_text(encoding="utf-8"))
     resumen = hm.leer_resumen(trabajo / "m07_resumen_electoral.csv")
     contraste = hc.contraste_boe(c["clave_espejo"], cpro, espejo, root)
     pu = puerta(c, cpro, rec, contraste, len(resumen))
-    dest = salida / eleccion / territorio
     dest.mkdir(parents=True, exist_ok=True)
+    if en_seco:
+        escribir_tabla_seco(dest, tabla_perdidas_antes_despues(eleccion, territorio, cpro, sec_antes, set(asign), informe_votos, rec, hc.MAX_PERDIDOS, pu))
     shutil.copy(trabajo / "m07_resumen_electoral.csv", dest / "resumen_electoral.csv")
     shutil.copy(trabajo / "m07_resultados_partido.csv", dest / "resultados_partido.csv")
     part, fuera = participacion(paq / "participacion.csv", asign)
@@ -1223,9 +1306,9 @@ def electoral(eleccion: str, territorio: str, fuentes: Path, salida: Path, root:
     return 0 if pu["estado"] == "PASS" else 1
 
 
-def cadena(eleccion: str, territorio: str, fuentes: Path, salida: Path, root: Path = ROOT) -> int:
+def cadena(eleccion: str, territorio: str, fuentes: Path, salida: Path, root: Path = ROOT, en_seco: bool = False) -> int:
     from ddd_core.territory_contract import validate_production_contract
-    params = materializar(eleccion, territorio, fuentes, root)
+    params = materializar(eleccion, territorio, fuentes, root, en_seco=en_seco)
     adm = validate_production_contract(params, expected_territory=territorio)  # K contra el contrato de SU elección (1.5.0)
     if adm["status"] != "ADMITTED":
         raise ErrorContrato(f"CONTRATO_NO_ADMITIDO {params}: {adm['errors']}")
@@ -1236,7 +1319,7 @@ def cadena(eleccion: str, territorio: str, fuentes: Path, salida: Path, root: Pa
             sys.stderr.write(r.stdout[-3000:] + r.stderr[-3000:])
             raise ErrorContrato(f"MODULO_FALLA {mod.name} rc={r.returncode}")
         print(f"[T-365] {mod.name} OK", flush=True)
-    return electoral(eleccion, territorio, fuentes, salida, root)
+    return electoral(eleccion, territorio, fuentes, salida, root, en_seco)
 
 
 def informe_sin_seccionado(root: Path = ROOT) -> list[dict]:
@@ -1360,6 +1443,7 @@ def main(argv=None) -> int:
         s.add_argument("--territorio", required=True)
         s.add_argument("--fuentes", type=Path, required=True, help="carpeta con las fuentes locales (bajar_fuentes.sh)")
         s.add_argument("--salida", type=Path, default=ROOT / "salida_historico_epoca")
+        s.add_argument("--en-seco", action="store_true", help="T-782: admite APARTADA_VOTOS y escribe la tabla de pérdidas antes/después (solo el ensayo en seco)")
     a = ap.parse_args(argv)
     if a.accion == "contrato":
         c = construir_contrato(a.eleccion, a.tabla, a.tabla_origen, a.version, a.anterior, seccionado=a.seccionado,
@@ -1397,11 +1481,11 @@ def main(argv=None) -> int:
         print(json.dumps(inf, ensure_ascii=False, indent=1))
         return 0
     if a.accion == "materializar":
-        print(materializar(a.eleccion, a.territorio, a.fuentes))
+        print(materializar(a.eleccion, a.territorio, a.fuentes, en_seco=a.en_seco))
         return 0
     if a.accion == "electoral":
-        return electoral(a.eleccion, a.territorio, a.fuentes, a.salida)
-    return cadena(a.eleccion, a.territorio, a.fuentes, a.salida)
+        return electoral(a.eleccion, a.territorio, a.fuentes, a.salida, en_seco=a.en_seco)
+    return cadena(a.eleccion, a.territorio, a.fuentes, a.salida, en_seco=a.en_seco)
 
 
 if __name__ == "__main__":

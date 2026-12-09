@@ -1,7 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.5.5 · FECHA: 2026-12-08 · ESTADO: candidato
-# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.4_20261208.yml
+# VERSIÓN: 1.5.6 · FECHA: 2026-12-09 · ESTADO: candidato
+# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.5_20261208.yml
+# CAMBIOS 1.5.6: T-782 (D-158 con datos): SOLO en «Ensayo en seco de la época» el plan pasa `--en-seco` a `historico_epoca_r2.py filtrar` y el paso de la cadena de «Histórico prueba» a
+#   `contrato_historico_epoca.py cadena`: así las provincias APARTADA_VOTOS (2011-11: nac03, nac24, nac27, nac32, nac33) corren en seco y el resumen del job trae la tabla de pérdidas
+#   de votos antes/después del reparto a la sucesora (y su JSON). No cambia su estado, ni el contrato ni el catálogo; no escribe en R2 (el paso de subir sigue excluido en seco); sin jobs,
+#   entradas ni llaves nuevas; «Solo comprobar», «Comprobar y lanzar» y los jobs «Histórico» e «Histórico (2)» idénticos (en las campañas reales siguen apartadas).
+# ANTERIOR (1.5.5): archivo/legacy/workflows/p00-campana_v1.5.4_20261208.yml
 # CAMBIOS 1.5.5: T-769 (run 48128077444: nac01 cayó con HUELLA_DISTINTA al cambiar el Observatorio 201911/sekzioa/01.json): el paso «Paso A del histórico» de los tres jobs históricos recibe las llaves de R2 (como en T-552, sin ellas en pull_request) para que historico_campana.py 1.6.0 tome el fichero del espejo de R2 por su clave y sha256 antes que del sitio vivo. Sin objeto o sin llaves sigue el sitio con el sha256 fijado; con otro sha256, falla cerrado.
 # ANTERIOR (1.5.4): archivo/legacy/workflows/p00-campana_v1.5.3_20261207.yml
 # CAMBIOS 1.5.4: T-764 (run 48045495281: nac28 cayó con FORMACION_SIN_ORTOOLS): los tres jobs «Histórico prueba», «Histórico» e «Histórico (2)» instalan también `operacion/requirements-exacto.lock` (OR-Tools; `--no-deps --require-hashes`, igual que p20-distritos.yml) justo después del lock normal. Sin cambio de pins ni de locks. El resto, idéntico.
@@ -367,8 +372,9 @@ jobs:
             C="$(jq -r .historico.clave plan.json)"
             [[ "$C" == "$CLAVE_EPOCA" ]] || { echo "::error::La elección del botón ($C) no es la de los ids pedidos ($CLAVE_EPOCA)."; exit 22; }
             jq -c --arg c "$C" '[.historico.include[] | . + {clave: (.clave // $c), provincia: (.provincia // ""), epoca: "true"}]' plan.json > filas_plan.json
+            FLAG_SECO=""; [[ "$MODO" != 'Ensayo en seco de la época' ]] || FLAG_SECO="--en-seco"  # T-782: solo el ensayo en seco admite APARTADA_VOTOS
             { echo "## Distritos de su época (ensayo)"; python3 motor/herramientas/historico_epoca_r2.py filtrar --clave "$C" --filas filas_plan.json \
-                --salida filas_ok.json --apartadas apartadas.json; } | tee -a "$GITHUB_STEP_SUMMARY"
+                --salida filas_ok.json --apartadas apartadas.json $FLAG_SECO; } | tee -a "$GITHUB_STEP_SUMMARY"
             [[ "$(jq length filas_ok.json)" -gt 0 ]] || { echo "::error::Ninguna provincia pedida tiene mapa de su época lanzable."; exit 1; }
           fi
           [[ "$MODO" != 'Ensayo en seco de la época' || "$EPOCA" == true ]] || { echo "::error::El ensayo en seco de la época pide ids nacNN_hAAAA_MM (p. ej. nac22_h2019_11)."; exit 22; }
@@ -425,13 +431,15 @@ jobs:
           AWS_DEFAULT_REGION: auto
           R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
+          MODO_BOTON: ${{ inputs.modo }}  # T-782: solo el ensayo en seco admite APARTADA_VOTOS
         run: |
           set -euo pipefail
           ELECCION="$(python3 motor/herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
           bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
+          FLAG_SECO=""; [[ "$MODO_BOTON" != 'Ensayo en seco de la época' ]] || FLAG_SECO="--en-seco"  # T-782: tabla de pérdidas antes/después en el resumen
           python motor/herramientas/contrato_historico_epoca.py cadena --eleccion "$ELECCION" --territorio "$TERRITORIO" \
-            --fuentes fuentes_epoca --salida salida_epoca || rc=$?
+            --fuentes fuentes_epoca --salida salida_epoca $FLAG_SECO || rc=$?
           seg=$(( $(date +%s) - t0 ))
           if [[ "$rc" != 0 ]]; then  # sin PUERTA PASS no hay producto; la fila del ensayo queda en el resumen
             echo "| $ELECCION | $TERRITORIO | FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"

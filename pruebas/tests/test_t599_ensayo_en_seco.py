@@ -117,11 +117,11 @@ class Evidencia(unittest.TestCase):
 
     def test_cabecera_con_copia_anterior(self):
         t = P00.read_text(encoding="utf-8")
-        self.assertIn("# VERSIÓN: 1.5.5", t)
-        self.assertIn("# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.4_20261208.yml", t)
-        copia = ROOT / "archivo/legacy/workflows/p00-campana_v1.5.4_20261208.yml"
+        self.assertIn("# VERSIÓN: 1.5.6", t)
+        self.assertIn("# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.5_20261208.yml", t)
+        copia = ROOT / "archivo/legacy/workflows/p00-campana_v1.5.5_20261208.yml"
         if copia.exists():
-            self.assertIn("# VERSIÓN: 1.5.4", copia.read_text(encoding="utf-8"))
+            self.assertIn("# VERSIÓN: 1.5.5", copia.read_text(encoding="utf-8"))
 
 
 class D(dict):
