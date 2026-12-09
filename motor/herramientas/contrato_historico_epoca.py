@@ -3,13 +3,15 @@
 """Histórico de las generales por época (T-365, D-125): contrato por elección, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.4 · FECHA: 2026-12-09 · ESTADO: candidato
-CAMBIOS: 1.6.4 (T-782, D-158 con datos): `cadena`/`materializar`/`electoral` aceptan `en_seco` (`--en-seco`, solo el «Ensayo en seco de la época» de P00; por defecto False): una provincia
+VERSIÓN: 1.6.5 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.6.5 (T-783, D-298): `apartadas_por_votos` ya no aparta 24, 27, 32 y 33 en 2011-11 (`LISTAS_POR_D298`: sustituye D-158 para ellas; reparto T-780 + Censo 2011 T-781: 0 votos perdidos); solo la 03 sigue APARTADA_VOTOS. M04, M05, huellas y bases congeladas, sin cambios.
+ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.4_20261209.py
+CAMBIOS (1.6.4): 1.6.4 (T-782, D-158 con datos): `cadena`/`materializar`/`electoral` aceptan `en_seco` (`--en-seco`, solo el «Ensayo en seco de la época» de P00; por defecto False): una provincia
   APARTADA_VOTOS pasa `_exigir_lista` y la cadena corre, SIN cambiar su estado ni escribir el contrato, el catálogo ni R2. Con él `electoral` escribe SIEMPRE (también si M07 o la PUERTA fallan)
   `perdidas_antes_despues.json` y `.md` en la carpeta de la provincia y ambos (el JSON en un bloque desplegable) en $GITHUB_STEP_SUMMARY: ANTES (votos de secciones con votos que no están en el M06) y DESPUÉS del reparto
   a la sucesora (T-780: `repartir_votos_sin_geometria`, sin duplicar lógica): votos, % sobre los votos de la provincia, tope 0,1 %, secciones repartidas y las no resueltas con su motivo, más la
   reconciliación real de M07 y el tope de la PUERTA (D-70 si lo hay). Sin `--en-seco`, `_exigir_lista` falla como siempre. PUERTA, criterio de validez, D-70, contratos, M04, M05 y huellas, sin cambios.
-ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.3_20261209.py
+ANTERIOR (1.6.4): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.3_20261209.py
 CAMBIOS (1.6.3): 1.6.3 (T-780): acción de SOLO LECTURA `votos-sin-geometria` (`informe_votos_sin_geometria`, `votos_sin_geometria`): por provincia, las secciones con votos
   del Observatorio que no están en el seccionado del año, el donante más cercano que tiene su geometría (año y sha256 de `_donantes`) y la sección del año
   en la que cae su punto (mide, no cambia nada). `electoral` (D-125, época): los votos de una sección con votos que no está en el M06 ni en el seccionado del año se
@@ -113,6 +115,7 @@ ELECCIONES = {"2011-11": "201111", "2015-12": "201512", "2016-06": "201606", "20
 VOTOS_FUERA_CSV = "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv"  # mudanza:vieja (T-762: `fuente` fijada en el contrato 2011-11) votos del Observatorio en secciones fuera del seccionado (2011-11), D-158
 VOTOS_FUERA_FICHERO = "archivo/docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv"  # T-762: dónde vive el fichero
 APARTADAS_POR_VOTOS = ("2011-11",)  # elecciones con provincias apartadas por votos sin asignar > 0,1 % (D-158)
+LISTAS_POR_D298 = {"2011-11": ("24", "27", "32", "33")}  # D-298 (09-12): pasan de APARTADA_VOTOS a LISTA (reparto T-780 + Censo 2011 T-781: 0 votos perdidos); solo queda apartada la 03 (M04: municipio 03014 no conexo)
 UMBRAL_RELLENO_PCT = 1  # D-126: > 1 % de población rellenada → la provincia no se publica sin decisión del propietario
 EXENCIONES_RELLENO = "configuracion/historico_epoca/exenciones_relleno_epoca.json"  # D-197: provincias de un diputado exentas del 1 %
 
@@ -418,12 +421,13 @@ def apartadas_por_votos(eleccion: str, root: Path = ROOT) -> dict[str, dict]:
     (la puerta M07 solo las pasaría con las excepciones D-70, que no se tocan ni se amplían): quedan APARTADA_VOTOS y declaradas, con su medición y la fuente con sha256."""
     if eleccion not in APARTADAS_POR_VOTOS:
         return {}
+    exentas = LISTAS_POR_D298.get(eleccion, ())
     ruta = root / VOTOS_FUERA_FICHERO
     out = {}
     with open(ruta, encoding="utf-8", newline="") as f:
         for fila in csv.DictReader(f):
             perdidos, total = int(fila["perdidos_con_seccionado2012"]), int(fila["votos_validos_observatorio"])
-            if perdidos * 1000 > total:  # > 0,1 % (historico_campana.MAX_PERDIDOS)
+            if perdidos * 1000 > total and fila["provincia"] not in exentas:  # > 0,1 % (historico_campana.MAX_PERDIDOS); D-298: las 4 exentas ya no se apartan
                 out[fila["provincia"]] = {"votos_fuera_del_seccionado": perdidos, "votos_validos": total, "pct": pct(perdidos, total),
                                           "secciones_fuera": int(fila["secciones_2012"]), "tope_general_pct": "0.1",
                                           "fuente": VOTOS_FUERA_CSV, "fuente_sha256": sha256(ruta)}

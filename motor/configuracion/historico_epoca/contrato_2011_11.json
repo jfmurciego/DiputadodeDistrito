@@ -1,8 +1,8 @@
 {
  "schema": "ddd.contrato-historico-epoca/1.0",
- "version": "1.7.0",
- "anterior": "legacy/contrato_historico_epoca_2011_11_v1.6.0_20261207.json",
- "motivo": "D-125 (opción A: distritos con los datos de cada época), D-126/D-128 (población), T-199 (elección en el registro); T-757 (base de cada provincia congelada por contenido)",
+ "version": "1.8.0",
+ "anterior": "legacy/contrato_historico_epoca_2011_11_v1.7.0_20261209.json",
+ "motivo": "D-125 (opción A: distritos con los datos de cada época), D-126/D-128 (población), T-199 (elección en el registro); T-757 (base de cada provincia congelada por contenido); D-298 (propietario, 09-12, T-783): 24, 27, 32 y 33 pasan de APARTADA_VOTOS (D-158) a LISTA (reparto T-780 + Censo 2011 T-781: 0 votos perdidos, escaños y BOE OK); solo la 03 sigue apartada",
  "generado_con": "herramientas/contrato_historico_epoca.py 1.6.0",
  "eleccion": "2011-11",
  "fecha": "2011-11-20",
@@ -1870,18 +1870,9 @@
        "exceso_sobre_censo": 0
       }
      ]
-    },
-    "votos_sin_asignar": {
-     "votos_fuera_del_seccionado": 807,
-     "votos_validos": 285678,
-     "pct": "0.2825",
-     "secciones_fuera": 1,
-     "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
-     "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
-   "estado": "APARTADA_VOTOS"
+   "estado": "LISTA"
   },
   "25": {
    "territorio": "nac25",
@@ -2082,18 +2073,9 @@
        "exceso_sobre_censo": 0
       }
      ]
-    },
-    "votos_sin_asignar": {
-     "votos_fuera_del_seccionado": 1128,
-     "votos_validos": 210107,
-     "pct": "0.5369",
-     "secciones_fuera": 3,
-     "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
-     "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
-   "estado": "APARTADA_VOTOS"
+   "estado": "LISTA"
   },
   "28": {
    "territorio": "nac28",
@@ -2623,18 +2605,9 @@
      "habitantes_atlas": 0,
      "habitantes_rellenados": 0,
      "cuadre_municipal": []
-    },
-    "votos_sin_asignar": {
-     "votos_fuera_del_seccionado": 399,
-     "votos_validos": 198355,
-     "pct": "0.2012",
-     "secciones_fuera": 1,
-     "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
-     "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
-   "estado": "APARTADA_VOTOS"
+   "estado": "LISTA"
   },
   "33": {
    "territorio": "nac33",
@@ -2836,18 +2809,9 @@
      "habitantes_atlas": 0,
      "habitantes_rellenados": 0,
      "cuadre_municipal": []
-    },
-    "votos_sin_asignar": {
-     "votos_fuera_del_seccionado": 1541,
-     "votos_validos": 619208,
-     "pct": "0.2489",
-     "secciones_fuera": 3,
-     "tope_general_pct": "0.1",
-     "fuente": "docs/ESTUDIOS/T399_2011_SIN_POBLACION/votos_fuera_del_seccionado.csv",
-     "fuente_sha256": "ca42304e7917b076440583c0f99c991f8de3be6e3640eacd12e0554f6427c82c"
     }
    },
-   "estado": "APARTADA_VOTOS"
+   "estado": "LISTA"
   },
   "34": {
    "territorio": "nac34",
