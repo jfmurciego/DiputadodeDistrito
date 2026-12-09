@@ -1,0 +1,1096 @@
+{
+  "borradas": [
+    {
+      "clave": "arc-p/m06/MANIFIESTO-aragon-40656036271_d90b0d36d92e.tsv",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/MANIFIESTO-aragon-40656036271.tsv",
+      "copia_sha256": "d90b0d36d92e9f91d21ff79bed303f5562b7f950a7874808530c481b4cd3949e",
+      "sha256": "d90b0d36d92e9f91d21ff79bed303f5562b7f950a7874808530c481b4cd3949e",
+      "tamano_bytes": 1648
+    },
+    {
+      "clave": "arc-p/m06/MANIFIESTO-cantabria-40604431189_52b132ee9263.tsv",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/MANIFIESTO-cantabria-40604431189.tsv",
+      "copia_sha256": "52b132ee9263566451d8f399027bf80f8b0fff46e1e9d4364dedb0f65f63b4cd",
+      "sha256": "52b132ee9263566451d8f399027bf80f8b0fff46e1e9d4364dedb0f65f63b4cd",
+      "tamano_bytes": 1300
+    },
+    {
+      "clave": "arc-p/m06/MANIFIESTO-castilla_la_mancha-40604483629_e205716180a9.tsv",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/MANIFIESTO-castilla_la_mancha-40604483629.tsv",
+      "copia_sha256": "e205716180a9a2749303ae58d83f6c67ab032dba75f92927e7a694624ac74cdc",
+      "sha256": "e205716180a9a2749303ae58d83f6c67ab032dba75f92927e7a694624ac74cdc",
+      "tamano_bytes": 1324
+    },
+    {
+      "clave": "arc-p/m06/MANIFIESTO-extremadura-40656175842_c7064e62524a.tsv",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/MANIFIESTO-extremadura-40656175842.tsv",
+      "copia_sha256": "c7064e62524a97cfdc9e20ccf6f807fab77235001042a9eaf425ce6d071ff185",
+      "sha256": "c7064e62524a97cfdc9e20ccf6f807fab77235001042a9eaf425ce6d071ff185",
+      "tamano_bytes": 1658
+    },
+    {
+      "clave": "arc-p/m06/MANIFIESTO-galicia-40604535110_78985acadb4d.tsv",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/MANIFIESTO-galicia-40604535110.tsv",
+      "copia_sha256": "78985acadb4d23b36ea0d460e9ebabe08bfa5e8c6d4984678dbb3e41f7cf0e92",
+      "sha256": "78985acadb4d23b36ea0d460e9ebabe08bfa5e8c6d4984678dbb3e41f7cf0e92",
+      "tamano_bytes": 1301
+    },
+    {
+      "clave": "arc-p/m06/MANIFIESTO-principado_de_asturias-40241852045_6a25c0ad87b3.tsv",
+      "copia_clave": "release:almacen-m06-principado_de_asturias-40241852045/MANIFIESTO-principado_de_asturias-40241852045.tsv",
+      "copia_sha256": "6a25c0ad87b3dd4ea3ec646c3edb61a81ed49d6d7f6727d7b000b68181ffd40e",
+      "sha256": "6a25c0ad87b3dd4ea3ec646c3edb61a81ed49d6d7f6727d7b000b68181ffd40e",
+      "tamano_bytes": 1150
+    },
+    {
+      "clave": "arc-p/m06/ddd-audit-40241852045-12617349362_f589c4781fd3.zip",
+      "copia_clave": "release:almacen-m06-principado_de_asturias-40241852045/ddd-audit-40241852045-12617349362.zip",
+      "copia_sha256": "f589c4781fd37135a11c3996eeb1b1dd51dff7b5be8a6868665987717722d0de",
+      "sha256": "f589c4781fd37135a11c3996eeb1b1dd51dff7b5be8a6868665987717722d0de",
+      "tamano_bytes": 8270
+    },
+    {
+      "clave": "arc-p/m06/ddd-audit-40604431189-12780179742_9335d9d08f8e.zip",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/ddd-audit-40604431189-12780179742.zip",
+      "copia_sha256": "9335d9d08f8e28d8c7647e8530203adf08987f78fdb152eda1d2c2131d96c7f5",
+      "sha256": "9335d9d08f8e28d8c7647e8530203adf08987f78fdb152eda1d2c2131d96c7f5",
+      "tamano_bytes": 7259
+    },
+    {
+      "clave": "arc-p/m06/ddd-audit-40604483629-12779974842_66050568c28c.zip",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/ddd-audit-40604483629-12779974842.zip",
+      "copia_sha256": "66050568c28cfecae9a14e897a27eec83a8b75e9a698b1c296f7f53a7f27355f",
+      "sha256": "66050568c28cfecae9a14e897a27eec83a8b75e9a698b1c296f7f53a7f27355f",
+      "tamano_bytes": 7959
+    },
+    {
+      "clave": "arc-p/m06/ddd-audit-40604535110-12781135188_082c66714b18.zip",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/ddd-audit-40604535110-12781135188.zip",
+      "copia_sha256": "082c66714b18d334cf50b88bfb6bb687c18e46ee8892b24e308de1c197a7302b",
+      "sha256": "082c66714b18d334cf50b88bfb6bb687c18e46ee8892b24e308de1c197a7302b",
+      "tamano_bytes": 16806
+    },
+    {
+      "clave": "arc-p/m06/ddd-audit-40656036271-12805307655_ef8eeafa3882.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-audit-40656036271-12805307655.zip",
+      "copia_sha256": "ef8eeafa3882693bdc80116289a81d255c2221056d17e32eb248fe4b718b7109",
+      "sha256": "ef8eeafa3882693bdc80116289a81d255c2221056d17e32eb248fe4b718b7109",
+      "tamano_bytes": 11283
+    },
+    {
+      "clave": "arc-p/m06/ddd-audit-40656175842-12806053005_21fe9624f69c.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-audit-40656175842-12806053005.zip",
+      "copia_sha256": "21fe9624f69c3730ee1980ac8179ed24e0551e15372c879936077f874a6b38fc",
+      "sha256": "21fe9624f69c3730ee1980ac8179ed24e0551e15372c879936077f874a6b38fc",
+      "tamano_bytes": 11562
+    },
+    {
+      "clave": "arc-p/m06/ddd-checkpoint-selection-40241852045-12616094237_d724e50097ee.zip",
+      "copia_clave": "release:almacen-m06-principado_de_asturias-40241852045/ddd-checkpoint-selection-40241852045-12616094237.zip",
+      "copia_sha256": "d724e50097eeafc239372b56729fa6a80f39a1227f1ab4f8ae39c8358002d1f1",
+      "sha256": "d724e50097eeafc239372b56729fa6a80f39a1227f1ab4f8ae39c8358002d1f1",
+      "tamano_bytes": 1426
+    },
+    {
+      "clave": "arc-p/m06/ddd-checkpoint-selection-40604431189-12779543087_909f01ac005e.zip",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/ddd-checkpoint-selection-40604431189-12779543087.zip",
+      "copia_sha256": "909f01ac005e1f44effc1d3adc896b57f4fcf45c038b5d9f84a3efafd29b6e42",
+      "sha256": "909f01ac005e1f44effc1d3adc896b57f4fcf45c038b5d9f84a3efafd29b6e42",
+      "tamano_bytes": 622
+    },
+    {
+      "clave": "arc-p/m06/ddd-checkpoint-selection-40604483629-12780456956_bed5b81c8810.zip",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/ddd-checkpoint-selection-40604483629-12780456956.zip",
+      "copia_sha256": "bed5b81c8810aadc59ee1a7d69d6deea5ea6b53f6ecce0865176026301aeb487",
+      "sha256": "bed5b81c8810aadc59ee1a7d69d6deea5ea6b53f6ecce0865176026301aeb487",
+      "tamano_bytes": 630
+    },
+    {
+      "clave": "arc-p/m06/ddd-checkpoint-selection-40604535110-12780192293_7072f163e81d.zip",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/ddd-checkpoint-selection-40604535110-12780192293.zip",
+      "copia_sha256": "7072f163e81d6dd351f098a0a8987c6d521c16ac4566616363463a07c8fdebff",
+      "sha256": "7072f163e81d6dd351f098a0a8987c6d521c16ac4566616363463a07c8fdebff",
+      "tamano_bytes": 621
+    },
+    {
+      "clave": "arc-p/m06/ddd-checkpoint-selection-40656036271-12804266342_a92a8445a6c3.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-checkpoint-selection-40656036271-12804266342.zip",
+      "copia_sha256": "a92a8445a6c368c7785cc3cb2037097c2a6e31fe464f27b2f1d7809633bda6cd",
+      "sha256": "a92a8445a6c368c7785cc3cb2037097c2a6e31fe464f27b2f1d7809633bda6cd",
+      "tamano_bytes": 620
+    },
+    {
+      "clave": "arc-p/m06/ddd-checkpoint-selection-40656175842-12804927799_b6a846a1ac72.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-checkpoint-selection-40656175842-12804927799.zip",
+      "copia_sha256": "b6a846a1ac72163ef57b127e9bc158dac6949d7f472d23c5a805ac6aeba6b37e",
+      "sha256": "b6a846a1ac72163ef57b127e9bc158dac6949d7f472d23c5a805ac6aeba6b37e",
+      "tamano_bytes": 624
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40241852045-12617190893_7fbc3db0bb2d.zip",
+      "copia_clave": "release:almacen-m06-principado_de_asturias-40241852045/ddd-decision-40241852045-12617190893.zip",
+      "copia_sha256": "7fbc3db0bb2d90d557fc7962cdb787c371e4803a4fc04b31913030dc2183ca9d",
+      "sha256": "7fbc3db0bb2d90d557fc7962cdb787c371e4803a4fc04b31913030dc2183ca9d",
+      "tamano_bytes": 608
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40604431189-12780855436_5c52556cd375.zip",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/ddd-decision-40604431189-12780855436.zip",
+      "copia_sha256": "5c52556cd37593c6e7c49cafcdd0faeb159993bd3f1f52b491b718d729a4e8b3",
+      "sha256": "5c52556cd37593c6e7c49cafcdd0faeb159993bd3f1f52b491b718d729a4e8b3",
+      "tamano_bytes": 596
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40604483629-12779592950_061148d8d521.zip",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/ddd-decision-40604483629-12779592950.zip",
+      "copia_sha256": "061148d8d521447bb8610f62f12573af2f34df7ae72c8167cfe779bcd04d136a",
+      "sha256": "061148d8d521447bb8610f62f12573af2f34df7ae72c8167cfe779bcd04d136a",
+      "tamano_bytes": 606
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40604535110-12780207255_3c4c70eddfbe.zip",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/ddd-decision-40604535110-12780207255.zip",
+      "copia_sha256": "3c4c70eddfbebc6bdc2faf8533fd406d7d8ac125ec18cffb652452e00b24a2d6",
+      "sha256": "3c4c70eddfbebc6bdc2faf8533fd406d7d8ac125ec18cffb652452e00b24a2d6",
+      "tamano_bytes": 597
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40656036271-12803283822_ca0e1d0b9434.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-decision-40656036271-12803283822.zip",
+      "copia_sha256": "ca0e1d0b9434014532e984199ee49f334427604a658b43b29eb5a79abaa3a4ec",
+      "sha256": "ca0e1d0b9434014532e984199ee49f334427604a658b43b29eb5a79abaa3a4ec",
+      "tamano_bytes": 591
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40656036271-12803329971_2dfa8196b570.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-decision-40656036271-12803329971.zip",
+      "copia_sha256": "2dfa8196b570e0c1bc6bf82ba711c2b83c3f99856f37403e05242bdee939af0b",
+      "sha256": "2dfa8196b570e0c1bc6bf82ba711c2b83c3f99856f37403e05242bdee939af0b",
+      "tamano_bytes": 590
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40656175842-12803817264_821efd444271.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-decision-40656175842-12803817264.zip",
+      "copia_sha256": "821efd44427131aef6105cfa517ba8359c56ada51e787974db7b6ee91e312633",
+      "sha256": "821efd44427131aef6105cfa517ba8359c56ada51e787974db7b6ee91e312633",
+      "tamano_bytes": 601
+    },
+    {
+      "clave": "arc-p/m06/ddd-decision-40656175842-12804867700_59a5428feba9.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-decision-40656175842-12804867700.zip",
+      "copia_sha256": "59a5428feba91e334f7301e3b2a81fcf40e8a6ea355c00f800bdceb9413575e1",
+      "sha256": "59a5428feba91e334f7301e3b2a81fcf40e8a6ea355c00f800bdceb9413575e1",
+      "tamano_bytes": 602
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-40604431189-12780227850_cc0569c83f84.zip",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/ddd-source-package-40604431189-12780227850.zip",
+      "copia_sha256": "cc0569c83f84e585356fec9d92a15353a3935ab3a29b78ff07c5fb2b1911ca96",
+      "sha256": "cc0569c83f84e585356fec9d92a15353a3935ab3a29b78ff07c5fb2b1911ca96",
+      "tamano_bytes": 699409
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-40604483629-12779473707_9937688aab35.zip",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/ddd-source-package-40604483629-12779473707.zip",
+      "copia_sha256": "9937688aab351573fb0c63117975d62df8db31d660d2202c52ce6a5e75dadf16",
+      "sha256": "9937688aab351573fb0c63117975d62df8db31d660d2202c52ce6a5e75dadf16",
+      "tamano_bytes": 12413530
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-40604535110-12780776079_0d4d673cadfb.zip",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/ddd-source-package-40604535110-12780776079.zip",
+      "copia_sha256": "0d4d673cadfb16c2fedb040a54540c6a6187efeb6107abea7c54b5f935c18506",
+      "sha256": "0d4d673cadfb16c2fedb040a54540c6a6187efeb6107abea7c54b5f935c18506",
+      "tamano_bytes": 3745544
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-40656036271-12803214033_03b32288be08.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-source-package-40656036271-12803214033.zip",
+      "copia_sha256": "03b32288be08290c304bf5713f1917c964c3137a5a742c9acbe2f828945e4ee0",
+      "sha256": "03b32288be08290c304bf5713f1917c964c3137a5a742c9acbe2f828945e4ee0",
+      "tamano_bytes": 82129868
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-40656036271-12804047505_d5759c21868a.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-source-package-40656036271-12804047505.zip",
+      "copia_sha256": "d5759c21868a7e7f1ab8af4860ab82c284a7d945fbe8db2610aa186bb44e10c7",
+      "sha256": "d5759c21868a7e7f1ab8af4860ab82c284a7d945fbe8db2610aa186bb44e10c7",
+      "tamano_bytes": 82129868
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-40656175842-12804406947_dbc818f93185.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-source-package-40656175842-12804406947.zip",
+      "copia_sha256": "dbc818f93185bd5c4b538f77f8b7e566cd3850664e281b970f9a7a88983e4981",
+      "sha256": "dbc818f93185bd5c4b538f77f8b7e566cd3850664e281b970f9a7a88983e4981",
+      "tamano_bytes": 81051481
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-40656175842-12805191412_736d72a4f9a9.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-source-package-40656175842-12805191412.zip",
+      "copia_sha256": "736d72a4f9a9ff7380e8cafc41f91f8d84dad59e84df8e2ac472528594fa42bf",
+      "sha256": "736d72a4f9a9ff7380e8cafc41f91f8d84dad59e84df8e2ac472528594fa42bf",
+      "tamano_bytes": 81051481
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-aragon-2025-40656036271-12802833707_5ae11fd04391.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-source-package-aragon-2025-40656036271-12802833707.zip",
+      "copia_sha256": "5ae11fd043912cbbb5de15fe42c0616d81dc9d31fafc37ff616b2833ee4f24e7",
+      "sha256": "5ae11fd043912cbbb5de15fe42c0616d81dc9d31fafc37ff616b2833ee4f24e7",
+      "tamano_bytes": 82129868
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-cantabria-2025-40241638106-12617190596_b496db543f7b.zip",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/ddd-source-package-cantabria-2025-40241638106-12617190596.zip",
+      "copia_sha256": "b496db543f7baedf4d6d56fdb1f11aa00ea0b6c55ae3768fa22db295ebe56ed9",
+      "sha256": "b496db543f7baedf4d6d56fdb1f11aa00ea0b6c55ae3768fa22db295ebe56ed9",
+      "tamano_bytes": 699409
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-castilla_la_mancha-2025-40241650464-12616699615_a8e5085e5050.zip",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/ddd-source-package-castilla_la_mancha-2025-40241650464-12616699615.zip",
+      "copia_sha256": "a8e5085e5050aafbe7ce02564f0337c7fccfb0a57d4e13dd46526959a4a5d5a1",
+      "sha256": "a8e5085e5050aafbe7ce02564f0337c7fccfb0a57d4e13dd46526959a4a5d5a1",
+      "tamano_bytes": 12413530
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-extremadura-2025-40656175842-12804355650_e0da49a004c1.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-source-package-extremadura-2025-40656175842-12804355650.zip",
+      "copia_sha256": "e0da49a004c130e76b67e1c2251956a6d7b77d6b5e2912b09459829e9a7e28ec",
+      "sha256": "e0da49a004c130e76b67e1c2251956a6d7b77d6b5e2912b09459829e9a7e28ec",
+      "tamano_bytes": 81051481
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-galicia-2025-40132266803-12575467528_45b33afd498b.zip",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/ddd-source-package-galicia-2025-40132266803-12575467528.zip",
+      "copia_sha256": "45b33afd498bdbff34b7397c60b799edc9aa7c9b9fc60364444fd43e15ddd4ee",
+      "sha256": "45b33afd498bdbff34b7397c60b799edc9aa7c9b9fc60364444fd43e15ddd4ee",
+      "tamano_bytes": 3745544
+    },
+    {
+      "clave": "arc-p/m06/ddd-source-package-principado_de_asturias-2025-40132061626-12574909730_9dbaff46b33d.zip",
+      "copia_clave": "release:almacen-m06-principado_de_asturias-40241852045/ddd-source-package-principado_de_asturias-2025-40132061626-12574909730.zip",
+      "copia_sha256": "9dbaff46b33d2695c04fb520d840252dd9f15f4aa7036b15619e81f90f1d38c5",
+      "sha256": "9dbaff46b33d2695c04fb520d840252dd9f15f4aa7036b15619e81f90f1d38c5",
+      "tamano_bytes": 1663660
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40241852045-M05-12617243623_8d81f282118c.zip",
+      "copia_clave": "release:almacen-m06-principado_de_asturias-40241852045/ddd-state-40241852045-M05-12617243623.zip",
+      "copia_sha256": "8d81f282118c0517642998e84ec21663f6c9684933c4c02a843d7499b791271c",
+      "sha256": "8d81f282118c0517642998e84ec21663f6c9684933c4c02a843d7499b791271c",
+      "tamano_bytes": 67145210
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40241852045-M06-12617573407_9e8a8aa21962.zip",
+      "copia_clave": "release:almacen-m06-principado_de_asturias-40241852045/ddd-state-40241852045-M06-12617573407.zip",
+      "copia_sha256": "9e8a8aa21962dea749fd4db1b0c357216a4ac901dab8351cc6be294e74676cdd",
+      "sha256": "9e8a8aa21962dea749fd4db1b0c357216a4ac901dab8351cc6be294e74676cdd",
+      "tamano_bytes": 68915864
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40604431189-M05-12780807331_db6c02520820.zip",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/ddd-state-40604431189-M05-12780807331.zip",
+      "copia_sha256": "db6c025208200b6e82095921a23d92ab19088c2f9a6a668bf8ed06d88758a064",
+      "sha256": "db6c025208200b6e82095921a23d92ab19088c2f9a6a668bf8ed06d88758a064",
+      "tamano_bytes": 2253115
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40604431189-M06-12779789644_232a101d1146.zip",
+      "copia_clave": "release:almacen-m06-cantabria-40604431189/ddd-state-40604431189-M06-12779789644.zip",
+      "copia_sha256": "232a101d11467d89c3be9e3a359c64f1e78305e57b4def7cfcd0de82b60891fa",
+      "sha256": "232a101d11467d89c3be9e3a359c64f1e78305e57b4def7cfcd0de82b60891fa",
+      "tamano_bytes": 3053642
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40604483629-M05-12779614381_0c43452d4f61.zip",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/ddd-state-40604483629-M05-12779614381.zip",
+      "copia_sha256": "0c43452d4f616cefe52380c2e7d20f38db34f7ddb072bddc71d287d2cae5b2fc",
+      "sha256": "0c43452d4f616cefe52380c2e7d20f38db34f7ddb072bddc71d287d2cae5b2fc",
+      "tamano_bytes": 23777110
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40604483629-M06-12779754938_ea98d1cef015.zip",
+      "copia_clave": "release:almacen-m06-castilla_la_mancha-40604483629/ddd-state-40604483629-M06-12779754938.zip",
+      "copia_sha256": "ea98d1cef0153f1f5201756a8dca0e8943637e843b37702d64ca6f851b7a8a8d",
+      "sha256": "ea98d1cef0153f1f5201756a8dca0e8943637e843b37702d64ca6f851b7a8a8d",
+      "tamano_bytes": 28580512
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40604535110-M05-12779574698_de5d7cf6f8fb.zip",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/ddd-state-40604535110-M05-12779574698.zip",
+      "copia_sha256": "de5d7cf6f8fb12296619b52fd6ba2f55f424da7054c8bf650569dad7032f85cb",
+      "sha256": "de5d7cf6f8fb12296619b52fd6ba2f55f424da7054c8bf650569dad7032f85cb",
+      "tamano_bytes": 12329133
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40604535110-M06-12780638870_b734e29e58f7.zip",
+      "copia_clave": "release:almacen-m06-galicia-40604535110/ddd-state-40604535110-M06-12780638870.zip",
+      "copia_sha256": "b734e29e58f7a2f4af3161058971508c356f783832d5212535d9ab7bd5b0fe4d",
+      "sha256": "b734e29e58f7a2f4af3161058971508c356f783832d5212535d9ab7bd5b0fe4d",
+      "tamano_bytes": 16333221
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40656036271-M05-12805520539_01725a1a756a.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-state-40656036271-M05-12805520539.zip",
+      "copia_sha256": "01725a1a756aa63261ee4df37523ad2a36df00ab899f50ef5959cadc29eb6b1b",
+      "sha256": "01725a1a756aa63261ee4df37523ad2a36df00ab899f50ef5959cadc29eb6b1b",
+      "tamano_bytes": 89416116
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40656036271-M06-12805600704_77ec092206d9.zip",
+      "copia_clave": "release:almacen-m06-aragon-40656036271/ddd-state-40656036271-M06-12805600704.zip",
+      "copia_sha256": "77ec092206d9ca47db9814d64310cd8d728075851179584933a42ca94953d34b",
+      "sha256": "77ec092206d9ca47db9814d64310cd8d728075851179584933a42ca94953d34b",
+      "tamano_bytes": 92772782
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40656175842-M05-12806057223_db874770b8da.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-state-40656175842-M05-12806057223.zip",
+      "copia_sha256": "db874770b8dab75fd6fb5c7d8f081826349aa486e459d9e57100b228e9cf61af",
+      "sha256": "db874770b8dab75fd6fb5c7d8f081826349aa486e459d9e57100b228e9cf61af",
+      "tamano_bytes": 89568719
+    },
+    {
+      "clave": "arc-p/m06/ddd-state-40656175842-M06-12806705160_ab3dcff900e8.zip",
+      "copia_clave": "release:almacen-m06-extremadura-40656175842/ddd-state-40656175842-M06-12806705160.zip",
+      "copia_sha256": "ab3dcff900e876241dc25dbfa1ae24c83acfe9ac89d3f59a2c8c67cec5eb7faa",
+      "sha256": "ab3dcff900e876241dc25dbfa1ae24c83acfe9ac89d3f59a2c8c67cec5eb7faa",
+      "tamano_bytes": 92684030
+    },
+    {
+      "clave": "ci-productos/territorial/47367120519/ddd-source-package-aut18-2025-47367120519.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 73201525
+    },
+    {
+      "clave": "ci-productos/territorial/47367120519/ddd-source-package-aut18-2025-47367120519.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47367120519/ddd-source-package-aut19-2025-47367120519.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 73531008
+    },
+    {
+      "clave": "ci-productos/territorial/47367120519/ddd-source-package-aut19-2025-47367120519.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-puerta-territorial_source-47507292269-campaign-47507292269-1--01--aut18.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 443
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-puerta-territorial_source-47507292269-campaign-47507292269-1--01--aut18.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-puerta-territorial_source-47507292269-campaign-47507292269-1--01--aut19.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 441
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-puerta-territorial_source-47507292269-campaign-47507292269-1--01--aut19.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-source-package-aut18-2025-47507292269.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 73201552
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-source-package-aut18-2025-47507292269.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-source-package-aut19-2025-47507292269.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 73531003
+    },
+    {
+      "clave": "ci-productos/territorial/47507292269/ddd-source-package-aut19-2025-47507292269.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-checkpoint-selection-47519861522-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 441
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-checkpoint-selection-47519861522-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 277
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-decision-47519861522-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 639
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-decision-47519861522-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 80
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-decision-47519861522-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 639
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-decision-47519861522-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 80
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-electoral-package-aut03-2025-47519861522.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 70573
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-electoral-package-aut03-2025-47519861522.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 569
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-fuentes-47519861522-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 157247
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-fuentes-47519861522-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 644
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-fuentes-47519861522-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 157236
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-fuentes-47519861522-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 644
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-generation-preflight-aut03-47519861522.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 2019
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-generation-preflight-aut03-47519861522.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 104
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-internal-units-47519861522-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1238248
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-internal-units-47519861522-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 283
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-internal-units-47519861522-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1238253
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-internal-units-47519861522-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 283
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-official-inputs-47519861522-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1653939
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-official-inputs-47519861522-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 180
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-official-inputs-47519861522-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1653938
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-official-inputs-47519861522-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 180
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-pre-m04-persistence-aut03-47519861522.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 448
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-pre-m04-persistence-aut03-47519861522.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 107
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-puerta-territorial_source-47519861522-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 439
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-puerta-territorial_source-47519861522-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-source-package-47519861522-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 76863049
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-source-package-47519861522-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-source-package-47519861522-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 76863049
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-source-package-47519861522-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-source-package-aut03-2025-47519861522.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 76863049
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-source-package-aut03-2025-47519861522.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M01-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78098184
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M01-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 663
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M01-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78098228
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M01-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 663
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M02-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78121233
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M02-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 952
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M02-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78121281
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M02-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 952
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78150168
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1238
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78150167
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1238
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03U-campaign-47519861522-1--00--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 79387907
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03U-campaign-47519861522-1--00--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1444
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03U-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 79388024
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M03U-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 1444
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M04-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 80640623
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M04-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 2045
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M05-campaign-47519861522-1--01--aut03.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 81888778
+    },
+    {
+      "clave": "ci-productos/territorial/47519861522/ddd-state-47519861522-M05-campaign-47519861522-1--01--aut03.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 2541
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-checkpoint-selection-47552418059-campaign-47552418059-1--01--aut02.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 439
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-checkpoint-selection-47552418059-campaign-47552418059-1--01--aut02.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 277
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-checkpoint-selection-47552418059-campaign-47552418059-1--01--aut07.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 429
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-checkpoint-selection-47552418059-campaign-47552418059-1--01--aut07.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 277
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-checkpoint-selection-47552418059-campaign-47552418059-1--01--aut12.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 438
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-checkpoint-selection-47552418059-campaign-47552418059-1--01--aut12.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 277
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-electoral-package-aut02-2025-47552418059.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78994
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-electoral-package-aut02-2025-47552418059.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 561
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-electoral-package-aut07-2025-47552418059.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 188033
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-electoral-package-aut07-2025-47552418059.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 561
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-electoral-package-aut12-2025-47552418059.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 207252
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-electoral-package-aut12-2025-47552418059.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 841
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut02.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 442
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut02.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut07.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 442
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut07.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut12.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 442
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut12.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut17.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 438
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-puerta-territorial_source-47552418059-campaign-47552418059-1--01--aut17.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 78
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut02-2025-47552418059.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 81179308
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut02-2025-47552418059.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut07-2025-47552418059.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 90373548
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut07-2025-47552418059.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut12-2025-47552418059.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 82021746
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut12-2025-47552418059.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut17-2025-47552418059.tar.gz",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 74598854
+    },
+    {
+      "clave": "ci-productos/territorial/47552418059/ddd-source-package-aut17-2025-47552418059.tar.gz.indice",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 167
+    },
+    {
+      "clave": "versiones-web/46674808241.1/sitio.tar",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 919869440
+    },
+    {
+      "clave": "versiones-web/46674808241.1/version.json",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 384
+    },
+    {
+      "clave": "versiones-web/46696014465.1/sitio.tar",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 919869440
+    },
+    {
+      "clave": "versiones-web/46696014465.1/version.json",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 384
+    },
+    {
+      "clave": "versiones-web/46851518082.1/sitio.tar",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 919869440
+    },
+    {
+      "clave": "versiones-web/46851518082.1/version.json",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 384
+    },
+    {
+      "clave": "versiones-web/46916831880.1/sitio.tar",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 919879680
+    },
+    {
+      "clave": "versiones-web/46916831880.1/version.json",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 384
+    },
+    {
+      "clave": "versiones-web/47555566252.1/sitio.tar",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 919838720
+    },
+    {
+      "clave": "versiones-web/47555566252.1/version.json",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 384
+    },
+    {
+      "clave": "versiones-web/47604168866.1/sitio.tar",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 924538880
+    },
+    {
+      "clave": "versiones-web/47604168866.1/version.json",
+      "copia_clave": "",
+      "copia_sha256": "",
+      "sha256": "",
+      "tamano_bytes": 384
+    }
+  ],
+  "bytes_borrados": 8284649249,
+  "bytes_lista": 8284649249,
+  "claves": 155,
+  "desajustes": [],
+  "ejecutar": true,
+  "error": null,
+  "fecha": "2026-12-09T13:33:45Z"
+}
