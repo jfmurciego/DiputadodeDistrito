@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1020
+Versión: 1.0.1021
 Fecha: 2026-12-09
-Alcance: T-781 — El Censo 2011 llega como donante a la 00 de 2011-11
+Alcance: T-782 — El «Ensayo en seco de la época» mide las provincias apartadas por votos (D-158 con datos)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-09_claude-t781-censo2011-donante.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:807370afee58da0ef2bbac71b0b8d89b7f3089bb
+Cambios/motivo: entrada documentacion/registro/2026-12-09_claude-t782-ensayo-apartadas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:27758b10d263ac83667ee9553ddc2f98a49b0580
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:807370afee58da0ef2bbac71b0b8d89b7f3089bb
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1021 · [2026-12-09 — T-782 — El «Ensayo en seco de la época» mide las provincias apartadas por votos (D-158 con datos)](registro/2026-12-09_claude-t782-ensayo-apartadas.md)
 - 1.0.1020 · [2026-12-09 — T-781 — El Censo 2011 llega como donante a la 00 de 2011-11](registro/2026-12-09_claude-t781-censo2011-donante.md)
 - 1.0.1019 · [2026-12-09 — T-780 — Medir los votos de secciones sin geometría en el seccionado del año](registro/2026-12-09_claude-t780-votos-sin-geometria.md)
 - 1.0.1018 · [2026-12-09 — Coordinador — lecciones 06-09/12](registro/2026-12-09_coordinador-lecciones-09-12.md)
