@@ -3,10 +3,12 @@
 """Resolutores de P70 Archivo (T-368, D-131/D-132): el botón pide solo territorio y elección; el código resuelve lo técnico.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 (T-760): la lista de poda aprobada pasa a ola2_borrar.csv (aprobada por el propietario el 09-12 en el chat del Planificador: 155 claves, 8,3 GB, sha 5874c52b…).
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolutores de P70 Archivo
-FECHA: 2026-12-07
+FECHA: 2026-12-09
+ANTERIOR: archivo/legacy/herramientas/p70_resolver_v1.0.1_20261207.py
 ESTADO: candidato
 CAMBIOS: 1.0.0: fichero nuevo (T-368).
 QUÉ HACE: `paquete-p10 <territorio>` imprime el run de P10 cuyo paquete de fuentes es el vigente en el catálogo de procedencia;
@@ -31,7 +33,7 @@ sys.path.insert(0, str(ROOT / "motor"))
 CATALOGO = "orchestracion/catalogo_procedencia.json"
 REGISTRO = "configuracion/registro_electoral.yaml"
 VISOR = "orchestracion/publicaciones_visor.json"
-LISTA_PODA = "archivo/docs/ESTUDIOS/T145_PODA_R2/ola1_borrar.csv"
+LISTA_PODA = "archivo/docs/ESTUDIOS/T145_PODA_R2/ola2_borrar.csv"
 SHA_PODA = "archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_APROBADO.txt"
 _MES = re.compile(r"^\d{4}-(0[1-9]|1[0-2])$")
 _TERR = re.compile(r"^[a-z0-9_]+$")
