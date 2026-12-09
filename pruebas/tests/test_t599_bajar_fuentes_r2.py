@@ -164,8 +164,8 @@ class BajarFuentes(unittest.TestCase):
         self.assertIn("['fuentes']['29005.csv']['sha256']", texto)
         self.assertRegex(texto, r'29005\.csv "\$D/29005\.csv" "\$SHA29005" 29005\.csv')
         self.assertIn("D-198: PARAR e informar", texto)
-        self.assertIn("VERSIÓN: 1.3.7", texto)
-        self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.5_20261207.sh", texto)
+        self.assertIn("VERSIÓN: 1.3.8", texto)
+        self.assertIn("ANTERIOR: legacy/bajar_fuentes_t365_v1.3.7_20261209.sh", texto)
 
 
 if __name__ == "__main__":
