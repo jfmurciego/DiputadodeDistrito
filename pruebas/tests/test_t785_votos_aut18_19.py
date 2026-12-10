@@ -2,13 +2,15 @@
 # -*- coding: utf-8 -*-
 """T-785: `reagregar_votos_aut.preparar` regenera aut18 y aut19 (Asambleas de Ceuta y Melilla) por la vía de ÁRBOL, sin red ni R2.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-10 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-10 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t785_votos_aut18_19_v1.0.0_20261210.py
+CAMBIOS: 1.0.1 (T-785 2/2): la raíz de prueba lleva la tabla de homologación vigente y se comprueba que `preparar` estampa su sha256.
 
 Usa los recortes oficiales de Interior ya versionados (datos/fuentes/infoelectoral_asambleas_2023, sha256 de cada recorte en ORIGEN.json) en una raíz
 temporal. Los valores esperados son los literales del registro de T-746e (votos de entrada y total oficial de la Asamblea); no se recalculan.
 Controles negativos: recorte alterado (sha256 distinto), recorte alterado con su sha corregido (los ficheros ya no cuadran) y run sin composición;
 en todos falla cerrado y el destino instalado queda intacto.
 """
+import hashlib
 import json
 import os
 import shutil
@@ -34,6 +36,7 @@ class Base(unittest.TestCase):
         self.raiz.mkdir()
         os.symlink(ROOT / "motor", self.raiz / "motor")
         shutil.copytree(ROOT / ORIGEN, self.raiz / ORIGEN)
+        shutil.copytree(ROOT / "datos/homologacion_siglas", self.raiz / "datos/homologacion_siglas")
         for aut in ESPERADO:
             shutil.copytree(ROOT / rv.SALIDA / aut, self.raiz / rv.SALIDA / aut)
         self.trabajo = Path(self.tmp.name) / "trabajo"
@@ -52,6 +55,7 @@ class ViaArbol(Base):
                 m = json.loads((r["origen"] / "202305/MANIFEST.json").read_text(encoding="utf-8"))
                 self.assertEqual(m["run_m08"], RUN)
                 self.assertTrue(m["cuadre"]["ok"])
+                self.assertEqual(m["homologacion_sha256"], hashlib.sha256((ROOT / rv.HOMOLOGACION).read_bytes()).hexdigest())
                 self.assertEqual((m["cuadre"]["votos_entrada"], m["cuadre"]["votos_salida"], m["cuadre"]["total_oficial"]), (entrada, entrada, oficial))
                 self.assertEqual((r["origen"] / f"202305/{aut}_partidos.csv").read_bytes(),
                                  (ROOT / rv.SALIDA / aut / f"202305/{aut}_partidos.csv").read_bytes())
@@ -83,7 +87,6 @@ class ViaArbol(Base):
         f.write_bytes(("\n".join(filas) + "\n").encode("latin-1"))
         o = self.raiz / ORIGEN / "ORIGEN.json"
         info = json.loads(o.read_text(encoding="utf-8"))
-        import hashlib
         info["recortes"]["10042305_18_19.DAT"]["sha256"] = hashlib.sha256(f.read_bytes()).hexdigest()
         o.write_text(json.dumps(info), encoding="utf-8")
         antes = (self.raiz / rv.SALIDA / "aut18/202305/aut18_partidos.csv").read_bytes()

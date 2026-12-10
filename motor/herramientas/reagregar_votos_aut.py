@@ -3,7 +3,8 @@
 """Regenera los votos de una autonómica vigente sobre el run M08 vigente, con las fuentes del INE bajadas de R2 por sha256 (T-747a).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.6 · FECHA: 2026-12-10 · ESTADO: candidato
+VERSIÓN: 1.0.7 · FECHA: 2026-12-10 · ESTADO: candidato
+CAMBIOS: 1.0.7 (T-785): (1) `preparar` estampa `homologacion_sha256` (sha256 de datos/homologacion_siglas/homologacion_siglas_autonomicas.csv vigente al generar) en el MANIFEST de cada elección que produce; (2) AL_DIA (decisión del Planificador): una comunidad oficial sin vía NO falla solo si se cumplen LAS TRES condiciones —run_m08 del MANIFEST == run pedido; procedencia oficial con sha256 de fuente registrado; `homologacion_sha256` del MANIFEST == el de la tabla vigente—; entonces no regenera ni instala (`AL_DIA`). Si falta o difiere cualquiera, `VIA_NO_SOPORTADA` con el motivo. Nunca se escribe un sha a mano.
 CAMBIOS: 1.0.6 (T-785): vía de ÁRBOL para aut18 y aut19 (Asambleas de Ceuta y Melilla): `preparar` las regenera con `adaptador_infoelectoral_asambleas_2023.construir(aut, run=…)` desde los recortes oficiales versionados (sha256 verificado), sin R2, sin seccionado ni padrón y sin red. Mismos controles: cuadre.ok, run pedido y composición del run presente; cualquier fallo es VotosError y no se instala nada.
 CAMBIOS: 1.0.5 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.4 (T-747d, D-198 y D-291; y a petición del Operador, las siglas sin homologar se IMPRIMEN en el log —comunidad, elección, sigla, votos— antes de fallar): la vía del Observatorio (aut02, aut07) trabaja SIEMPRE con la copia fijada en R2 por sha256 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`; los ficheros son los que lista `fuentes.observatorio` del MANIFEST vigente) y la reagregación corre en modo solo-caché (`DDD_OBS_SOLO_CACHE=1`). Una copia de R2 con otro sha256 que el MANIFEST, un fallo de R2 que no es «no existe» o un MANIFEST sin huellas: `OBSERVATORIO_COPIA_NO_FIJADA` (fallo cerrado). PRIMERA VEZ (decisión del propietario 06-12 vía D-291): si el objeto NO existe en R2 se toma la versión ACTUAL del sitio y solo se FIJA en R2 (con su sha256, sin pisar nada) DESPUÉS de superar cuadre, siglas y control: un rechazo no deja objetos nuevos que bloqueen el reintento; el MANIFEST recoge la huella nueva. Un objeto de R2 que difiere del MANIFEST se acepta solo si coincide con la versión actual (intento anterior sin instalar). El informe con distritos sensibles se acepta con una decisión registrada en `motor/configuracion/observatorio_aceptado.json` (sha256 del informe); sin ella, o sin lo publicado para comparar, fallo cerrado. Cada par escribe `DIFERENCIAS_OBSERVATORIO_<AAAAMM>.md` (huellas nuevas y votos por partido antes → ahora) y pasa un CONTROL de sensibilidad: si la distancia entre dos partidos consecutivos de los cuatro primeros de un distrito no supera lo que sus votos regionales han cambiado, los votos nuevos podrían cambiar el ganador o el escaño: `CAMBIO_DE_RESULTADO_POSIBLE`, fallo cerrado con informe, nada se instala.
@@ -11,7 +12,7 @@ CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada (también ante una excepción 
 CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: archivo/legacy/herramientas/reagregar_votos_aut_v1.0.5_20261206.py
+ANTERIOR: archivo/legacy/herramientas/reagregar_votos_aut_v1.0.6_20261210.py
 MOTIVO: tras cada P00 que cambia el run M08 vigente de una autonómica, los votos de `datos/resultados/doble_vuelta_autonomicas/<aut>/` quedan
   sobre el mapa anterior (`VOTOS_DE_OTRO_MAPA`, T-746). Reagregar exige el seccionado INE (2025 y el de la elección) y el padrón 65034, que la nube
   no puede bajar del INE (falta el intermedio FNMT): salen de R2 con el sha256 de `motor/orchestracion/fuentes_r2.json`, nunca del INE directo.
@@ -44,6 +45,7 @@ sys.path.insert(0, str(ROOT / "motor/herramientas"))
 SALIDA = "datos/resultados/doble_vuelta_autonomicas"
 FUENTES = "orchestracion/fuentes_r2.json"
 INDICE_OBSERVATORIO = "datos/fuentes/observatorio_autonomicas/index.json"
+HOMOLOGACION = "datos/homologacion_siglas/homologacion_siglas_autonomicas.csv"
 CALENDARIO = "configuracion/calendario_autonomicas.csv"
 OFICIALES = {"aut12": "herramientas/reagregacion_autonomicas_oficial.py"}  # vías oficiales con adaptador propio aquí
 OBSERVATORIO = "herramientas/reagregacion_autonomicas.py"
@@ -55,9 +57,46 @@ class VotosError(Exception):
     pass
 
 
-def _procedencia_vigente(aut: str, raiz: Path) -> str | None:
+def _manifest_vigente(aut: str, raiz: Path) -> dict:
     for f in sorted((raiz / SALIDA / aut).glob("[0-9]*/MANIFEST.json")):
-        return json.loads(f.read_text(encoding="utf-8")).get("procedencia")
+        return json.loads(f.read_text(encoding="utf-8"))
+    return {}
+
+
+def _procedencia_vigente(aut: str, raiz: Path) -> str | None:
+    return _manifest_vigente(aut, raiz).get("procedencia")
+
+
+def _sha_homologacion(raiz: Path) -> str:
+    """sha256 de la tabla de homologación de siglas vigente (T-785). Sin tabla no hay votos homologables: falla cerrado."""
+    f = raiz / HOMOLOGACION
+    if not f.is_file():
+        raise VotosError(f"HOMOLOGACION_AUSENTE: no existe {HOMOLOGACION}")
+    return hashlib.sha256(f.read_bytes()).hexdigest()
+
+
+def _shas_fuente(fuentes: object) -> list[str]:
+    """sha256 (64 hex) de las fuentes del MANIFEST, sin contar la composición del run (que no es una fuente electoral)."""
+    if isinstance(fuentes, dict):
+        return [h for k, v in fuentes.items() if k != "composicion" for h in _shas_fuente(v)]
+    if isinstance(fuentes, list):
+        return [h for v in fuentes for h in _shas_fuente(v)]
+    return [fuentes] if isinstance(fuentes, str) and re.fullmatch(r"[0-9a-f]{64}", fuentes) else []
+
+
+def _motivo_no_al_dia(aut: str, run: str, raiz: Path) -> str | None:
+    """None si se cumplen las TRES condiciones de AL_DIA (T-785); si no, el motivo de la primera que falla."""
+    m = _manifest_vigente(aut, raiz)
+    if str(m.get("run_m08")) != str(run):
+        return f"el MANIFEST vigente es del run {m.get('run_m08')} y se pidió {run}"
+    if m.get("procedencia") != "oficial" or not _shas_fuente(m.get("fuentes")):
+        return "el MANIFEST no es oficial con el sha256 de su fuente registrado"
+    registrado = m.get("homologacion_sha256")
+    if not registrado:
+        return "el MANIFEST no registra homologacion_sha256 (se generó antes de T-785)"
+    vigente = _sha_homologacion(raiz)
+    if registrado != vigente:
+        return f"homologacion_sha256 del MANIFEST ({registrado[:12]}…) distinto del de la tabla vigente ({vigente[:12]}…)"
     return None
 
 
@@ -304,7 +343,24 @@ def _preparar_arbol(aut: str, run: str, trabajo: Path, raiz: Path) -> dict:
     return {"aut": aut, "run": str(run), "eleccion": ad.ELECCION, "procedencia": m.get("procedencia"), "origen": salida / aut}
 
 
-def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None) -> dict:
+def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, *args, **kw) -> dict:
+    """Reagrega `aut` sobre `run` y estampa `homologacion_sha256` en su MANIFEST; o, si es una comunidad oficial sin vía pero AL_DIA, devuelve `origen: None`
+    (no hay nada que instalar). Una oficial sin vía que no está AL_DIA es `VIA_NO_SOPORTADA` con el motivo."""
+    if _procedencia_vigente(aut, raiz) == "oficial" and aut not in OFICIALES and aut not in ARBOL:
+        motivo = _motivo_no_al_dia(aut, run, raiz)
+        if motivo is not None:
+            raise VotosError(f"VIA_NO_SOPORTADA {aut}: procedencia oficial sin adaptador en esta herramienta; no está AL_DIA: {motivo}")
+        return {"aut": aut, "run": str(run), "eleccion": next(iter(sorted((raiz / SALIDA / aut).glob("[0-9]*"))), Path("?")).name,
+                "procedencia": "oficial", "origen": None, "al_dia": True}
+    r = _preparar(aut, run, trabajo, raiz, *args, **kw)
+    mf = r["origen"] / r["eleccion"] / "MANIFEST.json"
+    m = json.loads(mf.read_text(encoding="utf-8"))
+    m["homologacion_sha256"] = _sha_homologacion(raiz)
+    mf.write_text(json.dumps(m, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    return r
+
+
+def _preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None) -> dict:
     """Reagrega `aut` sobre `run` en la carpeta de trabajo y comprueba; NO toca `raiz`. Devuelve {aut, run, eleccion, procedencia, origen}."""
     proc = _procedencia_vigente(aut, raiz)
     if aut in ARBOL and proc == "oficial":
@@ -411,7 +467,9 @@ def instalar(aut: str, origen: Path, raiz: Path = ROOT) -> None:
 def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None) -> dict:
     """Una comunidad: `preparar` + `instalar`. Lanza VotosError sin tocar `raiz` si algo no está en regla."""
     r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs, vivo_obs, subir_obs)
-    instalar(aut, r.pop("origen"), raiz)
+    origen = r.pop("origen")
+    if origen is not None:  # AL_DIA: nada que instalar
+        instalar(aut, origen, raiz)
     return r
 
 
@@ -422,7 +480,9 @@ def procesar(pares: list[tuple[str, str]], trabajo: Path, raiz: Path = ROOT, baj
     for aut, run in pares:
         try:
             r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs, vivo_obs, subir_obs)
-            instalar(aut, r.pop("origen"), raiz)
+            origen = r.pop("origen")
+            if origen is not None:  # AL_DIA: nada que instalar
+                instalar(aut, origen, raiz)
             hechos.append(r)
         except VotosError as e:
             fallos.append(str(e))
@@ -446,7 +506,7 @@ def main(argv=None) -> int:
         pares.append((aut, run))
     hechos, fallos = procesar(pares, a.trabajo)
     for r in hechos:
-        print(f"VOTOS_AUT {r['aut']} run={r['run']} eleccion={r['eleccion']} procedencia={r['procedencia']} ok")
+        print(f"VOTOS_AUT {r['aut']} run={r['run']} eleccion={r['eleccion']} procedencia={r['procedencia']} {'AL_DIA (sin cambios)' if r.get('al_dia') else 'ok'}")
     for f in fallos:
         print(f"::error::{f}")
     return 1 if fallos else 0
