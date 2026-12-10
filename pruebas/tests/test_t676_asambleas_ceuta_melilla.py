@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de las Asambleas de Ceuta (aut18) y Melilla (aut19) 2023 (T-676)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-10 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-785): `homologacion_sha256` es un campo que estampa `reagregar_votos_aut.preparar` al regenerar el MANIFEST, no lo produce el adaptador: se excluye del cotejo con la reconstrucción desde los recortes y se comprueba solo su formato (64 hex). Cualquier otra diferencia sigue fallando.
+ANTERIOR: archivo/legacy/tests/test_t676_asambleas_ceuta_melilla_v1.0.0_20261202.py
 FUNCIÓN: el cuadre se comprueba LEYENDO los ficheros oficiales de Interior (07 y 08 de totales de comunidad, 09 de mesas) con un lector propio del test
   (posiciones del documento FICHEROS.doc), no con el código del adaptador ni con literales sueltos. El CERA derivado (total oficial − suma de mesas) lo decidió
   el Planificador (T-676/T-681); el MANIFEST lo declara derivado, no oficial.
@@ -79,6 +80,13 @@ class Fuentes(unittest.TestCase):
 class Votos(unittest.TestCase):
     def man(self, aut):
         return json.loads((SALIDA / aut / "202305/MANIFEST.json").read_text(encoding="utf-8"))
+
+    def man_sin_estampa(self, aut):
+        """MANIFEST versionado sin `homologacion_sha256` (lo estampa `preparar`, T-785): de ese campo solo se exige el formato (64 hex), si está."""
+        m = self.man(aut)
+        estampa = m.pop("homologacion_sha256", None)
+        self.assertTrue(estampa is None or re.fullmatch(r"[0-9a-f]{64}", estampa), aut)
+        return m
 
     def test_procedencia_oficial_con_sha256(self):
         for aut in OFICIAL:
@@ -184,7 +192,10 @@ class Votos(unittest.TestCase):
         with tempfile.TemporaryDirectory() as td:
             for aut in OFICIAL:
                 m = a.construir(aut, ORIGEN, Path(td), ROOT)
-                self.assertEqual(m, self.man(aut))
+                self.assertEqual(m, self.man_sin_estampa(aut))
+                otro = self.man_sin_estampa(aut)  # control negativo: una diferencia real en cualquier otro campo sí falla
+                otro["run_m08"] = "0"
+                self.assertNotEqual(m, otro)
                 self.assertEqual((Path(td) / aut / "202305" / f"{aut}_partidos.csv").read_bytes(),
                                  (SALIDA / aut / "202305" / f"{aut}_partidos.csv").read_bytes())
 
