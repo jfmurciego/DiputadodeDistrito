@@ -3,14 +3,15 @@
 """Regenera los votos de una autonómica vigente sobre el run M08 vigente, con las fuentes del INE bajadas de R2 por sha256 (T-747a).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.5 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.0.6 · FECHA: 2026-12-10 · ESTADO: candidato
+CAMBIOS: 1.0.6 (T-785): vía de ÁRBOL para aut18 y aut19 (Asambleas de Ceuta y Melilla): `preparar` las regenera con `adaptador_infoelectoral_asambleas_2023.construir(aut, run=…)` desde los recortes oficiales versionados (sha256 verificado), sin R2, sin seccionado ni padrón y sin red. Mismos controles: cuadre.ok, run pedido y composición del run presente; cualquier fallo es VotosError y no se instala nada.
 CAMBIOS: 1.0.5 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.4 (T-747d, D-198 y D-291; y a petición del Operador, las siglas sin homologar se IMPRIMEN en el log —comunidad, elección, sigla, votos— antes de fallar): la vía del Observatorio (aut02, aut07) trabaja SIEMPRE con la copia fijada en R2 por sha256 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`; los ficheros son los que lista `fuentes.observatorio` del MANIFEST vigente) y la reagregación corre en modo solo-caché (`DDD_OBS_SOLO_CACHE=1`). Una copia de R2 con otro sha256 que el MANIFEST, un fallo de R2 que no es «no existe» o un MANIFEST sin huellas: `OBSERVATORIO_COPIA_NO_FIJADA` (fallo cerrado). PRIMERA VEZ (decisión del propietario 06-12 vía D-291): si el objeto NO existe en R2 se toma la versión ACTUAL del sitio y solo se FIJA en R2 (con su sha256, sin pisar nada) DESPUÉS de superar cuadre, siglas y control: un rechazo no deja objetos nuevos que bloqueen el reintento; el MANIFEST recoge la huella nueva. Un objeto de R2 que difiere del MANIFEST se acepta solo si coincide con la versión actual (intento anterior sin instalar). El informe con distritos sensibles se acepta con una decisión registrada en `motor/configuracion/observatorio_aceptado.json` (sha256 del informe); sin ella, o sin lo publicado para comparar, fallo cerrado. Cada par escribe `DIFERENCIAS_OBSERVATORIO_<AAAAMM>.md` (huellas nuevas y votos por partido antes → ahora) y pasa un CONTROL de sensibilidad: si la distancia entre dos partidos consecutivos de los cuatro primeros de un distrito no supera lo que sus votos regionales han cambiado, los votos nuevos podrían cambiar el ganador o el escaño: `CAMBIO_DE_RESULTADO_POSIBLE`, fallo cerrado con informe, nada se instala.
 CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada (también ante una excepción inesperada de un par: `ERROR_INESPERADO`, se cuenta y se sigue): cada par sale con su resultado y se instala si cuadra (instalación atómica por par: sustitución limpia con restauración del `.viejo`); el rc de `main` es 1 si falla alguno, sin bloquear a los demás. Se retiran `conservar` y `revertir`.
 CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: archivo/legacy/herramientas/reagregar_votos_aut_v1.0.3_20261206.py
+ANTERIOR: archivo/legacy/herramientas/reagregar_votos_aut_v1.0.5_20261206.py
 MOTIVO: tras cada P00 que cambia el run M08 vigente de una autonómica, los votos de `datos/resultados/doble_vuelta_autonomicas/<aut>/` quedan
   sobre el mapa anterior (`VOTOS_DE_OTRO_MAPA`, T-746). Reagregar exige el seccionado INE (2025 y el de la elección) y el padrón 65034, que la nube
   no puede bajar del INE (falta el intermedio FNMT): salen de R2 con el sha256 de `motor/orchestracion/fuentes_r2.json`, nunca del INE directo.
@@ -46,6 +47,7 @@ INDICE_OBSERVATORIO = "datos/fuentes/observatorio_autonomicas/index.json"
 CALENDARIO = "configuracion/calendario_autonomicas.csv"
 OFICIALES = {"aut12": "herramientas/reagregacion_autonomicas_oficial.py"}  # vías oficiales con adaptador propio aquí
 OBSERVATORIO = "herramientas/reagregacion_autonomicas.py"
+ARBOL = ("aut18", "aut19")  # vía de ÁRBOL (T-785): fuente oficial versionada en el repositorio, sin R2 ni reagregación: adaptador_infoelectoral_asambleas_2023
 PREFIJO_OBS_R2 = "fuentes/nazioenbehatokia/data/autonomikoak/"  # copia fijada del Observatorio en R2: prefijo `copia_r2_prefijo` de motor/orchestracion/fuente_nazioenbehatokia.json + ruta del sitio
 
 
@@ -279,9 +281,34 @@ def _imprimir_siglas_sin_homologar(aut: str, salida: Path) -> str:
     return f": {', '.join(partes)}" if partes else ""
 
 
+def _preparar_arbol(aut: str, run: str, trabajo: Path, raiz: Path) -> dict:
+    """aut18/aut19: construye `<trabajo>/<aut>/salida/<aut>/202305/` con el adaptador de Interior sobre el run pedido. Sin red; falla cerrado."""
+    sys.path.insert(0, str(raiz_motor(raiz) / "herramientas"))
+    try:
+        import adaptador_infoelectoral_asambleas_2023 as ad
+    finally:
+        sys.path.pop(0)
+    salida = trabajo / aut / "salida"
+    shutil.rmtree(salida, ignore_errors=True)
+    salida.mkdir(parents=True)
+    if not (raiz_motor(raiz) / f"datos/composicion/runs/{aut}_{run}.csv").is_file():
+        raise VotosError(f"COMPOSICION_AUSENTE {aut}: no existe datos/composicion/runs/{aut}_{run}.csv")
+    try:
+        m = ad.construir(aut, raiz / ad.ORIGEN_DIR, salida, raiz, run)
+    except (OSError, ValueError, KeyError) as exc:
+        raise VotosError(f"FUENTE_ARBOL {aut}: {type(exc).__name__}: {exc}") from exc
+    if str(m.get("run_m08")) != str(run):
+        raise VotosError(f"RUN_NO_ES_EL_VIGENTE {aut}: la reagregación usó el run {m.get('run_m08')} y se pidió {run}")
+    if m.get("cuadre", {}).get("ok") is not True:
+        raise VotosError(f"CUADRE_NO_OK {aut}: cuadre.ok no es verdadero")
+    return {"aut": aut, "run": str(run), "eleccion": ad.ELECCION, "procedencia": m.get("procedencia"), "origen": salida / aut}
+
+
 def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None) -> dict:
     """Reagrega `aut` sobre `run` en la carpeta de trabajo y comprueba; NO toca `raiz`. Devuelve {aut, run, eleccion, procedencia, origen}."""
     proc = _procedencia_vigente(aut, raiz)
+    if aut in ARBOL and proc == "oficial":
+        return _preparar_arbol(aut, run, trabajo, raiz)
     if proc == "oficial" and aut not in OFICIALES:
         raise VotosError(f"VIA_NO_SOPORTADA {aut}: procedencia oficial sin adaptador en esta herramienta")
     herramienta = OFICIALES.get(aut, OBSERVATORIO)
