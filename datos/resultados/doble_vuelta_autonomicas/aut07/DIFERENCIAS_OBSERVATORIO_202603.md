@@ -2,16 +2,7 @@
 
 Huellas nuevas respecto al MANIFEST anterior:
 
-- `hauteskundea/07-202603.json`: b02991378a1cfc50b289a6fe0ebbf96e878503f680c8d67ba7068ff970906f96 → 6a94b70e5d9a0df9a376d5a4ae051bed912dd678182b8f92791b1982c57865cd
-- `sekzioa/07-202603/05.json`: aa03cabd8c28cf15b68c33bd0d0fc6c4abe11dbc93a98a48f799f4703cbfd176 → 73b381aaff6889b7cf8fae715d84f871cc28233d1005c19641defa9d7a1fe797
-- `sekzioa/07-202603/09.json`: eef215e3337d0951c37fe6ee9f398d18d4a071e0cab53492a9f91eed465ba7d6 → eb956d2cafab328a63e802f35a593fef0c40584625ca65ba1c98139fe95108b9
-- `sekzioa/07-202603/24.json`: 13f8e567a6cde1c249dacfe00ce2c6a97cea30889b03a6530f210a716992e56f → 3d3ac60802a10b96ad7a29f22ec4dfbe5b0e8677fa87a213163c18dbbace103e
-- `sekzioa/07-202603/34.json`: 29c4ef2d31a290884069690d0052f537dbbb0b7de50cf0b7518083d8ca41bcf2 → cc58d229f87d00734fad597c1d1d96bb34768c5b47b1fb6c058f8a40f143565b
-- `sekzioa/07-202603/37.json`: a82692268f8f4d4dc385e2502aaae67d64b05a8cd3996d83f6c774204cd25e93 → 5c25311c91f2dc53f16be77f8aa6486d10cd33229131bf3a1f36e97a19c0a8e0
-- `sekzioa/07-202603/40.json`: bf173695da58f09bf1ad25db918f58b1142559ca6ade2edb74eb0680f51b50d2 → 13104921bf0ea6cfbd8cb02e6c6300770d12d6a1b40b61837cd416a73a7d294a
-- `sekzioa/07-202603/42.json`: 03b0dd22c25d863442dacee249a0a419df424781f5ff3845e745a58024946592 → 07a5936c6c6f98eea37fcbc15f10ca88141b251389f5b3181c60ff92b6763406
-- `sekzioa/07-202603/47.json`: 661805ea16971c5c093e63972bd9ffbb37a70a662e3c0c50febd7ae710935347 → ab8eff8ecc39ef3fe3d4e6db404e14b074ac9b27eb762066bc94681267cb2129
-- `sekzioa/07-202603/49.json`: 7214a309c6a6a3ac8883f8fddd15596b8d301f3215535a12bd6b4871cd827a64 → 3add22560de1c3367234afc8d43018bf18c5fb0dad2b04d6840e0fbf706b2fcb
+- (ninguna)
 
 Votos por partido frente a lo publicado (antes → ahora):
 
@@ -19,4 +10,4 @@ Votos por partido frente a lo publicado (antes → ahora):
 
 Distritos sensibles a los votos nuevos (ganador u orden de los cuatro primeros): 0.
 
-Distritos con otro ganador por el cambio de mapa (no por los votos): ['15', '24'].
+Distritos con otro ganador por el cambio de mapa (no por los votos): [].

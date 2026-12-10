@@ -36,41 +36,41 @@
   "calendario": "7103c96d100b3c7b274ad04cbb810f6ee81cb9cada7fdb9465a678b42a6ab120",
   "composicion": "e3a4ce5d18f6818ccfd97e38892f367d574931377f9cca4730ff9528d1a67a07",
   "declaracion": {
-   "ruta": "territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml",
+   "ruta": "motor/territorios/aut12/config/elecciones/galicia_parlamento_vigente.yaml",
    "sha256": "310507daea35d26934300b1a6b3f351b9c036bb66d5b8a7388edead5ccae4555"
   },
   "historicos": {
    "2024": "df931fa0d372808eb81abb2f2645ed5ecccbd6ed397b85db656980748ddd6bf7"
   },
   "huellas_de_descarga": {
-   "ruta": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/manifest.json",
+   "ruta": "archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/manifest.json",
    "sha256": "8b86808f533b907f0ee701932e7474e5916b6c06a01ce94ee589039fdf1dced7"
   },
   "oficial": {
    "a_coruna_mesas": {
     "bytes": 126382,
-    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/000_a_coruna_mesas.csv",
+    "fichero": "archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/000_a_coruna_mesas.csv",
     "publisher": "Xunta de Galicia",
     "sha256": "b763e5648136b80d805378532bd03dfe49025b063c9c17a1b6b1f365148735d1",
     "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/003/descarga-directa-del-fichero.csv"
    },
    "lugo_mesas": {
     "bytes": 42842,
-    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/001_lugo_mesas.csv",
+    "fichero": "archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/001_lugo_mesas.csv",
     "publisher": "Xunta de Galicia",
     "sha256": "89afa88e7e9e7c7fee09402e98c4abddbfec635c80ea2dc56d37f63e515931b0",
     "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/007/descarga-directa-del-fichero.csv"
    },
    "ourense_mesas": {
     "bytes": 45226,
-    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/002_ourense_mesas.csv",
+    "fichero": "archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/002_ourense_mesas.csv",
     "publisher": "Xunta de Galicia",
     "sha256": "9e7992fc0665cf485aff13f621470b6cfe73ed814dfcd0627622c197fc1a050d",
     "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/011/descarga-directa-del-fichero.csv"
    },
    "pontevedra_mesas": {
     "bytes": 109012,
-    "fichero": "docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/003_pontevedra_mesas.csv",
+    "fichero": "archivo/docs/AUDITORIAS/F10_RECIBOS_ELECTORALES_ASTURIAS_GALICIA_20261026/paquetes/galicia/raw/003_pontevedra_mesas.csv",
     "publisher": "Xunta de Galicia",
     "sha256": "aa5be16cb0702ca2315dc0c08c437e296b8dcbf35efe45610818daf01eb8233d",
     "url": "https://abertos.xunta.gal/es/catalogo/administracion-publica/-/dataset/0656/elecciones-parlamento-galicia-resultados-2024/015/descarga-directa-del-fichero.csv"
