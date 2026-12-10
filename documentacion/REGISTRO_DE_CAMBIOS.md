@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1033
+Versión: 1.0.1034
 Fecha: 2026-12-10
-Alcance: Planificador — D-300: parte por temas
+Alcance: Operador — adelanto de la ficha «semana autónoma 2»
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-10_planificador-parte-por-temas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:f8f2c0bb43d7701d1d1cfb7d9e983cd1bbce2dfc
+Cambios/motivo: entrada documentacion/registro/2026-12-10_claude-project-thread-ij7bgb.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4e72aaa746b925af387d1e6dcd12fb39d9174901
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:f8f2c0bb43d7701d1d1cfb7d9e983cd1bbce2dfc
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1034 · [2026-12-10 — Operador — adelanto de la ficha «semana autónoma 2»](registro/2026-12-10_claude-project-thread-ij7bgb.md)
 - 1.0.1033 · [2026-12-10 — Planificador — D-300: parte por temas](registro/2026-12-10_planificador-parte-por-temas.md)
 - 1.0.1032 · [2026-12-10 — T-784 — La medida de trozos sueltos llega también al log del ensayo](registro/2026-12-10_claude-t784-medida-al-log.md)
 - 1.0.1031 · [2026-12-10 — T-784 — Medir los trozos sueltos de Alicante en el ensayo en seco de 2011-11 (solo lectura)](registro/2026-12-10_claude-t784-nac03-tabarca.md)
