@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1031
+Versión: 1.0.1032
 Fecha: 2026-12-10
-Alcance: T-784 — Medir los trozos sueltos de Alicante en el ensayo en seco de 2011-11 (solo lectura)
+Alcance: T-784 — La medida de trozos sueltos llega también al log del ensayo
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-10_claude-t784-nac03-tabarca.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d5909d23d197f02addc63aff7816902f00452696
+Cambios/motivo: entrada documentacion/registro/2026-12-10_claude-t784-medida-al-log.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:48feb80c6ab6c3ac801b7428ac78eb2b00903658
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d5909d23d197f02addc63aff7816902f00452696
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1032 · [2026-12-10 — T-784 — La medida de trozos sueltos llega también al log del ensayo](registro/2026-12-10_claude-t784-medida-al-log.md)
 - 1.0.1031 · [2026-12-10 — T-784 — Medir los trozos sueltos de Alicante en el ensayo en seco de 2011-11 (solo lectura)](registro/2026-12-10_claude-t784-nac03-tabarca.md)
 - 1.0.1030 · [2026-12-10 — T-785 — main en verde: test de Ceuta y Melilla con el campo estampado `homologacion_sha256`](registro/2026-12-10_t785-t676-homologacion.md)
 - 1.0.1029 · [2026-12-10 — T-785 — P77: AL_DIA con sha de homologación estampado en el MANIFEST](registro/2026-12-10_t785-al-dia-homologacion.md)
