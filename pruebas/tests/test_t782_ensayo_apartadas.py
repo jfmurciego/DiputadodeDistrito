@@ -237,7 +237,7 @@ class Workflow(unittest.TestCase):
 
     def test_el_workflow_declara_el_cambio_y_su_copia_anterior(self):
         cab = (ROOT / ".github/workflows/p00-campana.yml").read_text(encoding="utf-8").splitlines()[:4]
-        self.assertIn("VERSIÓN: 1.5.6", cab[2])
+        self.assertIn("VERSIÓN: 1.5.7", cab[2])  # T-784 subió la 1.5.6 de T-782 a 1.5.7
         self.assertTrue((ROOT / cab[3].split("ANTERIOR: ")[1]).is_file())
 
 

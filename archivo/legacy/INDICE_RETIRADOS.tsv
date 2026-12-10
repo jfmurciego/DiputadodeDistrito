@@ -1897,3 +1897,5 @@ d387fa01d22eff5507733fab99ef29d8275b4b4280adf1b2728bfcd3deb5642f	8864	archivo/le
 468dc652fb4fd37d65c712b6572a676faa1fde71b8914244f19df497e81f845b	109104	archivo/legacy/workflows/p90-automatico_v1.9.0_20261207.yml
 # T-782: copia de archivo/legacy/workflows/ no citada (retirada ya antes) para dejar sitio a la copia de p00-campana 1.5.5 (límite de test_t585). Recuperar: git show 9384f01aff03f5eaeef6593bf12136be6a23505d:<ruta>.
 d0454681f0a22dd6f0048e65cb4e0ca352c8aa59b4e82c11037579c90ef45a14	5090	archivo/legacy/workflows/_reutilizable-auditoria-topologica_v1.0.1_20261110.yml
+# T-784: copia de archivo/legacy/workflows/ no citada, retirada para dejar sitio a la copia de p00-campana 1.5.6 (límite de test_t585). Recuperar: git show a0733a5c4c29d0b62993d3a84091d61c79d9fb80:<ruta>.
+44031a74fedd7ed2f1501ae9baad664c978ae4c721bcbfa6ce965255ef87bea8	11690	archivo/legacy/workflows/_reutilizable-operacion-territorial_v3.4.2_20261110.yml

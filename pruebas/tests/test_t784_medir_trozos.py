@@ -35,5 +35,17 @@ class MedirTrozos(unittest.TestCase):
         self.assertEqual((s["secciones"], s["poligonos"], s["comparte_seccion_con_el_resto"]), (["0301401002"], 1, ["0301401002"]))
 
 
+    def test_provincia_solo_los_municipios_con_trozos(self):
+        import geopandas as gpd
+        from shapely.geometry import box
+        spec = importlib.util.spec_from_file_location("medir", RAIZ / "motor/herramientas/medir_trozos_municipio.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        g = gpd.GeoDataFrame({"CUSEC": ["0301401001", "0301401002", "0301501001", "0301501002", "0401401001"]},
+                             geometry=[box(0, 0, 1000, 1000), box(1000, 0, 2000, 1000), box(0, 3000, 1000, 4000), box(0, 5000, 1000, 6000), box(0, 0, 9, 9)], crs=25830)
+        r = m.medir_provincia(g, "03")
+        self.assertEqual(r["municipios_medidos"], 2)
+        self.assertEqual([x["municipio"] for x in r["con_trozos_sueltos_o_duplicados"]], ["03015"])
+
+
 if __name__ == "__main__":
     unittest.main()

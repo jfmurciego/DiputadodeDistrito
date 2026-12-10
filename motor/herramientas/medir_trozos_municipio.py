@@ -3,14 +3,15 @@
 """Mide las secciones de un municipio en un seccionado del INE (solo lectura, T-784).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Medida de trozos de un municipio
 FECHA: 2026-12-10
 ESTADO: candidato
 MOTIVO: T-784 (D-299): confirmar qué sección de Alicante (03014) queda suelta en el seccionado 2012 (¿Tabarca?) y a qué sección costera
   del mismo municipio está más cerca, para declararla como topology_bridge con evidencia (como T-400).
-CAMBIOS: 1.0.1 — mide por polígono (una sección multipolígono cuenta por partes), une por borde compartido y avisa de CUSEC duplicados.\n  1.0.0 — fichero nuevo. No escribe nada salvo la salida estándar; no cambia M01-M05.
-USO: python motor/herramientas/medir_trozos_municipio.py SECCIONADO.zip MUNICIPIO_5_CIFRAS [--sha256 HUELLA]
+CAMBIOS: 1.1.0 — `--provincia CPRO` (en lugar del municipio): mide todos los municipios de la provincia e imprime solo los que tienen trozos sueltos o CUSEC duplicados.
+  1.0.1 — mide por polígono (una sección multipolígono cuenta por partes), une por borde compartido y avisa de CUSEC duplicados.\n  1.0.0 — fichero nuevo. No escribe nada salvo la salida estándar; no cambia M01-M05.
+USO: python motor/herramientas/medir_trozos_municipio.py SECCIONADO.zip (MUNICIPIO_5_CIFRAS | --provincia CPRO) [--sha256 HUELLA]
 SALIDA: CUSEC duplicados, secciones (área, polígonos), componentes conexos del municipio y, de cada trozo suelto, su centroide,
   la sección más cercana (metros, EPSG:25830), los dos puntos y si comparte sección con el resto (parte de una multipolígono).
 """
@@ -80,15 +81,25 @@ def medir(gdf, municipio: str, campo: str = "CUSEC") -> dict:
     return {"municipio": municipio, "cusec_duplicados": duplicados, "secciones": secciones, "componentes": componentes, "trozos_sueltos": sueltos}
 
 
+def medir_provincia(gdf, cpro: str, campo: str = "CUSEC") -> dict:
+    """Mide cada municipio de la provincia y devuelve solo los que tienen trozos sueltos o CUSEC duplicados."""
+    munis = sorted({str(x)[:5] for x in gdf[campo] if str(x)[:2] == cpro})
+    res = [r for r in (medir(gdf, m, campo) for m in munis) if r["trozos_sueltos"] or r["cusec_duplicados"]]
+    return {"provincia": cpro, "municipios_medidos": len(munis), "con_trozos_sueltos_o_duplicados": res}
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
-    ap.add_argument("zip"); ap.add_argument("municipio"); ap.add_argument("--sha256")
+    ap.add_argument("zip"); ap.add_argument("municipio", nargs="?"); ap.add_argument("--provincia"); ap.add_argument("--sha256")
     a = ap.parse_args(argv)
+    if bool(a.municipio) == bool(a.provincia):
+        print("ERROR: indica un municipio o --provincia", file=sys.stderr); return 2
     if a.sha256 and sha256_de(a.zip) != a.sha256:
         print("ERROR sha256 del seccionado distinto del esperado", file=sys.stderr); return 1
     import json
     import geopandas as gpd
-    r = medir(gpd.read_file(f"zip://{a.zip}"), a.municipio)
+    g = gpd.read_file(f"zip://{a.zip}")
+    r = medir_provincia(g, a.provincia) if a.provincia else medir(g, a.municipio)
     print(json.dumps(r, ensure_ascii=False, indent=1))
     return 0
 
