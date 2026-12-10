@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.115
-Fecha: 2026-12-07
+Versión: 1.0.116
+Fecha: 2026-12-10
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-287 a D-296 (seguridad, ejecutor único, pulido, puerta irreversible, Observatorio, votos antes de publicar, reorganización, BOE 29-11, huella por nombre lógico, bases de época congeladas) y tareas T-744 a T-761
-Anterior: git:e585bd8d2:documentacion/PLAN.md (v1.0.114)
+Cambios/motivo: D-300 a D-304 (formato del parte por temas; licencia doble; selector del histórico; León, Lugo, Orense y Asturias fuera de «apartadas por votos»; decisiones del propietario del 10-12)
+Anterior: git:6198fcdf2:documentacion/PLAN.md (v1.0.115)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -435,6 +435,11 @@ Fase 4 — producto (en el privado):
 - D-294 (06-12, propietario). Cargar los resultados oficiales definitivos del 29-11-2026 del BOE con el patrón de 2023 (T-753, #1422). En espera hasta que el BOE o Interior los publiquen.
 - D-295 (07-12, propietario, en el chat del Planificador). Huella independiente de la ruta (nombre lógico) para terminar la reorganización: paso 1 sin cambiar ninguna huella (#1437); paso 2, el motor a `motor/` (#1439) con las 687 huellas idénticas, las rutas de datos resueltas contra `motor/` (VERSIÓN con CAMBIOS «D-295: rutas de datos resueltas contra motor/ (raiz_motor)», sin copia en legacy) y la prueba de humo antes de fusionar.
 - D-296 (07-12, propietario, en el chat del Coordinador; criterio de T-757). Los contratos de época congelan por contenido sus 52 bases (`contrato_base`) con el sha original; la época usa la política original aunque después cambiara (nac22, nac25, nac35, nac47).
+- D-300 (10-12, propietario, en el chat del Planificador). El proyecto se lleva por TEMAS (los del tablero `ESTADO.md`), no por tareas sueltas; las T-xx son interiores del Planificador, que abre un hilo por tarea. Formato fijo del parte («Dame el parte»), máximo 15 líneas, en este orden: (1) titular con la hora de Madrid y lo más importante; (2) temas con semáforo 🟢🟡🔴⚪, una línea de estado y el siguiente paso; (3) «Necesito de ti»: decisiones o frases pendientes, numeradas y con la respuesta recomendada (arriba si hay alguna); (4) próximos 7 días. Sin ids de tarea ni de PR salvo que se pidan.
+- D-301 (10-12, propietario, en el chat del Planificador). Licencia: doble, abierta para investigación y restringida para uso comercial (hoy PolyForm Strict). El texto y la elección de licencia abierta quedan por redactar; hasta entonces `LICENSE` no cambia.
+- D-302 (10-12, propietario). El histórico se presenta en el visor como un selector de elección en el mapa actual.
+- D-303 (10-12, propietario; cambia D-158 y precisa D-298). León, Lugo, Orense y Asturias salen de «apartadas por votos» en 2011-11 (0 votos perdidos en el ensayo); Alicante sigue aparte hasta cerrar su conectividad.
+- D-304 (10-12, propietario). Todos los temas arrancan el sábado 12-12 a las 6:05, sin esperar al lunes ni al miércoles.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
