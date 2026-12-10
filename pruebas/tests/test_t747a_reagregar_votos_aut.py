@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """T-747a: `reagregar_votos_aut` regenera los votos de una autonómica sobre el run vigente con fuentes de R2 (simuladas) y falla cerrado.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-10 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t747a_reagregar_votos_aut_v1.0.0_20261206.py
+CAMBIOS: 1.0.1 (T-785): la raíz de prueba lleva la tabla de homologación (preparar estampa su sha256 en el MANIFEST); sin otro cambio.
 
 R2 y la reagregación se simulan (funciones inyectadas): no hay red, ni llaves, ni INE. Controles negativos: cuadre no válido, run distinto del pedido,
 fuente ausente en R2, siglas sin homologar y comunidad oficial sin vía; en todos el destino queda intacto. Los años de seccionado de aut02, aut07 y aut12
@@ -32,6 +33,8 @@ class Base(unittest.TestCase):
         self.raiz = Path(self.tmp.name) / "raiz"
         (self.raiz / "motor/configuracion").mkdir(parents=True)
         (self.raiz / "motor/configuracion/calendario_autonomicas.csv").write_text(CAL, encoding="utf-8")
+        (self.raiz / "datos/homologacion_siglas").mkdir(parents=True)
+        (self.raiz / "datos/homologacion_siglas/homologacion_siglas_autonomicas.csv").write_text("comunidad,eleccion,sigla_fuente,partido_homologado\n", encoding="utf-8")
         (self.raiz / "datos/fuentes/observatorio_autonomicas").mkdir(parents=True)
         (self.raiz / "datos/fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"02-202602": 2024, "07-202603": 2024, "09-202404": 2024}}), encoding="utf-8")
         # copia FIJADA del Observatorio (D-198): bytes literales; el MANIFEST vigente lista su sha256 y R2 (simulado) los tiene
