@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1026
+Versión: 1.0.1027
 Fecha: 2026-12-10
-Alcance: T-787 — Huella del calendario en la reagregación oficial de aut12
+Alcance: Coordinador — lecciones T-779 a T-787
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-09_claude-t787-calendario-oficial.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a6fa38e94d541527ebb70f1be6749ad75400c776
+Cambios/motivo: entrada documentacion/registro/2026-12-10_coordinador-lecciones-10-12.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:a7e6e674ccd249c35a6a5477ca54eb32a4b5d68b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:a6fa38e94d541527ebb70f1be6749ad75400c776
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1027 · [2026-12-10 — Coordinador — lecciones T-779 a T-787](registro/2026-12-10_coordinador-lecciones-10-12.md)
 - 1.0.1026 · [2026-12-09 — T-787 — Huella del calendario en la reagregación oficial de aut12](registro/2026-12-09_claude-t787-calendario-oficial.md)
 - 1.0.1025 · [2026-12-09 — T-783 — León, Lugo, Orense y Asturias pasan a LISTA en 2011-11 (D-298)](registro/2026-12-09_t783-d298-cuatro-provincias-lista.md)
 - 1.0.1024 · [2026-12-09 — T-000 — Operador: fichas de la campaña del histórico y de «semana autónoma 2»](registro/2026-12-09_operador-fichas-historico-semana-autonoma-2.md)
