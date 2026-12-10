@@ -709,6 +709,7 @@
   "test_t775_equivalencia_cubre_votos": 0.1,
   "test_t780_votos_sin_geometria": 0.1,
   "test_t781_censo2011_donante": 5,
-  "test_t782_ensayo_apartadas": 1.0
+  "test_t782_ensayo_apartadas": 1.0,
+  "test_t784_medir_trozos": 1.0
  }
 }

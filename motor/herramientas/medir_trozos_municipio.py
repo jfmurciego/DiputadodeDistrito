@@ -3,16 +3,16 @@
 """Mide las secciones de un municipio en un seccionado del INE (solo lectura, T-784).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Medida de trozos de un municipio
 FECHA: 2026-12-10
 ESTADO: candidato
 MOTIVO: T-784 (D-299): confirmar qué sección de Alicante (03014) queda suelta en el seccionado 2012 (¿Tabarca?) y a qué sección costera
   del mismo municipio está más cerca, para declararla como topology_bridge con evidencia (como T-400).
-CAMBIOS: 1.0.0 — fichero nuevo. No escribe nada salvo la salida estándar; no cambia M01-M05.
+CAMBIOS: 1.0.1 — mide por polígono (una sección multipolígono cuenta por partes), une por borde compartido y avisa de CUSEC duplicados.\n  1.0.0 — fichero nuevo. No escribe nada salvo la salida estándar; no cambia M01-M05.
 USO: python motor/herramientas/medir_trozos_municipio.py SECCIONADO.zip MUNICIPIO_5_CIFRAS [--sha256 HUELLA]
-SALIDA: por sección del municipio: id, área (km²), centroide (lon, lat), nº de polígonos y si toca a otra sección del municipio;
-  y, para cada trozo sin vecinas del municipio, la sección más cercana (distancia en metros, EPSG:25830 o 3035) y los dos puntos.
+SALIDA: CUSEC duplicados, secciones (área, polígonos), componentes conexos del municipio y, de cada trozo suelto, su centroide,
+  la sección más cercana (metros, EPSG:25830), los dos puntos y si comparte sección con el resto (parte de una multipolígono).
 """
 from __future__ import annotations
 
@@ -30,34 +30,54 @@ def sha256_de(ruta: str) -> str:
 
 
 def medir(gdf, municipio: str, campo: str = "CUSEC") -> dict:
-    """Devuelve filas por sección del municipio y, por cada sección sin vecina (borde compartido), la más cercana."""
-    from shapely.ops import nearest_points
+    """Mide POLÍGONO a polígono (una sección multipolígono cuenta por partes): une los que comparten borde y devuelve
+    los componentes del municipio; de cada componente que no es el mayor, el polígono y la sección más cercanos del resto."""
     g = gdf[gdf[campo].astype(str).str[:5] == municipio].copy()
     if g.empty:
         raise SystemExit(f"MUNICIPIO_SIN_SECCIONES: {municipio}")
+    ids = [str(x) for x in g[campo]]
+    duplicados = sorted({i for i in ids if ids.count(i) > 1})
     g = g.to_crs(25830) if g.crs is not None else g
     wgs = g.to_crs(4326)
-    ids = list(g[campo].astype(str))
-    geoms = list(g.geometry)
-    vecinas = {i: [] for i in ids}
-    for a in range(len(ids)):
-        for b in range(a + 1, len(ids)):
-            if geoms[a].intersects(geoms[b]) and geoms[a].intersection(geoms[b]).length > 0:
-                vecinas[ids[a]].append(ids[b]); vecinas[ids[b]].append(ids[a])
-    filas = []
+    partes = []  # (cusec, polígono 25830, polígono 4326)
     for k, i in enumerate(ids):
-        c = wgs.geometry.iloc[k].centroid
-        filas.append({"seccion": i, "area_km2": round(geoms[k].area / 1e6, 4), "centroide_lon": round(c.x, 6), "centroide_lat": round(c.y, 6),
-                      "poligonos": len(getattr(geoms[k], "geoms", [geoms[k]])), "vecinas_del_municipio": len(vecinas[i])})
-    sueltas = []
-    for k, i in enumerate(ids):
-        if vecinas[i]:
-            continue
-        mejor = min(((geoms[k].distance(geoms[j]), ids[j], j) for j in range(len(ids)) if j != k))
-        p, q = nearest_points(geoms[k], geoms[mejor[2]])
-        sueltas.append({"seccion": i, "mas_cercana": mejor[1], "distancia_m": round(mejor[0], 1),
-                        "punto_seccion": [round(p.x, 1), round(p.y, 1)], "punto_cercana": [round(q.x, 1), round(q.y, 1)], "crs": "EPSG:25830"})
-    return {"municipio": municipio, "secciones": filas, "sin_vecinas_en_el_municipio": sueltas}
+        for pa, pw in zip(getattr(g.geometry.iloc[k], "geoms", [g.geometry.iloc[k]]), getattr(wgs.geometry.iloc[k], "geoms", [wgs.geometry.iloc[k]])):
+            partes.append((i, pa, pw))
+    n = len(partes)
+    raiz = list(range(n))
+
+    def f(x):
+        while raiz[x] != x:
+            raiz[x] = raiz[raiz[x]]; x = raiz[x]
+        return x
+    for a in range(n):
+        for b in range(a + 1, n):
+            if partes[a][1].intersects(partes[b][1]) and partes[a][1].intersection(partes[b][1]).length > 0:
+                raiz[f(a)] = f(b)
+    comps: dict[int, list[int]] = {}
+    for x in range(n):
+        comps.setdefault(f(x), []).append(x)
+    lista = sorted(comps.values(), key=lambda c: -sum(partes[x][1].area for x in c))
+    por_seccion = {}
+    for i, pa, pw in partes:
+        d = por_seccion.setdefault(i, {"seccion": i, "area_km2": 0.0, "poligonos": 0})
+        d["area_km2"] += pa.area / 1e6; d["poligonos"] += 1
+    secciones = [{**d, "area_km2": round(d["area_km2"], 4)} for d in por_seccion.values()]
+    componentes = []
+    for c in lista:
+        componentes.append({"secciones": sorted({partes[x][0] for x in c}), "poligonos": len(c), "area_km2": round(sum(partes[x][1].area for x in c) / 1e6, 4)})
+    sueltos = []
+    from shapely.ops import nearest_points
+    resto = set(lista[0]) if lista else set()
+    for c in lista[1:]:
+        mejor = min((partes[x][1].distance(partes[y][1]), x, y) for x in c for y in resto)
+        p, q = nearest_points(partes[mejor[1]][1], partes[mejor[2]][1])
+        cen = partes[mejor[1]][2].centroid
+        sueltos.append({"secciones": sorted({partes[x][0] for x in c}), "poligonos": len(c), "area_km2": componentes[lista.index(c)]["area_km2"],
+                        "centroide_lon_lat": [round(cen.x, 6), round(cen.y, 6)], "mas_cercana": partes[mejor[2]][0], "distancia_m": round(mejor[0], 1),
+                        "punto_trozo": [round(p.x, 1), round(p.y, 1)], "punto_cercana": [round(q.x, 1), round(q.y, 1)], "crs": "EPSG:25830",
+                        "comparte_seccion_con_el_resto": sorted({partes[x][0] for x in c} & {partes[y][0] for y in resto})})
+    return {"municipio": municipio, "cusec_duplicados": duplicados, "secciones": secciones, "componentes": componentes, "trozos_sueltos": sueltos}
 
 
 def main(argv: list[str] | None = None) -> int:
