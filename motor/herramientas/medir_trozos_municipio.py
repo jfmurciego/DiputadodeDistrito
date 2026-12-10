@@ -3,14 +3,17 @@
 """Mide las secciones de un municipio en un seccionado del INE (solo lectura, T-784).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
 NOMBRE DE VERSIÓN: Medida de trozos de un municipio
 FECHA: 2026-12-10
 ESTADO: candidato
 MOTIVO: T-784 (D-299): confirmar qué sección de Alicante (03014) queda suelta en el seccionado 2012 (¿Tabarca?) y a qué sección costera
   del mismo municipio está más cerca, para declararla como topology_bridge con evidencia (como T-400).
-CAMBIOS: 1.1.0 — `--provincia CPRO` (en lugar del municipio): mide todos los municipios de la provincia e imprime solo los que tienen trozos sueltos o CUSEC duplicados.
-  1.0.1 — mide por polígono (una sección multipolígono cuenta por partes), une por borde compartido y avisa de CUSEC duplicados.\n  1.0.0 — fichero nuevo. No escribe nada salvo la salida estándar; no cambia M01-M05.
+ANTERIOR: archivo/legacy/herramientas/medir_trozos_municipio_v1.1.0_20261210.py
+CAMBIOS: 1.1.1 — con `--provincia` imprime además UNA línea `MEDIDA_TROZOS {json}` por stderr: el paso de P00 vuelca la salida estándar al resumen del job (que la API no devuelve) y el stderr llega al log. Arregla el `\n` literal de estas notas.
+  1.1.0 — `--provincia CPRO` (en lugar del municipio): mide todos los municipios de la provincia e imprime solo los que tienen trozos sueltos o CUSEC duplicados.
+  1.0.1 — mide por polígono (una sección multipolígono cuenta por partes), une por borde compartido y avisa de CUSEC duplicados.
+  1.0.0 — fichero nuevo. No escribe nada salvo la salida estándar; no cambia M01-M05.
 USO: python motor/herramientas/medir_trozos_municipio.py SECCIONADO.zip (MUNICIPIO_5_CIFRAS | --provincia CPRO) [--sha256 HUELLA]
 SALIDA: CUSEC duplicados, secciones (área, polígonos), componentes conexos del municipio y, de cada trozo suelto, su centroide,
   la sección más cercana (metros, EPSG:25830), los dos puntos y si comparte sección con el resto (parte de una multipolígono).
@@ -101,6 +104,8 @@ def main(argv: list[str] | None = None) -> int:
     g = gpd.read_file(f"zip://{a.zip}")
     r = medir_provincia(g, a.provincia) if a.provincia else medir(g, a.municipio)
     print(json.dumps(r, ensure_ascii=False, indent=1))
+    if a.provincia:
+        print("MEDIDA_TROZOS " + json.dumps(r, ensure_ascii=False, separators=(",", ":")), file=sys.stderr)
     return 0
 
 

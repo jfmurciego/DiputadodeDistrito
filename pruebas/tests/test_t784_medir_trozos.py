@@ -47,5 +47,34 @@ class MedirTrozos(unittest.TestCase):
         self.assertEqual([x["municipio"] for x in r["con_trozos_sueltos_o_duplicados"]], ["03015"])
 
 
+    def test_cli_provincia_deja_la_medida_en_stderr(self):
+        import contextlib
+        import io
+        import json
+        import tempfile
+        import geopandas as gpd
+        from shapely.geometry import box
+        spec = importlib.util.spec_from_file_location("medir", RAIZ / "motor/herramientas/medir_trozos_municipio.py")
+        m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+        g = gpd.GeoDataFrame({"CUSEC": ["0301401001", "0301401002", "0301401003"]},
+                             geometry=[box(0, 0, 1000, 1000), box(1000, 0, 2000, 1000), box(1500, -5100, 1600, -5000)], crs=25830)
+        with tempfile.TemporaryDirectory() as d:
+            import zipfile
+            carpeta = pathlib.Path(d) / "shp"; carpeta.mkdir()
+            g.to_file(carpeta / "sec.shp")
+            z = pathlib.Path(d) / "sec.zip"
+            with zipfile.ZipFile(z, "w") as zf:
+                for f in carpeta.iterdir():
+                    zf.write(f, f.name)
+            out, err = io.StringIO(), io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+                self.assertEqual(m.main([str(z), "--provincia", "03"]), 0)
+        linea = [x for x in err.getvalue().splitlines() if x.startswith("MEDIDA_TROZOS ")]
+        self.assertEqual(len(linea), 1)
+        r = json.loads(linea[0][len("MEDIDA_TROZOS "):])
+        self.assertEqual(r["con_trozos_sueltos_o_duplicados"][0]["trozos_sueltos"][0]["secciones"], ["0301401003"])
+        self.assertEqual(json.loads(out.getvalue()), r)
+
+
 if __name__ == "__main__":
     unittest.main()
