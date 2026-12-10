@@ -3,7 +3,8 @@
 """Reagregación del histórico AUTONÓMICO a los distritos autonómicos vigentes (T-121, paso 3).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.7.0 · FECHA: 2026-12-08 · ESTADO: candidato
+VERSIÓN: 1.7.1 · FECHA: 2026-12-09 · ESTADO: candidato
+CAMBIOS: 1.7.1 (T-787): `composicion_ruta` del MANIFEST relativa a motor/ (raiz_motor), como la leen p75 y la declaración de T-426; con `relative_to(ROOT)` salía `motor/datos/…` y P77 dejó 10 MANIFEST que p75 apartaba como VOTOS_DE_OTRO_MAPA (run 48423683789). El resto, idéntico.
 CAMBIOS: 1.7.0 (T-773): `bajar_seccionado_ine(año, destino)`: el seccionado INE que falta en caché se baja de R2 (clave y sha256 de fuentes_r2.json) antes que de www.ine.es (TLS sin intermedio FNMT; nunca se desactiva la verificación) y solo vale el sitio con ese sha256; sin huella en el índice o sin copia válida, ESPEJO_SIN_COPIA_VALIDA con URL y clave. Lo usa `main` y el script de Cataluña.
 CAMBIOS: 1.6.0 (T-771): control de provincia de cada `sekzioa/<cca>-<AAAAMM>/<cpro>.json` (sea de la caché fijada de R2 o del sitio) con `historico_autonomico.comprobar_provincia_obs`
   (prefijo INE solo a ids de 10 cifras, pseudo-secciones declaradas): un fichero de otra provincia o ilegible falla cerrado (FICHERO_DE_OTRA_PROVINCIA / FICHERO_ESPEJO_ILEGIBLE) antes de
@@ -22,7 +23,7 @@ CAMBIOS: 1.1.0 (T-131): excluye el voto CERA que La Rioja trae como pseudo-secci
 MOTIVO: orden del propietario (09-11): reproducir para las comunidades el paso B de las generales (T-83): votos de cada
   autonómica → distritos vigentes con la equivalencia de seccionados de T-85 y peso por población (D-13).
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_v1.6.0_20261208.py
+ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_v1.7.0_20261208.py
 QUÉ HACE: fuera de línea (no lanza ni publica). Por comunidad y elección en alcance de motor/configuracion/calendario_autonomicas.csv:
   (1) descarga del Observatorio data/autonomikoak/sekzioa/<cca>-<AAAAMM>/<provincia>.json y data/autonomikoak/hauteskundea/
   <cca>-<AAAAMM>.json (sha256 en el MANIFEST; la fuente no publica huellas previas); (2) lleva las secciones históricas
@@ -72,6 +73,12 @@ INDICE = "datos/fuentes/observatorio_autonomicas/index.json"
 COMPOSICION_RUNS = "datos/composicion/MANIFEST_RUNS.json"
 PUBLICACIONES = "orchestracion/publicaciones_visor.json"
 SALIDA_VIGENTE = "datos/resultados/doble_vuelta_autonomicas"
+
+
+
+def ruta_composicion(ruta_comp: Path, raiz: Path = ROOT) -> str:
+    """`composicion_ruta` del MANIFEST: relativa a motor/ (la lee p75 con raiz_motor), p. ej. datos/composicion/runs/aut12_<run>.csv (T-787)."""
+    return str(Path(ruta_comp).relative_to(raiz_motor(raiz)))
 
 
 def sha(b: bytes) -> str:
@@ -323,7 +330,7 @@ def procesar(com: str, filas: list[dict], a, indice: dict, vig_all: dict, pob: d
         c["aproximado_en_distrito"] = bool(geom_asignadas)
         c["nivel"] = "seccion"
         rh.escribir(salida_c / ele, com, red)
-        extra = {"territorio": com, "run_m08": mapa[1], "composicion_ruta": str(ruta_comp.relative_to(ROOT))} if mapa else {}
+        extra = {"territorio": com, "run_m08": mapa[1], "composicion_ruta": ruta_composicion(ruta_comp)} if mapa else {}
         (salida_c / ele / "MANIFEST.json").write_text(json.dumps({
             "schema": SCHEMA, "comunidad": com, "eleccion": ele, **extra, "seccionado_historico": año, "peso": "poblacion (D-13)", "procedencia": "secundaria",
             "fuentes": {"observatorio": huellas, "seccionado_2025": eqs.sha256(a.seccionado), "padron_65034": eqs.sha256(a.padron),
