@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1032
+Versión: 1.0.1033
 Fecha: 2026-12-10
-Alcance: T-784 — La medida de trozos sueltos llega también al log del ensayo
+Alcance: Planificador — D-300: parte por temas
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-10_claude-t784-medida-al-log.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:48feb80c6ab6c3ac801b7428ac78eb2b00903658
+Cambios/motivo: entrada documentacion/registro/2026-12-10_planificador-parte-por-temas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f8f2c0bb43d7701d1d1cfb7d9e983cd1bbce2dfc
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:48feb80c6ab6c3ac801b7428ac78eb2b00903658
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1033 · [2026-12-10 — Planificador — D-300: parte por temas](registro/2026-12-10_planificador-parte-por-temas.md)
 - 1.0.1032 · [2026-12-10 — T-784 — La medida de trozos sueltos llega también al log del ensayo](registro/2026-12-10_claude-t784-medida-al-log.md)
 - 1.0.1031 · [2026-12-10 — T-784 — Medir los trozos sueltos de Alicante en el ensayo en seco de 2011-11 (solo lectura)](registro/2026-12-10_claude-t784-nac03-tabarca.md)
 - 1.0.1030 · [2026-12-10 — T-785 — main en verde: test de Ceuta y Melilla con el campo estampado `homologacion_sha256`](registro/2026-12-10_t785-t676-homologacion.md)
