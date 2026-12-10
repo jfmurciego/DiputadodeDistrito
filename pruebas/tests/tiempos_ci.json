@@ -681,6 +681,7 @@
   "test_t747a_reagregar_votos_aut": 0.3,
   "test_t747a_job_p77": 0.3,
   "test_t785_votos_aut18_19": 0.5,
+  "test_t785_al_dia": 0.3,
   "test_t787_calendario_oficial": 0.0,
   "test_t747c_fuentes_del_repo": 0.3,
   "test_t747d_homologacion_ids": 0.1,
