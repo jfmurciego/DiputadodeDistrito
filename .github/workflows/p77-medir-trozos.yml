@@ -1,0 +1,54 @@
+# PROYECTO: Diputado de Distrito
+# VERSIÓN: 1.0.0
+# NOMBRE DE VERSIÓN: P77 Medir trozos de un municipio
+# FECHA: 2026-12-10
+# ESTADO: candidato
+# MOTIVO: T-784 (D-299): paso de solo lectura, el más pequeño posible. Baja de R2 el seccionado de la época (sha256 del contrato) y escribe en el log y en el resumen las secciones de un municipio (área, centroide, vecinas) y la sección más cercana de cada trozo suelto. No publica, no escribe en main ni en R2.
+# CAMBIOS: 1.0.0 — fichero nuevo.
+name: P77 Medir trozos
+run-name: "P77 Medir trozos · ${{ inputs.eleccion }} ${{ inputs.municipio }}"
+
+on:
+  workflow_dispatch:
+    inputs:
+      eleccion:
+        description: 'Elección (AAAA-MM)'
+        required: true
+        default: '2011-11'
+      municipio:
+        description: 'Municipio (5 cifras INE)'
+        required: true
+        default: '03014'
+
+permissions:
+  contents: read
+
+jobs:
+  medir:
+    name: Medir trozos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
+      - name: Bajar el seccionado de R2 y medir (solo lectura)
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          ELECCION: ${{ inputs.eleccion }}
+          MUNICIPIO: ${{ inputs.municipio }}
+        run: |
+          set -euo pipefail
+          C="motor/configuracion/historico_epoca/contrato_${ELECCION/-/_}.json"
+          FICHERO="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['seccionado']['fichero'])" "$C")"
+          SHA="$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['seccionado']['sha256'])" "$C")"
+          mkdir -p fuentes_p77
+          python3 -I motor/herramientas/fuente_r2.py bajar "$FICHERO" "fuentes_p77/$FICHERO"
+          python3 -E motor/herramientas/medir_trozos_municipio.py "fuentes_p77/$FICHERO" "$MUNICIPIO" --sha256 "$SHA" | tee medida.json
+          { echo "## Trozos de $MUNICIPIO en $ELECCION ($FICHERO, sha256 $SHA)"; echo '```json'; cat medida.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
