@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1025
-Fecha: 2026-12-09
-Alcance: T-783 — León, Lugo, Orense y Asturias pasan a LISTA en 2011-11 (D-298)
+Versión: 1.0.1026
+Fecha: 2026-12-10
+Alcance: T-787 — Huella del calendario en la reagregación oficial de aut12
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-09_t783-d298-cuatro-provincias-lista.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ed03bf85248a427a188c48af19b1cc38aa360883
+Cambios/motivo: entrada documentacion/registro/2026-12-09_claude-t787-calendario-oficial.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:a6fa38e94d541527ebb70f1be6749ad75400c776
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ed03bf85248a427a188c48af19b1cc38aa360883
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1026 · [2026-12-09 — T-787 — Huella del calendario en la reagregación oficial de aut12](registro/2026-12-09_claude-t787-calendario-oficial.md)
 - 1.0.1025 · [2026-12-09 — T-783 — León, Lugo, Orense y Asturias pasan a LISTA en 2011-11 (D-298)](registro/2026-12-09_t783-d298-cuatro-provincias-lista.md)
 - 1.0.1024 · [2026-12-09 — T-000 — Operador: fichas de la campaña del histórico y de «semana autónoma 2»](registro/2026-12-09_operador-fichas-historico-semana-autonoma-2.md)
 - 1.0.1023 · [2026-12-09 — T-760 — Lista de poda de R2 (ola 2) y poda de más prefijos](registro/2026-12-09_t760-poda-r2-ola2.md)
