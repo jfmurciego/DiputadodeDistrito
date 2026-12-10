@@ -3,10 +3,11 @@
 """Votos por sección de las Asambleas de Ceuta (aut18) y Melilla (aut19) 2023, desde el fichero oficial por mesa de Interior (T-676).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-10 · ESTADO: candidato
+CAMBIOS: 1.0.2 (T-785): `construir(…, run=None)` recibe el run M08 (el de COMUNIDADES solo es el valor por defecto de la CLI) y `verificar_origen` comprueba el sha256 de cada recorte contra ORIGEN.json: así `reagregar_votos_aut` (P77) regenera aut18 y aut19 sobre cualquier run sin editar este fichero. Mismos datos y mismas salidas.
 CAMBIOS: 1.0.1 (T-746e): el run M08 vigente de aut18 y aut19 pasa a 47598808416 (P00 del 06-12; antes 43755466122 y 43755885850); sin otro cambio.
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: archivo/legacy/herramientas/adaptador_infoelectoral_asambleas_2023_v1.0.0_20261206.py
+ANTERIOR: archivo/legacy/herramientas/adaptador_infoelectoral_asambleas_2023_v1.0.1_20261206.py
 MOTIVO: T-676. Ceuta y Melilla no tienen parlamento autonómico: su Asamblea se elige el día de las elecciones locales (Estatutos,
   LO 1/1995 y LO 2/1995, arts. 7 y 8.3; texto del BOE en datos/fuentes/estatutos_asambleas/). El fichero de municipales de Interior del 28-05-2023
   (04202305_MESA.zip, release `fuente-infoelectoral-municipales-202305`) trae sus mesas como municipios 51001 y 52001.
@@ -177,9 +178,20 @@ def cuadre(d: dict, documentado: bool = False) -> dict:
             "dif_max_partido": max(abs(o - d["por_partido"].get(s, 0)) for s, o in d["oficial_08"].items())}
 
 
-def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = ROOT / SALIDA_DIR, raiz: Path = ROOT) -> dict:
+def verificar_origen(origen: Path) -> None:
+    """Falla cerrado si un recorte no tiene el sha256 que declara ORIGEN.json (la fuente oficial recortada no se toca)."""
+    info = json.loads((origen / "ORIGEN.json").read_text(encoding="utf-8"))
+    for k, n in FICHEROS.items():
+        nombre = _recorte(n)
+        h = sha256((origen / nombre).read_bytes())
+        if h != info["recortes"][nombre]["sha256"]:
+            raise ValueError(f"recorte {nombre}: sha256 {h} distinto del de ORIGEN.json")
+
+
+def construir(aut: str, origen: Path = ROOT / ORIGEN_DIR, salida_base: Path = ROOT / SALIDA_DIR, raiz: Path = ROOT, run: str | None = None) -> dict:
     com = next(c for c, v in COMUNIDADES.items() if v[0] == aut)
-    _, _, _, run = COMUNIDADES[com]
+    run = str(run) if run else COMUNIDADES[com][3]
+    verificar_origen(origen)
     d = leer(origen, com)
     c = cuadre(d, exclusion_documentada(origen))
     salida = salida_base / aut / ELECCION
@@ -218,12 +230,13 @@ def main(argv=None) -> int:
     e.add_argument("--destino", type=Path, default=ROOT / ORIGEN_DIR)
     b = sub.add_parser("construir")
     b.add_argument("--aut", nargs="+", default=[v[0] for v in COMUNIDADES.values()])
+    b.add_argument("--run", help="run M08 (por defecto el de COMUNIDADES)")
     a = ap.parse_args(argv)
     if a.cmd == "extraer":
         print(json.dumps(extraer(a.zip, a.destino)["recortes"], indent=1))
         return 0
     for aut in a.aut:
-        m = construir(aut)
+        m = construir(aut, run=a.run)
         print(aut, json.dumps(m["cuadre"], ensure_ascii=False, sort_keys=True))
     return 0
 
