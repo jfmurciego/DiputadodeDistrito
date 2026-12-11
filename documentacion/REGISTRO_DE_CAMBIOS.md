@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1060
+Versión: 1.0.1062
 Fecha: 2026-12-11
-Alcance: T-543 — Diseño del ejecutor único (solo documento)
+Alcance: T-778 — Informe de normalidad del motor
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_t543-diseno-ejecutor-unico.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5f007428cce4c74e4fd5c6798841c120115fde98
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t778-informe-normalidad.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b60456aab389f83f4735496b72f0263c9a256767
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:5f007428cce4c74e4fd5c6798841c120115fde98
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1062 · [2026-12-11 — T-778 — Informe de normalidad del motor](registro/2026-12-11_claude-t778-informe-normalidad.md)
+- 1.0.1061 · [2026-12-11 — T-777 — Comparativa del plan canónico con GerryChain y redist](registro/2026-12-11_claude-t777-comparativa-smc.md)
 - 1.0.1060 · [2026-12-11 — T-543 — Diseño del ejecutor único (solo documento)](registro/2026-12-11_t543-diseno-ejecutor-unico.md)
 - 1.0.1059 · [2026-12-11 — Planificador — el propietario no revisa ni fusiona PR](registro/2026-12-11_planificador-regla-fusion.md)
 - 1.0.1058 · [2026-12-11 — Motor de mapas — Plan de medición de los parches restantes](registro/2026-12-11_claude-plan-medicion-parches.md)
