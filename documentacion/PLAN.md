@@ -4,7 +4,7 @@ Versión: 1.0.120
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-301 aplicada (AGPL-3.0-only y licencia comercial, PR 1511); D-307 y D-308 (plan de mejora del 28-11 y definición del informe de normalidad, OK del propietario el 11-12)
+Cambios/motivo: D-301 aplicada (AGPL-3.0-only y licencia comercial, PR 1511); D-307 y D-308 (plan de mejora del 28-11 y definición del informe de normalidad, OK del propietario el 11-12); D-297 a D-299 registradas
 Anterior: git:f367a5089:documentacion/PLAN.md (v1.0.119)
 -->
 
@@ -436,6 +436,9 @@ Fase 4 — producto (en el privado):
 - D-294 (06-12, propietario). Cargar los resultados oficiales definitivos del 29-11-2026 del BOE con el patrón de 2023 (T-753, #1422). En espera hasta que el BOE o Interior los publiquen.
 - D-295 (07-12, propietario, en el chat del Planificador). Huella independiente de la ruta (nombre lógico) para terminar la reorganización: paso 1 sin cambiar ninguna huella (#1437); paso 2, el motor a `motor/` (#1439) con las 687 huellas idénticas, las rutas de datos resueltas contra `motor/` (VERSIÓN con CAMBIOS «D-295: rutas de datos resueltas contra motor/ (raiz_motor)», sin copia en legacy) y la prueba de humo antes de fusionar.
 - D-296 (07-12, propietario, en el chat del Coordinador; criterio de T-757). Los contratos de época congelan por contenido sus 52 bases (`contrato_base`) con el sha original; la época usa la política original aunque después cambiara (nac22, nac25, nac35, nac47).
+- D-297 (09-12, propietario). Método nuevo, cambios 1, 2, 3, 4, 5 y 7 (el 6 no): (1) el Operador informa solo al Coordinador y este al Planificador solo en hitos; (2) implementadores cortos en Sonnet, Opus solo para el motor; (3) avisos de PR (`subscribe_pr_activity`), no vigilantes; (4) frases del propietario por tema y por adelantado; (5) ensayo en seco antes de cada intento real; (7) primero R2 para toda fuente externa.
+- D-298 (09-12, propietario). 2011-11: León, Lugo, Orense y Asturias pasan a LISTA en el histórico (PR #1492, T-783); su run real va con la ficha D-52. Precisada después por D-303.
+- D-299 (09-12, propietario). Alicante 2011-11 se aplaza a T-784 (medir el trozo suelto en el seccionado de 2012, desde un job con R2); el 11-12 se vio que es la sección 0301404041, no Tabarca.
 - D-300 (10-12, propietario, en el chat del Planificador). El proyecto se lleva por TEMAS (los del tablero `ESTADO.md`), no por tareas sueltas; las T-xx son interiores del Planificador, que abre un hilo por tarea. Formato fijo del parte («Dame el parte»), máximo 15 líneas, en este orden: (1) titular con la hora de Madrid y lo más importante; (2) temas con semáforo 🟢🟡🔴⚪, una línea de estado y el siguiente paso; (3) «Necesito de ti»: decisiones o frases pendientes, numeradas y con la respuesta recomendada (arriba si hay alguna); (4) próximos 7 días. Sin ids de tarea ni de PR salvo que se pidan.
 - D-301 (10-12, propietario, en el chat del Planificador; aplicada el 11-12, PR 1511, con su OK final). Licencia doble: AGPL-3.0-only para el código y licencia comercial aparte; contacto comercial en `LICENSE`. Sustituye a PolyForm Strict.
 - D-302 (10-12, propietario). El histórico se presenta en el visor como un selector de elección en el mapa actual.
