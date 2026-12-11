@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1058
+Versión: 1.0.1060
 Fecha: 2026-12-11
-Alcance: Motor de mapas — Plan de medición de los parches restantes
+Alcance: T-543 — Diseño del ejecutor único (solo documento)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-plan-medicion-parches.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:56659dd16f32e1d653a637136714b9da83944382
+Cambios/motivo: entrada documentacion/registro/2026-12-11_t543-diseno-ejecutor-unico.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5f007428cce4c74e4fd5c6798841c120115fde98
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:56659dd16f32e1d653a637136714b9da83944382
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1060 · [2026-12-11 — T-543 — Diseño del ejecutor único (solo documento)](registro/2026-12-11_t543-diseno-ejecutor-unico.md)
+- 1.0.1059 · [2026-12-11 — Planificador — el propietario no revisa ni fusiona PR](registro/2026-12-11_planificador-regla-fusion.md)
 - 1.0.1058 · [2026-12-11 — Motor de mapas — Plan de medición de los parches restantes](registro/2026-12-11_claude-plan-medicion-parches.md)
 - 1.0.1057 · [2026-12-11 — Operador — adelanto parcial de la ficha «semana autónoma 2»](registro/2026-12-11_claude-project-thread-ij7bgb.md)
 - 1.0.1056 · [2026-12-11 — Operador — borrado de 7 ejecuciones y ampliación del adelanto](registro/2026-12-11_claude-project-thread-borrado.md)
