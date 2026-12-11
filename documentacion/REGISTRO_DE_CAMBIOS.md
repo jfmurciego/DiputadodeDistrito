@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1034
-Fecha: 2026-12-10
-Alcance: Operador — adelanto de la ficha «semana autónoma 2»
+Versión: 1.0.1035
+Fecha: 2026-12-11
+Alcance: Planificador — D-305 y D-306
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-10_claude-project-thread-ij7bgb.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4e72aaa746b925af387d1e6dcd12fb39d9174901
+Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-d305-d306.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:cdceadd4086c4ebfdff3f688ba0ad3d6432ec907
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:4e72aaa746b925af387d1e6dcd12fb39d9174901
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1035 · [2026-12-11 — Planificador — D-305 y D-306](registro/2026-12-11_planificador-d305-d306.md)
 - 1.0.1034 · [2026-12-10 — Operador — adelanto de la ficha «semana autónoma 2»](registro/2026-12-10_claude-project-thread-ij7bgb.md)
 - 1.0.1033 · [2026-12-10 — Planificador — D-300: parte por temas](registro/2026-12-10_planificador-parte-por-temas.md)
 - 1.0.1032 · [2026-12-10 — T-784 — La medida de trozos sueltos llega también al log del ensayo](registro/2026-12-10_claude-t784-medida-al-log.md)
