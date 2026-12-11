@@ -43,4 +43,4 @@ da la aceptación mínima.
 
 ## Licencia
 
-[PolyForm Strict 1.0.0](../../LICENSE) (D-218): se puede leer y ejecutar sin fines comerciales; no se puede distribuir ni modificar.
+[AGPL-3.0-only](../../LICENSE) (D-301): se puede leer, ejecutar, modificar y redistribuir con copyleft de red; licencia comercial aparte, bajo consulta (ver `documentacion/AVISOS_LICENCIA.md`).

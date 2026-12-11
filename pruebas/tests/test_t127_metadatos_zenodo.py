@@ -70,7 +70,7 @@ class LicenciaPropietaria(unittest.TestCase):
     def test_readme_sin_apache_como_licencia_vigente(self):
         readme = (R / "README.md").read_text(encoding="utf-8")
         self.assertNotIn("**Código**: Apache-2.0", readme)
-        self.assertIn("PolyForm Strict 1.0.0", readme)
+        self.assertIn("AGPL-3.0-only", readme)
 
 
 if __name__ == "__main__":

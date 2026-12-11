@@ -86,7 +86,7 @@ Por cada provincia se publican los distritos en GeoJSON, el ganador de cada dist
 
 ## Licencia
 
-- **Código**: [PolyForm Strict 1.0.0](https://polyformproject.org/licenses/strict/1.0.0) (`LICENSE`), desde el 28-11-2026. Se puede leer y ejecutar sin fines comerciales, para investigar y comprobar; no se puede distribuir ni modificar. Del 14 al 28-11-2026 rigió una licencia propia anterior, y lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Avisos de terceros y demás detalles: `documentacion/AVISOS_LICENCIA.md`.
+- **Código**: [GNU AGPL-3.0-only](https://www.gnu.org/licenses/agpl-3.0.html) (`LICENSE`), desde el 11-12-2026. Se puede leer, ejecutar, modificar y redistribuir; quien ofrezca una versión modificada como servicio debe publicar su código bajo la misma licencia. **Licencia comercial** aparte, para quien no quiera cumplir la AGPL: términos bajo consulta en diputadodedistrito.w3oan@passmail.com. Del 28-11 al 11-12-2026 rigió PolyForm Strict 1.0.0, del 14 al 28-11 una licencia propia, y lo publicado antes bajo Apache-2.0 conserva esa licencia para quien lo recibió. Avisos de terceros y demás detalles: `documentacion/AVISOS_LICENCIA.md`.
 - **Datos abiertos**: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Se pueden copiar, redistribuir y adaptar, también con fines comerciales, citando «Diputado de Distrito» y la ejecución de procedencia que figura en `INDEX.json`.
 - **Fuentes oficiales**: cada una conserva su propia licencia.
 
@@ -97,7 +97,7 @@ Proyecto: Jesus Murciego (Independent researcher). *Diputado de Distrito: motor 
 Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la serie es [10.5281/zenodo.24093967](https://doi.org/10.5281/zenodo.24093967) y lleva siempre a la última versión; no es la cita del proyecto entero. Para citar un mapa concreto usa el DOI de su versión: la última, la 1.1.0, es [10.5281/zenodo.24983393](https://doi.org/10.5281/zenodo.24983393); la primera, el mapa de Huesca, es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968).
 
 <!--
-README rev. 5.0.0-r6 (T-767: DOI de la serie corregido y DOI de la versión 1.1.0; T-765: guía de carpetas en lenguaje claro; cabecera de versión al final; la licencia del código es PolyForm Strict 1.0.0, T-557)
-**README rev. 5.0.0-r6**
-Anterior: archivo/legacy/docs/README_v5.0.0-r5.md
+README rev. 5.0.0-r7 (D-301: la licencia del código es AGPL-3.0-only más licencia comercial bajo consulta; r6: T-767 DOI de la serie corregido y DOI de la versión 1.1.0, T-765 guía de carpetas en lenguaje claro)
+**README rev. 5.0.0-r7**
+Anterior: archivo/legacy/docs/README_v5.0.0-r6.md
 -->
