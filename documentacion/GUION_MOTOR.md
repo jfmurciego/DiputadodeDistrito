@@ -67,7 +67,7 @@ Reglas que cruzan módulos: P25 y P26 no cambian el número de distritos; P26 no
 
 ## 3. Orquestación
 
-Correspondencia (D-165): `01`→P21, `02`→P22, `03`→P23, `04`→P24, `05`→P25, `06`→P26, `07` y `08`→P40; P27 es la auditoría. Los ficheros de `motor/modulos/` conservan su nombre numérico.
+Correspondencia (`FRAMEWORK_AGENTES_Y_ESTRUCTURA.md`, fases): `01`→P21, `02`→P22, `03`→P23, `04`→P24, `05`→P25, `06`→P26, `07` y `08`→P40; P27 es la auditoría. Los ficheros de `motor/modulos/` conservan su nombre numérico.
 
 1. **P20** (`p20-distritos.yml`), jobs en orden: interfaz → resolver contrato y tramo → entrada → verificar datos (P21) → `m01` (P21) → `m02` (P22) → `m03` (P23) → unidades internas (P24) → evidencia previa → `m04` (P24) → `m05` (P25) → `m06` (P26, incluye la competición de Deslinde con `motor: motor2`, que es el valor por defecto) → `auditoria` (P27). Cada tramo se puede reanudar desde un punto de control; la clave de preparación y las huellas (`huellas.md`) deciden qué se reutiliza.
 2. **P30** (`p30-resultados-electorales.yml`): P40 (07 y 08) con el contrato de elección; no cambia fronteras.
@@ -86,7 +86,7 @@ Ordenadas por importancia. Ninguna se corrige en esta PR.
 | 4 | `MODULOS/README.md` («Regla de preparación reutilizada») | preparación vigente `a9d5cbb1…` de «GitHub Run #3» | la clave de preparación se calcula por territorio (`calcular_clave_preparacion.py`) | Dato histórico de Aragón presentado como vigente |
 | 5 | `MODULOS/M08_PRODUCTO_FINAL.md` | sin cabecera de versión | código 7.3.0 | M01-M07 sí declaran versión activa; R015 exige que los documentos la declaren |
 | 6 | `MODULOS/README.md` («Deslinde 1.0») frente a P20 | la ruta `motor=m05` está retirada | P20 aún acepta la entrada `motor` (`m05` o `motor2`, por defecto `motor2`) | Entrada viva de una ruta retirada; conviene confirmar que `m05` falla o se ignora (no lo he ejecutado) |
-| 7 | Nombres | los documentos de `MODULOS/` y los ficheros `motor/modulos/01_…08_…` conservan los nombres M01-M08 | la notación vigente es la P (D-165) | No es un error de código; los documentos de `MODULOS/` aún no usan la notación P |
+| 7 | Nombres | los documentos de `MODULOS/` y los ficheros `motor/modulos/01_…08_…` conservan los nombres M01-M08 | la notación vigente es la P (fases del FRAMEWORK) | No es un error de código; los documentos de `MODULOS/` aún no usan la notación P |
 
 No encontrado: ningún módulo contradice a su documento en la versión (P21 7.3.1, P22 7.5.0, P23 7.6.0, P25 7.8.9, P26 7.2.5, P40 (07) 7.4.0 coinciden; P24 documenta hasta la escalera y el plan con escalera de T-687).
 
