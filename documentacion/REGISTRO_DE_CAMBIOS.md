@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1038
+Versión: 1.0.1042
 Fecha: 2026-12-11
-Alcance: Motor de mapas — Retirada del canal de excepción D-66 (P43)
+Alcance: Planificador — T-518, T-535, T-545, T-547 hechas; T-522, T-523 y T-526 listas
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-retirar-canal-d66.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9eb7faaa84d7a16f4a7fe79bec74d8daeb3b4d21
+Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-reetiquetar-d217.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:133ad777f36d14b0a5c4da3a00ba54dd64e53272
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: git:9eb7faaa84d7a16f4a7fe79bec74d8daeb3b4d21
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1042 · [2026-12-11 — Planificador — T-518, T-535, T-545, T-547 hechas; T-522, T-523 y T-526 listas](registro/2026-12-11_planificador-reetiquetar-d217.md)
+- 1.0.1041 · [2026-12-11 — T-784 — Acreditar la sección suelta 0301404041 de Alicante en el histórico 2011-11](registro/2026-12-11_claude-t784-alicante-0301404041.md)
+- 1.0.1040 · [2026-12-11 — T-514 — fichas de 16 acciones del plan de mejora del 28-11](registro/2026-12-11_claude-t514-fichas-plan-mejora.md)
+- 1.0.1039 · [2026-12-11 — D-302 — Selector del histórico en el mapa actual](registro/2026-12-11_claude-project-thread-0ba783.md)
 - 1.0.1038 · [2026-12-11 — Motor de mapas — Retirada del canal de excepción D-66 (P43)](registro/2026-12-11_claude-retirar-canal-d66.md)
 - 1.0.1037 · [2026-12-11 — D-306 — Contacto de Wikimedia en el User-Agent de imágenes de distritos](registro/2026-12-11_d306-contacto-wikimedia.md)
 - 1.0.1036 · [2026-12-11 — D-301 — Licencia doble: borrador de propuesta](registro/2026-12-11_licencia-doble-propuesta.md)
