@@ -52,6 +52,21 @@ class Fuente(unittest.TestCase):
         with self.assertRaisesRegex(R.FuenteError, "COMUNIDAD_SIN_ADAPTADOR"):
             self.leer("aut12")
 
+    def test_las_cinco_comunidades_y_el_tipo_de_error(self):
+        self.assertEqual(R.COMUNIDADES, ("aut04", "aut06", "aut10", "aut15", "aut16"))
+        self.assertTrue(issubclass(R.FuenteError, ValueError))
+        self.assertEqual(R.SCHEMA_FUENTE, "ddd-oficial-autonomicas/1.0")
+        self.assertEqual(len(R.COMUNIDADES), len(set(R.COMUNIDADES)))
+        self.assertTrue(all(c.startswith("aut") for c in R.COMUNIDADES))
+
+    def test_seccion_con_votos_negativos_o_id_corto_para(self):
+        for fila, causa in [("010010001,PP,5", R.FuenteError), ("0100100001,PP,-1", R.FuenteError)]:
+            with tempfile.TemporaryDirectory() as t:
+                montar(Path(t))
+                (Path(t) / "secciones.csv").write_text("section_id,party,votes\n" + fila + "\n", encoding="utf-8")
+                with self.assertRaises(causa):
+                    R.leer_fuente("aut16", Path(t))
+
 
 if __name__ == "__main__":
     unittest.main()
