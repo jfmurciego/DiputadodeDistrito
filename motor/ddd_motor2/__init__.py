@@ -13,7 +13,7 @@ if str(_SRC) not in sys.path:
     sys.path.insert(0, str(_SRC))
 
 MOVIDOS = ("reglas", "reglas.modelo", "reglas.evaluar", "reglas.enumerar", "reglas.estado", "reglas.criterios",
-           "reglas.metodo", "reglas.cota", "adaptadores", "calidad", "exhaustivo", "excepcion_d66", "competicion",
+           "reglas.metodo", "reglas.cota", "adaptadores", "calidad", "exhaustivo", "competicion",
            "naturalidad_clave", "informe")
 
 for _n in MOVIDOS:

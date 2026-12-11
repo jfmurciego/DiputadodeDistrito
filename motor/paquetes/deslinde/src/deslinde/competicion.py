@@ -3,11 +3,15 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: motor 2 — orquestador de la competición «canónico + GerryChain»
-VERSIÓN: 1.7.0
-NOMBRE DE VERSIÓN: Competición · candidato pulido
-FECHA: 2026-11-29
+VERSIÓN: 1.8.0
+NOMBRE DE VERSIÓN: Competición · sin canal D-66
+FECHA: 2026-12-11
 ESTADO: candidato (motor 2; producción no lo importa)
-CAMBIOS: 1.7.0 — (T-562, diseño T-559, D-221) candidato «pulido» con D8, después del exacto: pulido.pulir parte del
+CAMBIOS: 1.8.0 — (D-265, P43) se retira el canal de excepción D-66: competir_publico ya no valida
+  validation.max_mixed_districts_exceptions ni existe Resultado.excepciones_d66 (nunca se declaró ninguna; lo cubren el
+  modelo de dos mixtos y el peldaño ④ de la escalera). Desaparece la clave «excepciones_d66» de COMPETICION.json. La
+  huella_resultado no cambia.
+  1.7.0 — (T-562, diseño T-559, D-221) candidato «pulido» con D8, después del exacto: pulido.pulir parte del
   mejor candidato juzgado (exacto incluido; con las unidades del canónico, como la pista del exacto) y reoptimiza
   grupos de 2 y 3 distritos con CP-SAT (1 hilo, topes deterministas, freno de desvío máximo). Compite solo si baja la
   clave D8; su decisión (versión, estado, subproblemas, sin cerrar, mejoras, presupuesto; o NO_APLICA con su motivo)
@@ -69,7 +73,7 @@ MOTIVO: 1.7.0 — T-559: tras el exacto no había mejora local; L1 mejoró la cl
   1.3.0 — T-205: D8 en la competición del motor nuevo (decisión tras T-179). 1.2.0 — T-175: enumeración exacta para territorios pequeños en el competidor del motor nuevo.
   T-163 / D-48: la primera versión del motor nuevo es una competición entre el canónico y N cadenas de
   GerryChain bajo el núcleo único de reglas; gana el mejor plan válido, así que nunca es peor que el canónico.
-ANTERIOR: legacy/ddd_motor2/competicion_v1.6.0_20261126.py
+ANTERIOR: legacy/ddd_motor2/competicion_v1.7.0_20261129.py
 QUÉ HACE: competir(entrada, canonico, cadena, semillas) ejecuta el generador canónico (una vez) y la cadena con cada
   semilla, a través de adaptadores (protocolo Generador: devuelven una composición M06). Cada candidato se juzga con el
   núcleo (adaptadores.problema_y_plan + reglas.evaluar, Criterio D-44 por defecto) y se ordena con la función de
@@ -197,7 +201,6 @@ class Resultado:
     exhaustivo: dict = field(default_factory=dict)  # decisión y recuento de la enumeración exacta (sin el plan)
     funcion: str = "A"
     vigente: dict = field(default_factory=dict)  # T-217: si compitió y, si no, por qué
-    excepciones_d66: list = field(default_factory=list)  # T-259: excepciones D-66 del contrato (validadas)
     exacto: dict = field(default_factory=dict)  # T-297: decisión del candidato exacto (solo D8)
     pulido: dict = field(default_factory=dict)  # T-562: decisión del candidato pulido (solo D8)
 
@@ -233,7 +236,6 @@ class Resultado:
             "valido": self.valido, "huella_resultado": self.huella(), "semilla_publica": self.semilla_publica,
             "canonico": self.canonico.id, "exhaustivo": self.exhaustivo, "huella_reglas": self.huella_reglas, "criterio": self.criterio,
             **({"vigente": self.vigente} if self.vigente else {}),
-            "excepciones_d66": self.excepciones_d66,
             **({"exacto": self.exacto} if self.exacto else {}),
             **({"pulido": self.pulido} if self.pulido else {}),
             "funcion": self.funcion, "orden_calidad": ORDEN_A if self.funcion == "A" else ORDEN_NATURAL,
@@ -510,12 +512,9 @@ def competir_publico(entrada: EntradaTerritorio, canonico: Generador, cadena: Ge
                      n_cadenas: int = 5, criterio: Criterio | None = None, exhaustivo: bool = True,
                      funcion: str = "A", vigente: Generador | None = None) -> Resultado:
     """La competición con las N semillas públicas del territorio (semilla.py): misma entrada ⇒ mismo resultado."""
-    from .excepcion_d66 import validar
     from .semilla import descripcion
-    excepciones = validar(entrada.cfg)  # T-259: falla si declara alguna (T-269 la aplicará en el núcleo)
     desc = descripcion(entrada.cfg, entrada.territorio, n_cadenas)
     r = competir(entrada, canonico, cadena, desc["semillas"], destino, criterio=criterio, exhaustivo=exhaustivo,
                  funcion=funcion, vigente=vigente)
     r.semilla_publica = desc
-    r.excepciones_d66 = excepciones
     return r
