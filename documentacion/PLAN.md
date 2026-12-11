@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.120
+Versión: 1.0.121
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-301 aplicada (AGPL-3.0-only y licencia comercial, PR 1511); D-307 y D-308 (plan de mejora del 28-11 y definición del informe de normalidad, OK del propietario el 11-12); D-297 a D-299 registradas
-Anterior: git:f367a5089:documentacion/PLAN.md (v1.0.119)
+Cambios/motivo: regla permanente del propietario (11-12): no revisa ni fusiona PR, lo hace el Operador (o el auto-merge)
+Anterior: git:c9adb55a9:documentacion/PLAN.md (v1.0.120)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -18,7 +18,7 @@ Anterior: git:f367a5089:documentacion/PLAN.md (v1.0.119)
 - Notación de fases (propietario, 11-12, repetida muchas veces): en todo texto nuevo, mensajes y documentos, se usan las fases P (D-165: P21 base y población, P22 geometría y adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto certificado, P27 auditoría, P31 agregación, P32 resultados por distrito, P33 puerta), NUNCA M01-M08. M solo donde sea nombre de fichero, huella o test existente (`motor/modulos/0X_*`, huellas M05).
 - Respeta `CLAUDE.md` (topónimos en español, mínimo consumo, coordinación entre sesiones, gobernanza VERSIÓN/legacy).
 - El implementador pasa la suite local completa (`python -m pytest -q`) antes de abrir la PR.
-- Fusiona el propietario. Nadie lanza ejecuciones productivas ni publica sin su permiso explícito.
+- El propietario NO revisa ni fusiona PR (11-12, permanente): fusiona el Operador (o el auto-merge) con CI en verde; no se lo pidas. Nadie lanza ejecuciones productivas ni publica sin su permiso explícito.
 - Nada de vigilar runs en el chat: los lanzamientos largos se hacen con scripts en el Mac del propietario
   (rama `lanzadores-mac`).
 - Al terminar: mover la tarea a «Tareas hechas» con su PR o run y, si hubo lección cara, `/cierre-sesion`.
