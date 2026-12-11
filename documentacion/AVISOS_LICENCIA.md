@@ -5,8 +5,8 @@ NOMBRE DE VERSIÓN: Avisos de licencia: lo que no cubre LICENSE
 FECHA: 2026-12-11
 ESTADO: VIGENTE
 CAMBIOS: 1.1.0 — D-301: AGPL-3.0-only más licencia comercial. 1.0.0 — fichero nuevo (T-557, D-218); PolyForm se aplica desde el 28-11-2026 (confirmado por el propietario). Recoge los apartados 3 a 5 de la antigua LICENSE 1.1.0, que deja de ser propia.
-MOTIVO: LICENSE pasa a ser el texto oficial de PolyForm Strict 1.0.0, que no admite añadidos (byte a byte con el oficial).
-ANTERIOR: archivo/legacy/licencias/LICENSE_pre_t557_20261128.txt
+MOTIVO: D-301 (propietario, 11-12-2026): LICENSE pasa a ser el texto oficial de la AGPL-3.0, que no admite añadidos (byte a byte con el oficial), y se ofrece licencia comercial aparte. Antes era PolyForm Strict 1.0.0 (archivo/legacy/licencias/LICENSE_polyform-strict_hasta_2026-12-11.txt).
+ANTERIOR: archivo/legacy/docs/AVISOS_LICENCIA_v1.0.0_20261211.md
 -->
 # Avisos de licencia
 

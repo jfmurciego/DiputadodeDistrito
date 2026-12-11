@@ -97,7 +97,7 @@ Proyecto: Jesus Murciego (Independent researcher). *Diputado de Distrito: motor 
 Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la serie es [10.5281/zenodo.24093967](https://doi.org/10.5281/zenodo.24093967) y lleva siempre a la última versión; no es la cita del proyecto entero. Para citar un mapa concreto usa el DOI de su versión: la última, la 1.1.0, es [10.5281/zenodo.24983393](https://doi.org/10.5281/zenodo.24983393); la primera, el mapa de Huesca, es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968).
 
 <!--
-README rev. 5.0.0-r6 (T-767: DOI de la serie corregido y DOI de la versión 1.1.0; T-765: guía de carpetas en lenguaje claro; cabecera de versión al final; la licencia del código es AGPL-3.0-only más licencia comercial, D-301)
-**README rev. 5.0.0-r6**
-Anterior: archivo/legacy/docs/README_v5.0.0-r5.md
+README rev. 5.0.0-r7 (D-301: la licencia del código es AGPL-3.0-only más licencia comercial bajo consulta; r6: T-767 DOI de la serie corregido y DOI de la versión 1.1.0, T-765 guía de carpetas en lenguaje claro)
+**README rev. 5.0.0-r7**
+Anterior: archivo/legacy/docs/README_v5.0.0-r6.md
 -->
