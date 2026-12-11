@@ -17,10 +17,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import copiar_p10_por_edicion as c  # noqa: E402
+from herramientas import rutas_r2  # noqa: E402
 
 H = "a" * 64
 FILA = {"territorio": "aut01", "edicion": "2025", "package_sha256": H, "clave_origen": f"arc-e/paquetes-p10/{H}.zip",
-        "clave_destino": "fuentes/por-territorio/autonomicas/andalucia/2025/paquete.zip"}
+        "clave_destino": rutas_r2.ruta_paquete_p10("aut01", "2025")}
+KM = rutas_r2.ruta_manifiesto(FILA["clave_destino"])
 
 
 class FakeR2:
@@ -63,7 +65,7 @@ class Copias(unittest.TestCase):
     def test_copia_y_es_idempotente(self):
         r = FakeR2({FILA["clave_origen"]: {"sha256": "z", "bytes": 5}})
         self.assertEqual(c.copiar([FILA], r.cliente(), simular=False)["resultados"][0]["estado"], "COPIADA")
-        man = r.json["fuentes/por-territorio/autonomicas/andalucia/2025/manifiesto.json"]
+        man = r.json[KM]
         self.assertEqual((man["huella"], man["ficheros"]["paquete.zip"]["sha256"]), (H, "z"))
         n = len(r.llamadas)
         self.assertEqual(c.copiar([FILA], r.cliente(), simular=False)["resultados"][0]["estado"], "YA_COPIADA")
@@ -82,7 +84,7 @@ class Copias(unittest.TestCase):
         cl.copiar = lambda o, d: r.objs.__setitem__(d, {"sha256": "z", "bytes": 9})
         self.assertEqual(c.copiar([FILA], cl, simular=False)["resultados"][0]["estado"], "COPIA_DISTINTA")
         r2 = FakeR2({FILA["clave_origen"]: {"sha256": "z", "bytes": 5}, FILA["clave_destino"]: {"sha256": "z", "bytes": 5}})
-        r2.json["fuentes/por-territorio/autonomicas/andalucia/2025/manifiesto.json"] = {"huella": "x", "ficheros": {}}
+        r2.json[KM] = {"huella": "x", "ficheros": {}}
         self.assertEqual(c.copiar([FILA], r2.cliente(), simular=False)["resultados"][0]["estado"], "MANIFIESTO_DISTINTO")
 
     def test_sin_borrar(self):
