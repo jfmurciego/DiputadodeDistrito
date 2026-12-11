@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.6.2
+# VERSIÓN: 1.7.0
+# CAMBIOS 1.7.0: acción nueva «P71 Copiar paquetes P10 a su edición» (job `copiar_p10_por_edicion`, entorno sin secretos nuevos, un solo escritor en R2): `motor/herramientas/copiar_p10_por_edicion.py` copia en el servidor de R2 cada paquete de `arc-e/paquetes-p10/` a `fuentes/por-territorio/<ámbito>/<territorio>/<edición>/paquete.zip` con su manifiesto (D-198); no pisa, no baja y no borra. `simular` marcado (por defecto) solo lee; desmarcado copia, con el sha256 de la lista fijado en archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_COPIAS_P10.txt. Las demás acciones, idénticas.
+# ANTERIOR: archivo/legacy/workflows/p70-archivo_v1.6.2_20261211.yml
 # CAMBIOS: 1.6.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p70-archivo_v1.6.0_20261206.yml
 # CAMBIOS 1.6.1: T-747b (revisor de #1416): en el job `reagregar_votos_aut` el paso de la herramienta ya no corta el job con su código de salida (lo guarda en `steps.reagregar.outputs.rc`): lo que cuadró y se instaló se REGISTRA en main aunque otro par falle, y un paso final (`!cancelled()`) propaga el rojo. Antes, con un par en fallo, el paso de registro no corría y lo instalado se perdía. El resto, idéntico.
@@ -110,8 +112,9 @@ on:
           - 'P75 Doble vuelta desde R2'
           - 'P76 Subir al archivo las fuentes del índice que faltan'
           - 'P77 Reagregar votos aut con el mapa vigente'
+          - 'P71 Copiar paquetes P10 a su edición'
       simular:
-        description: 'Solo «P73 Podar»: marcado = simulación (no borra); desmarcado = borra de verdad (irreversible, entorno produccion)'
+        description: '«P73 Podar» y «P71 Copiar paquetes P10 a su edición»: marcado = simulación (no escribe ni borra); desmarcado = P73 borra de verdad (irreversible, entorno produccion) y P71 copia (solo crea objetos nuevos)'
         required: false
         type: boolean
         default: true
@@ -1241,6 +1244,46 @@ jobs:
           set -euo pipefail
           rc=0
           python3 motor/herramientas/subir_fuentes_r2.py --indice motor/orchestracion/fuentes_r2.json --trabajo "$RUNNER_TEMP/fuentes_r2" || rc=$?
+          exit "$rc"
+
+  # ---- P71 copiar los paquetes P10 a su ruta por edición (D-198): requisito de la poda de arc-e/paquetes-p10/
+  copiar_p10_por_edicion:
+    if: ${{ inputs.accion == 'P71 Copiar paquetes P10 a su edición' }}
+    name: Copiar los paquetes P10 a su ruta por edición
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    concurrency:
+      group: archivar-artefactos-r2
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: operacion/requirements.lock
+      - run: python -m pip install --requirement operacion/requirements.lock
+      - name: Copiar (la lista, su sha256 y la herramienta, de main)
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          SIMULAR: ${{ inputs.simular }}
+        run: |
+          set -euo pipefail
+          D=archivo/docs/ESTUDIOS/T145_PODA_R2
+          SHA=""
+          if [[ "$SIMULAR" != "true" ]]; then SHA="$(tr -d '[:space:]' < "$D/SHA256_COPIAS_P10.txt")"; fi
+          rc=0
+          python3 motor/herramientas/copiar_p10_por_edicion.py copiar --lista "$D/copias_p10_por_edicion.csv" --sha-lista "$SHA" --informe "$RUNNER_TEMP/copias_p10.json" || rc=$?
           exit "$rc"
 
   # ---- P77 reagregar los votos de las autonómicas sobre el run M08 vigente (T-747a)

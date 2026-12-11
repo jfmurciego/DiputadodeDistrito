@@ -21,8 +21,8 @@ def carga(p):
         d = sin_2a("p70-archivo", d)
         from tests import _t443  # T-443 (p70 1.1.7): el resumen de P75 imprime la clave de `clave_informe`
         d = _t443.deshacer(d)
-        from tests import _t670, _t747a  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
-        d = _t670.deshacer(_t747a.deshacer(d))
+        from tests import _t670, _t747a, _t785b  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
+        d = _t670.deshacer(_t747a.deshacer(_t785b.deshacer(d)))
     return d
 
 

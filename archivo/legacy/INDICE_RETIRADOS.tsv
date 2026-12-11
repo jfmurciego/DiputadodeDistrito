@@ -1899,3 +1899,5 @@ d387fa01d22eff5507733fab99ef29d8275b4b4280adf1b2728bfcd3deb5642f	8864	archivo/le
 d0454681f0a22dd6f0048e65cb4e0ca352c8aa59b4e82c11037579c90ef45a14	5090	archivo/legacy/workflows/_reutilizable-auditoria-topologica_v1.0.1_20261110.yml
 # T-784: copia de archivo/legacy/workflows/ no citada, retirada para dejar sitio a la copia de p00-campana 1.5.6 (límite de test_t585). Recuperar: git show a0733a5c4c29d0b62993d3a84091d61c79d9fb80:<ruta>.
 44031a74fedd7ed2f1501ae9baad664c978ae4c721bcbfa6ce965255ef87bea8	11690	archivo/legacy/workflows/_reutilizable-operacion-territorial_v3.4.2_20261110.yml
+# T-785b: copia de archivo/legacy/workflows/ no citada (queda la v1.1.1 del mismo workflow retirado), retirada para dejar sitio a la copia de p70-archivo 1.6.2 (límite de test_t585). Recuperar: git show d1c840979324028072b07190acfd52a6a2e2a221:<ruta>.
+623648f7152fa91771e5596c6721f836f13f576a61998bc150229ba3d2c956a1	5679	archivo/legacy/workflows/publicar-version-mapa_v1.1.2_20261116.yml
