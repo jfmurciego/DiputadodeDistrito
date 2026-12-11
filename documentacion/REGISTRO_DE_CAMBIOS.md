@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1054
+Versión: 1.0.1057
 Fecha: 2026-12-11
-Alcance: coordinador — Lecciones del 10-11/12 (T-784)
+Alcance: Operador — adelanto parcial de la ficha «semana autónoma 2»
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-lecciones-cierre-1211.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:95e304f654a0fb5ee7dad2597afa20fe4bdc0a6d
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-project-thread-ij7bgb.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:01c6f5624e3ff2bb4e72f3a437e393e36039b149
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:95e304f654a0fb5ee7dad2597afa20fe4bdc0a6d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1057 · [2026-12-11 — Operador — adelanto parcial de la ficha «semana autónoma 2»](registro/2026-12-11_claude-project-thread-ij7bgb.md)
+- 1.0.1056 · [2026-12-11 — Operador — borrado de 7 ejecuciones y ampliación del adelanto](registro/2026-12-11_claude-project-thread-borrado.md)
+- 1.0.1055 · [2026-12-11 — T-551 — Guía de ajustes de GitHub como lista corta con enlaces](registro/2026-12-11_claude-project-thread-7vxd0z.md)
 - 1.0.1054 · [2026-12-11 — coordinador — Lecciones del 10-11/12 (T-784)](registro/2026-12-11_claude-lecciones-cierre-1211.md)
 - 1.0.1053 · [2026-12-11 — Planificador — D-301 aplicada](registro/2026-12-11_planificador-d301-aplicada.md)
 - 1.0.1052 · [2026-12-11 — coordinador — ESTADO.md: 14 temas fijos](registro/2026-12-11_claude-project-thread-55ofin.md)
