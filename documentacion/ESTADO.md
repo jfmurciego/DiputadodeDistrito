@@ -23,7 +23,7 @@ Fecha: 2026-12-09 (actualizado por el Coordinador) · Sustituye al tablero anter
 | 11 | Coste de la CI | 🟡 | Unos 860 USD brutos en noviembre, gratis por ser público; decisión abierta |
 | 12 | Nombres e imágenes de los distritos | 🟡 | Primera parte hecha; la hoja de imágenes se cerró con 284 de 295; la segunda espera una ejecución del Operador |
 | 13 | Autonómicas (19) | 🟡 | 14 de 19 en verde; Asturias aceptada sin evidencia del CERA (falta MANIFEST, aviso en la web y publicación); Ceuta y Melilla con el mapa y los votos nuevos (cuadre y CERA ≤ 2 %); falta Extremadura; el pin de la doble vuelta autonómica ya es el del informe completo 18/19 |
-| 14 | Licencia del proyecto | 🟢 | PolyForm Strict 1.0.0 en `LICENSE` |
+| 14 | Licencia del proyecto | 🟢 | AGPL-3.0-only más licencia comercial en `LICENSE` |
 | 15 | Plan de mejora de la investigación del 28-11 | 🟡 | 18 de 44 acciones hechas; el resto, por ventanas |
 
 ## Detalle
@@ -93,7 +93,7 @@ Fecha: 2026-12-09 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Acciones.** aut03 Asturias: el propietario aceptó el 05-12 el MANIFEST sin la evidencia del CERA (participación y documento de exclusión); queda dejar la excepción documentada en el MANIFEST, mostrar el aviso en la web y publicar. Ceuta y Melilla: mapas y votos sobre el run vigente, con cuadre y CERA derivado ≤ 2 %; falta publicarlas con la P40 de autonómicas. Extremadura (aut11) y el carácter no oficial de Castilla-La Mancha: propietario.
 
 ### 14. Licencia del proyecto · 🟢
-- **Estado.** PolyForm Strict 1.0.0 en `LICENSE`.
+- **Estado.** AGPL-3.0-only más licencia comercial en `LICENSE` (D-301, 11-12).
 
 ### 15. Plan de mejora de la investigación del 28-11 · 🟡
 - **Estado.** 18 de 44 acciones hechas. Lo pendiente va por ventanas: seguridad, motor sin condiciones, laboratorio, certificados y un ejecutor único.
