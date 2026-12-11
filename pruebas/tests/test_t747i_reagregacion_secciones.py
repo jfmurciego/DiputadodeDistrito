@@ -36,6 +36,9 @@ class Fuente(unittest.TestCase):
         r = self.leer()
         self.assertEqual(r["total"], {"PNV": 30, "PP": 5})
         self.assertEqual(r["votos"]["0100100002"]["votos_candidaturas"], 25)
+        self.assertEqual(r["votos"]["0100100001"]["votos"], {"PNV": 10})
+        self.assertEqual(sorted(r["votos"]), ["0100100001", "0100100002"])
+        self.assertEqual(r["manifest"]["votos_exterior_excluidos"], 2)
 
     def test_para_si_no_cuadra_o_falta_algo(self):
         for c, msg in [({"schema": "x"}, "SCHEMA_DISTINTO"), ({"territory_id": "aut15"}, "COMUNIDAD_DISTINTA"),
