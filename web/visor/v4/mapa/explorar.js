@@ -1,25 +1,12 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.17.0
- * FECHA: 2026-12-05
+ * VERSIÓN: 1.18.0
+ * FECHA: 2026-12-11
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.16.0_20261205.js (1.16.0: legacy/visor/v4/mapa/explorar_v1.15.0_20261205.js; 1.15.0: legacy/visor/v4/mapa/explorar_v1.14.0_20261202.js; 1.14.0: legacy/visor/v4/mapa/explorar_v1.13.0_20261202.js)
- * CAMBIOS: 1.17.0 (T-599 PR 5b, diseño T-395 §7, D-125/D-154): capa «Distritos de su época» en las generales anteriores a 2023 cuya provincia tiene `historico_m08` en viewer-results.json: botón #epoca-toggle junto a las elecciones (solo si hay mapa de época de la elección elegida); pinta
- *   el M08 propio de cada provincia (distritos de esa elección, con datos de esa época) en vez de los distritos de hoy, con la etiqueta «Distritos de <fecha>, con datos de esa época» y el aviso de las provincias ámbar; las provincias sin mapa de su época quedan en neutro.
- *   Sin productos de época, todo idéntico a 1.16.0 (el botón no se crea). Deja body[data-epoca] («1» activa) para las pruebas.
- * CAMBIOS: 1.16.0 (T-736): el aviso también lee `excepcion.tipo` de la entrada de la comunidad en el INDEX de P40: `cera_sin_evidencia` → «Voto del extranjero excluido sin documento oficial de participación» (variante suave); la `procedencia` manda si trae aviso propio.
- * CAMBIOS: 1.15.0 (T-671): si al arrancar falla el servidor de datos (`actual` de mapa/datos.json) por red, CORS o formato del índice, o la cartografía base
- *   (provincias y comunidades) no llega o no casa con su huella, el visor no se cae: vuelve entero a los datos del propio sitio (ACT=null, rutas relativas),
- *   lo avisa en el mapa («El servidor de datos no responde; se muestran los datos publicados en este sitio.») y en la consola. Con el índice remoto sano, cada dato
- *   sigue como en 1.3.0 (D-188: huella mala tras recargar el índice, rechazo). Deja body[data-origen-datos] («remoto» o «sitio») y body[data-provincias] para las pruebas.
- * CAMBIOS: 1.14.0 (T-649, D-259): el aviso lee `procedencia` de la entrada de la comunidad en el INDEX de P40: `archivo` → «Fuente no oficial: copia de archivo» (fuerte); `secundaria` → «Datos por sección de fuente secundaria (Observatorio Electoral de las Naciones)» (suave); `oficial` o sin campo → nada. Sustituye al `oficial` bool de la 1.13.0.
- * CAMBIOS: 1.13.0 (T-646, D-257): aviso «Fuente no oficial: copia de archivo» (#fuente-aviso) sobre el mapa en el ámbito Autonómico cuando la entrada de la comunidad en el INDEX de P40 trae `oficial` explícitamente false; sin el campo (o true) no sale. Lo lee del dato, sin texto por comunidad. Escritorio y móvil.
- * CAMBIOS: 1.12.0 (T-644, D-254): las cinco generales anteriores a 2023 (2011, 2015, 2016, abr. 2019, nov. 2019) se pintan por distrito DDD actual con el ganador de ../v2/datos/rotacion.json (P40 lo genera de datos/resultados/historico/rotacion, ganador homologado por distrito y elección, numeración pública 1..K); sin ese fichero sigue el aviso de antes. Sistema «Mayoritario DDD» al elegir una de ellas. «UPN y coaliciones» toma el color de UPN; Cs (naranja) y Teruel Existe (marrón) tienen color y fila de leyenda propios, no el gris de «Otros»; la leyenda histórica lista solo los partidos que ganan algún distrito mostrado.
- * CAMBIOS: 1.11.0 (T-605, D-243): «Busca tu distrito» encendido (BUSCA_TU_DISTRITO=true); la P40 sube los datos de calles (herramientas/preparar_busca_distrito.py) y el panel cita al INE con la fórmula de su aviso legal.
- * CAMBIOS: 1.10.0 (T-579): gancho de «Busca tu distrito» detrás de BUSCA_TU_DISTRITO (false: no crea nada ni pide nada); encendido, un desplegable que carga mapa/buscar.js al abrirse y deja ?t=…&d=… con abrirEnlace() (T-536).
- * CAMBIOS: 1.0.0 a 1.9.0: historial completo (T-427 a T-536) en la cabecera de legacy/visor/v4/mapa/explorar_v1.16.0_20261205.js; se quita de aquí para no pesar en la carga del mapa (D-192).
- * MOTIVO: T-423, la V4 es la portada de la autora + la V3 completa enriquecida con la doble vuelta (decisión del propietario, 19-11).
- * ANTERIOR (1.3.0): legacy/visor/v4/mapa/explorar_v1.2.1_20261122.js (1.2.1: legacy/visor/v4/mapa/explorar_v1.2.0_20261120.js; 1.2.0: legacy/visor/v4/mapa/explorar_v1.1.0_20261120.js; 1.1.0: legacy/visor/v4/mapa/explorar_v1.0.0_20261120.js) */
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.17.0_20261211.js (historial 1.0.0-1.17.0 en esa copia y en las anteriores de legacy)
+ * CAMBIOS: 1.18.0 (D-302): al elegir una general anterior a 2023 con mapas de su época, el Explorar pinta ya «Distritos de su época» (el botón #epoca-toggle los quita) y el pie de la línea de tiempo dice en cuántas provincias hay mapa y cuáles faltan (p. ej. Alicante): el selector tolera provincias ausentes.
+ * CAMBIOS: 1.17.0 (T-599 PR 5b, D-125/D-154): capa «Distritos de su época» (historico_m08 de viewer-results.json) y botón #epoca-toggle; body[data-epoca] para las pruebas.
+ * MOTIVO: T-423, la V4 es la portada de la autora + la V3 completa enriquecida con la doble vuelta (decisión del propietario, 19-11). */
 "use strict";
 (function () {
   const BASE={provincias:"../v2/datos/provincias.json",comunidades:"../v2/datos/comunidades.json",
@@ -814,7 +801,7 @@
     if(!rows.some(x=>x[0]===S.election)){S.election=auto?rows[rows.length-1][0]:"202307";}
     rows.forEach(([id,label])=>{
       const b=document.createElement("button");b.type="button";b.textContent=label;b.setAttribute("aria-pressed",String(S.election===id));
-      b.onclick=()=>{S.election=id;if(!auto&&histDisp(id)){S.system="mayoritario";updateSegments("system","mayoritario");S.view="electoral";updateSegments("view","electoral");S.level=S.province?"distrito":"provincia";$("level").value=S.level;}if(dvActiva()&&!dvEleccionOk()||puntosActiva()&&id!=="202307"){S.layer="ganador";$("layer").value="ganador";}renderTimeline();note("");refresh();};
+      b.onclick=()=>{S.election=id;S.epoca=!auto&&epocaDisp(id);if(!auto&&(histDisp(id)||S.epoca)){S.system="mayoritario";updateSegments("system","mayoritario");S.view="electoral";updateSegments("view","electoral");S.level=S.province?"distrito":"provincia";$("level").value=S.level;}if(dvActiva()&&!dvEleccionOk()||puntosActiva()&&id!=="202307"){S.layer="ganador";$("layer").value="ganador";}renderTimeline();note("");refresh();};
       container.appendChild(b);
     });
     if(!auto&&S.scope==="nacional"&&epocaDisp(S.election)){  // T-599: solo si hay mapa de época de la elección elegida
@@ -822,7 +809,8 @@
       b.title="Pinta los distritos que se habrían trazado con los datos de esa elección (ejercicio retrospectivo, no una propuesta)";
       b.onclick=()=>{S.epoca=!S.epoca;refresh();};container.appendChild(b);}
     const pn=$("padron-note");if(pn)pn.hidden=!(S.scope==="nacional"&&String(S.election).startsWith("2026"));
-    helpText(auto?"Calendario derivado de las ediciones históricas almacenadas; el mapa solo usa el producto acreditado disponible.":(D.rot?"Mapa por distrito DDD actual (ganador de cada elección). El detalle por partido y provincia solo existe para 2023.":"Histórico documentado en el repositorio. Mapa electoral detallado disponible para 2023."));
+    const fal=!auto&&epocaDisp(S.election)?provinceFeatures().filter(f=>!epocaDe(f.properties.cod)).map(f=>f.properties.nombre):null;
+    helpText(fal?"Distritos de su época en "+(provinceFeatures().length-fal.length)+" de "+provinceFeatures().length+" provincias"+(fal.length?"; sin mapa: "+fal.slice(0,5).join(", ")+(fal.length>5?" y "+(fal.length-5)+" más":""):"")+".":auto?"Calendario derivado de las ediciones históricas almacenadas; el mapa solo usa el producto acreditado disponible.":(D.rot?"Mapa por distrito DDD actual (ganador de cada elección). El detalle por partido y provincia solo existe para 2023.":"Histórico documentado en el repositorio. Mapa electoral detallado disponible para 2023."));
   }
   function compareModels(){
     if(S.scope!=="nacional"||!validElection()||!D.index?.territorios)

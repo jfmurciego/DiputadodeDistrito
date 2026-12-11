@@ -1,0 +1,5 @@
+## 2026-12-11 — D-302 — Selector del histórico en el mapa actual
+
+Causa: D-302 (10-12) pide presentar el histórico como un selector de elección en el mapa actual. La línea de tiempo del Explorar ya lista las generales; faltaba que elegir una pintara sus distritos de época sin un segundo paso y que dijera qué provincias no tienen mapa (2011 llega con 51 de 52; Alicante después).
+Cambio: `visor/v4/mapa/explorar.js` 1.18.0 (copia 1.17.0 en `legacy/`; cabecera recortada para no pasar el techo de peso D-192, el historial queda en las copias): al elegir una general anterior a 2023 con productos `historico_m08`, se activa «Distritos de su época» (el botón #epoca-toggle los quita) y el pie de la línea de tiempo dice «Distritos de su época en N de 52 provincias; sin mapa: …». Una provincia ausente se pinta neutra y se avisa, como hasta ahora; no se cae nada. Sin productos de época todo queda igual.
+Pruebas: `test_visor_v4_epoca` (.py/.js, con paso nuevo de cobertura), `test_visor_v4_peso`, resto de `test_visor_v4_*` y gobernanza R015. No lanza cálculo ni publica.

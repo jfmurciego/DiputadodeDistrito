@@ -59,6 +59,14 @@ class DistritosDeSuEpoca(unittest.TestCase):
                 self.assertTrue(d["colores"])
                 self.assertEqual(d["pulsado"], "true")
 
+    def test_al_elegir_la_eleccion_ya_se_pinta_la_epoca_y_se_dice_la_cobertura(self):
+        """D-302: sin pulsar el botón; el pie cuenta las provincias con mapa (2 de 52 en el sitio sintético) y nombra las que faltan."""
+        for e, d in self._paso("cobertura").items():
+            with self.subTest(e):
+                self.assertEqual((d["epoca"], d["pulsado"]), ("1", "true"))
+                self.assertIn("Distritos de su época en 2 de 52 provincias; sin mapa: ", d["nota"])
+                self.assertIn("y 45 más", d["nota"])
+
     def test_la_provincia_amber_muestra_su_aviso_y_la_verde_no(self):
         for e, d in self._paso("epoca").items():
             with self.subTest(e):
