@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """T-747a: `reagregar_votos_aut` regenera los votos de una autonómica sobre el run vigente con fuentes de R2 (simuladas) y falla cerrado.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-11 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t747a_reagregar_votos_aut_v1.0.1_20261211.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-12 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t747a_reagregar_votos_aut_v1.0.2_20261212.py
+CAMBIOS: 1.0.3 (T-785): aut09 usa su adaptador de la Generalitat.
 CAMBIOS: 1.0.2 (T-747i): dos casos de la vía oficial por secciones (con release, y sin release con MANIFEST oficial no al día).
 CAMBIOS: 1.0.1 (T-785): la raíz de prueba lleva la tabla de homologación (preparar estampa su sha256 en el MANIFEST); sin otro cambio.
 
@@ -287,11 +288,11 @@ class Regenerar(Base):
         self.intacto()
 
     def test_comunidad_oficial_sin_via_se_rechaza(self):
-        d = self.raiz / rv.SALIDA / "aut09" / "202404"
+        d = self.raiz / rv.SALIDA / "aut11" / "202305"
         d.mkdir(parents=True)
         (d / "MANIFEST.json").write_text(json.dumps({"procedencia": "oficial"}), encoding="utf-8")
         with self.assertRaises(rv.VotosError) as e:
-            rv.regenerar("aut09", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(aut="aut09"))
+            rv.regenerar("aut11", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(aut="aut11"))
         self.assertIn("VIA_NO_SOPORTADA", str(e.exception))
         self.assertEqual(self.bajadas, [])
 
@@ -338,6 +339,23 @@ class Regenerar(Base):
             rv.regenerar("aut16", "2", self.trabajo, self.raiz, self.bajar, self.correr_con(aut="aut16"), fuente_oficial=lambda aut, d: None)
         self.assertIn("VIA_NO_SOPORTADA", str(e.exception))
         self.assertEqual(self.bajadas, [])
+
+    def test_t785_aut09_usa_el_adaptador_de_la_generalitat_sin_mapa_vigente(self):
+        d = self.raiz / rv.SALIDA / "aut09" / "202405"
+        d.mkdir(parents=True)
+        (d / "MANIFEST.json").write_text(json.dumps({"procedencia": "oficial"}), encoding="utf-8")
+        (self.raiz / "motor/configuracion/calendario_autonomicas.csv").write_text(CAL + "aut09,09,2024-05,si,si\n", encoding="utf-8")
+        (self.raiz / "datos/fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"09-202405": 2024}}), encoding="utf-8")
+
+        def correr(cmd):
+            self.ordenes.append(cmd)
+            s = Path(cmd[cmd.index("--salida") + 1]) / "aut09" / "202405"
+            s.mkdir(parents=True)
+            (s / "MANIFEST.json").write_text(json.dumps({"run_m08": "2", "procedencia": "oficial", "cuadre": {"ok": True}}), encoding="utf-8")
+            return 0
+        rv.regenerar("aut09", "2", self.trabajo, self.raiz, self.bajar, correr)
+        self.assertEqual(Path(self.ordenes[0][1]).name, "reagregacion_autonomicas_gencat.py")
+        self.assertNotIn("--mapa-vigente", self.ordenes[0])
 
     def test_excepcion_de_la_bajada_es_fallo_cerrado(self):
         def mala(nombre, destino):
