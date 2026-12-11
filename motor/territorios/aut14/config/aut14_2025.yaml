@@ -208,15 +208,8 @@ validation:
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
   population_floor_exempt_partitions: []
-  population_floor_exempt_municipalities:
-  - '30010'
-  population_floor_exempt_decisions:
-    '30010':
-      decided_at: '2026-10-29'
-      decided_by: propietario
-      reason: 'Beniel: enclave dentro de un municipio con núcleos cerrados; su distrito
-        queda exento del suelo (Murcia, M05).'
-      evidence: 'PR #343; tests/test_exencion_suelo_municipal.py'
+  population_floor_exempt_municipalities: []
+  population_floor_exempt_decisions: {}
   partition_apportionment_audit: {}
   source_baseline:
     schema: ddd.source-baseline/1.0

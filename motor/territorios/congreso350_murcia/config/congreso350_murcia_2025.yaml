@@ -198,16 +198,8 @@ validation:
   require_m06_population_conservation: true
   require_m06_assignment_identity_with_m05: true
   population_floor_exempt_partitions: []
-  population_floor_exempt_municipalities:
-  - '30003'
-  population_floor_exempt_decisions:
-    '30003':
-      municipality: Águilas
-      decided_at: '2026-11-02'
-      decided_by: propietario
-      reason: Contradicción probada con las reglas actuales (Lorca indivisible + Águilas + Puerto Lumbreras = 152.095 > techo
-        137.265); se exime del suelo el distrito de Águilas (0,31 de la media) y Lorca + Puerto Lumbreras suman 115.411.
-      evidence: docs/PLAN.md T-23 y mensaje del planificador del 02-11-2026 (decisión del propietario)
+  population_floor_exempt_municipalities: []
+  population_floor_exempt_decisions: {}
   partition_apportionment_audit: {}
   source_baseline:
     schema: ddd.source-baseline/1.0
