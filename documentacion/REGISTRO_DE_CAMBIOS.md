@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1052
+Versión: 1.0.1053
 Fecha: 2026-12-11
-Alcance: coordinador — ESTADO.md: 14 temas fijos
+Alcance: Planificador — D-301 aplicada
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-project-thread-55ofin.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d6be39cdec35d916143e1a44a88e9c5188ba0346
+Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-d301-aplicada.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:c9adb55a9bccf75861123a93e3dee425caf41704
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d6be39cdec35d916143e1a44a88e9c5188ba0346
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1053 · [2026-12-11 — Planificador — D-301 aplicada](registro/2026-12-11_planificador-d301-aplicada.md)
 - 1.0.1052 · [2026-12-11 — coordinador — ESTADO.md: 14 temas fijos](registro/2026-12-11_claude-project-thread-55ofin.md)
 - 1.0.1051 · [2026-12-11 — coordinador — ESTADO.md: licencia AGPL-3.0-only más licencia comercial (D-301)](registro/2026-12-11_claude-estado-licencia-d301.md)
 - 1.0.1050 · [2026-12-11 — Workflows: uno por número y PAUT — borrado de ejecuciones preparado](registro/2026-12-11_workflows-borrado-preparado.md)
