@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1044
+Versión: 1.0.1046
 Fecha: 2026-12-11
-Alcance: T-776 — Guion del motor con la notación P
+Alcance: Planificador — notación de fases P, no M01-M08
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t776-notacion-p.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b4d5f53444ce8a2707883760e5b44f9e70a4f883
+Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-notacion-p.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f367a508943d7712c7136825cb4b407cb28e5479
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:b4d5f53444ce8a2707883760e5b44f9e70a4f883
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1046 · [2026-12-11 — Planificador — notación de fases P, no M01-M08](registro/2026-12-11_planificador-notacion-p.md)
+- 1.0.1045 · [2026-12-11 — D-301 — Licencia del código: AGPL-3.0-only y licencia comercial](registro/2026-12-11_licencia-agpl.md)
 - 1.0.1044 · [2026-12-11 — T-776 — Guion del motor con la notación P](registro/2026-12-11_claude-t776-notacion-p.md)
 - 1.0.1043 · [2026-12-11 — T-776 — Guion del motor (M01-M08)](registro/2026-12-11_claude-project-thread-iztwtx.md)
 - 1.0.1042 · [2026-12-11 — Planificador — T-518, T-535, T-545, T-547 hechas; T-522, T-523 y T-526 listas](registro/2026-12-11_planificador-reetiquetar-d217.md)
