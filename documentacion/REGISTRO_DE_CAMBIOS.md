@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1053
+Versión: 1.0.1054
 Fecha: 2026-12-11
-Alcance: Planificador — D-301 aplicada
+Alcance: coordinador — Lecciones del 10-11/12 (T-784)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-d301-aplicada.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c9adb55a9bccf75861123a93e3dee425caf41704
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-lecciones-cierre-1211.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:95e304f654a0fb5ee7dad2597afa20fe4bdc0a6d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c9adb55a9bccf75861123a93e3dee425caf41704
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1054 · [2026-12-11 — coordinador — Lecciones del 10-11/12 (T-784)](registro/2026-12-11_claude-lecciones-cierre-1211.md)
 - 1.0.1053 · [2026-12-11 — Planificador — D-301 aplicada](registro/2026-12-11_planificador-d301-aplicada.md)
 - 1.0.1052 · [2026-12-11 — coordinador — ESTADO.md: 14 temas fijos](registro/2026-12-11_claude-project-thread-55ofin.md)
 - 1.0.1051 · [2026-12-11 — coordinador — ESTADO.md: licencia AGPL-3.0-only más licencia comercial (D-301)](registro/2026-12-11_claude-estado-licencia-d301.md)
