@@ -2,7 +2,7 @@
 
 Generado por `herramientas/generar_tablero.py` desde `archivo/docs/tareas/` (T-514). No se edita a mano: cambia la ficha y ejecuta `python herramientas/generar_tablero.py --escribir`.
 
-Resumen: PENDIENTE 4 · EN_CURSO 8 · REVISION 4 · total 16
+Resumen: PENDIENTE 16 · EN_CURSO 8 · REVISION 6 · RETENIDA 1 · HECHA 1 · total 32
 
 ## Abiertas
 
@@ -10,9 +10,24 @@ Resumen: PENDIENTE 4 · EN_CURSO 8 · REVISION 4 · total 16
 |---|---|---|---|---|
 | T-513 | REVISION | D1 | El guion del libro de costes sale con error si un chat de rol pasa de 200.000 tokens usados o de linaje 6; en su resumen semanal, coordinación < 15 %. | #1366; D-160, D-272; informe T-509 apartado 4 |
 | T-514 | EN_CURSO | D1 | wc -c del plan < 20.000; un test falla si una tarea abierta no tiene ficha con criterio; la CI falla si el tablero versionado difiere del generado. | D-272; informe T-509 apartado 4 |
+| T-517 | PENDIENTE | D1 | ≥ 15 escenarios (3 por rol) y un resultado por agente y modelo posterior al último cambio de reglas. | Informe T-509 apartado 4; tras las dos primeras semanas |
+| T-518 | RETENIDA | D1 | 4 tests en `test_t78_rol_herramientas` (hook 1.1.0). | #1096; D-238 |
+| T-520 | PENDIENTE | D1 | 200 instancias iguales a la enumeración. | Ventana 5; depende del diagnóstico de nac06, nac17, nac18, nac31 y nac45 (T-519) |
+| T-521 | PENDIENTE | D1 | Batería con código 6 sin la variable de entorno; CI con una instancia versionada en óptimo. | Ventana 6; T-561 (HILOS=1) hecho |
+| T-522 | PENDIENTE | D1 | Mejora local óptima en ≥ 6 de 7 territorios y ráfagas en ≥ 2 de 3, nunca peor que la base. | Ventana 5; T-562 (#1068) hecha |
+| T-523 | PENDIENTE | D1 | Cota ≤ óptimo en 4 territorios; certificado de Sevilla con un segundo resolutor. | Informe T-509 apartado 4; D-92 |
+| T-524 | PENDIENTE | D1 | Tabla de tamaños de los 9 contratos; nac38 deja de dar «no aplica». | Depende de T-520 |
+| T-525 | PENDIENTE | D1 | Segunda competición de nac41 en ≤ 40 s con la misma huella; grafo leído ≤ 2 veces. | Depende de T-520 |
+| T-526 | PENDIENTE | D1 | Tablas de 3 filas en 4 territorios y distritos fuera de tolerancia con la población de 4 años antes. | Informe T-509 apartado 4 |
+| T-532 | PENDIENTE | D1 | Todo sha256 responde en `publicado/<sha256>`; paquete de fuentes por DOI. | D-271, D-188, D-146; T-678 (sandbox) hecho |
+| T-535 | REVISION | D1 | Test del caso 26-11 falla antes de desplegar; el log imprime la versión servida; existe «volver a la anterior». | P40 1.9.0 (T-582, D-232) |
+| T-539 | PENDIENTE | D1 | Entorno ≤ 25 % del run (hoy 56–57 %); misma composición en 3 territorios. | Ventana 7; T-697 y T-704B |
 | T-540 | PENDIENTE | D1 | Tramo P20 ≤ 12 minutos (hoy 35,0); 0 runs lanzados por el bot; reloj ≤ 30 minutos por territorio (hoy unos 90). | D-143 reabierta; espera #1360 y la PR-1 de B |
+| T-541 | PENDIENTE | D1 | Relanzar sin cambios ejecuta 0 etapas; un byte de M02 invalida de M02 en adelante. | T-541a (`reanudacion.py`) hecha, D-262 |
+| T-542 | PENDIENTE | D1 | ≤ 2 commits de robot por campaña; ≤ 3 ficheros de evidencia por territorio. | Medida en `2026-12-05_claude-d1-medidas-t547-t542-t539` |
 | T-543 | REVISION | D1 | Documento de diseño con tres apartados (etapas, migración en sombra, fecha de retirada de la ruta vieja); el revisor independiente lo da por conforme; git diff --stat de la PR no toca .github/. | #1364; D-143 |
 | T-546 | EN_CURSO | D1 | Árbol < 600 MB (hoy 817); copias exactas < 50 MB (hoy 244); cada fichero retirado, en un índice con sha256. | #1363; D-272 |
+| T-547 | REVISION | D1 | PR solo de `docs/` < 3 min; −30 % de minutos por PR fusionada. | P90 1.6.0 (T-583, D-232) |
 | T-548 | EN_CURSO | D1 | Aserciones de texto < 10 % (hoy 17,9 %); 0 ficheros de código sin cita ni motivo. | #1089, #1359, #1362 |
 | T-549 | PENDIENTE | D1 | Workflows de 12.048 a < 8.000 líneas sin cambiar comportamiento. | Depende de T-543; D-143 |
 | T-744 | EN_CURSO | T-744 (Coordinador) | Con catalog_source el plan de la P00 da acreditar=true y pre_m04_accreditation_planned=true, P20 recibe la M03U de la campaña y no sale CAP_PRE_M04_EVIDENCE; los otros modos planifican igual que hoy. Si cambia alguna huella, la P00 rechaza Regenerar antes de lanzar diciendo «usa Desde el principio». | D-282; vía (2) decidida por el Planificador el 07-12 |
@@ -27,4 +42,4 @@ Resumen: PENDIENTE 4 · EN_CURSO 8 · REVISION 4 · total 16
 
 ## Cerradas
 
-Ninguna.
+T-545
