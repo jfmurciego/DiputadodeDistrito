@@ -11,7 +11,7 @@ MOTIVO: T-785. aut03, aut08 y aut14 tienen adaptador (SADEI, copia archivada de 
   → `procedencia`, total oficial y excepción del CERA editados). Aquí es una sola función, sin editar nada a mano.
 QUÉ HACE: `construir(aut, run, salida, raiz)` ejecuta el adaptador de la comunidad sobre su fuente (sha256 verificado), lleva sus votos a los distritos de la
   composición del run con `doble_vuelta_votos_aut.construir` (mismo reparto, mismo mayor resto) y escribe `<salida>/<aut>/202305/` y, solo si la elección pasa `evaluar_eleccion`,
-  el MANIFEST de comunidad (`manifest_comunidad`; aut08 y aut14 no lo pasan hoy: sin total oficial independiente, y en aut14 2,2 % sin desglosar). `procedencia` es oficial (SADEI, CREM) o archivo (aut08, D-257 a); en aut03 el total oficial sale de la fila ASTURIAS
+  el MANIFEST de comunidad (`manifest_comunidad`; aut08 y aut14 llevan además `cuadre.sin_cuadre_oficial` {motivo} (decisión del propietario 11-12, opción A: se publican marcadas con su hueco, sin relajar D-17); aut08 y aut14 no lo pasan hoy: sin total oficial independiente, y en aut14 2,2 % sin desglosar). `procedencia` es oficial (SADEI, CREM) o archivo (aut08, D-257 a); en aut03 el total oficial sale de la fila ASTURIAS
   de SADEI y la excepción del CERA cita la decisión del propietario del 05-12.
 NO HACE: descargar, lanzar ni publicar. aut09 (Generalitat) y aut11 (sin fuente) no están aquí.
 Uso: python motor/herramientas/adaptadores_arbol_autonomicas.py --aut aut03 --run 47542153579 --salida DIR
@@ -55,6 +55,22 @@ def _adaptar(aut: str, tmp: Path, raiz: Path) -> tuple[Path, str, dict]:
     raise ValueError(f"COMUNIDAD_SIN_VIA_DE_ARBOL {aut}: solo {', '.join(ARBOL)}")
 
 
+def _miles(n: int) -> str:
+    return f"{n:,}".replace(",", ".")
+
+
+def _sin_cuadre_oficial(aut: str, m: dict) -> dict | None:
+    """Hueco declarado de las comunidades que no pasan `evaluar_eleccion` (decisión del propietario, opción A): motivo con cifras del propio MANIFEST."""
+    f = m["cuadre"]["fuera_de_distritos"]
+    if aut == "aut14":
+        otros, total = f["otros_votos"], f["votos_a_candidaturas"]
+        pct = f"{100 * otros / total:.1f}".replace(".", ",")
+        return {"motivo": f"{pct} % de los votos ({_miles(otros)} de {_miles(total)}) sin desglosar en la fuente oficial", "votos_sin_desglosar": otros}
+    if aut == "aut08":
+        return {"motivo": "sin total oficial independiente con el que contrastar los votos (copia de archivo del fichero de la Junta)"}
+    return None
+
+
 def construir(aut: str, run: str, salida: Path, raiz: Path = ROOT) -> dict:
     """Escribe `<salida>/<aut>/202305/` y su MANIFEST de comunidad; devuelve el MANIFEST de la elección. Falla (ValueError) si la fuente no cuadra."""
     with tempfile.TemporaryDirectory() as t:
@@ -64,6 +80,9 @@ def construir(aut: str, run: str, salida: Path, raiz: Path = ROOT) -> dict:
         carpeta = salida / aut / ELECCION
         m = dvv.construir(aut, ELECCION, str(run), entrada, nivel, carpeta, fu, fuera, raiz)
     m["procedencia"] = "archivo" if aut == "aut08" else "oficial"
+    sc = _sin_cuadre_oficial(aut, m)
+    if sc:
+        m["cuadre"]["sin_cuadre_oficial"] = sc
     if aut == "aut03":
         m["cuadre"]["total_oficial"] = sum(j["total_oficial"].values())
         m["cuadre"]["total_oficial_fuente"] = {"fichero": SADEI_CSV, "sha256": j["fuente"]["sha256"]}

@@ -22,6 +22,9 @@
    }
   },
   "ok": true,
+  "sin_cuadre_oficial": {
+   "motivo": "sin total oficial independiente con el que contrastar los votos (copia de archivo del fichero de la Junta)"
+  },
   "votos_entrada": 1070325,
   "votos_salida": 1070325
  },
