@@ -79,7 +79,7 @@ Todo está publicado:
 
 - Los distritos de cada provincia y sus resultados se pueden descargar.
 - Cada fichero lleva una **huella digital**: un código que demuestra que el fichero no ha cambiado desde que se publicó. Si alguien lo modifica, aunque sea una coma, la huella deja de coincidir.
-- El código del programa que dibuja los distritos se puede leer en GitHub, para que cualquiera pueda revisarlo. Se puede ejecutar para investigar y comprobar los mapas, sin fines comerciales, según su licencia (PolyForm Strict 1.0.0); no se puede copiar ni modificar sin permiso escrito del autor.
+- El código del programa que dibuja los distritos se puede leer en GitHub, para que cualquiera pueda revisarlo. Se puede ejecutar, copiar y modificar según su licencia (AGPL-3.0-only); para un uso que no quiera cumplirla existe una licencia comercial, bajo consulta con el autor.
 
 ## 9. Límites: lo que este mapa no dice
 
