@@ -297,6 +297,7 @@
   "test_physical_components_source_identity": 0.2,
   "test_pipeline_adversarial_c07": 3.8,
   "test_pipeline_sintetico_m01_m06": 3.8,
+  "test_copiar_p10_por_edicion": 1.5,
   "test_podar_r2": 1.8,
   "test_politica_topologica": 0.0,
   "test_population_sectioning_compatibility": 0.5,
