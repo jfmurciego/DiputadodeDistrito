@@ -1,10 +1,10 @@
 <!--
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Licencia doble: borrador de propuesta
 FECHA: 2026-12-11
 ESTADO: BORRADOR (opción B elegida por el propietario el 11-12). No cambia ninguna licencia; `LICENSE` sigue en PolyForm Strict hasta el visto bueno del propietario
-CAMBIOS: 1.1.0 — se ajusta a la opción B (AGPL-3.0 + comercial). 1.0.0 — fichero nuevo (D-301).
+CAMBIOS: 1.2.0 — AGPL-3.0-only y CLA ligero decididos. 1.1.0 — se ajusta a la opción B (AGPL-3.0 + comercial). 1.0.0 — fichero nuevo (D-301).
 MOTIVO: D-301 (10-12): licencia doble, abierta para investigación y restringida para uso comercial. PolyForm Strict impide JOSS.
 ANTERIOR: documentacion/LICENCIA_OPCIONES.md (D-214)
 -->
@@ -63,9 +63,13 @@ se desarrollan. Nota: Apache-2.0 permitiría el uso comercial, por eso no sirve 
 | Cabeceras SPDX y CI | `SPDX-License-Identifier: AGPL-3.0-only` por fichero y comprobación. |
 | Web (pie «Todos los derechos reservados») | Nueva redacción con AGPL y contacto comercial. |
 
-## 7. Pendiente del propietario
+## 7. Decisiones y pendientes
 
-1. Contacto comercial.
-2. `AGPL-3.0-only` o `-or-later`.
-3. Mecanismo de cesión (CLA) para contribuciones externas.
-4. Ok final; después, una PR aparte cambia `LICENSE` y los ficheros del apartado 6.
+Decididas (11-12, propietario: «sigo tu recomendación»):
+1. **`AGPL-3.0-only`**: evita que terceros adopten una versión futura de la AGPL que el titular no haya valorado.
+2. **Cesión de derechos para contribuciones externas**: CLA ligero (el contribuyente conserva su autoría y concede al titular
+   licencia amplia para relicenciar), aceptado en la PR; sin él, no se fusiona código externo. Redacción final con el asesor.
+
+Pendientes:
+1. Contacto comercial (marcador del apartado 3).
+2. Ok final del propietario; después, una PR aparte cambia `LICENSE` y los ficheros del apartado 6.
