@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1050
+Versión: 1.0.1052
 Fecha: 2026-12-11
-Alcance: Workflows: uno por número y PAUT — borrado de ejecuciones preparado
+Alcance: coordinador — ESTADO.md: 14 temas fijos
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_workflows-borrado-preparado.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3e810a8a3bb15805c72bfd7d9e95d22e48580b0b
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-project-thread-55ofin.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d6be39cdec35d916143e1a44a88e9c5188ba0346
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:3e810a8a3bb15805c72bfd7d9e95d22e48580b0b
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1052 · [2026-12-11 — coordinador — ESTADO.md: 14 temas fijos](registro/2026-12-11_claude-project-thread-55ofin.md)
+- 1.0.1051 · [2026-12-11 — coordinador — ESTADO.md: licencia AGPL-3.0-only más licencia comercial (D-301)](registro/2026-12-11_claude-estado-licencia-d301.md)
 - 1.0.1050 · [2026-12-11 — Workflows: uno por número y PAUT — borrado de ejecuciones preparado](registro/2026-12-11_workflows-borrado-preparado.md)
 - 1.0.1049 · [2026-12-11 — T-747i — Vía de reagregación para las fuentes oficiales de aut04, aut06, aut10, aut15 y aut16](registro/2026-12-11_t747i-reagregacion-oficial-secciones.md)
 - 1.0.1048 · [2026-12-11 — T-747i — P77: vía oficial por secciones para aut04, aut06, aut10, aut15 y aut16](registro/2026-12-11_t747i-p77-via-oficial-secciones.md)
