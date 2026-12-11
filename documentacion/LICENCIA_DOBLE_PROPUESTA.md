@@ -27,7 +27,7 @@ se desarrollan. Nota: Apache-2.0 permitiría el uso comercial, por eso no sirve 
 - Copyleft de red: quien ofrezca el programa modificado como servicio debe publicar su código bajo AGPL.
 - Lo publicado antes del 14-11-2026 bajo Apache-2.0 sigue siéndolo y no puede retirarse.
 - Datos y mapas: siguen en CC BY 4.0; plan y arquitectura publicados, en CC BY-NC 4.0; fotos de la galería y fuentes
-  oficiales conservan su licencia (`AVISOS_LICENCIA.md`).
+  oficiales conservan su licencia (`documentacion/AVISOS_LICENCIA.md`).
 
 ## 3. Licencia comercial
 
