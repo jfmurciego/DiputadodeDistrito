@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1046
+Versión: 1.0.1049
 Fecha: 2026-12-11
-Alcance: Planificador — notación de fases P, no M01-M08
+Alcance: T-747i — Vía de reagregación para las fuentes oficiales de aut04, aut06, aut10, aut15 y aut16
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-notacion-p.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:f367a508943d7712c7136825cb4b407cb28e5479
+Cambios/motivo: entrada documentacion/registro/2026-12-11_t747i-reagregacion-oficial-secciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:6d0cdbdabcd7492567fbd2d6e475e49c57083861
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:f367a508943d7712c7136825cb4b407cb28e5479
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1049 · [2026-12-11 — T-747i — Vía de reagregación para las fuentes oficiales de aut04, aut06, aut10, aut15 y aut16](registro/2026-12-11_t747i-reagregacion-oficial-secciones.md)
+- 1.0.1048 · [2026-12-11 — T-747i — P77: vía oficial por secciones para aut04, aut06, aut10, aut15 y aut16](registro/2026-12-11_t747i-p77-via-oficial-secciones.md)
+- 1.0.1047 · [2026-12-11 — D-301 — Pruebas de licencia: menos aserciones de texto](registro/2026-12-11_aserciones-licencia.md)
 - 1.0.1046 · [2026-12-11 — Planificador — notación de fases P, no M01-M08](registro/2026-12-11_planificador-notacion-p.md)
 - 1.0.1045 · [2026-12-11 — D-301 — Licencia del código: AGPL-3.0-only y licencia comercial](registro/2026-12-11_licencia-agpl.md)
 - 1.0.1044 · [2026-12-11 — T-776 — Guion del motor con la notación P](registro/2026-12-11_claude-t776-notacion-p.md)

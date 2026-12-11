@@ -3,7 +3,8 @@
 """Regenera los votos de una autonómica vigente sobre el run M08 vigente, con las fuentes del INE bajadas de R2 por sha256 (T-747a).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.7 · FECHA: 2026-12-10 · ESTADO: candidato
+VERSIÓN: 1.0.8 · FECHA: 2026-12-11 · ESTADO: candidato
+CAMBIOS: 1.0.8 (T-747i): vía oficial por secciones para aut04, aut06, aut10, aut15 y aut16: si su release `fuente-<organismo>-<AAAAMM>` existe, `preparar` convierte la fuente con `adaptador_oficial_autonomicas` y reagrega con `reagregacion_autonomicas_secciones.py` (procedencia oficial); si el release no existe (404) sigue la vía del Observatorio sin cambios; otro error de bajada falla cerrado. `preparar`/`regenerar` aceptan `fuente_oficial` (inyectable en tests).
 CAMBIOS: 1.0.7 (T-785): (1) `preparar` estampa `homologacion_sha256` (sha256 de datos/homologacion_siglas/homologacion_siglas_autonomicas.csv vigente al generar) en el MANIFEST de cada elección que produce; (2) AL_DIA (decisión del Planificador): una comunidad oficial sin vía NO falla solo si se cumplen LAS TRES condiciones —run_m08 del MANIFEST == run pedido; procedencia oficial con sha256 de fuente registrado; `homologacion_sha256` del MANIFEST == el de la tabla vigente—; entonces no regenera ni instala (`AL_DIA`). Si falta o difiere cualquiera, `VIA_NO_SOPORTADA` con el motivo. Nunca se escribe un sha a mano.
 CAMBIOS: 1.0.6 (T-785): vía de ÁRBOL para aut18 y aut19 (Asambleas de Ceuta y Melilla): `preparar` las regenera con `adaptador_infoelectoral_asambleas_2023.construir(aut, run=…)` desde los recortes oficiales versionados (sha256 verificado), sin R2, sin seccionado ni padrón y sin red. Mismos controles: cuadre.ok, run pedido y composición del run presente; cualquier fallo es VotosError y no se instala nada.
 CAMBIOS: 1.0.5 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
@@ -12,7 +13,7 @@ CAMBIOS: 1.0.3 (T-747b): P77 ya NO es todo o nada (también ante una excepción 
 CAMBIOS: 1.0.2 (T-747a 2/2, revisor de #1412): `aut:run` se valida estricto en ASCII (`aut[0-9]{2}:[0-9]+`; `isdigit()` aceptaba dígitos Unicode).
 CAMBIOS: 1.0.1 (T-747a 2/2, menores del revisor de #1411): `instalar` restaura el `.<aut>.viejo` si falta el destino antes de borrar nada (muerte del proceso entre los dos renames); `procesar` hace rollback de las comunidades ya instaladas si falla la instalación de otra (TODO O NADA también en la instalación).
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: archivo/legacy/herramientas/reagregar_votos_aut_v1.0.6_20261210.py
+ANTERIOR: archivo/legacy/herramientas/reagregar_votos_aut_v1.0.7_20261211.py
 MOTIVO: tras cada P00 que cambia el run M08 vigente de una autonómica, los votos de `datos/resultados/doble_vuelta_autonomicas/<aut>/` quedan
   sobre el mapa anterior (`VOTOS_DE_OTRO_MAPA`, T-746). Reagregar exige el seccionado INE (2025 y el de la elección) y el padrón 65034, que la nube
   no puede bajar del INE (falta el intermedio FNMT): salen de R2 con el sha256 de `motor/orchestracion/fuentes_r2.json`, nunca del INE directo.
@@ -48,6 +49,14 @@ INDICE_OBSERVATORIO = "datos/fuentes/observatorio_autonomicas/index.json"
 HOMOLOGACION = "datos/homologacion_siglas/homologacion_siglas_autonomicas.csv"
 CALENDARIO = "configuracion/calendario_autonomicas.csv"
 OFICIALES = {"aut12": "herramientas/reagregacion_autonomicas_oficial.py"}  # vías oficiales con adaptador propio aquí
+SECCIONES = {  # T-747i: aut -> (release, ficheros del release en el orden del adaptador); la fuente oficial la sube el Operador (SUBIR_RELEASES.sh)
+    "aut16": ("fuente-hauteskundeak-euskadi-202404", ["euskadi_P24_c.zip"]),
+    "aut15": ("fuente-navarra-datos-abiertos-202305", ["navarra_escrutinio_parlamento_mesas_2023.csv"]),
+    "aut10": ("fuente-gva-datos-abiertos-202305", ["resultados-elecciones-autonomicas-1-2023.csv"]),
+    "aut06": ("fuente-cantabria-es-202305", ["cantabria_mesas.csv", "cantabria_municipios.csv"]),
+    "aut04": ("fuente-ibestat-202305", ["ibestat_baleares_autonomicas_2023_canonico.csv"]),
+}
+HERRAMIENTA_SECCIONES = "herramientas/reagregacion_autonomicas_secciones.py"
 OBSERVATORIO = "herramientas/reagregacion_autonomicas.py"
 ARBOL = ("aut18", "aut19")  # vía de ÁRBOL (T-785): fuente oficial versionada en el repositorio, sin R2 ni reagregación: adaptador_infoelectoral_asambleas_2023
 PREFIJO_OBS_R2 = "fuentes/nazioenbehatokia/data/autonomikoak/"  # copia fijada del Observatorio en R2: prefijo `copia_r2_prefijo` de motor/orchestracion/fuente_nazioenbehatokia.json + ruta del sitio
@@ -120,6 +129,38 @@ def _bajar_r2(nombre: str, destino: Path) -> int:
 
 def _correr(cmd: list[str]) -> int:
     return subprocess.run(cmd, cwd=ROOT).returncode
+
+
+def _fuente_oficial_release(aut: str, destino: Path) -> Path | None:
+    """T-747i: carpeta con `secciones.csv` + `MANIFEST.json` del adaptador oficial de `aut`, o None si su release no existe (404). Otro fallo: VotosError."""
+    tag, nombres = SECCIONES[aut]
+    repo = os.environ.get("GITHUB_REPOSITORY", "jfmurciego/DiputadodeDistrito")
+    r = subprocess.run(["gh", "api", f"repos/{repo}/releases/tags/{tag}"], capture_output=True, text=True)
+    if r.returncode != 0:
+        if "404" in r.stderr or "Not Found" in r.stderr:
+            return None
+        raise VotosError(f"FUENTE_OFICIAL {aut}: no se pudo consultar el release {tag}: {r.stderr.strip()[:200]}")
+    ids = {a["name"]: a["id"] for a in json.loads(r.stdout).get("assets", [])}
+    raw = destino / "raw"
+    raw.mkdir(parents=True, exist_ok=True)
+    for n in nombres:
+        if n not in ids:
+            raise VotosError(f"FUENTE_OFICIAL {aut}: el release {tag} no trae {n}")
+        d = subprocess.run(["gh", "api", f"repos/{repo}/releases/assets/{ids[n]}", "-H", "Accept: application/octet-stream"], capture_output=True)
+        if d.returncode != 0:
+            raise VotosError(f"FUENTE_OFICIAL {aut}: no se pudo bajar {n} de {tag}")
+        (raw / n).write_bytes(d.stdout)
+    sys.path.insert(0, str(ROOT / "motor/herramientas"))
+    try:
+        import adaptador_oficial_autonomicas as ad
+    finally:
+        sys.path.pop(0)
+    salida = destino / "secciones"
+    try:
+        ad.construir(aut, raw / nombres[0], salida, (raw / nombres[1]) if len(nombres) > 1 else None)
+    except (OSError, ValueError, KeyError) as exc:
+        raise VotosError(f"FUENTE_OFICIAL {aut}: el adaptador rechazó la fuente: {type(exc).__name__}: {exc}") from exc
+    return salida
 
 
 def _huellas_observatorio(aut: str, raiz: Path) -> dict[str, str]:
@@ -346,7 +387,7 @@ def _preparar_arbol(aut: str, run: str, trabajo: Path, raiz: Path) -> dict:
 def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, *args, **kw) -> dict:
     """Reagrega `aut` sobre `run` y estampa `homologacion_sha256` en su MANIFEST; o, si es una comunidad oficial sin vía pero AL_DIA, devuelve `origen: None`
     (no hay nada que instalar). Una oficial sin vía que no está AL_DIA es `VIA_NO_SOPORTADA` con el motivo."""
-    if _procedencia_vigente(aut, raiz) == "oficial" and aut not in OFICIALES and aut not in ARBOL:
+    if _procedencia_vigente(aut, raiz) == "oficial" and aut not in OFICIALES and aut not in ARBOL and aut not in SECCIONES:
         motivo = _motivo_no_al_dia(aut, run, raiz)
         if motivo is not None:
             raise VotosError(f"VIA_NO_SOPORTADA {aut}: procedencia oficial sin adaptador en esta herramienta; no está AL_DIA: {motivo}")
@@ -360,15 +401,25 @@ def preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, *args, **kw) 
     return r
 
 
-def _preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None) -> dict:
+def _preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None, fuente_oficial=None) -> dict:
     """Reagrega `aut` sobre `run` en la carpeta de trabajo y comprueba; NO toca `raiz`. Devuelve {aut, run, eleccion, procedencia, origen}."""
     proc = _procedencia_vigente(aut, raiz)
     if aut in ARBOL and proc == "oficial":
         return _preparar_arbol(aut, run, trabajo, raiz)
-    if proc == "oficial" and aut not in OFICIALES:
-        raise VotosError(f"VIA_NO_SOPORTADA {aut}: procedencia oficial sin adaptador en esta herramienta")
-    herramienta = OFICIALES.get(aut, OBSERVATORIO)
     tr = trabajo / aut
+    carpeta_oficial = None
+    if aut in SECCIONES:  # T-747i: la fuente oficial manda si su release existe; si no, vía del Observatorio (solo si el MANIFEST vigente no es ya oficial)
+        carpeta_oficial = (fuente_oficial or _fuente_oficial_release)(aut, tr / "fuente_oficial")
+        if carpeta_oficial is None and proc == "oficial":
+            motivo = _motivo_no_al_dia(aut, run, raiz)
+            if motivo is not None:
+                raise VotosError(f"VIA_NO_SOPORTADA {aut}: procedencia oficial y su release de fuente no existe; no está AL_DIA: {motivo}")
+            return {"aut": aut, "run": str(run), "eleccion": next(iter(sorted((raiz / SALIDA / aut).glob("[0-9]*"))), Path("?")).name,
+                    "procedencia": "oficial", "origen": None, "al_dia": True}
+    vias_oficial = aut in OFICIALES or carpeta_oficial is not None
+    if proc == "oficial" and not vias_oficial:
+        raise VotosError(f"VIA_NO_SOPORTADA {aut}: procedencia oficial sin adaptador en esta herramienta")
+    herramienta = OFICIALES.get(aut) or (HERRAMIENTA_SECCIONES if carpeta_oficial is not None else OBSERVATORIO)
     fuentes = [(f"seccionado_{año}.zip", tr / "historicos" / f"seccionado_{año}.zip") for año in _años(aut, raiz)]
     fuentes += [("seccionado_2025.zip", tr / "seccionado_2025.zip"), ("65034.csv.zip", tr / "65034.csv.zip")]
     for nombre, destino in fuentes:
@@ -380,17 +431,19 @@ def _preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar
             raise VotosError(f"FUENTE_R2 {nombre}: sin copia verificada en R2 (rc {rc}{'; sha256 distinto' if rc == 53 else ''})")
     nuevas: list[dict] = []
     pendientes: list[str] = []
-    if aut not in OFICIALES:  # vía del Observatorio: copia FIJADA de R2 (D-198); la primera vez (D-291) se toma la versión actual SIN escribir en R2 hasta superar el control
+    if not vias_oficial:  # vía del Observatorio: copia FIJADA de R2 (D-198); la primera vez (D-291) se toma la versión actual SIN escribir en R2 hasta superar el control
         nuevas, pendientes = _reunir_observatorio(aut, tr, raiz, bajar_obs or _bajar_obs_r2, vivo_obs or _bajar_obs_vivo)
     salida = tr / "salida"
     shutil.rmtree(salida, ignore_errors=True)
     salida.mkdir(parents=True)
     cmd = [sys.executable, str(raiz_motor(raiz) / herramienta), "--comunidad", aut, "--trabajo", str(tr), "--seccionado", str(tr / "seccionado_2025.zip"),
            "--padron", str(tr / "65034.csv.zip"), "--salida", str(salida)]
-    if aut not in OFICIALES:
+    if carpeta_oficial is not None:
+        cmd += ["--fuente", str(carpeta_oficial)]
+    if not vias_oficial:
         cmd.append("--mapa-vigente")
     previo = os.environ.get("DDD_OBS_SOLO_CACHE")
-    if aut not in OFICIALES:
+    if not vias_oficial:
         os.environ["DDD_OBS_SOLO_CACHE"] = "1"  # la reagregación no descarga del Observatorio: un fichero fuera de la copia fijada es error
     try:
         rc = correr(cmd)
@@ -414,7 +467,7 @@ def _preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar
         raise VotosError(f"RUN_NO_ES_EL_VIGENTE {aut}: la reagregación usó el run {m.get('run_m08')} y se pidió {run}")
     if m.get("cuadre", {}).get("ok") is not True:
         raise VotosError(f"CUADRE_NO_OK {aut}: cuadre.ok no es verdadero")
-    if aut not in OFICIALES:  # votos nuevos del Observatorio: informe de diferencias y control de sensibilidad (D-291); el informe viaja con la salida
+    if not vias_oficial:  # votos nuevos del Observatorio: informe de diferencias y control de sensibilidad (D-291); el informe viaja con la salida
         eleccion = mans[0].parent.name
         publicado = raiz / SALIDA / aut / eleccion
         if not ((publicado / f"{aut}_partidos.csv").is_file() and (publicado / f"{aut}.csv").is_file()):
@@ -464,9 +517,9 @@ def instalar(aut: str, origen: Path, raiz: Path = ROOT) -> None:
     shutil.rmtree(viejo, ignore_errors=True)
 
 
-def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None) -> dict:
+def regenerar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar_r2, correr=_correr, bajar_obs=None, vivo_obs=None, subir_obs=None, fuente_oficial=None) -> dict:
     """Una comunidad: `preparar` + `instalar`. Lanza VotosError sin tocar `raiz` si algo no está en regla."""
-    r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs, vivo_obs, subir_obs)
+    r = preparar(aut, run, trabajo, raiz, bajar, correr, bajar_obs, vivo_obs, subir_obs, fuente_oficial)
     origen = r.pop("origen")
     if origen is not None:  # AL_DIA: nada que instalar
         instalar(aut, origen, raiz)
