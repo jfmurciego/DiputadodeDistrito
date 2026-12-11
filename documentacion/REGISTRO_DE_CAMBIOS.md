@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1043
+Versión: 1.0.1044
 Fecha: 2026-12-11
-Alcance: T-776 — Guion del motor (M01-M08)
+Alcance: T-776 — Guion del motor con la notación P
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-project-thread-iztwtx.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4cfb971b92c4936d18806dc4f623ce0ebcdcba09
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t776-notacion-p.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b4d5f53444ce8a2707883760e5b44f9e70a4f883
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:4cfb971b92c4936d18806dc4f623ce0ebcdcba09
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1044 · [2026-12-11 — T-776 — Guion del motor con la notación P](registro/2026-12-11_claude-t776-notacion-p.md)
 - 1.0.1043 · [2026-12-11 — T-776 — Guion del motor (M01-M08)](registro/2026-12-11_claude-project-thread-iztwtx.md)
 - 1.0.1042 · [2026-12-11 — Planificador — T-518, T-535, T-545, T-547 hechas; T-522, T-523 y T-526 listas](registro/2026-12-11_planificador-reetiquetar-d217.md)
 - 1.0.1041 · [2026-12-11 — T-784 — Acreditar la sección suelta 0301404041 de Alicante en el histórico 2011-11](registro/2026-12-11_claude-t784-alicante-0301404041.md)
