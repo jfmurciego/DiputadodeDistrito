@@ -14,13 +14,13 @@ Lista: `archivo/docs/ESTUDIOS/T145_PODA_R2/copias_p10_por_edicion.csv` (120 fila
 Herramienta: `motor/herramientas/copiar_p10_por_edicion.py` 1.0.0.
 
 ## Pasos (Operador)
-1. Comprobar que la PR de la herramienta está en `main` con `pruebas` en verde, y el cableado en P70 (ver «Pendiente»).
-2. Simulación (sin frase; solo lee): `python motor/herramientas/copiar_p10_por_edicion.py copiar --lista <csv> --informe informe.json`. Debe dar 120 filas, estados `COPIARIA`; cualquier `FALTA_ORIGEN` = ese paquete no está en `arc-e/` y hay que archivarlo de nuevo con P71 (solo si su `ddd-source-package` no ha caducado): parar e informar.
-3. Con la frase: mismo comando con `--sha-lista 40cf2b8a2f66134306a95d9d6ab663c1fead0a816c1cdfdd61a5fc8d93a0bf85`. Esperado: 120 `COPIADA` (o `YA_COPIADA` en un reintento). Salida 1 = alguna fila falló (`EDICION_CAMBIADA`, `COPIA_DISTINTA`, `MANIFIESTO_DISTINTO`, `FALTA_ORIGEN`): no se reintenta una causa no transitoria; informar.
+1. Comprobar que la PR de la herramienta está en `main` con `pruebas` en verde, (P70 1.7.0 con la acción nueva).
+2. Simulación (sin frase; solo lee): lanzar P70 con la acción «P71 Copiar paquetes P10 a su edición» y `simular` marcada. Debe dar 120 filas, estados `COPIARIA`; cualquier `FALTA_ORIGEN` = ese paquete no está en `arc-e/` y hay que archivarlo de nuevo con P71 (solo si su `ddd-source-package` no ha caducado): parar e informar.
+3. Con la frase: la misma acción con `simular` desmarcada (usa el sha de la lista fijado en `SHA256_COPIAS_P10.txt`). Esperado: 120 `COPIADA` (o `YA_COPIADA` en un reintento). Salida 1 = alguna fila falló (`EDICION_CAMBIADA`, `COPIA_DISTINTA`, `MANIFIESTO_DISTINTO`, `FALTA_ORIGEN`): no se reintenta una causa no transitoria; informar.
 4. Comprobar con la simulación de la poda (`podar_r2.py`, simulada) que ya no sale `ARC_E_P10_SIN_COPIA_POR_EDICION`. No fijar ni lanzar la poda aquí.
 
-## Pendiente (no está en esta PR)
-Lanzar la herramienta necesita una acción nueva en P70 (workflow compartido, turno exclusivo de p70): «P71 Copiar paquetes P10 a su edición», un job en el grupo `archivar-artefactos-r2`, con las llaves de R2 en el `env` del paso, que ejecute el comando anterior (simulación sin frase; real con el sha de esta ficha). Sin ella, el Operador no tiene dónde ejecutarla.
+## Cómo se lanza
+P70 Archivo 1.7.0, acción «P71 Copiar paquetes P10 a su edición» (job `copiar_p10_por_edicion`, grupo `archivar-artefactos-r2`). Casilla `simular` marcada (por defecto) = simulación, solo lee; desmarcada = copia, con el sha256 de la lista leído de `archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_COPIAS_P10.txt`. Workflow compartido: el grupo de concurrencia encola otras escrituras de R2.
 
 ## Cierre
 Estado: PREPARADA. Último uso: —.
