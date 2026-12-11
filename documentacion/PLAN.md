@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.121
+Versión: 1.0.122
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: regla permanente del propietario (11-12): no revisa ni fusiona PR, lo hace el Operador (o el auto-merge)
-Anterior: git:c9adb55a9:documentacion/PLAN.md (v1.0.120)
+Cambios/motivo: T-790 (óptimo de Sevilla 9 frente a 6, test T-502) y T-791 (La Rioja bloqueada por la puerta de geometría), del estudio T-523
+Anterior: git:25d8797d6:documentacion/PLAN.md (v1.0.121)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -627,6 +627,8 @@ Fase 4 — producto (en el privado):
 | T-500 | Implementación de la V5, variante b (D-212; #1017) | HECHA (P40 45889763424) |
 | T-501 | Test inestable del Explorar (Castilla-La Mancha): esperar a la condición, no a vueltas fijas (#1026) | HECHA (T-501b: #1048) |
 | T-502 | Diagnóstico de Deslinde en Sevilla: el exacto no aplica con K=16 (#1029) | HECHA |
+| T-790 | Sevilla: el óptimo actual es 9 y no el 6 de T-466 (estudio T-523, #1540) y el test de T-502 conserva el 6 literal. Paso 1, solo lectura: averiguar qué cambió (escalera D-268, contrato, datos) y si el 6 o el 9 es el correcto; hasta tener la causa NO se edita el test ni se toca el motor. Si cambia un criterio del motor, lo decide el propietario (D-286) | LISTA (ingeniero-motor, Opus) |
+| T-791 | La Rioja: el estudio T-523 la sustituyó por Lugo porque la puerta de geometría la bloquea. Paso 1, solo lectura: causa exacta del bloqueo (datos, contrato o puerta) y propuesta; sin relajar la puerta | LISTA (Sonnet, tras T-790 si comparten causa) |
 | T-503 | Motor de Deslinde: exacto por tamaño (átomos×K ≤ 2.000) y sin cotas abiertas de CP-SAT en huella_resultado (D-215) | HECHA (#1035, Deslinde 1.2; medición en T-507) |
 | T-504 | Actualización del plan 1.0.79 | HECHA (#1031) |
 | T-505 | auto-merge sin «Co-authored-by»: squash con commit_message vacío, test y guarda (D-211) | HECHA (#1032) |
