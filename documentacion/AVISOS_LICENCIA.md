@@ -16,7 +16,7 @@ Copyright (c) 2026 Jesus Murciego.
 
 Todo el código de este repositorio (motor, módulos, herramientas, workflows, tests, scripts, Deslinde, visor y sitio web)
 se licencia bajo **GNU AGPL-3.0-only** (`LICENSE`; <https://www.gnu.org/licenses/agpl-3.0.html>; SPDX `AGPL-3.0-only`) desde
-el 11-12-2026 (D-301). Antes: PolyForm Strict 1.0.0 (28-11 a 11-12; texto en `archivo/legacy/licencias/LICENSE_pre_t557_20261128.txt` es el anterior propio), licencia propia (14 al 28-11) y Apache-2.0 (hasta el 14-11; sigue vigente para quien recibió esas versiones).
+el 11 de diciembre de 2026 (D-301). Antes: PolyForm Strict 1.0.0 (del 28 de noviembre al 11 de diciembre de 2026; texto en `archivo/legacy/licencias/LICENSE_pre_t557_20261128.txt` es el anterior propio), licencia propia (del 14 al 28 de noviembre de 2026) y Apache-2.0 (hasta el 14 de noviembre de 2026; sigue vigente para quien recibió esas versiones).
 
 **Licencia comercial.** Quien no quiera cumplir la AGPL puede pedir una licencia comercial, con términos bajo consulta:
 diputadodedistrito.w3oan@passmail.com. Los mapas siguen siendo de investigación y sin valor oficial.

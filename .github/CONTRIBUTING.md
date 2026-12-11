@@ -1,6 +1,6 @@
 # Cómo contribuir
 
-Gracias por el interés. Este proyecto se rige por el [Código de conducta](.github/CODE_OF_CONDUCT.md) y desde el 14-11-2026 tiene una
+Gracias por el interés. Este proyecto se rige por el [Código de conducta](.github/CODE_OF_CONDUCT.md) y desde el 11-12-2026 tiene una
 licencia [AGPL-3.0-only](LICENSE) para el código (lo publicado antes del 14-11-2026 conserva la Apache-2.0). Como el titular también ofrece una licencia comercial, toda contribución externa exige aceptar el CLA: en la descripción de tu PR escribe «Acepto el CLA»; con ello conservas tu autoría y concedes al titular una licencia perpetua, mundial e irrevocable para usar, modificar y relicenciar tu contribución (incluida la comercial). Sin esa frase no se fusiona.
 
 ## Instalación y pruebas
