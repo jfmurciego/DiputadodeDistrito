@@ -1,0 +1,118 @@
+{
+ "territorio": "nac09",
+ "version": "1.0.0",
+ "k": 3,
+ "huella_reglas": "107763f190b42b801ef0d3373c30adca57cadd0ea805210c4d10ec3fb8e32b62",
+ "ganador_competicion": "exacto",
+ "ganador": {
+  "clave_d8": {
+   "fuera": 0,
+   "exceso_8": 0.0,
+   "partidas": 2,
+   "frontera_km": 314.438,
+   "desvio_max": 0.0785963828678415,
+   "huella": "9eb6a50a2c8a1d7e77f8db4c3daecf02921dba1233b223afac1179231d7ea3fa"
+  },
+  "igual_a_competicion": true
+ },
+ "canonico": {
+  "clave_d8": {
+   "fuera": 0,
+   "exceso_8": 0.0,
+   "partidas": 11,
+   "frontera_km": 901.786,
+   "desvio_max": 0.0002950397476445074,
+   "huella": "39b1ea531028603443d9e0a3d68abdedabdb2179df4760ed0fe65a28405900d0"
+  }
+ },
+ "espacios": {
+  "canonico": {
+   "unidades": 372,
+   "atomos": 372,
+   "aristas_atomos": 988,
+   "variables": 7503,
+   "restricciones": 10986,
+   "modelo_acepta": {
+    "canonico": {
+     "estado": "FACTIBLE",
+     "terminos": {
+      "fuera": 0,
+      "exceso_8": 725326,
+      "partidas": 11,
+      "frontera_mm": 901785599,
+      "desvio": 107
+     },
+     "coincide_con_clave_oficial": true
+    },
+    "ganador": {
+     "estado": "FACTIBLE",
+     "terminos": {
+      "fuera": 0,
+      "exceso_8": 725326,
+      "partidas": 2,
+      "frontera_mm": 314438053,
+      "desvio": 28504
+     },
+     "coincide_con_clave_oficial": true
+    }
+   },
+   "etapas": [
+    {
+     "etapa": "fuera",
+     "estado": "OPTIMAL",
+     "t_s": 0.56,
+     "valor": 0,
+     "cota": 0
+    },
+    {
+     "etapa": "exceso_8",
+     "estado": "OPTIMAL",
+     "t_s": 2.75,
+     "valor": 725326,
+     "cota": 725326
+    },
+    {
+     "etapa": "partidas",
+     "estado": "OPTIMAL",
+     "t_s": 4.81,
+     "valor": 2,
+     "cota": 2
+    },
+    {
+     "etapa": "frontera_mm",
+     "estado": "OPTIMAL",
+     "t_s": 3.25,
+     "valor": 314438053,
+     "cota": 314438053
+    },
+    {
+     "etapa": "desvio",
+     "estado": "OPTIMAL",
+     "t_s": 11.11,
+     "valor": 28504,
+     "cota": 28504
+    }
+   ],
+   "exacto": true,
+   "mejor_modelo": {
+    "valido_nucleo": true,
+    "clave_d8": {
+     "fuera": 0,
+     "exceso_8": 0.0,
+     "partidas": 2,
+     "frontera_km": 314.438,
+     "desvio_max": 0.0785963828678415,
+     "huella": "9eb6a50a2c8a1d7e77f8db4c3daecf02921dba1233b223afac1179231d7ea3fa"
+    }
+   },
+   "hueco_ganador_menos_mejor": {
+    "termino": null,
+    "empate_hasta_huella": true,
+    "misma_particion": true
+   },
+   "estado": "OPTIMO_D8"
+  }
+ },
+ "t_total_s": 25.6,
+ "memoria_max_mb": 374.6
+}
