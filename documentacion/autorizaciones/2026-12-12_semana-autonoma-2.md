@@ -7,6 +7,7 @@ MOTIVO: D-52 y D-286 (modelo de trabajo autónomo por semana); sustituye a «sem
 
 - Decisión: D-52 con el modelo autónomo de D-286. Chat del Operador: session_01KQDtFu9x2BwY1fd5PTwrSV.
 - Frase literal del propietario (09-12, chat del Operador): «Autorizo la campaña "semana autónoma 2" desde el 12-12 a las 14:00 hasta el 19-12 a las 14:00 según su ficha: todas las ejecuciones necesarias para los temas de la semana (publicar el histórico, autonómicas, validación de Deslinde, generales del 29-11 y limpieza de R2), con hasta 3 intentos por territorio y familia tras cada arreglo y rollback si algo se rompe. Excluido: cambiar criterios del motor, publicar en el visor o en Zenodo sin mi revisión previa, y borrar en R2 fuera de una lista aprobada por mí».
+- Ampliación (11-12 22:52Z, mensaje del propietario citado por la Coordinadora): «avanza a todo vapor, con todas las tareas que tenias progrmadas para manana a la 6». El adelanto pasa a ser total, dentro de los mismos límites.
 - Caducidad: 2026-12-19 14:00 (Europe/Madrid).
 - Adelanto (10-12, chat del Operador sucesor, citado por la Coordinadora): el propietario escribe «adelantala» y la entrada en vigor pasa del 12-12 14:00 al 12-12 06:05. Mismos límites y caducidad. Confirmó también que la autorización vale para el Operador sucesor (este hilo).
 - Gasto semanal al autorizar: sin cifra fiable desde la nube (`metricas_proceso.py` agota el tiempo; la API de facturación está cerrada). Último dato medido: 14.085 min (70,4 %) el 05-12. El propietario aporta la cifra de la página de facturación de GitHub.
