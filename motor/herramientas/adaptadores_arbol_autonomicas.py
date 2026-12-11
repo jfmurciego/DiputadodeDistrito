@@ -38,7 +38,7 @@ SADEI_CSV = "datos/fuentes/sadei_asturias_2023/190426_votos_2023.csv"
 CREM_DIR = "datos/fuentes/crem_murcia_2023"
 EXCEPCION_CERA_ASTURIAS = {
     "condiciones": ["exclusion_documentada", "no_negativo", "participacion_menor_que_mesas"],
-    "referencia": "decisión del propietario 05-12, aceptar Asturias sin la evidencia del CERA (docs/registro/2026-12-05_coordinador-estado-lecciones.md, PR #1349)"}
+    "referencia": "decisión del propietario 05-12, aceptar Asturias sin la evidencia del CERA (documentacion/registro/2026-12-05_coordinador-estado-lecciones.md, PR #1349)"}
 
 
 def _adaptar(aut: str, tmp: Path, raiz: Path) -> tuple[Path, str, dict]:
