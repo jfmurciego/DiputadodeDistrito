@@ -4,7 +4,7 @@ Versión: 1.0.119
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: regla de notación de fases P (no M01-M08) en las reglas de todos los chats; T-540 reetiquetada con P21-P26
+Cambios/motivo: regla de notación de fases P (no M01-M08) en las reglas de todos los chats; T-540 reetiquetada con P21-P26 (nomenclatura de D-165)
 Anterior: git:0c99bb4c3:documentacion/PLAN.md (v1.0.118)
 -->
 
@@ -15,7 +15,7 @@ Anterior: git:0c99bb4c3:documentacion/PLAN.md (v1.0.118)
 - **Una PR por objetivo, no por tarea** (07-11): las tareas de un mismo chat sobre ficheros propios van en una sola PR.
   Se separa solo si toca ficheros compartidos (motor, workflows, política) o si debe poder revertirse sola. Evita
   cadenas largas: con squash, cada fusión deja en conflicto a la siguiente y repite la CI (~15 min por eslabón).
-- Notación de fases (propietario, 11-12, repetida muchas veces): en todo texto nuevo, mensajes y documentos, se usan las fases P (P21 población, P22 geometría, P23 grafo, P24 semillas, P25 optimización, P26 consolidación, P40 electoral; P31-P33 escenarios), NUNCA M01-M08. M solo donde sea nombre de fichero, huella o test existente (`motor/modulos/0X_*`, huellas M05).
+- Notación de fases (propietario, 11-12, repetida muchas veces): en todo texto nuevo, mensajes y documentos, se usan las fases P (D-165: P21 base y población, P22 geometría y adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto certificado, P27 auditoría, P31 agregación, P32 resultados por distrito, P33 puerta), NUNCA M01-M08. M solo donde sea nombre de fichero, huella o test existente (`motor/modulos/0X_*`, huellas M05).
 - Respeta `CLAUDE.md` (topónimos en español, mínimo consumo, coordinación entre sesiones, gobernanza VERSIÓN/legacy).
 - El implementador pasa la suite local completa (`python -m pytest -q`) antes de abrir la PR.
 - Fusiona el propietario. Nadie lanza ejecuciones productivas ni publica sin su permiso explícito.
