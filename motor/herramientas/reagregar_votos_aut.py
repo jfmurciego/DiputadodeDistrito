@@ -4,7 +4,7 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.0.9 · FECHA: 2026-12-12 · ESTADO: candidato
-CAMBIOS: 1.0.9 (T-785): vía de ÁRBOL también para aut03, aut08 y aut14 (`adaptadores_arbol_autonomicas.construir`: SADEI, copia archivada de la Junta y CREM, versionadas en datos/fuentes/); aut08 entra con procedencia `archivo`. Mismos controles (run pedido, cuadre.ok, composición presente); sin R2 ni red. aut09 (Generalitat) entra en OFICIALES con `reagregacion_autonomicas_gencat.py` (mismos argumentos que aut12; baja el CSV oficial y el espejo y exige la misma huella).
+CAMBIOS: 1.0.9 (T-785): vía de ÁRBOL también para aut03, aut08 y aut14 (`adaptadores_arbol_autonomicas.construir`: SADEI, copia archivada de la Junta y CREM, versionadas en datos/fuentes/); aut08 entra con procedencia `archivo`. Mismos controles (run pedido, cuadre.ok, composición presente); sin R2 ni red. aut01 (SIEL, release `fuente-siel-andalucia-202605`) entra en SECCIONES; aut09 (Generalitat) entra en OFICIALES con `reagregacion_autonomicas_gencat.py` (mismos argumentos que aut12; baja el CSV oficial y el espejo y exige la misma huella).
 CAMBIOS: 1.0.8 (T-747i): vía oficial por secciones para aut04, aut06, aut10, aut15 y aut16: si su release `fuente-<organismo>-<AAAAMM>` existe, `preparar` convierte la fuente con `adaptador_oficial_autonomicas` y reagrega con `reagregacion_autonomicas_secciones.py` (procedencia oficial); si el release no existe (404) sigue la vía del Observatorio sin cambios; otro error de bajada falla cerrado. `preparar`/`regenerar` aceptan `fuente_oficial` (inyectable en tests).
 CAMBIOS: 1.0.7 (T-785): (1) `preparar` estampa `homologacion_sha256` (sha256 de datos/homologacion_siglas/homologacion_siglas_autonomicas.csv vigente al generar) en el MANIFEST de cada elección que produce; (2) AL_DIA (decisión del Planificador): una comunidad oficial sin vía NO falla solo si se cumplen LAS TRES condiciones —run_m08 del MANIFEST == run pedido; procedencia oficial con sha256 de fuente registrado; `homologacion_sha256` del MANIFEST == el de la tabla vigente—; entonces no regenera ni instala (`AL_DIA`). Si falta o difiere cualquiera, `VIA_NO_SOPORTADA` con el motivo. Nunca se escribe un sha a mano.
 CAMBIOS: 1.0.6 (T-785): vía de ÁRBOL para aut18 y aut19 (Asambleas de Ceuta y Melilla): `preparar` las regenera con `adaptador_infoelectoral_asambleas_2023.construir(aut, run=…)` desde los recortes oficiales versionados (sha256 verificado), sin R2, sin seccionado ni padrón y sin red. Mismos controles: cuadre.ok, run pedido y composición del run presente; cualquier fallo es VotosError y no se instala nada.
@@ -50,7 +50,8 @@ INDICE_OBSERVATORIO = "datos/fuentes/observatorio_autonomicas/index.json"
 HOMOLOGACION = "datos/homologacion_siglas/homologacion_siglas_autonomicas.csv"
 CALENDARIO = "configuracion/calendario_autonomicas.csv"
 OFICIALES = {"aut12": "herramientas/reagregacion_autonomicas_oficial.py", "aut09": "herramientas/reagregacion_autonomicas_gencat.py"}  # vías oficiales con adaptador propio aquí
-SECCIONES = {  # T-747i: aut -> (release, ficheros del release en el orden del adaptador); la fuente oficial la sube el Operador (SUBIR_RELEASES.sh)
+SECCIONES = {  # T-747i, T-785 (aut01): aut -> (release, ficheros del release en el orden del adaptador); la fuente oficial la sube el Operador (SUBIR_RELEASES.sh)
+    "aut01": ("fuente-siel-andalucia-202605", ["manifest.json", "andalucia_2026_siel_secciones.csv", "andalucia_2026_siel_cera_provincias.csv"]),
     "aut16": ("fuente-hauteskundeak-euskadi-202404", ["euskadi_P24_c.zip"]),
     "aut15": ("fuente-navarra-datos-abiertos-202305", ["navarra_escrutinio_parlamento_mesas_2023.csv"]),
     "aut10": ("fuente-gva-datos-abiertos-202305", ["resultados-elecciones-autonomicas-1-2023.csv"]),
@@ -154,9 +155,16 @@ def _fuente_oficial_release(aut: str, destino: Path) -> Path | None:
     sys.path.insert(0, str(ROOT / "motor/herramientas"))
     try:
         import adaptador_oficial_autonomicas as ad
+        import siel_a_secciones as siel
     finally:
         sys.path.pop(0)
     salida = destino / "secciones"
+    if aut == "aut01":  # T-785: el snapshot SIEL (manifest + secciones + CERA) se valida y se traduce al formato común
+        try:
+            siel.convertir(raw, salida)
+        except (OSError, ValueError, KeyError) as exc:
+            raise VotosError(f"FUENTE_OFICIAL {aut}: el snapshot SIEL no vale: {type(exc).__name__}: {exc}") from exc
+        return salida
     try:
         ad.construir(aut, raw / nombres[0], salida, (raw / nombres[1]) if len(nombres) > 1 else None)
     except (OSError, ValueError, KeyError) as exc:
@@ -441,7 +449,7 @@ def _preparar(aut: str, run: str, trabajo: Path, raiz: Path = ROOT, bajar=_bajar
     cmd = [sys.executable, str(raiz_motor(raiz) / herramienta), "--comunidad", aut, "--trabajo", str(tr), "--seccionado", str(tr / "seccionado_2025.zip"),
            "--padron", str(tr / "65034.csv.zip"), "--salida", str(salida)]
     if carpeta_oficial is not None:
-        cmd += ["--fuente", str(carpeta_oficial)]
+        cmd += ["--fuente", str(carpeta_oficial), "--seccionado-historico", str(_años(aut, raiz)[0])]
     if not vias_oficial:
         cmd.append("--mapa-vigente")
     previo = os.environ.get("DDD_OBS_SOLO_CACHE")

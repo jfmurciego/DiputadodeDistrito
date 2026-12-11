@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Reagregación de una autonómica vigente desde su fuente OFICIAL ya convertida a secciones (aut04, aut06, aut10, aut15, aut16).
+"""Reagregación de una autonómica vigente desde su fuente OFICIAL ya convertida a secciones (aut01, aut04, aut06, aut10, aut15, aut16).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-11 · ESTADO: candidato
+VERSIÓN: 1.0.1 · FECHA: 2026-12-12 · ESTADO: candidato
+CAMBIOS: 1.0.1 (T-785): suma aut01 (SIEL, vía `siel_a_secciones.py`) y `--seccionado-historico` (año del seccionado de la época; por defecto el de la elección; el de aut01 es 2024, el que declara el Observatorio).
 CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/reagregacion_autonomicas_secciones_v1.0.0_20261212.py
 MOTIVO: `adaptador_oficial_autonomicas.py` (T-747h) lee la fuente oficial por mesa de cinco comunidades y deja `secciones.csv` +
   `MANIFEST.json`, pero ninguna vía llevaba esos votos al distrito del mapa vigente: los cinco MANIFEST de doble vuelta siguen en
   `procedencia: secundaria` (Observatorio). Esta herramienta es la pieza que falta, gemela de `reagregacion_autonomicas_oficial.py` (aut12).
@@ -38,7 +39,7 @@ import reagregacion_autonomicas as ra  # noqa: E402
 import reagregacion_historico as rh  # noqa: E402
 
 SCHEMA_FUENTE = "ddd-oficial-autonomicas/1.0"
-COMUNIDADES = ("aut04", "aut06", "aut10", "aut15", "aut16")
+COMUNIDADES = ("aut01", "aut04", "aut06", "aut10", "aut15", "aut16")
 
 
 class FuenteError(ValueError):
@@ -89,7 +90,7 @@ def procesar(aut: str, a) -> dict:
     man_f = datos["manifest"]
     votos = datos["votos"]
     ele = man_f["election_date"][:7].replace("-", "")
-    año = int(ele[:4])
+    año = int(getattr(a, "seccionado_historico", None) or ele[:4])
     cal = [f for f in ra.leer_calendario()[aut] if f["mes"].replace("-", "") == ele]
     if len(cal) != 1 or cal[0].get("vigente") != "si":
         raise SystemExit(f"ELECCION_NO_VIGENTE {aut} {ele}")
@@ -162,6 +163,7 @@ def main(argv=None) -> int:
     ap.add_argument("--comunidad", required=True, choices=COMUNIDADES)
     ap.add_argument("--fuente", required=True, type=Path, help="carpeta con secciones.csv y MANIFEST.json del adaptador")
     ap.add_argument("--trabajo", type=Path, required=True)
+    ap.add_argument("--seccionado-historico", type=int, default=None, help="año del seccionado de la época (por defecto, el de la elección)")
     ap.add_argument("--seccionado", type=Path, default=ROOT / "motor/inputs/seccionado_2025.zip")
     ap.add_argument("--padron", type=Path, default=ROOT / "motor/inputs/65034.csv.zip")
     ap.add_argument("--salida", type=Path, default=ROOT / ra.SALIDA_VIGENTE)

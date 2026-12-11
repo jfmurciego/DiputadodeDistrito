@@ -3,7 +3,7 @@
 """T-747a: `reagregar_votos_aut` regenera los votos de una autonómica sobre el run vigente con fuentes de R2 (simuladas) y falla cerrado.
 
 PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-12 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t747a_reagregar_votos_aut_v1.0.2_20261212.py
-CAMBIOS: 1.0.3 (T-785): aut09 usa su adaptador de la Generalitat.
+CAMBIOS: 1.0.3 (T-785): aut09 usa su adaptador de la Generalitat; aut01 usa el snapshot SIEL por secciones con el año de su seccionado.
 CAMBIOS: 1.0.2 (T-747i): dos casos de la vía oficial por secciones (con release, y sin release con MANIFEST oficial no al día).
 CAMBIOS: 1.0.1 (T-785): la raíz de prueba lleva la tabla de homologación (preparar estampa su sha256 en el MANIFEST); sin otro cambio.
 
@@ -329,6 +329,25 @@ class Regenerar(Base):
         rv.regenerar("aut16", "2", self.trabajo, self.raiz, self.bajar, correr, fuente_oficial=lambda aut, d: Path("/f"))
         self.assertTrue(self.ordenes[0][1].endswith("reagregacion_autonomicas_secciones.py"))
         self.assertEqual(self.ordenes[0][self.ordenes[0].index("--fuente") + 1], "/f")
+        self.assertNotIn("--mapa-vigente", self.ordenes[0])
+
+    def test_t785_aut01_con_snapshot_siel_usa_la_vía_por_secciones_y_el_seccionado_de_su_época(self):
+        d = self.raiz / rv.SALIDA / "aut01" / "202605"
+        d.mkdir(parents=True)
+        (d / "MANIFEST.json").write_text(json.dumps({"procedencia": "secundaria"}), encoding="utf-8")
+        (self.raiz / "motor/configuracion/calendario_autonomicas.csv").write_text(CAL + "aut01,01,2026-05,si,si\n", encoding="utf-8")
+        (self.raiz / "datos/fuentes/observatorio_autonomicas/index.json").write_text(json.dumps({"sekzioak": {"01-202605": 2024}}), encoding="utf-8")
+
+        def correr(cmd):
+            self.ordenes.append(cmd)
+            s = Path(cmd[cmd.index("--salida") + 1]) / "aut01" / "202605"
+            s.mkdir(parents=True)
+            (s / "MANIFEST.json").write_text(json.dumps({"run_m08": "2", "procedencia": "oficial", "cuadre": {"ok": True}}), encoding="utf-8")
+            return 0
+        rv.regenerar("aut01", "2", self.trabajo, self.raiz, self.bajar, correr, fuente_oficial=lambda aut, d: Path("/f"))
+        self.assertTrue(self.ordenes[0][1].endswith("reagregacion_autonomicas_secciones.py"))
+        self.assertEqual(self.ordenes[0][self.ordenes[0].index("--fuente") + 1], "/f")
+        self.assertEqual(self.ordenes[0][self.ordenes[0].index("--seccionado-historico") + 1], "2024")
         self.assertNotIn("--mapa-vigente", self.ordenes[0])
 
     def test_t747i_sin_release_oficial_y_manifest_oficial_no_al_dia_falla_cerrado(self):
