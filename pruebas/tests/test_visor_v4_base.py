@@ -205,9 +205,9 @@ class PortadaV4(unittest.TestCase):
             self.assertIn(ref, re.search(r'class="routes saber-mas".*?</section>', h, re.S).group(0))
 
     def test_pie_identico_con_reserva_y_sin_auditoria(self):
-        # T-423: un solo pie (web/visor/v4/pie.html) en todas las páginas, con la reserva de acciones legales visible y sin enlace a la auditoría
+        # T-423: un solo pie (web/visor/v4/pie.html) en todas las páginas, con la licencia visible (D-301) y sin enlace a la auditoría
         pie = _txt("pie.html").split("-->\n", 1)[1].strip()
-        self.assertIn("El autor se reserva el ejercicio de las acciones legales", pie)
+        self.assertIn("AGPL-3.0-only", pie)  # D-301: el pie declara la licencia (antes, la reserva de acciones legales)
         self.assertNotIn("<a ", pie)
         zens = (DOCS.parent / "overrides/main.html").read_text(encoding="utf-8")
         for nombre, t in [(p, _txt(p)) for p in ("index.html", "comprender.html", "auditoria-registro.html", "mapa/index.html")] + [("docs", zens)]:
