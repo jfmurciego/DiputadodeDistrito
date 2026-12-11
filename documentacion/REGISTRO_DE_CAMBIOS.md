@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1036
+Versión: 1.0.1037
 Fecha: 2026-12-11
-Alcance: D-301 — Licencia doble: borrador de propuesta
+Alcance: D-306 — Contacto de Wikimedia en el User-Agent de imágenes de distritos
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_licencia-doble-propuesta.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:db7e11c509caa13a9de51ee2dd5a9aa2f6f00f83
+Cambios/motivo: entrada documentacion/registro/2026-12-11_d306-contacto-wikimedia.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:374c8e649870a474af692ea4aafd5d73ec558a75
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:db7e11c509caa13a9de51ee2dd5a9aa2f6f00f83
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1037 · [2026-12-11 — D-306 — Contacto de Wikimedia en el User-Agent de imágenes de distritos](registro/2026-12-11_d306-contacto-wikimedia.md)
 - 1.0.1036 · [2026-12-11 — D-301 — Licencia doble: borrador de propuesta](registro/2026-12-11_licencia-doble-propuesta.md)
 - 1.0.1035 · [2026-12-11 — Planificador — D-305 y D-306](registro/2026-12-11_planificador-d305-d306.md)
 - 1.0.1034 · [2026-12-10 — Operador — adelanto de la ficha «semana autónoma 2»](registro/2026-12-10_claude-project-thread-ij7bgb.md)
