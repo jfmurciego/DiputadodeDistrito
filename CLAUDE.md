@@ -10,9 +10,10 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 - No lanzar ejecuciones productivas ni publicar (visor, releases) sin permiso explícito en ese mensaje.
 - Autorización por campaña (D-52, 10-11): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
   (la frase nombra la ficha y se muestra el gasto semanal, D-46; `documentacion/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
-  ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar, dentro de los topes de la ficha (3 intentos por territorio y familia, coste). Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
+  ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar, dentro de sus topes (3 intentos por territorio y familia, coste). Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
 - Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar). Commits y squash sin Co-Authored-By, Claude-Session ni nombres de IA o de modelo (24-11).
 - Objetivo (08-11): un motor repetible (se ejecutará miles de veces, con el Gestor), no conservar resultados antiguos: relanza y regenera si hace falta.
+- Fases: notación P de D-165 (P21-P27, P31-P33), nunca M01-M08; ver `PLAN.md`.
 - Respuestas cortas, en español. D-18: sin estudios, difusión, estado operativo ni propuestas de contenido por iniciativa propia: solo criterio técnico y opciones (D-216: cada implementador puede dejar una línea de objeción por tarea, que no la detiene).
 - No fusionar ninguna PR hasta ver la CI en verde en la PR y en `main` («main en verde»: `.claude/rules/workflows.md`; robots solo con guardián + nocturna).
 - Modelo autónomo (D-286): directrices del propietario (3 opciones, elige una); luego se ejecuta, fusiona, revierte y relanza sin consultar. Excepción: criterios del motor.
@@ -72,5 +73,5 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
   entorno Default permite `boe.es`.
 
 ## Historial de lecciones
-- 2026-10-29/11-16 · pilotos, cadenas sin Mac, Deslinde, R2/P10, robots, ids, D-125 a D-130 · #324–#843. Detalle en `.claude/rules/` (`workflows.md`).
-- 2026-11-30 · el mapa reutilizable caduca a los 14 días (noche electoral), secretos de R2 como variables, MCP de GitHub retirado · #1075, run 46423835988.
+- 2026-10-29/11-16 · pilotos, cadenas, Deslinde, R2/P10, robots · #324–#843. Detalle en `.claude/rules/workflows.md`.
+- 2026-11-30 · el mapa reutilizable caduca a los 14 días, secretos de R2 como variables · #1075.
