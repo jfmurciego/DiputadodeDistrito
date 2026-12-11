@@ -63,7 +63,7 @@ Cambio de estado entre 2025 y 2021 (misma partición, 4 años de diferencia), di
 1. Con ±15 %, un mapa dibujado con el padrón de 2023 pasa de 15 a 25 distritos fuera con el de 2025 y a 23 con el de 2021: unos 8 a 10 distritos más (del 3,8 % al 6,3 % de 399) a dos años de distancia. La causa es el envejecimiento del padrón, no el dibujo.
 2. Con ±12 % el recuento casi no se mueve (45 a 49), porque el dibujo ya tiene unos 49 distritos fuera de ese umbral: el efecto del año queda dentro del ruido del propio mapa.
 3. Entre 2021 y 2025 no hay una dirección única: 9 distritos entran y 7 salen de la tolerancia a ±15 %. Un desfase de 4 años mueve el estado de unos 16 distritos (4 %), sin sesgo claro.
-4. Límites: 2021 tiene 1 % de la población en secciones sustituidas (Madrid 2,8 %), lo que ensucia esa fila; la partición es la de 2023, no una dibujada con la población de 2021; el desvío máximo de Murcia (69 %) y Barcelona (22 %) viene de distritos con exención o estructurales, no del año.
+4. Límites: 2021 tiene 1 % de la población en secciones sustituidas (Madrid 2,8 %), lo que ensucia esa fila; la partición es la de 2023, no una dibujada con la población de 2021; el desvío máximo de Murcia (69 %) y Barcelona (22 %) es casi igual en los tres años: no depende del año (no he comprobado si son distritos exentos).
 
 ## Objeción (D-216)
 Para responder «si se hubiera dibujado con la población de 4 años antes» hace falta correr el motor con el padrón de 2021 y comparar; no se hace aquí (toca motor y cómputo largo) y no cambia las conclusiones de arriba salvo en magnitud.
