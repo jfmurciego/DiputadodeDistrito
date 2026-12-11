@@ -3,7 +3,7 @@ PROYECTO: Diputado de Distrito
 VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Licencia doble: borrador de propuesta
 FECHA: 2026-12-11
-ESTADO: BORRADOR (opción B elegida por el propietario el 11-12). No cambia ninguna licencia; `LICENSE` sigue en PolyForm Strict hasta el visto bueno del propietario
+ESTADO: APLICADA (opción B elegida y ok final del propietario, 11-12); `LICENSE` pasa a AGPL-3.0 en la PR 1511
 CAMBIOS: 1.2.0 — AGPL-3.0-only y CLA ligero decididos. 1.1.0 — se ajusta a la opción B (AGPL-3.0 + comercial). 1.0.0 — fichero nuevo (D-301).
 MOTIVO: D-301 (10-12): licencia doble, abierta para investigación y restringida para uso comercial. PolyForm Strict impide JOSS.
 ANTERIOR: documentacion/LICENCIA_OPCIONES.md (D-214)
