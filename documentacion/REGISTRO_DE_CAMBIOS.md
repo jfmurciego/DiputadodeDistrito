@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1057
+Versión: 1.0.1058
 Fecha: 2026-12-11
-Alcance: Operador — adelanto parcial de la ficha «semana autónoma 2»
+Alcance: Motor de mapas — Plan de medición de los parches restantes
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-project-thread-ij7bgb.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:01c6f5624e3ff2bb4e72f3a437e393e36039b149
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-plan-medicion-parches.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:56659dd16f32e1d653a637136714b9da83944382
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:01c6f5624e3ff2bb4e72f3a437e393e36039b149
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1058 · [2026-12-11 — Motor de mapas — Plan de medición de los parches restantes](registro/2026-12-11_claude-plan-medicion-parches.md)
 - 1.0.1057 · [2026-12-11 — Operador — adelanto parcial de la ficha «semana autónoma 2»](registro/2026-12-11_claude-project-thread-ij7bgb.md)
 - 1.0.1056 · [2026-12-11 — Operador — borrado de 7 ejecuciones y ampliación del adelanto](registro/2026-12-11_claude-project-thread-borrado.md)
 - 1.0.1055 · [2026-12-11 — T-551 — Guía de ajustes de GitHub como lista corta con enlaces](registro/2026-12-11_claude-project-thread-7vxd0z.md)
