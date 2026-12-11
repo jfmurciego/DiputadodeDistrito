@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1035
+Versión: 1.0.1036
 Fecha: 2026-12-11
-Alcance: Planificador — D-305 y D-306
+Alcance: D-301 — Licencia doble: borrador de propuesta
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-d305-d306.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:cdceadd4086c4ebfdff3f688ba0ad3d6432ec907
+Cambios/motivo: entrada documentacion/registro/2026-12-11_licencia-doble-propuesta.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:db7e11c509caa13a9de51ee2dd5a9aa2f6f00f83
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:cdceadd4086c4ebfdff3f688ba0ad3d6432ec907
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1036 · [2026-12-11 — D-301 — Licencia doble: borrador de propuesta](registro/2026-12-11_licencia-doble-propuesta.md)
 - 1.0.1035 · [2026-12-11 — Planificador — D-305 y D-306](registro/2026-12-11_planificador-d305-d306.md)
 - 1.0.1034 · [2026-12-10 — Operador — adelanto de la ficha «semana autónoma 2»](registro/2026-12-10_claude-project-thread-ij7bgb.md)
 - 1.0.1033 · [2026-12-10 — Planificador — D-300: parte por temas](registro/2026-12-10_planificador-parte-por-temas.md)
