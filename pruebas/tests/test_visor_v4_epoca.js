@@ -89,6 +89,10 @@ async function esperar(pag, n, epoca) {
   const salida = [];
   for (const [id, etq, fecha, pie] of ELECCIONES) {
     await pag.locator("#elections button", { hasText: etq }).click();
+    const k0 = escanos(fecha, "01") + escanos(fecha, "28");
+    await esperar(pag, k0, "1"); // D-302: al elegir la elección ya se pinta la época
+    salida.push({ paso: "cobertura", eleccion: id, nota: await pag.textContent("#election-note"), ...(await pag.evaluate(leer)) });
+    await pag.click("#epoca-toggle");
     await esperar(pag, 407, "0");
     salida.push({ paso: "hoy", eleccion: id, esperado: 407, ...(await pag.evaluate(leer)) });
     await pag.click("#epoca-toggle");
