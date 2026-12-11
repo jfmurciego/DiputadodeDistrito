@@ -75,3 +75,4 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 ## Historial de lecciones
 - 2026-10-29/11-16 · pilotos, cadenas, Deslinde, R2/P10, robots · #324–#843. Detalle en `.claude/rules/workflows.md`.
 - 2026-11-30 · el mapa reutilizable caduca a los 14 días, secretos de R2 como variables · #1075.
+- 2026-12-11 · épocas del histórico (ensayo con filas LISTA, «Desde el principio»), P77 y rojo de main, P73 ola 2, resumen de job ilegible desde la nube · runs 48215827985, 48473129837, 48290082049. Detalle en `.claude/rules/workflows.md`.
