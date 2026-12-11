@@ -4,7 +4,7 @@ Versión: 1.0.120
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-301 aplicada: LICENSE pasa a AGPL-3.0-only más licencia comercial (PR 1511, OK final del propietario el 11-12)
+Cambios/motivo: D-301 aplicada (AGPL-3.0-only y licencia comercial, PR 1511); D-307 y D-308 (plan de mejora del 28-11 y definición del informe de normalidad, OK del propietario el 11-12)
 Anterior: git:f367a5089:documentacion/PLAN.md (v1.0.119)
 -->
 
@@ -443,6 +443,8 @@ Fase 4 — producto (en el privado):
 - D-304 (10-12, propietario). Todos los temas arrancan el sábado 12-12 a las 6:05, sin esperar al lunes ni al miércoles.
 - D-305 (11-12, propietario, en el chat del Planificador). Distritos exentos de Las Palmas y Santa Cruz de Tenerife: se mantiene la escalera de D-268 sin tope nuevo; cada exento sale con su desviación declarada en el certificado y con aviso en la web.
 - D-306 (11-12, propietario). Contacto del agente de usuario hacia Wikimedia (`CONTACTO` en `imagenes_distritos.py`): la URL del repositorio de GitHub del proyecto. El cambio lo hace un implementador en el arranque del sábado.
+- D-307 (11-12, propietario: «todo ok» a las recomendaciones del Coordinador). Plan de mejora del 28-11: T-513 (a) el relevo de chats solo avisa al pasar el tope de tokens, sin dar error; T-532 (a) DOI solo para versiones grandes y con frase del propietario antes de tocar el Zenodo real; T-540 (a) el job único para P21-P26 se absorbe en T-543; T-543 (a) se autoriza el documento de diseño del ejecutor único, sin tocar `.github/`; T-546 (b) los binarios fuera del árbol esperan a la nueva versión de Deslinde; T-549 (a) recortar workflows tras el ejecutor único; T-551 (a) los ajustes de GitHub los aplica el propietario esta semana con la guía.
+- D-308 (11-12, propietario). Informe de normalidad (T-778): comprueba que la desviación de población queda dentro de suelo y techo, que el resultado es determinista (misma huella, mismo mapa) y que los escaños y los votos perdidos están en rango frente a la línea base publicada.
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
@@ -632,7 +634,7 @@ Fase 4 — producto (en el privado):
 | T-510 | P40: la subida a R2 en un job propio con el entorno `publicacion` | HECHA (#1042) |
 | T-511 | Presupuesto de ventana (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1040) |
 | T-512 | Libro de costes (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1041) |
-| T-513 | Coordinación efímera (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (D-272: tras las 52 y la nueva versión de Deslinde) |
+| T-513 | Coordinación efímera (D-217, bloque 1; criterio: informe de T-509, apartado 4) | LISTA (D-307 a: solo avisa al pasar el tope; arranque 12-12) |
 | T-514 | Plan en fichas y tablero generado (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (D-272: tras las 52 y la nueva versión de Deslinde) |
 | T-515 | Skills coherentes y reglas con límite (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1050) |
 | T-516 | Guion de lanzar (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1097) |
@@ -651,7 +653,7 @@ Fase 4 — producto (en el privado):
 | T-529 | Mapa de almacenamiento y borrado condicionado (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA la tabla y el test (#1055); el fallo duro y el borrado condicionado, cuando cierre T-528 |
 | T-530 | Catálogo, índice e inventario veraces (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA la parte sin lanzamiento (#1056); el inventario fresco de los almacenes necesita la frase del propietario |
 | T-531 | Datos abiertos reutilizables (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA en local (#1087); el JSON-LD en la página y el DOI, al publicar |
-| T-532 | Versiones publicadas y fuentes con DOI (D-217, bloque 3; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-532 | Versiones publicadas y fuentes con DOI (D-217, bloque 3; criterio: informe de T-509, apartado 4) | LISTA (D-307 a: DOI solo en versiones grandes; el Zenodo real, con frase) |
 | T-533 | Web en R2 de verdad (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1083) |
 | T-534 | Lista de corte a Cloudflare (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA la lista (D-232); el corte, con la frase del propietario |
 | T-535 | Publicar con comprobación y vuelta atrás (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (código en main: T-582 con la copia en R2, D-233) |
@@ -659,18 +661,18 @@ Fase 4 — producto (en el privado):
 | T-537 | Errores pasajeros y techo de peso (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1052) |
 | T-538 | Medida viva de la tubería (D-217, bloque 5; criterio: informe de T-509, apartado 4) | HECHA (#1082) |
 | T-539 | Imagen construida una vez (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 7) |
-| T-540 | Un job para P21–P26 y líneas base de T-379 (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-540 | Un job para P21–P26 y líneas base de T-379 (D-217, bloque 5; criterio: informe de T-509, apartado 4) | ABSORBIDA en T-543 (D-307 a) |
 | T-541 | Reanudar por clave y huella única (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-542 | Estado fuera de main (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
-| T-543 | Diseño del ejecutor único (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-543 | Diseño del ejecutor único (D-217, bloque 5; criterio: informe de T-509, apartado 4) | LISTA (D-307 a: solo el documento de diseño, sin tocar `.github/`) |
 | T-544 | Higiene inmediata del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (#1051) |
 | T-545 | Gobernanza ligera de `legacy/` (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (código en main; regla en `.claude/rules/gobernanza.md`) |
-| T-546 | Binarios y copias fuera del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (D-272: tras las 52 y la nueva versión de Deslinde) |
+| T-546 | Binarios y copias fuera del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (D-307 b: tras la nueva versión de Deslinde) |
 | T-547 | CI por niveles y reparto al día (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (código en main: T-583) |
 | T-548 | Tests clasificados y código sin uso (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA la parte de inventario (#1089) |
-| T-549 | Workflows sin bloques repetidos (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-549 | Workflows sin bloques repetidos (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (D-307 a: tras el ejecutor único) |
 | T-550 | Seguridad 1: gobierno de las fusiones (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 2) |
-| T-551 | Seguridad 2: ajustes del repositorio en GitHub (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ajustes de GitHub: lo hace el propietario) |
+| T-551 | Seguridad 2: ajustes del repositorio en GitHub (D-217, bloque 7; criterio: informe de T-509, apartado 4) | LISTA (D-307 a: los aplica el propietario esta semana, con la guía) |
 | T-552 | Seguridad 3: custodia de llaves (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 7) |
 | T-553 | Seguridad 4: permisos y análisis de workflows (D-217, bloque 7; criterio: informe de T-509, apartado 4) | HECHA (#1094; arreglo de `main` #1101) |
 | T-554 | Seguridad 5: revisión y operaciones irreversibles (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 3) |
