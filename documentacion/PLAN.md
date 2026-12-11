@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.119
+Versión: 1.0.120
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: regla de notación de fases P (no M01-M08) en las reglas de todos los chats; T-540 reetiquetada con P21-P26 (nomenclatura de D-165)
-Anterior: git:0c99bb4c3:documentacion/PLAN.md (v1.0.118)
+Cambios/motivo: D-301 aplicada: LICENSE pasa a AGPL-3.0-only más licencia comercial (PR 1511, OK final del propietario el 11-12)
+Anterior: git:f367a5089:documentacion/PLAN.md (v1.0.119)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -437,7 +437,7 @@ Fase 4 — producto (en el privado):
 - D-295 (07-12, propietario, en el chat del Planificador). Huella independiente de la ruta (nombre lógico) para terminar la reorganización: paso 1 sin cambiar ninguna huella (#1437); paso 2, el motor a `motor/` (#1439) con las 687 huellas idénticas, las rutas de datos resueltas contra `motor/` (VERSIÓN con CAMBIOS «D-295: rutas de datos resueltas contra motor/ (raiz_motor)», sin copia en legacy) y la prueba de humo antes de fusionar.
 - D-296 (07-12, propietario, en el chat del Coordinador; criterio de T-757). Los contratos de época congelan por contenido sus 52 bases (`contrato_base`) con el sha original; la época usa la política original aunque después cambiara (nac22, nac25, nac35, nac47).
 - D-300 (10-12, propietario, en el chat del Planificador). El proyecto se lleva por TEMAS (los del tablero `ESTADO.md`), no por tareas sueltas; las T-xx son interiores del Planificador, que abre un hilo por tarea. Formato fijo del parte («Dame el parte»), máximo 15 líneas, en este orden: (1) titular con la hora de Madrid y lo más importante; (2) temas con semáforo 🟢🟡🔴⚪, una línea de estado y el siguiente paso; (3) «Necesito de ti»: decisiones o frases pendientes, numeradas y con la respuesta recomendada (arriba si hay alguna); (4) próximos 7 días. Sin ids de tarea ni de PR salvo que se pidan.
-- D-301 (10-12, propietario, en el chat del Planificador). Licencia: doble, abierta para investigación y restringida para uso comercial (hoy PolyForm Strict). El texto y la elección de licencia abierta quedan por redactar; hasta entonces `LICENSE` no cambia.
+- D-301 (10-12, propietario, en el chat del Planificador; aplicada el 11-12, PR 1511, con su OK final). Licencia doble: AGPL-3.0-only para el código y licencia comercial aparte; contacto comercial en `LICENSE`. Sustituye a PolyForm Strict.
 - D-302 (10-12, propietario). El histórico se presenta en el visor como un selector de elección en el mapa actual.
 - D-303 (10-12, propietario; cambia D-158 y precisa D-298). León, Lugo, Orense y Asturias salen de «apartadas por votos» en 2011-11 (0 votos perdidos en el ensayo); Alicante sigue aparte hasta cerrar su conectividad.
 - D-304 (10-12, propietario). Todos los temas arrancan el sábado 12-12 a las 6:05, sin esperar al lunes ni al miércoles.
