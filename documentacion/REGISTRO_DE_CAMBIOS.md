@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1042
+Versión: 1.0.1043
 Fecha: 2026-12-11
-Alcance: Planificador — T-518, T-535, T-545, T-547 hechas; T-522, T-523 y T-526 listas
+Alcance: T-776 — Guion del motor (M01-M08)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-reetiquetar-d217.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:133ad777f36d14b0a5c4da3a00ba54dd64e53272
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-project-thread-iztwtx.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4cfb971b92c4936d18806dc4f623ce0ebcdcba09
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:133ad777f36d14b0a5c4da3a00ba54dd64e53272
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1043 · [2026-12-11 — T-776 — Guion del motor (M01-M08)](registro/2026-12-11_claude-project-thread-iztwtx.md)
 - 1.0.1042 · [2026-12-11 — Planificador — T-518, T-535, T-545, T-547 hechas; T-522, T-523 y T-526 listas](registro/2026-12-11_planificador-reetiquetar-d217.md)
 - 1.0.1041 · [2026-12-11 — T-784 — Acreditar la sección suelta 0301404041 de Alicante en el histórico 2011-11](registro/2026-12-11_claude-t784-alicante-0301404041.md)
 - 1.0.1040 · [2026-12-11 — T-514 — fichas de 16 acciones del plan de mejora del 28-11](registro/2026-12-11_claude-t514-fichas-plan-mejora.md)
