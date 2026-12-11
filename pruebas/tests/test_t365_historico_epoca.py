@@ -479,6 +479,16 @@ class TopologiaAdministrativa(unittest.TestCase):
                                                     operational_edges=aristas + [("1403002001", "1403001001")])
         self.assertEqual(len(mal), 1)  # si el seccionado cambia y la sección se conecta, la acreditación ya no vale
 
+    def test_alicante_0301404041_acreditada_como_componente_aparte(self):
+        """T-784 (D-299): la sección rural 0301404041 queda suelta en el seccionado 2012 (M04: 03014:[248, 1]); no es Tabarca."""
+        d = self._decl()["provincias"]["03"][0]
+        self.assertEqual(d["admin_scope"], "municipality:03014")
+        self.assertEqual([len(c) for c in d["components"]], [248, 1])
+        self.assertEqual(d["components"][1], ["0301404041"])
+        todas = [x for c in d["components"] for x in c]
+        self.assertEqual((len(todas), len(set(todas)), {x[:5] for x in todas}), (249, 249, {"03014"}))
+        self.assertNotIn("0301408014", d["components"][1])  # Tabarca es parte de la 0301408014, que ya está en el resto
+
     def _con_seccionado(self, mun):
         import pandas as pd
         return mock.patch.object(che, "_leer_seccionado", return_value=pd.DataFrame({"CUSEC": self.FP, "CUMUN": mun}))
