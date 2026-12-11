@@ -35,7 +35,7 @@ ANTERIOR: ninguna (fichero nuevo)
  CONSOLIDACIÓN Y COMPETICIÓN (P26, job M06 de P20)
  ┌──────────────────────────────────────────────────────┐
  │ M06 7.2.5: catálogo, composición, GeoJSON de distritos│
- │ + `ddd_motor2.produccion` (Deslinde): canónico +      │
+ │ + `motor/ddd_motor2` (Deslinde): canónico +   │
  │ N cadenas ReCom «ponderado» + mapa vigente; gana D8;  │
  │ si gana otro plan, reescribe district_id y vuelve a   │
  │ consolidar. Escribe P30.json y COMPETICION.{json,md}  │
@@ -69,7 +69,7 @@ Reglas que cruzan módulos: M05 y M06 no cambian el número de distritos; M06 no
 
 1. **P20** (`p20-distritos.yml`), jobs en orden: interfaz → resolver contrato y tramo → entrada → verificar datos (P21) → `m01` (P21) → `m02` (P22) → `m03` (P23) → unidades internas (P24) → evidencia previa → `m04` (P24) → `m05` (P25) → `m06` (P26, incluye la competición de Deslinde con `motor: motor2`, que es el valor por defecto) → `auditoria` (P27). Cada tramo se puede reanudar desde un punto de control; la clave de preparación y las huellas (`huellas.md`) deciden qué se reutiliza.
 2. **P30** (`p30-resultados-electorales.yml`): M07 y M08 con el contrato de elección; no cambia fronteras.
-3. **Competición de Deslinde** (`ddd_motor2/produccion.py`, `competir.py`): canónico (M04+M05) + cadenas «ponderado» + mapa vigente; gana la clave lexicográfica D8 (`naturalidad_clave.py`: fuera de tolerancia, exceso del desvío sobre 8 %, partidos judiciales, comarcas, frontera cortada, desvío máximo, huella). Falla cerrada sin `PYTHONHASHSEED=0`.
+3. **Competición de Deslinde** (`motor/ddd_motor2/produccion.py`, `competir.py`): canónico (M04+M05) + cadenas «ponderado» + mapa vigente; gana la clave lexicográfica D8 (`naturalidad_clave.py`: fuera de tolerancia, exceso del desvío sobre 8 %, partidos judiciales, comarcas, frontera cortada, desvío máximo, huella). Falla cerrada sin `PYTHONHASHSEED=0`.
 4. **P80** (`p80-verificacion-motor.yml`): motor vigente (D8 y 10 cadenas), motor anterior (batería 7.4.4), comparar con el publicado (`comparar_particion_p30.py`) y huellas del motor (`comparar_huellas_motor.py`).
 
 ## 4. Discrepancias encontradas
@@ -92,4 +92,4 @@ No encontrado: ningún módulo contradice a su documento en la versión (M01 7.3
 
 - No he ejecutado ningún módulo ni test; todo sale de leer el código y los workflows.
 - No he leído línea a línea M05, M07 y el motor de M04 (4.093 líneas de módulos más `ddd_core`): las validaciones de la tabla son las que paran con `SystemExit` en los puntos de entrada.
-- Del «informe de normalidad»: hay `ddd_motor2/naturalidad*.py` (informe y mapas de naturalidad). Puede ser lo más cercano que existe; no lo he evaluado.
+- Del «informe de normalidad»: hay `motor/ddd_motor2/naturalidad*.py` (informe y mapas de naturalidad). Puede ser lo más cercano que existe; no lo he evaluado.
