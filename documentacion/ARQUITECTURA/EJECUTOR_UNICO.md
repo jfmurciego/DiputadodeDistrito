@@ -23,12 +23,12 @@ Una etapa es un nodo con entradas, salida, código que la define y puerta. Se de
 | P12 fuentes electorales | catálogo, release de Interior | paquete electoral | ídem | — |
 | Puerta P11→P21 | paquete P11 | OK / falla cerrada | `motor/orchestracion/` | `puerta_01` de `p00-cadena` |
 | P21 base territorial | paquete P11 | base y población | `motor/modulos/01_*` | `official_sources` |
-| P22 adyacencias · P23 grafo | etapa previa | adyacencias · grafo | `modulos/02_*`, `03_*` | — |
+| P22 adyacencias · P23 grafo | etapa previa | adyacencias · grafo | `motor/modulos/02_*`, `03_*` | — |
 | P24 unidades internas | grafo, contrato | unidades | job `internal_units` | entorno propio |
 | Evidencia previa P25 | unidades | evidencia | job `pre_m04_evidence` | entorno `registro`, empuja a `main` |
-| P25 formación y optimización | evidencia, contrato | plan | `modulos/04_*`, `05_*`, `ddd_core`, Deslinde, motor 2 | — |
-| P26 consolidación · P27 auditoría · registro | plan | producto en R2 con identidad | `modulos/06_*`, `motor/herramientas/producto_r2.py` | `puerta_02` |
-| P30 competición y resultados | producto, paquete electoral | mapa y votos por distrito | `ddd_motor2.produccion`, `modulos/07_*`, `08_*` | `puerta_03`, `puerta_04` |
+| P25 formación y optimización | evidencia, contrato | plan | `motor/modulos/04_*`, `05_*`, `ddd_core`, Deslinde, motor 2 | — |
+| P26 consolidación · P27 auditoría · registro | plan | producto en R2 con identidad | `motor/modulos/06_*`, `motor/herramientas/producto_r2.py` | `puerta_02` |
+| P30 competición y resultados | producto, paquete electoral | mapa y votos por distrito | `ddd_motor2.produccion`, `motor/modulos/07_*`, `08_*` | `puerta_03`, `puerta_04` |
 
 **Cada etapa declara:** `id`, `entradas`, `produce`, `codigo` (ficheros cuya huella la identifica, con las reglas de `motor/herramientas/reanudacion.py`), `puerta` (comando con código ≠ 0 si no se cumple), `entorno` y `modo_fallo` (siempre cerrado, sin respaldo silencioso). La reanudación por clave y huella pasa a ser el modo normal: relanzar sin cambios ejecuta 0 etapas. T-541 (reanudar por clave y huella única) se absorbe aquí.
 
