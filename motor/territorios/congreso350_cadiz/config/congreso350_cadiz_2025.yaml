@@ -66,8 +66,8 @@ territory_contract:
   legal_apportionment_context: Escaños por circunscripción de las generales del 23-07-2023 (D-19).
   district_apportionment: hamilton
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.16
-  target_tolerance_ratio: 0.16
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   require_graph_contiguity: true
   require_single_admin_level_1_per_district: true
   require_municipality_discipline: true
@@ -181,8 +181,8 @@ validation:
   require_connected_municipalities: false
   expected_districts: 9
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.16
-  target_tolerance_ratio: 0.16
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   province_apportionment: hamilton
   province_districts:
     '11': 9

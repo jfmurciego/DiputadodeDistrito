@@ -65,8 +65,8 @@ territory_contract:
   legal_apportionment_context: null
   district_apportionment: hamilton
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.16
-  target_tolerance_ratio: 0.16
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   require_graph_contiguity: true
   require_single_admin_level_1_per_district: true
   require_municipality_discipline: true
@@ -182,8 +182,8 @@ validation:
   require_connected_municipalities: false
   expected_districts: 11
   population_floor_ratio: 0.85
-  population_cap_ratio: 1.16
-  target_tolerance_ratio: 0.16
+  population_cap_ratio: 1.15
+  target_tolerance_ratio: 0.15
   province_apportionment: hamilton
   province_districts:
     '11': 11
