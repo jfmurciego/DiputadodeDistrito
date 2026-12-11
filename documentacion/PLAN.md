@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.117
+Versión: 1.0.118
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-305 y D-306 (exentos de Las Palmas y Santa Cruz de Tenerife; contacto de Wikimedia; decisiones del propietario del 11-12)
-Anterior: git:f8f2c0bb4:documentacion/PLAN.md (v1.0.116)
+Cambios/motivo: T-518, T-535, T-545 y T-547 reetiquetadas como HECHAS (código en main); T-522, T-523 y T-526 a LISTA para el arranque del 12-12 (D-304)
+Anterior: git:cdceadd40:documentacion/PLAN.md (v1.0.117)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -636,15 +636,15 @@ Fase 4 — producto (en el privado):
 | T-515 | Skills coherentes y reglas con límite (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1050) |
 | T-516 | Guion de lanzar (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (#1097) |
 | T-517 | Evaluaciones por rol (D-217, bloque 1; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
-| T-518 | Límites de rol por entorno (D-217, bloque 1; criterio: informe de T-509, apartado 4) | RETENIDA (#1096; D-238) |
+| T-518 | Límites de rol por entorno (D-217, bloque 1; criterio: informe de T-509, apartado 4) | HECHA (código en main, #1096; la activación de los límites sigue retenida, D-238) |
 | T-519 | Repetición y diagnóstico del exacto (D-217, bloque 2; criterio: informe de T-509, apartado 4) | HECHA (rama `t519-repeticion-exacto`, sin PR; D-219). Falta el diagnóstico de los cinco territorios sin solución (nac06, nac17, nac18, nac31 y nac45) |
 | T-520 | Una sola regla entera y etapas completas (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 5) |
 | T-521 | Motor repetible sin condiciones (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 6) |
-| T-522 | Laboratorio de búsqueda (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 5) |
-| T-523 | Cota y certificado (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-522 | Laboratorio de búsqueda (D-217, bloque 2; criterio: informe de T-509, apartado 4) | LISTA (12-12, D-304; estudio con cálculo) |
+| T-523 | Cota y certificado (D-217, bloque 2; criterio: informe de T-509, apartado 4) | LISTA (12-12, D-304; estudio con cálculo) |
 | T-524 | Exacto por circunscripción (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-525 | Certificados guardados y menos lecturas (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
-| T-526 | Estudios de método (D-217, bloque 2; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
+| T-526 | Estudios de método (D-217, bloque 2; criterio: informe de T-509, apartado 4) | LISTA (12-12, D-304; estudio con cálculo) |
 | T-527 | Anclar los productos publicados (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA en ensayo (#1053); el empuje de la referencia es del Operador con la frase del propietario |
 | T-528 | Segunda copia, bloqueo y simulacro (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA el diseño (#1054); la implementación espera la aprobación del propietario |
 | T-529 | Mapa de almacenamiento y borrado condicionado (D-217, bloque 3; criterio: informe de T-509, apartado 4) | HECHA la tabla y el test (#1055); el fallo duro y el borrado condicionado, cuando cierre T-528 |
@@ -653,7 +653,7 @@ Fase 4 — producto (en el privado):
 | T-532 | Versiones publicadas y fuentes con DOI (D-217, bloque 3; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-533 | Web en R2 de verdad (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1083) |
 | T-534 | Lista de corte a Cloudflare (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA la lista (D-232); el corte, con la frase del propietario |
-| T-535 | Publicar con comprobación y vuelta atrás (D-217, bloque 4; criterio: informe de T-509, apartado 4) | EN CURSO (diseño aprobado, D-232; implementación T-582 con la copia en R2, D-233) |
+| T-535 | Publicar con comprobación y vuelta atrás (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (código en main: T-582 con la copia en R2, D-233) |
 | T-536 | Enlace por distrito (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1058; sin publicar) |
 | T-537 | Errores pasajeros y techo de peso (D-217, bloque 4; criterio: informe de T-509, apartado 4) | HECHA (#1052) |
 | T-538 | Medida viva de la tubería (D-217, bloque 5; criterio: informe de T-509, apartado 4) | HECHA (#1082) |
@@ -663,9 +663,9 @@ Fase 4 — producto (en el privado):
 | T-542 | Estado fuera de main (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-543 | Diseño del ejecutor único (D-217, bloque 5; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-544 | Higiene inmediata del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (#1051) |
-| T-545 | Gobernanza ligera de `legacy/` (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 6) |
+| T-545 | Gobernanza ligera de `legacy/` (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (código en main; regla en `.claude/rules/gobernanza.md`) |
 | T-546 | Binarios y copias fuera del árbol (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (D-272: tras las 52 y la nueva versión de Deslinde) |
-| T-547 | CI por niveles y reparto al día (D-217, bloque 6; criterio: informe de T-509, apartado 4) | EN CURSO (diseño aprobado, D-232; implementación T-583) |
+| T-547 | CI por niveles y reparto al día (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA (código en main: T-583) |
 | T-548 | Tests clasificados y código sin uso (D-217, bloque 6; criterio: informe de T-509, apartado 4) | HECHA la parte de inventario (#1089) |
 | T-549 | Workflows sin bloques repetidos (D-217, bloque 6; criterio: informe de T-509, apartado 4) | PENDIENTE (tras las dos primeras semanas) |
 | T-550 | Seguridad 1: gobierno de las fusiones (D-217, bloque 7; criterio: informe de T-509, apartado 4) | PENDIENTE (ventana 2) |
