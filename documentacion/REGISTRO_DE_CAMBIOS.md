@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1062
+Versión: 1.0.1064
 Fecha: 2026-12-11
-Alcance: T-778 — Informe de normalidad del motor
+Alcance: T-784 — M04 respeta la acreditación de municipio no conexo en la validación de entradas
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t778-informe-normalidad.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b60456aab389f83f4735496b72f0263c9a256767
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t784-m04-acreditacion-entradas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3bbfcf13066029f1374424f5cc283a65b6f544ef
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:b60456aab389f83f4735496b72f0263c9a256767
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1064 · [2026-12-11 — T-784 — M04 respeta la acreditación de municipio no conexo en la validación de entradas](registro/2026-12-11_claude-t784-m04-acreditacion-entradas.md)
+- 1.0.1063 · [2026-12-11 — T-526 — estudio: distritos fuera de tolerancia con la población de otro año](registro/2026-12-11_claude-project-thread-c8c66t.md)
 - 1.0.1062 · [2026-12-11 — T-778 — Informe de normalidad del motor](registro/2026-12-11_claude-t778-informe-normalidad.md)
 - 1.0.1061 · [2026-12-11 — T-777 — Comparativa del plan canónico con GerryChain y redist](registro/2026-12-11_claude-t777-comparativa-smc.md)
 - 1.0.1060 · [2026-12-11 — T-543 — Diseño del ejecutor único (solo documento)](registro/2026-12-11_t543-diseno-ejecutor-unico.md)
