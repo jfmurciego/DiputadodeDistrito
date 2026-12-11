@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1049
+Versión: 1.0.1050
 Fecha: 2026-12-11
-Alcance: T-747i — Vía de reagregación para las fuentes oficiales de aut04, aut06, aut10, aut15 y aut16
+Alcance: Workflows: uno por número y PAUT — borrado de ejecuciones preparado
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_t747i-reagregacion-oficial-secciones.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:6d0cdbdabcd7492567fbd2d6e475e49c57083861
+Cambios/motivo: entrada documentacion/registro/2026-12-11_workflows-borrado-preparado.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3e810a8a3bb15805c72bfd7d9e95d22e48580b0b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:6d0cdbdabcd7492567fbd2d6e475e49c57083861
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1050 · [2026-12-11 — Workflows: uno por número y PAUT — borrado de ejecuciones preparado](registro/2026-12-11_workflows-borrado-preparado.md)
 - 1.0.1049 · [2026-12-11 — T-747i — Vía de reagregación para las fuentes oficiales de aut04, aut06, aut10, aut15 y aut16](registro/2026-12-11_t747i-reagregacion-oficial-secciones.md)
 - 1.0.1048 · [2026-12-11 — T-747i — P77: vía oficial por secciones para aut04, aut06, aut10, aut15 y aut16](registro/2026-12-11_t747i-p77-via-oficial-secciones.md)
 - 1.0.1047 · [2026-12-11 — D-301 — Pruebas de licencia: menos aserciones de texto](registro/2026-12-11_aserciones-licencia.md)
