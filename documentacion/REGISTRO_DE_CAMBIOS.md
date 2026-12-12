@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1074
+Versión: 1.0.1075
 Fecha: 2026-12-12
-Alcance: T-790 — Sevilla: el óptimo de partidas es 9 con la población de 2025
+Alcance: T-777 — P80 comparativa: el estado M06 se baja de arc-p/m06
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-project-thread-p7bjfs.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:1090e777764e7b90f568777cd39be30dc4dc13a4
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t777-estado-arcp.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:88dc4e474121e9d337db23036a1749ece03d5fb8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:1090e777764e7b90f568777cd39be30dc4dc13a4
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1075 · [2026-12-12 — T-777 — P80 comparativa: el estado M06 se baja de arc-p/m06](registro/2026-12-12_claude-t777-estado-arcp.md)
 - 1.0.1074 · [2026-12-11 — T-790 — Sevilla: el óptimo de partidas es 9 con la población de 2025](registro/2026-12-11_claude-project-thread-p7bjfs.md)
 - 1.0.1073 · [2026-12-12 — T-785 — P77: vías de aut03, aut08, aut14 (árbol) y aut09 (Generalitat)](registro/2026-12-12_t785-via-arbol-aut03-aut08-aut14-aut09.md)
 - 1.0.1072 · [2026-12-12 — T-785 — Murcia y Castilla-La Mancha: publicadas «sin cuadre oficial» (decisión del propietario, opción A)](registro/2026-12-12_t785-sin-cuadre-oficial-murcia-clm.md)
