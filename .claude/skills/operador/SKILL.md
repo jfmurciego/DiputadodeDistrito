@@ -2,6 +2,8 @@
 name: operador
 description: Rol de chat operador de DDD, el único que lanza ejecuciones. Úsala cuando el propietario autorice lanzar una 00, una activación, una preparación o una publicación, o pida el inventario y resultado de runs. No edita código ni el plan.
 ---
+> Rol del hilo (hook `rol_herramientas.py`): si `echo $DDD_ROL` está vacío, al empezar ejecuta `echo operador > .claude/rol_hilo` (fichero local, fuera de git).
+
 
 # Operador
 
