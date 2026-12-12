@@ -1,6 +1,7 @@
 """T-646/T-649 (D-257, D-259): cada entrada AUT del INDEX de la doble vuelta lleva `procedencia` del MANIFEST de la comunidad; sin ella, la publicación falla cerrado.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.5.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t646_oficial_aut_v1.4.0_20261205.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.6.0 · FECHA: 2026-12-12 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t646_oficial_aut_v1.5.0_20261212.py
+CAMBIOS: 1.6.0 (T-785): `cuadre.sin_cuadre_oficial` {motivo} llega al INDEX como `excepcion` sin_cuadre_oficial (Murcia y Castilla-La Mancha, opción A del propietario); sin motivo falla cerrado.
 CAMBIOS: 1.5.0 (T-736): `excepcion` {tipo, referencia} en el INDEX cuando el MANIFEST de la elección trae `cuadre.excepcion_cera`; sin ella, la clave no está; mal formada, EXCEPCION_INVALIDA; la aut03 real la lleva.
 CAMBIOS: 1.4.0 (T-676): aut18 y aut19 (Asambleas 2023, Interior) en la tabla como `oficial`.
 CAMBIOS: 1.3.0 (T-651): aut09 (Cataluña) pasa a `oficial` en la tabla (CSV de resultados definitivos de la Generalitat con la huella del original; test_t651_cataluna_oficial).
@@ -60,6 +61,23 @@ class ProcedenciaEnElIndice(unittest.TestCase):
                 ind, err = publicar("oficial", {"ok": True, "excepcion_cera": exc})
                 self.assertIsNone(ind)
                 self.assertIn("EXCEPCION_INVALIDA", err)
+
+    def test_sin_cuadre_oficial_llega_al_indice_con_su_motivo(self):
+        ind, err = publicar("oficial", {"ok": True, "sin_cuadre_oficial": {"motivo": "2,2 % sin desglosar"}})
+        self.assertEqual(err, "")
+        self.assertEqual(next(x for x in ind["territorios"] if x["id"] == "aut01")["excepcion"], {"tipo": "sin_cuadre_oficial", "referencia": "2,2 % sin desglosar"})
+
+    def test_sin_cuadre_oficial_sin_motivo_falla_cerrado(self):
+        for v in ({}, {"motivo": ""}, {"motivo": 5}, "si"):
+            with self.subTest(v):
+                ind, err = publicar("oficial", {"ok": True, "sin_cuadre_oficial": v})
+                self.assertIsNone(ind)
+                self.assertIn("EXCEPCION_INVALIDA", err)
+
+    def test_murcia_y_castilla_la_mancha_reales_van_marcadas(self):
+        self.assertEqual(pdv._excepcion(ROOT, "aut14", "202305")["tipo"], "sin_cuadre_oficial")
+        self.assertEqual(pdv._excepcion(ROOT, "aut08", "202305")["tipo"], "sin_cuadre_oficial")
+        self.assertEqual(pdv._excepcion(ROOT, "aut14", "202305")["referencia"], "2,2 % de los votos (14.715 de 673.996) sin desglosar en la fuente oficial")
 
     def test_aut03_real_lleva_la_excepcion(self):
         x = pdv._excepcion(ROOT, "aut03", "202305")

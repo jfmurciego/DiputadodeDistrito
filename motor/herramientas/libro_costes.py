@@ -2,14 +2,16 @@
 """Libro de costes de chats de DDD: una fila por sesión, resumen semanal por rol y por tarea.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-11 · ESTADO: candidato
+CAMBIOS 1.2.0 (T-513, opción (a) del propietario): pasar de `tokens` 200.000 o de `linaje` 6 ya no es un error, es un AVISO
+  (`::warning::` en stderr, salida 0; `--anotar` escribe la fila igualmente). Siguen siendo error los valores que no son enteros ≥ 0.
 CAMBIOS 1.1.0 (T-513, D-217): límites de chat. Una fila nueva con `tokens` > 200.000 o `linaje` > 6 es un error (`--comprobar`,
   `--resumen`, `--anotar`); `tokens` y `linaje` deben ser enteros ≥ 0; `--anotar` admite `--tokens` y `--linaje`; el resumen por
   semana da el porcentaje de coordinación y avisa si no baja del 15 %. Las filas históricas no tienen límites.
 CAMBIOS 1.0.0 (T-512, D-217): fichero nuevo. `documentacion/costes/libro.jsonl` con las 97 partidas del 14 al 28-11 (862,13 USD)
   copiadas a mano en ESTADO.md, TRASPASO_*, archivo/docs/traspasos/ y documentacion/registro/, importadas como `origen=historico`
   (sin id de sesión; cada fila lleva `fuente` fichero:línea) y el guion `--resumen`, `--comprobar`, `--anotar`.
-ANTERIOR: archivo/legacy/herramientas/libro_costes_v1.0.0_20261128.py
+ANTERIOR: archivo/legacy/herramientas/libro_costes_v1.1.0_20261205.py
 QUÉ HACE: solo biblioteca estándar, sin red ni modelo. Filas JSON, una por línea:
   fecha (AAAA-MM-DD), sesion (id `session_…`), rol, tarea, cost_usd, origen (`historico`|`nuevo`), fuente (histórica) o
   modelo/pr/tokens/linaje (opcionales, nuevas). Una fila nueva exige sesión y rol; las históricas están exentas.
@@ -18,7 +20,7 @@ MOTIVO: el coste por rol y por tarea no se podía conocer (prosa en 12 ficheros,
 Uso: python motor/herramientas/libro_costes.py --resumen [--desde AAAA-MM-DD] [--hasta AAAA-MM-DD]
      python motor/herramientas/libro_costes.py --comprobar
      python motor/herramientas/libro_costes.py --anotar --sesion session_… --rol R --tarea T --coste 1,23 [--fecha F --modelo M --pr N --tokens N --linaje N]
-Salida: 0 si el libro es válido; 1 con una línea «::error» por fila inválida (también en --resumen); 2 en uso erróneo.
+Salida: 0 si el libro es válido (con una línea «::warning» por fila nueva sobre los topes de tokens o linaje); 1 con una línea «::error» por fila inválida (también en --resumen); 2 en uso erróneo.
 """
 from __future__ import annotations
 
@@ -52,8 +54,9 @@ def leer(ruta: Path = LIBRO) -> list[dict]:
     return filas
 
 
-def validar(filas: list[dict]) -> list[str]:
-    """Errores del libro. Las históricas solo exigen fecha, rol conocido, tarea y coste; las nuevas, también sesión."""
+def validar(filas: list[dict], avisos: list[str] | None = None) -> list[str]:
+    """Errores del libro. Las históricas solo exigen fecha, rol conocido, tarea y coste; las nuevas, también sesión.
+    Pasar de los topes de tokens o linaje (T-513) no es error: se añade a `avisos` si se da la lista."""
     errores = []
     vistas = set()
     for f in filas:
@@ -88,7 +91,8 @@ def validar(filas: list[dict]) -> list[str]:
                     if isinstance(v, bool) or not isinstance(v, int) or v < 0:
                         errores.append(f"línea {n}: {campo} debe ser un entero ≥ 0")
                     elif v > tope:
-                        errores.append(f"línea {n}: {campo} {v} pasa del tope de {tope} (chat de rol, T-513): relevo antes")
+                        if avisos is not None:
+                            avisos.append(f"línea {n}: {campo} {v} pasa del tope de {tope} (chat de rol, T-513): haz el relevo")
     return errores
 
 
@@ -125,7 +129,8 @@ def resumen(filas: list[dict], desde: str | None = None, hasta: str | None = Non
 
 
 def anotar(ruta: Path, sesion: str, rol: str, tarea: str, coste: str, fecha: str | None, modelo: str | None,
-           pr: str | None, tokens: int | None = None, linaje: int | None = None) -> list[str]:
+           pr: str | None, tokens: int | None = None, linaje: int | None = None,
+           avisos: list[str] | None = None) -> list[str]:
     fila = {"fecha": fecha or dt.date.today().isoformat(), "sesion": sesion, "rol": rol, "tarea": tarea,
             "cost_usd": float(coste.replace(",", ".")), "origen": "nuevo"}
     if modelo:
@@ -137,7 +142,7 @@ def anotar(ruta: Path, sesion: str, rol: str, tarea: str, coste: str, fecha: str
     if linaje is not None:
         fila["linaje"] = linaje
     existentes = leer(ruta) if ruta.exists() else []
-    errores = validar(existentes + [dict(fila, _linea=len(existentes) + 1)])
+    errores = validar(existentes + [dict(fila, _linea=len(existentes) + 1)], avisos)
     if not errores:
         with ruta.open("a", encoding="utf-8") as fh:
             fh.write(json.dumps(fila, ensure_ascii=False) + "\n")
@@ -163,15 +168,18 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--tokens", type=int)
     p.add_argument("--linaje", type=int)
     a = p.parse_args(argv)
+    avisos: list[str] = []
     if a.anotar:
         if not (a.rol and a.tarea and a.coste):
             p.error("--anotar exige --rol, --tarea y --coste (y --sesion)")
-        errores = anotar(a.libro, a.sesion or "", a.rol, a.tarea, a.coste, a.fecha, a.modelo, a.pr, a.tokens, a.linaje)
+        errores = anotar(a.libro, a.sesion or "", a.rol, a.tarea, a.coste, a.fecha, a.modelo, a.pr, a.tokens, a.linaje, avisos)
     else:
         filas = leer(a.libro)
-        errores = validar(filas)
+        errores = validar(filas, avisos)
         if a.resumen:
             print(resumen(filas, a.desde, a.hasta))
+    for w in avisos:
+        print(f"::warning::{w}", file=sys.stderr)
     for e in errores:
         print(f"::error::{e}", file=sys.stderr)
     return 1 if errores else 0

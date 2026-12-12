@@ -22,6 +22,9 @@
    }
   },
   "ok": true,
+  "sin_cuadre_oficial": {
+   "motivo": "sin total oficial independiente con el que contrastar los votos (copia de archivo del fichero de la Junta)"
+  },
   "votos_entrada": 1070325,
   "votos_salida": 1070325
  },
@@ -75,6 +78,7 @@
    "volcado_sha256": "6d44efc55d936c02e2d95379ce54516a3a844e28cf45c837ba149daebaa11967"
   }
  },
+ "homologacion_sha256": "45dd79604c9b27e684f432f5db57c916a18589048ad84b1700fedbcccafb145c",
  "nivel": "municipio",
  "procedencia": "archivo",
  "run_m08": "43745006294",

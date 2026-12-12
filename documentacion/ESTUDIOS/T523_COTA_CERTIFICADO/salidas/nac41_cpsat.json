@@ -1,0 +1,112 @@
+{
+ "territorio": "nac41",
+ "version": "1.0.0",
+ "k": 16,
+ "huella_reglas": "b440fb63ac5745aa87b31f8f442c4b6c48a31dcd6915516d0d6854d2eec1ade6",
+ "ganador_competicion": "pulido",
+ "ganador": {
+  "clave_d8": {
+   "fuera": 0,
+   "exceso_8": 0.0,
+   "partidas": 9,
+   "frontera_km": 811.495,
+   "desvio_max": 0.0778615578783858,
+   "huella": "efdb4f015d124ebfb4155b9948d1eb4144bad0ae2eadedc28462c0b4bd60e448"
+  },
+  "igual_a_competicion": true
+ },
+ "canonico": {
+  "clave_d8": {
+   "fuera": 0,
+   "exceso_8": 0.05425131872754928,
+   "partidas": 15,
+   "frontera_km": 1023.94,
+   "desvio_max": 0.13425131872754928,
+   "huella": "2d50a3b2a24851e2ef6c1c8c671abfc2591e29b2d94c1bcc8950281a29c8b151"
+  }
+ },
+ "espacios": {
+  "canonico": {
+   "unidades": 112,
+   "atomos": 112,
+   "aristas_atomos": 277,
+   "variables": 6920,
+   "restricciones": 8104,
+   "modelo_acepta": {
+    "canonico": {
+     "estado": "FACTIBLE",
+     "terminos": {
+      "fuera": 0,
+      "exceso_8": 414850,
+      "partidas": 15,
+      "frontera_mm": 1023940253,
+      "desvio": 16594
+     },
+     "coincide_con_clave_oficial": true
+    },
+    "ganador": {
+     "estado": "FACTIBLE",
+     "terminos": {
+      "fuera": 0,
+      "exceso_8": 247208,
+      "partidas": 9,
+      "frontera_mm": 811495193,
+      "desvio": 9624
+     },
+     "coincide_con_clave_oficial": true
+    }
+   },
+   "etapas": [
+    {
+     "etapa": "fuera",
+     "estado": "OPTIMAL",
+     "t_s": 1.35,
+     "valor": 0,
+     "cota": 0
+    },
+    {
+     "etapa": "exceso_8",
+     "estado": "OPTIMAL",
+     "t_s": 4.05,
+     "valor": 247208,
+     "cota": 247208
+    },
+    {
+     "etapa": "partidas",
+     "estado": "OPTIMAL",
+     "t_s": 10.45,
+     "valor": 9,
+     "cota": 9
+    },
+    {
+     "etapa": "frontera_mm",
+     "estado": "FEASIBLE",
+     "t_s": 120.04,
+     "valor": 796855463,
+     "cota": 576761412
+    }
+   ],
+   "exacto": false,
+   "mejor_modelo": {
+    "valido_nucleo": true,
+    "clave_d8": {
+     "fuera": 0,
+     "exceso_8": 0.0,
+     "partidas": 9,
+     "frontera_km": 796.855,
+     "desvio_max": 0.07409145335102424,
+     "huella": "d5d3ad46780b967ed4a6ab4e4963ee000affd0a4e0583443517bf79549312e52"
+    }
+   },
+   "hueco_ganador_menos_mejor": {
+    "termino": "frontera_km",
+    "ganador": 811.495,
+    "optimo": 796.855,
+    "diferencia": 14.639999999999986
+   },
+   "estado": "COTA_D8"
+  }
+ },
+ "t_total_s": 137.6,
+ "memoria_max_mb": 322.9
+}
