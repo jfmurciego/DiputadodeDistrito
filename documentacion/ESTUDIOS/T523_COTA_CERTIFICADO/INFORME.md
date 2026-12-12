@@ -51,4 +51,4 @@ PYTHONPATH=motor:motor/herramientas python documentacion/ESTUDIOS/T523_COTA_CERT
 PYTHONPATH=motor:motor/herramientas python documentacion/ESTUDIOS/T523_COTA_CERTIFICADO/certificar_t523.py --out B --cpsat EX --salida R --tiempo 1500 nac41
 ```
 (`B`: batería con `entradas` y `competir`; `EX`: salida de `optimo_d8.py`; en este árbol `optimo_d8.py` necesita `motor/herramientas`
-en `PYTHONPATH`.) Resultados en `resultados/`.
+en `PYTHONPATH`.) Los JSON de salida están en la carpeta hermana «salidas».
