@@ -692,6 +692,8 @@
   "test_t747f_homologacion_aut17": 0.1,
   "test_t747h_fuentes_oficiales_autonomicas": 1.0,
   "test_t747i_reagregacion_secciones": 1.0,
+  "test_t785_arbol_autonomicas": 2.0,
+  "test_t785_siel_a_secciones": 3.0,
   "test_t747g_homologacion_autonomicas": 1.0,
   "test_t746b_p00_resultado": 0.1,
   "test_t745_larioja_p12": 6.0,

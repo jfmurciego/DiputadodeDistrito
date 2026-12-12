@@ -10,6 +10,10 @@
    "votos_a_candidaturas": 673996
   },
   "ok": true,
+  "sin_cuadre_oficial": {
+   "motivo": "2,2 % de los votos (14.715 de 673.996) sin desglosar en la fuente oficial",
+   "votos_sin_desglosar": 14715
+  },
   "votos_entrada": 659281,
   "votos_salida": 659281
  },
