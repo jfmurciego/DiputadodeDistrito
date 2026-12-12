@@ -212,8 +212,8 @@
   "n": 1
  },
  "test_t502_sevilla_exacto.py": {
-  "motivo": "faltan las entradas de la batería de nac41 (DDD_BATERIA_OUT)",
-  "n": 1
+  "motivo": "faltan las entradas de la batería de nac41 (DDD_BATERIA_OUT), o su año de población no tiene óptimo de referencia",
+  "n": 2
  },
  "test_t503_exacto_tamano.py": {
   "motivo": "sin archivo/legacy/ (imagen de CI)",
