@@ -1,7 +1,7 @@
 epoca,fecha_epoca,comunidad,eleccion,en_alcance,granularidad,completitud,coincide_mes,aplicable,motivo
 2011-11,2011-11-20,aut01,2008-03,no,por sección,completos,no,no,fuera de alcance (previa a 2011)
 2011-11,2011-11-20,aut02,2011-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
-2011-11,2011-11-20,aut03,2011-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2011-11,2011-11-20,aut03,2011-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
 2011-11,2011-11-20,aut04,2011-05,si,por mesa,completos,no,si,
 2011-11,2011-11-20,aut05,2011-05,si,por mesa,completos,no,si,
 2011-11,2011-11-20,aut06,2011-05,si,–,sin datos,no,no,"sin datos por sección (–, sin datos; D-113)"
@@ -20,7 +20,7 @@ epoca,fecha_epoca,comunidad,eleccion,en_alcance,granularidad,completitud,coincid
 2011-11,2011-11-20,aut19,,,,,no,no,sin elección anterior en el calendario
 2015-12,2015-12-20,aut01,2015-03,si,por sección,completos,no,si,
 2015-12,2015-12-20,aut02,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
-2015-12,2015-12-20,aut03,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2015-12,2015-12-20,aut03,2015-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
 2015-12,2015-12-20,aut04,2015-05,si,por mesa,completos,no,si,
 2015-12,2015-12-20,aut05,2015-05,si,por mesa,completos,no,si,
 2015-12,2015-12-20,aut06,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
@@ -39,7 +39,7 @@ epoca,fecha_epoca,comunidad,eleccion,en_alcance,granularidad,completitud,coincid
 2015-12,2015-12-20,aut19,,,,,no,no,sin elección anterior en el calendario
 2016-06,2016-06-26,aut01,2015-03,si,por sección,completos,no,si,
 2016-06,2016-06-26,aut02,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
-2016-06,2016-06-26,aut03,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2016-06,2016-06-26,aut03,2015-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
 2016-06,2016-06-26,aut04,2015-05,si,por mesa,completos,no,si,
 2016-06,2016-06-26,aut05,2015-05,si,por mesa,completos,no,si,
 2016-06,2016-06-26,aut06,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
@@ -58,7 +58,7 @@ epoca,fecha_epoca,comunidad,eleccion,en_alcance,granularidad,completitud,coincid
 2016-06,2016-06-26,aut19,,,,,no,no,sin elección anterior en el calendario
 2019-04,2019-04-28,aut01,2018-12,si,por sección,completos,no,si,
 2019-04,2019-04-28,aut02,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
-2019-04,2019-04-28,aut03,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2019-04,2019-04-28,aut03,2015-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
 2019-04,2019-04-28,aut04,2015-05,si,por mesa,completos,no,si,
 2019-04,2019-04-28,aut05,2015-05,si,por mesa,completos,no,si,
 2019-04,2019-04-28,aut06,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
@@ -77,7 +77,7 @@ epoca,fecha_epoca,comunidad,eleccion,en_alcance,granularidad,completitud,coincid
 2019-04,2019-04-28,aut19,,,,,no,no,sin elección anterior en el calendario
 2019-11,2019-11-10,aut01,2018-12,si,por sección,completos,no,si,
 2019-11,2019-11-10,aut02,2019-05,si,por mesa,completos,no,si,
-2019-11,2019-11-10,aut03,2019-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2019-11,2019-11-10,aut03,2019-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
 2019-11,2019-11-10,aut04,2019-05,si,por mesa,completos,no,si,
 2019-11,2019-11-10,aut05,2019-05,si,por mesa,completos,no,si,
 2019-11,2019-11-10,aut06,2019-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
