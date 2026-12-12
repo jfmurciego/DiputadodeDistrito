@@ -3,11 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: comparativa del plan canónico con GerryChain (ReCom) y redist (SMC) sobre el mismo caso (T-777)
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Comparativa SMC y GerryChain
-FECHA: 2026-12-11
+FECHA: 2026-12-12
 ESTADO: candidato (banco de comparación para el artículo, D-73 y D-86; no es ruta de producción y no escribe en main ni en R2)
-CAMBIOS: 1.0.0 — fichero nuevo.
+CAMBIOS: 1.1.0 — el plan de ReCom se leía mal (se iteraba sobre los distritos y no sobre los nodos, y salía «no es partición válida»); si GerryChain no puede arrancar (K=1, canónico fuera de tolerancia) o no avanza, la fila sale NO_DISPONIBLE con el motivo en vez de abortar. 1.0.0 — fichero nuevo.
 MOTIVO: T-777: comparar, con las mismas unidades, el mismo K y la misma tolerancia, el plan canónico con una cadena ReCom de
   GerryChain y con SMC de redist (R), y juzgar los tres con el mismo medidor.
 ANTERIOR: ninguna (fichero nuevo)
@@ -123,12 +123,21 @@ def ejecutar_gerrychain(caso: dict, pasos: int, semilla: int, cadena=None) -> di
     inicial = Partition(graph, caso["canonico"], {"pop": Tally("pop", alias="pop")})
     objetivo = sum(float(n["poblacion"]) for n in caso["nodos"]) / caso["k"]
     propuesta = functools.partial(recom, pop_col="pop", pop_target=objetivo, epsilon=caso["tolerancia"])
-    cad = MarkovChain(propuesta, [within_percent_of_ideal_population(inicial, caso["tolerancia"], pop_key="pop")], always_accept,
-                      inicial, total_steps=pasos)
-    ultimo = inicial
-    for ultimo in cad:
-        pass
-    return {n: ultimo.assignment[n] for n in ultimo.assignment}
+    if caso["k"] < 2:
+        return {"no_disponible": "K=1: no hay nada que repartir"}
+    try:
+        cad = MarkovChain(propuesta, [within_percent_of_ideal_population(inicial, caso["tolerancia"], pop_key="pop")],
+                          always_accept, inicial, total_steps=pasos)
+    except ValueError as exc:
+        return {"no_disponible": f"el plan canónico no cumple la tolerancia de GerryChain: {str(exc)[-160:]}"}
+    try:
+        ultimo = inicial
+        for ultimo in cad:
+            pass
+    except Exception as exc:  # ReCom sin movimiento posible
+        return {"no_disponible": f"ReCom no avanza: {type(exc).__name__}"}
+    # GerryChain 1.x indexa la asignación por posición del nodo en el grafo, no por su identificador.
+    return {nodo: ultimo.assignment.mapping[i] for i, nodo in enumerate(graph.nodes)}
 
 
 def ejecutar_redist(caso: dict, simulaciones: int, semilla: int, rscript: str = "Rscript") -> dict:
@@ -158,8 +167,10 @@ def ejecutar_redist(caso: dict, simulaciones: int, semilla: int, rscript: str = 
 
 def comparar(caso: dict, pasos: int, simulaciones: int, semilla: int, redist: bool = True, rscript: str = "Rscript",
              cadena=None) -> dict:
+    plan_gc = ejecutar_gerrychain(caso, pasos, semilla, cadena)
     filas = {"canonico": medir(caso, caso["canonico"]),
-             "gerrychain": medir(caso, ejecutar_gerrychain(caso, pasos, semilla, cadena))}
+             "gerrychain": ({"estado": "NO_DISPONIBLE", "motivo": plan_gc["no_disponible"]} if "no_disponible" in plan_gc
+                            else medir(caso, plan_gc))}
     if redist:
         plan = ejecutar_redist(caso, simulaciones, semilla, rscript)
         filas["redist"] = ({"estado": "NO_DISPONIBLE", "motivo": plan["no_disponible"]} if "no_disponible" in plan
@@ -179,7 +190,7 @@ def a_markdown(inf: dict) -> str:
         if f.get("estado") == "NO_DISPONIBLE":
             l.append(f"| {nombre} | NO_DISPONIBLE: {f['motivo']} | | | | |")
         elif not f["particion_valida"]:
-            l.append(f"| {nombre} | NO ES PARTICIÓN VÁLIDA | | | | |")
+            l.append(f"| {nombre} | NO ES PARTICIÓN VÁLIDA: {f.get('motivo', '')} | | | | |")
         else:
             l.append(f"| {nombre} | {f['distritos']} | {f['contiguo']} | {f['desvio_maximo']} | "
                      f"{f['fuera_de_tolerancia']} | {f['municipios_partidos']} |")
