@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1086
+Versión: 1.0.1087
 Fecha: 2026-12-12
-Alcance: T-xx — Comparador entre legislaturas en el Explorar
+Alcance: T-522 — La copia nacional verificada se busca también bajo motor/
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_comparador-legislaturas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c3582837d5b180e4b9febdf18e6af47fe108c795
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t522-copia-nacional-bajo-motor.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:826f0c41e441540f1a991a9956bcd607d24007f2
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c3582837d5b180e4b9febdf18e6af47fe108c795
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1087 · [2026-12-12 — T-522 — La copia nacional verificada se busca también bajo motor/](registro/2026-12-12_claude-t522-copia-nacional-bajo-motor.md)
 - 1.0.1086 · [2026-12-12 — T-xx — Comparador entre legislaturas en el Explorar](registro/2026-12-12_comparador-legislaturas.md)
 - 1.0.1085 · [2026-12-12 — T-xx — Épocas del histórico autonómico (qué elección rige en cada época)](registro/2026-12-12_historico-autonomicas-epocas.md)
 - 1.0.1084 · [2026-12-12 — Operador — revertir el commit de votos de aut08 y aut14](registro/2026-12-12_operador-revertir-votos-aut08-aut14.md)
