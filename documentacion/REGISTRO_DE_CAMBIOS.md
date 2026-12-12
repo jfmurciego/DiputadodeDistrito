@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1066
+Versión: 1.0.1067
 Fecha: 2026-12-12
-Alcance: Planificador — T-790 y T-791 (estudio T-523)
+Alcance: T-532 — Todo sha256 publicado responde en `publicado/<sha256>`; DOI solo desde P50
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-t790-t791.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:284aa3ff3ba2dc77fde33bbb887520ed5ff40cb6
+Cambios/motivo: entrada documentacion/registro/2026-12-11_t532-publicado-sha256.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:a412eb886d113647d96410365b6c1331a4116276
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:284aa3ff3ba2dc77fde33bbb887520ed5ff40cb6
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1067 · [2026-12-11 — T-532 — Todo sha256 publicado responde en `publicado/<sha256>`; DOI solo desde P50](registro/2026-12-11_t532-publicado-sha256.md)
 - 1.0.1066 · [2026-12-11 — Planificador — T-790 y T-791 (estudio T-523)](registro/2026-12-11_planificador-t790-t791.md)
 - 1.0.1065 · [2026-12-11 — T-513 — el tope de tokens y de linaje del libro de costes avisa, no falla](registro/2026-12-11_claude-t513-aviso-relevo.md)
 - 1.0.1064 · [2026-12-11 — T-784 — M04 respeta la acreditación de municipio no conexo en la validación de entradas](registro/2026-12-11_claude-t784-m04-acreditacion-entradas.md)
