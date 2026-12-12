@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1068
+Versión: 1.0.1069
 Fecha: 2026-12-12
-Alcance: T-777 — P80: comparativa GerryChain y redist lanzable por el Operador
+Alcance: T-523 — estudio de cota y certificado
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t777-p80-comparativa.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:20c280e3876804a1dce28123a810843ce26ceb1f
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t523-cota-certificado.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:32a77e764ec955980da91ace3639140cc6b2a950
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:20c280e3876804a1dce28123a810843ce26ceb1f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1069 · [2026-12-11 — T-523 — estudio de cota y certificado](registro/2026-12-11_claude-t523-cota-certificado.md)
 - 1.0.1068 · [2026-12-11 — T-777 — P80: comparativa GerryChain y redist lanzable por el Operador](registro/2026-12-11_claude-t777-p80-comparativa.md)
 - 1.0.1067 · [2026-12-11 — T-532 — Todo sha256 publicado responde en `publicado/<sha256>`; DOI solo desde P50](registro/2026-12-11_t532-publicado-sha256.md)
 - 1.0.1066 · [2026-12-11 — Planificador — T-790 y T-791 (estudio T-523)](registro/2026-12-11_planificador-t790-t791.md)
