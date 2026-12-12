@@ -61,10 +61,10 @@ class AnioDeLasEntradas(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             d = Path(tmp)
             (d / "ENTRADAS.json").write_text(json.dumps(
-                {"identidad_contrato": {"contrato": "territorios/nac41/config/nac41_2025.yaml"}}), encoding="utf-8")
+                {"identidad_contrato": {"contrato": "sintetico/nac41_2099.yaml"}}), encoding="utf-8")
             viejo = os.environ.pop("DDD_T502_ANIO", None)
             try:
-                self.assertEqual(anio_entradas(d), 2025)
+                self.assertEqual(anio_entradas(d), 2099)
             finally:
                 if viejo is not None:
                     os.environ["DDD_T502_ANIO"] = viejo
