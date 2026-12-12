@@ -1,4 +1,4 @@
-## 2026-12-12 — Datos abiertos por distrito: paquete reutilizable en el sitio
+## 2026-12-12 — T-531 — Datos abiertos por distrito: paquete reutilizable en el sitio
 
 **Causa.** `paquete_datos_abiertos.py` (T-531) ya generaba `datapackage.json` (licencia y sha256 por GeoJSON y CSV), los votos por partido y el JSON-LD, pero la P40 no lo ejecutaba: el sitio publicaba solo `INDEX.json`, los CSV de ganador y las fichas.
 
