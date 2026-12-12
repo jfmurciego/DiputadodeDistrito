@@ -16,7 +16,7 @@ Fecha: 2026-12-11 (actualizado por el Coordinador) · Sustituye al tablero anter
 | 4 | R2 y almacenamiento | 🟡 | La copia de mapas y de la web, hecha, ahora con la identidad de R2 y las imágenes de P80/P26; los artefactos siguen subiendo a GitHub; falta decidir la caducidad de la copia de productos |
 | 5 | Resultados 29-11 y 2026 | ⚪ | Esperan el fichero oficial por mesa de Interior |
 | 6 | Roles y permisos | 🟡 | Entornos creados; faltan los chats nuevos y activar los límites |
-| 7 | Coste de la CI | 🟡 | Unos 860 USD brutos en noviembre, gratis por ser público; decisión abierta |
+| 7 | Coste de la CI | 🟢 | Decidido el 12-12 (D-309): runner propio si el repositorio deja de ser público |
 | 8 | Borrado de ejecuciones y workflows | 🟡 | Retirados la P00 antigua, el Gestor y la Legislatura; el espejo de guiones ya va dentro de PAUT; falta borrar las ejecuciones de lo retirado; ejecuciones de lo retirado: a cero salvo las 26 de la puerta de validación interna, que se borrarán al retirarla |
 | 9 | Web pública y selector del visor (D-302) | 🟢 | Servida desde Cloudflare y «Busca tu distrito» encendido; el propietario lo comprobó con su dirección el 03-12 |
 | 10 | Licencia doble (D-301) | 🟢 | AGPL-3.0-only más licencia comercial en `LICENSE` (D-301, 11-12) |
@@ -59,10 +59,10 @@ Fecha: 2026-12-11 (actualizado por el Coordinador) · Sustituye al tablero anter
 - **Acciones.** (1) Propietario: abrir los chats de Operador y Planificador en esos entornos. (2) Después, activar los límites, no antes de que el Operador trabaje desde su entorno.
 - **Verde cuando.** Los límites activos y un lanzamiento real hecho desde el entorno del Operador.
 
-### 7. Coste de la CI · 🟡
+### 7. Coste de la CI · 🟢
 - **Estado.** Unos 860 USD brutos de cómputo en noviembre, gratis solo porque el repositorio es público. El gasto semanal va por el 35 % del tope. La CI por niveles ya está.
-- **Acciones.** Propietario: decidir qué hacer si el repositorio deja de ser público.
-- **Verde cuando.** Hay una decisión registrada.
+- **Acciones.** Ninguna. Decidido el 12-12 (D-309): runner propio si el repositorio deja de ser público.
+- **Verde cuando.** Hay una decisión registrada (cumplido).
 
 ### 8. Borrado de ejecuciones y workflows · 🟡
 - **Estado.** Retirados la P00 antigua, el Gestor y la Legislatura, y limpias sus referencias. El espejo de guiones del Mac ya es un paso de PAUT. La cadena por provincia y la puerta de validación se quedan como «Interno», porque GitHub no permite anidarlas en su número.
