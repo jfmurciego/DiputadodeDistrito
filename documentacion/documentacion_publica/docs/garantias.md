@@ -3,7 +3,7 @@ title: Qué garantías hay
 hide:
   - navigation
 ---
-<!-- VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · T-xx: página nueva en lenguaje llano; BORRADOR a la espera del visto bueno del propietario. Solo afirma lo que ya dicen metodo.md, datos-abiertos.md y el README. -->
+<!-- VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · T-xx: página nueva en lenguaje llano; aprobada por el propietario el 2026-12-12. Solo afirma lo que ya dicen metodo.md, datos-abiertos.md y el README. -->
 
 # Qué garantías hay
 
