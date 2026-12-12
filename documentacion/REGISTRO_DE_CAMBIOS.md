@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1065
-Fecha: 2026-12-11
-Alcance: T-513 — el tope de tokens y de linaje del libro de costes avisa, no falla
+Versión: 1.0.1066
+Fecha: 2026-12-12
+Alcance: Planificador — T-790 y T-791 (estudio T-523)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t513-aviso-relevo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a157560b39a3dc3b78171533fb51a21cd68da012
+Cambios/motivo: entrada documentacion/registro/2026-12-11_planificador-t790-t791.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:284aa3ff3ba2dc77fde33bbb887520ed5ff40cb6
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:a157560b39a3dc3b78171533fb51a21cd68da012
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1066 · [2026-12-11 — Planificador — T-790 y T-791 (estudio T-523)](registro/2026-12-11_planificador-t790-t791.md)
 - 1.0.1065 · [2026-12-11 — T-513 — el tope de tokens y de linaje del libro de costes avisa, no falla](registro/2026-12-11_claude-t513-aviso-relevo.md)
 - 1.0.1064 · [2026-12-11 — T-784 — M04 respeta la acreditación de municipio no conexo en la validación de entradas](registro/2026-12-11_claude-t784-m04-acreditacion-entradas.md)
 - 1.0.1063 · [2026-12-11 — T-526 — estudio: distritos fuera de tolerancia con la población de otro año](registro/2026-12-11_claude-project-thread-c8c66t.md)
