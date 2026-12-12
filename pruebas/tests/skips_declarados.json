@@ -446,5 +446,9 @@
  "test_t780_votos_sin_geometria.py": {
   "motivo": "sin geopandas",
   "n": 1
+ },
+ "test_comparativa_smc_gerrychain.py": {
+  "motivo": "la imagen de CI no instala GerryChain",
+  "n": 2
  }
 }
