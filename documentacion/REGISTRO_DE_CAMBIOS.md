@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1079
+Versión: 1.0.1080
 Fecha: 2026-12-12
-Alcance: T-777 — P80 comparativa: instala R y redist
+Alcance: R2 — Copias de los paquetes P10 por edición preparadas
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t777-instalar-r.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5eff0e149d53b5a50f614e1eb1e23b725dc1bfee
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-copias-p10-por-edicion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:61510e7c0a05b3547a831daf2d838e0a91d7578d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:5eff0e149d53b5a50f614e1eb1e23b725dc1bfee
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1080 · [2026-12-11 — R2 — Copias de los paquetes P10 por edición preparadas](registro/2026-12-11_claude-copias-p10-por-edicion.md)
 - 1.0.1079 · [2026-12-12 — T-777 — P80 comparativa: instala R y redist](registro/2026-12-12_claude-t777-instalar-r.md)
 - 1.0.1078 · [2026-12-12 — T-784 — M04: el puente intramunicipal declarado une el municipio en la comprobación de acreditados](registro/2026-12-12_claude-t784-puente-intramunicipal.md)
 - 1.0.1077 · [2026-12-12 — T-522 — P80: el CLI aws no corría dentro de la imagen](registro/2026-12-12_claude-t522-p80-aws-en-imagen.md)
