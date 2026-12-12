@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1075
+Versión: 1.0.1076
 Fecha: 2026-12-12
-Alcance: T-777 — P80 comparativa: el estado M06 se baja de arc-p/m06
+Alcance: T-777 — P80 comparativa: el plan de GerryChain se leía mal
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t777-estado-arcp.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:88dc4e474121e9d337db23036a1749ece03d5fb8
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t777-gerrychain-plan.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b30721682ccb22fb54cd260f9369cb4f11148b7b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:88dc4e474121e9d337db23036a1749ece03d5fb8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1076 · [2026-12-12 — T-777 — P80 comparativa: el plan de GerryChain se leía mal](registro/2026-12-12_claude-t777-gerrychain-plan.md)
 - 1.0.1075 · [2026-12-12 — T-777 — P80 comparativa: el estado M06 se baja de arc-p/m06](registro/2026-12-12_claude-t777-estado-arcp.md)
 - 1.0.1074 · [2026-12-11 — T-790 — Sevilla: el óptimo de partidas es 9 con la población de 2025](registro/2026-12-11_claude-project-thread-p7bjfs.md)
 - 1.0.1073 · [2026-12-12 — T-785 — P77: vías de aut03, aut08, aut14 (árbol) y aut09 (Generalitat)](registro/2026-12-12_t785-via-arbol-aut03-aut08-aut14-aut09.md)
