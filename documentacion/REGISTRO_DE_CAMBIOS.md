@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1084
+Versión: 1.0.1085
 Fecha: 2026-12-12
-Alcance: Operador — revertir el commit de votos de aut08 y aut14
+Alcance: T-xx — Épocas del histórico autonómico (qué elección rige en cada época)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_operador-revertir-votos-aut08-aut14.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3558606bf634be67869f69e7e7dacb2bca9e4408
+Cambios/motivo: entrada documentacion/registro/2026-12-12_historico-autonomicas-epocas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:cf0042cb08d5f2d0776267bbf09ccb63253e306f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:3558606bf634be67869f69e7e7dacb2bca9e4408
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1085 · [2026-12-12 — T-xx — Épocas del histórico autonómico (qué elección rige en cada época)](registro/2026-12-12_historico-autonomicas-epocas.md)
 - 1.0.1084 · [2026-12-12 — Operador — revertir el commit de votos de aut08 y aut14](registro/2026-12-12_operador-revertir-votos-aut08-aut14.md)
 - 1.0.1083 · [2026-12-12 — Publicación académica — paper JOSS al día con AGPL y requisitos verificados](registro/2026-12-12_claude-project-thread-b9glpp.md)
 - 1.0.1082 · [2026-12-12 — D-309 — Plan B del coste de la CI si el repositorio deja de ser público](registro/2026-12-12_claude-project-thread-khoi82.md)
