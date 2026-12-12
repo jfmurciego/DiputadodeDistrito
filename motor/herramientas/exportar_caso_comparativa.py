@@ -3,13 +3,13 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: exportador del caso de la comparativa canónico, GerryChain y redist (T-777)
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Exportador de caso de comparativa
-FECHA: 2026-12-11
+FECHA: 2026-12-12
 ESTADO: candidato (solo lectura; lee un estado M06 ya extraído de un run y no escribe en R2 ni en main)
-CAMBIOS: 1.0.0 — fichero nuevo.
+CAMBIOS: 1.1.0 — el estado de una campaña trae el grafo P23 en `cache/` y puede repetirlo bajo `run/`: varias copias con el mismo sha256 valen como una; con contenido distinto sigue siendo un error. 1.0.0 — fichero nuevo.
 MOTIVO: T-777: la comparativa (`comparativa_smc_gerrychain.py`) trabaja sobre un caso JSON; este paso lo saca del estado de un run.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/exportar_caso_comparativa_v1.0.0_20261211.py
 USO: python motor/herramientas/exportar_caso_comparativa.py --territorio aut02 --estado DIR --salida caso.json
        [--candidato canonico] [--tolerancia 0.05]
 QUÉ HACE: del estado M06 extraído (`producto_r2.py bajar`) toma el grafo P23 (`*_m03_grafo.json`: nodos con `pop`, aristas
@@ -23,6 +23,7 @@ LÍMITE: los nodos son secciones y no las unidades indivisibles `ddd_unit_id` de
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import sys
 from pathlib import Path
@@ -36,6 +37,8 @@ class ErrorExportacion(Exception):
 
 def _unico(estado: Path, patron: str) -> Path:
     hallados = sorted(Path(estado).rglob(patron))
+    if len({hashlib.sha256(h.read_bytes()).hexdigest() for h in hallados}) == 1:
+        return hallados[0]
     if len(hallados) != 1:
         raise ErrorExportacion(f"COMPARATIVA_ESTADO_INCOMPLETO: {len(hallados)} ficheros «{patron}» bajo {estado} (se espera uno)")
     return hallados[0]

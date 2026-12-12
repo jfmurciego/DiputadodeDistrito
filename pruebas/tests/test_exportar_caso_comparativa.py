@@ -66,6 +66,19 @@ class Exportar(unittest.TestCase):
             ex.exportar("aut02", estado(self.tmp, con_grafo=False), tolerancia=0.1)
         self.assertIn("COMPARATIVA_ESTADO_INCOMPLETO", str(cm.exception))
 
+    def test_grafo_repetido_con_el_mismo_contenido_vale_como_uno(self):
+        e = estado(self.tmp)
+        (e / "run").mkdir()
+        (e / "run" / "y_m03_grafo.json").write_bytes((e / "x_m03_grafo.json").read_bytes())
+        self.assertEqual(ex.exportar("aut02", e, tolerancia=0.1)["k"], 2)
+
+    def test_grafos_con_distinto_contenido_fallan_cerrado(self):
+        e = estado(self.tmp)
+        (e / "run").mkdir()
+        (e / "run" / "y_m03_grafo.json").write_text(json.dumps({"nodes": [], "edges": []}), encoding="utf-8")
+        with self.assertRaises(ex.ErrorExportacion):
+            ex.exportar("aut02", e, tolerancia=0.1)
+
     def test_composicion_que_no_cubre_el_grafo(self):
         corta = "\n".join(f"{s},{d}" for s, d in zip(SECCIONES[:3], [0, 0, 1]))
         with self.assertRaises(ex.ErrorExportacion) as cm:
