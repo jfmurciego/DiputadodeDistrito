@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.122
-Fecha: 2026-12-11
+Versión: 1.0.123
+Fecha: 2026-12-12
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: T-790 (óptimo de Sevilla 9 frente a 6, test T-502) y T-791 (La Rioja bloqueada por la puerta de geometría), del estudio T-523
-Anterior: git:25d8797d6:documentacion/PLAN.md (v1.0.121)
+Cambios/motivo: D-309 (plan B de la CI si el repositorio deja de ser público; decisión del propietario del 12-12)
+Anterior: git:284aa3ff3:documentacion/PLAN.md (v1.0.122)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -448,6 +448,7 @@ Fase 4 — producto (en el privado):
 - D-306 (11-12, propietario). Contacto del agente de usuario hacia Wikimedia (`CONTACTO` en `imagenes_distritos.py`): la URL del repositorio de GitHub del proyecto. El cambio lo hace un implementador en el arranque del sábado.
 - D-307 (11-12, propietario: «todo ok» a las recomendaciones del Coordinador). Plan de mejora del 28-11: T-513 (a) el relevo de chats solo avisa al pasar el tope de tokens, sin dar error; T-532 (a) DOI solo para versiones grandes y con frase del propietario antes de tocar el Zenodo real; T-540 (a) el job único para P21-P26 se absorbe en T-543; T-543 (a) se autoriza el documento de diseño del ejecutor único, sin tocar `.github/`; T-546 (b) los binarios fuera del árbol esperan a la nueva versión de Deslinde; T-549 (a) recortar workflows tras el ejecutor único; T-551 (a) los ajustes de GitHub los aplica el propietario esta semana con la guía.
 - D-308 (11-12, propietario). Informe de normalidad (T-778): comprueba que la desviación de población queda dentro de suelo y techo, que el resultado es determinista (misma huella, mismo mapa) y que los escaños y los votos perdidos están en rango frente a la línea base publicada.
+- D-309 (12-12, propietario, en su tarjeta de decisión; PR 1559). Plan B de la CI: si el repositorio deja de ser público, la CI y las campañas corren en un runner propio (self-hosted). Cierra el tema «Coste de la CI».
 - D-182 (19-11, propietario; T-421, #930, #933). Bloques de las autonómicas: Junts y Contigo-Zurekin, DO, 100x100, Aliança Catalana, UxGC, Andalucistas y Alhora en Nacionalistas; SALF en Patriotas; Drago Verdes Canarias en Izquierdas; resto sin bloque. Faltan datos por sección de Asturias, Castilla-La Mancha, Extremadura y Murcia.
 - D-179 (19-11, propietario). PRIORIDAD: la V4 en producción. La doble vuelta se calcula desde los paquetes `ddd-minimo-<run>-M08` ya archivados en R2 de los 71 publicados (sin regenerar) con una opción nueva de solo lectura en P70 (T-418). La primera V4 lleva los 52 territorios del Congreso (`nac`); los 19 `aut` (elecciones autonómicas) van en una segunda tanda cuando la tabla de bloques cubra sus partidos. El Coordinador lleva el camino crítico; al propietario solo se le piden firmas (fusión de código, frase de lanzamiento, permiso de publicar). La limpieza de R2, la 2a y la PR 3 de P00 no lo bloquean.
 - D-177 (19-11, Planificador, criterio técnico). Doble vuelta: tabla de alias id de fuente → partido homologado derivada de `datos/homologacion_siglas/` (#914; 100 % de votos 2011-2023; «LA IZQUIERDA PLURAL» 2011 declarada, sin efecto de bloque); la regeneración no empieza sin #911, #914 y el `--alias` en P30. En campaña, P30 archiva en R2 en el mismo job y solo se salta el registro en main (opción A de T-379); el modo de inicio de P20 es una opción de la campaña (por defecto «Generar desde fuente territorial acreditada»); la campaña no publica salvo opción expresa del propietario (por defecto «No publicar») y siempre con la aprobación de `produccion`.
