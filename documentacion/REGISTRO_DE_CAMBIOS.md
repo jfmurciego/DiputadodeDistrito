@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1089
+Versión: 1.0.1090
 Fecha: 2026-12-12
-Alcance: T-xx — Ficha de publicación del comparador de legislaturas
+Alcance: Promoción de fuente — Receipt del producto territorial bajo motor/
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_ficha-comparador-legislaturas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ef064feefa3bf86d8906f1216833adcc3d38a1e2
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-receipt-bajo-motor.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d936b0916878c220d2a60c1a3f9ae8be3f4aa230
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ef064feefa3bf86d8906f1216833adcc3d38a1e2
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1090 · [2026-12-12 — Promoción de fuente — Receipt del producto territorial bajo motor/](registro/2026-12-12_claude-receipt-bajo-motor.md)
 - 1.0.1089 · [2026-12-12 — T-xx — Ficha de publicación del comparador de legislaturas](registro/2026-12-12_ficha-comparador-legislaturas.md)
 - 1.0.1088 · [2026-12-12 — T-461b — Ficha para descubrir las leyes de capitalidad](registro/2026-12-12_claude-project-thread-5pytao.md)
 - 1.0.1087 · [2026-12-12 — T-522 — La copia nacional verificada se busca también bajo motor/](registro/2026-12-12_claude-t522-copia-nacional-bajo-motor.md)
