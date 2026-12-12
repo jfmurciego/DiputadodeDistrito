@@ -419,6 +419,10 @@
   "motivo": "sin node o playwright",
   "n": 1
  },
+ "test_visor_v4_comparador.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
  "test_visor_v4_mapa.py": {
   "motivo": "sin node",
   "n": 5
