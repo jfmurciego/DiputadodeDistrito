@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1085
+Versión: 1.0.1090
 Fecha: 2026-12-12
-Alcance: T-xx — Épocas del histórico autonómico (qué elección rige en cada época)
+Alcance: Promoción de fuente — Receipt del producto territorial bajo motor/
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_historico-autonomicas-epocas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:cf0042cb08d5f2d0776267bbf09ccb63253e306f
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-receipt-bajo-motor.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d936b0916878c220d2a60c1a3f9ae8be3f4aa230
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,11 @@ Anterior: git:cf0042cb08d5f2d0776267bbf09ccb63253e306f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1090 · [2026-12-12 — Promoción de fuente — Receipt del producto territorial bajo motor/](registro/2026-12-12_claude-receipt-bajo-motor.md)
+- 1.0.1089 · [2026-12-12 — T-xx — Ficha de publicación del comparador de legislaturas](registro/2026-12-12_ficha-comparador-legislaturas.md)
+- 1.0.1088 · [2026-12-12 — T-461b — Ficha para descubrir las leyes de capitalidad](registro/2026-12-12_claude-project-thread-5pytao.md)
+- 1.0.1087 · [2026-12-12 — T-522 — La copia nacional verificada se busca también bajo motor/](registro/2026-12-12_claude-t522-copia-nacional-bajo-motor.md)
+- 1.0.1086 · [2026-12-12 — T-xx — Comparador entre legislaturas en el Explorar](registro/2026-12-12_comparador-legislaturas.md)
 - 1.0.1085 · [2026-12-12 — T-xx — Épocas del histórico autonómico (qué elección rige en cada época)](registro/2026-12-12_historico-autonomicas-epocas.md)
 - 1.0.1084 · [2026-12-12 — Operador — revertir el commit de votos de aut08 y aut14](registro/2026-12-12_operador-revertir-votos-aut08-aut14.md)
 - 1.0.1083 · [2026-12-12 — Publicación académica — paper JOSS al día con AGPL y requisitos verificados](registro/2026-12-12_claude-project-thread-b9glpp.md)
