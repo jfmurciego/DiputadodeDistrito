@@ -950,7 +950,7 @@
   "test_m03_administrative_components": "73dbadb46a2c3f1e5410f75a694393a04b00befb0f6656f3519e5ffedecfa780",
   "test_m03_degenerate_graph": "fd7398891a61ba3434f863bd8f3913b70ded17b0ab7c9e55e897930f5f49ed08",
   "test_m03_observability": "72c3c1eaabe649196bc847f5dd29fa5c9d0917c68dd9ef477804ee4e2d23e080",
-  "test_m04_administrative_atomic_groups": "b8874da0e8a7c64f7720d224480a7a22426ff4cb3f8b3e559efbd8a88e3133be",
+  "test_m04_administrative_atomic_groups": "5f3917294df667482c14979aea6ad3d38249d82c70db08fd80a40368b53afbe8",
   "test_m04_default_certified_regression": "e925f9b5f88b73ba981fcd4522626ebfa6d6a42b12c6e7a3846052010d86071b",
   "test_m04_dependent_enclaves": "9980b33122db0ae93bc3be255dd22de951dc6b490fb30509b2b83aff7dd85f6b",
   "test_m04_engine_contract": "95d9e92ccee0c5dff7124af8615c445c026731ba42c58830496bc81e7d449df5",

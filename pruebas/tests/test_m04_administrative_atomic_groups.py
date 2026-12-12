@@ -1,4 +1,4 @@
-"""M04 administrative atomic groups regression, version 1.0.0, 2026-10-26.
+"""M04 administrative atomic groups regression, version 1.1.0, 2026-12-12 (ANTERIOR: archivo/legacy/tests/test_m04_administrative_atomic_groups_v1.0.0_20261026.py; 1.1.0: T-784, puente intramunicipal).
 
 Scope: physical connectors of complete municipalities, no topology relaxation.
 Status: candidate. Origin: new tests plus exact graph from run 40200428904.
@@ -87,6 +87,20 @@ class AdministrativeAtomicGroupsTests(unittest.TestCase):
         self.assertEqual(sum(pop.values()), 6597)
         self.assertEqual(audit[0]["result_components"], 1)
         self.assertEqual(audit[0]["added_edges"], 0)
+
+
+class AdyacenciaFisicaAcreditacionTests(unittest.TestCase):
+    """T-784 (7.4.19): el puente municipal_discontinuity dentro de un municipio une; otros puentes no."""
+    def test_solo_el_puente_intramunicipal_cuenta(self):
+        from ddd_core.m04_seed_engine_v7410 import adyacencia_fisica_acreditacion as f
+        pop = {"a": 1, "b": 1, "c": 1, "d": 1}
+        meta = {"a": {"m": "1"}, "b": {"m": "1"}, "c": {"m": "2"}, "d": {"m": "2"}}
+        edges = [{"u": "a", "v": "b", "edge_type": "municipal_discontinuity"},
+                 {"u": "b", "v": "c", "edge_type": "municipal_discontinuity"},
+                 {"u": "c", "v": "d", "edge_type": "administrative_bridge"},
+                 {"u": "a", "v": "c"}]
+        adj = f(edges, pop, meta, "m")
+        self.assertEqual(adj, {"a": {"b", "c"}, "b": {"a"}, "c": {"a"}, "d": set()})
 
 
 if __name__ == "__main__":
