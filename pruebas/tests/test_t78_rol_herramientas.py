@@ -182,6 +182,28 @@ class MarcaDeRolPorHilo(unittest.TestCase):
     def test_ddd_rol_manda_sobre_la_marca(self):
         self.assertEqual(self._con_marca("planificador", LANZAR[0], env={"DDD_ROL": "operador"}).returncode, 0)
 
+    def test_marca_de_otro_hilo_o_rol_desconocido_no_vale(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            marcas = Path(d) / ".claude" / "rol_hilo"
+            marcas.mkdir(parents=True)
+            (marcas / "hiloA").write_text("operador\n")
+            hook = Path(d) / ".claude" / "hooks"
+            hook.mkdir()
+            copia = hook / "rol_herramientas.py"
+            copia.write_text(HOOK.read_text(encoding="utf-8"), encoding="utf-8")
+            env = {k: v for k, v in os.environ.items() if k not in ("DDD_ROL", "DDD_ROL_FICHERO")}
+
+            def lanza(sid):
+                datos = {"tool_name": "Bash", "session_id": sid, "tool_input": {"command": LANZAR[0]}}
+                return subprocess.run([sys.executable, str(copia)], input=json.dumps(datos), text=True,
+                                      capture_output=True, env=env, check=False).returncode
+            self.assertEqual(lanza("hiloA"), 0)
+            self.assertEqual(lanza("hiloB"), 2)
+            self.assertEqual(lanza(None), 2)
+            (marcas / "hiloC").write_text("implementador\n")
+            self.assertEqual(lanza("hiloC"), 2)
+
     def test_sin_marca_ni_rol_sigue_bloqueando_el_lanzamiento(self):
         self.assertEqual(_hook("Bash", comando=LANZAR[0]).returncode, 2)
 
