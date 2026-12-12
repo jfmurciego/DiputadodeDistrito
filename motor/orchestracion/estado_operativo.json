@@ -4,7 +4,7 @@
   "country_code": "ES",
   "country_name": "España",
   "country_display_name": "ES · España",
-  "generated_at": "2026-12-07T07:42:36.161229+00:00",
+  "generated_at": "2026-12-12T19:31:49.157731+00:00",
   "source_of_truth": "configuracion/catalogo_territorios_espana_2025.yaml + configuracion/catalogo_preparacion.yaml + configuracion/preparacion_legislatura_vigente.yaml + configuracion/registro_electoral.yaml + territorios/*/evidencia/catalogo/*.json",
   "source_readiness": {
     "schema": "ddd-source-readiness/1.0",
@@ -26,8 +26,8 @@
       "action_required": 98,
       "blocked": 0,
       "unavailable": 0,
-      "activated": 22,
-      "activable": 0,
+      "activated": 0,
+      "activable": 22,
       "territorial_pending": 46,
       "electoral_pending": 98,
       "temporal_substitution": 55,
@@ -39,7 +39,7 @@
       "years_resolved": 120,
       "territorial_source": 74,
       "electoral_source": 22,
-      "durable_pair": 22
+      "durable_pair": 0
     },
     "territories": [
       {
@@ -78,12 +78,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut01/evidencia/pares_fuentes/2025/d357ac25c9756f45592a807846b7e6b1f03d0d05e6779a0624765af5f6d7a0c6.json",
-            "pair_sha256": "d357ac25c9756f45592a807846b7e6b1f03d0d05e6779a0624765af5f6d7a0c6",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -129,12 +129,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut02/evidencia/pares_fuentes/2025/aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f.json",
-            "pair_sha256": "aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -180,12 +180,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut03/evidencia/pares_fuentes/2025/e5d17641c96ffc0ae58170078272b071edb167d9ac5165ceb9e3b544a4b757ee.json",
-            "pair_sha256": "e5d17641c96ffc0ae58170078272b071edb167d9ac5165ceb9e3b544a4b757ee",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -231,12 +231,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut04/evidencia/pares_fuentes/2025/966a6fb86b274b3d278369f2ce7f79c1a4769e8b2a940fde73c2a5bb68186ec5.json",
-            "pair_sha256": "966a6fb86b274b3d278369f2ce7f79c1a4769e8b2a940fde73c2a5bb68186ec5",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -282,12 +282,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut05/evidencia/pares_fuentes/2025/2c9e2d03e0521b48d658d5c56538f85f2e509002f253ea462a0ecd7ea3d51bc5.json",
-            "pair_sha256": "2c9e2d03e0521b48d658d5c56538f85f2e509002f253ea462a0ecd7ea3d51bc5",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -333,12 +333,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut06/evidencia/pares_fuentes/2025/f3d9ac0e520682e9b67131b84a65f4e2f2076f58c4977327dfac3ede3658bca0.json",
-            "pair_sha256": "f3d9ac0e520682e9b67131b84a65f4e2f2076f58c4977327dfac3ede3658bca0",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -384,12 +384,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut07/evidencia/pares_fuentes/2025/905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f.json",
-            "pair_sha256": "905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -435,12 +435,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut08/evidencia/pares_fuentes/2025/956c61fe6cb070bd13c687bf7f4f3150b96c53cc11b05224e30c37bcb0ceeead.json",
-            "pair_sha256": "956c61fe6cb070bd13c687bf7f4f3150b96c53cc11b05224e30c37bcb0ceeead",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -486,12 +486,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut09/evidencia/pares_fuentes/2025/7768927c6694f6dffb092978aea7e88312986ff69fcf534be1dde853ff1cd9bf.json",
-            "pair_sha256": "7768927c6694f6dffb092978aea7e88312986ff69fcf534be1dde853ff1cd9bf",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -537,12 +537,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut10/evidencia/pares_fuentes/2025/805e3ce3471495a65eb897b83de722e6d067837ff155c189844eceba0c23687f.json",
-            "pair_sha256": "805e3ce3471495a65eb897b83de722e6d067837ff155c189844eceba0c23687f",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -588,12 +588,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut11/evidencia/pares_fuentes/2025/43ef065fb2acae0b9b942454a30ae94b25b670aba8f2c6e68c9c17b560934c6b.json",
-            "pair_sha256": "43ef065fb2acae0b9b942454a30ae94b25b670aba8f2c6e68c9c17b560934c6b",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -639,12 +639,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut12/evidencia/pares_fuentes/2025/f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6.json",
-            "pair_sha256": "f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -690,12 +690,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut13/evidencia/pares_fuentes/2025/51ddba47c9ee9019238dbaa08ef0d18b470e702afb7874b12bdbac901e993d12.json",
-            "pair_sha256": "51ddba47c9ee9019238dbaa08ef0d18b470e702afb7874b12bdbac901e993d12",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -741,12 +741,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut14/evidencia/pares_fuentes/2025/5ab3ee5bfdca7541e6c6c7d81551ef193b75b73ce0c755fcd18b99c5a033744b.json",
-            "pair_sha256": "5ab3ee5bfdca7541e6c6c7d81551ef193b75b73ce0c755fcd18b99c5a033744b",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -792,12 +792,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut15/evidencia/pares_fuentes/2025/e667bb3ac8e1b18e8cb7514fcafcea8e618063f4d881d15111dcb8bfedf585b4.json",
-            "pair_sha256": "e667bb3ac8e1b18e8cb7514fcafcea8e618063f4d881d15111dcb8bfedf585b4",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -843,12 +843,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut16/evidencia/pares_fuentes/2025/b07dcb41b181aa826b6ef9224e3c9fa6d7e58f4500c2eec0e2e371b440037164.json",
-            "pair_sha256": "b07dcb41b181aa826b6ef9224e3c9fa6d7e58f4500c2eec0e2e371b440037164",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -894,12 +894,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut17/evidencia/pares_fuentes/2025/6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a.json",
-            "pair_sha256": "6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -945,12 +945,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut18/evidencia/pares_fuentes/2025/be30d44f379834e5d5b07cf023e8cf01df627c8ec43f534bf0ed2c794ca67722.json",
-            "pair_sha256": "be30d44f379834e5d5b07cf023e8cf01df627c8ec43f534bf0ed2c794ca67722",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -996,12 +996,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut19/evidencia/pares_fuentes/2025/ae5a224b6f0e511d1a5e1a7f1b503d1a3dc5ef4c9f64e809b80a6999145d236e.json",
-            "pair_sha256": "ae5a224b6f0e511d1a5e1a7f1b503d1a3dc5ef4c9f64e809b80a6999145d236e",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -5623,12 +5623,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/congreso350_madrid/evidencia/pares_fuentes/2025/2a7eadbe4577da15caf3453026c028e731ea2b1a48b4640fb4a95432fdccf3a2.json",
-            "pair_sha256": "2a7eadbe4577da15caf3453026c028e731ea2b1a48b4640fb4a95432fdccf3a2",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -6356,12 +6356,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/congreso350_soria/evidencia/pares_fuentes/2025/a4f08c8f46a4cd133c236b329d3dea9babdc25bcd4242d708b65697cfedadeb9.json",
-            "pair_sha256": "a4f08c8f46a4cd133c236b329d3dea9babdc25bcd4242d708b65697cfedadeb9",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -6655,12 +6655,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/congreso350_valladolid/evidencia/pares_fuentes/2025/94406f6259254e89a210e32a59bcda52689894f0ac45860871ffa2de0dd84c86.json",
-            "pair_sha256": "94406f6259254e89a210e32a59bcda52689894f0ac45860871ffa2de0dd84c86",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
