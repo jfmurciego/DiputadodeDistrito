@@ -1903,3 +1903,5 @@ d0454681f0a22dd6f0048e65cb4e0ca352c8aa59b4e82c11037579c90ef45a14	5090	archivo/le
 623648f7152fa91771e5596c6721f836f13f576a61998bc150229ba3d2c956a1	5679	archivo/legacy/workflows/publicar-version-mapa_v1.1.2_20261116.yml
 # T-777: copia de archivo/legacy/workflows/ no citada, retirada para dejar sitio a la copia de p80-verificacion-motor 1.5.0 (límite de test_t585). Recuperar: git show b60456aab389f83f4735496b72f0263c9a256767:<ruta>.
 c2fd99347e873dc5376ca0ba66063faafe49cfb8e1d404d9952d49389289b196	5112	archivo/legacy/workflows/archivar-artefactos-r2_v1.0.1_20261110.yml
+# 2026-12-12: copia no citada, retirada para dejar sitio a la de p70-archivo 1.7.0 (límite de test_t585). Recuperar: git show ee9c69003eee943849a3874e2e0baa21b8c31592:<ruta>.
+027fe2d4441fe866bb051e003bed54c506960184670ebc49595dedbca7b94bf1	3781	archivo/legacy/workflows/metricas-proceso_v1.0.1_20261110.yml
