@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1076
+Versión: 1.0.1077
 Fecha: 2026-12-12
-Alcance: T-777 — P80 comparativa: el plan de GerryChain se leía mal
+Alcance: T-522 — P80: el CLI aws no corría dentro de la imagen
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t777-gerrychain-plan.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b30721682ccb22fb54cd260f9369cb4f11148b7b
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t522-p80-aws-en-imagen.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:7cf83c51fa4d9de5be9c767a69dc460cbbf172e9
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:b30721682ccb22fb54cd260f9369cb4f11148b7b
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1077 · [2026-12-12 — T-522 — P80: el CLI aws no corría dentro de la imagen](registro/2026-12-12_claude-t522-p80-aws-en-imagen.md)
 - 1.0.1076 · [2026-12-12 — T-777 — P80 comparativa: el plan de GerryChain se leía mal](registro/2026-12-12_claude-t777-gerrychain-plan.md)
 - 1.0.1075 · [2026-12-12 — T-777 — P80 comparativa: el estado M06 se baja de arc-p/m06](registro/2026-12-12_claude-t777-estado-arcp.md)
 - 1.0.1074 · [2026-12-11 — T-790 — Sevilla: el óptimo de partidas es 9 con la población de 2025](registro/2026-12-11_claude-project-thread-p7bjfs.md)
