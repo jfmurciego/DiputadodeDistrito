@@ -1674,8 +1674,8 @@ jobs:
           set -euo pipefail
           d="$RUNNER_TEMP/escanos"
           rc=0
-          python3 motor/herramientas/escanos_autonomicas.py ejecutar --salida "$d" > "$d.log" || rc=$?
-          { echo "### Escaños de autonómicas"; cat "$d/escanos_autonomicas.md"; echo; echo '```csv'; cat "$d/escanos_autonomicas.csv"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          python3 motor/herramientas/escanos_autonomicas.py ejecutar --salida "$d" || rc=$?
+          if [[ -f "$d/escanos_autonomicas.md" ]]; then { echo "### Escaños de autonómicas"; cat "$d/escanos_autonomicas.md"; echo; echo '```csv'; cat "$d/escanos_autonomicas.csv"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
           exit "$rc"
 
   p15_snapshot:
