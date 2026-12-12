@@ -1,4 +1,4 @@
-# PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-02 · ANTERIOR: ninguna (fichero nuevo)
+# PROYECTO: Diputado de Distrito · VERSIÓN: 1.1.0 · FECHA: 2026-12-11 · ANTERIOR: archivo/legacy/tests/test_t666b_entradas_v1.0.0_20261202.py
 """T-666b (Deslinde 1.5, D-266 punto 1): entradas de la formación con código. Un caso sintético por código, con
 control positivo (entrada sana: sin código y sin cambios) y negativo (el defecto para con su código, nunca se rellena).
 
@@ -200,6 +200,25 @@ class AdaptadorM04(unittest.TestCase):
             with self.assertRaisesRegex(SystemExit, "^M04 ENTRADA_POBLACION_FALTA"):
                 G.validar_entradas(cfg, lg)
             G, cfg, lg = self._cfg(td, nodos, [("0100101001", "0100201001"), ("0100101002", "0100201001")], geoms)
+            with self.assertRaisesRegex(SystemExit, "^M04 ENTRADA_MUNICIPIO_NO_CONEXO"):
+                G.validar_entradas(cfg, lg)
+
+    def test_municipio_acreditado_no_conexo_pasa_solo_con_los_componentes_declarados(self):
+        """T-784: la acreditación T-405 (Alicante 2011-11, [248, 1]) evita ENTRADA_MUNICIPIO_NO_CONEXO si coincide exactamente."""
+        cuadro = lambda x: Polygon([(x, 0), (x + 1, 0), (x + 1, 1), (x, 1)])
+        geoms = [("0100101001", "01001", cuadro(0)), ("0100101002", "01001", cuadro(1)),
+                 ("0100101003", "01001", cuadro(5)), ("0100201001", "01002", cuadro(6))]
+        nodos = {i: 5 for i, _, _ in geoms}
+        aristas = [("0100101001", "0100101002"), ("0100101003", "0100201001")]  # 01001 en dos trozos; el 3.º enlaza con 01002
+        decl = lambda comps: {"validation": {"topology_accreditation": {"administrative_components": [
+            {"admin_scope": "municipality:01001", "components": comps}]}}}
+        with tempfile.TemporaryDirectory() as td:
+            G, cfg, lg = self._cfg(td, nodos, aristas, geoms)
+            with self.assertRaisesRegex(SystemExit, "^M04 ENTRADA_MUNICIPIO_NO_CONEXO"):
+                G.validar_entradas(cfg, lg)  # sin acreditación, como antes
+            cfg.update(decl([["0100101001", "0100101002"], ["0100101003"]]))
+            self.assertEqual(G.validar_entradas(cfg, lg)["codigos"], [])
+            cfg.update(decl([["0100101001"], ["0100101002", "0100101003"]]))  # otros componentes: para
             with self.assertRaisesRegex(SystemExit, "^M04 ENTRADA_MUNICIPIO_NO_CONEXO"):
                 G.validar_entradas(cfg, lg)
 

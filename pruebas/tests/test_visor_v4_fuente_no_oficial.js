@@ -1,6 +1,7 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de navegador (Playwright) del aviso «Fuente no oficial: copia de archivo» en el Explorar de la V4 (T-646, D-257)
- * VERSIÓN: 1.2.0 · FECHA: 2026-12-05 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_fuente_no_oficial_v1.1.0_20261205.js
+ * VERSIÓN: 1.3.0 · FECHA: 2026-12-12 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_fuente_no_oficial_v1.2.0_20261212.js
+ * CAMBIOS 1.3.0 (T-785): Murcia (`oficial` + `excepcion` sin_cuadre_oficial) y Valencia (`archivo` + `sin_cuadre_oficial`, caso de Castilla-La Mancha real) con el aviso «Sin cuadre oficial: …».
  * CAMBIOS 1.2.0 (T-736): Asturias (`oficial` + `excepcion` cera_sin_evidencia) con el aviso suave del voto del extranjero.
  * CAMBIOS 1.1.0 (T-649, D-259): tres niveles de `procedencia` en vez de `oficial`.
  * Sirve el sitio como lo deja P40 (/mapa/ = web/visor/v4/mapa, /v2 = web/visor/v2) con un INDEX de doble vuelta sintético: Castilla-La Mancha `archivo` (aviso fuerte),
@@ -14,13 +15,13 @@ const TIPOS = { ".html": "text/html", ".js": "text/javascript", ".css": "text/cs
 // ids del visor desde la tabla maestra (T-220): AUT01 Andalucía, AUT07 Castilla y León, AUT03 Asturias, AUT08 Castilla-La Mancha
 const TABLA = fs.readFileSync(path.join(ROOT, "motor/configuracion/notacion_territorial.csv"), "utf8").split("\n");
 const leg = c => TABLA.find(l => l.startsWith(c + ",")).trim().split(",").at(-1);
-const AND = leg("AUT01"), AST = leg("AUT03"), CAN = leg("AUT05"), CYL = leg("AUT07"), CLM = leg("AUT08");
+const MUR = leg("AUT14"), VAL = leg("AUT10"), AND = leg("AUT01"), AST = leg("AUT03"), CAN = leg("AUT05"), CYL = leg("AUT07"), CLM = leg("AUT08");
 const hex = "a".repeat(64);
 const ent = (id, clave, procedencia, excepcion) => ({ id, ambito: "AUT", nombre: clave, etiqueta: clave, clave_visor: clave, eleccion: "2023-05", distritos: 2, run_m08: "1",
   aproximado_en_distrito: false, nivel: "seccion", resultados: { ruta: id + "/r.csv", sha256: hex }, detalle: { ruta: id + "/d.csv", sha256: hex },
   ...(procedencia === undefined ? {} : { procedencia }), ...(excepcion ? { excepcion } : {}) });
 const INDEX = JSON.stringify({ schema: "ddd.v4-doble-vuelta/1.1", eleccion: "2023-07",
-  territorios: [ent("aut01", AND, "oficial"), ent("aut03", AST, "oficial", { tipo: "cera_sin_evidencia", referencia: "decisión del propietario 05-12" }), ent("aut05", CAN), ent("aut07", CYL, "secundaria"), ent("aut08", CLM, "archivo")], sin_doble_vuelta: [] });
+  territorios: [ent("aut01", AND, "oficial"), ent("aut14", MUR, "oficial", { tipo: "sin_cuadre_oficial", referencia: "2,2 % de los votos sin desglosar" }), ent("aut10", VAL, "archivo", { tipo: "sin_cuadre_oficial", referencia: "sin total oficial independiente" }), ent("aut03", AST, "oficial", { tipo: "cera_sin_evidencia", referencia: "decisión del propietario 05-12" }), ent("aut05", CAN), ent("aut07", CYL, "secundaria"), ent("aut08", CLM, "archivo")], sin_doble_vuelta: [] });
 const FUENTES = { "/datos/INDEX.json": path.join(ROOT, "datos/abiertos/INDEX.json") };
 function ruta(u) {
   if (u === "/mapa/datos/INDEX.json") return { cuerpo: INDEX, tipo: "application/json" };
@@ -65,6 +66,8 @@ async function leer(pag, region) {
     if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-suave-cyl-" + nombre + ".png") }); }
     r.asturias = await leer(pag, AST);
     if (process.env.CAPTURAS_DIR) { await pag.locator(".map-shell").scrollIntoViewIfNeeded(); await pag.screenshot({ path: path.join(process.env.CAPTURAS_DIR, "aviso-excepcion-asturias-" + nombre + ".png") }); }
+    r.murcia = await leer(pag, MUR);
+    r.valencia = await leer(pag, VAL);
     r.oficial = await leer(pag, AND);
     r.sin_campo = await leer(pag, CAN);
     salida.push(r); await pag.close();

@@ -1,11 +1,11 @@
 <!--
 Nombre: Plan de trabajo DDD
-Versión: 1.0.120
+Versión: 1.0.122
 Fecha: 2026-12-11
 Alcance: Cola de tareas para chats implementadores y operadores
 Estado: candidato
-Cambios/motivo: D-301 aplicada (AGPL-3.0-only y licencia comercial, PR 1511); D-307 y D-308 (plan de mejora del 28-11 y definición del informe de normalidad, OK del propietario el 11-12); D-297 a D-299 registradas
-Anterior: git:f367a5089:documentacion/PLAN.md (v1.0.119)
+Cambios/motivo: T-790 (óptimo de Sevilla 9 frente a 6, test T-502) y T-791 (La Rioja bloqueada por la puerta de geometría), del estudio T-523
+Anterior: git:25d8797d6:documentacion/PLAN.md (v1.0.121)
 -->
 
 # Plan de trabajo — Diputado de Distrito
@@ -18,7 +18,7 @@ Anterior: git:f367a5089:documentacion/PLAN.md (v1.0.119)
 - Notación de fases (propietario, 11-12, repetida muchas veces): en todo texto nuevo, mensajes y documentos, se usan las fases P (D-165: P21 base y población, P22 geometría y adyacencias, P23 grafo, P24 solución inicial, P25 optimización, P26 producto certificado, P27 auditoría, P31 agregación, P32 resultados por distrito, P33 puerta), NUNCA M01-M08. M solo donde sea nombre de fichero, huella o test existente (`motor/modulos/0X_*`, huellas M05).
 - Respeta `CLAUDE.md` (topónimos en español, mínimo consumo, coordinación entre sesiones, gobernanza VERSIÓN/legacy).
 - El implementador pasa la suite local completa (`python -m pytest -q`) antes de abrir la PR.
-- Fusiona el propietario. Nadie lanza ejecuciones productivas ni publica sin su permiso explícito.
+- El propietario NO revisa ni fusiona PR (11-12, permanente): fusiona el Operador (o el auto-merge) con CI en verde; no se lo pidas. Nadie lanza ejecuciones productivas ni publica sin su permiso explícito.
 - Nada de vigilar runs en el chat: los lanzamientos largos se hacen con scripts en el Mac del propietario
   (rama `lanzadores-mac`).
 - Al terminar: mover la tarea a «Tareas hechas» con su PR o run y, si hubo lección cara, `/cierre-sesion`.
@@ -627,6 +627,8 @@ Fase 4 — producto (en el privado):
 | T-500 | Implementación de la V5, variante b (D-212; #1017) | HECHA (P40 45889763424) |
 | T-501 | Test inestable del Explorar (Castilla-La Mancha): esperar a la condición, no a vueltas fijas (#1026) | HECHA (T-501b: #1048) |
 | T-502 | Diagnóstico de Deslinde en Sevilla: el exacto no aplica con K=16 (#1029) | HECHA |
+| T-790 | Sevilla: el óptimo actual es 9 y no el 6 de T-466 (estudio T-523, #1540) y el test de T-502 conserva el 6 literal. Paso 1, solo lectura: averiguar qué cambió (escalera D-268, contrato, datos) y si el 6 o el 9 es el correcto; hasta tener la causa NO se edita el test ni se toca el motor. Si cambia un criterio del motor, lo decide el propietario (D-286) | LISTA (ingeniero-motor, Opus) |
+| T-791 | La Rioja: el estudio T-523 la sustituyó por Lugo porque la puerta de geometría la bloquea. Paso 1, solo lectura: causa exacta del bloqueo (datos, contrato o puerta) y propuesta; sin relajar la puerta | LISTA (Sonnet, tras T-790 si comparten causa) |
 | T-503 | Motor de Deslinde: exacto por tamaño (átomos×K ≤ 2.000) y sin cotas abiertas de CP-SAT en huella_resultado (D-215) | HECHA (#1035, Deslinde 1.2; medición en T-507) |
 | T-504 | Actualización del plan 1.0.79 | HECHA (#1031) |
 | T-505 | auto-merge sin «Co-authored-by»: squash con commit_message vacío, test y guarda (D-211) | HECHA (#1032) |

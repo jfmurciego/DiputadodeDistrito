@@ -2,11 +2,11 @@
 
 VERSIÓN: 1.0.0
 FECHA: 2026-12-11
-ESTADO: PREPARADA (sin frase del propietario; no se ha borrado nada)
+ESTADO: EJECUTADA el 2026-12-11 22:55Z (7 de 7)
 MOTIVO: tema «Workflows: uno por número y PAUT» (D-239, D-245). Ficha para el sábado 12-12 a partir de las 6:05 (D-304).
 
 - Naturaleza: NO es una campaña D-52. «Borrado de runs» está en «FUERA siempre» de `documentacion/autorizaciones/README.md`: esta ficha solo prepara la petición. El permiso es una frase del propietario, en el chat del Operador, sin herencia ni reintentos más allá de la ficha.
-- Frase literal del propietario: PENDIENTE. Debe ser: «Autorizo el borrado de las 7 ejecuciones de `espejo-guiones-so.yml` tal como figura en la ficha 2026-12-12_borrado-ejecuciones-workflows-retirados.»
+- Frase del propietario (11-12 22:51Z, hilo de workflows, citada por la Coordinadora): «Autorizo el borrado de las 7 ejecuciones de espejo-guiones-so.yml tal como figura en la ficha 2026-12-12_borrado-ejecuciones-workflows-retirados.» El 22:52Z añadió que lo programado para las 6:05 podía adelantarse. Antes figuraba como PENDIENTE. Debe ser: «Autorizo el borrado de las 7 ejecuciones de `espejo-guiones-so.yml` tal como figura en la ficha 2026-12-12_borrado-ejecuciones-workflows-retirados.»
 - Caducidad: 24 h desde la frase.
 
 ## Estado de la lista de Actions (inventario del 2026-12-11, API REST)
@@ -30,4 +30,4 @@ Ninguna ejecución de P00, P10, P20, P30, P40, P50, P70, P80, PAUT ni de la puer
 `gh api -X DELETE repos/jfmurciego/DiputadodeDistrito/actions/runs/<id>` una a una, verificando antes todas las filas. Primer error no transitorio (no 429 ni red): parar e informar. Coste de minutos: 0.
 
 ## Cierre
-Estado: PREPARADA. Último uso: —.
+Estado: EJECUTADA. Inventario previo: 7 ejecuciones, las de la lista, y el workflow ausente de main. Borradas las 7 una a una sin error. Último uso: 2026-12-11.

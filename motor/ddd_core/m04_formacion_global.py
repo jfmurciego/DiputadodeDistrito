@@ -3,11 +3,14 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Módulo 04 — entrada condicional de la formación global de Deslinde 1.4
-VERSIÓN: 1.4.0
+VERSIÓN: 1.4.1
 NOMBRE DE VERSIÓN: Formación global condicional · entradas con código · componentes · escalera D-268 con certificado
-FECHA: 2026-12-03
+FECHA: 2026-12-11
 ESTADO: candidato (T-687)
-CAMBIOS: 1.4.0 (T-687) — si la escalera llega a un plan válido usando solo los peldaños ②, ③ o ④, ese plan ES la
+CAMBIOS: 1.4.1 (T-784) — validar_entradas respeta la acreditación de municipio no conexo (`validation.topology_accreditation`, T-405): un municipio
+  cuyos componentes del grafo coinciden EXACTAMENTE con los declarados no para con ENTRADA_MUNICIPIO_NO_CONEXO (Alicante 2011-11: [248, 1]); la
+  acreditación sigue validándose después por el motor (binding y evidencia). Sin acreditación o con otros componentes, como 1.4.0.
+  1.4.0 (T-687) — si la escalera llega a un plan válido usando solo los peldaños ②, ③ o ④, ese plan ES la
   salida de M04 y el certificado se escribe junto a ella (`*_m04_certificado_escalera.json`, ddd_core.escalera_d268,
   ligado al plan sección → distrito); M05, M06 y el validador aceptan esas relajaciones con él, y solo en sus
   municipios. Con el peldaño ① (o un plan que no cumple) M04 para como en 1.3.0. Cada ejecución borra antes un
@@ -33,7 +36,7 @@ MOTIVO: 1.1.0 — T-666b (D-266 punto 1): cada defecto de entrada con su código
   1.0.0 — T-666 (D-265, D-267): cuando la formación por etapas se atasca, decide a la vez el reparto de los municipios
   partidos y la agrupación de sus vecinos con el modelo exacto de Deslinde (paquetes/deslinde/src/deslinde/formacion.py)
   o se para con un certificado de infactibilidad, en vez de pedir una excepción por territorio.
-ANTERIOR: legacy/ddd_core/m04_formacion_global_v1.3.0_20261203.py
+ANTERIOR: archivo/legacy/ddd_core/m04_formacion_global_v1.4.0_20261203.py
 QUÉ HACE (decidir): lo que hoy pasa no cambia, por construcción.
   1. La formación rápida termina y su salida cumple el núcleo de reglas de Deslinde → nada cambia.
   2. Termina pero su salida no cumple: se sondea la optimización canónica (modulos/05 sobre una copia temporal, sin
@@ -125,6 +128,57 @@ def _cargar(cfg, load_geo=None):
     return g, idf, secs, aristas, nombres
 
 
+def _seccion(i, m, ok):
+    from deslinde import entradas as E  # noqa: PLC0415
+    return E.SeccionEntrada(i, m, ok)
+
+
+def _municipios_acreditados(cfg, secs, aristas):
+    """1.4.1 (T-784): un municipio acreditado como no conexo (`validation.topology_accreditation.administrative_components`) cuyos
+    componentes del grafo coinciden exactamente con los declarados se valida por componente (cada uno, un «municipio»): no para con
+    ENTRADA_MUNICIPIO_NO_CONEXO. Cualquier otra diferencia deja el municipio como está. El motor valida después el binding y la evidencia."""
+    decl = ((cfg.get("validation") or {}).get("topology_accreditation") or {}).get("administrative_components") or []
+    esperado = {}
+    for d in decl:
+        alcance = str(d.get("admin_scope", ""))
+        if alcance.startswith("municipality:"):
+            esperado[alcance.split(":", 1)[1]] = {frozenset(str(x) for x in c) for c in d.get("components") or []}
+    if not esperado:
+        return secs
+    adj = defaultdict(set)
+    for u, v in aristas:
+        adj[u].add(v)
+        adj[v].add(u)
+    out = []
+    por_mun = defaultdict(set)
+    for s in secs:
+        por_mun[s.municipio].add(s.id)
+    renombre = {}
+    for mun, ids in por_mun.items():
+        if mun not in esperado:
+            continue
+        comps, vistos = [], set()
+        for ini in sorted(ids):
+            if ini in vistos:
+                continue
+            comp, pila = set(), [ini]
+            while pila:
+                x = pila.pop()
+                if x in comp:
+                    continue
+                comp.add(x)
+                pila.extend(y for y in adj[x] if y in ids and y not in comp)
+            vistos |= comp
+            comps.append(frozenset(comp))
+        if len(comps) > 1 and set(comps) == esperado[mun]:
+            for k, c in enumerate(sorted(comps, key=lambda c: min(c))):
+                for i in c:
+                    renombre[i] = f"{mun}#{k}"
+    for s in secs:
+        out.append(_seccion(s.id, renombre[s.id], s.geometria) if s.id in renombre else s)
+    return out
+
+
 def validar_entradas(cfg, load_geo=None) -> dict:
     """1.1.0 (T-666b): valida lo que recibe la formación (geometría M01 y grafo M03, con los enlaces declarados) con
     los códigos de Deslinde (deslinde.entradas) ANTES de la formación rápida. Un defecto para con su código; nunca se
@@ -160,6 +214,7 @@ def validar_entradas(cfg, load_geo=None) -> dict:
     secs = [E.SeccionEntrada(str(i), str(m), bool(ok)) for i, m, ok in zip(g[idf], g[munf], llena)]
     nodos = {str(n["id"]): n.get("pop") for n in grafo["nodes"]}
     aristas = [(str(e["u"]), str(e["v"])) for e in grafo["edges"]]
+    secs = _municipios_acreditados(cfg, secs, aristas)
     try:
         informe = E.validar(secs, nodos, aristas)
     except E.ErrorEntrada as exc:

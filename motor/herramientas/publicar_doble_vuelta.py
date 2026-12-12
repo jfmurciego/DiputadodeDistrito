@@ -3,9 +3,10 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.9.2 · FECHA: 2026-12-06 · ESTADO: candidato
+VERSIÓN: 1.10.0 · FECHA: 2026-12-12 · ESTADO: candidato
+CAMBIOS: 1.10.0 (T-785, decisión del propietario 11-12, opción A): la entrada AUT lleva `excepcion` {tipo: `sin_cuadre_oficial`, referencia: motivo} cuando el MANIFEST de la elección declara `cuadre.sin_cuadre_oficial` {motivo}; se publica marcada con su hueco, sin relajar D-17. FALLA CERRADO (`EXCEPCION_INVALIDA`) si el motivo falta o no es texto. Si hay también `excepcion_cera`, gana `sin_cuadre_oficial`.
 CAMBIOS: 1.9.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/herramientas/publicar_doble_vuelta_v1.9.0_20261206.py
+ANTERIOR: archivo/legacy/herramientas/publicar_doble_vuelta_v1.9.2_20261212.py
 CAMBIOS: 1.9.1 (T-742c): un fijado `autonomicas` con `intermedio: true` (informe parcial, p. ej. 17/19) NO se publica ni se promueve: `publicar_aut` y `_promover_ambito` fallan con `PIN_INTERMEDIO` antes de leer R2. Sirve para fijar el sha256 vivo (y no bloquear al P75) sin que una P40 lo publique.
   1.9.0 (T-736): la entrada AUT del INDEX lleva `excepcion` {tipo: `cera_sin_evidencia`, referencia} cuando el MANIFEST de la elección trae `cuadre.excepcion_cera` válida (decisión del propietario: CERA aceptado sin la evidencia D-274); sin ella, la clave se omite. Una excepción mal formada falla cerrado (`EXCEPCION_INVALIDA`). El visor la muestra como aviso.
   1.8.3 (T-692): `SIN_BLOQUES` (la tabla de bloques no trae filas de la elección; la aparta la P75 1.4.3) entra en ESTADOS_APARTADA: se salta con aviso y las demás se publican (antes: INFORME_INCOMPLETO / APARTADA_EN_ESTADO_DESCONOCIDO).
@@ -383,7 +384,14 @@ EXCEPTUABLES_CERA = ("no_negativo", "participacion_menor_que_mesas", "exclusion_
 def _excepcion(root: Path | None, t: str, eleccion: str | None) -> dict | None:
     """T-736: `cuadre.excepcion_cera` del MANIFEST de la elección → {tipo, referencia} para el INDEX; None si no hay. FALLA CERRADO si está mal formada."""
     man, ruta = _manifest_aut(root, t, eleccion)
-    x = (man.get("cuadre") or {}).get("excepcion_cera") if isinstance(man.get("cuadre"), dict) else None
+    cu = man.get("cuadre") if isinstance(man.get("cuadre"), dict) else {}
+    if "sin_cuadre_oficial" in cu:  # T-785: publicada marcada, con el hueco declarado
+        m = cu["sin_cuadre_oficial"]
+        motivo = m.get("motivo") if isinstance(m, dict) else None
+        if not isinstance(motivo, str) or not motivo.strip():
+            raise DobleVueltaError(f"EXCEPCION_INVALIDA: {t}: `cuadre.sin_cuadre_oficial` sin `motivo` en {ruta}")
+        return {"tipo": "sin_cuadre_oficial", "referencia": motivo}
+    x = cu.get("excepcion_cera")
     if x is None:
         return None
     ref = x.get("referencia") if isinstance(x, dict) else None

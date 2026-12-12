@@ -1,0 +1,118 @@
+{
+ "territorio": "nac47",
+ "version": "1.0.0",
+ "k": 4,
+ "huella_reglas": "b76c219494b9365641e020a344e9fc1d952fd6a0779505e90731e6d5c94a910b",
+ "ganador_competicion": "pulido",
+ "ganador": {
+  "clave_d8": {
+   "fuera": 0,
+   "exceso_8": 0.061804314434666816,
+   "partidas": 2,
+   "frontera_km": 279.856,
+   "desvio_max": 0.14180431443466682,
+   "huella": "e0920d61cb1ec915971c81ac69cec98f01dca1edaaffe4d7a8a079ef01e61d50"
+  },
+  "igual_a_competicion": true
+ },
+ "canonico": {
+  "clave_d8": {
+   "fuera": 0,
+   "exceso_8": 0.06239450367354969,
+   "partidas": 4,
+   "frontera_km": 389.976,
+   "desvio_max": 0.1423945036735497,
+   "huella": "559916350d0856c897f6f5d892a99f672560e149f0a0ff6d75ad70d2358dfed6"
+  }
+ },
+ "espacios": {
+  "canonico": {
+   "unidades": 226,
+   "atomos": 226,
+   "aristas_atomos": 587,
+   "variables": 5208,
+   "restricciones": 7312,
+   "modelo_acepta": {
+    "canonico": {
+     "estado": "FACTIBLE",
+     "terminos": {
+      "fuera": 0,
+      "exceso_8": 470475,
+      "partidas": 4,
+      "frontera_mm": 389976223,
+      "desvio": 18819
+     },
+     "coincide_con_clave_oficial": true
+    },
+    "ganador": {
+     "estado": "FACTIBLE",
+     "terminos": {
+      "fuera": 0,
+      "exceso_8": 468525,
+      "partidas": 2,
+      "frontera_mm": 279856309,
+      "desvio": 18741
+     },
+     "coincide_con_clave_oficial": true
+    }
+   },
+   "etapas": [
+    {
+     "etapa": "fuera",
+     "estado": "OPTIMAL",
+     "t_s": 0.36,
+     "valor": 0,
+     "cota": 0
+    },
+    {
+     "etapa": "exceso_8",
+     "estado": "OPTIMAL",
+     "t_s": 31.43,
+     "valor": 468525,
+     "cota": 468525
+    },
+    {
+     "etapa": "partidas",
+     "estado": "OPTIMAL",
+     "t_s": 1.39,
+     "valor": 2,
+     "cota": 2
+    },
+    {
+     "etapa": "frontera_mm",
+     "estado": "OPTIMAL",
+     "t_s": 16.86,
+     "valor": 279856309,
+     "cota": 279856309
+    },
+    {
+     "etapa": "desvio",
+     "estado": "OPTIMAL",
+     "t_s": 3.82,
+     "valor": 18741,
+     "cota": 18741
+    }
+   ],
+   "exacto": true,
+   "mejor_modelo": {
+    "valido_nucleo": true,
+    "clave_d8": {
+     "fuera": 0,
+     "exceso_8": 0.061804314434666816,
+     "partidas": 2,
+     "frontera_km": 279.856,
+     "desvio_max": 0.14180431443466682,
+     "huella": "e0920d61cb1ec915971c81ac69cec98f01dca1edaaffe4d7a8a079ef01e61d50"
+    }
+   },
+   "hueco_ganador_menos_mejor": {
+    "termino": null,
+    "empate_hasta_huella": true,
+    "misma_particion": true
+   },
+   "estado": "OPTIMO_D8"
+  }
+ },
+ "t_total_s": 55.3,
+ "memoria_max_mb": 374.6
+}
