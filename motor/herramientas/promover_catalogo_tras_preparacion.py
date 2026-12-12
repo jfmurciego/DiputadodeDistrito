@@ -269,7 +269,7 @@ def _capture_territorial_product_guard(root: Path, state: dict) -> dict | None:
     rel = str(evidence.get("territorial_product") or "")
     if not rel:
         raise ValueError("Producto territorial histórico marcado disponible sin receipt")
-    path = root / rel
+    path = raiz_motor(root) / rel  # el receipt vive bajo motor/ (T-754), como el catálogo
     if not path.is_file():
         raise ValueError(f"Receipt de producto territorial histórico inexistente: {rel}")
     return {
@@ -298,7 +298,7 @@ def _assert_territorial_product_guard(
     rel = str((state.get("evidence") or {}).get("territorial_product") or "")
     if rel != guard["receipt_path"]:
         raise ValueError("La promoción de fuente cambió el receipt del producto territorial histórico")
-    path = root / rel
+    path = raiz_motor(root) / rel
     if not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != guard["receipt_sha256"]:
         raise ValueError("La promoción de fuente alteró el producto territorial histórico")
     if state.get("territorial_certification") != guard["territorial_certification"]:
