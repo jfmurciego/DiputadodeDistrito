@@ -78,6 +78,7 @@
    "volcado_sha256": "6d44efc55d936c02e2d95379ce54516a3a844e28cf45c837ba149daebaa11967"
   }
  },
+ "homologacion_sha256": "45dd79604c9b27e684f432f5db57c916a18589048ad84b1700fedbcccafb145c",
  "nivel": "municipio",
  "procedencia": "archivo",
  "run_m08": "43745006294",
