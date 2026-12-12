@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # FICHERO: motor/herramientas/p80_comparativa.sh
-# VERSIÓN: 1.1.0
-# CAMBIOS: 1.1.0 — el estado M06 se baja de arc-p/m06 (estado_m06_r2.py) y, si no está, de ci-productos como antes.
-# ANTERIOR: archivo/legacy/herramientas/p80_comparativa_v1.0.0_20261211.sh
+# VERSIÓN: 1.2.0
+# CAMBIOS: 1.2.0 — con COMPARATIVA_INSTALAR=1 instala también R y el paquete redist (si falla, avisa y redist sale NO_DISPONIBLE). 1.1.0 — el estado M06 se baja de arc-p/m06 (estado_m06_r2.py) y, si no está, de ci-productos como antes.
+# ANTERIOR: archivo/legacy/herramientas/p80_comparativa_v1.1.0_20261212.sh
 # FECHA: 2026-12-12
 # ESTADO: candidato
 # QUÉ HACE: paso del job `comparar_p30` de P80 («comparativa GerryChain y redist»), solo lectura. `PARES` = pares territorio:run separados
@@ -11,7 +11,7 @@
 #   (estado_m06_r2.py: arc-p/m06; si no, producto_r2.py bajar --identidad), exportación del caso (exportar_caso_comparativa.py) y comparativa del plan canónico con una cadena
 #   ReCom de GerryChain y, si hay Rscript con redist, con SMC (comparativa_smc_gerrychain.py). Tabla al log (stdout) y a
 #   $GITHUB_STEP_SUMMARY; JSON en $RUNNER_TEMP/comparativa-<t>-<run>. Un par que falla no para los demás, pero el paso sale con 2.
-#   `COMPARATIVA_INSTALAR=1` instala GerryChain (lock de producción) y PyYAML; `COMPARATIVA_PASOS`, `COMPARATIVA_SIMULACIONES` y `COMPARATIVA_SEMILLA` fijan la cadena (2000, 100, 1). `P80_BAJAR` solo lo usan los tests.
+#   `COMPARATIVA_INSTALAR=1` instala GerryChain (lock de producción), PyYAML y, si falta, R con el paquete redist; `COMPARATIVA_PASOS`, `COMPARATIVA_SIMULACIONES` y `COMPARATIVA_SEMILLA` fijan la cadena (2000, 100, 1). `P80_BAJAR` solo lo usan los tests.
 set -euo pipefail
 PY="${PYTHON:-python3}"
 TMPD="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
@@ -19,6 +19,14 @@ RESUMEN="${GITHUB_STEP_SUMMARY:-/dev/null}"
 [[ -n "${PARES:-}" ]] || { echo "::error::P80_COMPARATIVA_SIN_PARES: «territorios» debe llevar pares territorio:run (aut02:47557396352,…)"; exit 2; }
 if [[ "${COMPARATIVA_INSTALAR:-}" == "1" ]]; then
   "$PY" -m pip install --disable-pip-version-check -r operacion/requirements-gerrychain-m05.lock PyYAML==6.0.2
+  if ! command -v Rscript >/dev/null 2>&1; then
+    { sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq r-base-core r-base-dev libudunits2-dev libgdal-dev libgeos-dev libproj-dev libssl-dev libcurl4-openssl-dev; } \
+      || echo "::warning::P80_COMPARATIVA_SIN_R: no se pudo instalar R; redist saldrá NO_DISPONIBLE"
+  fi
+  if command -v Rscript >/dev/null 2>&1 && ! Rscript -e 'quit(status = !requireNamespace("redist", quietly = TRUE))' >/dev/null 2>&1; then
+    sudo Rscript -e 'options(repos = c(CRAN = "https://cloud.r-project.org"), Ncpus = 4); install.packages("redist")' \
+      || echo "::warning::P80_COMPARATIVA_SIN_REDIST: no se pudo instalar el paquete redist; saldrá NO_DISPONIBLE"
+  fi
 fi
 read -ra pares <<<"${PARES//,/ }"
 rc=0
