@@ -118,6 +118,32 @@ class Comparar(unittest.TestCase):
         self.assertEqual(inf["metodos"]["redist"]["estado"], "NO_DISPONIBLE")
         self.assertEqual(inf["metodos"]["gerrychain"]["desvio_maximo"], 0.0)
 
+    def test_gerrychain_k1_no_disponible(self):
+        c = caso(k=1, canonico=dict.fromkeys("ABCDEF", 0))
+        try:
+            import gerrychain  # noqa: F401
+        except ImportError:
+            self.skipTest("sin gerrychain")
+        inf = cmp.comparar(c, 5, 5, 1, redist=False)
+        self.assertEqual(inf["metodos"]["gerrychain"]["estado"], "NO_DISPONIBLE")
+        self.assertTrue(inf["ok"])
+
+    def test_gerrychain_real_devuelve_plan_por_nodo(self):
+        try:
+            import gerrychain  # noqa: F401
+        except ImportError:
+            self.skipTest("sin gerrychain")
+        n = 8
+        ids = [f"{x}{y}" for x in range(n) for y in range(n)]
+        nodos = [{"id": i, "poblacion": 10, "municipio": i[0]} for i in ids]
+        ar = [[f"{x}{y}", f"{x+1}{y}"] for x in range(n - 1) for y in range(n)] + \
+             [[f"{x}{y}", f"{x}{y+1}"] for x in range(n) for y in range(n - 1)]
+        c = {"id": "malla", "k": 4, "tolerancia": 0.2, "nodos": nodos, "aristas": ar,
+             "canonico": {i: int(i[0]) // 2 for i in ids}}
+        plan = cmp.ejecutar_gerrychain(c, 5, 1)
+        self.assertEqual(set(plan), set(ids))
+        self.assertTrue(cmp.medir(c, plan)["particion_valida"])
+
     def test_plan_de_gerrychain_invalido_falla(self):
         inf = cmp.comparar(caso(), 10, 5, 1, redist=False, cadena=lambda c, p, s: dict.fromkeys("ABCDEF", 0))
         self.assertFalse(inf["ok"])
