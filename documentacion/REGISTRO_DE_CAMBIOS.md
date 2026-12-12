@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1077
+Versión: 1.0.1078
 Fecha: 2026-12-12
-Alcance: T-522 — P80: el CLI aws no corría dentro de la imagen
+Alcance: T-784 — M04: el puente intramunicipal declarado une el municipio en la comprobación de acreditados
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t522-p80-aws-en-imagen.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:7cf83c51fa4d9de5be9c767a69dc460cbbf172e9
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t784-puente-intramunicipal.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:96b8d879e5d6d12221cff3539675443fe80082ef
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:7cf83c51fa4d9de5be9c767a69dc460cbbf172e9
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1078 · [2026-12-12 — T-784 — M04: el puente intramunicipal declarado une el municipio en la comprobación de acreditados](registro/2026-12-12_claude-t784-puente-intramunicipal.md)
 - 1.0.1077 · [2026-12-12 — T-522 — P80: el CLI aws no corría dentro de la imagen](registro/2026-12-12_claude-t522-p80-aws-en-imagen.md)
 - 1.0.1076 · [2026-12-12 — T-777 — P80 comparativa: el plan de GerryChain se leía mal](registro/2026-12-12_claude-t777-gerrychain-plan.md)
 - 1.0.1075 · [2026-12-12 — T-777 — P80 comparativa: el estado M06 se baja de arc-p/m06](registro/2026-12-12_claude-t777-estado-arcp.md)
