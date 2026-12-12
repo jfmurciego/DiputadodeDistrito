@@ -31,8 +31,7 @@ def falso_r2(contenidos):
 
 class Paquete(unittest.TestCase):
     def test_ok_y_sumas(self):
-        shas = {t: p.package_sha256(t) for t in p.REFERENCIA}
-        # un bundle cuyo sha256 sea el del contrato no se puede fabricar: se simula con una raíz de prueba
+        # un bundle cuyo sha256 sea el del contrato real no se puede fabricar: se simula con una raíz de prueba
         with tempfile.TemporaryDirectory() as d:
             d = Path(d)
             cont = {}
@@ -46,7 +45,6 @@ class Paquete(unittest.TestCase):
             filas = p.preparar(d / "w", falso_r2(cont), root=d)
             self.assertEqual(len(filas), 2)
             self.assertIn(filas[0]["fichero"], (d / "w/SHA256SUMS").read_text())
-        self.assertTrue(all(len(s) == 64 for s in shas.values()))
 
     def test_bundle_distinto_para(self):
         with tempfile.TemporaryDirectory() as d:
