@@ -4,10 +4,8 @@
  * FECHA: 2026-12-12
  * ESTADO: candidato
  * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.19.0_20261212.js (historial 1.0.0-1.19.0 en esa copia y en las anteriores de legacy)
- * CAMBIOS: 1.20.0 (tema 4): comparador entre legislaturas en el panel «Evolución»: dos generales (desde/hasta), cuántos distritos DDD actuales cambian de ganador, partidos en cada una y capa de cambios en el mapa.
+ * CAMBIOS: 1.20.0 (tema 4): comparador entre legislaturas en el panel «Evolución».
  * CAMBIOS: 1.19.0 (T-785): aviso «Sin cuadre oficial: <motivo>» cuando el INDEX trae `excepcion.tipo = sin_cuadre_oficial` (Murcia y Castilla-La Mancha); se suma al aviso de fuente (archivo) con « · ».
- * CAMBIOS: 1.18.0 (D-302): al elegir una general anterior a 2023 con mapas de su época, el Explorar pinta ya «Distritos de su época» (el botón #epoca-toggle los quita) y el pie de la línea de tiempo dice en cuántas provincias hay mapa y cuáles faltan (p. ej. Alicante): el selector tolera provincias ausentes.
- * CAMBIOS: 1.17.0 (T-599 PR 5b, D-125/D-154): capa «Distritos de su época» (historico_m08 de viewer-results.json) y botón #epoca-toggle; body[data-epoca] para las pruebas.
  * MOTIVO: T-423, la V4 es la portada de la autora + la V3 completa enriquecida con la doble vuelta (decisión del propietario, 19-11). */
 "use strict";
 (function () {
@@ -383,7 +381,7 @@
   function showLayer(id,show){if(map?.getLayer(id))map.setLayoutProperty(id,"visibility",show?"visible":"none");}
   function rows(partyColorsAvailable){
     let parties=["PP","PSOE","VOX","SUMAR","PODEMOS","EAJ-PNV","EH BILDU","ERC","JUNTS","BNG","CC","OTROS"];
-    if(cmpActiva()&&partyColorsAvailable){  // comparador: en color, el ganador de B en los distritos que cambian; en gris, los que no cambian
+    if(cmpActiva()&&partyColorsAvailable){  // 
       const hay=new Set(shownDistricts.features.filter(f=>f.properties.cambio).map(f=>f.properties.party));
       legend("<h3>Cambios · "+esc(etiquetaEleccion(S.cmp.a))+" \u2192 "+esc(etiquetaEleccion(S.cmp.b))+"</h3><ul>"+
         [...parties.slice(0,11),"UPN","CS","TERUEL"].filter(p=>hay.has(p)).map(p=>"<li><i style='background:"+PALETA[p]+"'></i>Pasa a "+esc(NOM_LEYENDA[p]||p)+"</li>").join("")+
@@ -440,7 +438,7 @@
       const g=(D.rot.provincias?.[f.properties.province]?.distritos||[]).find(x=>Number(x.d)===Number(f.properties.distrito))?.g?.[i]||"";
       return {...f,properties:{...f.properties,ganador:g,party:g?family(g):"OTROS"}};})};
   }
-  // Comparador entre legislaturas: dos generales A y B sobre los distritos DDD actuales (ganador homologado de rotacion.json). Solo compara ganadores; no calcula votos.
+  // Comparador entre legislaturas: ganadores de dos generales sobre los distritos DDD actuales (rotacion.json).
   function cmpDisp(){return !!(D.rot&&S.scope==="nacional");}
   function cmpActiva(){return cmpDisp()&&S.cmp.on&&S.view==="electoral"&&S.system==="mayoritario";}
   function cmpPar(cod,d){const e=D.rot.elecciones||[],ia=e.indexOf(S.cmp.a),ib=e.indexOf(S.cmp.b);
@@ -451,7 +449,7 @@
       const [ga,gb]=cmpPar(f.properties.province,f.properties.distrito),cambio=!!(ga&&gb&&family(ga)!==family(gb));
       return {...f,properties:{...f.properties,ganador:gb,ganadorA:ga,cambio,party:cambio?family(gb):"OTROS"}};})};
   }
-  function cmpResumen(){  // España entera o la provincia elegida
+  function cmpResumen(){
     const cods=S.province?[S.province]:Object.keys(D.rot.provincias||{});
     const A={},B={},T={};let n=0,cam=0,sin=0;
     for(const c of cods)for(const x of (D.rot.provincias?.[c]?.distritos||[])){
@@ -461,7 +459,7 @@
     return {n,cam,sin,A,B,T};
   }
   function cmpHtml(){
-    if(!cmpDisp())return "<p class='small-note'>El comparador entre legislaturas usa los ganadores por distrito de las generales y no está disponible aquí (sin datos de rotación o en el ámbito autonómico).</p>";
+    if(!cmpDisp())return "<p class='small-note'>Comparador no disponible aquí (sin datos de rotación o ámbito autonómico).</p>";
     const E=D.rot.elecciones,opt=v=>E.map(id=>"<option value='"+id+"'"+(id===v?" selected":"")+">"+esc(etiquetaEleccion(id))+"</option>").join("");
     const r=cmpResumen(),sel=S.province?provinceByCode(S.province):null,ea=etiquetaEleccion(S.cmp.a),eb=etiquetaEleccion(S.cmp.b);
     const partidos=[...new Set([...Object.keys(r.A),...Object.keys(r.B)])].sort((x,y)=>(r.B[y]||0)-(r.B[x]||0)||(r.A[y]||0)-(r.A[x]||0));
@@ -474,7 +472,7 @@
       "<table class='comparison-table'><thead><tr><th>Partido</th><th>"+esc(ea)+"</th><th>"+esc(eb)+"</th></tr></thead><tbody>"+
       partidos.map(p=>"<tr><td><i style='background:"+(PALETA[p]||PALETA.OTROS)+"'></i>"+esc(p)+"</td><td>"+fmt(r.A[p]||0)+"</td><td><strong>"+fmt(r.B[p]||0)+"</strong></td></tr>").join("")+"</tbody></table>"+
       (trans.length?"<p class='small-note'>Cambios más frecuentes: "+trans.map(([k,v])=>esc(k.replace("\u2192"," \u2192 "))+" ("+fmt(v)+")").join(" · ")+".</p>":"")+
-      "<p class='small-note'>Se comparan los ganadores de cada elección sobre los mismos distritos DDD de hoy; no son los distritos de su época ni un reparto de escaños.</p>");
+      "<p class='small-note'>Ganadores de cada elección sobre los distritos DDD de hoy, no un reparto de escaños.</p>");
   }
   function cmpEnlazar(){
     const a=$("cmp-a"),b=$("cmp-b"),m=$("cmp-mapa");if(!a||!b||!m)return;
