@@ -6,7 +6,7 @@
 # FECHA: 2026-12-12
 # ESTADO: candidato
 # QUÉ HACE: comprueba, construye, admite, prueba o ejecuta DDD mediante el Docker fijado del repositorio.
-# CAMBIOS 1.0.3 (reproducción por un tercero): `construir` usa `-f operacion/Dockerfile` (T-750 movió el Dockerfile y `docker build .` fallaba) y `probar` descubre en `pruebas/tests` (`-s tests` ya no existe). Nada más cambia.
+# CAMBIOS 1.0.3 (reproducción por un tercero): `construir` usa `-f operacion/Dockerfile` (T-750 movió la imagen a `operacion/` y `docker build .` fallaba) y `probar` descubre en `pruebas/tests` (`-s tests` ya no existe). Nada más cambia.
 # CAMBIOS: primera versión.
 # MOTIVO: permitir una operación local en macOS sin instalar ni modificar Python ni dependencias geoespaciales.
 # CAMBIOS 1.0.2 (T-750, D-293): el script vive en `operacion/`; la raíz del repositorio es `$(dirname …)/..`.
