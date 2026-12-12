@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1090
+Versión: 1.0.1091
 Fecha: 2026-12-12
-Alcance: Promoción de fuente — Receipt del producto territorial bajo motor/
+Alcance: T-xx — Histórico autonómico: Asturias aproximada por municipio
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-receipt-bajo-motor.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d936b0916878c220d2a60c1a3f9ae8be3f4aa230
+Cambios/motivo: entrada documentacion/registro/2026-12-12_historico-autonomicas-aproximadas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b5bac487c6ddf49a3e9f92fdc68b93b40ac6a5e4
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d936b0916878c220d2a60c1a3f9ae8be3f4aa230
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1091 · [2026-12-12 — T-xx — Histórico autonómico: Asturias aproximada por municipio](registro/2026-12-12_historico-autonomicas-aproximadas.md)
 - 1.0.1090 · [2026-12-12 — Promoción de fuente — Receipt del producto territorial bajo motor/](registro/2026-12-12_claude-receipt-bajo-motor.md)
 - 1.0.1089 · [2026-12-12 — T-xx — Ficha de publicación del comparador de legislaturas](registro/2026-12-12_ficha-comparador-legislaturas.md)
 - 1.0.1088 · [2026-12-12 — T-461b — Ficha para descubrir las leyes de capitalidad](registro/2026-12-12_claude-project-thread-5pytao.md)
