@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1070
+Versión: 1.0.1073
 Fecha: 2026-12-12
-Alcance: T-791 — nac26 mide los solapes del seccionado en EPSG:25830
+Alcance: T-785 — P77: vías de aut03, aut08, aut14 (árbol) y aut09 (Generalitat)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_t791-nac26-crs-25830.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:955b1eab9510c63e4166b39cecf672ac567cecb3
+Cambios/motivo: entrada documentacion/registro/2026-12-12_t785-via-arbol-aut03-aut08-aut14-aut09.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f6175c27536ecd357e7bb014a64b0ef912c9fc72
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:955b1eab9510c63e4166b39cecf672ac567cecb3
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1073 · [2026-12-12 — T-785 — P77: vías de aut03, aut08, aut14 (árbol) y aut09 (Generalitat)](registro/2026-12-12_t785-via-arbol-aut03-aut08-aut14-aut09.md)
+- 1.0.1072 · [2026-12-12 — T-785 — Murcia y Castilla-La Mancha: publicadas «sin cuadre oficial» (decisión del propietario, opción A)](registro/2026-12-12_t785-sin-cuadre-oficial-murcia-clm.md)
+- 1.0.1071 · [2026-12-12 — T-785 — Andalucía 2026-05: vía oficial SIEL en la P77](registro/2026-12-12_t785-andalucia-siel-via-secciones.md)
 - 1.0.1070 · [2026-12-11 — T-791 — nac26 mide los solapes del seccionado en EPSG:25830](registro/2026-12-11_t791-nac26-crs-25830.md)
 - 1.0.1069 · [2026-12-11 — T-523 — estudio de cota y certificado](registro/2026-12-11_claude-t523-cota-certificado.md)
 - 1.0.1068 · [2026-12-11 — T-777 — P80: comparativa GerryChain y redist lanzable por el Operador](registro/2026-12-11_claude-t777-p80-comparativa.md)
