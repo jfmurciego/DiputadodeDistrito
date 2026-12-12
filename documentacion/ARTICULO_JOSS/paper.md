@@ -15,7 +15,7 @@ authors:
 affiliations:
   - name: "Independent researcher"
     index: 1
-date: 8 November 2026
+date: 12 December 2026
 bibliography: paper.bib
 ---
 
@@ -31,7 +31,7 @@ DDD targets researchers in political science and geography, and civic-data pract
 
 # State of the field
 
-GerryChain [@gerrychain] implements the ReCom family of chains [@deford2021recom] over a dual graph and is the de facto reference for ensemble analysis. DDD does not replace it: it uses GerryChain as an alternative M05 engine (`documentacion/ENSEMBLES_GERRYCHAIN.md`) and adds what a country-scale study needs around it. Existing tools are, to our knowledge, oriented to US units (precincts, blocks) and US legal criteria; a contribution here would not have been feasible as a patch to them because the INE section hierarchy, the province-level seat quotas and the municipal-integrity rules are part of the problem definition rather than plug-in constraints. **PENDIENTE (autor): contrastar esta afirmación con una revisión bibliográfica y, si procede, citar herramientas alternativas (p. ej. Redistricting Analysis, otras bibliotecas de ensembles) antes del envío.**
+GerryChain [@gerrychain] implements the ReCom family of chains [@deford2021recom] over a dual graph and is the de facto reference for ensemble analysis. DDD does not replace it: it uses GerryChain as an alternative M05 engine (`documentacion/ENSEMBLES_GERRYCHAIN.md`) and adds what a country-scale study needs around it. Existing tools are, to our knowledge, oriented to US units (precincts, blocks) and US legal criteria; a contribution here would not have been feasible as a patch to them because the INE section hierarchy, the province-level seat quotas and the municipal-integrity rules are part of the problem definition rather than plug-in constraints. The sequential Monte Carlo family implemented in the R package `redist` [@mccartan2023smc; @redist] is the other main reference for ensemble analysis; DDD uses it only as a comparison baseline. **PENDIENTE (autor): contrastar la afirmación sobre herramientas orientadas a EE. UU. con una revisión bibliográfica antes del envío.**
 
 # Software design
 
@@ -39,14 +39,14 @@ Three decisions shape the design. First, *modules as verifiable state transition
 
 # Research impact statement
 
-**PENDIENTE (autor):** JOSS pide evidencia de impacto creíble o de potencial de impacto cercano (uso por terceros, citas, preprints, datos reutilizados). El repositorio solo puede aportar hechos comprobables: datos abiertos con hash (49 escenarios, 325 distritos), documentación pública y tests. No se declara aquí uso externo que no conste en ficheros.
+**PENDIENTE (autor): confirmar antes del envío.** JOSS exige evidencia de uso de investigación, al menos por los desarrolladores. Hechos que constan en el repositorio y pueden citarse: (i) datos abiertos con hash para 49 escenarios provinciales y 325 distritos (`datos/abiertos/INDEX.json`, CC-BY-4.0); (ii) mapas versionados con DOI de Zenodo (serie 10.5281/zenodo.24093967, versiones 1.0.0 y 1.1.0); (iii) un visor público con los mapas y los resultados simulados de 2023; (iv) pruebas automáticas y CI. No consta uso por terceros ni citas: no se declaran aquí.
 
 # AI usage disclosure
 
-**PENDIENTE (autor):** JOSS exige declarar el uso de herramientas de IA generativa en el software, la documentación y el paper. El historial del repositorio muestra trabajo con asistentes de código (Claude Code); el autor debe redactar el alcance real (qué partes, qué revisión humana).
+**BORRADOR (el autor debe confirmar y completar).** The software, its documentation and this paper were developed with the assistance of generative AI coding agents (Claude Code with Anthropic Claude models; **PENDIENTE: nombres y versiones exactos de los modelos usados, que no constan en un solo fichero**). The assistants wrote or modified code, tests, documentation and drafts of this text under the author's direction. The author defined the design principles (declared contracts, separation of geometry from electoral results, provenance by hash), reviewed the changes through pull requests and automated checks, and takes responsibility for the content. **PENDIENTE (autor): precisar qué partes revisó personalmente y cómo.**
 
 # Acknowledgements
 
-Territorial and population data are published by INE; official results by the Spanish Ministry of the Interior; seat tables by the BOE. **PENDIENTE:** financiación y agradecimientos.
+Territorial and population data are published by INE; official results by the Spanish Ministry of the Interior; seat tables by the BOE. No external funding is declared. **PENDIENTE (autor): confirmar financiación, conflictos de interés y publicaciones relacionadas (JOSS lo exige).**
 
 # References
