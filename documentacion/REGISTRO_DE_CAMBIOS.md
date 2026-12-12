@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1067
+Versión: 1.0.1068
 Fecha: 2026-12-12
-Alcance: T-532 — Todo sha256 publicado responde en `publicado/<sha256>`; DOI solo desde P50
+Alcance: T-777 — P80: comparativa GerryChain y redist lanzable por el Operador
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_t532-publicado-sha256.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a412eb886d113647d96410365b6c1331a4116276
+Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-t777-p80-comparativa.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:20c280e3876804a1dce28123a810843ce26ceb1f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:a412eb886d113647d96410365b6c1331a4116276
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1068 · [2026-12-11 — T-777 — P80: comparativa GerryChain y redist lanzable por el Operador](registro/2026-12-11_claude-t777-p80-comparativa.md)
 - 1.0.1067 · [2026-12-11 — T-532 — Todo sha256 publicado responde en `publicado/<sha256>`; DOI solo desde P50](registro/2026-12-11_t532-publicado-sha256.md)
 - 1.0.1066 · [2026-12-11 — Planificador — T-790 y T-791 (estudio T-523)](registro/2026-12-11_planificador-t790-t791.md)
 - 1.0.1065 · [2026-12-11 — T-513 — el tope de tokens y de linaje del libro de costes avisa, no falla](registro/2026-12-11_claude-t513-aviso-relevo.md)
