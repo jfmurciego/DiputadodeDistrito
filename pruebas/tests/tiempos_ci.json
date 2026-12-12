@@ -571,6 +571,7 @@
   "test_t666c_entradas_m01_m02": 0.5,
   "test_t670_subir_fuentes_r2": 0.1,
   "test_t676_asambleas_ceuta_melilla": 0.1,
+  "test_t532_publicado_sha256": 0.1,
   "test_t678_doi_versiones": 0.0,
   "test_t682_p75_apartadas": 0.1,
   "test_t683_espejo_ogc": 101.4,
