@@ -1,4 +1,4 @@
-## 2026-12-12 — Marca de rol por hilo en `rol_herramientas.py` 1.2.0
+## 2026-12-12 — T-518 — Marca de rol por hilo en `rol_herramientas.py` 1.2.0
 
 **Causa.** Todos los hilos del proyecto comparten un solo entorno, así que `DDD_ROL` no distingue Operador ni Planificador y el hook 1.1.0 bloquea a todos el lanzamiento y la edición del plan.
 
