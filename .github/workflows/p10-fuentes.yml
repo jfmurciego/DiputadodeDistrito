@@ -2,7 +2,7 @@
 # CLASE: interfaz humana de preparación de fuentes
 # VERSIÓN: 1.3.0
 # CAMBIOS: 1.3.0 (histórico de autonómicas, opción A del propietario 12-12): un tipo nuevo de SOLO LECTURA, «Escaños de autonómicas (solo lectura)» (`territorio` = autonomicas-escanos): `motor/herramientas/escanos_autonomicas.py ejecutar` baja los ficheros fijados del Observatorio (R2 antes que el sitio), suma los escaños de cada elección de las épocas y los deja en el resumen del job. No escribe en R2, en main ni en artefactos; sin secretos de escritura.
-# ANTERIOR: archivo/legacy/workflows/p10-fuentes_v1.2.1_20261212.yml
+# ANTERIOR (1.2.1): git:277217fadc (sin copia legacy: el límite de la poda T-585 está al tope; recuperable con git show)
 # CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.2.0: T-737: un tipo de botón nuevo, «Snapshot de EleccionesDB y subir a R2» (`territorio` = eleccionesdb), y el job aislado
 #   `p15_snapshot` (solo desde main, sin campaña): productor del snapshot que el P12 lee de `ci-productos/fijos/ddd-eleccionesdb-snapshot`
