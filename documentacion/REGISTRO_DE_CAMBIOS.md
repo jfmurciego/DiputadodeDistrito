@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1080
+Versión: 1.0.1081
 Fecha: 2026-12-12
-Alcance: R2 — Copias de los paquetes P10 por edición preparadas
+Alcance: Planificador — D-309: plan B de la CI
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-copias-p10-por-edicion.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:61510e7c0a05b3547a831daf2d838e0a91d7578d
+Cambios/motivo: entrada documentacion/registro/2026-12-12_planificador-d309.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2c06615f1d53d60261880465012586888240fb12
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:61510e7c0a05b3547a831daf2d838e0a91d7578d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1081 · [2026-12-12 — Planificador — D-309: plan B de la CI](registro/2026-12-12_planificador-d309.md)
 - 1.0.1080 · [2026-12-11 — R2 — Copias de los paquetes P10 por edición preparadas](registro/2026-12-11_claude-copias-p10-por-edicion.md)
 - 1.0.1079 · [2026-12-12 — T-777 — P80 comparativa: instala R y redist](registro/2026-12-12_claude-t777-instalar-r.md)
 - 1.0.1078 · [2026-12-12 — T-784 — M04: el puente intramunicipal declarado une el municipio en la comprobación de acreditados](registro/2026-12-12_claude-t784-puente-intramunicipal.md)
