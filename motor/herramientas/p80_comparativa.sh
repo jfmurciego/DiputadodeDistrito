@@ -1,13 +1,14 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # FICHERO: motor/herramientas/p80_comparativa.sh
-# VERSIÓN: 1.0.0
-# ANTERIOR: ninguna (fichero nuevo, T-777)
-# FECHA: 2026-12-11
+# VERSIÓN: 1.1.0
+# CAMBIOS: 1.1.0 — el estado M06 se baja de arc-p/m06 (estado_m06_r2.py) y, si no está, de ci-productos como antes.
+# ANTERIOR: archivo/legacy/herramientas/p80_comparativa_v1.0.0_20261211.sh
+# FECHA: 2026-12-12
 # ESTADO: candidato
 # QUÉ HACE: paso del job `comparar_p30` de P80 («comparativa GerryChain y redist»), solo lectura. `PARES` = pares territorio:run separados
 #   por comas. Por cada par: nombre e identidad del estado M06 (comparar_particion_p30.py --producto), bajada de R2 con esa identidad
-#   (producto_r2.py bajar --identidad), exportación del caso (exportar_caso_comparativa.py) y comparativa del plan canónico con una cadena
+#   (estado_m06_r2.py: arc-p/m06; si no, producto_r2.py bajar --identidad), exportación del caso (exportar_caso_comparativa.py) y comparativa del plan canónico con una cadena
 #   ReCom de GerryChain y, si hay Rscript con redist, con SMC (comparativa_smc_gerrychain.py). Tabla al log (stdout) y a
 #   $GITHUB_STEP_SUMMARY; JSON en $RUNNER_TEMP/comparativa-<t>-<run>. Un par que falla no para los demás, pero el paso sale con 2.
 #   `COMPARATIVA_INSTALAR=1` instala GerryChain (lock de producción) y PyYAML; `COMPARATIVA_PASOS`, `COMPARATIVA_SIMULACIONES` y `COMPARATIVA_SEMILLA` fijan la cadena (2000, 100, 1). `P80_BAJAR` solo lo usan los tests.
@@ -36,8 +37,10 @@ for par in "${pares[@]}"; do
   if [[ -n "${P80_BAJAR:-}" ]]; then
     "$P80_BAJAR" "$run" "$nombre" "$ident" "$dir/estado" || { echo "::error::P80_COMPARATIVA_SIN_ESTADO: $nombre"; rc=2; continue; }
   else
-    GITHUB_OUTPUT=/dev/null "$PY" motor/herramientas/producto_r2.py bajar --run "$run" --nombre "$nombre" --identidad "$ident" --destino "$dir/estado" \
-      || { echo "::error::P80_COMPARATIVA_SIN_ESTADO: $nombre (run $run) no se pudo bajar de R2 con su identidad"; rc=2; continue; }
+    # T-777: el estado M06 de las campañas está en arc-p/m06 (almacen_m06_r2.py conservar); el de ci-productos/territorial solo existe para aut03.
+    "$PY" motor/herramientas/estado_m06_r2.py --nombre "$nombre" --sha256 "$ident" --destino "$dir/estado" \
+      || GITHUB_OUTPUT=/dev/null "$PY" motor/herramientas/producto_r2.py bajar --run "$run" --nombre "$nombre" --identidad "$ident" --destino "$dir/estado" \
+      || { echo "::error::P80_COMPARATIVA_SIN_ESTADO: $nombre (run $run) no está en arc-p/m06 ni en ci-productos con su identidad"; rc=2; continue; }
   fi
   "$PY" motor/herramientas/exportar_caso_comparativa.py --territorio "$t" --estado "$dir/estado" --salida "$dir/caso.json" || { rc=2; continue; }
   "$PY" motor/herramientas/comparativa_smc_gerrychain.py "$dir/caso.json" --salida "$dir/salida" \
