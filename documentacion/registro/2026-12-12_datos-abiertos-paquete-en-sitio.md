@@ -4,4 +4,4 @@
 
 **Cambio.** `p40-publicacion.yml` 1.15.1 → 1.15.2 (**fichero compartido**): tras `--materializar`, `empaquetar` y `validar` sobre `/tmp/site-candidate/datos` (el paso falla si algo no cuadra con `INDEX.json`). Copia 1.15.1 a `archivo/legacy/workflows/`; poda `metricas-proceso_v1.0.1` (sin citas) (límite de T-585).
 
-**Pendiente.** Licencia: la vigente en el paquete es CC BY 4.0; a la espera de la elección del propietario. Sin publicar (solo la P40 con ficha).
+**Licencia.** CC BY 4.0, confirmada por el propietario (12-12). Sin publicar: la P40 va con su ficha.
