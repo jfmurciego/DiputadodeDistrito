@@ -1,41 +1,35 @@
 # Artículo JOSS — requisitos y pendientes
 
-**Versión:** 1.0.0
-**Fecha:** 2026-11-08
-**Anterior:** ninguno — documento nuevo
-**Tarea:** T-94b (borrador; no se envía)
+**Versión:** 2.0.0
+**Fecha:** 2026-12-12
+**Anterior:** 1.0.0 (2026-11-08)
+**Motivo:** licencia AGPL-3.0 ya aplicada (D-301, PR 1511) y requisitos de JOSS comprobados en joss.readthedocs.io/en/latest/submitting.html (12-12).
 
-## 1. Requisitos de JOSS — NO VERIFICADOS
+## 1. Requisitos de JOSS (verificados el 12-12)
 
-No se pudo consultar joss.theoj.org ni joss.readthedocs.io desde la sesión (proxy: 403). Lo siguiente es lo que recuerda el
-redactor y **debe confirmarse en las páginas «Submitting», «Paper format» y «Review criteria»** antes de enviar:
-
-| Requisito (a confirmar) | Estado en el repo |
+| Requisito | Estado |
 |---|---|
-| Licencia aprobada por la OSI, con fichero `LICENSE` en el repositorio | **FALTA `LICENSE`.** `CITATION.cff` y `.zenodo.json` declaran Apache-2.0 pero no hay fichero. Decisión del propietario. |
-| Repositorio público y abierto, con incidencias (issues) habilitadas | Público (repo-code en `CITATION.cff`); comprobar issues. |
-| Software de investigación con ámbito sustancial (esfuerzo no trivial) | Plausible: ~72 000 líneas Python en `ddd_core`/`modulos`/`herramientas`, 329 ficheros de test. |
-| Documentación: instalación, uso, ejemplo, guía de contribución, API | Hay `documentacion/INSTALACION_LOCAL.md` y `documentacion/documentacion_publica/`; **falta `.github/CONTRIBUTING.md` y código de conducta** (comprobar). |
-| Tests automatizados | Sí (`pruebas/tests/`, CI «pruebas»). |
-| Historial de desarrollo y versiones | El historial git visible empieza el 2026-11-07 (50 commits); **sin etiquetas (tags)**. JOSS suele pedir historia pública sostenida (≈6 meses, a confirmar): posible problema. |
-| Paper breve (≈250–1000 palabras), con secciones Summary, Statement of need, State of the field, Software design, Research impact, AI usage disclosure | Borrador en `paper.md` (hay secciones nuevas que JOSS ha ido añadiendo: confirmar la lista actual). |
-| Sin software ya publicado como solo-wrapper, ni «dump» de datos | Riesgo: el valor está en el contrato y la procedencia; explicarlo. |
+| Licencia OSI | **Cumple**: `LICENSE` es AGPL-3.0. |
+| Repositorio clonable sin registro e incidencias abiertas | **Cumple**: público, `has_issues` activo. |
+| Ámbito de investigación no trivial | Plausible (motor, contrato, datos con hash). |
+| **Público más de 6 meses, con desarrollo activo en ese tiempo** | **BLOQUEO.** El repositorio se creó el 2026-09-10; D-91/D-96 lo pasaron o planearon a privado y D-94 decía «sin JOSS ni OSF». Hace falta la fecha desde la que es público de forma continua: el envío no es posible antes de ese día + 6 meses (como pronto marzo de 2027). Un envío antes se rechaza («not yet»). |
+| Evidencia de investigación (no futura) | Parcial: datos, DOI de mapas, visor. Sin uso por terceros ni citas. |
+| Autor único: varias señales de prácticas abiertas | `.github/CONTRIBUTING.md`, `.github/CODE_OF_CONDUCT.md`, tests y CI, documentación: hay. **Faltan versión etiquetada del motor** (hay tags de mapas, no del código) y registro de cambios público de versiones. |
+| Declaración de uso de IA (modelos con versión, partes, revisión humana) | Borrador en `paper.md`; el autor debe completar. |
+| Conflictos de interés, financiación, publicaciones relacionadas | Pendiente (autor). |
+| Software sin dependencias propietarias | Cumple (Python, GerryChain, NetworkX). |
 
-## 2. Qué falta para poder enviarlo
+## 2. Qué falta para enviar
 
-1. **Fichero `LICENSE`** (Apache-2.0 u otra OSI) coherente con `CITATION.cff` y `.zenodo.json` — decisión del propietario.
-2. **Versión etiquetada** (versión 4.9.0, unificada en `CITATION.cff` por T-127) y **release**; lo publica el propietario.
-3. **DOI de Zenodo**: HUECO. No existe en ningún fichero; se obtiene al archivar la release. No inventado.
-4. **Autores y afiliación**: nombre y ORCID están en `CITATION.cff` (0009-0002-4434-959X); falta afiliación. ¿Coautores/colaboradores?
-5. **Historia pública**: confirmar el criterio de antigüedad de JOSS frente al historial desde 2026-11-07.
-6. **Impacto** (Research impact statement) y **declaración de uso de IA**: las redacta el autor.
-7. **Revisión bibliográfica** del «state of the field»; `paper.bib` solo tiene DeFord–Duchin–Solomon (2021) y GerryChain; **comprobar DOI y metadatos** (escritos de memoria; ninguna cifra del proyecto lo está).
-8. Documentación: `.github/CONTRIBUTING.md`, código de conducta, ejemplo mínimo reproducible, guía de uso; revisar que el repo es instalable según JOSS.
-9. Aviso de derechos de datos INE/Interior (`.zenodo.json` ya advierte); decidir qué se archiva.
-10. Compilar el paper con el flujo de JOSS (Docker `openjournals/inara`) — no probado aquí.
+1. Confirmar desde cuándo es público el repositorio (historial de visibilidad en los ajustes de GitHub) y fijar la fecha mínima de envío.
+2. Etiquetar y publicar una versión del motor bajo AGPL (la hace el propietario; no se hace en esta PR).
+3. Completar en `paper.md` las secciones marcadas PENDIENTE (impacto, IA, financiación, conflictos).
+4. Comprobar los DOI de `paper.bib` (Crossref está bloqueado desde la sesión de trabajo).
+5. Compilar el paper con el flujo de JOSS (Docker `openjournals/inara`), no probado aquí.
+6. El envío lo hace el propietario.
 
 ## 3. Origen de las cifras del paper
-- 49 escenarios y 325 distritos: suma de `n_distritos` en `datos/abiertos/INDEX.json` (licencia CC-BY-4.0 en el mismo fichero).
+- 49 escenarios y 325 distritos: suma de `n_distritos` en `datos/abiertos/INDEX.json`.
 - Límites 0.80 / 1.75 / 0.12: `documentacion/POLITICA_K_LIMITES_Y_ESQUEMA.md` y `documentacion/CONTRATO_TERRITORIO.md`.
 - GerryChain 1.0.0 y NetworkX 3.6.1: `operacion/requirements-gerrychain-m05.lock`.
-- Líneas y tests: recuento local del 2026-11-08 (`ddd_core`, `modulos`, `herramientas`; `pruebas/tests/*.py`).
+- Líneas de código y tests: recuento local del 2026-11-08; **recontar antes del envío**.
