@@ -75,3 +75,4 @@ p90-automatico.yml	limpiar_pruebas	publicacion	R2_PRUEBAS_ACCESS_KEY_ID,R2_PRUEB
 p90-automatico.yml	publicar_web	publicacion	R2_SITIO_ACCESS_KEY_ID,R2_SITIO_SECRET_ACCESS_KEY
 p80-verificacion-motor.yml	comparar_p30	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p70-archivo.yml	reagregar_votos_aut	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
+p70-archivo.yml	copiar_p10_por_edicion	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY

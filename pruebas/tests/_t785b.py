@@ -1,8 +1,8 @@
-"""P70 1.7.0: deshace en memoria SOLO la acción nueva «P71 Copiar paquetes P10 a su edición» (opción y job `copiar_p10_por_edicion`) para comparar con
+"""P70 1.7.0: deshace en memoria SOLO la acción nueva «P78 Copiar paquetes P10 a su edición» (opción y job `copiar_p10_por_edicion`) para comparar con
 las copias congeladas anteriores. Si no está exactamente una vez, falla (control negativo)."""
 import copy
 
-ACCION = "P71 Copiar paquetes P10 a su edición"
+ACCION = "P78 Copiar paquetes P10 a su edición"
 JOB = "copiar_p10_por_edicion"
 DESCRIPCION_ANTERIOR = 'Solo «P73 Podar»: marcado = simulación (no borra); desmarcado = borra de verdad (irreversible, entorno produccion)'
 

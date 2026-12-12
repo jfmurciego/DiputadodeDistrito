@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
 # VERSIÓN: 1.7.0
-# CAMBIOS 1.7.0: acción nueva «P71 Copiar paquetes P10 a su edición» (job `copiar_p10_por_edicion`, entorno sin secretos nuevos, un solo escritor en R2): `motor/herramientas/copiar_p10_por_edicion.py` copia en el servidor de R2 cada paquete de `arc-e/paquetes-p10/` a `fuentes/por-territorio/<ámbito>/<territorio>/<edición>/paquete.zip` con su manifiesto (D-198); no pisa, no baja y no borra. `simular` marcado (por defecto) solo lee; desmarcado copia, con el sha256 de la lista fijado en archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_COPIAS_P10.txt. Las demás acciones, idénticas.
+# CAMBIOS 1.7.0: acción nueva «P78 Copiar paquetes P10 a su edición» (job `copiar_p10_por_edicion`, entorno sin secretos nuevos, un solo escritor en R2): `motor/herramientas/copiar_p10_por_edicion.py` copia en el servidor de R2 cada paquete de `arc-e/paquetes-p10/` a `fuentes/por-territorio/<ámbito>/<territorio>/<edición>/paquete.zip` con su manifiesto (D-198); no pisa, no baja y no borra. `simular` marcado (por defecto) solo lee; desmarcado copia, con el sha256 de la lista fijado en archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_COPIAS_P10.txt. Las demás acciones, idénticas.
 # ANTERIOR: archivo/legacy/workflows/p70-archivo_v1.6.2_20261211.yml
 # CAMBIOS: 1.6.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p70-archivo_v1.6.0_20261206.yml
@@ -112,9 +112,9 @@ on:
           - 'P75 Doble vuelta desde R2'
           - 'P76 Subir al archivo las fuentes del índice que faltan'
           - 'P77 Reagregar votos aut con el mapa vigente'
-          - 'P71 Copiar paquetes P10 a su edición'
+          - 'P78 Copiar paquetes P10 a su edición'
       simular:
-        description: '«P73 Podar» y «P71 Copiar paquetes P10 a su edición»: marcado = simulación (no escribe ni borra); desmarcado = P73 borra de verdad (irreversible, entorno produccion) y P71 copia (solo crea objetos nuevos)'
+        description: '«P73 Podar» y «P78 Copiar paquetes P10 a su edición»: marcado = simulación (no escribe ni borra); desmarcado = P73 borra de verdad (irreversible, entorno produccion) y P71 copia (solo crea objetos nuevos)'
         required: false
         type: boolean
         default: true
@@ -1248,7 +1248,7 @@ jobs:
 
   # ---- P71 copiar los paquetes P10 a su ruta por edición (D-198): requisito de la poda de arc-e/paquetes-p10/
   copiar_p10_por_edicion:
-    if: ${{ inputs.accion == 'P71 Copiar paquetes P10 a su edición' }}
+    if: ${{ inputs.accion == 'P78 Copiar paquetes P10 a su edición' }}
     name: Copiar los paquetes P10 a su ruta por edición
     runs-on: ubuntu-24.04
     timeout-minutes: 30

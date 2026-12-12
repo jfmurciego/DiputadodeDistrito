@@ -15,12 +15,12 @@ Herramienta: `motor/herramientas/copiar_p10_por_edicion.py` 1.0.0.
 
 ## Pasos (Operador)
 1. Comprobar que la PR de la herramienta está en `main` con `pruebas` en verde, (P70 1.7.0 con la acción nueva).
-2. Simulación (sin frase; solo lee): lanzar P70 con la acción «P71 Copiar paquetes P10 a su edición» y `simular` marcada. Debe dar 120 filas, estados `COPIARIA`; cualquier `FALTA_ORIGEN` = ese paquete no está en `arc-e/` y hay que archivarlo de nuevo con P71 (solo si su `ddd-source-package` no ha caducado): parar e informar.
+2. Simulación (sin frase; solo lee): lanzar P70 con la acción «P78 Copiar paquetes P10 a su edición» y `simular` marcada. Debe dar 120 filas, estados `COPIARIA`; cualquier `FALTA_ORIGEN` = ese paquete no está en `arc-e/` y hay que archivarlo de nuevo con P71 (solo si su `ddd-source-package` no ha caducado): parar e informar.
 3. Con la frase: la misma acción con `simular` desmarcada (usa el sha de la lista fijado en `SHA256_COPIAS_P10.txt`). Esperado: 120 `COPIADA` (o `YA_COPIADA` en un reintento). Salida 1 = alguna fila falló (`EDICION_CAMBIADA`, `COPIA_DISTINTA`, `MANIFIESTO_DISTINTO`, `FALTA_ORIGEN`): no se reintenta una causa no transitoria; informar.
 4. Comprobar con la simulación de la poda (`podar_r2.py`, simulada) que ya no sale `ARC_E_P10_SIN_COPIA_POR_EDICION`. No fijar ni lanzar la poda aquí.
 
 ## Cómo se lanza
-P70 Archivo 1.7.0, acción «P71 Copiar paquetes P10 a su edición» (job `copiar_p10_por_edicion`, grupo `archivar-artefactos-r2`). Casilla `simular` marcada (por defecto) = simulación, solo lee; desmarcada = copia, con el sha256 de la lista leído de `archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_COPIAS_P10.txt`. Workflow compartido: el grupo de concurrencia encola otras escrituras de R2.
+P70 Archivo 1.7.0, acción «P78 Copiar paquetes P10 a su edición» (job `copiar_p10_por_edicion`, grupo `archivar-artefactos-r2`). Casilla `simular` marcada (por defecto) = simulación, solo lee; desmarcada = copia, con el sha256 de la lista leído de `archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_COPIAS_P10.txt`. Workflow compartido: el grupo de concurrencia encola otras escrituras de R2.
 
 ## Cierre
 Estado: PREPARADA. Último uso: —.
