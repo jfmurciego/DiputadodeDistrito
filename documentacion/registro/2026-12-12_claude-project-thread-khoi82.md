@@ -1,4 +1,4 @@
-# Plan B del coste de la CI si el repositorio deja de ser público
+## 2026-12-12 — D-309 — Plan B del coste de la CI si el repositorio deja de ser público
 
 - Decisión del propietario (12-12, tarjeta en el chat del proyecto): «Runner propio para todo».
 - Alcance: solo se aplica si el repositorio pasa a privado. Mientras siga público (D-255) no cambia nada.
