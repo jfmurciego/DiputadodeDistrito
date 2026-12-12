@@ -5,7 +5,7 @@ FECHA: 2026-12-12
 ESTADO: PREPARADA (sin frase del propietario; no se ha lanzado nada)
 MOTIVO: histórico de autonómicas del ciclo anterior, opción A del propietario (12-12): K de cada época = escaños oficiales de esa legislatura. El repositorio solo tiene votos; los escaños están en los ficheros `hauteskundea/` del Observatorio (fuente secundaria, D-259) y la nube no llega a ese host.
 
-- Naturaleza: NO es campaña D-52 ni publicación. Solo lectura: no escribe en R2, en `main` ni en artefactos; sin secretos de escritura.
+- Naturaleza: NO es campaña D-52 ni publicación. Solo lectura: no usa secretos, no escribe en R2, en `main` ni en artefactos.
 - Frase literal del propietario: PENDIENTE. Debe ser: «Autorizo la lectura de escaños de autonómicas tal como figura en la ficha 2026-12-12_escanos-autonomicas.»
 - Caducidad: 48 h desde la frase. Coste: 1 ejecución de P10 (unos minutos, ≤ 15 min de Actions); reintentos: 2 (solo transitorios).
 - Condición previa: el workflow `p10-fuentes.yml` 1.3.0 y `escanos_autonomicas.py` fusionados en `main`.
