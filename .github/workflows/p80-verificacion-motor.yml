@@ -1,7 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p80-verificacion-motor.yml
-# VERSIÓN: 1.5.0
-# CAMBIOS: 1.5.0 (T-754, D-295): alcance nuevo «huellas del motor» en el job de solo lectura `comparar_p30` (condición c; sin job ni llaves nuevas: pasos condicionados al alcance; volcado de huellas de la rama y de main, mudanza huellas/blobs y checkpoints de R2 con `comparar_huellas_motor.py`); rutas de datos con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# VERSIÓN: 1.6.0
+# CAMBIOS: 1.6.0 (T-777): alcance nuevo «comparativa GerryChain y redist» en el job de solo lectura `comparar_p30` (pasos condicionados; sin job ni llaves nuevas): baja el estado M06 de cada par territorio:run, exporta el caso (`exportar_caso_comparativa.py`) y compara el plan canónico con una cadena ReCom de GerryChain y, si la imagen tuviera R con redist, con SMC (`p80_comparativa.sh`). No escribe en R2 ni en main. Los demás alcances, idénticos.
+# ANTERIOR (1.5.0): archivo/legacy/workflows/p80-verificacion-motor_v1.5.0_20261207.yml
+# CAMBIOS 1.5.0: 1.5.0 (T-754, D-295): alcance nuevo «huellas del motor» en el job de solo lectura `comparar_p30` (condición c; sin job ni llaves nuevas: pasos condicionados al alcance; volcado de huellas de la rama y de main, mudanza huellas/blobs y checkpoints de R2 con `comparar_huellas_motor.py`); rutas de datos con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p80-verificacion-motor_v1.4.0_20261207.yml
 # ANTERIOR (1.4.0): archivo/legacy/workflows/p80-verificacion-motor_v1.3.0_20261205.yml
 # CAMBIOS 1.4.0: T-748 (D-289): opción nueva del botón `alcance` = «comparar con el publicado» y job `comparar_p30` (solo lectura, contents: read,
@@ -20,7 +22,7 @@
 #   («motor vigente»), los permisos, la concurrencia y los otros tres jobs, idénticos.
 # CAMBIOS 1.0.1: T-553 (Seguridad 4): cada job declara su bloque `permissions:` explícito y mínimo: los cuatro jobs con `contents: read`. Ningún job gana permisos; disparadores, pasos e `if`, idénticos.
 # NOMBRE DE VERSIÓN: P80 Verificación del motor
-# FECHA: 2026-12-07
+# FECHA: 2026-12-11
 # ESTADO: candidato
 # QUÉ HACE: único punto de entrada de la verificación del motor (D-129 a D-132, migración paso 3). Solo manual, sin programación. Botón:
 #   `alcance` = «motor vigente» (por defecto: jobs plan + competicion + aceptacion; función D8 y 10 cadenas FIJADAS en el código, PYTHONHASHSEED=0)
@@ -44,7 +46,7 @@ on:
         description: 'motor vigente = competición del motor actual y su aceptación; motor anterior = batería de comprobación del motor antiguo; comparar con el publicado = partición de los candidatos del P30 de un run frente al mapa publicado (solo lectura); huellas del motor = huellas M05/motor/motor2 de la rama frente a main y a los checkpoints de R2 (solo lectura)'
         required: false
         type: choice
-        options: [motor vigente, motor anterior, comparar con el publicado, huellas del motor]
+        options: [motor vigente, motor anterior, comparar con el publicado, huellas del motor, comparativa GerryChain y redist]
         default: motor vigente
       territorios:
         description: 'Códigos de territorio separados por comas; vacío = los 71. Con «comparar con el publicado»: pares territorio:run (aut02:47557396352,…)'
@@ -338,7 +340,7 @@ jobs:
   comparar_p30:
     permissions: {contents: read}
     name: Comparar el P30 con el publicado
-    if: ${{ inputs.alcance == 'comparar con el publicado' || inputs.alcance == 'huellas del motor' }}  # T-754: «huellas del motor» reutiliza este job de solo lectura (sin llaves nuevas)
+    if: ${{ inputs.alcance == 'comparar con el publicado' || inputs.alcance == 'huellas del motor' || inputs.alcance == 'comparativa GerryChain y redist' }}  # T-754: «huellas del motor» reutiliza este job de solo lectura (sin llaves nuevas)
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
@@ -358,12 +360,23 @@ jobs:
           R2_BUCKET: ${{ vars.R2_BUCKET }}
         run: bash motor/herramientas/p80_comparar_p30.sh
       - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
-        if: ${{ inputs.alcance == 'huellas del motor' }}
+        if: ${{ inputs.alcance == 'huellas del motor' || inputs.alcance == 'comparativa GerryChain y redist' }}
         with:
           python-version: '3.11'
       - name: Dependencias del motor (T-754)
         if: ${{ inputs.alcance == 'huellas del motor' }}
         run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
+      - name: Comparativa del plan canónico con GerryChain y redist (solo lectura) (T-777)
+        if: ${{ inputs.alcance == 'comparativa GerryChain y redist' }}
+        shell: bash
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          COMPARATIVA_INSTALAR: '1'
+        run: bash motor/herramientas/p80_comparativa.sh
       - name: Volcar las huellas de la rama y de main y compararlas (T-754)
         if: ${{ inputs.alcance == 'huellas del motor' }}
         shell: bash

@@ -1,9 +1,10 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.18.0
- * FECHA: 2026-12-11
+ * VERSIÓN: 1.19.0
+ * FECHA: 2026-12-12
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.17.0_20261211.js (historial 1.0.0-1.17.0 en esa copia y en las anteriores de legacy)
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.18.0_20261212.js (historial 1.0.0-1.18.0 en esa copia y en las anteriores de legacy)
+ * CAMBIOS: 1.19.0 (T-785): aviso «Sin cuadre oficial: <motivo>» cuando el INDEX trae `excepcion.tipo = sin_cuadre_oficial` (Murcia y Castilla-La Mancha); se suma al aviso de fuente (archivo) con « · ».
  * CAMBIOS: 1.18.0 (D-302): al elegir una general anterior a 2023 con mapas de su época, el Explorar pinta ya «Distritos de su época» (el botón #epoca-toggle los quita) y el pie de la línea de tiempo dice en cuántas provincias hay mapa y cuáles faltan (p. ej. Alicante): el selector tolera provincias ausentes.
  * CAMBIOS: 1.17.0 (T-599 PR 5b, D-125/D-154): capa «Distritos de su época» (historico_m08 de viewer-results.json) y botón #epoca-toggle; body[data-epoca] para las pruebas.
  * MOTIVO: T-423, la V4 es la portada de la autora + la V3 completa enriquecida con la doble vuelta (decisión del propietario, 19-11). */
@@ -966,7 +967,8 @@
   function renderFuenteAviso(){
     const a=$("fuente-aviso");if(!a)return;
     const t=S.scope==="autonomico"&&S.region&&DVD.indice&&window.DV?DV.entrada(DVD.indice,S.region):null;
-    const exc=t?AVISO_EXCEPCION[t.excepcion?.tipo]:null,txt=t?(AVISO_FUENTE[t.procedencia]||exc):null;
+    const sc=t?.excepcion?.tipo==="sin_cuadre_oficial"&&t.excepcion.referencia?"Sin cuadre oficial: "+t.excepcion.referencia:null;
+    const exc=t?(sc||AVISO_EXCEPCION[t.excepcion?.tipo]):null,txt=t?(sc?[AVISO_FUENTE[t.procedencia],sc].filter(Boolean).join(" · "):(AVISO_FUENTE[t.procedencia]||exc)):null;
     a.textContent=txt||"";a.hidden=!txt;a.classList?.toggle("fuente-aviso--suave",t?.procedencia==="secundaria"||(!AVISO_FUENTE[t?.procedencia]&&!!exc));
   }
   function refresh(){

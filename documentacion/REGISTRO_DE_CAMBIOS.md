@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1054
-Fecha: 2026-12-11
-Alcance: coordinador — Lecciones del 10-11/12 (T-784)
+Versión: 1.0.1076
+Fecha: 2026-12-12
+Alcance: T-777 — P80 comparativa: el plan de GerryChain se leía mal
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-lecciones-cierre-1211.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:95e304f654a0fb5ee7dad2597afa20fe4bdc0a6d
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t777-gerrychain-plan.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b30721682ccb22fb54cd260f9369cb4f11148b7b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,28 @@ Anterior: git:95e304f654a0fb5ee7dad2597afa20fe4bdc0a6d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1076 · [2026-12-12 — T-777 — P80 comparativa: el plan de GerryChain se leía mal](registro/2026-12-12_claude-t777-gerrychain-plan.md)
+- 1.0.1075 · [2026-12-12 — T-777 — P80 comparativa: el estado M06 se baja de arc-p/m06](registro/2026-12-12_claude-t777-estado-arcp.md)
+- 1.0.1074 · [2026-12-11 — T-790 — Sevilla: el óptimo de partidas es 9 con la población de 2025](registro/2026-12-11_claude-project-thread-p7bjfs.md)
+- 1.0.1073 · [2026-12-12 — T-785 — P77: vías de aut03, aut08, aut14 (árbol) y aut09 (Generalitat)](registro/2026-12-12_t785-via-arbol-aut03-aut08-aut14-aut09.md)
+- 1.0.1072 · [2026-12-12 — T-785 — Murcia y Castilla-La Mancha: publicadas «sin cuadre oficial» (decisión del propietario, opción A)](registro/2026-12-12_t785-sin-cuadre-oficial-murcia-clm.md)
+- 1.0.1071 · [2026-12-12 — T-785 — Andalucía 2026-05: vía oficial SIEL en la P77](registro/2026-12-12_t785-andalucia-siel-via-secciones.md)
+- 1.0.1070 · [2026-12-11 — T-791 — nac26 mide los solapes del seccionado en EPSG:25830](registro/2026-12-11_t791-nac26-crs-25830.md)
+- 1.0.1069 · [2026-12-11 — T-523 — estudio de cota y certificado](registro/2026-12-11_claude-t523-cota-certificado.md)
+- 1.0.1068 · [2026-12-11 — T-777 — P80: comparativa GerryChain y redist lanzable por el Operador](registro/2026-12-11_claude-t777-p80-comparativa.md)
+- 1.0.1067 · [2026-12-11 — T-532 — Todo sha256 publicado responde en `publicado/<sha256>`; DOI solo desde P50](registro/2026-12-11_t532-publicado-sha256.md)
+- 1.0.1066 · [2026-12-11 — Planificador — T-790 y T-791 (estudio T-523)](registro/2026-12-11_planificador-t790-t791.md)
+- 1.0.1065 · [2026-12-11 — T-513 — el tope de tokens y de linaje del libro de costes avisa, no falla](registro/2026-12-11_claude-t513-aviso-relevo.md)
+- 1.0.1064 · [2026-12-11 — T-784 — M04 respeta la acreditación de municipio no conexo en la validación de entradas](registro/2026-12-11_claude-t784-m04-acreditacion-entradas.md)
+- 1.0.1063 · [2026-12-11 — T-526 — estudio: distritos fuera de tolerancia con la población de otro año](registro/2026-12-11_claude-project-thread-c8c66t.md)
+- 1.0.1062 · [2026-12-11 — T-778 — Informe de normalidad del motor](registro/2026-12-11_claude-t778-informe-normalidad.md)
+- 1.0.1061 · [2026-12-11 — T-777 — Comparativa del plan canónico con GerryChain y redist](registro/2026-12-11_claude-t777-comparativa-smc.md)
+- 1.0.1060 · [2026-12-11 — T-543 — Diseño del ejecutor único (solo documento)](registro/2026-12-11_t543-diseno-ejecutor-unico.md)
+- 1.0.1059 · [2026-12-11 — Planificador — el propietario no revisa ni fusiona PR](registro/2026-12-11_planificador-regla-fusion.md)
+- 1.0.1058 · [2026-12-11 — Motor de mapas — Plan de medición de los parches restantes](registro/2026-12-11_claude-plan-medicion-parches.md)
+- 1.0.1057 · [2026-12-11 — Operador — adelanto parcial de la ficha «semana autónoma 2»](registro/2026-12-11_claude-project-thread-ij7bgb.md)
+- 1.0.1056 · [2026-12-11 — Operador — borrado de 7 ejecuciones y ampliación del adelanto](registro/2026-12-11_claude-project-thread-borrado.md)
+- 1.0.1055 · [2026-12-11 — T-551 — Guía de ajustes de GitHub como lista corta con enlaces](registro/2026-12-11_claude-project-thread-7vxd0z.md)
 - 1.0.1054 · [2026-12-11 — coordinador — Lecciones del 10-11/12 (T-784)](registro/2026-12-11_claude-lecciones-cierre-1211.md)
 - 1.0.1053 · [2026-12-11 — Planificador — D-301 aplicada](registro/2026-12-11_planificador-d301-aplicada.md)
 - 1.0.1052 · [2026-12-11 — coordinador — ESTADO.md: 14 temas fijos](registro/2026-12-11_claude-project-thread-55ofin.md)

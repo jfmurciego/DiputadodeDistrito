@@ -37,6 +37,7 @@ Autocomprobación en tu propio turno (no es un vigilante): al empezar cada turno
 3. Crea tu sucesora con `create_session` (modelo y esfuerzo de tu rol en `motor/configuracion/presupuesto_ventana.json`, siempre `model` y `effort` explícitos, y el repositorio); su prompt carga la skill `coordinador` y lee el traspaso y los ids.
 4. Avisa con `send_message` a los otros dos roles (Planificador y Operador), no a ti.
 5. La sucesora confirma que ha leído y archiva a la predecesora.
+Al anotar el coste de un chat (`libro_costes.py --anotar`), pasa `--tokens` (`used_tokens`) y `--linaje` (`lineage.depth`) de `get_session` (T-513): más de 200.000 tokens o linaje 6 sale como AVISO (`::warning::`, no error): haz el relevo.
 Relevo de implementadores: lo hace el Coordinador igual; la PR y su registro hacen de traspaso.
 Límite de linaje: `create_session` tiene tope de profundidad (hoy 8); la profundidad es `lineage.depth` de `get_session` («lineage depth 6, limit 8»). En profundidad 7 o más NO crees sucesora: deja el
 traspaso y el prompt listos en él y avisa al propietario al momento con notificación al móvil (D-122) para que abra un chat nuevo.
