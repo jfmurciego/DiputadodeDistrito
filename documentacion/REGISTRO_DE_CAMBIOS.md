@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1078
+Versión: 1.0.1079
 Fecha: 2026-12-12
-Alcance: T-784 — M04: el puente intramunicipal declarado une el municipio en la comprobación de acreditados
+Alcance: T-777 — P80 comparativa: instala R y redist
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t784-puente-intramunicipal.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:96b8d879e5d6d12221cff3539675443fe80082ef
+Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-t777-instalar-r.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5eff0e149d53b5a50f614e1eb1e23b725dc1bfee
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:96b8d879e5d6d12221cff3539675443fe80082ef
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1079 · [2026-12-12 — T-777 — P80 comparativa: instala R y redist](registro/2026-12-12_claude-t777-instalar-r.md)
 - 1.0.1078 · [2026-12-12 — T-784 — M04: el puente intramunicipal declarado une el municipio en la comprobación de acreditados](registro/2026-12-12_claude-t784-puente-intramunicipal.md)
 - 1.0.1077 · [2026-12-12 — T-522 — P80: el CLI aws no corría dentro de la imagen](registro/2026-12-12_claude-t522-p80-aws-en-imagen.md)
 - 1.0.1076 · [2026-12-12 — T-777 — P80 comparativa: el plan de GerryChain se leía mal](registro/2026-12-12_claude-t777-gerrychain-plan.md)
