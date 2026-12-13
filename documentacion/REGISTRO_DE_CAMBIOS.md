@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1097
+Versión: 1.0.1098
 Fecha: 2026-12-13
-Alcance: T-518 — Marca de rol por hilo en `rol_herramientas.py` 1.2.0
+Alcance: reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_marca-rol-hilo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9c8dba5367c43b3204b8bf118c8f3c22d1104a8c
+Cambios/motivo: entrada documentacion/registro/2026-12-12_reproduccion-tercero.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8131e7941eb8f1a66fdf1c254ce8a6beef55d812
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:9c8dba5367c43b3204b8bf118c8f3c22d1104a8c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1098 · [2026-12-12 — reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local](registro/2026-12-12_reproduccion-tercero.md)
 - 1.0.1097 · [2026-12-12 — T-518 — Marca de rol por hilo en `rol_herramientas.py` 1.2.0](registro/2026-12-12_marca-rol-hilo.md)
 - 1.0.1096 · [2026-12-12 — T-xx — Página «Qué garantías hay» en lenguaje llano](registro/2026-12-12_claude-project-thread-mmh3bn.md)
 - 1.0.1095 · [2026-12-13 — Legacy de workflows — vuelve a caber en el límite de test_t585](registro/2026-12-13_claude-p70-legacy-limite.md)
