@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1094
+Versión: 1.0.1095
 Fecha: 2026-12-13
-Alcance: T-xx — Escaños de autonómicas por época: herramienta y tipo de solo lectura en P10
+Alcance: Legacy de workflows — vuelve a caber en el límite de test_t585
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_escanos-autonomicas-p10.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:85cd021cd3f6bcfff70851c527311106404e8fd5
+Cambios/motivo: entrada documentacion/registro/2026-12-13_claude-p70-legacy-limite.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:655f941a08431fa8f64387b770c4ea47fd70e042
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:85cd021cd3f6bcfff70851c527311106404e8fd5
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1095 · [2026-12-13 — Legacy de workflows — vuelve a caber en el límite de test_t585](registro/2026-12-13_claude-p70-legacy-limite.md)
 - 1.0.1094 · [2026-12-12 — T-xx — Escaños de autonómicas por época: herramienta y tipo de solo lectura en P10](registro/2026-12-12_escanos-autonomicas-p10.md)
 - 1.0.1093 · [2026-12-12 — T-531 — Datos abiertos por distrito: paquete reutilizable en el sitio](registro/2026-12-12_datos-abiertos-paquete-en-sitio.md)
 - 1.0.1092 · [2026-12-12 — P70 Archivo 1.7.1 — P71 baja el paquete del territorio pedido](registro/2026-12-12_claude-p71-recibo-por-territorio.md)
