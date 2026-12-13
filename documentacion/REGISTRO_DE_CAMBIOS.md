@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1091
-Fecha: 2026-12-12
-Alcance: T-xx — Histórico autonómico: Asturias aproximada por municipio
+Versión: 1.0.1094
+Fecha: 2026-12-13
+Alcance: T-xx — Escaños de autonómicas por época: herramienta y tipo de solo lectura en P10
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_historico-autonomicas-aproximadas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b5bac487c6ddf49a3e9f92fdc68b93b40ac6a5e4
+Cambios/motivo: entrada documentacion/registro/2026-12-12_escanos-autonomicas-p10.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:85cd021cd3f6bcfff70851c527311106404e8fd5
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:b5bac487c6ddf49a3e9f92fdc68b93b40ac6a5e4
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1094 · [2026-12-12 — T-xx — Escaños de autonómicas por época: herramienta y tipo de solo lectura en P10](registro/2026-12-12_escanos-autonomicas-p10.md)
+- 1.0.1093 · [2026-12-12 — T-531 — Datos abiertos por distrito: paquete reutilizable en el sitio](registro/2026-12-12_datos-abiertos-paquete-en-sitio.md)
+- 1.0.1092 · [2026-12-12 — P70 Archivo 1.7.1 — P71 baja el paquete del territorio pedido](registro/2026-12-12_claude-p71-recibo-por-territorio.md)
 - 1.0.1091 · [2026-12-12 — T-xx — Histórico autonómico: Asturias aproximada por municipio](registro/2026-12-12_historico-autonomicas-aproximadas.md)
 - 1.0.1090 · [2026-12-12 — Promoción de fuente — Receipt del producto territorial bajo motor/](registro/2026-12-12_claude-receipt-bajo-motor.md)
 - 1.0.1089 · [2026-12-12 — T-xx — Ficha de publicación del comparador de legislaturas](registro/2026-12-12_ficha-comparador-legislaturas.md)
