@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1080
-Fecha: 2026-12-12
-Alcance: R2 — Copias de los paquetes P10 por edición preparadas
+Versión: 1.0.1095
+Fecha: 2026-12-13
+Alcance: Legacy de workflows — vuelve a caber en el límite de test_t585
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-11_claude-copias-p10-por-edicion.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:61510e7c0a05b3547a831daf2d838e0a91d7578d
+Cambios/motivo: entrada documentacion/registro/2026-12-13_claude-p70-legacy-limite.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:655f941a08431fa8f64387b770c4ea47fd70e042
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,21 @@ Anterior: git:61510e7c0a05b3547a831daf2d838e0a91d7578d
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1095 · [2026-12-13 — Legacy de workflows — vuelve a caber en el límite de test_t585](registro/2026-12-13_claude-p70-legacy-limite.md)
+- 1.0.1094 · [2026-12-12 — T-xx — Escaños de autonómicas por época: herramienta y tipo de solo lectura en P10](registro/2026-12-12_escanos-autonomicas-p10.md)
+- 1.0.1093 · [2026-12-12 — T-531 — Datos abiertos por distrito: paquete reutilizable en el sitio](registro/2026-12-12_datos-abiertos-paquete-en-sitio.md)
+- 1.0.1092 · [2026-12-12 — P70 Archivo 1.7.1 — P71 baja el paquete del territorio pedido](registro/2026-12-12_claude-p71-recibo-por-territorio.md)
+- 1.0.1091 · [2026-12-12 — T-xx — Histórico autonómico: Asturias aproximada por municipio](registro/2026-12-12_historico-autonomicas-aproximadas.md)
+- 1.0.1090 · [2026-12-12 — Promoción de fuente — Receipt del producto territorial bajo motor/](registro/2026-12-12_claude-receipt-bajo-motor.md)
+- 1.0.1089 · [2026-12-12 — T-xx — Ficha de publicación del comparador de legislaturas](registro/2026-12-12_ficha-comparador-legislaturas.md)
+- 1.0.1088 · [2026-12-12 — T-461b — Ficha para descubrir las leyes de capitalidad](registro/2026-12-12_claude-project-thread-5pytao.md)
+- 1.0.1087 · [2026-12-12 — T-522 — La copia nacional verificada se busca también bajo motor/](registro/2026-12-12_claude-t522-copia-nacional-bajo-motor.md)
+- 1.0.1086 · [2026-12-12 — T-xx — Comparador entre legislaturas en el Explorar](registro/2026-12-12_comparador-legislaturas.md)
+- 1.0.1085 · [2026-12-12 — T-xx — Épocas del histórico autonómico (qué elección rige en cada época)](registro/2026-12-12_historico-autonomicas-epocas.md)
+- 1.0.1084 · [2026-12-12 — Operador — revertir el commit de votos de aut08 y aut14](registro/2026-12-12_operador-revertir-votos-aut08-aut14.md)
+- 1.0.1083 · [2026-12-12 — Publicación académica — paper JOSS al día con AGPL y requisitos verificados](registro/2026-12-12_claude-project-thread-b9glpp.md)
+- 1.0.1082 · [2026-12-12 — D-309 — Plan B del coste de la CI si el repositorio deja de ser público](registro/2026-12-12_claude-project-thread-khoi82.md)
+- 1.0.1081 · [2026-12-12 — Planificador — D-309: plan B de la CI](registro/2026-12-12_planificador-d309.md)
 - 1.0.1080 · [2026-12-11 — R2 — Copias de los paquetes P10 por edición preparadas](registro/2026-12-11_claude-copias-p10-por-edicion.md)
 - 1.0.1079 · [2026-12-12 — T-777 — P80 comparativa: instala R y redist](registro/2026-12-12_claude-t777-instalar-r.md)
 - 1.0.1078 · [2026-12-12 — T-784 — M04: el puente intramunicipal declarado une el municipio en la comprobación de acreditados](registro/2026-12-12_claude-t784-puente-intramunicipal.md)

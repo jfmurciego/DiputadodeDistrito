@@ -1,9 +1,9 @@
 """T-78 y T-518: allowlist de herramientas por rol (`.claude/hooks/rol_herramientas.py` y su cableado).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: archivo/legacy/tests/test_t78_rol_herramientas_v1.0.0_20261130.py
-CAMBIOS: T-518, cuatro tests de los límites de rol: lanzar workflows solo el operador; editar documentacion/PLAN.md solo el planificador.
+VERSIÓN: 1.2.0 · FECHA: 2026-12-12 · ESTADO: candidato
+ANTERIOR: archivo/legacy/tests/test_t78_rol_herramientas_v1.1.0_20261212.py
+CAMBIOS: marca de rol por hilo (4 tests, MarcaDeRolPorHilo). Antes: T-518, cuatro tests de los límites de rol: lanzar workflows solo el operador; editar documentacion/PLAN.md solo el planificador.
 """
 from __future__ import annotations
 
@@ -27,6 +27,7 @@ def _hook(tool: str, rol: str | None = None, comando: str = "", env_rol: str | N
         datos["agent_type"] = agente
     entrada = json.dumps(datos)
     env = {k: v for k, v in os.environ.items() if k != "DDD_ROL"}
+    env.setdefault("DDD_ROL_FICHERO", "/nonexistent/rol_hilo")
     if env_rol:
         env["DDD_ROL"] = env_rol
     args = [sys.executable, str(HOOK)] + (["--rol", rol] if rol else [])
@@ -152,6 +153,59 @@ class LimitesDeRol(unittest.TestCase):
             for rol in (None, "planificador"):
                 with self.subTest(rol=rol, ruta=ruta):
                     self.assertEqual(_hook("Edit", env_rol=rol, ruta=ruta).returncode, 0, ruta)
+
+
+class MarcaDeRolPorHilo(unittest.TestCase):
+    """Los hilos de un mismo entorno declaran su rol en un fichero local."""
+
+    def _con_marca(self, rol, comando, **kw):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "rol_hilo"
+            f.write_text(rol + "\n", encoding="utf-8")
+            env = {**os.environ, "DDD_ROL_FICHERO": str(f)}
+            env.pop("DDD_ROL", None)
+            env.update(kw.get("env", {}))
+            datos = {"tool_name": "Bash", "tool_input": {"command": comando}}
+            return subprocess.run([sys.executable, str(HOOK)], input=json.dumps(datos), text=True,
+                                  capture_output=True, env=env, check=False)
+
+    def test_marca_operador_lanza_y_otras_no(self):
+        self.assertEqual(self._con_marca("operador", LANZAR[0]).returncode, 0)
+        self.assertEqual(self._con_marca("planificador", LANZAR[0]).returncode, 2)
+
+    def test_marca_planificador_edita_el_plan_y_operador_no(self):
+        cmd = "echo x >> documentacion/PLAN.md"
+        self.assertEqual(self._con_marca("planificador", cmd).returncode, 0)
+        self.assertEqual(self._con_marca("operador", cmd).returncode, 2)
+
+    def test_ddd_rol_manda_sobre_la_marca(self):
+        self.assertEqual(self._con_marca("planificador", LANZAR[0], env={"DDD_ROL": "operador"}).returncode, 0)
+
+    def test_marca_de_otro_hilo_o_rol_desconocido_no_vale(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            marcas = Path(d) / ".claude" / "rol_hilo"
+            marcas.mkdir(parents=True)
+            (marcas / "hiloA").write_text("operador\n")
+            hook = Path(d) / ".claude" / "hooks"
+            hook.mkdir()
+            copia = hook / "rol_herramientas.py"
+            copia.write_text(HOOK.read_text(encoding="utf-8"), encoding="utf-8")
+            env = {k: v for k, v in os.environ.items() if k not in ("DDD_ROL", "DDD_ROL_FICHERO")}
+
+            def lanza(sid):
+                datos = {"tool_name": "Bash", "session_id": sid, "tool_input": {"command": LANZAR[0]}}
+                return subprocess.run([sys.executable, str(copia)], input=json.dumps(datos), text=True,
+                                      capture_output=True, env=env, check=False).returncode
+            self.assertEqual(lanza("hiloA"), 0)
+            self.assertEqual(lanza("hiloB"), 2)
+            self.assertEqual(lanza(None), 2)
+            (marcas / "hiloC").write_text("implementador\n")
+            self.assertEqual(lanza("hiloC"), 2)
+
+    def test_sin_marca_ni_rol_sigue_bloqueando_el_lanzamiento(self):
+        self.assertEqual(_hook("Bash", comando=LANZAR[0]).returncode, 2)
 
 
 class Cableado(unittest.TestCase):

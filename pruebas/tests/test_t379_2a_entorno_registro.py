@@ -112,6 +112,9 @@ class Huellas(Base):
                     from tests import _t443
                     from tests import _t670, _t747a, _t79ref  # T-670 (p70 1.3.0): sin la acción P76; T-747a (1.6.0): sin la P77
                     ahora = _t443.deshacer(_t670.deshacer(_t747a.deshacer(_t79ref.deshacer_con_p78(ahora))))
+                if n == "p40-publicacion":  # T-531 (P40 1.15.2): paquete de datos abiertos, lo último
+                    from tests import _t531
+                    ahora = _t531.deshacer_p40(ahora)
                 if n == "p40-publicacion":  # T-582 (P40 1.9.0): comprobación y vuelta atrás, lo último: se deshace primero
                     from tests import _t582, _t677_p40  # T-677 (P40 1.12.1): permisos por job, aún antes
                     ahora = _t582.deshacer_p40(_t677_p40.deshacer_p40(ahora))
