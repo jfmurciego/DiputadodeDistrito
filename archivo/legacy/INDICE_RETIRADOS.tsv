@@ -1905,3 +1905,5 @@ d0454681f0a22dd6f0048e65cb4e0ca352c8aa59b4e82c11037579c90ef45a14	5090	archivo/le
 c2fd99347e873dc5376ca0ba66063faafe49cfb8e1d404d9952d49389289b196	5112	archivo/legacy/workflows/archivar-artefactos-r2_v1.0.1_20261110.yml
 # 2026-12-12: copia no citada, retirada para dejar sitio a la de p70-archivo 1.7.0 (límite de test_t585). Recuperar: git show ee9c69003eee943849a3874e2e0baa21b8c31592:<ruta>.
 027fe2d4441fe866bb051e003bed54c506960184670ebc49595dedbca7b94bf1	3781	archivo/legacy/workflows/metricas-proceso_v1.0.1_20261110.yml
+# 2026-12-13: copia no citada, retirada para dejar sitio a la de p70-archivo 1.7.0 (límite de test_t585). Recuperar: git show 812de98997e7691a6eec6a13c71c97b7065c227e:<ruta>.
+c503d22d6effae9066d74fe74c8841937edf4a7cf588b1db1f928b3723c58511	4198	archivo/legacy/workflows/numerar-registro_v1.0.1_20261110.yml
