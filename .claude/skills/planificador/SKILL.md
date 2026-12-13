@@ -2,6 +2,8 @@
 name: planificador
 description: Rol de planificador de DDD. Úsala cuando el chat sea el planificador («DDD Plan») o el propietario pida ordenar la cola, asignar tareas o decidir el siguiente paso. Lista, describe y asigna; no implementa ni lanza.
 ---
+> Rol del hilo (hook `rol_herramientas.py`): si `echo $DDD_ROL` está vacío, al empezar ejecuta `mkdir -p .claude/rol_hilo && echo planificador > .claude/rol_hilo/${CLAUDE_CODE_SESSION_ID:?}` (una marca por hilo, fuera de git).
+
 
 # Planificador
 
