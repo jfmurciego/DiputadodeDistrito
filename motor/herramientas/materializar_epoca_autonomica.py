@@ -3,8 +3,9 @@
 """Contrato M01-M06 de una comunidad autónoma en una época del histórico (piloto: Castilla y León 2019-11).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-14 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-14 · ESTADO: candidato
+CAMBIOS: 1.1.0: acción `id` (valida autNN_hAAAA_MM para el ensayo en seco de P00). El resto, idéntico.
+ANTERIOR: archivo/legacy/herramientas/materializar_epoca_autonomica_v1.0.0_20261214.py
 MOTIVO: histórico de autonómicas del ciclo anterior (propietario): mismas épocas que las generales (D-125). Con el contrato por época
   (`contrato_epoca_autonomica.py`: K oficial, reparto Hamilton y estado) falta generar el contrato M01-M06 de la comunidad con el
   seccionado y la población de la época.
@@ -225,13 +226,42 @@ def cadena(epoca: str, com: str, fuentes: Path, root: Path = ROOT) -> int:
     return 0
 
 
+def identificar(ident: str) -> dict:
+    """Id `autNN_hAAAA_MM` (campo «Territorios» de P00, ensayo en seco) → {epoca, comunidad, clave, cpro}; falla cerrado si no es LISTA.
+    `cpro` es una provincia de la comunidad: `bajar_fuentes.sh` la pide solo para los votos; seccionado y población son nacionales."""
+    import re
+    m = re.fullmatch(r"(aut\d\d)_h(\d{4})_(\d{2})", str(ident).strip().lower())
+    if not m:
+        raise ErrorContrato(f"ID_AUTONOMICO_INVALIDO {ident!r}: se espera autNN_hAAAA_MM (p. ej. aut07_h2019_11)")
+    com, epoca = m.group(1), f"{m.group(2)}-{m.group(3)}"
+    f = cea.SALIDA_DIR / f"contrato_{m.group(2)}_{m.group(3)}.json"
+    if not f.is_file():
+        raise ErrorContrato(f"EPOCA_SIN_CONTRATO_AUTONOMICO {epoca}")
+    aut = json.loads(f.read_text(encoding="utf-8"))["comunidades"].get(com)
+    if aut is None:
+        raise ErrorContrato(f"COMUNIDAD_FUERA_DEL_CONTRATO {com} {epoca}")
+    if aut["estado"] != "LISTA":
+        raise ErrorContrato(f"COMUNIDAD_NO_LISTA {com} {epoca}: {aut['estado']} ({aut.get('motivo', '')})")
+    return {"epoca": epoca, "comunidad": com, "clave": m.group(2) + m.group(3), "cpro": sorted(aut["cuota"])[0]}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("accion", choices=["materializar", "cadena"])
-    ap.add_argument("--epoca", required=True)
-    ap.add_argument("--comunidad", required=True)
-    ap.add_argument("--fuentes", type=Path, required=True)
+    ap.add_argument("accion", choices=["materializar", "cadena", "id"])
+    ap.add_argument("--id", dest="ident")
+    ap.add_argument("--epoca")
+    ap.add_argument("--comunidad")
+    ap.add_argument("--fuentes", type=Path)
     a = ap.parse_args(argv)
+    if a.accion == "id":
+        try:
+            print(json.dumps(identificar(a.ident or ""), ensure_ascii=False))
+        except ErrorContrato as e:
+            print(f"::error::{e}", file=sys.stderr)
+            return 22
+        return 0
+    if not (a.epoca and a.comunidad and a.fuentes):
+        ap.error("materializar y cadena piden --epoca, --comunidad y --fuentes")
     if a.accion == "materializar":
         print(materializar(a.epoca, a.comunidad, a.fuentes))
         return 0
