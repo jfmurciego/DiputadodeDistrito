@@ -1,16 +1,17 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: operación local
-# VERSIÓN: 1.0.2
+# VERSIÓN: 1.0.3
 # NOMBRE DE VERSIÓN: Lanzador local reproducible
-# FECHA: 2026-12-07
+# FECHA: 2026-12-12
 # ESTADO: candidato
 # QUÉ HACE: comprueba, construye, admite, prueba o ejecuta DDD mediante el Docker fijado del repositorio.
+# CAMBIOS 1.0.3 (reproducción por un tercero): `construir` usa `-f operacion/Dockerfile` (T-750 movió la imagen a `operacion/` y `docker build .` fallaba) y `probar` descubre en `pruebas/tests` (`-s tests` ya no existe). Nada más cambia.
 # CAMBIOS: primera versión.
 # MOTIVO: permitir una operación local en macOS sin instalar ni modificar Python ni dependencias geoespaciales.
 # CAMBIOS 1.0.2 (T-750, D-293): el script vive en `operacion/`; la raíz del repositorio es `$(dirname …)/..`.
 # CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-# ANTERIOR: archivo/legacy/ddd-local.sh/ddd-local_v1.0.1_20261207.sh
+# ANTERIOR: archivo/legacy/ddd-local.sh/ddd-local_v1.0.2_20261212.sh
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -59,7 +60,7 @@ case "$command_name" in
     ;;
   construir)
     need_docker
-    docker build --pull -t "$IMAGE" .
+    docker build --pull -f operacion/Dockerfile -t "$IMAGE" .
     echo "[OK] Imagen local construida: $IMAGE"
     ;;
   admitir)
@@ -78,7 +79,7 @@ case "$command_name" in
   probar)
     need_docker; need_image
     docker run --rm -v "$ROOT:/app" -w /app --entrypoint python "$IMAGE" \
-      -m unittest discover -s tests -p 'test_*.py' -v
+      -m unittest discover -s pruebas/tests -t pruebas -p 'test_*.py' -v
     ;;
   ejecutar)
     need_docker; need_image

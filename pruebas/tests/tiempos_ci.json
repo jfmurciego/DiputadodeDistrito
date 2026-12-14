@@ -339,6 +339,7 @@
   "test_publicador_reintentos": 0.1,
   "test_publicador_release_draft": 0.2,
   "test_publicar_diagnostico_auto": 0.2,
+  "test_publicar_paquete_referencia": 0.1,
   "test_r015_invariantes": 1.0,
   "test_r016_evidencia_publicada": 0.0,
   "test_r016_refinamiento": 0.5,
@@ -357,6 +358,7 @@
   "test_relevo_motor2": 0.0,
   "test_repartir_tests": 0.0,
   "test_reparto_art162": 0.0,
+  "test_reproduccion_tercero": 0.1,
   "test_resolved_source_contract_consumers": 2.5,
   "test_resolver_cadena_publicacion": 0.1,
   "test_resolver_territorio": 0.7,
@@ -725,6 +727,7 @@
   "test_t780_votos_sin_geometria": 0.1,
   "test_t781_censo2011_donante": 5,
   "test_t782_ensayo_apartadas": 1.0,
-  "test_t784_medir_trozos": 1.0
+  "test_t784_medir_trozos": 1.0,
+  "test_t531_p40_empaqueta": 0.1
  }
 }

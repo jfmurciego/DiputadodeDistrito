@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1090
-Fecha: 2026-12-12
-Alcance: Promoción de fuente — Receipt del producto territorial bajo motor/
+Versión: 1.0.1098
+Fecha: 2026-12-13
+Alcance: reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-receipt-bajo-motor.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d936b0916878c220d2a60c1a3f9ae8be3f4aa230
+Cambios/motivo: entrada documentacion/registro/2026-12-12_reproduccion-tercero.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8131e7941eb8f1a66fdf1c254ce8a6beef55d812
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,14 @@ Anterior: git:d936b0916878c220d2a60c1a3f9ae8be3f4aa230
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1098 · [2026-12-12 — reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local](registro/2026-12-12_reproduccion-tercero.md)
+- 1.0.1097 · [2026-12-12 — T-518 — Marca de rol por hilo en `rol_herramientas.py` 1.2.0](registro/2026-12-12_marca-rol-hilo.md)
+- 1.0.1096 · [2026-12-12 — T-xx — Página «Qué garantías hay» en lenguaje llano](registro/2026-12-12_claude-project-thread-mmh3bn.md)
+- 1.0.1095 · [2026-12-13 — Legacy de workflows — vuelve a caber en el límite de test_t585](registro/2026-12-13_claude-p70-legacy-limite.md)
+- 1.0.1094 · [2026-12-12 — T-xx — Escaños de autonómicas por época: herramienta y tipo de solo lectura en P10](registro/2026-12-12_escanos-autonomicas-p10.md)
+- 1.0.1093 · [2026-12-12 — T-531 — Datos abiertos por distrito: paquete reutilizable en el sitio](registro/2026-12-12_datos-abiertos-paquete-en-sitio.md)
+- 1.0.1092 · [2026-12-12 — P70 Archivo 1.7.1 — P71 baja el paquete del territorio pedido](registro/2026-12-12_claude-p71-recibo-por-territorio.md)
+- 1.0.1091 · [2026-12-12 — T-xx — Histórico autonómico: Asturias aproximada por municipio](registro/2026-12-12_historico-autonomicas-aproximadas.md)
 - 1.0.1090 · [2026-12-12 — Promoción de fuente — Receipt del producto territorial bajo motor/](registro/2026-12-12_claude-receipt-bajo-motor.md)
 - 1.0.1089 · [2026-12-12 — T-xx — Ficha de publicación del comparador de legislaturas](registro/2026-12-12_ficha-comparador-legislaturas.md)
 - 1.0.1088 · [2026-12-12 — T-461b — Ficha para descubrir las leyes de capitalidad](registro/2026-12-12_claude-project-thread-5pytao.md)
