@@ -37,6 +37,7 @@ def derivar(base, nac, aut, puentes=None, topologia=None):
 
 
 class Config(unittest.TestCase):
+    # foto: 2026-12-14 fixture sintético del piloto aut07 2019-11; las cifras son de la época, no de un cierre vivo
     def test_cambia_lo_de_la_epoca(self):
         base, nac, aut = datos()
         cfg = derivar(base, nac, aut)
