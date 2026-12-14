@@ -2,9 +2,10 @@
 """Hook PreToolUse de Claude Code: allowlist de herramientas por rol, aplicada por configuración.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-30 · ESTADO: candidato
-ANTERIOR: archivo/legacy/hooks/rol_herramientas_v1.0.0_20261130.py
-CAMBIOS: T-518. Solo restringe: lanzar workflows exige rol operador y editar documentacion/PLAN.md exige rol planificador.
+VERSIÓN: 1.2.0 · FECHA: 2026-12-12 · ESTADO: candidato
+ANTERIOR: archivo/legacy/hooks/rol_herramientas_v1.1.0_20261212.py
+CAMBIOS: marca de rol por hilo (`.claude/rol_hilo/<session_id>`, fuera de git): cada hilo declara su rol; la marca de un hilo no vale para otro.
+  Antes (1.1.0): T-518. Solo restringe: lanzar workflows exige rol operador y editar documentacion/PLAN.md exige rol planificador.
 QUÉ HACE: lee el JSON del hook por stdin y decide según el rol: `--rol X`; si no, el `agent_type` del subagente que
   llama (revisor y forense → solo-lectura); si no, la variable DDD_ROL del entorno de la sesión.
   - `solo-lectura` (subagentes revisor y forense): bloquea las herramientas que escriben
@@ -17,6 +18,8 @@ QUÉ HACE: lee el JSON del hook por stdin y decide según el rol: `--rol X`; si 
       solo con `DDD_ROL=operador`;
     · editar `documentacion/PLAN.md` (Edit/Write/MultiEdit/NotebookEdit o un Bash que no sea de lectura) solo con
       `DDD_ROL=planificador`.
+  Rol del hilo: `--rol`, agent_type, DDD_ROL y, si no hay ninguno, la primera línea de `.claude/rol_hilo/<session_id>`
+  (session_id del JSON del hook; o la ruta de DDD_ROL_FICHERO). Es una declaración del propio hilo: frena errores, no impide un engaño.
   Bloquear = salida 2 con el motivo en stderr (Claude Code lo devuelve al modelo).
 MOTIVO: T-78, gobierno de agentes en runtime: que la autoridad de cada rol no dependa solo de la instrucción.
 """
@@ -176,7 +179,22 @@ def rol_de(entrada: dict, rol_arg: str | None) -> str | None:
         return rol_arg
     if entrada.get("agent_type") in SUBAGENTES_SOLO_LECTURA:
         return "solo-lectura"
-    return os.environ.get("DDD_ROL") or None
+    return os.environ.get("DDD_ROL") or _rol_de_fichero(entrada.get("session_id"))
+
+
+def _rol_de_fichero(session_id: str | None) -> str | None:
+    ruta = os.environ.get("DDD_ROL_FICHERO")
+    if not ruta:
+        sid = re.sub(r"[^A-Za-z0-9_-]", "", str(session_id or ""))
+        if not sid:
+            return None
+        ruta = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "rol_hilo", sid)
+    try:
+        with open(ruta, encoding="utf-8") as f:
+            rol = f.readline().strip().lower()
+    except OSError:
+        return None
+    return rol if rol in ("operador", "planificador") else None
 
 
 def main(argv: list[str] | None = None) -> int:

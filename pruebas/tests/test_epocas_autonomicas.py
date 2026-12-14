@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de las épocas del histórico autonómico
-VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-12 · ESTADO: candidato
+CAMBIOS: 1.1.0: aut03 y aut08 aproximadas por municipio.
+ANTERIOR: archivo/legacy/tests/test_epocas_autonomicas_v1.0.0_20261212.py
 FUNCIÓN: valores escritos a mano (calendario del Observatorio); el CSV versionado debe estar al día.
 """
 import csv
@@ -40,10 +41,15 @@ class Epocas(unittest.TestCase):
         self.assertEqual(fila("2019-04", "aut07")["coincide_mes"], "no")
 
     def test_d113_sin_datos_por_seccion(self):
-        for c in ("aut03", "aut06", "aut11"):
+        for c in ("aut06", "aut11"):
             r = fila("2019-11", c)
             self.assertEqual(r["aplicable"], "no")
             self.assertIn("D-113", r["motivo"])
+
+    def test_asturias_y_clm_aproximadas(self):
+        self.assertEqual(fila("2019-11", "aut03")["aplicable"], "aproximado")
+        self.assertEqual(fila("2019-11", "aut08")["aplicable"], "si")           # 2019: por mesa
+        self.assertEqual(fila("2015-12", "aut08")["aplicable"], "no")           # municipal incompleta
 
     def test_previa_y_ceuta(self):
         self.assertEqual(fila("2011-11", "aut12")["aplicable"], "no")      # 2009-03, previa a 2011
