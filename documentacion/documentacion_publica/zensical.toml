@@ -17,6 +17,7 @@ extra_css = ["estilos/v4.css"]
 nav = [
   { "Inicio" = "index.md" },
   { "Método" = "metodo.md" },
+  { "Garantías" = "garantias.md" },
   { "Cómo citar" = "citar.md" },
   { "Archivo con R2" = "archivo-r2.md" },
 ]

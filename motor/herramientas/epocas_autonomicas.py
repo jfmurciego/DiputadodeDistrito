@@ -3,15 +3,16 @@
 """Épocas del histórico autonómico: qué elección autonómica rige en cada época del histórico nacional.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-12 · ESTADO: candidato
+CAMBIOS: 1.1.0: decisión del propietario (12-12): Asturias (aut03) y Castilla-La Mancha (aut08) entran como `aplicable=aproximado` cuando la fuente es municipal y completa (reparto a sección como D-183, marcado «aproximado_en_distrito»); los demás municipales o provinciales siguen fuera (D-113).
+ANTERIOR: archivo/legacy/herramientas/epocas_autonomicas_v1.0.0_20261212.py
 MOTIVO: tema «histórico de autonómicas del ciclo anterior» (propietario, 12-12): las mismas cinco épocas que las generales
   (D-125: distritos con los datos de cada época). Antes de generar mapas hay que fijar, por comunidad y época, qué elección
   rige y si tiene voto por sección (D-113).
 QUÉ HACE: lee `calendario_autonomicas.csv` y las fechas de `historico_epoca/contrato_AAAA_MM.json` y escribe
   `motor/configuracion/historico_epoca/epocas_autonomicas.csv`: por comunidad y época, la última elección con mes <= mes de la
   época (si coincide el mes, `coincide_mes=si`). `aplicable=si` solo con elección en alcance y voto por sección o por mesa
-  (D-113: municipal o provincial = «sin datos por sección», nunca se reparten votos). No inventa fechas ni datos.
+  (D-113: municipal o provincial; salvo aut03 y aut08 municipales completas = `aproximado`, D-183 = «sin datos por sección», nunca se reparten votos). No inventa fechas ni datos.
 NO HACE: generar mapas, bajar fuentes ni publicar.
 Uso: python motor/herramientas/epocas_autonomicas.py generar | comprobar
 """
@@ -29,6 +30,7 @@ SALIDA = EPOCAS / "epocas_autonomicas.csv"
 CAMPOS = ["epoca", "fecha_epoca", "comunidad", "eleccion", "en_alcance", "granularidad", "completitud",
           "coincide_mes", "aplicable", "motivo"]
 POR_SECCION = {"por sección", "por mesa"}
+APROXIMAN = {"aut03", "aut08"}  # D-183, confirmado por el propietario el 12-12
 
 
 def epocas() -> list[tuple[str, str]]:
@@ -53,13 +55,16 @@ def construir() -> list[dict]:
             r = max(previas, key=lambda x: x["mes"])
             alcance = r["en_alcance"].startswith("si")
             seccion = r["granularidad"] in POR_SECCION and r["completitud"] == "completos"
+            aprox = alcance and not seccion and c in APROXIMAN and r["granularidad"] == "por municipio" \
+                and r["completitud"] == "completos"
             motivo = ("" if alcance and seccion else
+                      "aproximado por municipio (D-183)" if aprox else
                       "fuera de alcance (previa a 2011)" if not alcance else
                       f"sin datos por sección ({r['granularidad']}, {r['completitud']}; D-113)")
             filas.append(dict(epoca=epoca, fecha_epoca=fecha, comunidad=c, eleccion=r["mes"],
                               en_alcance="si" if alcance else "no", granularidad=r["granularidad"],
                               completitud=r["completitud"], coincide_mes="si" if r["mes"] == epoca else "no",
-                              aplicable="si" if alcance and seccion else "no", motivo=motivo))
+                              aplicable="si" if alcance and seccion else "aproximado" if aprox else "no", motivo=motivo))
     return filas
 
 
