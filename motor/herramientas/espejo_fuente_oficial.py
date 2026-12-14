@@ -3,10 +3,11 @@
 """Espejo de solo lectura en R2 de una fuente oficial que solo se alcanza desde un runner de Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.2
+VERSIÓN: 1.3.3
+CAMBIOS: 1.3.3 (T-461b): `descubrir.tope_pagina` (bytes, por defecto 2.000.000): permite medir como «página» un PDF mayor (sha256 y bytes en `descubrimiento.json`); si el cuerpo supera el tope se anota `truncada`. El resto, idéntico.
 CAMBIOS: 1.3.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Espejo de fuente oficial (D-183, D-188)
-FECHA: 2026-12-07
+FECHA: 2026-12-14
 ESTADO: candidato
 CAMBIOS: 1.3.1 (T-717): `_aws` usa `aws_r2.ejecutar` (timeouts y reintentos acotados; antes `subprocess.run` sin tope). El resto, idéntico.
 CAMBIOS: 1.3.0 (T-449, decisión del propietario 24-11: la copia de la Wayback del xlsx de 2023 es la fuente de aut08, NO oficial, y va a R2 fuera
@@ -40,7 +41,7 @@ CAMBIOS: 1.3.0 (T-449, decisión del propietario 24-11: la copia de la Wayback d
 MOTIVO: las autonómicas de Castilla-La Mancha 2023 por municipio solo están en el catálogo de datos.gob.es; la sesión cloud no llega
   (proxy 403) y la URL del portal autonómico devuelve la portada en obras. El runner las baja una vez, mide sha256 y bytes y las deja en
   R2 bajo `fuentes/<organismo>/<año>/` (árbol de D-188) con `manifiesto.json`; la huella pasa después, por PR, al calendario.
-ANTERIOR: archivo/legacy/herramientas/espejo_fuente_oficial_v1.3.0_20261124.py
+ANTERIOR: archivo/legacy/herramientas/espejo_fuente_oficial_v1.3.2_20261207.py
 QUÉ HACE: `espejar --territorio aut08 --salida DIR` (SIN secretos): lee la declaración (`motor/configuracion/espejos_fuentes_oficiales.json`), pide a la
   API de datos.gob.es las distribuciones del conjunto, elige la del año (falla si hay 0 o más de una), la baja solo por https de los hosts
   exactos declarados (también en cada redirección, como mucho 5) y hasta `max_bytes`, rechaza HTML (portada en obras), mide sha256/bytes,
@@ -666,9 +667,11 @@ def descubrir(territorio: str, salida: Path, peticion=_peticion, ruta_decl: Path
         if url in hechas:
             continue
         hechas.add(url)
-        r = seguir(url, sufijos, 2_000_000, peticion)
+        tope_pag = int(d.get("tope_pagina", 2_000_000))
+        r = seguir(url, sufijos, tope_pag, peticion)
         cuerpo = r.pop("cuerpo")
         r["bytes"] = len(cuerpo)
+        r["truncada"] = len(cuerpo) > tope_pag
         if r["estado"] == 200 and cuerpo:  # páginas de medios: huella y filas de tabla, para fijar la fuente después por PR
             r["sha256"] = sha256(cuerpo)
             r["filas_tabla"] = cuerpo.lower().count(b"<tr")
