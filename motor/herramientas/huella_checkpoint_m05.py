@@ -117,7 +117,8 @@ def main() -> int:
     ap.add_argument("--root-dir", default=".", type=Path)
     ap.add_argument("--output", type=Path)
     args = ap.parse_args()
-    payload = build_fingerprint(params=args.params, root_dir=args.root_dir)
+    from herramientas.rutas_logicas import raiz_motor  # el flujo pasa la raíz del repositorio; el motor vive en motor/ (T-754)
+    payload = build_fingerprint(params=args.params, root_dir=raiz_motor(args.root_dir))
     text = json.dumps(payload, ensure_ascii=False, indent=2) + "\n"
     if args.output:
         args.output.parent.mkdir(parents=True, exist_ok=True)

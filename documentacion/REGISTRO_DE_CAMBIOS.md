@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1103
+Versión: 1.0.1106
 Fecha: 2026-12-14
-Alcance: T-xx — Escaños autonómicos por época: las 35 elecciones fijadas
+Alcance: T-xx — Contrato M01-M06 autonómico por época (piloto Castilla y León 2019-11)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-14_escanos-autonomicas-completos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:dac7361f668af9c4f20fb64e8b20c451d7a05564
+Cambios/motivo: entrada documentacion/registro/2026-12-14_materializar-epoca-autonomica.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:518b65ddf5d78a41377fec3564877a3dbb5d394a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:dac7361f668af9c4f20fb64e8b20c451d7a05564
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1106 · [2026-12-14 — T-xx — Contrato M01-M06 autonómico por época (piloto Castilla y León 2019-11)](registro/2026-12-14_materializar-epoca-autonomica.md)
+- 1.0.1105 · [2026-12-14 — T-xx — Contrato autonómico por época (piloto Castilla y León 2019-11)](registro/2026-12-14_contrato-epoca-autonomica.md)
+- 1.0.1104 · [2026-12-12 — Promoción de fuente — Ruta del contrato materializado bajo motor/](registro/2026-12-12_claude-contrato-bajo-motor.md)
 - 1.0.1103 · [2026-12-14 — T-xx — Escaños autonómicos por época: las 35 elecciones fijadas](registro/2026-12-14_escanos-autonomicas-completos.md)
 - 1.0.1102 · [2026-12-14 — T-518 — Ejecuciones libres y campaña marco: menos preguntas al propietario](registro/2026-12-14_ejecuciones-libres-campana-marco.md)
 - 1.0.1101 · [2026-12-14 — reproducción-tercero — P79 lee el paquete de la ruta por territorio](registro/2026-12-14_p79-ruta-por-territorio.md)
