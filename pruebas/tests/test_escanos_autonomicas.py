@@ -3,9 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de los escaños autonómicos por época
-VERSIÓN: 1.1.0 · FECHA: 2026-12-14 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-14 · ESTADO: candidato
+CAMBIOS: 1.2.0: las 35 elecciones del plan están en la tabla fijada (aut03, aut04 y aut05 tras el run 49258285272); Asturias se fija en la tabla.
 CAMBIOS: 1.1.0: provincia con varias circunscripciones (aut03, aut04, aut05 fallaban en el run 49252737630) y tabla fijada `escanos_autonomicas.csv` (24 elecciones que cuadran).
-ANTERIOR: archivo/legacy/tests/test_escanos_autonomicas_v1.0.0_20261214.py
+ANTERIOR: archivo/legacy/tests/test_escanos_autonomicas_v1.1.0_20261214.py
+ANTERIOR (1.1.0): archivo/legacy/tests/test_escanos_autonomicas_v1.0.0_20261214.py
 FUNCIÓN: sin red; usa el fichero del Observatorio versionado (Castilla-La Mancha 2023, 33 escaños).
 """
 import json
@@ -69,6 +71,15 @@ class TablaFijada(unittest.TestCase):
             self.assertEqual(r["fichero"], p["fichero"])
             self.assertEqual(r["sha256"], p["huella_fijada"])
             self.assertEqual(r["huella_fijada"], "si")
+
+    def test_la_tabla_cubre_todo_el_plan(self):
+        self.assertEqual({(r["comunidad"], r["eleccion"]) for r in self.filas()}, {(f["comunidad"], f["eleccion"]) for f in ea.plan()})
+        self.assertEqual(len(self.filas()), 35)
+
+    def test_circunscripciones_conocidas(self):
+        k = {(r["comunidad"], r["eleccion"]): int(r["k"]) for r in self.filas()}
+        self.assertEqual((k[("aut03", "2019-05")], k[("aut04", "2019-05")]), (45, 59))
+        self.assertEqual((k[("aut05", "2015-05")], k[("aut05", "2019-05")]), (60, 70))   # Canarias sube a 70 en 2019
 
     def test_valores_conocidos(self):
         k = {(r["comunidad"], r["eleccion"]): int(r["k"]) for r in self.filas()}
