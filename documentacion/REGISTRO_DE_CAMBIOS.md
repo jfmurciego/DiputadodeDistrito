@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1104
+Versión: 1.0.1105
 Fecha: 2026-12-14
-Alcance: Promoción de fuente — Ruta del contrato materializado bajo motor/
+Alcance: T-xx — Contrato autonómico por época (piloto Castilla y León 2019-11)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_claude-contrato-bajo-motor.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:32bdc26fec6cb0adc46d3faf06f4dd9f1fea2101
+Cambios/motivo: entrada documentacion/registro/2026-12-14_contrato-epoca-autonomica.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d2f4e8bae45bc841cd753af1594274c388b11049
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:32bdc26fec6cb0adc46d3faf06f4dd9f1fea2101
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1105 · [2026-12-14 — T-xx — Contrato autonómico por época (piloto Castilla y León 2019-11)](registro/2026-12-14_contrato-epoca-autonomica.md)
 - 1.0.1104 · [2026-12-12 — Promoción de fuente — Ruta del contrato materializado bajo motor/](registro/2026-12-12_claude-contrato-bajo-motor.md)
 - 1.0.1103 · [2026-12-14 — T-xx — Escaños autonómicos por época: las 35 elecciones fijadas](registro/2026-12-14_escanos-autonomicas-completos.md)
 - 1.0.1102 · [2026-12-14 — T-518 — Ejecuciones libres y campaña marco: menos preguntas al propietario](registro/2026-12-14_ejecuciones-libres-campana-marco.md)
