@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1098
-Fecha: 2026-12-13
-Alcance: reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local
+Versión: 1.0.1100
+Fecha: 2026-12-14
+Alcance: T-xx — Escaños autonómicos por época: lector corregido y 26 elecciones fijadas
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_reproduccion-tercero.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:8131e7941eb8f1a66fdf1c254ce8a6beef55d812
+Cambios/motivo: entrada documentacion/registro/2026-12-14_escanos-autonomicas-fijados.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:fa704c48aff59860b6ca13cc2bb1aa0efa27a5e1
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:8131e7941eb8f1a66fdf1c254ce8a6beef55d812
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1100 · [2026-12-14 — T-xx — Escaños autonómicos por época: lector corregido y 26 elecciones fijadas](registro/2026-12-14_escanos-autonomicas-fijados.md)
+- 1.0.1099 · [2026-12-14 — T-xx — Ficha de publicación académica en Zenodo (P50)](registro/2026-12-14_ficha-zenodo-p50.md)
 - 1.0.1098 · [2026-12-12 — reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local](registro/2026-12-12_reproduccion-tercero.md)
 - 1.0.1097 · [2026-12-12 — T-518 — Marca de rol por hilo en `rol_herramientas.py` 1.2.0](registro/2026-12-12_marca-rol-hilo.md)
 - 1.0.1096 · [2026-12-12 — T-xx — Página «Qué garantías hay» en lenguaje llano](registro/2026-12-12_claude-project-thread-mmh3bn.md)
