@@ -460,7 +460,7 @@ def promote(
         section_year=str(section_year),
     )
     contract_rel = str(materialized["contract_path"])
-    contract = root / contract_rel
+    contract = raiz_motor(root) / contract_rel  # contract_path es relativo a motor/ (T-754)
     report = validate_production_contract(contract, expected_territory=territory_id)
     if report.get("status") != "ADMITTED" or not report.get("production_authorized"):
         raise ValueError(
