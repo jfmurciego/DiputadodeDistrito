@@ -3,8 +3,9 @@
 """Escaños (K) de cada elección autonómica de las épocas del histórico, desde los ficheros fijados del Observatorio.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-14 · ESTADO: candidato
+CAMBIOS: 1.0.1: run 49252737630: aut03, aut04 y aut05 fallaban (total 45, 59, 60/70 != suma por provincia 5, 1, 10/20) porque `escanos_de` sobrescribía la entrada de `barrutiak` cuando una provincia tiene varias circunscripciones (Asturias 3, Baleares 4 islas, Canarias 7 islas). Ahora suma por (circunscripción, provincia) y acumula las repetidas; el detalle de una provincia con varias circunscripciones sale como `07/Mallorca`.
+ANTERIOR: archivo/legacy/herramientas/escanos_autonomicas_v1.0.0_20261214.py
 MOTIVO: tema «histórico de autonómicas del ciclo anterior», opción A del propietario (12-12): K = escaños oficiales de cada
   legislatura. El repositorio solo tiene votos; los escaños están en `hauteskundea/<cod>-<AAAAMM>.json` del Observatorio
   (fuente secundaria, D-259), campos `eserlekuak` (total) y `barrutiak` (por provincia).
@@ -43,7 +44,8 @@ def escanos_de(crudo: bytes) -> tuple[int, dict[str, int]]:
     total = sum(int(e[1]) for e in d["eserlekuak"])
     prov: dict[str, int] = {}
     for b in d.get("barrutiak", []):
-        prov[b[1]] = sum(int(e[1]) for e in b[2])
+        clave = f"{b[1]}/{b[0]}" if b[0] else str(b[1])
+        prov[clave] = prov.get(clave, 0) + sum(int(e[1]) for e in b[2])
     if prov and sum(prov.values()) != total:
         raise ValueError(f"total {total} != suma por provincia {sum(prov.values())}")
     return total, prov
