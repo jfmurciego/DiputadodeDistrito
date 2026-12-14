@@ -212,6 +212,7 @@
   "test_hooks_claude": 0.3,
   "test_huella_checkpoint_motor": 0.1,
   "test_huella_m05_motor_activo": 0.5,
+  "test_huella_checkpoint_raiz_y_params": 0.5,
   "test_huerfano_recibo_declarado": 0.0,
   "test_incorporacion_electoral_gate": 0.3,
   "test_independent_source_receipt": 0.0,
