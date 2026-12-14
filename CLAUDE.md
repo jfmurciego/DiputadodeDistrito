@@ -7,8 +7,8 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 ## Reglas del propietario
 - Mínimo consumo de créditos en cada ejecución, prompt y chat. Camino crítico; sin desvíos (p. ej. F10) salvo que se pida.
 - Topónimos solo en español (Mahón, Ciudadela, Ibiza, Vizcaya, Alicante…), nunca en otras lenguas.
-- No lanzar ejecuciones productivas ni publicar (visor, releases) sin permiso explícito en ese mensaje.
-- Autorización por campaña (D-52, 10-11): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
+- No lanzar ejecuciones productivas ni publicar (visor, releases) sin permiso explícito en ese mensaje. Libres (14-12): Solo comprobar, ensayos y mediciones sin efecto externo no piden frase.
+- Autorización por campaña (D-52, 10-11; 14-12: «campaña marco», ver `documentacion/autorizaciones/README.md`): una frase del propietario en el chat del Operador autoriza una CAMPAÑA con ficha
   (la frase nombra la ficha y se muestra el gasto semanal, D-46; `documentacion/autorizaciones/`: qué, topes de coste y reintentos, caducidad, exclusiones); dentro no se vuelve a preguntar. Fuera de
   ella o caducada: parar e informar. Con la ficha semanal de D-286 un fallo se arregla, se revierte si hace falta y se reintenta sin preguntar, dentro de sus topes (3 intentos por territorio y familia, coste). Solo cuenta esa frase (no `send_message`); no aprueba `produccion` ni fusiona `no-automerge`.
 - Sin vigilantes ni revisiones programadas salvo que se pidan. PR sin pie de firma ni enlace de sesión (23-11; el pie que añade la nube, no reeditar). Commits y squash sin Co-Authored-By, Claude-Session ni nombres de IA o de modelo (24-11).
@@ -59,19 +59,18 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
   El MCP de GitHub está retirado (30-11): todo con `gh api` REST. El log de un job solo existe cuando termina; los grandes se guardan en fichero y se filtran.
 - Secretos y variables (30-11): la nube no puede listarlos (403 del proxy). Uno de entorno tapa al de repositorio del mismo nombre y un job sin
   entorno solo ve los de repositorio. Qué lee cada job: `git grep -o -E "(secrets|vars)\.[A-Z0-9_]+" -- .github/workflows`.
-- Mac (zsh): nunca uses `path` como variable (es `PATH`); los scripts van a un fichero (`pbpaste > f.sh`), no
+- Mac (zsh): nunca `path` como variable (es `PATH`); scripts a fichero (`pbpaste > f.sh`), no
   pegados (`!` da «event not found»); `gh` está en `~/.local/bin`; sin rutas con `<…>` ni globs sin coincidencia.
 - Interior (Infoelectoral) rechaza runners y sesión cloud: el ZIP nacional por mesa está en el release
   `fuente-infoelectoral-02202307` y la 03 lo usa como espejo con la misma huella. Desde la nube se baja con
   `gh api repos/<r>/releases/assets/<id> -H "Accept: application/octet-stream"` (`gh release download` usa GraphQL).
 - Los 49 GeoJSON M06 (~50 MB) no se versionan: el publicador los baja del blob y verifica el sha256 contra
   `datos/abiertos/INDEX.json` (necesita GH_TOKEN). `gh api repos/<r>/actions/jobs/<id>/logs` funciona desde la nube
-  (los artefactos no); sus marcas de tiempo dan la duración por test.
+  (los artefactos no).
 - Escaños 2019-11: BOE-A-2019-18147 (la corrección; BOE-A-2019-17344 solo remite a los cuadros). El XML de 2019 difiere
   del de 2023: siglas en fila 1, datos desde fila 3, pares Votos/Escaños; siglas tal cual, homologación en HOMOLOGACION_2019.
-- Escaños oficiales 2023: BOE-A-2023-18907 en `motor/configuracion/resultados_oficiales_congreso_2023.csv`; la red del
-  entorno Default permite `boe.es`.
+- Escaños oficiales 2023: BOE-A-2023-18907 en `motor/configuracion/resultados_oficiales_congreso_2023.csv`.
 
 ## Historial de lecciones
-- 2026-10-29/11-16 · pilotos, cadenas, Deslinde, R2/P10, robots · #324–#843. Detalle en `.claude/rules/workflows.md`.
-- 2026-11-30 · el mapa reutilizable caduca a los 14 días, secretos de R2 como variables · #1075.
+- 2026-10-29/11-16 · pilotos, cadenas, R2/P10, robots · #324–#843 (`.claude/rules/workflows.md`).
+- 2026-11-30 · mapa reutilizable caduca a 14 días; secretos de R2 como variables · #1075.
