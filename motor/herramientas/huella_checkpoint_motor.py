@@ -219,7 +219,8 @@ def main() -> int:
     ap.add_argument("--output", type=Path)
     ap.add_argument("--motor", default=None, help="m05 (por defecto) | motor2; si falta, DDD_MOTOR")
     a = ap.parse_args()
-    texto = json.dumps(build_fingerprint(params=a.params, root_dir=a.root_dir, motor=a.motor), ensure_ascii=False,
+    from herramientas.rutas_logicas import raiz_motor  # el flujo pasa la raíz del repositorio; el motor vive en motor/ (T-754)
+    texto = json.dumps(build_fingerprint(params=a.params, root_dir=raiz_motor(a.root_dir), motor=a.motor), ensure_ascii=False,
                        indent=2) + "\n"
     if a.output:
         a.output.parent.mkdir(parents=True, exist_ok=True)
