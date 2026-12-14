@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1106
+Versión: 1.0.1108
 Fecha: 2026-12-14
-Alcance: T-xx — Contrato M01-M06 autonómico por época (piloto Castilla y León 2019-11)
+Alcance: Checkpoints — `--params` con y sin `motor/` en las huellas M04/M05
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-14_materializar-epoca-autonomica.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:518b65ddf5d78a41377fec3564877a3dbb5d394a
+Cambios/motivo: entrada documentacion/registro/2026-12-14_claude-huella-params-con-motor.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4ca108daed082be12b14e468a2300a9b74adc0cc
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:518b65ddf5d78a41377fec3564877a3dbb5d394a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1108 · [2026-12-14 — Checkpoints — `--params` con y sin `motor/` en las huellas M04/M05](registro/2026-12-14_claude-huella-params-con-motor.md)
+- 1.0.1107 · [2026-12-14 — Checkpoints — Huellas M04/M05 con la raíz del motor](registro/2026-12-14_claude-huella-checkpoint-bajo-motor.md)
 - 1.0.1106 · [2026-12-14 — T-xx — Contrato M01-M06 autonómico por época (piloto Castilla y León 2019-11)](registro/2026-12-14_materializar-epoca-autonomica.md)
 - 1.0.1105 · [2026-12-14 — T-xx — Contrato autonómico por época (piloto Castilla y León 2019-11)](registro/2026-12-14_contrato-epoca-autonomica.md)
 - 1.0.1104 · [2026-12-12 — Promoción de fuente — Ruta del contrato materializado bajo motor/](registro/2026-12-12_claude-contrato-bajo-motor.md)
