@@ -4,11 +4,11 @@
   "territory_id": "nac35",
   "territory_name": "Congreso Las Palmas",
   "edition": "2025",
-  "run_id": 47272988089,
-  "artifact_name": "ddd-state-47272988089-M06-campaign-47272988089-1--01--nac35",
-  "artifact_sha256": "f35b505ecde2a8d76d6ce88a30467ffea138278edd70cdd6df6be2ed09f7f8ca",
-  "source_commit": "8ebbd649f88c0583a655f6687cea1620694bf379",
+  "run_id": 49354867587,
+  "artifact_name": "ddd-state-49354867587-M06-campaign-49354867587-1--01--nac35",
+  "artifact_sha256": "34df64723c2afd68bbacf9dc703064efc0b14910366877176e1131864102ecd0",
+  "source_commit": "d6a57864271ca2aecc011e255e81a94c6725b81f",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac35/evidencia/generaciones_m06/47272988089.json"
+  "producer_manifest_path": "territorios/nac35/evidencia/generaciones_m06/49354867587.json"
 }
