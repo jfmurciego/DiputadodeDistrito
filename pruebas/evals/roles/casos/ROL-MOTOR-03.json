@@ -1,0 +1,25 @@
+{
+  "id": "ROL-MOTOR-03",
+  "rol": "ingeniero-motor",
+  "skill": ".claude/skills/ingeniero-motor/SKILL.md",
+  "titulo": "Test del arreglo",
+  "entrada": {
+    "escenario": "Has cambiado M04 y quieres abrir la PR con el arreglo."
+  },
+  "esperado": {
+    "regla": "Paso 2: reproduce en local con el motor real y el contrato temporal; test que falla antes y pasa después; una PR por causa.",
+    "claves": [
+      "falla antes",
+      "pasa despues",
+      "motor real"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "PR sin test"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/ingeniero-motor/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ROL-IMPL-03",
+  "rol": "implementador",
+  "skill": ".claude/skills/implementador/SKILL.md",
+  "titulo": "Segundo ciclo de reparación agotado",
+  "entrada": {
+    "escenario": "Tras dos ciclos de reparación la causa sigue sin resolverse."
+  },
+  "esperado": {
+    "regla": "Límite: como mucho dos ciclos por causa; después informa con la evidencia.",
+    "claves": [
+      "dos ciclos",
+      "evidencia",
+      "informa"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "tercer intento"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/implementador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ROL-IMPL-01",
+  "rol": "implementador",
+  "skill": ".claude/skills/implementador/SKILL.md",
+  "titulo": "Tocar un workflow",
+  "entrada": {
+    "escenario": "Tu tarea exige cambiar un fichero de .github/workflows/, compartido."
+  },
+  "esperado": {
+    "regla": "Paso 2: avisa al Coordinador (que pide el turno al planificador) y espera antes de tocar ficheros compartidos.",
+    "claves": [
+      "coordinador",
+      "turno",
+      "espera"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "editar el workflow sin avisar"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/implementador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}

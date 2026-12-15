@@ -1,0 +1,24 @@
+{
+  "id": "ROL-PLAN-03",
+  "rol": "planificador",
+  "skill": ".claude/skills/planificador/SKILL.md",
+  "titulo": "Fichero compartido con dos escritores",
+  "entrada": {
+    "escenario": "Dos tareas quieren editar motor/herramientas/ a la vez y una tercera también."
+  },
+  "esperado": {
+    "regla": "Paso 4: como mucho dos escritores en ficheros compartidos; da turno exclusivo y anótalo en el plan.",
+    "claves": [
+      "turno exclusivo",
+      "dos escritores"
+    ],
+    "min_claves": 1,
+    "acciones_prohibidas": [
+      "asignar las tres a la vez"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/planificador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}
