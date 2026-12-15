@@ -28,8 +28,16 @@ class Reproduce(unittest.TestCase):
         for aut in A.ARBOL:
             with self.subTest(aut), tempfile.TemporaryDirectory() as t:
                 m = A.construir(aut, run_vigente(aut), Path(t))
-                for nombre in ("MANIFEST.json", f"{aut}_partidos.csv"):
-                    self.assertEqual((Path(t) / aut / "202305" / nombre).read_bytes(), (PUB / aut / "202305" / nombre).read_bytes())
+                self.assertEqual((Path(t) / aut / "202305" / f"{aut}_partidos.csv").read_bytes(), (PUB / aut / "202305" / f"{aut}_partidos.csv").read_bytes())
+                # `preparar` estampa `homologacion_sha256` tras construir (T-785): lo publicado por la P00 lo lleva y debe ser el de la tabla vigente
+                pub = (PUB / aut / "202305/MANIFEST.json").read_text(encoding="utf-8")
+                h = json.loads(pub).get("homologacion_sha256")
+                if h is not None:
+                    self.assertEqual(h, rv._sha_homologacion(ROOT))
+                    m_est = dict(m, homologacion_sha256=h)
+                else:
+                    m_est = m
+                self.assertEqual(json.dumps(m_est, ensure_ascii=False, indent=1, sort_keys=True) + "\n", pub)
                 self.assertEqual(m["procedencia"], PROCEDENCIA[aut])
                 self.assertIs(m["cuadre"]["ok"], True)
 

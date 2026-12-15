@@ -111,7 +111,7 @@ class HuellasYNoCuadre(unittest.TestCase):
 
 
 class DobleVueltaAut08(unittest.TestCase):
-    """El resultado versionado (doble_vuelta_votos_aut.py, nivel municipio, run 43745006294) conserva los votos y declara el origen."""
+    """El resultado versionado (doble_vuelta_votos_aut.py, nivel municipio, run 49326090287) conserva los votos y declara el origen."""
 
     def test_votos_y_manifiesto(self):
         man = json.loads((DV / "MANIFEST.json").read_text(encoding="utf-8"))
@@ -119,7 +119,7 @@ class DobleVueltaAut08(unittest.TestCase):
             total = sum(int(r["votos"]) for r in csv.DictReader(f))
         self.assertEqual(total, 1070325)
         self.assertEqual((man["run_m08"], man["nivel"], man["aproximado_en_distrito"], man["cuadre"]["distritos"]),
-                         ("43745006294", "municipio", True, 33))
+                         ("49326090287", "municipio", True, 33))
         self.assertEqual(man["fuentes"]["fuente"]["tipo"], "copia_archivada")
         self.assertIs(man["fuentes"]["fuente"]["oficial"], False)
         self.assertTrue(man["fuentes"]["cuadre_observatorio"]["cuadra"])
