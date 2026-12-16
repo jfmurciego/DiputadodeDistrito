@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1124
+Versión: 1.0.1125
 Fecha: 2026-12-16
-Alcance: Planificador — D-310: recorte de PLAN.md
+Alcance: T-220 — test_t220_renombrado: el subproceso CLI no encontraba ddd_core en local
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_planificador-recorte-plan.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:54574d7628f8a8213cecb4aff8e677c4e3657e35
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-t220-test.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:6ac9bdbe85d18470bc2fc2fdb7e082bac1bd12d0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:54574d7628f8a8213cecb4aff8e677c4e3657e35
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1125 · [2026-12-16 — T-220 — test_t220_renombrado: el subproceso CLI no encontraba ddd_core en local](registro/2026-12-16_claude-t220-test.md)
 - 1.0.1124 · [2026-12-16 — Planificador — D-310: recorte de PLAN.md](registro/2026-12-16_planificador-recorte-plan.md)
 - 1.0.1123 · [2026-12-16 — T-309 — inventario de usos de `mismo_territorio` y test de congelación (fase 1)](registro/2026-12-16_claude-t309-mismo-territorio.md)
 - 1.0.1122 · [2026-12-16 — T-514 — fichas de 14 tareas del triage P2/P3 del 16-12](registro/2026-12-16_claude-t514-fichas-triage.md)
