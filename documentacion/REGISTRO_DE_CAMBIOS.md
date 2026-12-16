@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1116
+Versión: 1.0.1117
 Fecha: 2026-12-16
-Alcance: Publicación académica — borrador de preinscripción OSF nacional
+Alcance: T-229 — Triage de las P2/P3 de noviembre abiertas en el plan
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-project-thread-b9glpp.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3d9240ae3b461954f0dd59715178b7d6e34f56b5
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-triage-p2p3.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8336101b215f2512b0c62782e0e003e6696e3de7
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:3d9240ae3b461954f0dd59715178b7d6e34f56b5
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1117 · [2026-12-16 — T-229 — Triage de las P2/P3 de noviembre abiertas en el plan](registro/2026-12-16_claude-triage-p2p3.md)
 - 1.0.1116 · [2026-12-16 — Publicación académica — borrador de preinscripción OSF nacional](registro/2026-12-16_claude-project-thread-b9glpp.md)
 - 1.0.1115 · [2026-12-15 — T-513 — T-513 ya hecha; T-517 con 15 escenarios por rol (resultados pendientes)](registro/2026-12-15_claude-t513-relevo.md)
 - 1.0.1114 · [2026-12-15 — T-759 — Control de gasto con la facturación real de GitHub](registro/2026-12-15_claude-t759-gasto.md)
