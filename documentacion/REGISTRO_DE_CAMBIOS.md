@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1114
+Versión: 1.0.1115
 Fecha: 2026-12-16
-Alcance: T-759 — Control de gasto con la facturación real de GitHub
+Alcance: T-513 — T-513 ya hecha; T-517 con 15 escenarios por rol (resultados pendientes)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-15_claude-t759-gasto.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:725a0829fad92cc2135577aec6bbcc00da5c70ea
+Cambios/motivo: entrada documentacion/registro/2026-12-15_claude-t513-relevo.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d5571eb9e89e7d23d5739b8d44c29ccd2909d13a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:725a0829fad92cc2135577aec6bbcc00da5c70ea
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1115 · [2026-12-15 — T-513 — T-513 ya hecha; T-517 con 15 escenarios por rol (resultados pendientes)](registro/2026-12-15_claude-t513-relevo.md)
 - 1.0.1114 · [2026-12-15 — T-759 — Control de gasto con la facturación real de GitHub](registro/2026-12-15_claude-t759-gasto.md)
 - 1.0.1113 · [2026-12-16 — P40 — El registro admite el M06 de aut08 y aut14 sin M08 si los votos P77 son de ese run](registro/2026-12-16_claude-p40-solo-mapa-votos-p77.md)
 - 1.0.1112 · [2026-12-15 — T-760 — Clasificador de R2 por citas vivas y propuesta de ciclo de vida](registro/2026-12-15_claude-poda-r2.md)
