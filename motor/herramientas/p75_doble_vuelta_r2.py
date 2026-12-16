@@ -3,7 +3,9 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.2 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.5.3 · FECHA: 2026-12-15 · ESTADO: candidato
+CAMBIOS: 1.5.3 (P40, puerta 04): `votos_aut` toma la composición de un run de campaña también de `datos/composicion/MANIFEST.json` (`<aut>/<run>`: run, territorio y sha256 del CSV) cuando `MANIFEST_RUNS.json` aún no la tiene (lo escribe la P50/P40 al publicar, DESPUÉS del resolutor); misma exigencia de run, territorio y sha256 del fichero. Sin esto los votos P77 de una 00 sin 04 daban VOTOS_DE_OTRO_MAPA.
+ANTERIOR (1.5.2): archivo/legacy/herramientas/p75_doble_vuelta_r2_v1.5.2_20261205.py
 CAMBIOS: 1.5.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: archivo/legacy/herramientas/p75_doble_vuelta_r2_v1.5.0_20261205.py
 CAMBIOS: 1.5.1 (T-749): pasa el territorio a `restaurar_estado_r2.buscar/restaurar`, que ya reconoce el paquete de campaña `ddd-minimo-<run>-M08-campaign-…--<territorio>` (aut03 daba SIN_PAQUETE_EN_R2). 1.5.0 (T-742): guardia del fijado. Antes de subir nada, si el informe de R2 de esa clave tiene un sha256 distinto del que fija `motor/configuracion/doble_vuelta_publicada.json`
@@ -361,6 +363,13 @@ def votos_aut(root: Path, aut: str, run: str, eleccion: str) -> tuple[Path | Non
         c = [k for k, v in fich.items() if v.get("territorio") == aut and str(v.get("run_id")) == run]
         ruta = f"datos/composicion/{c[0]}" if len(c) == 1 else ""
     ent = fich.get(ruta.removeprefix("datos/composicion/")) if ruta else None
+    if ruta and not ent:  # run de campaña aún no volcado a MANIFEST_RUNS (P50/P40): la composición registrada por la 00 en MANIFEST.json
+        try:
+            reg = (json.loads((raiz_motor(root) / "datos/composicion/MANIFEST.json").read_text(encoding="utf-8")).get("runs") or {}).get(f"{aut}/{run}")
+        except (OSError, ValueError):
+            reg = None
+        if reg and str(reg.get("run_id")) == run and reg.get("territorio") == aut and reg.get("ruta") == ruta:
+            ent = {"run_id": run, "territorio": aut, "sha256_csv": reg.get("sha256_csv")}
     sha_m = (man.get("fuentes") or {}).get("composicion") or man.get("composicion_sha256")
     if str(man.get("run_m08")) != run or not ent or str(ent.get("run_id")) != run or ent.get("territorio") != aut \
             or sha_m != ent.get("sha256_csv") or not (raiz_motor(root) / ruta).is_file() or dv.sha256(raiz_motor(root) / ruta) != sha_m:

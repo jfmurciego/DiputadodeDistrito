@@ -1,6 +1,7 @@
 """T-785: aut03, aut08 y aut14 se regeneran desde sus fuentes versionadas y reproducen byte a byte lo publicado; la P77 las acepta por la vía de árbol.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-15 · ESTADO: candidato · ANTERIOR (1.0.0): archivo/legacy/tests/test_t785_arbol_autonomicas_v1.0.0_20261212.py
+CAMBIOS: 1.0.1: la P77 estampa `homologacion_sha256` en el MANIFEST después de construir (reagregar_votos_aut.preparar): el MANIFEST publicado puede llevarlo y, si lo lleva, debe ser el de la tabla vigente; el resto se compara byte a byte (sin él).
 CAMBIOS: 1.0.0: fichero nuevo.
 Referencia: los ficheros de datos/resultados/doble_vuelta_autonomicas/ (run vigente de cada MANIFEST), no recalculados con el código bajo prueba.
 """
@@ -28,8 +29,11 @@ class Reproduce(unittest.TestCase):
         for aut in A.ARBOL:
             with self.subTest(aut), tempfile.TemporaryDirectory() as t:
                 m = A.construir(aut, run_vigente(aut), Path(t))
-                for nombre in ("MANIFEST.json", f"{aut}_partidos.csv"):
-                    self.assertEqual((Path(t) / aut / "202305" / nombre).read_bytes(), (PUB / aut / "202305" / nombre).read_bytes())
+                pub = json.loads((PUB / aut / "202305/MANIFEST.json").read_text(encoding="utf-8"))
+                if "homologacion_sha256" in pub:  # sello de la P77 (T-785), no del adaptador
+                    self.assertEqual(pub.pop("homologacion_sha256"), rv._sha_homologacion(ROOT))
+                self.assertEqual((Path(t) / aut / "202305/MANIFEST.json").read_bytes(), (json.dumps(pub, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode("utf-8"))
+                self.assertEqual((Path(t) / aut / "202305" / f"{aut}_partidos.csv").read_bytes(), (PUB / aut / "202305" / f"{aut}_partidos.csv").read_bytes())
                 self.assertEqual(m["procedencia"], PROCEDENCIA[aut])
                 self.assertIs(m["cuadre"]["ok"], True)
 
