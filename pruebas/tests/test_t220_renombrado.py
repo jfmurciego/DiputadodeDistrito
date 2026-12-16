@@ -149,10 +149,13 @@ class Ambito(unittest.TestCase):
         self.assertFalse(ti.es_nacional("congreso_inexistente"))
 
     def test_cli_para_workflows(self):
-        r = subprocess.run([sys.executable, "-m", "ddd_core.territorio_ids", "ambito", "nac35"], cwd=ROOT,
+        # Los workflows exportan PYTHONPATH=motor:pruebas; el subproceso no hereda el sys.path del test.
+        env = dict(os.environ, PYTHONPATH=os.pathsep.join(
+            [str(ROOT / "motor"), str(ROOT / "pruebas")] + ([os.environ["PYTHONPATH"]] if os.environ.get("PYTHONPATH") else [])))
+        r = subprocess.run([sys.executable, "-m", "ddd_core.territorio_ids", "ambito", "nac35"], cwd=ROOT, env=env,
                            capture_output=True, text=True)
         self.assertEqual((r.returncode, r.stdout.strip()), (0, "NAC"))
-        r = subprocess.run([sys.executable, "-m", "ddd_core.territorio_ids", "ambito", "nac99"], cwd=ROOT,
+        r = subprocess.run([sys.executable, "-m", "ddd_core.territorio_ids", "ambito", "nac99"], cwd=ROOT, env=env,
                            capture_output=True, text=True)
         self.assertEqual(r.returncode, 2)
 
