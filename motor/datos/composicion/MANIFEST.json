@@ -2729,6 +2729,20 @@
    "secciones": 1223,
    "sha256_csv": "8dad1d04c7e716166f831eb8aa4b4b4c16f1c1621364837b9f70145816cf38b8",
    "territorio": "aut14"
+  },
+  "aut02/49767531660": {
+   "run_id": "49767531660",
+   "ruta": "datos/composicion/runs/aut02_49767531660.csv",
+   "secciones": 1463,
+   "sha256_csv": "2b07bc5cc1e92f45aa4d3ad3cb87c0b730a45a9d71f064bc232933bb8a8f5611",
+   "territorio": "aut02"
+  },
+  "nac07/49767531660": {
+   "run_id": "49767531660",
+   "ruta": "datos/composicion/runs/nac07_49767531660.csv",
+   "secciones": 674,
+   "sha256_csv": "090d651fc56e41f6336f88865f3f6b7e56e31a465fb9043faa7c1942bc5d6dbb",
+   "territorio": "nac07"
   }
  }
 }
