@@ -1,20 +1,19 @@
 # T-552 (D-287, propietario 05-12, chat del Coordinador): jobs de workflows que leen llaves de R2 (secrets.R2_* salvo R2_ACCOUNT_ID, secrets.AWS_*) o heredan secretos.
 # Solo encoge: un job nuevo con llaves no entra aqui sin revision del propietario (el fichero es parte de la superficie de seguridad). Columnas: workflow, job, entorno, llaves.
-_reutilizable-puerta-validacion.yml	validar	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	plan	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	p11	-	heredadas
-p00-cadena.yml	puerta_01	-	heredadas
+p00-cadena.yml	puerta_01	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	p12	-	heredadas
 p00-cadena.yml	par	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	cerrar_p10	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	acreditar	-	heredadas
 p00-cadena.yml	p20	-	heredadas
-p00-cadena.yml	puerta_02	-	heredadas
+p00-cadena.yml	puerta_02	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	conservar	publicacion	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	cerrar_p20	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
-p00-cadena.yml	puerta_03	-	heredadas
+p00-cadena.yml	puerta_03	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	p30	-	heredadas
-p00-cadena.yml	puerta_04	-	heredadas
+p00-cadena.yml	puerta_04	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-cadena.yml	cerrar_p30	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-campana.yml	comprobar	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-campana.yml	cadena	-	heredadas
@@ -60,7 +59,7 @@ p70-archivo.yml	archivar_r2	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p70-archivo.yml	archivar_p10	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p70-archivo.yml	resolver_producto	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p70-archivo.yml	acreditar	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
-p70-archivo.yml	validar_m08	-	heredadas
+p70-archivo.yml	validar_m08	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p70-archivo.yml	extraer_m06	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p70-archivo.yml	podar	condicional	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p70-archivo.yml	listar	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY

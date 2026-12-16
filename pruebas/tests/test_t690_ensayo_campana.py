@@ -350,8 +350,8 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
 
             # Puerta 02 (_reutilizable-puerta-validacion): checkout de SOURCE_REF, sin ensayo ni identidad de git;
             # exige el runtime geoespacial y el M06 real. Se comprueba en el YAML que no toca git.
-            puerta = yaml.safe_load((WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8"))
-            for s in puerta["jobs"]["validar"]["steps"]:
+            puerta = yaml.safe_load((WF.parent / "actions/puerta-validacion/action.yml").read_text(encoding="utf-8"))  # T-655
+            for s in puerta["runs"]["steps"]:
                 if s.get("uses", "").startswith("actions/checkout"):
                     self.assertEqual(s["with"]["ref"], "${{ inputs.source_ref || github.sha }}")
                 self.assertNotRegex(str(s.get("run", "")), r"campana_registro|rev-parse|git (commit|push)")
@@ -724,8 +724,11 @@ class DosTerritoriosEnLaMismaP00(unittest.TestCase):
         self.assertGreater(vistos, 40)  # no vacuo: la cadena sube decenas de productos con nombre
         cadena = _wf("p00-cadena.yml")
         for jn, job in cadena["jobs"].items():  # cada llamada de la cadena a P20, P30 o una puerta lleva su espacio
-            if any(x in job.get("uses", "") for x in ("p20-distritos", "p30-resultados", "puerta-validacion")):
+            if any(x in job.get("uses", "") for x in ("p20-distritos", "p30-resultados")):
                 self.assertIn("artifact_namespace", job.get("with") or {}, f"p00-cadena/{jn} sin artifact_namespace")
+            for paso in job.get("steps") or []:  # T-655: las puertas son pasos con la acción compuesta
+                if "puerta-validacion" in str(paso.get("uses", "")):
+                    self.assertIn("artifact_namespace", paso.get("with") or {}, f"p00-cadena/{jn} sin artifact_namespace")
 
 
 if __name__ == "__main__":

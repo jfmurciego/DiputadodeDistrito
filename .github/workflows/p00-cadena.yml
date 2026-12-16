@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: cadena de un territorio de P00 Campaña (sin botón; solo la llama p00-campana.yml)
-# VERSIÓN: 1.8.1 · FECHA: 2026-12-04 · ESTADO: candidato
+# VERSIÓN: 1.9.0 · FECHA: 2026-12-16 · ESTADO: candidato
+# CAMBIOS: 1.9.0 T-655 (D-129): las puertas de validación (puerta_01 a puerta_04) pasan de llamar al workflow reutilizable `_reutilizable-puerta-validacion.yml` a ser un job con `actions/checkout` (solo `.github/actions`) y la acción compuesta `.github/actions/puerta-validacion`; las claves de R2 entran con nombre (`r2_*`) en lugar de `secrets: inherit`. Mismas entradas y salidas; resto idéntico.
+# ANTERIOR (1.8.1): git:924ae3516 (sin copia legacy: el límite de la poda T-585 está al tope; recuperable con git show)
 # CAMBIOS: 1.8.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p00-cadena_v1.8.0_20261207.yml
 # CAMBIOS 1.8.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
@@ -239,16 +241,34 @@ jobs:
     name: Puerta 01 → 02
     needs: [plan, p11]
     if: ${{ !cancelled() && needs.p11.result == 'success' }}
-    uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
-    secrets: inherit
-    with:
-      phase: territorial_source
-      territory_id: ${{ needs.plan.outputs.territory_id }}
-      data_edition: ${{ needs.plan.outputs.edition }}
-      run_id: ${{ github.run_id }}
-      artifact_name: ${{ needs.p11.outputs.artifact_name }}
-      source_ref: ${{ github.sha }}
-      artifact_namespace: ${{ needs.plan.outputs.ns }}  # T-694: `ddd-puerta-territorial_source-<run>` se repetía por territorio
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      decision: ${{ steps.puerta.outputs.decision }}
+      artifact_digest: ${{ steps.puerta.outputs.artifact_digest }}
+      phase_decision: ${{ steps.puerta.outputs.phase_decision }}
+      run_id: ${{ steps.puerta.outputs.run_id }}
+      artifact_name: ${{ steps.puerta.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions  # solo la acción; ella descarga el código a validar (source_ref)
+      - id: puerta
+        uses: ./.github/actions/puerta-validacion
+        with:
+          phase: territorial_source
+          territory_id: ${{ needs.plan.outputs.territory_id }}
+          data_edition: ${{ needs.plan.outputs.edition }}
+          run_id: ${{ github.run_id }}
+          artifact_name: ${{ needs.p11.outputs.artifact_name }}
+          source_ref: ${{ github.sha }}
+          artifact_namespace: ${{ needs.plan.outputs.ns }}  # T-694: `ddd-puerta-territorial_source-<run>` se repetía por territorio
+          r2_access_key_id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          r2_secret_access_key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          r2_account_id: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          r2_bucket: ${{ vars.R2_BUCKET }}
 
   p12:
     name: P12 Electorales
@@ -573,17 +593,35 @@ jobs:
     name: Puerta 02 → 03
     needs: [plan, p11, acreditar, p20]
     if: ${{ !cancelled() && needs.p20.result == 'success' }}
-    uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
-    secrets: inherit
-    with:
-      phase: territorial_product
-      territory_id: ${{ needs.plan.outputs.territory_id }}
-      data_edition: ${{ needs.plan.outputs.edition }}
-      run_id: ${{ github.run_id }}
-      artifact_name: ${{ format('ddd-state-{0}-M06-{1}', github.run_id, needs.plan.outputs.ns) }}
-      audit_artifact_name: ${{ format('ddd-audit-{0}-{1}', github.run_id, needs.plan.outputs.ns) }}
-      artifact_namespace: ${{ needs.plan.outputs.ns }}
-      source_ref: ${{ github.sha }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      decision: ${{ steps.puerta.outputs.decision }}
+      artifact_digest: ${{ steps.puerta.outputs.artifact_digest }}
+      phase_decision: ${{ steps.puerta.outputs.phase_decision }}
+      run_id: ${{ steps.puerta.outputs.run_id }}
+      artifact_name: ${{ steps.puerta.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions  # solo la acción; ella descarga el código a validar (source_ref)
+      - id: puerta
+        uses: ./.github/actions/puerta-validacion
+        with:
+          phase: territorial_product
+          territory_id: ${{ needs.plan.outputs.territory_id }}
+          data_edition: ${{ needs.plan.outputs.edition }}
+          run_id: ${{ github.run_id }}
+          artifact_name: ${{ format('ddd-state-{0}-M06-{1}', github.run_id, needs.plan.outputs.ns) }}
+          audit_artifact_name: ${{ format('ddd-audit-{0}-{1}', github.run_id, needs.plan.outputs.ns) }}
+          artifact_namespace: ${{ needs.plan.outputs.ns }}
+          source_ref: ${{ github.sha }}
+          r2_access_key_id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          r2_secret_access_key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          r2_account_id: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          r2_bucket: ${{ vars.R2_BUCKET }}
 
   conservar:
     # T-628 (T-573): copia durable del producto territorial recién generado y certificado (los artefactos caducan a los 14 días).
@@ -707,16 +745,34 @@ jobs:
     name: Puerta 03 → 04
     needs: [plan, p11, acreditar, p12, cerrar_p10, cerrar_p20]
     if: ${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' && needs.plan.outputs.electoral == 'true' && needs.cerrar_p10.outputs.electoral_pendiente != 'true' }}
-    uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
-    secrets: inherit
-    with:
-      phase: electoral_source
-      territory_id: ${{ needs.plan.outputs.territory_id }}
-      data_edition: ${{ needs.plan.outputs.edition }}
-      run_id: ${{ github.run_id }}
-      artifact_name: ${{ needs.p12.outputs.artifact_name }}
-      source_ref: ${{ github.sha }}
-      artifact_namespace: ${{ needs.plan.outputs.ns }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      decision: ${{ steps.puerta.outputs.decision }}
+      artifact_digest: ${{ steps.puerta.outputs.artifact_digest }}
+      phase_decision: ${{ steps.puerta.outputs.phase_decision }}
+      run_id: ${{ steps.puerta.outputs.run_id }}
+      artifact_name: ${{ steps.puerta.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions  # solo la acción; ella descarga el código a validar (source_ref)
+      - id: puerta
+        uses: ./.github/actions/puerta-validacion
+        with:
+          phase: electoral_source
+          territory_id: ${{ needs.plan.outputs.territory_id }}
+          data_edition: ${{ needs.plan.outputs.edition }}
+          run_id: ${{ github.run_id }}
+          artifact_name: ${{ needs.p12.outputs.artifact_name }}
+          source_ref: ${{ github.sha }}
+          artifact_namespace: ${{ needs.plan.outputs.ns }}
+          r2_access_key_id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          r2_secret_access_key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          r2_account_id: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          r2_bucket: ${{ vars.R2_BUCKET }}
 
   p30:
     name: P30 Resultados electorales
@@ -743,17 +799,35 @@ jobs:
     name: Puerta 04 → cierre
     needs: [plan, p30]
     if: ${{ !cancelled() && needs.p30.result == 'success' }}
-    uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
-    secrets: inherit
-    with:
-      phase: electoral_product
-      territory_id: ${{ needs.plan.outputs.territory_id }}
-      data_edition: ${{ needs.plan.outputs.edition }}
-      run_id: ${{ github.run_id }}
-      artifact_name: ${{ format('ddd-state-{0}-M08-{1}', github.run_id, needs.plan.outputs.ns) }}
-      audit_artifact_name: ${{ format('ddd-audit-electoral-{0}-{1}', github.run_id, needs.plan.outputs.ns) }}
-      artifact_namespace: ${{ needs.plan.outputs.ns }}
-      source_ref: ${{ github.sha }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      decision: ${{ steps.puerta.outputs.decision }}
+      artifact_digest: ${{ steps.puerta.outputs.artifact_digest }}
+      phase_decision: ${{ steps.puerta.outputs.phase_decision }}
+      run_id: ${{ steps.puerta.outputs.run_id }}
+      artifact_name: ${{ steps.puerta.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions  # solo la acción; ella descarga el código a validar (source_ref)
+      - id: puerta
+        uses: ./.github/actions/puerta-validacion
+        with:
+          phase: electoral_product
+          territory_id: ${{ needs.plan.outputs.territory_id }}
+          data_edition: ${{ needs.plan.outputs.edition }}
+          run_id: ${{ github.run_id }}
+          artifact_name: ${{ format('ddd-state-{0}-M08-{1}', github.run_id, needs.plan.outputs.ns) }}
+          audit_artifact_name: ${{ format('ddd-audit-electoral-{0}-{1}', github.run_id, needs.plan.outputs.ns) }}
+          artifact_namespace: ${{ needs.plan.outputs.ns }}
+          source_ref: ${{ github.sha }}
+          r2_access_key_id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          r2_secret_access_key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          r2_account_id: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          r2_bucket: ${{ vars.R2_BUCKET }}
 
   cerrar_p30:
     name: Cerrar P30

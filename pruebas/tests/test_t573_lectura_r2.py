@@ -101,8 +101,14 @@ elif mod == "herramientas.validar_puerta_ejecucion":
 """
 
 
+ACCION_PUERTA = WF.parent / "actions/puerta-validacion/action.yml"  # T-655: la puerta es una acción compuesta
+
+
 def _paso(fichero: str, job: str, step_id: str) -> str:
-    steps = yaml.safe_load((WF / fichero).read_text(encoding="utf-8"))["jobs"][job]["steps"]
+    if fichero == "puerta-validacion":  # acción compuesta: sin jobs
+        steps = yaml.safe_load(ACCION_PUERTA.read_text(encoding="utf-8"))["runs"]["steps"]
+    else:
+        steps = yaml.safe_load((WF / fichero).read_text(encoding="utf-8"))["jobs"][job]["steps"]
     return _t598b.con_ruta_absoluta(next(s for s in steps if s.get("id") == step_id)["run"])
 
 
@@ -193,7 +199,7 @@ class PuertaTests(Base):
         env = {"PHASE": "territorial_product", "EDITION": "2025", "SOURCE_RUN_ID": RUN, "ARTIFACT_NAME": ESTADO,
                "EXPECTED_DIGEST": SHA, "AUDIT_ARTIFACT_NAME": "", "ARTIFACT_NAMESPACE": ""}
         env.update(extra)
-        return self._bash(_paso("_reutilizable-puerta-validacion.yml", "validar", "gate"), **env)
+        return self._bash(_paso("puerta-validacion", "", "gate"), **env)
 
     def test_producto_caducado_valida_con_la_auditoria_atada_por_el_manifiesto(self):
         res = self._puerta()
@@ -214,11 +220,18 @@ class PuertaTests(Base):
         self.assertEqual("BLOQUEADO", self._salidas()["decision"])
 
     def test_la_puerta_sigue_sin_entorno_y_lee_r2_del_repositorio(self):
-        job = yaml.safe_load((WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8"))["jobs"]["validar"]
-        self.assertNotIn("environment", job)  # claves de R2 a nivel de repositorio: sin aprobaciones ni reglas de rama
-        env = next(s for s in job["steps"] if s.get("id") == "gate")["env"]
-        self.assertEqual("${{ secrets.R2_ACCESS_KEY_ID }}", env["AWS_ACCESS_KEY_ID"])
-        self.assertIn("vars.R2_BUCKET", env["R2_BUCKET"])
+        accion = yaml.safe_load(ACCION_PUERTA.read_text(encoding="utf-8"))
+        env = next(s for s in accion["runs"]["steps"] if s.get("id") == "gate")["env"]
+        self.assertEqual("${{ inputs.r2_access_key_id }}", env["AWS_ACCESS_KEY_ID"])  # la clave entra por la entrada de la acción
+        self.assertIn("inputs.r2_bucket", env["R2_BUCKET"])
+        # los llamadores: sin entorno (claves de R2 a nivel de repositorio: sin aprobaciones ni reglas de rama) y con las claves del repositorio
+        for fichero, jobs in (("p00-cadena.yml", ("puerta_01", "puerta_02", "puerta_03", "puerta_04")), ("p70-archivo.yml", ("validar_m08",))):
+            docs = yaml.safe_load((WF / fichero).read_text(encoding="utf-8"))["jobs"]
+            for nombre in jobs:
+                self.assertNotIn("environment", docs[nombre], (fichero, nombre))
+                con = next(s for s in docs[nombre]["steps"] if s.get("uses") == "./.github/actions/puerta-validacion")["with"]
+                self.assertEqual("${{ secrets.R2_ACCESS_KEY_ID }}", con["r2_access_key_id"], (fichero, nombre))
+                self.assertIn("vars.R2_BUCKET", con["r2_bucket"], (fichero, nombre))
 
 
 class CadenaTests(unittest.TestCase):

@@ -1,0 +1,262 @@
+# PROYECTO: Diputado de Distrito
+# CLASE: acción compuesta interna — puerta de validación (P40 Puerta de validación)
+# VERSIÓN: 2.0.0
+# CAMBIOS: 2.0.0 (T-655, D-129): la puerta deja de ser el workflow reutilizable `_reutilizable-puerta-validacion.yml` 1.6.1 (que figuraba en la lista de
+#   Actions) y pasa a acción compuesta: los pasos y sus `run:` son los mismos, línea por línea (prueba de paridad
+#   `pruebas/tests/test_t655_puerta_accion_compuesta.py` contra la copia congelada `pruebas/tests/fixtures/t655/`). Cambios de forma: (1) cada llamador
+#   (P00 cadena, P70) es ahora un job con `actions/checkout` de `.github/actions` y esta acción; (2) las claves de R2 y las variables entran como
+#   entradas (`r2_access_key_id`, `r2_secret_access_key`, `r2_account_id`, `r2_bucket`: una acción no lee `secrets` ni `vars`) y el llamador las pasa
+#   con nombre en lugar de `secrets: inherit`; (3) `PYTHONPATH`, antes `env` del workflow, va en el `env` de cada paso; (4) `shell: bash` en todos los pasos.
+#   Las salidas (`decision`, `artifact_digest`, `phase_decision`, `run_id`, `artifact_name`) y la evidencia `ddd-puerta-*` a R2 no cambian.
+# ANTERIOR: git:924ae3516 (workflow `_reutilizable-puerta-validacion.yml` 1.6.1, retirado; copia en `pruebas/tests/fixtures/t655/` y en la historia de git)
+# MOTIVO: D-129 (los `_reutilizable-*` no se pueden evitar salvo esta, que pasa a acción compuesta) y T-655: la lista de Actions deja de mostrar «Interno · P40 Puerta de validación».
+# QUÉ HACE: acredita identidad, digest y aptitud semántica del artefacto que alimentará la siguiente fase.
+# FECHA: 2026-12-16
+name: Puerta de validación
+description: Acredita identidad, digest y aptitud semántica del artefacto que alimentará la siguiente fase (P40 Puerta de validación).
+inputs:
+  phase:
+    description: phase
+    required: true
+  territory_id:
+    description: territory_id
+    required: true
+  data_edition:
+    description: data_edition
+    required: true
+  run_id:
+    description: run_id
+    required: true
+  artifact_name:
+    description: artifact_name
+    required: true
+  expected_digest:
+    description: expected_digest
+    required: false
+    default: ''
+  source_ref:
+    description: source_ref
+    required: false
+    default: ''
+  audit_artifact_name:
+    description: audit_artifact_name
+    required: false
+    default: ''
+  artifact_namespace:
+    description: artifact_namespace
+    required: false
+    default: ''
+  r2_access_key_id:
+    description: 'Secreto R2_ACCESS_KEY_ID del llamador (vacío: sin R2).'
+    required: false
+    default: ''
+  r2_secret_access_key:
+    description: Secreto R2_SECRET_ACCESS_KEY del llamador.
+    required: false
+    default: ''
+  r2_account_id:
+    description: vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID del llamador.
+    required: false
+    default: ''
+  r2_bucket:
+    description: vars.R2_BUCKET del llamador.
+    required: false
+    default: ''
+outputs:
+  decision:
+    description: decision
+    value: ${{ steps.gate.outputs.decision }}
+  artifact_digest:
+    description: artifact_digest
+    value: ${{ steps.gate.outputs.artifact_digest }}
+  phase_decision:
+    description: phase_decision
+    value: ${{ steps.gate.outputs.phase_decision }}
+  run_id:
+    description: run_id
+    value: ${{ steps.gate.outputs.run_id }}
+  artifact_name:
+    description: artifact_name
+    value: ${{ steps.gate.outputs.artifact_name }}
+runs:
+  using: composite
+  steps:
+  - name: Descargar el código a validar
+    uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    with:
+      ref: ${{ inputs.source_ref || github.sha }}
+  - name: Instalar runtime fijado de validación
+    shell: bash
+    env:
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+    run: python -m pip install --disable-pip-version-check -r operacion/requirements.lock
+  - name: Verificar runtime geoespacial de la puerta
+    shell: bash
+    env:
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+    run: python -c "import geopandas, pandas, shapely, pyproj, pyogrio, yaml"
+  - id: gate
+    name: Validar evidencia consumible
+    shell: bash
+    env:
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+      GH_TOKEN: ${{ github.token }}
+      AWS_ACCESS_KEY_ID: ${{ inputs.r2_access_key_id }}
+      AWS_SECRET_ACCESS_KEY: ${{ inputs.r2_secret_access_key }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ inputs.r2_access_key_id != '' && inputs.r2_account_id || '' }}
+      R2_BUCKET: ${{ inputs.r2_access_key_id != '' && inputs.r2_bucket || '' }}
+      PHASE: ${{ inputs.phase }}
+      TERRITORY_ID: ${{ inputs.territory_id }}
+      EDITION: ${{ inputs.data_edition }}
+      SOURCE_RUN_ID: ${{ inputs.run_id }}
+      ARTIFACT_NAME: ${{ inputs.artifact_name }}
+      EXPECTED_DIGEST: ${{ inputs.expected_digest }}
+      AUDIT_ARTIFACT_NAME: ${{ inputs.audit_artifact_name }}
+      ARTIFACT_NAMESPACE: ${{ inputs.artifact_namespace }}
+    run: |
+      set -u -o pipefail
+      rm -rf .ddd-gate && mkdir -p .ddd-gate/artifact .ddd-gate/audit
+      emit_blocked() {
+        local reason="$1" code="$2"
+        jq -n --arg phase "$PHASE" --arg territory "$TERRITORY_ID" --arg edition "$EDITION"               --arg run_id "$SOURCE_RUN_ID" --arg artifact "$ARTIFACT_NAME" --arg reason "$reason"               '{schema:"ddd.puerta-validacion/1.0",phase:$phase,decision:"BLOQUEADO",phase_decision:null,territory_id:$territory,edition:$edition,run_id:($run_id|tonumber? // null),artifact_name:$artifact,artifact_digest:null,expected_digest:null,reasons:[$reason]}' > .ddd-gate/puerta.json
+        echo "decision=BLOQUEADO" >> "$GITHUB_OUTPUT"
+        echo "artifact_digest=" >> "$GITHUB_OUTPUT"
+        echo "phase_decision=" >> "$GITHUB_OUTPUT"
+        echo "run_id=$SOURCE_RUN_ID" >> "$GITHUB_OUTPUT"
+        echo "artifact_name=$ARTIFACT_NAME" >> "$GITHUB_OUTPUT"
+        echo "::error::$reason"
+        exit "$code"
+      }
+      descargar() {  # $1 nombre, $2 dir, $3 run → dl_rc, dl_msg (T-251)
+        # El paso corre con `bash -eo pipefail`: nada aquí puede devolver ≠0 sin `||`.
+        dl_rc=0
+        python -m herramientas.descargar_artefacto --repo "$GITHUB_REPOSITORY" --run-id "$3" --name "$1" --dir "$2" 2> .ddd-gate/descarga.err || dl_rc=$?
+        grep -v '^::error::' .ddd-gate/descarga.err >&2 || true
+        dl_msg="$({ grep '^::error::' .ddd-gate/descarga.err || true; } | tail -1 | sed 's/^::error:://')"
+      }
+      expected="${EXPECTED_DIGEST#sha256:}"
+      row=""
+      resolved_run_id="$SOURCE_RUN_ID"
+      # T-598b (D-256): R2 primero. La identidad es el sha256 del índice canónico del producto (producto_r2.py), escrita al
+      # generarse; la ruta de Actions y de la copia durable queda para los runs anteriores a T-598b.
+      from_r2=false
+      r2rc=0
+      if [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
+        : > .ddd-gate/r2.out
+        GITHUB_OUTPUT=.ddd-gate/r2.out python3 motor/herramientas/producto_r2.py bajar --run "$SOURCE_RUN_ID" --nombre "$ARTIFACT_NAME" \
+          --identidad "$expected" --destino .ddd-gate/artifact || r2rc=$?
+        case "$r2rc" in
+          0) from_r2=true ;;
+          44) rm -rf .ddd-gate/artifact && mkdir -p .ddd-gate/artifact ;;
+          2) echo "::warning::Sin claves de R2 en la puerta: solo se mira Actions (runs anteriores a T-598b)." ;;
+          45) emit_blocked "Identidad del producto en R2 distinta de la acreditada: $ARTIFACT_NAME" 42 ;;
+          *) emit_blocked "R2 no disponible al leer $ARTIFACT_NAME (rc $r2rc)" 75 ;;
+        esac
+      fi
+      if [[ "$from_r2" == true ]]; then
+        digest="sha256:$(sed -n 's/^identidad=//p' .ddd-gate/r2.out | tail -1)"
+      elif [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ ]]; then
+        metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$SOURCE_RUN_ID/artifacts?name=$ARTIFACT_NAME&per_page=100")"  # T-695: por nombre
+        row="$(jq -c --arg n "$ARTIFACT_NAME" --arg d "$expected" '[.artifacts[]|select(.name==$n and (.expired|not))|select(($d=="") or (((.digest//"")|sub("^sha256:";""))==$d))]|.[0]//empty' <<<"$metadata")"
+      fi
+      from_release=false
+      if [[ "$from_r2" != true && -z "$row" ]]; then
+        metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$ARTIFACT_NAME&per_page=100")"
+        row="$(jq -c --arg n "$ARTIFACT_NAME" --arg d "$expected" '[.artifacts[]|select(.name==$n and (.expired|not))|select(($d=="") or (((.digest//"")|sub("^sha256:";""))==$d))]|sort_by(.created_at)|reverse|.[0]//empty' <<<"$metadata")"
+        if [[ -n "$row" ]]; then
+          resolved_run_id="$(jq -r '.workflow_run.id // empty' <<<"$row")"
+        elif [[ "$SOURCE_RUN_ID" =~ ^[0-9]+$ && "$expected" =~ ^[0-9a-f]{64}$ ]]; then
+          # Artefacto de Actions caducado: copia durable en release draft con el mismo SHA-256.
+          python -m herramientas.localizar_artefacto_durable --repo "$GITHUB_REPOSITORY" --run-id "$SOURCE_RUN_ID" \
+            --name "$ARTIFACT_NAME" --sha256 "$expected" --out-dir .ddd-gate/artifact --extract > .ddd-gate/artifact-location.json \
+            || emit_blocked "Artefacto requerido no disponible ni en Actions ni en su release durable: $ARTIFACT_NAME" 41
+          row="$(cat .ddd-gate/artifact-location.json)"
+          from_release=true
+        else
+          emit_blocked "Artefacto requerido no disponible o digest durable no coincidente: $ARTIFACT_NAME" 41
+        fi
+      fi
+      [[ "$resolved_run_id" =~ ^[0-9]+$ ]] || emit_blocked "No se pudo acreditar el run del artefacto $ARTIFACT_NAME" 41
+      if [[ "$from_r2" == true ]]; then
+        :  # digest ya fijado: identidad del índice canónico
+      elif [[ "$from_release" == true ]]; then
+        digest="sha256:$(jq -r '.artifact_sha256' <<<"$row")"
+      else
+        digest="$(jq -r '.digest // empty' <<<"$row")"
+        [[ -n "$digest" ]] || emit_blocked "Artefacto sin digest GitHub: $ARTIFACT_NAME" 42
+        descargar "$ARTIFACT_NAME" .ddd-gate/artifact "$resolved_run_id"
+        case "$dl_rc" in
+          0) ;;
+          75|44) emit_blocked "$dl_msg" "$dl_rc" ;;  # ARTIFACT_EGRESS_QUOTA (transitorio agotado) | ARTIFACT_MISSING (definitivo)
+          *) emit_blocked "No se pudo descargar $ARTIFACT_NAME: $dl_msg" 42 ;;
+        esac
+      fi
+      audit_args=()
+      if [[ "$PHASE" == territorial_product || "$PHASE" == electoral_product ]]; then
+        if [[ -n "$AUDIT_ARTIFACT_NAME" ]]; then
+          audit_name="$AUDIT_ARTIFACT_NAME"
+        elif [[ "$PHASE" == electoral_product ]]; then
+          audit_name="ddd-audit-electoral-$resolved_run_id"
+        else
+          audit_name="ddd-audit-$resolved_run_id"
+        fi
+        [[ "$PHASE" != electoral_product || "$audit_name" == ddd-audit-electoral-* ]] || emit_blocked "La puerta electoral exige acreditación electoral final, nunca certificación territorial: $audit_name" 43
+        arc=0
+        if [[ "$from_r2" == true ]]; then
+          GITHUB_OUTPUT=/dev/null python3 motor/herramientas/producto_r2.py bajar --run "$resolved_run_id" --nombre "$audit_name" \
+            --destino .ddd-gate/audit || arc=$?
+          (( arc == 0 )) || emit_blocked "Falta certificación $audit_name en R2 (rc $arc)" 43
+        elif [[ "$PHASE" == electoral_product ]]; then
+          audit_metadata="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$resolved_run_id/artifacts?name=$audit_name&per_page=100")"  # T-695: por nombre
+          audit_count="$(jq --arg n "$audit_name" '[.artifacts[]|select(.name==$n and (.expired|not))]|length' <<<"$audit_metadata")"
+          [[ "$audit_count" == "1" ]] || emit_blocked "La evidencia electoral final debe ser única: $audit_name ($audit_count artefactos)" 43
+        fi
+        dl_rc=0
+        [[ "$from_r2" == true ]] || descargar "$audit_name" .ddd-gate/audit "$resolved_run_id"
+        if (( dl_rc != 0 )); then
+          (( dl_rc != 75 )) || emit_blocked "$dl_msg" 75  # ARTIFACT_EGRESS_QUOTA: cuota de Actions, no certificación perdida
+          [[ "$from_release" == true ]] || emit_blocked "Falta certificación $audit_name" 43
+          estado_args=()  # T-573: con R2, la auditoría queda atada al sha256 acreditado del producto por su manifiesto
+          if [[ "$PHASE" == territorial_product && -n "${R2_BUCKET:-}" && -n "${R2_ACCOUNT_ID:-}" && "$expected" =~ ^[0-9a-f]{64}$ ]]; then
+            estado_args=(--estado-sha256 "$expected" --estado-nombre "$ARTIFACT_NAME")
+          fi
+          python -m herramientas.localizar_artefacto_durable --repo "$GITHUB_REPOSITORY" --run-id "$resolved_run_id" \
+            --name "$audit_name" "${estado_args[@]}" --out-dir .ddd-gate/audit --extract >/dev/null || emit_blocked "Falta certificación $audit_name" 43
+        fi
+        audit_args=(--audit-root .ddd-gate/audit)
+      fi
+      params="$(python motor/herramientas/catalogo_preparacion.py lookup --territory "$TERRITORY_ID" --edition "$EDITION" | jq -r '.contract_path // empty')"
+      params_args=()
+      [[ -n "$params" ]] && params_args=(--params "motor/$params" --root-dir .)
+      rc=0
+      python -m herramientas.validar_puerta_ejecucion --phase "$PHASE" --artifact-root .ddd-gate/artifact             "${audit_args[@]}" "${params_args[@]}" --territory-id "$TERRITORY_ID" --edition "$EDITION"             --run-id "$resolved_run_id" --artifact-name "$ARTIFACT_NAME" --artifact-digest "$digest"             --expected-digest "$EXPECTED_DIGEST" --artifact-namespace "$ARTIFACT_NAMESPACE" --output .ddd-gate/puerta.json || rc=$?
+      echo "decision=$(jq -r .decision .ddd-gate/puerta.json)" >> "$GITHUB_OUTPUT"
+      echo "artifact_digest=$(jq -r '.artifact_digest // empty' .ddd-gate/puerta.json)" >> "$GITHUB_OUTPUT"
+      echo "phase_decision=$(jq -r '.phase_decision // empty' .ddd-gate/puerta.json)" >> "$GITHUB_OUTPUT"
+      echo "run_id=$resolved_run_id" >> "$GITHUB_OUTPUT"
+      echo "artifact_name=$ARTIFACT_NAME" >> "$GITHUB_OUTPUT"
+      exit "$rc"
+  - name: Conservar evidencia de la puerta
+    if: always()
+    shell: bash
+    env:
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+      AWS_ACCESS_KEY_ID: ${{ inputs.r2_access_key_id }}
+      AWS_SECRET_ACCESS_KEY: ${{ inputs.r2_secret_access_key }}
+      AWS_DEFAULT_REGION: auto
+      R2_ACCOUNT_ID: ${{ inputs.r2_account_id }}
+      R2_BUCKET: ${{ inputs.r2_bucket }}
+      PRODUCTO: ddd-puerta-${{ inputs.phase }}-${{ github.run_id }}${{ inputs.artifact_namespace != '' && format('-{0}', inputs.artifact_namespace) || '' }}
+      PRODUCTO_RUTA: .ddd-gate/puerta.json
+    run: |
+      set -euo pipefail
+      # Sin evidencia, falla como antes (if-no-files-found: error).
+      [[ -s "$PRODUCTO_RUTA" ]] || { echo "::error::PUERTA_SIN_EVIDENCIA: no existe $PRODUCTO_RUTA ($PRODUCTO)."; exit 1; }
+      # T-598b: un llamador que no pasa las claves de R2 (P70 Archivo llama sin `secrets:`) no tiene dónde conservarla: aviso
+      # y sigue. Quien la lee (P30 de la cadena, que pasa `secrets: inherit`) para si falta.
+      if [[ -z "${AWS_ACCESS_KEY_ID:-}" || -z "${AWS_SECRET_ACCESS_KEY:-}" ]]; then
+        echo "::warning::PUERTA_EVIDENCIA_SIN_R2: el llamador no pasa las claves de R2; $PRODUCTO no se conserva (la decisión de la puerta no cambia)."
+        exit 0
+      fi
+      python3 motor/herramientas/producto_r2.py subir --nombre "$PRODUCTO" --dir "$PRODUCTO_RUTA" --si-vacio error
