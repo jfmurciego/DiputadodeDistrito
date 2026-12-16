@@ -12,7 +12,7 @@
 | Licencia OSI | **Cumple**: `LICENSE` es AGPL-3.0. |
 | Repositorio clonable sin registro e incidencias abiertas | **Cumple**: público, `has_issues` activo. |
 | Ámbito de investigación no trivial | Plausible (motor, contrato, datos con hash). |
-| **Público más de 6 meses, con desarrollo activo en ese tiempo** | **BLOQUEO.** El repositorio se creó el 2026-09-10; D-91/D-96 lo pasaron o planearon a privado y D-94 decía «sin JOSS ni OSF». Hace falta la fecha desde la que es público de forma continua: el envío no es posible antes de ese día + 6 meses (como pronto marzo de 2027). Un envío antes se rechaza («not yet»). |
+| **Público más de 6 meses, con desarrollo activo en ese tiempo** | **BLOQUEO hasta mayo de 2027 (ESTIMACIÓN).** No hay evento de visibilidad accesible desde la sesión. Indicios: repositorio creado el 2026-09-10, primera Release pública el 2026-10-31, D-196 (22-11) lo da por público y D-109 aparcó el paso a privado hasta después del 30-11; hoy es público. Estimación prudente: público sin interrupción desde el 2026-11-30 como tarde, así que el primer envío posible es **2027-05-31**. Si en Ajustes → Seguridad (registro de auditoría) consta otra fecha, manda esa. |
 | Evidencia de investigación (no futura) | Parcial: datos, DOI de mapas, visor. Sin uso por terceros ni citas. |
 | Autor único: varias señales de prácticas abiertas | `.github/CONTRIBUTING.md`, `.github/CODE_OF_CONDUCT.md`, tests y CI, documentación: hay. **Faltan versión etiquetada del motor** (hay tags de mapas, no del código) y registro de cambios público de versiones. |
 | Declaración de uso de IA (modelos con versión, partes, revisión humana) | Borrador en `paper.md`; el autor debe completar. |
@@ -21,7 +21,7 @@
 
 ## 2. Qué falta para enviar
 
-1. Confirmar desde cuándo es público el repositorio (historial de visibilidad en los ajustes de GitHub) y fijar la fecha mínima de envío.
+1. Contrastar la estimación del 2027-05-31 con el registro de auditoría de GitHub (lo ve el propietario; no bloquea el resto).
 2. Etiquetar y publicar una versión del motor bajo AGPL (la hace el propietario; no se hace en esta PR).
 3. Completar en `paper.md` las secciones marcadas PENDIENTE (impacto, IA, financiación, conflictos).
 4. Comprobar los DOI de `paper.bib` (Crossref está bloqueado desde la sesión de trabajo).
