@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-16T01:23:28Z",
+  "actualizado_en": "2026-12-16T10:36:56Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -9666,6 +9666,20 @@
       "territorio": "aut02",
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/aragon/ultimo/audit.zip"
     },
+    "interno/estados/autonomicas/aragon/ultimo/minimo-m06.zip": {
+      "archivado_en": "2026-12-16T10:52:19Z",
+      "artefacto": "ddd-minimo-49767531660-M06-campaign-49767531660-1--01--aut02",
+      "artefacto_origen": "ddd-state-49767531660-M06-campaign-49767531660-1--01--aut02",
+      "artifact_id": 1993507268422092,
+      "caducidad_original": null,
+      "run_id": "49767531660",
+      "sha256": "d8edf44fe5a68b895593b1ed9a345afb954bb96ae7e3bc1efcc83ee8b4809a93",
+      "sha256_estado_original": "b511833f7bee7cbe4b19c16f9d736021069d9111a25c9a08f7393e70c05daf97",
+      "tamano_bytes": 1079134,
+      "tamano_estado_original": 94713692,
+      "territorio": "aut02",
+      "url": "r2://ddd-research-archive/interno/estados/autonomicas/aragon/ultimo/minimo-m06.zip"
+    },
     "interno/estados/autonomicas/aragon/ultimo/minimo-m08.zip": {
       "archivado_en": "2026-12-05T20:20:49Z",
       "artefacto": "ddd-minimo-47557396352-M08-campaign-47557396352-1--01--aut02",
@@ -11451,16 +11465,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/baleares/ultimo/audit.zip"
     },
     "interno/estados/nacionales/baleares/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-12-03T00:41:01Z",
-      "artefacto": "ddd-minimo-46998529785-M06-campaign-46998529785-1--01--nac07",
-      "artefacto_origen": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac07",
-      "artifact_id": 15670804098,
-      "caducidad_original": "2026-12-17T00:38:07Z",
-      "run_id": "46998529785",
-      "sha256": "7f004bbdbb5633ad1127d64ef58b731151b977606489c384d59be22e89579b99",
-      "sha256_estado_original": "30202b36145b994f7c501f72207ec0385d7d7642d226f7604f8c4af5d2d6b433",
-      "tamano_bytes": 1625238,
-      "tamano_estado_original": 112270622,
+      "archivado_en": "2026-12-16T10:36:52Z",
+      "artefacto": "ddd-minimo-49767531660-M06-campaign-49767531660-1--01--nac07",
+      "artefacto_origen": "ddd-state-49767531660-M06-campaign-49767531660-1--01--nac07",
+      "artifact_id": 3334305031634058,
+      "caducidad_original": null,
+      "run_id": "49767531660",
+      "sha256": "5d0c1a1568b7472621ba5736087afbc15a372a7f506ccbd18697f4b64e1307de",
+      "sha256_estado_original": "18e52120223880117e0dcd3c52f317317c329811ffc919d2491b9aaf3064e7fc",
+      "tamano_bytes": 1618973,
+      "tamano_estado_original": 111103118,
       "territorio": "nac07",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/baleares/ultimo/minimo-m06.zip"
     },
