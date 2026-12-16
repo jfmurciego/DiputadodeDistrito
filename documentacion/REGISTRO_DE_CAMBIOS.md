@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1110
-Fecha: 2026-12-15
-Alcance: T-229 — Verificación del plan frente a main
+Versión: 1.0.1111
+Fecha: 2026-12-16
+Alcance: P40 — La puerta 04 acepta los votos P77 del run para aut08 y aut14
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-15_claude-triage-plan.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3e84f89b7da31023df203ffe17b36dbd35846493
+Cambios/motivo: entrada documentacion/registro/2026-12-15_claude-project-thread-x1coxy.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b34d8ed40d126352bd39a195476ac121d01e9c9b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:3e84f89b7da31023df203ffe17b36dbd35846493
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1111 · [2026-12-15 — P40 — La puerta 04 acepta los votos P77 del run para aut08 y aut14](registro/2026-12-15_claude-project-thread-x1coxy.md)
 - 1.0.1110 · [2026-12-15 — T-229 — Verificación del plan frente a main](registro/2026-12-15_claude-triage-plan.md)
 - 1.0.1109 · [2026-12-15 — T-551 — Lista de verificación de GitHub con estado real y diseño de T-550, T-552 y T-554](registro/2026-12-15_claude-seguridad-docs.md)
 - 1.0.1108 · [2026-12-14 — Checkpoints — `--params` con y sin `motor/` en las huellas M04/M05](registro/2026-12-14_claude-huella-params-con-motor.md)
