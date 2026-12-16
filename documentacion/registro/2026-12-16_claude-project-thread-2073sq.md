@@ -1,4 +1,4 @@
-## 2026-12-16 — Histórico de generales 1977-2008: adaptador nacional y guion de subida
+## 2026-12-16 — P03 — Histórico de generales 1977-2008: adaptador nacional y guion de subida
 
 Causa: del histórico de generales solo están 2011-2023 (vía Observatorio) y 2023 por mesa de Interior; faltan diez convocatorias (1977, 1979, 1982, 1986, 1989, 1993, 1996, 2000, 2004, 2008) y la nube no alcanza Infoelectoral (403 del proxy; Interior rechaza runners).
 
