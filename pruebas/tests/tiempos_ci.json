@@ -736,6 +736,7 @@
   "test_t784_medir_trozos": 1.0,
   "test_t531_p40_empaqueta": 0.1,
   "test_p40_puerta04_votos_p77": 1.0,
-  "test_linaje_solo_mapa_votos_p77": 1.0
+  "test_linaje_solo_mapa_votos_p77": 1.0,
+  "test_t309_mismo_territorio": 0.3
  }
 }
