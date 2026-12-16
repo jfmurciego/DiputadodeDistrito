@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-634, el registro de P26 en campaña no confunde el commit de ensayo con un cambio de código.
-VERSIÓN: 1.0.1
-CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t634_checkout_tras_ensayo_v1.0.0_20261207.py
-FECHA: 2026-12-07
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2: T-636: sin excusa por asunto del commit (el asunto no cuenta, solo padre único y rutas de registro); el control de HEAD admite `git -c k=v`.
+CAMBIOS 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_t634_checkout_tras_ensayo_v1.0.1_20261216.py
+FECHA: 2026-12-16
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t634_checkout_tras_ensayo_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: run 46759275496, job 143085140172 (nac43): «SHA de checkout distinto del commit inmóvil autorizado» (48). El paso
   «Registro en ensayo (campaña)» confirma las capturas re-aplicadas encima del commit autorizado.
@@ -111,7 +113,7 @@ class CheckoutTrasEnsayo(unittest.TestCase):
 class NingunPasoMueveHeadSalvoElEnsayo(unittest.TestCase):
     """Criterio del Planificador: falla si un paso entre el checkout y P26 cambia el HEAD (salvo el ensayo, que lo declara)."""
 
-    MUEVE = re.compile(r"\bgit\s+(?:-C\s+\S+\s+)?(commit|checkout|reset|rebase|merge|switch|pull|am|cherry-pick|stash|revert)\b")
+    MUEVE = re.compile(r"\bgit\s+(?:(?:-C|-c)\s+\S+\s+)*(commit|checkout|reset|rebase|merge|switch|pull|am|cherry-pick|stash|revert)\b")
 
     def test_pasos_de_registrar_antes_de_la_comprobacion(self):
         steps = yaml.safe_load(VIGENTE.read_text(encoding="utf-8"))["jobs"]["registrar"]["steps"]
@@ -139,29 +141,38 @@ class NingunPasoMueveHeadSalvoElEnsayo(unittest.TestCase):
 class CommitDeCodigo(unittest.TestCase):
     """Casos de `checkout_inmovil.commit_de_codigo` que el workflow no ejercita."""
 
-    def test_dos_commits_o_asunto_ajeno_devuelven_head(self):
+    def test_el_asunto_no_cuenta_solo_padre_unico_y_rutas_de_registro(self):
         from herramientas.checkout_inmovil import commit_de_codigo
 
+        ensayo = f"P00 campaña {CAMPANA}: re-aplicación de nac43 (ensayo)"
         with tempfile.TemporaryDirectory() as t:
             repo = Path(t)
             (repo / ".github/workflows").mkdir(parents=True)
             shutil.copy2(ROOT / ".github/workflows/p90-automatico.yml", repo / ".github/workflows/p90-automatico.yml")
+            (repo / "motor/configuracion").mkdir(parents=True)
+            cat = repo / "motor/configuracion/catalogo_preparacion.yaml"
+            cat.write_text("territories: []\n", encoding="utf-8")
             _git(repo, "init", "-q")
             _git(repo, "add", "-A")
             _git(repo, "commit", "-q", "-m", "autorizado")
             esperado = _git(repo, "rev-parse", "HEAD")
             self.assertEqual(commit_de_codigo(repo, esperado), esperado)
-            (repo / "README.md").write_text("x\n", encoding="utf-8")
+            cat.write_text("territories: [x]\n", encoding="utf-8")
             _git(repo, "add", "-A")
-            _git(repo, "commit", "-q", "-m", "otro asunto")
-            head = _git(repo, "rev-parse", "HEAD")
-            self.assertEqual(commit_de_codigo(repo, esperado), head)  # asunto que no es el del ensayo
-            _git(repo, "commit", "-q", "--amend", "-m", f"P00 campaña {CAMPANA}: re-aplicación de nac43 (ensayo)")
+            _git(repo, "commit", "-q", "-m", "asunto cualquiera")  # un asunto ajeno ya no basta ni sobra
             self.assertEqual(commit_de_codigo(repo, esperado), esperado)
-            (repo / "README.md").write_text("y\n", encoding="utf-8")
+            _git(repo, "commit", "-q", "--amend", "-m", ensayo)
+            self.assertEqual(commit_de_codigo(repo, esperado), esperado)
+            (repo / "codigo.py").write_text("x\n", encoding="utf-8")  # ruta que no es de registro, con el asunto del ensayo
             _git(repo, "add", "-A")
-            _git(repo, "commit", "-q", "-m", f"P00 campaña {CAMPANA}: re-aplicación de nac43 (ensayo)")
-            self.assertEqual(commit_de_codigo(repo, esperado), _git(repo, "rev-parse", "HEAD"))  # dos commits
+            _git(repo, "commit", "-q", "--amend", "-m", ensayo)
+            self.assertEqual(commit_de_codigo(repo, esperado), _git(repo, "rev-parse", "HEAD"))
+            _git(repo, "reset", "-q", "--hard", esperado)
+            for n in ("1", "2"):  # dos commits de registro
+                cat.write_text(f"territories: [{n}]\n", encoding="utf-8")
+                _git(repo, "add", "-A")
+                _git(repo, "commit", "-q", "-m", ensayo)
+            self.assertEqual(commit_de_codigo(repo, esperado), _git(repo, "rev-parse", "HEAD"))
             self.assertEqual(commit_de_codigo(repo, esperado, original="f" * 40), "f" * 40)  # checkout previo ajeno
 
 
