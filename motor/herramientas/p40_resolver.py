@@ -3,11 +3,13 @@
 """Resolutor de P40 Publicación (T-372, D-134): de los códigos de territorio a los runs de la 00 que se publican.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.0
+VERSIÓN: 1.4.0
+CAMBIOS: 1.4.0 (puerta 04 de P40, opción A del propietario): un aut cuya 00 más nueva tiene M06 validado y no tiene puerta 04 se acepta SI sus votos reagregados por P77 son de ESE run (misma regla `p75.votos_aut`: run_m08, sha256 de la composición, cuadre ok), aunque el cuadre vaya marcado `sin_cuadre_oficial`. Publica solo el mapa con esos votos (sin M08, camino «solo el mapa» de P40); el resultado lleva `votos_p77` y `sin_cuadre_oficial` (con su motivo). Sin votos del run, de otro run o con cuadre no ok: sigue parando con `P40_PUERTA_04_PENDIENTE`. Nac y demás territorios, sin cambios.
+ANTERIOR (1.3.0): archivo/legacy/herramientas/p40_resolver_v1.3.0_20261207.py
 CAMBIOS: 1.3.0 (T-758, D-292): un territorio aut solo se resuelve si sus votos reagregados (datos/resultados/doble_vuelta_autonomicas/<aut>/<AAAAMM>/MANIFEST.json) son del run que se publica: misma regla que `p75_doble_vuelta_r2.votos_aut` (run_m08 y sha256 de la composición del run). Sin votos: `P40_VOTOS_SIN_RUN`; de otro run o sha: `P40_VOTOS_OTRO_RUN`; un MANIFEST ilegible también falla cerrado. Corre en este resolutor, el primer paso de P40, antes de tocar R2 o el visor; lo ya publicado no se toca.
 CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Resolutor de P40 Publicación
-FECHA: 2026-12-07
+FECHA: 2026-12-15
 ESTADO: candidato
 CAMBIOS 1.1.0 (T-379 3c-ii, opción A del Planificador del 20-11): cada territorio busca SOLO su registro del run
   (`resolver(root, run, territorio)`); en una campaña de P00 todos los territorios comparten run y su M08 lleva el espacio
@@ -72,6 +74,50 @@ def _mapa_sin_puerta_04(root: Path, run: str, territorio: str) -> bool:
     return _validada(_fase(rec, "02")) and not _validada(_fase(rec, "04"))  # sea cual sea el status: si hay mapa nuevo, no se cae al viejo
 
 
+def _votos_p77(root: Path, territorio: str, run: str) -> dict | None:
+    """Votos P77 válidos del `run` (cuadre ok, aunque `sin_cuadre_oficial`) de un aut con autonómica vigente; None si no los hay.
+    Misma regla que `p75.votos_aut` (run_m08, sha256 de la composición, cuadre ok), pero la composición de una 00 de campaña sin 04 solo está
+    en `datos/composicion/MANIFEST.json` (`<aut>/<run>`): `MANIFEST_RUNS.json` lo escribe la P50/P40 al publicar, después de este resolutor."""
+    from ddd_core import territorio_ids as ids
+    if ids.ambito(territorio) != "AUT":
+        return None
+    import p75_doble_vuelta_r2 as p75
+    import doble_vuelta_votos_aut as dv
+    if territorio in p75.NO_APLICA:
+        return None
+    try:
+        ele = p75.eleccion_vigente_aut(root, territorio)
+        if not ele:
+            return None
+        carpeta = root / p75.VOTOS_AUT / territorio / ele.replace("-", "")
+        if not (carpeta / f"{territorio}_partidos.csv").is_file():
+            return None
+        man = json.loads((carpeta / "MANIFEST.json").read_text(encoding="utf-8"))
+        sha_m = (man.get("fuentes") or {}).get("composicion") or man.get("composicion_sha256")
+        comp = raiz_motor(root) / "datos/composicion/MANIFEST.json"
+        ent = (json.loads(comp.read_text(encoding="utf-8")).get("runs") or {}).get(f"{territorio}/{run}") if comp.is_file() else None
+        fich = raiz_motor(root) / "datos/composicion/runs" / f"{territorio}_{run}.csv"
+        cu = man.get("cuadre") or {}
+        if str(man.get("run_m08")) != run or not ent or str(ent.get("run_id")) != run or ent.get("territorio") != territorio \
+                or not sha_m or ent.get("sha256_csv") != sha_m or not fich.is_file() or dv.sha256(fich) != sha_m \
+                or not (cu.get("ok") or cu.get("exacto")):
+            return None
+    except (ValueError, KeyError, OSError, TypeError, AttributeError):
+        return None
+    return {"sin_cuadre_oficial": cu.get("sin_cuadre_oficial")}
+
+
+def _lectura_sin_04(root: Path, run: str, territorio: str, votos: dict) -> dict:
+    """Resultado tipo `resolver` para una 00 SUCCESS con M06 validado, sin puerta 04 y con votos P77 del run: se publica el mapa (sin M08)."""
+    from resolver_cadena_publicacion import _fase
+    rec = json.loads((raiz_motor(root) / "territorios" / territorio / "evidencia" / "ejecuciones_completas" / f"{run}.json").read_text(encoding="utf-8"))
+    f02 = _fase(rec, "02")
+    m06 = str(f02["artifact"])
+    return {"requested_run_id": run, "status": "READY", "reasons": [], "territory_id": territorio, "publish_run_id": run,
+            "m08_artifact": m06.replace(f"ddd-state-{run}-M06", f"ddd-state-{run}-M08", 1), "m06_run_id": str(f02["run_id"]), "m06_artifact": m06,
+            "reused": False, "votos_p77": True, "sin_cuadre_oficial": votos["sin_cuadre_oficial"]}
+
+
 def ultima_valida(root: Path, territorio: str) -> dict:
     from resolver_cadena_publicacion import resolver
     vistos: list[str] = []
@@ -82,6 +128,12 @@ def ultima_valida(root: Path, territorio: str) -> dict:
             r["descartadas"] = descartadas  # las 00 MÁS RECIENTES que la elegida y se saltaron (no se publican en silencio)
             return r
         if _mapa_sin_puerta_04(root, run, territorio):
+            if r["reasons"] == ["PUERTA_04_NO_VALIDADA"]:  # SUCCESS con M06 validado: ¿hay votos P77 de este run?
+                votos = _votos_p77(root, territorio, run)
+                if votos is not None:
+                    r = _lectura_sin_04(root, run, territorio, votos)
+                    r["descartadas"] = descartadas
+                    return r
             raise ValueError(f"P40_PUERTA_04_PENDIENTE: {territorio}: la 00 {run} es más nueva que la última con puerta 04 y su mapa"
                              f" no tiene resultados electorales; ejecuta la 03/04 sobre ese run antes de publicar")
         vistos.append(f"{run}:{'+'.join(r['reasons'])}")
@@ -126,7 +178,8 @@ def territorios(root: Path, texto: str, politica_votos: str = "error") -> dict:
         if ids.es_variante_350(t):
             raise ValueError(f"P40_VARIANTE_350_NO_SE_PUBLICA: {t}")
         sel[t] = ultima_valida(root, t)
-        comprobar_votos_aut(root, t, str(sel[t]["publish_run_id"]), politica_votos)
+        if not sel[t].get("votos_p77"):  # los de la puerta 04 ausente ya se comprobaron en `_votos_p77`
+            comprobar_votos_aut(root, t, str(sel[t]["publish_run_id"]), politica_votos)
     runs: list[str] = []
     for t, r in sel.items():
         e = elemento_lote(r, t)
@@ -135,7 +188,8 @@ def territorios(root: Path, texto: str, politica_votos: str = "error") -> dict:
     return {
         "production_run_ids": " ".join(runs),
         "territorios": [{"territory_id": t, "run_00": r["requested_run_id"], "publish_run_id": r["publish_run_id"],
-                         "m08_artifact": r["m08_artifact"], "descartadas": r["descartadas"]}
+                         "m08_artifact": r["m08_artifact"], "descartadas": r["descartadas"],
+                         **({"votos_p77": True, "sin_cuadre_oficial": r["sin_cuadre_oficial"]} if r.get("votos_p77") else {})}
                         for t, r in sorted(sel.items())],
     }
 
