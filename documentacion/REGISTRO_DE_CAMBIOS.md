@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1121
+Versión: 1.0.1122
 Fecha: 2026-12-16
-Alcance: P03 — Histórico de generales 1977-2008: adaptador nacional y guion de subida
+Alcance: T-514 — fichas de 14 tareas del triage P2/P3 del 16-12
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-project-thread-2073sq.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:1f52e0012ffdb9618b0aa1698c6b53a4e17549c4
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-t514-fichas-triage.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:19b2cb32abbe3e4f2ed6ec67b5c27c15058f71db
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:1f52e0012ffdb9618b0aa1698c6b53a4e17549c4
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1122 · [2026-12-16 — T-514 — fichas de 14 tareas del triage P2/P3 del 16-12](registro/2026-12-16_claude-t514-fichas-triage.md)
 - 1.0.1121 · [2026-12-16 — P03 — Histórico de generales 1977-2008: adaptador nacional y guion de subida](registro/2026-12-16_claude-project-thread-2073sq.md)
 - 1.0.1120 · [2026-12-16 — T-636 — El registro de P26 en campaña ya no excusa el commit de ensayo por su asunto](registro/2026-12-16_claude-t636.md)
 - 1.0.1119 · [2026-12-16 — Operador — Bibliografía y resumen en inglés (auditoría integral, §7.3 y §8.3)](registro/2026-12-16_claude-project-thread-ioulru.md)
