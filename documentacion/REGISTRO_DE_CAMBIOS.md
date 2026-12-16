@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1118
+Versión: 1.0.1119
 Fecha: 2026-12-16
-Alcance: T-381 — Diseño de la detección automática de puntos de control incompatibles
+Alcance: Operador — Bibliografía y resumen en inglés (auditoría integral, §7.3 y §8.3)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-t381.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ede8268ac3ab426336ce7e9d3c59cc89c210a81c
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-project-thread-ioulru.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:1e2479840dbc827f73b8f93a7e3e432472a5c336
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ede8268ac3ab426336ce7e9d3c59cc89c210a81c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1119 · [2026-12-16 — Operador — Bibliografía y resumen en inglés (auditoría integral, §7.3 y §8.3)](registro/2026-12-16_claude-project-thread-ioulru.md)
 - 1.0.1118 · [2026-12-16 — T-381 — Diseño de la detección automática de puntos de control incompatibles](registro/2026-12-16_claude-t381.md)
 - 1.0.1117 · [2026-12-16 — T-229 — Triage de las P2/P3 de noviembre abiertas en el plan](registro/2026-12-16_claude-triage-p2p3.md)
 - 1.0.1116 · [2026-12-16 — Publicación académica — borrador de preinscripción OSF nacional](registro/2026-12-16_claude-project-thread-b9glpp.md)
