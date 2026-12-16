@@ -20,7 +20,7 @@ Lecturas de ciencia política y de delimitación de distritos en las que se apoy
 
 - Handley, L. y Grofman, B. (eds.) (2008). *Redistricting in Comparative Perspective*. Oxford University Press.
 - DeFord, D., Duchin, M. y Solomon, J. (2021). «Recombination: a family of Markov chains for redistricting». *Harvard Data Science Review*, 3(1).
-- Comisión de Venecia (2002). *Código de buenas prácticas en materia electoral*, CDL-AD(2002)023rev. Consejo de Europa.
+- Comisión de Venecia (2002). *Código de buenas prácticas en materia electoral*, CDL-AD(2002)023rev2. Consejo de Europa.
 - Consejo de Estado (2009). *Informe sobre las propuestas de modificación del régimen electoral general*. Madrid.
 
 ## Qué mide el proyecto de todo esto
