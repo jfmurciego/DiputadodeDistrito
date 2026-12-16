@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1120
+Versión: 1.0.1121
 Fecha: 2026-12-16
-Alcance: T-636 — El registro de P26 en campaña ya no excusa el commit de ensayo por su asunto
+Alcance: P03 — Histórico de generales 1977-2008: adaptador nacional y guion de subida
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-t636.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:af7975718c5cc47ded3871a5e956e3e991683f10
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-project-thread-2073sq.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:1f52e0012ffdb9618b0aa1698c6b53a4e17549c4
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:af7975718c5cc47ded3871a5e956e3e991683f10
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1121 · [2026-12-16 — P03 — Histórico de generales 1977-2008: adaptador nacional y guion de subida](registro/2026-12-16_claude-project-thread-2073sq.md)
 - 1.0.1120 · [2026-12-16 — T-636 — El registro de P26 en campaña ya no excusa el commit de ensayo por su asunto](registro/2026-12-16_claude-t636.md)
 - 1.0.1119 · [2026-12-16 — Operador — Bibliografía y resumen en inglés (auditoría integral, §7.3 y §8.3)](registro/2026-12-16_claude-project-thread-ioulru.md)
 - 1.0.1118 · [2026-12-16 — T-381 — Diseño de la detección automática de puntos de control incompatibles](registro/2026-12-16_claude-t381.md)
