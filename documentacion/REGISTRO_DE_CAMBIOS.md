@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1117
+Versión: 1.0.1118
 Fecha: 2026-12-16
-Alcance: T-229 — Triage de las P2/P3 de noviembre abiertas en el plan
+Alcance: T-381 — Diseño de la detección automática de puntos de control incompatibles
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-triage-p2p3.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:8336101b215f2512b0c62782e0e003e6696e3de7
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-t381.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ede8268ac3ab426336ce7e9d3c59cc89c210a81c
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:8336101b215f2512b0c62782e0e003e6696e3de7
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1118 · [2026-12-16 — T-381 — Diseño de la detección automática de puntos de control incompatibles](registro/2026-12-16_claude-t381.md)
 - 1.0.1117 · [2026-12-16 — T-229 — Triage de las P2/P3 de noviembre abiertas en el plan](registro/2026-12-16_claude-triage-p2p3.md)
 - 1.0.1116 · [2026-12-16 — Publicación académica — borrador de preinscripción OSF nacional](registro/2026-12-16_claude-project-thread-b9glpp.md)
 - 1.0.1115 · [2026-12-15 — T-513 — T-513 ya hecha; T-517 con 15 escenarios por rol (resultados pendientes)](registro/2026-12-15_claude-t513-relevo.md)
