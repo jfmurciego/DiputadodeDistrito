@@ -1,8 +1,5 @@
 # T-514: tareas abiertas del plan sin ficha con criterio a 05-12. Solo encoge: al crear la ficha, quita la línea.
 # El recorte del plan es del Planificador; no añadas tareas nuevas aquí.
-T-203
-T-205
-T-208
 T-211
 T-214
 T-215
@@ -10,24 +7,13 @@ T-216
 T-217
 T-218
 T-220
-T-226
-T-227
-T-235
-T-242
 T-246
-T-248
-T-251
-T-258
-T-259
-T-260
 T-261
 T-262
 T-263
 T-265
-T-269
 T-271
 T-302
-T-309
 T-314
 T-320
 T-323
