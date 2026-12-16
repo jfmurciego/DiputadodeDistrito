@@ -454,5 +454,9 @@
  "test_comparativa_smc_gerrychain.py": {
   "motivo": "la imagen de CI no instala GerryChain",
   "n": 2
+ },
+ "test_adaptador_infoelectoral_generales.py": {
+  "motivo": "contraste con el espejo real de 2023 (36 MB, release fuente-infoelectoral-02202307), que la CI no baja; se ejecuta con DDD_ZIP_INFOELECTORAL_2023",
+  "n": 1
  }
 }

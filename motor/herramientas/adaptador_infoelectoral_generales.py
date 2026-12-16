@@ -138,7 +138,7 @@ def convertir(zip_path: Path, anio: int, mes: str, salida: Path, *, sha256_esper
     provincias_out = {}
     for prov in sorted(por_prov):
         claves = sorted(por_prov[prov])
-        csv_path = salida / f"congreso_{fecha}_{prov}.csv"
+        csv_path = salida / f"generales_{fecha}_{prov}.csv"
         with csv_path.open("w", encoding="utf-8", newline="") as fh:
             w = csv.DictWriter(fh, fieldnames=CAMPOS)
             w.writeheader()

@@ -66,7 +66,7 @@ class AdaptadorGeneralesTests(unittest.TestCase):
                          (2, 1, 180, 4, 3, 187))
         self.assertEqual(p["cera_excluido"]["registros"], 1)
         self.assertEqual(p["cera_excluido"]["votos_candidaturas"], 5)
-        filas = list(csv.DictReader((self.dir / "o" / "congreso_2008-03_22.csv").open(encoding="utf-8")))
+        filas = list(csv.DictReader((self.dir / "o" / "generales_2008-03_22.csv").open(encoding="utf-8")))
         self.assertEqual(sum(int(f["votos"]) for f in filas), 180)
         self.assertEqual({f["partido"] for f in filas}, {"PSOE", "PP"})
 
