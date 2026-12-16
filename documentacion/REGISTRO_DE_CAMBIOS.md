@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1112
+Versión: 1.0.1113
 Fecha: 2026-12-16
-Alcance: T-760 — Clasificador de R2 por citas vivas y propuesta de ciclo de vida
+Alcance: P40 — El registro admite el M06 de aut08 y aut14 sin M08 si los votos P77 son de ese run
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-15_claude-poda-r2.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:a0a056688c89daabca703ef72cfb62822feb6e43
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-p40-solo-mapa-votos-p77.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:89ca6787d4bb42c432c0717558ec494ee366667a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:a0a056688c89daabca703ef72cfb62822feb6e43
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1113 · [2026-12-16 — P40 — El registro admite el M06 de aut08 y aut14 sin M08 si los votos P77 son de ese run](registro/2026-12-16_claude-p40-solo-mapa-votos-p77.md)
 - 1.0.1112 · [2026-12-15 — T-760 — Clasificador de R2 por citas vivas y propuesta de ciclo de vida](registro/2026-12-15_claude-poda-r2.md)
 - 1.0.1111 · [2026-12-15 — P40 — La puerta 04 acepta los votos P77 del run para aut08 y aut14](registro/2026-12-15_claude-project-thread-x1coxy.md)
 - 1.0.1110 · [2026-12-15 — T-229 — Verificación del plan frente a main](registro/2026-12-15_claude-triage-plan.md)
