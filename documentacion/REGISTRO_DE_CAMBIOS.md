@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1115
+Versión: 1.0.1116
 Fecha: 2026-12-16
-Alcance: T-513 — T-513 ya hecha; T-517 con 15 escenarios por rol (resultados pendientes)
+Alcance: Publicación académica — borrador de preinscripción OSF nacional
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-15_claude-t513-relevo.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d5571eb9e89e7d23d5739b8d44c29ccd2909d13a
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-project-thread-b9glpp.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3d9240ae3b461954f0dd59715178b7d6e34f56b5
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:d5571eb9e89e7d23d5739b8d44c29ccd2909d13a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1116 · [2026-12-16 — Publicación académica — borrador de preinscripción OSF nacional](registro/2026-12-16_claude-project-thread-b9glpp.md)
 - 1.0.1115 · [2026-12-15 — T-513 — T-513 ya hecha; T-517 con 15 escenarios por rol (resultados pendientes)](registro/2026-12-15_claude-t513-relevo.md)
 - 1.0.1114 · [2026-12-15 — T-759 — Control de gasto con la facturación real de GitHub](registro/2026-12-15_claude-t759-gasto.md)
 - 1.0.1113 · [2026-12-16 — P40 — El registro admite el M06 de aut08 y aut14 sin M08 si los votos P77 son de ese run](registro/2026-12-16_claude-p40-solo-mapa-votos-p77.md)
