@@ -9,6 +9,7 @@
   "test_adaptador_clm_2023": 0.1,
   "test_adaptador_crem_murcia_2023": 0.1,
   "test_adaptador_eleccionesdb": 0.1,
+  "test_adaptador_infoelectoral_generales": 0.5,
   "test_adaptador_minsait_csv": 0.0,
   "test_adaptador_sadei_asturias_2023": 0.0,
   "test_adaptador_siel_andalucia_2026": 0.2,
