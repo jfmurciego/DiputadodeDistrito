@@ -74,6 +74,16 @@ class RegistroAtomicoTests(unittest.TestCase):
             self.assertEqual(git(co, "show", "-s", "--format=%s", "origin/main"),
                              "chore: registrar preparación territorial y evaluación pendiente de alpha")
 
+    def test_campana_deja_la_base_del_ensayo_solo_como_traza(self):
+        with tempfile.TemporaryDirectory() as td:
+            base = Path(td)
+            remote, base_sha = make_remote(base)
+            co = base / "co"
+            clone(remote, co)
+            self.ejecutar(co, "a" * 40, campana=True)  # HEAD (el ensayo) no es el commit del código
+            ev = json.loads(git(co, "show", "HEAD:motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json"))
+            self.assertEqual((ev["source_commit"], ev["campaign_state_base"]), ("a" * 40, base_sha))
+
     def test_sin_evaluacion_no_se_empuja_nada(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)

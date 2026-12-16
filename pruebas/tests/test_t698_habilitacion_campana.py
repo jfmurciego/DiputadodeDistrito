@@ -220,7 +220,7 @@ class EscenarioLote(Escenario):
         with mock.patch.object(ra, "promote", lambda **_: {}):
             ra.persistir(root_dir=co, territory_id=t, edition=EDICION, package=Path("paquete"),
                          source_declaration=Path("decl.yaml"), run_id=int(RUN), artifact_name=f"ddd-source-package-{t}-{EDICION}-{RUN}",
-                         artifact_sha256="a" * 64, source_commit=self.source_ref)
+                         artifact_sha256="a" * 64, source_commit=self.source_ref, campana=True)
         self.ejecutar(co, "p10-fuentes.yml", "p11_registrar", "Capturar el registro (campaña)", dict(job, BASE=base))
 
     def acreditar(self, t: str) -> str:

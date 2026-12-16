@@ -571,12 +571,15 @@ jobs:
       - id: register
         name: Registrar preparación territorial
         shell: bash
+        env:
+          CAMPANA: ${{ inputs.campana }}
         run: |
           set -euo pipefail
           mkdir -p "$(dirname "$SOURCE_DECLARATION")"
           python motor/herramientas/resolver_fuentes_territorio.py declaration             --territory "$TERRITORY" --edition "$EDITION" --population-year "$POPULATION_YEAR" --section-year "$SECTION_YEAR" --output "$SOURCE_DECLARATION"
           # T-673: preparación y evaluación PENDING en UN commit (antes, dos jobs y dos commits con un main intermedio).
-          python -m herramientas.registrar_preparacion_atomica --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" --package .ddd-source-package --source-declaration "$SOURCE_DECLARATION" --run-id "$GITHUB_RUN_ID" --artifact-name "$ARTIFACT_NAME" --artifact-sha256 "$ARTIFACT_SHA256" --source-commit "$GITHUB_SHA" --target-branch "$TARGET_BRANCH" --max-attempts 4 > /dev/null
+          campana_args=(); [[ -z "${CAMPANA:-}" ]] || campana_args=(--campana)
+          python -m herramientas.registrar_preparacion_atomica "${campana_args[@]}" --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" --package .ddd-source-package --source-declaration "$SOURCE_DECLARATION" --run-id "$GITHUB_RUN_ID" --artifact-name "$ARTIFACT_NAME" --artifact-sha256 "$ARTIFACT_SHA256" --source-commit "$GITHUB_SHA" --target-branch "$TARGET_BRANCH" --max-attempts 4 > /dev/null
           echo "artifact_sha256=$(jq -r .artifact_sha256 .ddd-catalog-promotion.json)" >> "$GITHUB_OUTPUT"
           echo "package_sha256=$(jq -r .package_sha256 .ddd-catalog-promotion.json)" >> "$GITHUB_OUTPUT"
           python motor/herramientas/catalogo_preparacion.py --root-dir . validate

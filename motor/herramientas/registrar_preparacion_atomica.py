@@ -52,10 +52,8 @@ def _git(root: Path, *args: str) -> str:
     ).stdout.strip()
 
 
-def _evaluacion(root: Path, *, territory_id: str, edition: str, run_id: int, source_commit: str) -> dict:
+def _evaluacion(root: Path, *, territory_id: str, edition: str, run_id: int, source_commit: str, campana: bool = False) -> dict:
     """Evaluación PENDING con identidad del código. Tras el reset HEAD es el remoto vigente, no `source_commit`."""
-    from herramientas.checkout_inmovil import commit_de_codigo
-
     head = _git(root, "rev-parse", "HEAD")
     candidato = build_generation_evaluation(
         root_dir=root,
@@ -69,8 +67,8 @@ def _evaluacion(root: Path, *, territory_id: str, edition: str, run_id: int, sou
     )
     candidato["source_commit"] = source_commit
     candidato.pop("campaign_state_base", None)
-    if head != source_commit and commit_de_codigo(root, source_commit) == source_commit:
-        candidato["campaign_state_base"] = head  # ensayo de campaña sobre el commit del código (T-634, T-690)
+    if campana and head != source_commit:
+        candidato["campaign_state_base"] = head  # con campaña HEAD es el commit local del ensayo (T-634, T-690): solo trazabilidad
     return candidato
 
 
@@ -87,6 +85,7 @@ def persistir(
     source_commit: str,
     target_branch: str = "main",
     max_attempts: int = 4,
+    campana: bool = False,
 ) -> dict:
     root = root_dir.resolve()
     paquete = package if package.is_absolute() else root / package
@@ -115,7 +114,7 @@ def persistir(
                 "La fuente acreditada no tiene contrato territorial efectivo.",
             )
         candidato = _evaluacion(
-            actual, territory_id=territory_id, edition=str(edition), run_id=int(run_id), source_commit=source_commit
+            actual, territory_id=territory_id, edition=str(edition), run_id=int(run_id), source_commit=source_commit, campana=campana
         )
         _validate_non_enabling_identity(
             candidato, territory_id=territory_id, edition=str(edition), run_id=int(run_id), source_commit=source_commit
@@ -203,6 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--source-commit", required=True)
     ap.add_argument("--target-branch", default="main")
     ap.add_argument("--max-attempts", type=int, default=4)
+    ap.add_argument("--campana", action="store_true", help="ruta de campaña: HEAD es el commit local del ensayo")
     ap.add_argument("--promocion-json", type=Path, default=Path(".ddd-catalog-promotion.json"))
     ap.add_argument("--evaluacion-json", type=Path, default=Path(".ddd-generation-pending.json"))
     args = ap.parse_args(argv)
@@ -219,6 +219,7 @@ def main(argv: list[str] | None = None) -> int:
             source_commit=args.source_commit.lower(),
             target_branch=args.target_branch,
             max_attempts=args.max_attempts,
+            campana=args.campana,
         )
     except PreM04PersistenceConflict as exc:
         print(f"::error::{exc}", file=sys.stderr)

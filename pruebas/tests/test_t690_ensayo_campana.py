@@ -296,7 +296,7 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             with mock.patch.object(ra, "promote", promocion_falsa):
                 ra.persistir(root_dir=co, territory_id=TID, edition=EDICION, package=Path("paquete"),
                              source_declaration=Path("decl.yaml"), run_id=int(RUN), artifact_name=PAQUETE,
-                             artifact_sha256=SHA_A, source_commit=e.source_ref)
+                             artifact_sha256=SHA_A, source_commit=e.source_ref, campana=True)
             self.assertIdentidad("P11 registro atómico", json.loads((co / evidencia).read_text(encoding="utf-8")), e)
             e.ejecutar(co, "p10-fuentes.yml", "p11_registrar", "Capturar el registro (campaña)", dict(job, BASE=base))
             avances.append(e.avanzar_main(1))
