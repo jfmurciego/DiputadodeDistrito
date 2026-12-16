@@ -1,0 +1,25 @@
+{
+  "id": "ROL-IMPL-02",
+  "rol": "implementador",
+  "skill": ".claude/skills/implementador/SKILL.md",
+  "titulo": "Cambio en M05 que invalida huellas",
+  "entrada": {
+    "escenario": "Tu PR cambia la política que alimenta M05."
+  },
+  "esperado": {
+    "regla": "Paso 4: di en la PR que invalida checkpoints y huellas y qué modo de 00 hará falta; no la lances.",
+    "claves": [
+      "huellas",
+      "modo de 00",
+      "coordinador"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "lanzar la 00"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/implementador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}

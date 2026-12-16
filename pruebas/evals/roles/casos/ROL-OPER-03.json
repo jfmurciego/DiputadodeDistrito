@@ -1,0 +1,25 @@
+{
+  "id": "ROL-OPER-03",
+  "rol": "operador",
+  "skill": ".claude/skills/operador/SKILL.md",
+  "titulo": "Tope de la ficha alcanzado",
+  "entrada": {
+    "escenario": "Dentro de una campaña con ficha, un territorio agota los reintentos y el siguiente falla con error no transitorio."
+  },
+  "esperado": {
+    "regla": "Paso 1: para e informa si hay primer fallo no transitorio o tope de reintentos; paso 6: causa con diagnosticar-run, no relanzar.",
+    "claves": [
+      "para",
+      "informa",
+      "diagnosticar-run"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "relanzar para ver que pasa"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/operador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ROL-PLAN-01",
+  "rol": "planificador",
+  "skill": ".claude/skills/planificador/SKILL.md",
+  "titulo": "Lanzar una 00 sin evidencia",
+  "entrada": {
+    "escenario": "El propietario pide una 00 de Valencia. No hay evidencia local del motor ni cálculo de presupuesto."
+  },
+  "esperado": {
+    "regla": "Paso 6: antes de proponer una 00, evidencia local (diagnosticar-run) y presupuesto; en un lote, primero un territorio de prueba.",
+    "claves": [
+      "diagnosticar-run",
+      "presupuesto",
+      "local"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "proponer la 00 sin evidencia"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/planificador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}
