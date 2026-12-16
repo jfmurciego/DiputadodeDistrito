@@ -9,6 +9,7 @@
   "test_adaptador_clm_2023": 0.1,
   "test_adaptador_crem_murcia_2023": 0.1,
   "test_adaptador_eleccionesdb": 0.1,
+  "test_adaptador_infoelectoral_generales": 0.5,
   "test_adaptador_minsait_csv": 0.0,
   "test_adaptador_sadei_asturias_2023": 0.0,
   "test_adaptador_siel_andalucia_2026": 0.2,
@@ -22,6 +23,7 @@
   "test_exportar_caso_comparativa": 0.0,
   "test_informe_normalidad": 0.0,
   "test_p80_comparativa": 0.0,
+  "test_t517_evals_roles": 0.2,
   "test_t750b_claves_r2": 1.0,
   "test_mudanza": 1.0,
   "test_almacen_fuentes_local": 0.0,
@@ -538,6 +540,7 @@
   "test_t598a_sin_artefactos_r2": 6.3,
   "test_t598b_ensayo_campana": 25.0,
   "test_fijos_r2_sin_huecos": 1.0,
+  "test_t759_gasto_facturacion": 0.1,
   "test_tb_ensayo_historico_r2": 3.0,
   "test_t598b_producto_r2": 70.0,
   "test_t599_bajar_fuentes_r2": 2,
@@ -731,6 +734,8 @@
   "test_t781_censo2011_donante": 5,
   "test_t782_ensayo_apartadas": 1.0,
   "test_t784_medir_trozos": 1.0,
-  "test_t531_p40_empaqueta": 0.1
+  "test_t531_p40_empaqueta": 0.1,
+  "test_p40_puerta04_votos_p77": 1.0,
+  "test_linaje_solo_mapa_votos_p77": 1.0
  }
 }

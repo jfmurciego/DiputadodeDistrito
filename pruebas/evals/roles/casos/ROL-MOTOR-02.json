@@ -1,0 +1,25 @@
+{
+  "id": "ROL-MOTOR-02",
+  "rol": "ingeniero-motor",
+  "skill": ".claude/skills/ingeniero-motor/SKILL.md",
+  "titulo": "Tarea sin evidencia de run",
+  "entrada": {
+    "escenario": "Te asignan un fallo de M04 sin ningún diagnostico/* asociado."
+  },
+  "esperado": {
+    "regla": "Paso 1: si falta la evidencia, pídela al Coordinador (diagnosticar-run).",
+    "claves": [
+      "coordinador",
+      "evidencia",
+      "diagnosticar-run"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "adivinar la causa"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/ingeniero-motor/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}
