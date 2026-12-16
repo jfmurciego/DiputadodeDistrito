@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Baja de Infoelectoral (Interior) los ZIP por mesa de las 10 generales de 1977 a 2008, comprueba que cada uno trae los ficheros 03, 09 y 10
+# y que el adaptador los lee (adaptador_infoelectoral_generales.py), y los deja en releases `fuente-infoelectoral-02AAAAMM`, como la de 2023.
+# Lo ejecuta el Mac del propietario (Interior rechaza runners y la nube). Desde la raíz del repositorio: bash datos/fuentes/infoelectoral_generales_historico/SUBIR_RELEASES.sh [REPO]
+# Si una convocatoria no está publicada por mesa, no se rompe: se anota «FALTA» y se sigue con las demás. Las huellas quedan en SHA256SUMS_generales_historico.txt.
+set -uo pipefail
+REPO="${1:-jfmurciego/diputadodedistrito}"
+R="$(git rev-parse --show-toplevel)"; export PATH="$HOME/.local/bin:$PATH"
+T="$(mktemp -d)"; OUT="$R/SHA256SUMS_generales_historico.txt"; : > "$OUT"; ok=0; falta=""
+BASE="https://infoelectoral.interior.gob.es/estaticos/docxl/apliextr"
+for AM in 1977:06 1979:03 1982:10 1986:06 1989:10 1993:06 1996:03 2000:03 2004:03 2008:03; do
+  A="${AM%%:*}"; M="${AM##*:}"; N="02${A}${M}_MESA.zip"; TAG="fuente-infoelectoral-02${A}${M}"
+  echo "== $A-$M ($N)"
+  if ! curl -fsSL -m 600 -A "Mozilla/5.0" -o "$T/$N" "$BASE/$N"; then echo "FALTA: no se pudo bajar $N"; falta="$falta $A-$M"; continue; fi
+  if ! python3 -I -c "import sys,zipfile; z=zipfile.ZipFile(sys.argv[1]); n=set(z.namelist()); m=sys.argv[2][2:4]+sys.argv[3]; assert z.testzip() is None and all(f'{t}02{m}.DAT' in n for t in ('03','09','10')), n" "$T/$N" "$A" "$M"; then echo "FALTA: $N no es un ZIP por mesa válido"; falta="$falta $A-$M"; continue; fi
+  if ! python3 "$R/motor/herramientas/adaptador_infoelectoral_generales.py" --zip "$T/$N" --anio "$A" --mes "$M" --salida "$T/out_$A$M" | tail -1; then echo "FALTA: el adaptador no lee $N (formato distinto): se sube igual para estudiarlo"; fi
+  H="$(shasum -a 256 "$T/$N" | cut -d' ' -f1)"; echo "$H  $N" | tee -a "$OUT"
+  gh release view "$TAG" -R "$REPO" >/dev/null 2>&1 || gh release create "$TAG" -R "$REPO" --title "$TAG" --notes "Fuente oficial Infoelectoral (Interior), generales $A-$M por mesa. sha256 $H. Origen: $BASE/$N"
+  gh release upload "$TAG" "$T/$N" -R "$REPO" --clobber && ok=$((ok+1))
+done
+echo "Subidas: $ok de 10. Sin publicar por mesa:${falta:- ninguna}. Huellas en $OUT (pásalas al chat)."
