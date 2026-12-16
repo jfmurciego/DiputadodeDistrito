@@ -1,9 +1,9 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.2.0
-# FECHA: 2026-11-19
+# VERSIÓN: 1.3.0
+# FECHA: 2026-12-16
 # ESTADO: portal público estable (T-73)
-# CAMBIOS: 1.2.0 (T-423): tema de la V4 (extra_css estilos/v4.css) y cabecera, menú único y pie de la V4 (custom_dir overrides/); Datos y Fuentes fuera del menú (opción A del propietario). MOTIVO: un solo diseño.
-# ANTERIOR: archivo/legacy/documentacion_publica/zensical_v1.1.0_20261119.toml
+# CAMBIOS: 1.3.0 (auditoría integral 24-11, §7.3 y §8.3): páginas «Bibliografía» y «English summary» en el menú. MOTIVO: faltaban referencias de ciencia política y un resumen en inglés. 1.2.0 (T-423): tema de la V4 (extra_css estilos/v4.css) y cabecera, menú único y pie de la V4 (custom_dir overrides/); Datos y Fuentes fuera del menú (opción A del propietario). MOTIVO: un solo diseño.
+# ANTERIOR: archivo/legacy/documentacion_publica/zensical_v1.2.0_20261216.toml
 [project]
 site_name = "DDD · Documentación e investigación"
 site_description = "Método, fuentes y evidencias de Diputado de Distrito"
@@ -19,6 +19,8 @@ nav = [
   { "Método" = "metodo.md" },
   { "Garantías" = "garantias.md" },
   { "Cómo citar" = "citar.md" },
+  { "Bibliografía" = "bibliografia.md" },
+  { "English summary" = "english.md" },
   { "Archivo con R2" = "archivo-r2.md" },
 ]
 [project.theme]
