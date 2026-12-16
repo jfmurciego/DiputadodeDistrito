@@ -66,7 +66,7 @@
  },
  "resumen": {
   "territorios": 142,
-  "productos": 688,
+  "productos": 690,
   "errores": 0,
   "avisos": 120
  },
@@ -1070,7 +1070,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43745006294",
-     "vigente": true,
+     "vigente": false,
      "sha256": "a4dc7d77d922b12572888b6b313933c486e6ed1c35c1777e303471118737eae3",
      "copia_git": {
       "blob_sha": "befb1d04945329bd2decd92b858752d0c62d4656",
@@ -1088,6 +1088,26 @@
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/castilla-la-mancha/ultimo/minimo-m08.zip",
        "sha256": "fa0e02ca1da801bdb6355304ced1c37d3a473806af4e87e08be7c7b0c3ef72bd"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
+     "producto": "M06",
+     "id": "m06-aut08-49326090287",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "49326090287",
+     "vigente": true,
+     "sha256": "0db792b43ebfa6b26535e056faf812440bdf6aead3b57cdd4ad09ece83feaaa0",
+     "copia_git": {
+      "blob_sha": "812eead7205486850fe68e3a19d0a5ee14182a30",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/castilla-la-mancha/ultimo/minimo-m06.zip",
+       "sha256": "67c438e90ba1c025413bf15a147f77fff07ae2ff41ac906491c5c8355e1ebc0d"
       }
      ],
      "publicacion": "PUBLICABLE"
@@ -1642,7 +1662,7 @@
      "eleccion": "2023-07-23",
      "eleccion_declarada": false,
      "run_id": "43752744562",
-     "vigente": true,
+     "vigente": false,
      "sha256": "6da7a8ad810cd6f0828783d06bb777fa352b8c646c42e8aca90ae9163fdec0e3",
      "copia_git": {
       "blob_sha": "62969cb9042af031f92b3d93833405c6767f0e55",
@@ -1660,6 +1680,26 @@
       {
        "url": "r2://ddd-research-archive/interno/estados/autonomicas/region-de-murcia/ultimo/minimo-m08.zip",
        "sha256": "43948e2ae3c9060aa09ba06eb6761f0e581fe77970d99b51d539999aee937b02"
+      }
+     ],
+     "publicacion": "PUBLICABLE"
+    },
+    {
+     "producto": "M06",
+     "id": "m06-aut14-49326090287",
+     "eleccion": "2023-07-23",
+     "eleccion_declarada": false,
+     "run_id": "49326090287",
+     "vigente": true,
+     "sha256": "4ee029c66b7bdca4f396116e210c5d4e1ae1516cee613144c9b813d07b6d1ac0",
+     "copia_git": {
+      "blob_sha": "370774f165240654f2b135bf6397ee5c08c9047a",
+      "ruta": null
+     },
+     "copias_r2": [
+      {
+       "url": "r2://ddd-research-archive/interno/estados/autonomicas/region-de-murcia/ultimo/minimo-m06.zip",
+       "sha256": "7d11cb216c8f59133e191ddbcc5ee459d8f699385bef3feb42d456c8bacf7cf8"
       }
      ],
      "publicacion": "PUBLICABLE"
