@@ -3,7 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: P75 de los aut (T-427): autonómica vigente sobre el mapa del run M08 vigente, con R2 simulado y repositorio sintético
-VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ESTADO: candidato
+VERSIÓN: 1.0.4 · FECHA: 2026-12-15 · ESTADO: candidato
+CAMBIOS: 1.0.4 (P40, puerta 04): `DatosReales` acepta que los votos de un aut sean de un run MÁS NUEVO que el vigente publicado si ese run es el de su MANIFEST y `votos_aut` lo da por bueno (P77 adelanta los votos a la 00 que P40 publicará; el registro de publicaciones los alcanza al publicar).
+ANTERIOR (1.0.3): archivo/legacy/tests/test_t427_p75_aut_v1.0.3_20261202.py
 CAMBIOS: 1.0.3 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.2 (T-682): aut18 y aut19 salen de NO_APLICA (P75 por comunidad; Ceuta y Melilla cuadran con su CERA derivado): solo aut11 sigue; un cuadre roto da CUADRE_NO_OK y `procesar_aut` la deja apartada.
   1.0.1 (T-676): el motivo de NO_APLICA de aut18 y aut19 es «excluida a propósito hasta T-682»; `DatosReales` cuenta los votos de aut18 y aut19 (Asambleas 2023, con CERA derivado, cuadre ok) y los dos siguen en `NO_APLICA` de P75 hasta T-682; un MANIFEST con `cuadre.ok` falso da CUADRE_NO_OK.
@@ -180,6 +182,8 @@ class DatosReales(unittest.TestCase):
         for t in con:
             ele = p75.eleccion_vigente_aut(ROOT, t)
             csvp, man, estado = p75.votos_aut(ROOT, t, vig[t], ele)
+            if estado == "VOTOS_DE_OTRO_MAPA" and man and int(man["run_m08"]) > int(vig[t]):  # P77 por delante de la publicación (P40)
+                csvp, man, estado = p75.votos_aut(ROOT, t, str(man["run_m08"]), ele)
             self.assertEqual(estado, "", t)
             self.assertEqual(man["territorio"], t)
             self.assertTrue(man["cuadre"].get("ok") or man["cuadre"].get("exacto"), t)  # reagregación u T-426
