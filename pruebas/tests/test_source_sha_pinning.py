@@ -34,7 +34,7 @@ class FullRunSourceShaPinningTests(unittest.TestCase):
         )
 
         self.assertNotIn("pre_m04", preparation["jobs"])
-        self.assertIn("generation_pending", preparation["jobs"])
+        self.assertNotIn("generation_pending", preparation["jobs"])  # T-673: fundido en `registrar`
         prep_outputs = (
             ((preparation.get("on") or preparation.get(True) or {}).get("workflow_call") or {})
             .get("outputs")
@@ -42,13 +42,13 @@ class FullRunSourceShaPinningTests(unittest.TestCase):
         )
         self.assertEqual(
             prep_outputs["prepared_source_ref"]["value"],
-            "${{ jobs.generation_pending.outputs.prepared_source_ref }}",
+            "${{ jobs.registrar.outputs.prepared_source_ref }}",
         )
         self.assertNotIn("enabled_source_ref", prep_outputs)
         self.assertEqual(
-            preparation["jobs"]["generation_pending"]["steps"][0]["with"]["ref"],
-            # T-379 3b: con campaña, la versión de la campaña (el commit promovido solo existe en el ensayo); sin ella, igual
-            "${{ inputs.campana && github.sha || needs.registrar.outputs.promotion_sha }}",
+            preparation["jobs"]["registrar"]["outputs"]["prepared_source_ref"],
+            # T-673: la salida es el commit atómico (preparación y evaluación) del propio registro
+            "${{ steps.register.outputs.promotion_sha }}",
         )
 
 

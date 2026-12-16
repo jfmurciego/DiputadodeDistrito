@@ -74,14 +74,14 @@ class MandatorySyntheticDesignATests(unittest.TestCase):
     def test_preparations_are_separate_and_never_execute_m01_m08(self):
         territorial=load(PREP)
         electoral=load(ELECTORAL_PREP)
-        self.assertEqual(set(territorial["jobs"]),{"resolver","territoriales","registrar","generation_pending","resultado"})
+        self.assertEqual(set(territorial["jobs"]),{"resolver","territoriales","registrar","resultado"})  # T-673: generation_pending fundido en registrar
         self.assertEqual(set(electoral["jobs"]),{"resolver","electorales","registrar","resultado"})
         territorial_text=PREP.read_text(encoding="utf-8")
         electoral_text=ELECTORAL_PREP.read_text(encoding="utf-8")
         self.assertNotIn("preparar_fuente_electoral",territorial_text)
         self.assertNotIn("ddd-electoral-package",territorial_text)
         self.assertNotIn("p20-distritos.yml",territorial_text)
-        self.assertIn("Registrar evaluación de generación pendiente",territorial_text)
+        self.assertIn("registrar_preparacion_atomica",territorial_text)  # T-673: preparación y evaluación pendiente en un commit
         reusable=(WF/"p20-distritos.yml").read_text(encoding="utf-8")
         self.assertIn("!(needs.entrada.outputs.preflight_only == 'true')",reusable)  # T-377: entradas del job `entrada`
         for text in (territorial_text,electoral_text):

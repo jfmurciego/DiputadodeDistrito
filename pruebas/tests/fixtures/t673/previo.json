@@ -1,0 +1,482 @@
+{
+ "p10": {
+  "jobs": {
+   "p11_generation_pending": {
+    "env": {
+     "EDITION": "${{ needs.p11_resolver.outputs.edition }}",
+     "RUN_ID": "${{ github.run_id }}",
+     "TARGET_BRANCH": "${{ github.ref_name }}",
+     "TERRITORY_ID": "${{ needs.p11_resolver.outputs.territory_id }}"
+    },
+    "environment": "registro",
+    "if": "${{ always() && needs.p11_resolver.result == 'success' && needs.p11_registrar.result == 'success' && needs.p11_resolver.outputs.persist_state == 'true' }}",
+    "name": "Registrar evaluación de generación pendiente",
+    "needs": [
+     "p11_resolver",
+     "p11_registrar"
+    ],
+    "outputs": {
+     "prepared_source_ref": "${{ steps.persist.outputs.prepared_source_ref }}"
+    },
+    "runs-on": "ubuntu-24.04",
+    "steps": [
+     {
+      "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "with": {
+       "ref": "${{ inputs.campana && github.sha || needs.p11_registrar.outputs.promotion_sha }}",
+       "token": "${{ github.token }}"
+      }
+     },
+     {
+      "env": {
+       "APP_ID": "${{ secrets.DDD_REGISTRO_APP_ID }}",
+       "APP_KEY": "${{ secrets.DDD_REGISTRO_APP_KEY }}"
+      },
+      "if": "${{ !inputs.campana }}",
+      "name": "Credencial de registro",
+      "run": "set -euo pipefail\nif [[ -z \"${APP_ID:-}\" || -z \"${APP_KEY:-}\" ]]; then echo \"::error::Sin la app de registro (DDD_REGISTRO_APP_*): GITHUB_TOKEN es de solo lectura (T-379 2b, D-163).\"; exit 1; fi\nb64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }\nnow=\"$(date +%s)\"; key=\"$(mktemp)\"; printf '%s\\n' \"$APP_KEY\" > \"$key\"\nunsigned=\"$(printf '{\"alg\":\"RS256\",\"typ\":\"JWT\"}' | b64).$(printf '{\"iat\":%d,\"exp\":%d,\"iss\":\"%s\"}' $((now-60)) $((now+540)) \"$APP_ID\" | b64)\"\njwt=\"$unsigned.$(printf '%s' \"$unsigned\" | openssl dgst -sha256 -sign \"$key\" | b64)\"; rm -f \"$key\"\nauth=(-H \"Authorization: Bearer $jwt\" -H \"Accept: application/vnd.github+json\")\ninst=\"$(curl -fsS \"${auth[@]}\" \"$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation\" | jq -r .id)\"\ntoken=\"$(curl -fsS -X POST \"${auth[@]}\" \"$GITHUB_API_URL/app/installations/$inst/access_tokens\" | jq -r .token)\"\n[[ -n \"$token\" && \"$token\" != null ]] || { echo \"::error::La app de registro no devolvió token.\"; exit 1; }\necho \"::add-mask::$token\"\ngit config --local --unset-all http.https://github.com/.extraheader || true\nfor inc in $(git config --local --name-only --get-regexp '^includeIf\\.gitdir:' || true); do git config --local --unset-all \"$inc\" || true; done\ngit config --local http.https://github.com/.extraheader \"AUTHORIZATION: basic $(printf 'x-access-token:%s' \"$token\" | base64 -w0)\"\necho \"Registro con la app propia (exenta en el ruleset proteger-main).\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.p11_resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "id": "ensayo_campana",
+      "if": "${{ inputs.campana }}",
+      "name": "Registro en ensayo (campaña)",
+      "run": "set -euo pipefail\n# T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.\nbase=\"$(python3 motor/herramientas/campana_registro.py ensayo --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" \\\n  --territorio \"$CAMPANA_TERRITORIO\" --destino \"$RUNNER_TEMP/ensayo-campana.git\" --rama \"$GITHUB_REF_NAME\" --antes 11)\"\necho \"base=$base\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "run": "python -m pip install --disable-pip-version-check PyYAML==6.0.2"
+     },
+     {
+      "env": {
+       "CAMPANA": "${{ inputs.campana }}"
+      },
+      "id": "candidate",
+      "name": "Materializar estado PENDING ligado a la fuente acreditada",
+      "run": "set -euo pipefail\ncontract_path=\"$(python motor/herramientas/catalogo_preparacion.py lookup --territory \"$TERRITORY_ID\" --edition \"$EDITION\" | jq -r '.contract_path')\"\n[[ -n \"$contract_path\" && \"$contract_path\" != null ]] || {\n  echo \"::error::La fuente acreditada no tiene contrato territorial efectivo.\"\n  exit 56\n}\n# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\ncode_commit=\"$(python3 motor/herramientas/checkout_inmovil.py --esperado \"$GITHUB_SHA\")\"\n# En campaña el checkout es github.sha: otro commit de código encima no se acredita (sin campaña es promotion_sha).\n[[ -z \"${CAMPANA:-}\" || \"$code_commit\" == \"$GITHUB_SHA\" ]] || {\n  echo \"::error::El checkout de campaña ($code_commit) no es el commit del código ($GITHUB_SHA) ni su ensayo.\"\n  exit 58\n}\npython - \"$TERRITORY_ID\" \"$EDITION\" \"$RUN_ID\" \"$contract_path\" \"$code_commit\" <<'PY'\nimport json,sys\nfrom pathlib import Path\nfrom herramientas.materializar_evidencia_pre_m04 import build_generation_evaluation\nterritory_id,edition,run_id,contract_path,code_commit=sys.argv[1:]\npayload=build_generation_evaluation(\n    root_dir=Path(\".\"),\n    territory_id=territory_id,\n    edition=edition,\n    run_id=int(run_id),\n    status=\"PENDING\",\n    stage=\"SOURCE_PREPARED\",\n    reason=\"Fuente territorial acreditada; habilitación de generación todavía no evaluada.\",\n    source_commit=code_commit,\n)\nPath(\".ddd-generation-pending.json\").write_text(\n    json.dumps(payload,ensure_ascii=False,indent=2)+\"\\n\",\n    encoding=\"utf-8\",\n)\nPY\necho \"contract_path=$contract_path\" >> \"$GITHUB_OUTPUT\"\necho \"source_commit=$code_commit\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "CONTRACT_PATH": "${{ steps.candidate.outputs.contract_path }}",
+       "SOURCE_COMMIT": "${{ steps.candidate.outputs.source_commit }}"
+      },
+      "id": "persist",
+      "name": "Persistir diagnóstico con el escritor concurrente común",
+      "run": "set -euo pipefail\nrc=0\nsource_ref=\"$(python -m herramientas.persistir_evidencia_pre_m04_operacional             --root-dir .             --territory-id \"$TERRITORY_ID\"             --edition \"$EDITION\"             --run-id \"$RUN_ID\"             --contract-path \"$CONTRACT_PATH\"             --candidate-evidence .ddd-generation-pending.json             --source-commit \"$SOURCE_COMMIT\"             --target-branch \"$TARGET_BRANCH\"             --result-json .ddd-generation-pending-persistence.json)\" || rc=$?\nif [[ \"$rc\" -ne 0 ]]; then\n  echo \"::error::Persistencia PENDING falló (exit $rc); ver .ddd-generation-pending-persistence.json\"\n  if [[ -f .ddd-generation-pending-persistence.json ]]; then cat .ddd-generation-pending-persistence.json; fi\n  exit \"$rc\"\nfi\n[[ \"$source_ref\" =~ ^[0-9a-f]{40}$ ]] || {\n  echo \"::error::Persistencia PENDING no devolvió un commit durable.\"\n  exit 57\n}\necho \"prepared_source_ref=$source_ref\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "BASE": "${{ steps.ensayo_campana.outputs.base }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.p11_resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "if": "${{ success() && inputs.campana }}",
+      "name": "Capturar el registro (campaña)",
+      "run": "set -euo pipefail\npython3 motor/herramientas/campana_registro.py capturar --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" --territorio \"$CAMPANA_TERRITORIO\" \\\n  --base \"$BASE\" --rama \"$GITHUB_REF_NAME\" --orden 11 --nombre p11_generation_pending --intento \"$GITHUB_RUN_ATTEMPT\"\n",
+      "shell": "bash"
+     }
+    ]
+   },
+   "p11_registrar": {
+    "concurrency": {
+     "cancel-in-progress": false,
+     "group": "${{ inputs.campana && format('ddd-campana-{0}-{1}', inputs.campana, needs.p11_resolver.outputs.territory_id) || 'ddd-catalog-promotion' }}",
+     "queue": "max"
+    },
+    "env": {
+     "ARTIFACT_NAME": "ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}",
+     "ARTIFACT_SHA256": "${{ needs.p11_territoriales.outputs.artifact_digest }}",
+     "EDITION": "${{ needs.p11_resolver.outputs.edition }}",
+     "GH_TOKEN": "${{ github.token }}",
+     "POPULATION_YEAR": "${{ needs.p11_resolver.outputs.population_year }}",
+     "SECTION_YEAR": "${{ needs.p11_resolver.outputs.section_year }}",
+     "SOURCE_DECLARATION": ".ddd-generated-sources/fuentes_territorio.yaml",
+     "TARGET_BRANCH": "${{ github.ref_name }}",
+     "TERRITORY": "${{ (inputs.territory_id || inputs.territorio) }}",
+     "TERRITORY_ID": "${{ needs.p11_resolver.outputs.territory_id }}"
+    },
+    "environment": "registro",
+    "if": "${{ needs.p11_territoriales.result == 'success' && needs.p11_resolver.outputs.persist_state == 'true' }}",
+    "name": "Registrar fuentes territoriales preparadas",
+    "needs": [
+     "p11_resolver",
+     "p11_territoriales"
+    ],
+    "outputs": {
+     "artifact_sha256": "${{ steps.register.outputs.artifact_sha256 }}",
+     "package_sha256": "${{ steps.register.outputs.package_sha256 }}",
+     "promotion_sha": "${{ steps.register.outputs.promotion_sha }}"
+    },
+    "runs-on": "ubuntu-24.04",
+    "steps": [
+     {
+      "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "with": {
+       "ref": "${{ github.ref_name }}"
+      }
+     },
+     {
+      "env": {
+       "APP_ID": "${{ secrets.DDD_REGISTRO_APP_ID }}",
+       "APP_KEY": "${{ secrets.DDD_REGISTRO_APP_KEY }}"
+      },
+      "if": "${{ !inputs.campana }}",
+      "name": "Credencial de registro",
+      "run": "set -euo pipefail\nif [[ -z \"${APP_ID:-}\" || -z \"${APP_KEY:-}\" ]]; then echo \"::error::Sin la app de registro (DDD_REGISTRO_APP_*): GITHUB_TOKEN es de solo lectura (T-379 2b, D-163).\"; exit 1; fi\nb64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }\nnow=\"$(date +%s)\"; key=\"$(mktemp)\"; printf '%s\\n' \"$APP_KEY\" > \"$key\"\nunsigned=\"$(printf '{\"alg\":\"RS256\",\"typ\":\"JWT\"}' | b64).$(printf '{\"iat\":%d,\"exp\":%d,\"iss\":\"%s\"}' $((now-60)) $((now+540)) \"$APP_ID\" | b64)\"\njwt=\"$unsigned.$(printf '%s' \"$unsigned\" | openssl dgst -sha256 -sign \"$key\" | b64)\"; rm -f \"$key\"\nauth=(-H \"Authorization: Bearer $jwt\" -H \"Accept: application/vnd.github+json\")\ninst=\"$(curl -fsS \"${auth[@]}\" \"$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation\" | jq -r .id)\"\ntoken=\"$(curl -fsS -X POST \"${auth[@]}\" \"$GITHUB_API_URL/app/installations/$inst/access_tokens\" | jq -r .token)\"\n[[ -n \"$token\" && \"$token\" != null ]] || { echo \"::error::La app de registro no devolvió token.\"; exit 1; }\necho \"::add-mask::$token\"\ngit config --local --unset-all http.https://github.com/.extraheader || true\nfor inc in $(git config --local --name-only --get-regexp '^includeIf\\.gitdir:' || true); do git config --local --unset-all \"$inc\" || true; done\ngit config --local http.https://github.com/.extraheader \"AUTHORIZATION: basic $(printf 'x-access-token:%s' \"$token\" | base64 -w0)\"\necho \"Registro con la app propia (exenta en el ruleset proteger-main).\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.p11_resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "id": "ensayo_campana",
+      "if": "${{ inputs.campana }}",
+      "name": "Registro en ensayo (campaña)",
+      "run": "set -euo pipefail\n# T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.\nbase=\"$(python3 motor/herramientas/campana_registro.py ensayo --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" \\\n  --territorio \"$CAMPANA_TERRITORIO\" --destino \"$RUNNER_TEMP/ensayo-campana.git\" --rama \"$GITHUB_REF_NAME\" --antes 10)\"\necho \"base=$base\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "name": "Instalar entorno geoespacial de registro",
+      "run": "python -m pip install --disable-pip-version-check -r operacion/requirements.lock"
+     },
+     {
+      "name": "Verificar entorno geoespacial de registro",
+      "run": "python -c \"import geopandas, pandas, shapely, pyproj, pyogrio, yaml\""
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "PRODUCTO": "ddd-source-package-${{ needs.p11_resolver.outputs.territory_id }}-${{ needs.p11_resolver.outputs.edition }}-${{ github.run_id }}",
+       "PRODUCTO_DESTINO": ".ddd-source-package",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}",
+       "RUN_PRODUCTO": "${{ github.run_id }}"
+      },
+      "name": "Recuperar ddd-source-package de R2 (T-598b)",
+      "run": "python3 motor/herramientas/producto_r2.py bajar --nombre \"$PRODUCTO\" --run \"$RUN_PRODUCTO\" --destino \"$PRODUCTO_DESTINO\"",
+      "shell": "bash"
+     },
+     {
+      "id": "register",
+      "name": "Registrar preparación territorial",
+      "run": "set -euo pipefail\nmkdir -p \"$(dirname \"$SOURCE_DECLARATION\")\"\npython motor/herramientas/resolver_fuentes_territorio.py declaration             --territory \"$TERRITORY\" --edition \"$EDITION\" --population-year \"$POPULATION_YEAR\" --section-year \"$SECTION_YEAR\" --output \"$SOURCE_DECLARATION\"\npython -m herramientas.promover_catalogo_tras_preparacion             --root-dir .             --territory-id \"$TERRITORY_ID\"             --edition \"$EDITION\"             --package .ddd-source-package             --source-declaration \"$SOURCE_DECLARATION\"             --run-id \"$GITHUB_RUN_ID\"             --artifact-name \"$ARTIFACT_NAME\"             --artifact-sha256 \"$ARTIFACT_SHA256\"             --source-commit \"$GITHUB_SHA\"             --persist             --target-branch \"$TARGET_BRANCH\"             --max-attempts 4 > .ddd-catalog-promotion.json\necho \"artifact_sha256=$(jq -r .artifact_sha256 .ddd-catalog-promotion.json)\" >> \"$GITHUB_OUTPUT\"\necho \"package_sha256=$(jq -r .package_sha256 .ddd-catalog-promotion.json)\" >> \"$GITHUB_OUTPUT\"\npython motor/herramientas/catalogo_preparacion.py --root-dir . validate\ndurable=\"$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind territorial --territory \"$TERRITORY_ID\" --edition \"$EDITION\")\"\n[[ \"$(jq -r .run_id <<<\"$durable\")\" == \"$GITHUB_RUN_ID\" ]] || { echo \"::error::El registro territorial durable no apunta al run actual.\"; exit 48; }\n[[ \"$(jq -r .artifact_name <<<\"$durable\")\" == \"$ARTIFACT_NAME\" ]] || { echo \"::error::El registro territorial durable no conserva el artefacto esperado.\"; exit 49; }\n[[ \"$(jq -r .artifact_sha256 <<<\"$durable\")\" == \"${ARTIFACT_SHA256#sha256:}\" ]] || { echo \"::error::El registro territorial durable no conserva el SHA-256 esperado.\"; exit 50; }\npromotion_sha=\"$(jq -r .promotion_sha .ddd-catalog-promotion.json)\"\n[[ \"$promotion_sha\" =~ ^[0-9a-f]{40}$ ]] || { echo \"::error::Commit de promoción inválido.\"; exit 51; }\n[[ \"$(git rev-parse HEAD)\" == \"$promotion_sha\" ]] || { echo \"::error::El checkout final no coincide con la promoción durable.\"; exit 52; }\necho \"promotion_sha=$promotion_sha\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "BASE": "${{ steps.ensayo_campana.outputs.base }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.p11_resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "if": "${{ success() && inputs.campana }}",
+      "name": "Capturar el registro (campaña)",
+      "run": "set -euo pipefail\npython3 motor/herramientas/campana_registro.py capturar --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" --territorio \"$CAMPANA_TERRITORIO\" \\\n  --base \"$BASE\" --rama \"$GITHUB_REF_NAME\" --orden 10 --nombre p11_registrar --intento \"$GITHUB_RUN_ATTEMPT\"\n",
+      "shell": "bash"
+     }
+    ],
+    "timeout-minutes": 60
+   },
+   "p11_resultado": {
+    "if": "${{ always() && needs.p11_resolver.result != 'skipped' }}",
+    "name": "Verificar resultado durable de preparación",
+    "needs": [
+     "p11_resolver",
+     "p11_territoriales",
+     "p11_registrar",
+     "p11_generation_pending"
+    ],
+    "runs-on": "ubuntu-24.04",
+    "steps": [
+     {
+      "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "with": {
+       "ref": "${{ inputs.source_ref || github.sha }}"
+      }
+     },
+     {
+      "env": {
+       "GENERATION_PENDING_RESULT": "${{ needs.p11_generation_pending.result }}",
+       "PERSIST_STATE": "${{ needs.p11_resolver.outputs.persist_state }}",
+       "PREPARATION_RESULT": "${{ needs.p11_territoriales.result }}",
+       "REGISTRATION_RESULT": "${{ needs.p11_registrar.result }}"
+      },
+      "name": "Exigir registro cuando la persistencia es obligatoria",
+      "run": "if [[ \"$PERSIST_STATE\" == true && \"$PREPARATION_RESULT\" == success && \"$REGISTRATION_RESULT\" != success ]]; then\n  echo \"::error::La fuente fue preparada, pero falló su registro (p11_registrar: $REGISTRATION_RESULT); el estado PENDING no se evalúa sin registro.\"\nelif [[ \"$PERSIST_STATE\" == true && \"$PREPARATION_RESULT\" == success && \"$GENERATION_PENDING_RESULT\" != success ]]; then\n  echo \"::error::La fuente fue preparada, pero no quedó persistido su estado PENDING de generación: $GENERATION_PENDING_RESULT\"\n  exit 56\nfi\npython motor/herramientas/evaluar_persistencia_preparacion.py terminal \\\n  --preparation-result \"$PREPARATION_RESULT\" \\\n  --registration-result \"$REGISTRATION_RESULT\" \\\n  --persist-state \"$PERSIST_STATE\"\n"
+     }
+    ]
+   }
+  },
+  "salida": {
+   "value": "${{ jobs.p11_generation_pending.outputs.prepared_source_ref }}"
+  }
+ },
+ "vista": {
+  "jobs": {
+   "generation_pending": {
+    "env": {
+     "EDITION": "${{ needs.resolver.outputs.edition }}",
+     "RUN_ID": "${{ github.run_id }}",
+     "TARGET_BRANCH": "${{ github.ref_name }}",
+     "TERRITORY_ID": "${{ needs.resolver.outputs.territory_id }}"
+    },
+    "environment": "registro",
+    "if": "${{ always() && needs.resolver.result == 'success' && needs.registrar.result == 'success' && needs.resolver.outputs.persist_state == 'true' }}",
+    "name": "Registrar evaluación de generación pendiente",
+    "needs": [
+     "resolver",
+     "registrar"
+    ],
+    "outputs": {
+     "prepared_source_ref": "${{ steps.persist.outputs.prepared_source_ref }}"
+    },
+    "runs-on": "ubuntu-24.04",
+    "steps": [
+     {
+      "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "with": {
+       "ref": "${{ inputs.campana && github.sha || needs.registrar.outputs.promotion_sha }}",
+       "token": "${{ github.token }}"
+      }
+     },
+     {
+      "env": {
+       "APP_ID": "${{ secrets.DDD_REGISTRO_APP_ID }}",
+       "APP_KEY": "${{ secrets.DDD_REGISTRO_APP_KEY }}"
+      },
+      "if": "${{ !inputs.campana }}",
+      "name": "Credencial de registro",
+      "run": "set -euo pipefail\nif [[ -z \"${APP_ID:-}\" || -z \"${APP_KEY:-}\" ]]; then echo \"::error::Sin la app de registro (DDD_REGISTRO_APP_*): GITHUB_TOKEN es de solo lectura (T-379 2b, D-163).\"; exit 1; fi\nb64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }\nnow=\"$(date +%s)\"; key=\"$(mktemp)\"; printf '%s\\n' \"$APP_KEY\" > \"$key\"\nunsigned=\"$(printf '{\"alg\":\"RS256\",\"typ\":\"JWT\"}' | b64).$(printf '{\"iat\":%d,\"exp\":%d,\"iss\":\"%s\"}' $((now-60)) $((now+540)) \"$APP_ID\" | b64)\"\njwt=\"$unsigned.$(printf '%s' \"$unsigned\" | openssl dgst -sha256 -sign \"$key\" | b64)\"; rm -f \"$key\"\nauth=(-H \"Authorization: Bearer $jwt\" -H \"Accept: application/vnd.github+json\")\ninst=\"$(curl -fsS \"${auth[@]}\" \"$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation\" | jq -r .id)\"\ntoken=\"$(curl -fsS -X POST \"${auth[@]}\" \"$GITHUB_API_URL/app/installations/$inst/access_tokens\" | jq -r .token)\"\n[[ -n \"$token\" && \"$token\" != null ]] || { echo \"::error::La app de registro no devolvió token.\"; exit 1; }\necho \"::add-mask::$token\"\ngit config --local --unset-all http.https://github.com/.extraheader || true\nfor inc in $(git config --local --name-only --get-regexp '^includeIf\\.gitdir:' || true); do git config --local --unset-all \"$inc\" || true; done\ngit config --local http.https://github.com/.extraheader \"AUTHORIZATION: basic $(printf 'x-access-token:%s' \"$token\" | base64 -w0)\"\necho \"Registro con la app propia (exenta en el ruleset proteger-main).\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "id": "ensayo_campana",
+      "if": "${{ inputs.campana }}",
+      "name": "Registro en ensayo (campaña)",
+      "run": "set -euo pipefail\n# T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.\nbase=\"$(python3 motor/herramientas/campana_registro.py ensayo --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" \\\n  --territorio \"$CAMPANA_TERRITORIO\" --destino \"$RUNNER_TEMP/ensayo-campana.git\" --rama \"$GITHUB_REF_NAME\" --antes 11)\"\necho \"base=$base\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "run": "python -m pip install --disable-pip-version-check PyYAML==6.0.2"
+     },
+     {
+      "env": {
+       "CAMPANA": "${{ inputs.campana }}"
+      },
+      "id": "candidate",
+      "name": "Materializar estado PENDING ligado a la fuente acreditada",
+      "run": "set -euo pipefail\ncontract_path=\"$(python motor/herramientas/catalogo_preparacion.py lookup --territory \"$TERRITORY_ID\" --edition \"$EDITION\" | jq -r '.contract_path')\"\n[[ -n \"$contract_path\" && \"$contract_path\" != null ]] || {\n  echo \"::error::La fuente acreditada no tiene contrato territorial efectivo.\"\n  exit 56\n}\n# T-690: en campaña HEAD es el commit local del ensayo; la identidad es el commit del código.\ncode_commit=\"$(python3 motor/herramientas/checkout_inmovil.py --esperado \"$GITHUB_SHA\")\"\n# En campaña el checkout es github.sha: otro commit de código encima no se acredita (sin campaña es promotion_sha).\n[[ -z \"${CAMPANA:-}\" || \"$code_commit\" == \"$GITHUB_SHA\" ]] || {\n  echo \"::error::El checkout de campaña ($code_commit) no es el commit del código ($GITHUB_SHA) ni su ensayo.\"\n  exit 58\n}\npython - \"$TERRITORY_ID\" \"$EDITION\" \"$RUN_ID\" \"$contract_path\" \"$code_commit\" <<'PY'\nimport json,sys\nfrom pathlib import Path\nfrom herramientas.materializar_evidencia_pre_m04 import build_generation_evaluation\nterritory_id,edition,run_id,contract_path,code_commit=sys.argv[1:]\npayload=build_generation_evaluation(\n    root_dir=Path(\".\"),\n    territory_id=territory_id,\n    edition=edition,\n    run_id=int(run_id),\n    status=\"PENDING\",\n    stage=\"SOURCE_PREPARED\",\n    reason=\"Fuente territorial acreditada; habilitación de generación todavía no evaluada.\",\n    source_commit=code_commit,\n)\nPath(\".ddd-generation-pending.json\").write_text(\n    json.dumps(payload,ensure_ascii=False,indent=2)+\"\\n\",\n    encoding=\"utf-8\",\n)\nPY\necho \"contract_path=$contract_path\" >> \"$GITHUB_OUTPUT\"\necho \"source_commit=$code_commit\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "CONTRACT_PATH": "${{ steps.candidate.outputs.contract_path }}",
+       "SOURCE_COMMIT": "${{ steps.candidate.outputs.source_commit }}"
+      },
+      "id": "persist",
+      "name": "Persistir diagnóstico con el escritor concurrente común",
+      "run": "set -euo pipefail\nrc=0\nsource_ref=\"$(python -m herramientas.persistir_evidencia_pre_m04_operacional             --root-dir .             --territory-id \"$TERRITORY_ID\"             --edition \"$EDITION\"             --run-id \"$RUN_ID\"             --contract-path \"$CONTRACT_PATH\"             --candidate-evidence .ddd-generation-pending.json             --source-commit \"$SOURCE_COMMIT\"             --target-branch \"$TARGET_BRANCH\"             --result-json .ddd-generation-pending-persistence.json)\" || rc=$?\nif [[ \"$rc\" -ne 0 ]]; then\n  echo \"::error::Persistencia PENDING falló (exit $rc); ver .ddd-generation-pending-persistence.json\"\n  if [[ -f .ddd-generation-pending-persistence.json ]]; then cat .ddd-generation-pending-persistence.json; fi\n  exit \"$rc\"\nfi\n[[ \"$source_ref\" =~ ^[0-9a-f]{40}$ ]] || {\n  echo \"::error::Persistencia PENDING no devolvió un commit durable.\"\n  exit 57\n}\necho \"prepared_source_ref=$source_ref\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "BASE": "${{ steps.ensayo_campana.outputs.base }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "if": "${{ success() && inputs.campana }}",
+      "name": "Capturar el registro (campaña)",
+      "run": "set -euo pipefail\npython3 motor/herramientas/campana_registro.py capturar --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" --territorio \"$CAMPANA_TERRITORIO\" \\\n  --base \"$BASE\" --rama \"$GITHUB_REF_NAME\" --orden 11 --nombre p11_generation_pending --intento \"$GITHUB_RUN_ATTEMPT\"\n",
+      "shell": "bash"
+     }
+    ]
+   },
+   "registrar": {
+    "concurrency": {
+     "cancel-in-progress": false,
+     "group": "${{ inputs.campana && format('ddd-campana-{0}-{1}', inputs.campana, needs.resolver.outputs.territory_id) || 'ddd-catalog-promotion' }}",
+     "queue": "max"
+    },
+    "env": {
+     "ARTIFACT_NAME": "ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}",
+     "ARTIFACT_SHA256": "${{ needs.territoriales.outputs.artifact_digest }}",
+     "EDITION": "${{ needs.resolver.outputs.edition }}",
+     "GH_TOKEN": "${{ github.token }}",
+     "POPULATION_YEAR": "${{ needs.resolver.outputs.population_year }}",
+     "SECTION_YEAR": "${{ needs.resolver.outputs.section_year }}",
+     "SOURCE_DECLARATION": ".ddd-generated-sources/fuentes_territorio.yaml",
+     "TARGET_BRANCH": "${{ github.ref_name }}",
+     "TERRITORY": "${{ inputs.territory_id }}",
+     "TERRITORY_ID": "${{ needs.resolver.outputs.territory_id }}"
+    },
+    "environment": "registro",
+    "if": "${{ needs.territoriales.result == 'success' && needs.resolver.outputs.persist_state == 'true' }}",
+    "name": "Registrar fuentes territoriales preparadas",
+    "needs": [
+     "resolver",
+     "territoriales"
+    ],
+    "outputs": {
+     "artifact_sha256": "${{ steps.register.outputs.artifact_sha256 }}",
+     "package_sha256": "${{ steps.register.outputs.package_sha256 }}",
+     "promotion_sha": "${{ steps.register.outputs.promotion_sha }}"
+    },
+    "runs-on": "ubuntu-24.04",
+    "steps": [
+     {
+      "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "with": {
+       "ref": "${{ github.ref_name }}"
+      }
+     },
+     {
+      "env": {
+       "APP_ID": "${{ secrets.DDD_REGISTRO_APP_ID }}",
+       "APP_KEY": "${{ secrets.DDD_REGISTRO_APP_KEY }}"
+      },
+      "if": "${{ !inputs.campana }}",
+      "name": "Credencial de registro",
+      "run": "set -euo pipefail\nif [[ -z \"${APP_ID:-}\" || -z \"${APP_KEY:-}\" ]]; then echo \"::error::Sin la app de registro (DDD_REGISTRO_APP_*): GITHUB_TOKEN es de solo lectura (T-379 2b, D-163).\"; exit 1; fi\nb64() { openssl base64 -A | tr '+/' '-_' | tr -d '='; }\nnow=\"$(date +%s)\"; key=\"$(mktemp)\"; printf '%s\\n' \"$APP_KEY\" > \"$key\"\nunsigned=\"$(printf '{\"alg\":\"RS256\",\"typ\":\"JWT\"}' | b64).$(printf '{\"iat\":%d,\"exp\":%d,\"iss\":\"%s\"}' $((now-60)) $((now+540)) \"$APP_ID\" | b64)\"\njwt=\"$unsigned.$(printf '%s' \"$unsigned\" | openssl dgst -sha256 -sign \"$key\" | b64)\"; rm -f \"$key\"\nauth=(-H \"Authorization: Bearer $jwt\" -H \"Accept: application/vnd.github+json\")\ninst=\"$(curl -fsS \"${auth[@]}\" \"$GITHUB_API_URL/repos/$GITHUB_REPOSITORY/installation\" | jq -r .id)\"\ntoken=\"$(curl -fsS -X POST \"${auth[@]}\" \"$GITHUB_API_URL/app/installations/$inst/access_tokens\" | jq -r .token)\"\n[[ -n \"$token\" && \"$token\" != null ]] || { echo \"::error::La app de registro no devolvió token.\"; exit 1; }\necho \"::add-mask::$token\"\ngit config --local --unset-all http.https://github.com/.extraheader || true\nfor inc in $(git config --local --name-only --get-regexp '^includeIf\\.gitdir:' || true); do git config --local --unset-all \"$inc\" || true; done\ngit config --local http.https://github.com/.extraheader \"AUTHORIZATION: basic $(printf 'x-access-token:%s' \"$token\" | base64 -w0)\"\necho \"Registro con la app propia (exenta en el ruleset proteger-main).\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "id": "ensayo_campana",
+      "if": "${{ inputs.campana }}",
+      "name": "Registro en ensayo (campaña)",
+      "run": "set -euo pipefail\n# T-379 3b: origin pasa a un repositorio local; las herramientas de registro empujan ahí, nunca a GitHub.\nbase=\"$(python3 motor/herramientas/campana_registro.py ensayo --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" \\\n  --territorio \"$CAMPANA_TERRITORIO\" --destino \"$RUNNER_TEMP/ensayo-campana.git\" --rama \"$GITHUB_REF_NAME\" --antes 10)\"\necho \"base=$base\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "name": "Instalar entorno geoespacial de registro",
+      "run": "python -m pip install --disable-pip-version-check -r operacion/requirements.lock"
+     },
+     {
+      "name": "Verificar entorno geoespacial de registro",
+      "run": "python -c \"import geopandas, pandas, shapely, pyproj, pyogrio, yaml\""
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "PRODUCTO": "ddd-source-package-${{ needs.resolver.outputs.territory_id }}-${{ needs.resolver.outputs.edition }}-${{ github.run_id }}",
+       "PRODUCTO_DESTINO": ".ddd-source-package",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}",
+       "RUN_PRODUCTO": "${{ github.run_id }}"
+      },
+      "name": "Recuperar ddd-source-package de R2 (T-598b)",
+      "run": "python3 motor/herramientas/producto_r2.py bajar --nombre \"$PRODUCTO\" --run \"$RUN_PRODUCTO\" --destino \"$PRODUCTO_DESTINO\"",
+      "shell": "bash"
+     },
+     {
+      "id": "register",
+      "name": "Registrar preparación territorial",
+      "run": "set -euo pipefail\nmkdir -p \"$(dirname \"$SOURCE_DECLARATION\")\"\npython motor/herramientas/resolver_fuentes_territorio.py declaration             --territory \"$TERRITORY\" --edition \"$EDITION\" --population-year \"$POPULATION_YEAR\" --section-year \"$SECTION_YEAR\" --output \"$SOURCE_DECLARATION\"\npython -m herramientas.promover_catalogo_tras_preparacion             --root-dir .             --territory-id \"$TERRITORY_ID\"             --edition \"$EDITION\"             --package .ddd-source-package             --source-declaration \"$SOURCE_DECLARATION\"             --run-id \"$GITHUB_RUN_ID\"             --artifact-name \"$ARTIFACT_NAME\"             --artifact-sha256 \"$ARTIFACT_SHA256\"             --source-commit \"$GITHUB_SHA\"             --persist             --target-branch \"$TARGET_BRANCH\"             --max-attempts 4 > .ddd-catalog-promotion.json\necho \"artifact_sha256=$(jq -r .artifact_sha256 .ddd-catalog-promotion.json)\" >> \"$GITHUB_OUTPUT\"\necho \"package_sha256=$(jq -r .package_sha256 .ddd-catalog-promotion.json)\" >> \"$GITHUB_OUTPUT\"\npython motor/herramientas/catalogo_preparacion.py --root-dir . validate\ndurable=\"$(python motor/herramientas/preflight_preparacion_fuente.py --root-dir . --kind territorial --territory \"$TERRITORY_ID\" --edition \"$EDITION\")\"\n[[ \"$(jq -r .run_id <<<\"$durable\")\" == \"$GITHUB_RUN_ID\" ]] || { echo \"::error::El registro territorial durable no apunta al run actual.\"; exit 48; }\n[[ \"$(jq -r .artifact_name <<<\"$durable\")\" == \"$ARTIFACT_NAME\" ]] || { echo \"::error::El registro territorial durable no conserva el artefacto esperado.\"; exit 49; }\n[[ \"$(jq -r .artifact_sha256 <<<\"$durable\")\" == \"${ARTIFACT_SHA256#sha256:}\" ]] || { echo \"::error::El registro territorial durable no conserva el SHA-256 esperado.\"; exit 50; }\npromotion_sha=\"$(jq -r .promotion_sha .ddd-catalog-promotion.json)\"\n[[ \"$promotion_sha\" =~ ^[0-9a-f]{40}$ ]] || { echo \"::error::Commit de promoción inválido.\"; exit 51; }\n[[ \"$(git rev-parse HEAD)\" == \"$promotion_sha\" ]] || { echo \"::error::El checkout final no coincide con la promoción durable.\"; exit 52; }\necho \"promotion_sha=$promotion_sha\" >> \"$GITHUB_OUTPUT\"\n",
+      "shell": "bash"
+     },
+     {
+      "env": {
+       "AWS_ACCESS_KEY_ID": "${{ secrets.R2_ACCESS_KEY_ID }}",
+       "AWS_DEFAULT_REGION": "auto",
+       "AWS_SECRET_ACCESS_KEY": "${{ secrets.R2_SECRET_ACCESS_KEY }}",
+       "BASE": "${{ steps.ensayo_campana.outputs.base }}",
+       "CAMPANA": "${{ inputs.campana }}",
+       "CAMPANA_TERRITORIO": "${{ needs.resolver.outputs.territory_id }}",
+       "R2_ACCOUNT_ID": "${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}",
+       "R2_BUCKET": "${{ vars.R2_BUCKET }}"
+      },
+      "if": "${{ success() && inputs.campana }}",
+      "name": "Capturar el registro (campaña)",
+      "run": "set -euo pipefail\npython3 motor/herramientas/campana_registro.py capturar --almacen \"${ALMACEN:-r2}\" --campana \"$CAMPANA\" --territorio \"$CAMPANA_TERRITORIO\" \\\n  --base \"$BASE\" --rama \"$GITHUB_REF_NAME\" --orden 10 --nombre p11_registrar --intento \"$GITHUB_RUN_ATTEMPT\"\n",
+      "shell": "bash"
+     }
+    ],
+    "timeout-minutes": 60
+   },
+   "resultado": {
+    "if": "${{ always() }}",
+    "name": "Verificar resultado durable de preparación",
+    "needs": [
+     "resolver",
+     "territoriales",
+     "registrar",
+     "generation_pending"
+    ],
+    "runs-on": "ubuntu-24.04",
+    "steps": [
+     {
+      "uses": "actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+      "with": {
+       "ref": "${{ inputs.source_ref || github.sha }}"
+      }
+     },
+     {
+      "env": {
+       "GENERATION_PENDING_RESULT": "${{ needs.generation_pending.result }}",
+       "PERSIST_STATE": "${{ needs.resolver.outputs.persist_state }}",
+       "PREPARATION_RESULT": "${{ needs.territoriales.result }}",
+       "REGISTRATION_RESULT": "${{ needs.registrar.result }}"
+      },
+      "name": "Exigir registro cuando la persistencia es obligatoria",
+      "run": "if [[ \"$PERSIST_STATE\" == true && \"$PREPARATION_RESULT\" == success && \"$REGISTRATION_RESULT\" != success ]]; then\n  echo \"::error::La fuente fue preparada, pero falló su registro (p11_registrar: $REGISTRATION_RESULT); el estado PENDING no se evalúa sin registro.\"\nelif [[ \"$PERSIST_STATE\" == true && \"$PREPARATION_RESULT\" == success && \"$GENERATION_PENDING_RESULT\" != success ]]; then\n  echo \"::error::La fuente fue preparada, pero no quedó persistido su estado PENDING de generación: $GENERATION_PENDING_RESULT\"\n  exit 56\nfi\npython motor/herramientas/evaluar_persistencia_preparacion.py terminal \\\n  --preparation-result \"$PREPARATION_RESULT\" \\\n  --registration-result \"$REGISTRATION_RESULT\" \\\n  --persist-state \"$PERSIST_STATE\"\n"
+     }
+    ]
+   }
+  },
+  "salida": {
+   "value": "${{ jobs.generation_pending.outputs.prepared_source_ref }}"
+  }
+ }
+}

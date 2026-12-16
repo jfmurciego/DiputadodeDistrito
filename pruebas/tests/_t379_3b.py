@@ -71,7 +71,8 @@ def deshacer(nombre, doc):
     from tests import _t737  # T-737 (P10 1.2.0), la más reciente: se deshace la primera de todas
     from tests import _t754  # T-754: adaptaciones posteriores a la mudanza del motor a motor/ (la primera capa)
     from tests import _t800  # P10 1.3.0 (escaños de autonómicas), la más reciente de todas
-    doc = _t737.deshacer(nombre, _t800.deshacer(nombre, _t754.deshacer(doc)))
+    from tests import _t673  # P10 1.4.0 (T-673): registro atómico; la más reciente de P10, se deshace la primera
+    doc = _t737.deshacer(nombre, _t800.deshacer(nombre, _t754.deshacer(_t673.deshacer(nombre, doc))))
     doc = _t721.deshacer(nombre, _t716.deshacer(nombre, _t686.deshacer(nombre, _t598b.deshacer(nombre, doc))))  # T-598b (P10, P20, P30 1.1.0; cadena 1.8.0), la más reciente, primero; luego T-686 (P20 1.0.17), T-716 (1.0.16) y T-721
     d = copy.deepcopy(_t573.deshacer(nombre, _t612.deshacer(nombre, _t625.deshacer(nombre, _t629.deshacer(nombre, _t632.deshacer(nombre, _t634.deshacer(nombre, _t684.deshacer(nombre, _t690.deshacer(nombre, _t694.deshacer(nombre, _t653.deshacer(nombre, _t698.deshacer(nombre, _t704.deshacer(nombre, _t726.deshacer(nombre, _t712.deshacer(nombre, doc)))))))))))))))
     if nombre.startswith("p40"):  # G4: `preparar` pide `produccion` también desde P00 Campaña nueva

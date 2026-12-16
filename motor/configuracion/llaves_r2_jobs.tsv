@@ -28,7 +28,6 @@ p00-campana.yml	historico	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p00-campana.yml	historico_2	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p11_territoriales	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p11_registrar	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
-p10-fuentes.yml	p11_generation_pending	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p12_electorales	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p12_registrar	registro	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY
 p10-fuentes.yml	p13_espejo	-	R2_ACCESS_KEY_ID,R2_SECRET_ACCESS_KEY

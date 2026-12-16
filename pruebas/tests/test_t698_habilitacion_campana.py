@@ -196,9 +196,9 @@ class EscenarioLote(Escenario):
         filas = [fila_fresca(x) if x == t else fila_en_main(x, s) for x, s in self.territorios.items()]
         entradas.append({"ruta": CATALOGO, "tipo": "texto", "base": self.catalogo_main,
                          "nuevo": _yaml(self._catalogo(filas))})
-        p = self.almacen / f"campanas/{CAMPANA}/registro/{t}/10-p11_registrar/1.json"
+        p = self.almacen / f"campanas/{CAMPANA}/registro/{t}/09-p11_promocion/1.json"
         p.parent.mkdir(parents=True, exist_ok=True)
-        p.write_text(json.dumps({"campana": CAMPANA, "territorio": t, "orden": 10, "nombre": "p11_registrar",
+        p.write_text(json.dumps({"campana": CAMPANA, "territorio": t, "orden": 9, "nombre": "p11_promocion",
                                  "intento": 1, "entradas": entradas}), encoding="utf-8")
 
     def temp(self, nombre: str) -> Path:
@@ -207,15 +207,21 @@ class EscenarioLote(Escenario):
         return d
 
     def p11_pending(self, t: str) -> None:
-        co = self.checkout(f"p11_generation_pending-{t}")
+        """T-673: job p11_registrar real: ensayo (re-aplica la promoción simulada de arriba), registro atómico de la evaluación
+        PENDING (la promoción ya está re-aplicada: se simula vacía) y captura (orden 10)."""
+        from unittest import mock
+
+        from herramientas import registrar_preparacion_atomica as ra
+
+        co = self.checkout(f"p11_registrar-{t}")
         job = dict(TERRITORY_ID=t, EDITION=EDICION, RUN_ID=RUN, TARGET_BRANCH="main", CAMPANA_TERRITORIO=t,
                    RUNNER_TEMP=str(self.temp(f"p11-{t}")))
-        base = self.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "ensayo_campana", job)["base"]
-        cand = self.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "candidate", job)
-        self.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "persist",
-                      dict(job, CONTRACT_PATH=cand["contract_path"], SOURCE_COMMIT=cand["source_commit"]))
-        self.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "Capturar el registro (campaña)",
-                      dict(job, BASE=base))
+        base = self.ejecutar(co, "p10-fuentes.yml", "p11_registrar", "ensayo_campana", job)["base"]
+        with mock.patch.object(ra, "promote", lambda **_: {}):
+            ra.persistir(root_dir=co, territory_id=t, edition=EDICION, package=Path("paquete"),
+                         source_declaration=Path("decl.yaml"), run_id=int(RUN), artifact_name=f"ddd-source-package-{t}-{EDICION}-{RUN}",
+                         artifact_sha256="a" * 64, source_commit=self.source_ref)
+        self.ejecutar(co, "p10-fuentes.yml", "p11_registrar", "Capturar el registro (campaña)", dict(job, BASE=base))
 
     def acreditar(self, t: str) -> str:
         """P24 de la ruta «acreditar» (orden 20) con el espacio del territorio; sube la evidencia como la P20."""

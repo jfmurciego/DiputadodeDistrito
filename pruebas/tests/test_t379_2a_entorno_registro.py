@@ -34,7 +34,7 @@ HUELLAS = {
 # Inventario de §10 (25 usos), rehecho sobre main el 23-11 (mismo conjunto que en e7747ea).
 INVENTARIO = {
     ("p90-automatico.yml", "fusionar"),  # T-596: la fusión, dentro de PAUT (repository_dispatch)
-    ("p10-fuentes.yml", "p11_registrar"), ("p10-fuentes.yml", "p11_generation_pending"), ("p10-fuentes.yml", "p12_registrar"),
+    ("p10-fuentes.yml", "p11_registrar"), ("p10-fuentes.yml", "p12_registrar"),
     ("p20-distritos.yml", "pre_m04_evidence"), ("p20-distritos.yml", "pre_m04_diagnostic"), ("p20-distritos.yml", "registrar"),
     ("p30-resultados-electorales.yml", "incorporar"),
     ("p40-publicacion.yml", "preparar"), ("p40-publicacion.yml", "publicar"),
@@ -166,7 +166,7 @@ class Entorno(Base):
 
     def test_inventario_de_usos(self):
         self.assertEqual(usos_app(self.docs), INVENTARIO)
-        self.assertEqual(len(INVENTARIO), 24)  # T-591a-3c: 26 menos los 4 usos de la 00 y la Legislatura; T-747a: +1 (P77)
+        self.assertEqual(len(INVENTARIO), 23)  # T-591a-3c: 26 menos los 4 usos de la 00 y la Legislatura; T-747a: +1 (P77); T-673: -1 (p11_generation_pending se fundió en p11_registrar)
 
     def test_en_las_pr_ningun_job_con_entorno_registro(self):
         """En workflows con `pull_request`, un job con la app o lleva el entorno condicional, o su `if` excluye el evento, o depende de un job

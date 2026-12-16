@@ -28,7 +28,7 @@ QUÉ HACE: repositorios git locales reales (un «GitHub» bare con SOURCE_REF, u
   checkout por job, desacoplado en SOURCE_REF como actions/checkout) y los bloques `run:` REALES de cada paso, leídos de
   los YAML y ejecutados con `bash -eo pipefail` (como `shell: bash`; solo se sustituyen las expresiones `${{ }}`
   declaradas), en el orden de la cadena:
-    P10 (P11 registrar, P11 PENDING) → acreditar (P24) → puerta de generación de P20 → P26 registrar → puerta 02 →
+    P10 (P11 registrar, con su evaluación PENDING en el mismo commit, T-673) → acreditar (P24) → puerta de generación de P20 → P26 registrar → puerta 02 →
     P30 (SHA de cálculo y registro en `persistidor/`) → cierre en main.
   Entre jobs main avanza en GitHub (un robot y un cambio ajeno), para no confundir «main se movió» con «HEAD local».
   En cada tramo comprueba que la identidad escrita es SOURCE_REF y que todo commit citado existe en «GitHub»; al final,
@@ -272,24 +272,33 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             evidencia = f"motor/territorios/{TID}/evidencia/catalogo/generation_preflight_{EDICION}.json"
             avances = []
 
-            # P11 registrar (orden 10), simulado: su captura, con una ruta de registro.
-            captura = e.almacen / f"campanas/{CAMPANA}/registro/{TID}/10-p11_registrar/1.json"
+            # P11 registrar (orden 10): ensayo, registro ATÓMICO de la preparación y la evaluación PENDING (T-673) y captura.
+            # Solo la promoción se simula (exige el paquete de fuentes del INE); la evaluación y su persistencia son las reales.
+            from unittest import mock
+
+            from herramientas import registrar_preparacion_atomica as ra
+
+            # Una captura previa del territorio (orden 5, simulada) que el ensayo re-aplica: deja el commit local de HEAD.
+            captura = e.almacen / f"campanas/{CAMPANA}/registro/{TID}/05-previo/1.json"
             captura.parent.mkdir(parents=True)
-            contenido = base64.b64encode(b'{"registro": "P11"}\n').decode()
+            contenido = base64.b64encode(b'{"registro": "previo"}\n').decode()
             captura.write_text(json.dumps({"entradas": [{"ruta": f"motor/territorios/{TID}/evidencia/p11_registro.json",
                                                          "tipo": "nuevo", "contenido": contenido}]}), encoding="utf-8")
-
-            # P11 PENDING (orden 11): ensayo, evaluación PENDING, persistencia y captura.
-            co = e.checkout("p11_generation_pending")
+            co = e.checkout("p11_registrar")
             job = dict(TERRITORY_ID=TID, EDITION=EDICION, RUN_ID=RUN, TARGET_BRANCH="main")
-            base = e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "ensayo_campana", job)["base"]
+            base = e.ejecutar(co, "p10-fuentes.yml", "p11_registrar", "ensayo_campana", job)["base"]
             self.assertNotEqual(base, e.source_ref, "el ensayo debe dejar un commit local, como en el run real")
-            cand = e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "candidate", job)
-            e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "persist",
-                       dict(job, CONTRACT_PATH=cand["contract_path"], SOURCE_COMMIT=cand["source_commit"]))
-            self.assertIdentidad("P11 PENDING", json.loads((co / evidencia).read_text(encoding="utf-8")), e)
-            e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "Capturar el registro (campaña)",
-                       dict(job, BASE=base))
+            def promocion_falsa(*, root_dir, **_):  # la real deja el recibo de la fuente en esta carpeta
+                (Path(root_dir) / f"motor/territorios/{TID}/evidencia/fuentes_territoriales").mkdir(parents=True, exist_ok=True)
+                (Path(root_dir) / f"motor/territorios/{TID}/evidencia/fuentes_territoriales/receipt.json").write_text("{}\n")
+                return {}
+
+            with mock.patch.object(ra, "promote", promocion_falsa):
+                ra.persistir(root_dir=co, territory_id=TID, edition=EDICION, package=Path("paquete"),
+                             source_declaration=Path("decl.yaml"), run_id=int(RUN), artifact_name=PAQUETE,
+                             artifact_sha256=SHA_A, source_commit=e.source_ref)
+            self.assertIdentidad("P11 registro atómico", json.loads((co / evidencia).read_text(encoding="utf-8")), e)
+            e.ejecutar(co, "p10-fuentes.yml", "p11_registrar", "Capturar el registro (campaña)", dict(job, BASE=base))
             avances.append(e.avanzar_main(1))
 
             # Acreditar, P24 (orden 20): ensayo con las capturas 10 y 11, artefactos del run y los tres comandos reales.
@@ -405,31 +414,6 @@ class EnsayoCompletoCampanaTests(unittest.TestCase):
             for f in (destino / "motor/territorios").rglob("*.json"):
                 for sha in commits_citados(json.loads(f.read_text(encoding="utf-8"))):
                     self.assertTrue(e.existe_en_github(sha), f"cierre: {f.relative_to(destino)} cita {sha}")
-
-    def _codigo_encima(self, e: Escenario, nombre: str) -> Path:
-        """Checkout de SOURCE_REF con un commit que toca código encima, aunque lleve el asunto del ensayo."""
-        co = e.checkout(nombre)
-        (co / "codigo.txt").write_text("otro motor\n", encoding="utf-8")
-        git(co, "add", "codigo.txt")
-        git(co, "commit", "-q", "-m", f"P00 campaña {CAMPANA}: re-aplicación de {TID} (ensayo)")
-        return co
-
-    def test_p11_pending_en_campana_rechaza_un_commit_de_codigo_encima(self):
-        with tempfile.TemporaryDirectory() as td:
-            e = Escenario(Path(td))
-            co = self._codigo_encima(e, "p11_codigo")
-            with self.assertRaisesRegex(AssertionError, r"rc=58[\s\S]*no es el commit del código"):
-                e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "candidate",
-                           dict(TERRITORY_ID=TID, EDITION=EDICION, RUN_ID=RUN, TARGET_BRANCH="main"))
-
-    def test_p11_pending_sin_campana_conserva_el_checkout_de_la_promocion(self):
-        """Sin campaña el checkout es promotion_sha (no GITHUB_SHA) y su HEAD es la identidad, como antes."""
-        with tempfile.TemporaryDirectory() as td:
-            e = Escenario(Path(td))
-            co = self._codigo_encima(e, "p11_promocion")
-            salida = e.ejecutar(co, "p10-fuentes.yml", "p11_generation_pending", "candidate",
-                                dict(TERRITORY_ID=TID, EDITION=EDICION, RUN_ID=RUN, TARGET_BRANCH="main", CAMPANA=""))
-            self.assertEqual(salida["source_commit"], git(co, "rev-parse", "HEAD"))
 
     def _manifiesto_m06(self, co: Path, original: str, e: Escenario) -> None:
         """Simulado (lo escribe manifest_generacion_territorial con el M06 real): solo los campos que lee el registro,
