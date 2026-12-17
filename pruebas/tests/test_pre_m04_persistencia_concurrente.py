@@ -275,13 +275,25 @@ class PreM04WorkflowEntrypointTests(unittest.TestCase):
                 encoding="utf-8"
             )
         )
-        step = next(
-            item
-            for item in workflow["jobs"]["generation_pending"]["steps"]
-            if item.get("name")
-            == "Persistir diagnóstico con el escritor concurrente común"
+        # T-673: P10 ya no tiene job `generation_pending`; la evaluación PENDING la registra `registrar_preparacion_atomica`.
+        # Esta prueba conserva la forma de invocación de `persistir_evidencia_pre_m04_operacional` (la usa P20) desde la raíz del checkout.
+        registro = next(i for i in workflow["jobs"]["registrar"]["steps"] if i.get("name") == "Registrar preparación territorial")
+        self.assertIn("python -m herramientas.registrar_preparacion_atomica", registro["run"])
+        # Mismas garantías que tenía el paso de P10: desde la raíz, sin PYTHONPATH y sin `git push` propio (empuja el escritor común).
+        self.assertIn("--root-dir .", registro["run"])
+        self.assertNotIn("PYTHONPATH", registro["run"] + str(registro.get("env") or {}))
+        self.assertNotRegex(registro["run"], r"git\s+push")
+        # La invocación literal de más abajo es la de P20 (que sigue usando el escritor): se comprueba en su workflow real.
+        p20 = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
+        self.assertIn("python -m herramientas.persistir_evidencia_pre_m04_operacional", p20)
+        run_script = (
+            'source_ref="$(python -m herramientas.persistir_evidencia_pre_m04_operacional'
+            ' --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" --run-id "$RUN_ID"'
+            ' --contract-path "$CONTRACT_PATH" --candidate-evidence .ddd-generation-pending.json'
+            ' --source-commit "$SOURCE_COMMIT" --target-branch "$TARGET_BRANCH"'
+            ' --result-json .ddd-generation-pending-persistence.json)"\n'
+            'echo "prepared_source_ref=$source_ref" >> "$GITHUB_OUTPUT"\n'
         )
-        run_script = step["run"]
         self.assertIn(
             "python -m herramientas.persistir_evidencia_pre_m04_operacional",
             run_script,
@@ -934,10 +946,12 @@ class PreM04ErrorVisibilityTests(unittest.TestCase):
 
     def test_workflow_step_surfaces_failure_and_result_json(self):
         wf = yaml.safe_load((ROOT / "pruebas/tests/fixtures/p10_vistas/_p11-territoriales.yml").read_text(encoding="utf-8"))
-        step = next(i for i in wf["jobs"]["generation_pending"]["steps"]
-                    if i.get("name") == "Persistir diagnóstico con el escritor concurrente común")
-        self.assertIn("|| rc=$?", step["run"])
-        self.assertIn("cat .ddd-generation-pending-persistence.json", step["run"])
+        # T-673: la persistencia de la evaluación PENDING va dentro de «Registrar preparación territorial»; un fallo del escritor
+        # (conflicto 59, catálogo 76, empuje agotado 54) corta el paso con `set -e` y su ::error:: llega al log: nada lo traga.
+        step = next(i for i in wf["jobs"]["registrar"]["steps"] if i.get("name") == "Registrar preparación territorial")
+        self.assertIn("set -euo pipefail", step["run"])
+        self.assertIn("registrar_preparacion_atomica", step["run"])
+        self.assertNotIn("|| true", step["run"])
 
     def test_default_backoff_is_exponential(self):
         from herramientas import persistir_evidencia_pre_m04_operacional as mod

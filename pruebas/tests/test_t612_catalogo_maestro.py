@@ -109,11 +109,10 @@ class Codigo56NoTapaElRegistro(unittest.TestCase):
         self.assertIn("falló su registro", salida)
         self.assertIn("REGISTRATION_FAILURE", salida)
 
-    def test_registro_bien_y_pending_saltado_sigue_dando_56(self):
-        r = _ejecutar(PREPARATION_RESULT="success", REGISTRATION_RESULT="success", PERSIST_STATE="true",
-                      GENERATION_PENDING_RESULT="skipped")
-        self.assertEqual(r.returncode, 56)
-        self.assertIn("no quedó persistido su estado PENDING", r.stdout + r.stderr)
+    def test_registro_bien_sin_job_pending_sale_cero(self):
+        # T-673: la evaluación PENDING va en el mismo commit que el registro; ya no hay job aparte que pueda saltarse.
+        r = _ejecutar(PREPARATION_RESULT="success", REGISTRATION_RESULT="success", PERSIST_STATE="true")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
     def test_todo_bien_sale_cero(self):
         r = _ejecutar(PREPARATION_RESULT="success", REGISTRATION_RESULT="success", PERSIST_STATE="true",

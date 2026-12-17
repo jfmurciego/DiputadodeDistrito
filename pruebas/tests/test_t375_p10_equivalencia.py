@@ -29,7 +29,8 @@ from tests._t598b import deshacer as sin_t598b  # T-598b: P10 1.1.0, posterior a
 
 
 def sin_t690(nombre, doc):
-    return sin_t690_solo(nombre, sin_t598b(nombre, doc))
+    from tests._t673 import deshacer as sin_t673  # T-673: P10 1.4.0, la más reciente: se deshace la primera
+    return sin_t690_solo(nombre, sin_t598b(nombre, sin_t673(nombre, doc)))
 from tests._t379_2a import deshacer as sin_2a  # T-379 PR 2a: sin el entorno `registro`
 
 ROOT = Path(__file__).resolve().parents[2]

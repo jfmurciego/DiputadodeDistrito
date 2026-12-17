@@ -8,7 +8,7 @@ import unittest
 import yaml
 
 WF = Path(__file__).resolve().parents[2] / ".github/workflows"
-PUSHERS = re.compile(r"promover_catalogo_tras_preparacion|promover_catalogo_operacional|registrar_par_fuentes_legislatura|"
+PUSHERS = re.compile(r"promover_catalogo_tras_preparacion|registrar_preparacion_atomica|promover_catalogo_operacional|registrar_par_fuentes_legislatura|"
                      r"persistir_estado_operativo_compartido|persistir_producto_electoral_operacional|persistir_evidencia_pre_m04_operacional|git push")
 # Solo los llama este reutilizable sin llamadores activos.
 UNREACHABLE = set()
