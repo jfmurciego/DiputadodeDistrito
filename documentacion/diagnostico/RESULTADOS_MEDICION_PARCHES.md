@@ -51,3 +51,26 @@ Lectura: en siete territorios las heurísticas apagadas no cambian la aceptació
 - **P38** (rama `claude/medicion-p38`, run 50093937594): nac28 con el movimiento que reduce la violación apagado: M05 aceptado, sin violaciones, P26 en verde (job 154482273349). Mapa sin comparar.
 - **No medibles con este método**: P29 (la P00 no lanza los `congreso350_*`: causa CONGRESO_350; tampoco `congreso350_madrid` para P38), P37 (es toda la cadena de reintentos de M04, sin interruptor aislable), P42 (limitación del resolutor, no un parche) y P46 (exige las secciones de los 52 mapas).
 - **Pendiente para decidir retirada** (todos los candidatos): comparar el mapa con el publicado; el registro durable de las ramas `claude/medicion-*` cae en el entorno `publicacion`.
+
+## Comparación con el publicado sin el entorno `publicacion` (17-12)
+
+**Método.** El log del job «P26 Consolidación territorial» de cada run de medición imprime `P30 <t>: … huella=<huella_resultado del ganador>`. Se compara con `p30.huella_resultado` de `motor/territorios/<t>/evidencia/generaciones_m06/*.json` (el mapa publicado). Misma huella = mismo mapa (A); distinta = el mapa cambia (B, decide el propietario). Solo lectura: logs por REST (`gh api …/actions/jobs/<id>/logs`), sin artefactos ni R2 ni durable. Limitación: la huella publicada es la de la última generación versionada; una distinta puede deberse también a deriva del motor desde esa generación (falta un run de control sin parches apagados).
+
+| parche | territorio | run | huella | veredicto |
+|---|---|---|---|---|
+| P23 Fuengirola | nac29 | 49354867587 | c0528ea0… = publicado (47186701552) | **A** |
+| P24 Águilas | nac30 | 49354867587 | 58164969… = publicado (47056274691) | **A** |
+| P25 Cornellà | nac08 | 49354867587 | a723975c… = publicado (46941228328) | **A** |
+| P26 San Fernando | nac11 | 49354867587 | e21ed641… = publicado (46998529785) | **A** |
+| P27 Cangas | nac36 | 49354867587 | d18bbfdf… = publicado (47096278205) | **A** |
+| P28 Mogán | nac35 | 49354867587 | d774daba… ≠ publicado (72ef5dbd…) | **B** (102 secciones cambian frente al plan canónico del run) |
+| P07 techo Mallorca | nac07 | 49767531660 | 434e2ef1… ≠ publicado (8d581928…) | **B** |
+| P60 recargo de comarca | aut02 | 49767531660 | 2b717ca3… ≠ publicado (bccbde87…) | **B** (gana «vigente») |
+| P38 | nac28 | 50093937594 | 4dd7b409… = publicado (47186701552) | **A** |
+| P40 reparación de población | nac08, nac11, nac03, nac29, nac36 | 50067952404 | iguales al publicado | **A** (5/5) |
+| P40 | aut14 | 50067952404 | ebab4f6f… ≠ publicado (2dc7a670…) | **B** |
+| P40 | aut16 | 50067952404 | c547972e… ≠ publicado (04968a2d…, generación 43747089801, anterior al motor actual) | **B o deriva** |
+| P39 | nac05 | 50013136199 | 544fe313… = publicado (46998529785) | **A** |
+| P33-P36, P39, P41 apagados a la vez | nac01, nac03, nac11, nac29, nac30, aut16 | 50013136199 | distintas del publicado | **B** (varios parches a la vez: no se atribuye a uno; en nac29 y nac30 el parche P23/P24 solo no cambia el mapa, así que el cambio viene de P33-P36/P41) |
+
+**Lectura.** Retirables sin tocar ningún mapa (A): P23, P24, P25, P26, P27, P38, P39 (en nac05) y P40 en cinco de siete territorios. Cambian el mapa (B, criterio del propietario): P28, P07, P60 y P40 en aut14. P33-P36 y P41 cambian mapas, pero sin atribuir a uno. Pendiente: P41 aislado en aut14 (necesario por M05), un run de control en aut16 y repetir P33/P34 por separado en nac29/nac30 para atribuir.
