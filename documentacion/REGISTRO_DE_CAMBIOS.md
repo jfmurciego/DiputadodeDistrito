@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1126
+Versión: 1.0.1127
 Fecha: 2026-12-17
-Alcance: Motor de mapas — Resultados de la medición de parches (lotes 1 y 2)
+Alcance: T-461b — Medir el nomenclátor de partidos judiciales del Ministerio de Justicia
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-resultados-medicion-parches.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:82fd87eb79ff73f5964d80bc7122d5711e9ceb16
+Cambios/motivo: entrada documentacion/registro/2026-12-14_claude-project-thread-5pytao.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:9ae26ccfe1ebc12905000e1d4bef960b5877ab8e
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:82fd87eb79ff73f5964d80bc7122d5711e9ceb16
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1127 · [2026-12-14 — T-461b — Medir el nomenclátor de partidos judiciales del Ministerio de Justicia](registro/2026-12-14_claude-project-thread-5pytao.md)
 - 1.0.1126 · [2026-12-16 — Motor de mapas — Resultados de la medición de parches (lotes 1 y 2)](registro/2026-12-16_claude-resultados-medicion-parches.md)
 - 1.0.1125 · [2026-12-16 — T-220 — test_t220_renombrado: el subproceso CLI no encontraba ddd_core en local](registro/2026-12-16_claude-t220-test.md)
 - 1.0.1124 · [2026-12-16 — Planificador — D-310: recorte de PLAN.md](registro/2026-12-16_planificador-recorte-plan.md)
