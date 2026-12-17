@@ -4,15 +4,15 @@
   "territory_id": "nac28",
   "territory_name": "Congreso Madrid",
   "edition": "2025",
-  "run_id": 47186701552,
-  "source_commit": "9a0407e5dd3a621e208dd7d8841d1e6f08c354b0",
+  "run_id": 50093937594,
+  "source_commit": "3bd1a487390d6c5e8fe019e1adc7600915186d39",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 47186701552,
-    "artifact_name": "ddd-source-package-nac28-2025-47186701552",
-    "artifact_sha256": "c5f18205698661ebde3e3c812b203bab0284522717ad685ea015b61697ea63ea",
+    "run_id": 50093937594,
+    "artifact_name": "ddd-source-package-nac28-2025-50093937594",
+    "artifact_sha256": "d2a22cded2b777a3b7472d75b9f7c1befeecd69094db0e28d6dd7b9e885b65d1",
     "package_sha256": "f9b9ce6828160543c12f212f3feb3c7c7c0a1b45fa9d0fb22d4dee2b7613cf1d",
     "compatibility_identity_sha256": "27c28ce4456c06bc73a8537115e8f6e1b231909ad7fbc2db887f6746f02a9be8",
     "territorial_identity_sha256": "cb048ed1efaef038c0a8911de0ee82f21532edda9c5ce2d5cedc83314e7abaf8",
@@ -23,12 +23,13 @@
     "allowed": true,
     "route": "validated_pre_m04_topology"
   },
-  "campaign_state_base": "90c7d602e6fa3ee98b014f09661eaea5ed5aba32",
-  "artifact_name": "ddd-state-47186701552-M03U",
-  "artifact_sha256": "e76e6c0f31f13ba7e7cfc64b0a6a5f010570e4f9f6e125f6d8bdabc9150c7d0c",
+  "campaign_state_base": "3af61a48d765f5e88371e6ebf1b00888b4913de6",
+  "artifact_name": "ddd-state-50093937594-M03U",
+  "artifact_sha256": "dd2aea2b0d8c0867d81188b20fe5828ecaab868708194acfc47d2429a72257f5",
   "implementation": {
-    "m01_git_blob_sha1": "b5d8e5885c1603230321dc5815b030de9196f5a6",
-    "m02_git_blob_sha1": "bed5df93e4e423198810676344c23b2171c94f19",
+    "deslinde_entradas_git_blob_sha1": "18365a1f0a82f521d6b31823662420f4eb1b8532",
+    "m01_git_blob_sha1": "0440f26113e503f0e1cf2cfeb6322e761b9856f8",
+    "m02_git_blob_sha1": "0869442c07f32e1231b3d75788d025ba19bb1bcf",
     "m03_git_blob_sha1": "7bb009eae5e7eae90b489ce4f6dbc4203e7c26f5",
     "partition_builder_git_blob_sha1": "7375713c412c633b7489b691c93b8a3c09885ecb",
     "partition_preparer_git_blob_sha1": "c96c9b922c11aa4b3879979297aec3cb7d0b4e4f"
@@ -43,8 +44,8 @@
     "working_crs": "EPSG:3035"
   },
   "graph": {
-    "artifact_name": "ddd-state-47186701552-M03",
-    "artifact_sha256": "a9613ed9642752b53887e0b0608ab499d175abe1595891b37fe200c0239025ba",
+    "artifact_name": "ddd-state-50093937594-M03",
+    "artifact_sha256": "dd2aea2b0d8c0867d81188b20fe5828ecaab868708194acfc47d2429a72257f5",
     "edges": 12410,
     "global_components": 1,
     "isolated": 0,
@@ -65,8 +66,8 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/nac28/.cache/ddd/preparacion/{run_name}/nac28_2025_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-47186701552",
-    "job_artifact_sha256": "1ffa8b8a172e71bd6cb485354c439995518d45abceebf60c788535175b457749",
+    "job_artifact_name": "ddd-internal-units-50093937594",
+    "job_artifact_sha256": "6345a7f750ebbe950eaa29a48958bab1229e08021ca94ec5613a1dbdf020d2ec",
     "resolved_output_geojson": "territorios/nac28/.cache/ddd/preparacion/nac28_2025/nac28_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",
     "strategy": null
