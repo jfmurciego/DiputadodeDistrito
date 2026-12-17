@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-17T11:47:01Z",
+  "actualizado_en": "2026-12-17T16:54:41Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -13251,16 +13251,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/madrid/ultimo/audit.zip"
     },
     "interno/estados/nacionales/madrid/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-12-03T20:48:15Z",
-      "artefacto": "ddd-minimo-47186701552-M06-campaign-47186701552-1--01--nac28",
-      "artefacto_origen": "ddd-state-47186701552-M06-campaign-47186701552-1--01--nac28",
-      "artifact_id": 15769209946,
-      "caducidad_original": "2026-12-17T20:44:33Z",
-      "run_id": "47186701552",
-      "sha256": "eae25dfeb4363932c5d1a9070acaf971fcd4fe7afa0acc0ee56a29a899f63687",
-      "sha256_estado_original": "6fccc53a7ce0a8287c0078f543b7b840a36cee6a13faac5c5ad679375379d15c",
-      "tamano_bytes": 1325532,
-      "tamano_estado_original": 115146721,
+      "archivado_en": "2026-12-17T16:54:37Z",
+      "artefacto": "ddd-minimo-50093937594-M06-campaign-50093937594-1--01--nac28",
+      "artefacto_origen": "ddd-state-50093937594-M06-campaign-50093937594-1--01--nac28",
+      "artifact_id": 3240287896955997,
+      "caducidad_original": null,
+      "run_id": "50093937594",
+      "sha256": "b095de023b5ed63a7487cb8aa37bd55de1581fca5284e5a5bb160153a3392626",
+      "sha256_estado_original": "1d08ff52eb89441bec77ba7d7a6b1d51b3b56da64908aecc73d934be621e9672",
+      "tamano_bytes": 1325572,
+      "tamano_estado_original": 113990251,
       "territorio": "nac28",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/madrid/ultimo/minimo-m06.zip"
     },
