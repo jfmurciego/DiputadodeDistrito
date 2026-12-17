@@ -2729,6 +2729,55 @@
    "secciones": 1223,
    "sha256_csv": "8dad1d04c7e716166f831eb8aa4b4b4c16f1c1621364837b9f70145816cf38b8",
    "territorio": "aut14"
+  },
+  "aut16/50013136199": {
+   "run_id": "50013136199",
+   "ruta": "datos/composicion/runs/aut16_50013136199.csv",
+   "secciones": 1713,
+   "sha256_csv": "63c90d7ce5664357e4885e50a10908937df91bbf742d57d1787aa194f84a33d5",
+   "territorio": "aut16"
+  },
+  "nac01/50013136199": {
+   "run_id": "50013136199",
+   "ruta": "datos/composicion/runs/nac01_50013136199.csv",
+   "secciones": 240,
+   "sha256_csv": "4a0b6c3edd2227fac99710938c0e28308533ee70580f00331248c116efa33525",
+   "territorio": "nac01"
+  },
+  "nac03/50013136199": {
+   "run_id": "50013136199",
+   "ruta": "datos/composicion/runs/nac03_50013136199.csv",
+   "secciones": 1238,
+   "sha256_csv": "d0ff354882bf7f8d5efa7084cd0680687c9cba24fe615964990b6d48c95284a6",
+   "territorio": "nac03"
+  },
+  "nac05/50013136199": {
+   "run_id": "50013136199",
+   "ruta": "datos/composicion/runs/nac05_50013136199.csv",
+   "secciones": 308,
+   "sha256_csv": "3ec73124d2968f4a587743cd471eb1f54a55dcece5db7203e44fbfdf71c5579a",
+   "territorio": "nac05"
+  },
+  "nac11/50013136199": {
+   "run_id": "50013136199",
+   "ruta": "datos/composicion/runs/nac11_50013136199.csv",
+   "secciones": 923,
+   "sha256_csv": "03708c255251998dc5352bdbc428581a09d8543a72a74ed0d36f49f1dac013a6",
+   "territorio": "nac11"
+  },
+  "nac29/50013136199": {
+   "run_id": "50013136199",
+   "ruta": "datos/composicion/runs/nac29_50013136199.csv",
+   "secciones": 1092,
+   "sha256_csv": "153185d832e7cc015bda185a3e9f0eea7b46553ed78f9c6fcb467206eae86d86",
+   "territorio": "nac29"
+  },
+  "nac30/50013136199": {
+   "run_id": "50013136199",
+   "ruta": "datos/composicion/runs/nac30_50013136199.csv",
+   "secciones": 1224,
+   "sha256_csv": "655851846ac8a3e664fcb32c47b7ddf993970f1938a086f4e8bc99be246a75f0",
+   "territorio": "nac30"
   }
  }
 }
