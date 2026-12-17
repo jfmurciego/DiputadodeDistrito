@@ -84,6 +84,23 @@ class RegistroAtomicoTests(unittest.TestCase):
             ev = json.loads(git(co, "show", "HEAD:motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json"))
             self.assertEqual((ev["source_commit"], ev["campaign_state_base"]), ("a" * 40, base_sha))
 
+    def test_codigo_encima_en_el_checkout_no_se_acredita(self):
+        """T-673 (antes rc=58 en `generation_pending`): un commit de código encima del checkout no entra en main ni cambia la identidad."""
+        for campana in (False, True):
+            with self.subTest(campana=campana), tempfile.TemporaryDirectory() as td:
+                base = Path(td)
+                remote, base_sha = make_remote(base)
+                co = base / "co"
+                clone(remote, co)
+                git(co, "config", "user.name", "t"); git(co, "config", "user.email", "t@e.invalid")
+                (co / "codigo.txt").write_text("otro motor\n", encoding="utf-8")
+                git(co, "add", "codigo.txt"); git(co, "commit", "-q", "-m", "codigo encima")
+                self.ejecutar(co, base_sha, campana=campana)
+                git(co, "fetch", "origin", "main")
+                self.assertNotIn("codigo.txt", git(co, "ls-tree", "-r", "--name-only", "origin/main").splitlines())
+                ev = json.loads(git(co, "show", "origin/main:motor/territorios/alpha/evidencia/catalogo/generation_preflight_2025.json"))
+                self.assertEqual(ev["source_commit"], base_sha)
+
     def test_sin_evaluacion_no_se_empuja_nada(self):
         with tempfile.TemporaryDirectory() as td:
             base = Path(td)
