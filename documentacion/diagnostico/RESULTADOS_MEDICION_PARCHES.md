@@ -18,12 +18,12 @@ Criterio de lectura: C = sin el parche, M05 no encuentra mapa o la puerta falla 
 | P02 | aut09 | **C** | 3 violaciones (job 153363936370) |
 | P03 | aut16 | **C** | 2 violaciones (job 153373650316) |
 | P04 | aut10 | **C** | 5 violaciones (job 153363054617) |
-| P05 suelo 0,50 → 0,80 | aut19 | no medido | cayó antes, en P11 «Registrar fuentes territoriales preparadas» |
+| P05 suelo 0,50 → 0,80 | aut19 | **C** | P24 (M04): INCOMPATIBLE_ATOMIC_POPULATION provincia 52, 44 nodos, k=25, 6 singletons exigidos y 2 válidos (job 154146419364, run 50001625803). Antes, dos caídas en P11 por errores de la propia variante, ya corregidos |
 | P06 techo 1,16 → 1,15 | nac11 | **C** | M05 aceptado, pero P26: «el motor 2 no tiene ganador válido» (exit 3) |
 | P07 techo 1,28 → 1,15 | nac07 | M05 aceptado; mapa sin comparar | durable rechazado por `publicacion` |
 | P60 recargo de comarca 0,3 → 0 | aut02 | M05 aceptado; mapa sin comparar | igual |
 
-Sin medir: P33-P42 (lote 3, requiere interruptores en `ddd_core`), P44-P46 (lote 0).
+Sin medir: P29, P33-P42 (lote 3, requiere interruptores en `ddd_core`), P44-P46 (lote 0).
 Los dos pasos que quedan para cerrar A/B: que el registro durable acepte las ramas `claude/medicion-*` (entorno `publicacion`) y repetir P80 «comparar con el publicado».
 
 ## Adenda: lectura estática del lote 0 (sin generar)

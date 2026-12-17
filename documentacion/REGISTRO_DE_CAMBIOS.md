@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1127
+Versión: 1.0.1128
 Fecha: 2026-12-17
-Alcance: T-461b — Medir el nomenclátor de partidos judiciales del Ministerio de Justicia
+Alcance: Motor de mapas — Medición de P05 (suelo de Melilla)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-14_claude-project-thread-5pytao.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9ae26ccfe1ebc12905000e1d4bef960b5877ab8e
+Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-resultado-p05-melilla.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:92f79ad34723f4dc04d1c6b66408fb8d9545622d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:9ae26ccfe1ebc12905000e1d4bef960b5877ab8e
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1128 · [2026-12-17 — Motor de mapas — Medición de P05 (suelo de Melilla)](registro/2026-12-17_claude-resultado-p05-melilla.md)
 - 1.0.1127 · [2026-12-14 — T-461b — Medir el nomenclátor de partidos judiciales del Ministerio de Justicia](registro/2026-12-14_claude-project-thread-5pytao.md)
 - 1.0.1126 · [2026-12-16 — Motor de mapas — Resultados de la medición de parches (lotes 1 y 2)](registro/2026-12-16_claude-resultados-medicion-parches.md)
 - 1.0.1125 · [2026-12-16 — T-220 — test_t220_renombrado: el subproceso CLI no encontraba ddd_core en local](registro/2026-12-16_claude-t220-test.md)
