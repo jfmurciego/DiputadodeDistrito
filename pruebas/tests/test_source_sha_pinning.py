@@ -23,7 +23,7 @@ class FullRunSourceShaPinningTests(unittest.TestCase):
         incorporation = load(WF / "p30-resultados-electorales.yml")
         preparation = load(WF / "../../pruebas/tests/fixtures/p10_vistas/_p11-territoriales.yml")
         # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (por diseño, D-251: la cadena usa siempre github.sha).
-        gate = load(WF / "_reutilizable-puerta-validacion.yml")
+        gate = load(WF / "../actions/puerta-validacion/action.yml")  # T-655: acción compuesta
 
         self.assertIn('echo "source_ref=$IN_SOURCE_REF"', production["jobs"]["entrada"]["steps"][0]["run"])  # T-377: `entrada` lo pasa tal cual
         self.assertEqual(production["jobs"]["entrada"]["steps"][0]["env"]["IN_SOURCE_REF"], "${{ inputs.source_ref }}")
@@ -53,7 +53,7 @@ class FullRunSourceShaPinningTests(unittest.TestCase):
 
 
         gate_checkout = next(
-            step for step in gate["jobs"]["validar"]["steps"]
+            step for step in gate["runs"]["steps"]
             if str(step.get("uses", "")).startswith("actions/checkout@")
         )
         self.assertEqual(

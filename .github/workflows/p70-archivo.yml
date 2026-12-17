@@ -1,11 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.8.0
+# VERSIÓN: 1.9.0
+# CAMBIOS 1.9.0: T-655 (D-129): las puertas de validación (validar_m08) pasan de llamar al workflow reutilizable `_reutilizable-puerta-validacion.yml` a ser un job con `actions/checkout` (solo `.github/actions`) y la acción compuesta `.github/actions/puerta-validacion`; las claves de R2 entran con nombre (`r2_*`) en lugar de `secrets: inherit`. Mismas entradas y salidas; resto idéntico.
+# ANTERIOR (1.8.0): git:8131e7941 (sin copia legacy: el límite de la poda T-585 está al tope; recuperable con git show)
 # CAMBIOS 1.8.0: acción nueva «P79 Publicar paquetes de fuentes de referencia» (job `publicar_paquete_referencia`): `motor/herramientas/publicar_paquete_referencia.py` baja de R2 los paquetes P10 de nac22 y nac51 (lista cerrada), comprueba que su bundle tiene el `package_sha256` del contrato y, con `simular` desmarcado, crea el release público `fuente-paquete-referencia-2025` (`contents: write` solo en ese job; no escribe en R2 ni en main). Ficha: documentacion/autorizaciones/2026-12-12_paquetes-fuentes-reproduccion.md. Las demás acciones, idénticas.
-# ANTERIOR (1.8.0): archivo/legacy/workflows/p70-archivo_v1.7.1_20261213.yml
-# VERSIÓN: 1.7.1
+# ANTERIOR (1.7.1): archivo/legacy/workflows/p70-archivo_v1.7.1_20261213.yml
 # CAMBIOS 1.7.1: P71 «paquete de fuentes de un territorio»: el recibo del paquete se busca solo en `motor/territorios/$TERRITORIOS/evidencia/…`. Antes se buscaba en todos los territorios y se cogía el primero por orden alfabético, así que con un run de preparación compartido por varios territorios (hasta 15) se descargaba el paquete de otro y fallaba `BATERIA_PAQUETE_P10_OTRO_CONTRATO`. El resto, idéntico.
-# ANTERIOR (1.7.1): archivo/legacy/workflows/p70-archivo_v1.7.0_20261212.yml
+# ANTERIOR (1.7.0): archivo/legacy/workflows/p70-archivo_v1.7.0_20261212.yml
 # CAMBIOS 1.7.0: acción nueva «P78 Copiar paquetes P10 a su edición» (job `copiar_p10_por_edicion`, entorno sin secretos nuevos, un solo escritor en R2): `motor/herramientas/copiar_p10_por_edicion.py` copia en el servidor de R2 cada paquete de `arc-e/paquetes-p10/` a `fuentes/por-territorio/<ámbito>/<territorio>/<edición>/paquete.zip` con su manifiesto (D-198); no pisa, no baja y no borra. `simular` marcado (por defecto) solo lee; desmarcado copia, con el sha256 de la lista fijado en archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_COPIAS_P10.txt. Las demás acciones, idénticas.
 # CAMBIOS: 1.6.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p70-archivo_v1.6.0_20261206.yml
@@ -711,17 +712,35 @@ jobs:
     name: Validar semántica del M08 y auditoría electoral
     needs: [resolver_producto, acreditar]
     if: ${{ !cancelled() && needs.acreditar.result == 'success' }}
-    uses: ./.github/workflows/_reutilizable-puerta-validacion.yml
-    secrets: inherit  # T-598b: la puerta baja el M08 y la auditoría de R2 y conserva su evidencia
-    with:
-      phase: electoral_product
-      territory_id: ${{ (inputs.territory_id || needs.resolver_producto.outputs.territory_id) }}
-      data_edition: ${{ (inputs.data_edition || needs.resolver_producto.outputs.data_edition) }}
-      run_id: ${{ (inputs.source_run_id || needs.resolver_producto.outputs.source_run_id) }}
-      artifact_name: ${{ (inputs.artifact_name || needs.resolver_producto.outputs.artifact_name) }}
-      expected_digest: ${{ (inputs.artifact_sha256 || needs.resolver_producto.outputs.artifact_sha256) }}
-      source_ref: ${{ (inputs.source_commit || needs.resolver_producto.outputs.source_commit) }}
-      audit_artifact_name: ${{ format('ddd-audit-electoral-{0}', (inputs.source_run_id || needs.resolver_producto.outputs.source_run_id)) }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      decision: ${{ steps.puerta.outputs.decision }}
+      artifact_digest: ${{ steps.puerta.outputs.artifact_digest }}
+      phase_decision: ${{ steps.puerta.outputs.phase_decision }}
+      run_id: ${{ steps.puerta.outputs.run_id }}
+      artifact_name: ${{ steps.puerta.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          sparse-checkout: .github/actions  # solo la acción; ella descarga el código a validar (source_ref)
+      - id: puerta
+        uses: ./.github/actions/puerta-validacion
+        with:
+          phase: electoral_product
+          territory_id: ${{ (inputs.territory_id || needs.resolver_producto.outputs.territory_id) }}
+          data_edition: ${{ (inputs.data_edition || needs.resolver_producto.outputs.data_edition) }}
+          run_id: ${{ (inputs.source_run_id || needs.resolver_producto.outputs.source_run_id) }}
+          artifact_name: ${{ (inputs.artifact_name || needs.resolver_producto.outputs.artifact_name) }}
+          expected_digest: ${{ (inputs.artifact_sha256 || needs.resolver_producto.outputs.artifact_sha256) }}
+          source_ref: ${{ (inputs.source_commit || needs.resolver_producto.outputs.source_commit) }}
+          audit_artifact_name: ${{ format('ddd-audit-electoral-{0}', (inputs.source_run_id || needs.resolver_producto.outputs.source_run_id)) }}
+          r2_access_key_id: ${{ secrets.R2_ACCESS_KEY_ID }}
+          r2_secret_access_key: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          r2_account_id: ${{ vars.R2_ACCOUNT_ID || secrets.R2_ACCOUNT_ID }}
+          r2_bucket: ${{ vars.R2_BUCKET }}
 
   registrar:
     name: Registrar producto electoral durable

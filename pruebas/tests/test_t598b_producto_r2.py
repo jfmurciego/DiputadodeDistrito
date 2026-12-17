@@ -401,9 +401,20 @@ ENV_R2 = ("AWS_ACCESS_KEY_ID", "AWS_SECRET_ACCESS_KEY", "R2_ACCOUNT_ID", "R2_BUC
 
 
 
+PUERTA = "_reutilizable-puerta-validacion"  # nombre lógico de la puerta; desde T-655 es la acción compuesta `puerta-validacion`
+ACCION_PUERTA = WF.parent / "actions/puerta-validacion/action.yml"
+
+
+def _ruta(nombre):
+    return ACCION_PUERTA if nombre == PUERTA else WF / f"{nombre}.yml"
+
+
 def _doc(nombre):
     import yaml
-    return yaml.safe_load((WF / f"{nombre}.yml").read_text(encoding="utf-8"))
+    doc = yaml.safe_load(_ruta(nombre).read_text(encoding="utf-8"))
+    if nombre == PUERTA:  # forma de workflow (un job `validar`) para quien recorre los pasos
+        return {"jobs": {"validar": {"steps": doc["runs"]["steps"]}}}
+    return doc
 
 
 def _pasos(doc):
@@ -438,11 +449,11 @@ class WorkflowsSinArtefactos(unittest.TestCase):
                 env = {**(job.get("env") or {}), **(p.get("env") or {})}
                 faltan = [k for k in ENV_R2 if k not in env]
                 self.assertEqual(faltan, [], f"{w}/{jn}/{p.get('name') or p.get('id')}")
-                self.assertIn("secrets.R2_ACCESS_KEY_ID", str(env["AWS_ACCESS_KEY_ID"]))
+                self.assertRegex(str(env["AWS_ACCESS_KEY_ID"]), r"secrets\.R2_ACCESS_KEY_ID|inputs\.r2_access_key_id")  # T-655: la acción lo recibe por entrada
         self.assertGreater(n, 40)
 
     def test_las_salidas_de_digest_son_la_identidad(self):
-        texto = "".join((WF / f"{w}.yml").read_text(encoding="utf-8") for w in CADENA)
+        texto = "".join(_ruta(w).read_text(encoding="utf-8") for w in CADENA)
         self.assertFalse("outputs.artifact-digest" in texto, "aún se lee el digest de un upload-artifact")
         self.assertIn("steps.upload.outputs.identidad", (WF / "p10-fuentes.yml").read_text(encoding="utf-8"))
         self.assertIn("steps.upload_product.outputs.identidad", (WF / "p30-resultados-electorales.yml").read_text(encoding="utf-8"))
@@ -506,9 +517,9 @@ class PasosRealesBajoPipefail(R2Simulado):
         out = []
         for w in ("p70-archivo", "p00-cadena"):
             for jn, job in _doc(w)["jobs"].items():
-                if "_reutilizable-puerta-validacion.yml" in str(job.get("uses", "")):
-                    s = job.get("secrets")
-                    out.append((w, jn, s == "inherit" or (isinstance(s, dict) and "R2_ACCESS_KEY_ID" in s)))
+                for paso in job.get("steps") or []:  # T-655: la puerta es una acción compuesta usada desde un paso
+                    if paso.get("uses") == "./.github/actions/puerta-validacion":
+                        out.append((w, jn, "secrets.R2_ACCESS_KEY_ID" in str((paso.get("with") or {}).get("r2_access_key_id"))))
         return out
 
     def _evidencia_desde(self, claves: bool, falla_r2: bool = False):
@@ -524,9 +535,9 @@ class PasosRealesBajoPipefail(R2Simulado):
         return self._ejecutar(subida, extra, trabajo)
 
     def test_p70_pasa_las_claves_a_la_puerta_y_sin_ellas_la_puerta_sigue(self):
-        """Revisión de #1205: P70 (validar_m08) pasa `secrets: inherit` (la puerta baja el M08 y la auditoría de R2); sin claves (una
+        """Revisión de #1205: P70 (validar_m08) pasa las claves de R2 (la puerta baja el M08 y la auditoría de R2); sin claves (una
         PR desde un fork, un repositorio sin secretos) la evidencia no se conserva, con aviso, y el paso no falla (registrar depende de
-        ese job). La cadena también pasa `secrets: inherit`."""
+        ese job). La cadena también las pasa."""
         llamadores = self._llamadores_de_la_puerta()
         self.assertEqual([x for x in llamadores if x[0] == "p70-archivo"], [("p70-archivo", "validar_m08", True)])
         self.assertIn("validar_m08", _doc("p70-archivo")["jobs"]["registrar"]["needs"])

@@ -25,7 +25,7 @@ class ListadosDeArtefactos(unittest.TestCase):
 
     def test_sitios_corregidos_piden_su_nombre(self):
         esperados = {
-            "_reutilizable-puerta-validacion.yml": ("artifacts?name=$ARTIFACT_NAME&", "artifacts?name=$audit_name&"),
+            "../actions/puerta-validacion/action.yml": ("artifacts?name=$ARTIFACT_NAME&", "artifacts?name=$audit_name&"),  # T-655
             "p40-publicacion.yml": ("artifacts?name=$2&", "artifacts?name=$nombre&"),
             "p70-archivo.yml": ("artifacts?name=$n&",),  # T-598b (P70 1.4.0): el M08, la auditoría y el informe, cada uno por su nombre
         }

@@ -278,8 +278,8 @@ class PuertaValidacionWorkflowTests(unittest.TestCase):
     def test_gate_falls_back_to_release_only_with_accredited_digest(self):
         import yaml
         wf = yaml.safe_load((Path(__file__).resolve().parents[2]
-                             / ".github/workflows/_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8"))
-        run = next(step["run"] for job in wf["jobs"].values() for step in job["steps"]
+                             / ".github/actions/puerta-validacion/action.yml").read_text(encoding="utf-8"))  # T-655: acción compuesta
+        run = next(step["run"] for step in wf["runs"]["steps"]
                    if "herramientas.validar_puerta_ejecucion" in str(step.get("run", "")))
         fallback = run.index("herramientas.localizar_artefacto_durable")
         guard = run.rindex('"$expected" =~ ^[0-9a-f]{64}$', 0, fallback)

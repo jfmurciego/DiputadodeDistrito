@@ -4,6 +4,7 @@ Lee los ficheros reales; cada regla con su control negativo (el YAML mutilado en
 Los bloques de shell de «empezar» y «cerrar» de la cadena se ejecutan bajo `bash -eo pipefail` con un almacén local
 (lección #726: un bloque nuevo se prueba ejecutándolo, rc 0 y fallo).
 """
+from tests._t655 import con as _con_puerta  # T-655: las puertas son pasos con la acción compuesta
 import copy
 import json
 import os
@@ -88,7 +89,7 @@ class Cadena(unittest.TestCase):
         llamados = {j: u for j, u in usos(self.doc).items() if "puerta" not in u}
         self.assertEqual(set(llamados), {"p11", "p12", "acreditar", "p20", "p30"})
         for j in llamados:
-            w = self.jobs[j]["with"]
+            w = _con_puerta(self.jobs[j])
             self.assertEqual(w["campana"], "${{ inputs.campana }}", j)
             self.assertIs(w["persist_state"], True, j)
 
@@ -103,7 +104,7 @@ class Cadena(unittest.TestCase):
 
     def test_espacio_de_artefactos_por_territorio(self):
         for j in ("p20", "puerta_02", "puerta_03", "p30"):
-            self.assertEqual(self.jobs[j]["with"]["artifact_namespace"], "${{ needs.plan.outputs.ns }}", j)
+            self.assertEqual(_con_puerta(self.jobs[j])["artifact_namespace"], "${{ needs.plan.outputs.ns }}", j)
 
     def test_la_puerta_02_acepta_el_nombre_del_m06(self):
         """Regresión del humo 44609048607: el M06 de la cadena debe pasar la comprobación de nombre de la puerta real."""

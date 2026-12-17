@@ -89,17 +89,17 @@ class DescargarArtefacto(unittest.TestCase):
 
 class PuertaUsaLaDescargaClasificada(unittest.TestCase):
     def test_la_puerta_no_llama_a_gh_run_download_directamente(self):
-        wf = (Path(__file__).resolve().parents[2] / ".github/workflows/_reutilizable-puerta-validacion.yml").read_text()
+        wf = (Path(__file__).resolve().parents[2] / ".github/actions/puerta-validacion/action.yml").read_text()
         self.assertNotIn("gh run download", wf)
-        self.assertEqual(wf.count("herramientas.descargar_artefacto"), 2)
+        self.assertEqual(wf.count("herramientas.descargar_artefacto"), 1)  # T-655: la acción no repite el nombre en su cabecera
         self.assertIn("ARTIFACT_EGRESS_QUOTA", wf)
 
 
 def _gate_run():
     import yaml
     wf = yaml.safe_load((Path(__file__).resolve().parents[2]
-                         / ".github/workflows/_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8"))
-    return next(step["run"] for job in wf["jobs"].values() for step in job["steps"]
+                         / ".github/actions/puerta-validacion/action.yml").read_text(encoding="utf-8"))  # T-655: acción compuesta
+    return next(step["run"] for step in wf["runs"]["steps"]
                 if "herramientas.validar_puerta_ejecucion" in str(step.get("run", "")))
 
 

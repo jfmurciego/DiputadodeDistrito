@@ -202,7 +202,7 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
 
     def test_reusable_gate_passes_declared_artifact_namespace_to_validator(self):
         root=Path(__file__).resolve().parents[2]
-        gate=(root/".github/workflows/_reutilizable-puerta-validacion.yml").read_text(
+        gate=(root/".github/actions/puerta-validacion/action.yml").read_text(
             encoding="utf-8"
         )
         self.assertIn(
@@ -296,7 +296,7 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
 
     def test_electoral_audit_artifact_cardinality_zero_one_two(self):
         root=Path(__file__).resolve().parents[2]
-        gate_path=root/".github/workflows/_reutilizable-puerta-validacion.yml"
+        gate_path=root/".github/actions/puerta-validacion/action.yml"
         incorporation_path=root/".github/workflows/p30-resultados-electorales.yml"
         gate_text=gate_path.read_text(encoding="utf-8")
         incorporation_text=incorporation_path.read_text(encoding="utf-8")

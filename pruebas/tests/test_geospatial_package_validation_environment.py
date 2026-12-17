@@ -94,9 +94,9 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
                 )
 
     def test_common_gate_has_pinned_runtime_for_transitive_territorial_validation(self):
-        workflow_path = WORKFLOWS / "_reutilizable-puerta-validacion.yml"
+        workflow_path = WORKFLOWS.parent / "actions/puerta-validacion/action.yml"  # T-655: acción compuesta
         workflow = yaml.safe_load(workflow_path.read_text(encoding="utf-8"))
-        steps = workflow["jobs"]["validar"]["steps"]
+        steps = workflow["runs"]["steps"]
 
         install_index = next(
             index
@@ -134,7 +134,7 @@ class GeospatialPackageValidationEnvironmentTests(unittest.TestCase):
         )
 
     def test_no_active_gate_validator_runs_with_yaml_only_runtime(self):
-        gate = (WORKFLOWS / "_reutilizable-puerta-validacion.yml").read_text(
+        gate = (WORKFLOWS.parent / "actions/puerta-validacion/action.yml").read_text(
             encoding="utf-8"
         )
         self.assertNotIn(

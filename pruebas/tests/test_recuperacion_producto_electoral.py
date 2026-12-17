@@ -53,7 +53,7 @@ class DurableElectoralProductRecoveryWorkflowTests(unittest.TestCase):
         )
         self.assertIn("El reporte de incorporación no declara SUCCESS", text)
         self.assertIn("READY_PACKAGE", text)
-        self.assertIn("_reutilizable-puerta-validacion.yml", text)
+        self.assertIn("./.github/actions/puerta-validacion", text)  # T-655: acción compuesta
         self.assertIn("phase: electoral_product", text)
         self.assertIn("source_ref: ${{ (inputs.source_commit || needs.resolver_producto.outputs.source_commit) }}", text)
         self.assertIn(
