@@ -122,6 +122,7 @@ class IdYEnsayoP00(unittest.TestCase):
             self.assertIn(linea, t)
         # la rama autonómica no añade secretos: solo el paso que ya tenía las llaves de R2 la ejecuta
         self.assertEqual(t.count("python motor/herramientas/materializar_epoca_autonomica.py cadena"), 1)  # sin contar la cabecera
+        self.assertEqual(t.count("python motor/herramientas/electoral_epoca_autonomica.py --epoca"), 1)
         self.assertEqual(t.count('if [[ "${AUT:-}" == true ]]'), 1)
         self.assertEqual(t.count("AUT: ${{ matrix.aut }}"), 1)
 

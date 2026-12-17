@@ -2,7 +2,7 @@
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
 # VERSIÓN: 1.5.8 · FECHA: 2026-12-14 · ESTADO: candidato
 # ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.7_20261210.yml
-# CAMBIOS 1.5.8: histórico de autonómicas (propietario 12-12): en «Ensayo en seco de la época», un id autNN_hAAAA_MM (una comunidad LISTA del contrato por época) arma la fila de «Histórico prueba» sin el plan nacional; el paso de la cadena ejecuta `materializar_epoca_autonomica.py cadena` (M01-M06, sin votos ni producto, sin R2 de escritura) con las llaves de lectura que ya tenía. El camino nacNN, idéntico.
+# CAMBIOS 1.5.8: histórico de autonómicas (propietario 12-12): en «Ensayo en seco de la época», un id autNN_hAAAA_MM (una comunidad LISTA del contrato por época) arma la fila de «Histórico prueba» sin el plan nacional; el paso de la cadena ejecuta `materializar_epoca_autonomica.py cadena` (M01-M06) y `electoral_epoca_autonomica.py` (M07/M08 y puerta; sin producto, sin R2 de escritura) con las llaves de lectura que ya tenía. El camino nacNN, idéntico.
 # CAMBIOS 1.5.7: T-784 (D-299): UN paso nuevo, solo de lectura, en «Histórico prueba» y SOLO en «Ensayo en seco de la época» («Distritos de su época (ensayo) - medir trozos sueltos»): con el seccionado ya bajado a
 #   fuentes_epoca, `medir_trozos_municipio.py --provincia` vuelca al resumen los municipios con trozos sueltos (sección, centroide, área, sección más cercana y distancia) para declarar el enlace de isla (Tabarca) con
 #   evidencia. `continue-on-error`: nunca cambia el rc del job ni oculta el fallo de la cadena; sin seccionado no hace nada. Sin jobs, entradas ni llaves nuevas; el resto, idéntico.
@@ -459,7 +459,11 @@ jobs:
             python motor/herramientas/materializar_epoca_autonomica.py cadena --epoca "$ELECCION" --comunidad "$TERRITORIO" --fuentes fuentes_epoca || rc=$?
             seg=$(( $(date +%s) - t0 ))
             if [[ "$rc" != 0 ]]; then echo "| $ELECCION | $TERRITORIO | FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$TERRITORIO $ELECCION: M01-M06 terminó con rc $rc tras $seg s."; exit "$rc"; fi
-            echo "| $ELECCION | $TERRITORIO | M01-M06 OK (ensayo en seco, sin votos ni producto) | $seg s |" >> "$GITHUB_STEP_SUMMARY"
+            echo "| $ELECCION | $TERRITORIO | M01-M06 OK (ensayo en seco, sin producto) | $seg s |" >> "$GITHUB_STEP_SUMMARY"
+            python motor/herramientas/electoral_epoca_autonomica.py --epoca "$ELECCION" --comunidad "$TERRITORIO" --fuentes fuentes_epoca --salida salida_epoca || rc=$?
+            seg=$(( $(date +%s) - t0 ))
+            if [[ -f "salida_epoca/PUERTA_${TERRITORIO}_${ELECCION/-/_}.json" ]]; then { echo '```json'; cat "salida_epoca/PUERTA_${TERRITORIO}_${ELECCION/-/_}.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
+            if [[ "$rc" != 0 ]]; then echo "| $ELECCION | $TERRITORIO | VOTOS/PUERTA FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$TERRITORIO $ELECCION: votos y puerta terminaron con rc $rc."; exit "$rc"; fi
             exit 0
           fi
           bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
