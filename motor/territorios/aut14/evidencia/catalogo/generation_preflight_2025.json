@@ -4,14 +4,14 @@
   "territory_id": "aut14",
   "territory_name": "Región de Murcia",
   "edition": "2025",
-  "run_id": 49326090287,
-  "source_commit": "4acb299b9dbc6e6f98a5324f7e19a37a2a4e7633",
+  "run_id": 50056051855,
+  "source_commit": "dc07b58d334d2eed78d3a48683dbb723d034da9c",
   "decision": "READY_FOR_FIRST_GENERATION",
   "evaluation_status": "ENABLED",
   "stage": "M03U",
   "source": {
-    "run_id": 49326090287,
-    "artifact_name": "ddd-source-package-aut14-2025-49326090287",
+    "run_id": 50056051855,
+    "artifact_name": "ddd-source-package-aut14-2025-50056051855",
     "artifact_sha256": "2704b939ce399641b9b2c5f62459b456aa106702c35521885a554e95a7e9c23a",
     "package_sha256": "d2b63491275a270210ee326443d3ce9d7223ab3a6155a2d58e58ffc7b67e3046",
     "compatibility_identity_sha256": "cd7b42fbf1abd21607d7c7383b2e686dd35c220c3953c837b7e3e1c4a507f17f",
@@ -23,9 +23,9 @@
     "allowed": true,
     "route": "validated_pre_m04_topology"
   },
-  "campaign_state_base": "a4e17e8d43d791443e0c8337668769db7e738f6d",
-  "artifact_name": "ddd-state-49326090287-M03U",
-  "artifact_sha256": "305b387130066c4d936b6a9ec5754104b039c90cd3cd0d7afdffcc770da0e974",
+  "campaign_state_base": "dd712f59f2c5b3405402393329b463a7deac12d9",
+  "artifact_name": "ddd-state-50056051855-M03U",
+  "artifact_sha256": "1ed4214bacb997b662f88a7e110ed64f25c657538194e21fb35f1cb153c08b54",
   "implementation": {
     "deslinde_entradas_git_blob_sha1": "18365a1f0a82f521d6b31823662420f4eb1b8532",
     "m01_git_blob_sha1": "0440f26113e503f0e1cf2cfeb6322e761b9856f8",
@@ -57,8 +57,8 @@
     "working_crs": "EPSG:25830"
   },
   "graph": {
-    "artifact_name": "ddd-state-49326090287-M03",
-    "artifact_sha256": "305b387130066c4d936b6a9ec5754104b039c90cd3cd0d7afdffcc770da0e974",
+    "artifact_name": "ddd-state-50056051855-M03",
+    "artifact_sha256": "1ed4214bacb997b662f88a7e110ed64f25c657538194e21fb35f1cb153c08b54",
     "edges": 3420,
     "global_components": 1,
     "isolated": 0,
@@ -79,8 +79,8 @@
   },
   "partitioning": {
     "contract_output_geojson": "territorios/aut14/.cache/ddd/preparacion/{run_name}/{run_name}_m01_secciones_poblacion.geojson.zip",
-    "job_artifact_name": "ddd-internal-units-49326090287",
-    "job_artifact_sha256": "f5d019721e9cda80a98ce855cbeaed767536398e5b70da0b4f54cab0fc889fbd",
+    "job_artifact_name": "ddd-internal-units-50056051855",
+    "job_artifact_sha256": "f6ed9bad48ee96f234ca190b4a326e74baf61be16471c66f9262130e1a852229",
     "resolved_output_geojson": "territorios/aut14/.cache/ddd/preparacion/aut14_2025/aut14_2025_m01_secciones_poblacion.geojson.zip",
     "status": "NOOP",
     "strategy": null

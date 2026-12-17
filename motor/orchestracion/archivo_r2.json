@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-17T11:47:01Z",
+  "actualizado_en": "2026-12-17T13:35:23Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -10851,16 +10851,16 @@
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/region-de-murcia/ultimo/audit.zip"
     },
     "interno/estados/autonomicas/region-de-murcia/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-12-14T16:57:44Z",
-      "artefacto": "ddd-minimo-49326090287-M06-campaign-49326090287-1--01--aut14",
-      "artefacto_origen": "ddd-state-49326090287-M06-campaign-49326090287-1--01--aut14",
-      "artifact_id": 2109206718989290,
+      "archivado_en": "2026-12-17T13:35:19Z",
+      "artefacto": "ddd-minimo-50056051855-M06-campaign-50056051855-1--01--aut14",
+      "artefacto_origen": "ddd-state-50056051855-M06-campaign-50056051855-1--01--aut14",
+      "artifact_id": 3125779002064658,
       "caducidad_original": null,
-      "run_id": "49326090287",
-      "sha256": "7d11cb216c8f59133e191ddbcc5ee459d8f699385bef3feb42d456c8bacf7cf8",
-      "sha256_estado_original": "660ca1aa0bf4534e1f98be03e0ef42f433dbd55d80d772a6d9f78ede5bd0427c",
-      "tamano_bytes": 651402,
-      "tamano_estado_original": 84092600,
+      "run_id": "50056051855",
+      "sha256": "3ca5593ccb10308d83fb7aeadd11764dcca72999085f1b7841ab7357567d310f",
+      "sha256_estado_original": "b6d4313051166f022026798d726dda0a63ab939d93555954055578585b92aa5d",
+      "tamano_bytes": 651354,
+      "tamano_estado_original": 84092559,
       "territorio": "aut14",
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/region-de-murcia/ultimo/minimo-m06.zip"
     },
