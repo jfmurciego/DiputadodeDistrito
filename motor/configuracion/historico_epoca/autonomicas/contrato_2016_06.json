@@ -123,7 +123,7 @@
    "comunidad": "aut08",
    "contrato_base": {
     "ruta": "territorios/aut08/config/aut08_2025.yaml",
-    "sha256": "dd501763749fdf638e6439f4bd49b748bc4c52e83bec917959ae4b12b6ab075c"
+    "sha256": "ff72d8997a4ccb4d0e2d863e3cf42024aeb59bf4bef6f926d2d2eced4541cb1f"
    },
    "eleccion_autonomica": "2015-05",
    "estado": "SIN_VOTOS_POR_SECCION",
@@ -283,7 +283,7 @@
    "comunidad": "aut14",
    "contrato_base": {
     "ruta": "territorios/aut14/config/aut14_2025.yaml",
-    "sha256": "05b5f657a9f05e95a937981c79b3922fb44e0b4d2ad8ce4c4a90d124a2e93ce8"
+    "sha256": "20a292264ad8ca93673a7b0c29281ecc19b8805755e71d25506cecd165e2d453"
    },
    "eleccion_autonomica": "2015-05",
    "estado": "SIN_VOTOS_POR_SECCION",
