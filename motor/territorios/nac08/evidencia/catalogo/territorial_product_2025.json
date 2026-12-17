@@ -4,11 +4,11 @@
   "territory_id": "nac08",
   "territory_name": "Congreso Barcelona",
   "edition": "2025",
-  "run_id": 46941228328,
-  "artifact_name": "ddd-state-46941228328-M06-campaign-46941228328-1--01--nac08",
-  "artifact_sha256": "8fc6cfc368a0715fa806d191d34f19f3b031196bf3f5c7e43b79abef0c3a6ed3",
-  "source_commit": "cffa8e00b44991918e1841d4392be5f7251f429d",
+  "run_id": 50067952404,
+  "artifact_name": "ddd-state-50067952404-M06-campaign-50067952404-1--01--nac08",
+  "artifact_sha256": "712d66d395783f38c61f1f01e8abe0e03194793ee48cd83bc77b4969ab586860",
+  "source_commit": "141013f29f9a84e3f85ccbb21ca57cb2d6c14aff",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac08/evidencia/generaciones_m06/46941228328.json"
+  "producer_manifest_path": "territorios/nac08/evidencia/generaciones_m06/50067952404.json"
 }

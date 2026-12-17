@@ -4,11 +4,11 @@
   "territory_id": "nac36",
   "territory_name": "Congreso Pontevedra",
   "edition": "2025",
-  "run_id": 47096278205,
-  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac36",
-  "artifact_sha256": "08a12ec15e9bdb95ef08ea9a6987f75756b65d8527d2a0b90df2edeb5c03b5c0",
-  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "run_id": 50067952404,
+  "artifact_name": "ddd-state-50067952404-M06-campaign-50067952404-1--01--nac36",
+  "artifact_sha256": "b81fb7e685d5f982588f1bf3b2a65579bed85831d679038c554c3a953a135c2d",
+  "source_commit": "141013f29f9a84e3f85ccbb21ca57cb2d6c14aff",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac36/evidencia/generaciones_m06/47096278205.json"
+  "producer_manifest_path": "territorios/nac36/evidencia/generaciones_m06/50067952404.json"
 }

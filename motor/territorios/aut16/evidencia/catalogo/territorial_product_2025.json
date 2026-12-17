@@ -4,11 +4,11 @@
   "territory_id": "aut16",
   "territory_name": "País Vasco",
   "edition": "2025",
-  "run_id": 43747089801,
-  "artifact_name": "ddd-state-43747089801-M06",
-  "artifact_sha256": "918cb56cbc93f440591d615c456fdf7e77a6b24153119d3cfa3f333a735c05a0",
-  "source_commit": "31075154e0e49ab7e09a52d9da30b028f0d4ee69",
+  "run_id": 50067952404,
+  "artifact_name": "ddd-state-50067952404-M06-campaign-50067952404-1--01--aut16",
+  "artifact_sha256": "5de0ade7f061fc32cc32e771f247a328879229ba20f117b0cc583da64b98df6f",
+  "source_commit": "141013f29f9a84e3f85ccbb21ca57cb2d6c14aff",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut16/evidencia/generaciones_m06/43747089801.json"
+  "producer_manifest_path": "territorios/aut16/evidencia/generaciones_m06/50067952404.json"
 }
