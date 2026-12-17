@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1119
-Fecha: 2026-12-16
-Alcance: Operador — Bibliografía y resumen en inglés (auditoría integral, §7.3 y §8.3)
+Versión: 1.0.1131
+Fecha: 2026-12-17
+Alcance: T-000 — Filas obsoletas de la cola real de PLAN.md (propuesta al Planificador)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-project-thread-ioulru.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:1e2479840dbc827f73b8f93a7e3e432472a5c336
+Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-project-thread-8xc02l.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f31a71b298f62e3f3d7386aa197a881b8de1af06
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,18 @@ Anterior: git:1e2479840dbc827f73b8f93a7e3e432472a5c336
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1131 · [2026-12-17 — T-000 — Filas obsoletas de la cola real de PLAN.md (propuesta al Planificador)](registro/2026-12-17_claude-project-thread-8xc02l.md)
+- 1.0.1130 · [2026-12-11 — T-000 — Experiencia de sesión del Operador](registro/2026-12-11_docs-experiencia-2026-12-11.md)
+- 1.0.1129 · [2026-12-17 — Motor de mapas — Resultados del lote 3 de medición de parches](registro/2026-12-17_claude-resultados-lote3.md)
+- 1.0.1128 · [2026-12-17 — Motor de mapas — Medición de P05 (suelo de Melilla)](registro/2026-12-17_claude-resultado-p05-melilla.md)
+- 1.0.1127 · [2026-12-14 — T-461b — Medir el nomenclátor de partidos judiciales del Ministerio de Justicia](registro/2026-12-14_claude-project-thread-5pytao.md)
+- 1.0.1126 · [2026-12-16 — Motor de mapas — Resultados de la medición de parches (lotes 1 y 2)](registro/2026-12-16_claude-resultados-medicion-parches.md)
+- 1.0.1125 · [2026-12-16 — T-220 — test_t220_renombrado: el subproceso CLI no encontraba ddd_core en local](registro/2026-12-16_claude-t220-test.md)
+- 1.0.1124 · [2026-12-16 — Planificador — D-310: recorte de PLAN.md](registro/2026-12-16_planificador-recorte-plan.md)
+- 1.0.1123 · [2026-12-16 — T-309 — inventario de usos de `mismo_territorio` y test de congelación (fase 1)](registro/2026-12-16_claude-t309-mismo-territorio.md)
+- 1.0.1122 · [2026-12-16 — T-514 — fichas de 14 tareas del triage P2/P3 del 16-12](registro/2026-12-16_claude-t514-fichas-triage.md)
+- 1.0.1121 · [2026-12-16 — P03 — Histórico de generales 1977-2008: adaptador nacional y guion de subida](registro/2026-12-16_claude-project-thread-2073sq.md)
+- 1.0.1120 · [2026-12-16 — T-636 — El registro de P26 en campaña ya no excusa el commit de ensayo por su asunto](registro/2026-12-16_claude-t636.md)
 - 1.0.1119 · [2026-12-16 — Operador — Bibliografía y resumen en inglés (auditoría integral, §7.3 y §8.3)](registro/2026-12-16_claude-project-thread-ioulru.md)
 - 1.0.1118 · [2026-12-16 — T-381 — Diseño de la detección automática de puntos de control incompatibles](registro/2026-12-16_claude-t381.md)
 - 1.0.1117 · [2026-12-16 — T-229 — Triage de las P2/P3 de noviembre abiertas en el plan](registro/2026-12-16_claude-triage-p2p3.md)
