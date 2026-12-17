@@ -1,8 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
 # VERSIÓN: 1.5.8 · FECHA: 2026-12-14 · ESTADO: candidato
-# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.6_20261210.yml
-# CAMBIOS 1.5.8 (la copia de la 1.5.7 no se guarda por el límite de T-585; su versión es git:277217fa): histórico de autonómicas (propietario 12-12): en «Ensayo en seco de la época», un id autNN_hAAAA_MM (una comunidad LISTA del contrato por época) arma la fila de «Histórico prueba» sin el plan nacional; el paso de la cadena ejecuta `materializar_epoca_autonomica.py cadena` (M01-M06, sin votos ni producto, sin R2 de escritura) con las llaves de lectura que ya tenía. El camino nacNN, idéntico.
+# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.7_20261210.yml
+# CAMBIOS 1.5.8: histórico de autonómicas (propietario 12-12): en «Ensayo en seco de la época», un id autNN_hAAAA_MM (una comunidad LISTA del contrato por época) arma la fila de «Histórico prueba» sin el plan nacional; el paso de la cadena ejecuta `materializar_epoca_autonomica.py cadena` (M01-M06, sin votos ni producto, sin R2 de escritura) con las llaves de lectura que ya tenía. El camino nacNN, idéntico.
 # CAMBIOS 1.5.7: T-784 (D-299): UN paso nuevo, solo de lectura, en «Histórico prueba» y SOLO en «Ensayo en seco de la época» («Distritos de su época (ensayo) - medir trozos sueltos»): con el seccionado ya bajado a
 #   fuentes_epoca, `medir_trozos_municipio.py --provincia` vuelca al resumen los municipios con trozos sueltos (sección, centroide, área, sección más cercana y distancia) para declarar el enlace de isla (Tabarca) con
 #   evidencia. `continue-on-error`: nunca cambia el rc del job ni oculta el fallo de la cadena; sin seccionado no hace nada. Sin jobs, entradas ni llaves nuevas; el resto, idéntico.
