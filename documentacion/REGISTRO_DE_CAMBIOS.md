@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1133
+Versión: 1.0.1134
 Fecha: 2026-12-17
-Alcance: Motor de mapas — Cierre de la medición de parches (P38 y no medibles)
+Alcance: Motor de mapas — Comparación de los parches con el publicado por huella de resultado
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-cierre-medicion-p38.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:1881833cf26b703423cbd0ed57f7e0af621f833e
+Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-comparacion-huellas-parches.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:9e5a250934dc3cee9d85c0689aa6988cb3d9c521
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:1881833cf26b703423cbd0ed57f7e0af621f833e
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1134 · [2026-12-17 — Motor de mapas — Comparación de los parches con el publicado por huella de resultado](registro/2026-12-17_claude-comparacion-huellas-parches.md)
 - 1.0.1133 · [2026-12-17 — Motor de mapas — Cierre de la medición de parches (P38 y no medibles)](registro/2026-12-17_claude-cierre-medicion-p38.md)
 - 1.0.1132 · [2026-12-17 — Motor de mapas — Aislamiento en Murcia y medición de P40](registro/2026-12-17_claude-resultados-aislados-p40.md)
 - 1.0.1131 · [2026-12-17 — T-000 — Filas obsoletas de la cola real de PLAN.md (propuesta al Planificador)](registro/2026-12-17_claude-project-thread-8xc02l.md)
