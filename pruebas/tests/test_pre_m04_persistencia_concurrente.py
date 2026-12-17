@@ -279,6 +279,13 @@ class PreM04WorkflowEntrypointTests(unittest.TestCase):
         # Esta prueba conserva la forma de invocación de `persistir_evidencia_pre_m04_operacional` (la usa P20) desde la raíz del checkout.
         registro = next(i for i in workflow["jobs"]["registrar"]["steps"] if i.get("name") == "Registrar preparación territorial")
         self.assertIn("python -m herramientas.registrar_preparacion_atomica", registro["run"])
+        # Mismas garantías que tenía el paso de P10: desde la raíz, sin PYTHONPATH y sin `git push` propio (empuja el escritor común).
+        self.assertIn("--root-dir .", registro["run"])
+        self.assertNotIn("PYTHONPATH", registro["run"] + str(registro.get("env") or {}))
+        self.assertNotRegex(registro["run"], r"git\s+push")
+        # La invocación literal de más abajo es la de P20 (que sigue usando el escritor): se comprueba en su workflow real.
+        p20 = (ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8")
+        self.assertIn("python -m herramientas.persistir_evidencia_pre_m04_operacional", p20)
         run_script = (
             'source_ref="$(python -m herramientas.persistir_evidencia_pre_m04_operacional'
             ' --root-dir . --territory-id "$TERRITORY_ID" --edition "$EDITION" --run-id "$RUN_ID"'
