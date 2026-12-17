@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1098
-Fecha: 2026-12-13
-Alcance: reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local
+Versión: 1.0.1125
+Fecha: 2026-12-16
+Alcance: T-220 — test_t220_renombrado: el subproceso CLI no encontraba ddd_core en local
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-12_reproduccion-tercero.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:8131e7941eb8f1a66fdf1c254ce8a6beef55d812
+Cambios/motivo: entrada documentacion/registro/2026-12-16_claude-t220-test.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:6ac9bdbe85d18470bc2fc2fdb7e082bac1bd12d0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,33 @@ Anterior: git:8131e7941eb8f1a66fdf1c254ce8a6beef55d812
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1125 · [2026-12-16 — T-220 — test_t220_renombrado: el subproceso CLI no encontraba ddd_core en local](registro/2026-12-16_claude-t220-test.md)
+- 1.0.1124 · [2026-12-16 — Planificador — D-310: recorte de PLAN.md](registro/2026-12-16_planificador-recorte-plan.md)
+- 1.0.1123 · [2026-12-16 — T-309 — inventario de usos de `mismo_territorio` y test de congelación (fase 1)](registro/2026-12-16_claude-t309-mismo-territorio.md)
+- 1.0.1122 · [2026-12-16 — T-514 — fichas de 14 tareas del triage P2/P3 del 16-12](registro/2026-12-16_claude-t514-fichas-triage.md)
+- 1.0.1121 · [2026-12-16 — P03 — Histórico de generales 1977-2008: adaptador nacional y guion de subida](registro/2026-12-16_claude-project-thread-2073sq.md)
+- 1.0.1120 · [2026-12-16 — T-636 — El registro de P26 en campaña ya no excusa el commit de ensayo por su asunto](registro/2026-12-16_claude-t636.md)
+- 1.0.1119 · [2026-12-16 — Operador — Bibliografía y resumen en inglés (auditoría integral, §7.3 y §8.3)](registro/2026-12-16_claude-project-thread-ioulru.md)
+- 1.0.1118 · [2026-12-16 — T-381 — Diseño de la detección automática de puntos de control incompatibles](registro/2026-12-16_claude-t381.md)
+- 1.0.1117 · [2026-12-16 — T-229 — Triage de las P2/P3 de noviembre abiertas en el plan](registro/2026-12-16_claude-triage-p2p3.md)
+- 1.0.1116 · [2026-12-16 — Publicación académica — borrador de preinscripción OSF nacional](registro/2026-12-16_claude-project-thread-b9glpp.md)
+- 1.0.1115 · [2026-12-15 — T-513 — T-513 ya hecha; T-517 con 15 escenarios por rol (resultados pendientes)](registro/2026-12-15_claude-t513-relevo.md)
+- 1.0.1114 · [2026-12-15 — T-759 — Control de gasto con la facturación real de GitHub](registro/2026-12-15_claude-t759-gasto.md)
+- 1.0.1113 · [2026-12-16 — P40 — El registro admite el M06 de aut08 y aut14 sin M08 si los votos P77 son de ese run](registro/2026-12-16_claude-p40-solo-mapa-votos-p77.md)
+- 1.0.1112 · [2026-12-15 — T-760 — Clasificador de R2 por citas vivas y propuesta de ciclo de vida](registro/2026-12-15_claude-poda-r2.md)
+- 1.0.1111 · [2026-12-15 — P40 — La puerta 04 acepta los votos P77 del run para aut08 y aut14](registro/2026-12-15_claude-project-thread-x1coxy.md)
+- 1.0.1110 · [2026-12-15 — T-229 — Verificación del plan frente a main](registro/2026-12-15_claude-triage-plan.md)
+- 1.0.1109 · [2026-12-15 — T-551 — Lista de verificación de GitHub con estado real y diseño de T-550, T-552 y T-554](registro/2026-12-15_claude-seguridad-docs.md)
+- 1.0.1108 · [2026-12-14 — Checkpoints — `--params` con y sin `motor/` en las huellas M04/M05](registro/2026-12-14_claude-huella-params-con-motor.md)
+- 1.0.1107 · [2026-12-14 — Checkpoints — Huellas M04/M05 con la raíz del motor](registro/2026-12-14_claude-huella-checkpoint-bajo-motor.md)
+- 1.0.1106 · [2026-12-14 — T-xx — Contrato M01-M06 autonómico por época (piloto Castilla y León 2019-11)](registro/2026-12-14_materializar-epoca-autonomica.md)
+- 1.0.1105 · [2026-12-14 — T-xx — Contrato autonómico por época (piloto Castilla y León 2019-11)](registro/2026-12-14_contrato-epoca-autonomica.md)
+- 1.0.1104 · [2026-12-12 — Promoción de fuente — Ruta del contrato materializado bajo motor/](registro/2026-12-12_claude-contrato-bajo-motor.md)
+- 1.0.1103 · [2026-12-14 — T-xx — Escaños autonómicos por época: las 35 elecciones fijadas](registro/2026-12-14_escanos-autonomicas-completos.md)
+- 1.0.1102 · [2026-12-14 — T-518 — Ejecuciones libres y campaña marco: menos preguntas al propietario](registro/2026-12-14_ejecuciones-libres-campana-marco.md)
+- 1.0.1101 · [2026-12-14 — reproducción-tercero — P79 lee el paquete de la ruta por territorio](registro/2026-12-14_p79-ruta-por-territorio.md)
+- 1.0.1100 · [2026-12-14 — T-xx — Escaños autonómicos por época: lector corregido y 26 elecciones fijadas](registro/2026-12-14_escanos-autonomicas-fijados.md)
+- 1.0.1099 · [2026-12-14 — T-xx — Ficha de publicación académica en Zenodo (P50)](registro/2026-12-14_ficha-zenodo-p50.md)
 - 1.0.1098 · [2026-12-12 — reproducción-tercero — Guía, comprobador de huellas y arreglo del lanzador local](registro/2026-12-12_reproduccion-tercero.md)
 - 1.0.1097 · [2026-12-12 — T-518 — Marca de rol por hilo en `rol_herramientas.py` 1.2.0](registro/2026-12-12_marca-rol-hilo.md)
 - 1.0.1096 · [2026-12-12 — T-xx — Página «Qué garantías hay» en lenguaje llano](registro/2026-12-12_claude-project-thread-mmh3bn.md)

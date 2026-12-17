@@ -3,8 +3,11 @@
 """Escaños (K) de cada elección autonómica de las épocas del histórico, desde los ficheros fijados del Observatorio.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.2 · FECHA: 2026-12-14 · ESTADO: candidato
+CAMBIOS: 1.0.2: `huellas_fijadas` completa los MANIFEST con las filas de `escanos_autonomicas.csv` (huella_fijada=si): Asturias (aut03) no tiene MANIFEST de paso B y su huella, medida en el run 49258285272, se fija en la propia tabla.
+CAMBIOS: 1.0.1: run 49252737630: aut03, aut04 y aut05 fallaban (total 45, 59, 60/70 != suma por provincia 5, 1, 10/20) porque `escanos_de` sobrescribía la entrada de `barrutiak` cuando una provincia tiene varias circunscripciones (Asturias 3, Baleares 4 islas, Canarias 7 islas). Ahora suma por (circunscripción, provincia) y acumula las repetidas; el detalle de una provincia con varias circunscripciones sale como `07/Mallorca`.
+ANTERIOR: archivo/legacy/herramientas/escanos_autonomicas_v1.0.1_20261214.py
+ANTERIOR (1.0.1): archivo/legacy/herramientas/escanos_autonomicas_v1.0.0_20261214.py
 MOTIVO: tema «histórico de autonómicas del ciclo anterior», opción A del propietario (12-12): K = escaños oficiales de cada
   legislatura. El repositorio solo tiene votos; los escaños están en `hauteskundea/<cod>-<AAAAMM>.json` del Observatorio
   (fuente secundaria, D-259), campos `eserlekuak` (total) y `barrutiak` (por provincia).
@@ -34,6 +37,7 @@ EPOCAS = ROOT / "motor/configuracion/historico_epoca/epocas_autonomicas.csv"
 CALENDARIO = ROOT / "motor/configuracion/calendario_autonomicas.csv"
 MANIFESTS = ROOT / "datos/resultados/historico/autonomicas"
 BASE_OBS = "https://nazioenbehatokia.eus/data/autonomikoak/"
+TABLA = ROOT / "motor/configuracion/historico_epoca/escanos_autonomicas.csv"
 CAMPOS = ["comunidad", "eleccion", "k", "por_provincia", "fichero", "sha256", "huella_fijada", "procedencia"]
 
 
@@ -43,7 +47,8 @@ def escanos_de(crudo: bytes) -> tuple[int, dict[str, int]]:
     total = sum(int(e[1]) for e in d["eserlekuak"])
     prov: dict[str, int] = {}
     for b in d.get("barrutiak", []):
-        prov[b[1]] = sum(int(e[1]) for e in b[2])
+        clave = f"{b[1]}/{b[0]}" if b[0] else str(b[1])
+        prov[clave] = prov.get(clave, 0) + sum(int(e[1]) for e in b[2])
     if prov and sum(prov.values()) != total:
         raise ValueError(f"total {total} != suma por provincia {sum(prov.values())}")
     return total, prov
@@ -55,6 +60,11 @@ def huellas_fijadas() -> dict[str, str]:
         for ruta, sha in json.loads(m.read_text(encoding="utf-8")).get("fuentes", {}).get("observatorio", {}).items():
             if ruta.startswith("hauteskundea/"):
                 out[ruta] = sha
+    if TABLA.exists():  # lo que no tiene MANIFEST se fija en la propia tabla
+        with TABLA.open(encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r["huella_fijada"] == "si":
+                    out.setdefault(r["fichero"], r["sha256"])
     return out
 
 

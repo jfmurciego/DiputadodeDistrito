@@ -1,0 +1,372 @@
+{
+ "comunidades": {
+  "aut01": {
+   "comunidad": "aut01",
+   "contrato_base": {
+    "ruta": "territorios/aut01/config/aut01_2025.yaml",
+    "sha256": "6a0c8fce97a43406c190e4cd475264bb57fa68734456ae3fae43c016f3178e80"
+   },
+   "eleccion_autonomica": "2008-03",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por sección",
+   "motivo": "fuera de alcance (previa a 2011)"
+  },
+  "aut02": {
+   "comunidad": "aut02",
+   "contrato_base": {
+    "ruta": "territorios/aut02/config/aut02_2025.yaml",
+    "sha256": "9543cf0370460502267433ff55234e14a55e8621a1a6d15b18eecfb814ef8161"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, completos; D-113)"
+  },
+  "aut03": {
+   "K": 45,
+   "comunidad": "aut03",
+   "contrato_base": {
+    "ruta": "territorios/aut03/config/aut03_2025.yaml",
+    "sha256": "68024314eff2bebd78fd64e004ce3221d4b8fd3cebf50b26d8a13cc0841435b6"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "APROXIMADA",
+   "granularidad": "por municipio",
+   "k_fuente": {
+    "fichero": "hauteskundea/03-201105.json",
+    "procedencia": "secundaria (Observatorio, D-259) · huella medida en el run 49258285272 y fijada aquí (sin MANIFEST)",
+    "sha256": "f9d3731c40c476632a38339a07128e90bf163dd0bf495ce58765cf7c39946ae6"
+   },
+   "motivo": "aproximado por municipio (D-183)",
+   "provincias": [
+    "33"
+   ]
+  },
+  "aut04": {
+   "comunidad": "aut04",
+   "contrato_base": {
+    "ruta": "territorios/aut04/config/aut04_2025.yaml",
+    "sha256": "f91c7157fa2f11ad451dba5f5a25053189b9b8cd29ceb2fd45b3a7047e7289ea"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "NO_SOPORTADA",
+   "granularidad": "por mesa",
+   "motivo": "reparto distinto de Hamilton simple por provincia (particiones insulares)"
+  },
+  "aut05": {
+   "comunidad": "aut05",
+   "contrato_base": {
+    "ruta": "territorios/aut05/config/aut05_2025.yaml",
+    "sha256": "1abcd808d3457c115e63e13e9a55c8cd0439625119de7719fb63fc86009a93e9"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "NO_SOPORTADA",
+   "granularidad": "por mesa",
+   "motivo": "reparto distinto de Hamilton simple por provincia (particiones insulares)"
+  },
+  "aut06": {
+   "comunidad": "aut06",
+   "contrato_base": {
+    "ruta": "territorios/aut06/config/aut06_2025.yaml",
+    "sha256": "f0071240fcb04b79e838207ad3611c2bd5a1843380298a68d942bd6066fa885c"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "–",
+   "motivo": "sin datos por sección (–, sin datos; D-113)"
+  },
+  "aut07": {
+   "K": 84,
+   "comunidad": "aut07",
+   "contrato_base": {
+    "ruta": "territorios/aut07/config/aut07_2025.yaml",
+    "sha256": "47c27720935f687a9b6d9ffbb579669d386c1e9616572848f2363d7184511007"
+   },
+   "cuota": {
+    "05": 6,
+    "09": 12,
+    "24": 16,
+    "34": 6,
+    "37": 12,
+    "40": 5,
+    "42": 3,
+    "47": 18,
+    "49": 6
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/07-201105.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "50db38d3045f90d8bc4b64e79442f98a47f92ea65a5309c1d814f1bc4f1b0554"
+   },
+   "objetivo_por_distrito": 29971.8,
+   "poblacion": {
+    "05": 169885,
+    "09": 370439,
+    "24": 489761,
+    "34": 167410,
+    "37": 346165,
+    "40": 162055,
+    "42": 93195,
+    "47": 529355,
+    "49": 189370
+   },
+   "poblacion_total": 2517635,
+   "provincias": [
+    "05",
+    "09",
+    "24",
+    "34",
+    "37",
+    "40",
+    "42",
+    "47",
+    "49"
+   ],
+   "razon_con_objetivo": {
+    "05": 0.9447,
+    "09": 1.03,
+    "24": 1.0213,
+    "34": 0.9309,
+    "37": 0.9625,
+    "40": 1.0814,
+    "42": 1.0365,
+    "47": 0.9812,
+    "49": 1.053
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2011-05",
+    "hauteskundea": "hauteskundea/07-201105.json",
+    "sekzioa": [
+     "sekzioa/07-201105/05.json",
+     "sekzioa/07-201105/09.json",
+     "sekzioa/07-201105/24.json",
+     "sekzioa/07-201105/34.json",
+     "sekzioa/07-201105/37.json",
+     "sekzioa/07-201105/40.json",
+     "sekzioa/07-201105/42.json",
+     "sekzioa/07-201105/47.json",
+     "sekzioa/07-201105/49.json"
+    ]
+   }
+  },
+  "aut08": {
+   "comunidad": "aut08",
+   "contrato_base": {
+    "ruta": "territorios/aut08/config/aut08_2025.yaml",
+    "sha256": "ff72d8997a4ccb4d0e2d863e3cf42024aeb59bf4bef6f926d2d2eced4541cb1f"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, incompletos; D-113)"
+  },
+  "aut09": {
+   "comunidad": "aut09",
+   "contrato_base": {
+    "ruta": "territorios/aut09/config/aut09_2025.yaml",
+    "sha256": "3efa50f3357f9b4bbd3ee34b7f2dc7758cf89b8e16522386d5ee7611d5382f51"
+   },
+   "eleccion_autonomica": "2010-11",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por mesa",
+   "motivo": "fuera de alcance (previa a 2011)"
+  },
+  "aut10": {
+   "K": 99,
+   "comunidad": "aut10",
+   "contrato_base": {
+    "ruta": "territorios/aut10/config/aut10_2025.yaml",
+    "sha256": "1624fe9a6a0d43cc6ddd73e8c994b89c0ca9a7b0d3074528b22d7927417a750b"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/10-201105.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "c1417fcad25c518ea4f7a0308b9f0dabe70dd03f3839281a2ffcd18e95106291"
+   },
+   "motivo": "provincias no LISTA en la época 2011-11: {'03': 'APARTADA_VOTOS'}",
+   "provincias": [
+    "03",
+    "12",
+    "46"
+   ]
+  },
+  "aut11": {
+   "comunidad": "aut11",
+   "contrato_base": {
+    "ruta": "territorios/aut11/config/aut11_2025.yaml",
+    "sha256": "726ecc48d401ad7266376c89be6de2bbf7d95a37681f560532f879ad60e5cb1f"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por provincia",
+   "motivo": "sin datos por sección (por provincia, incompletos; D-113)"
+  },
+  "aut12": {
+   "comunidad": "aut12",
+   "contrato_base": {
+    "ruta": "territorios/aut12/config/aut12_2025.yaml",
+    "sha256": "c1da2ab2105ed67d3cd86d1c99e55da2f5c6dd8b4dbaf3899995f08189967d52"
+   },
+   "eleccion_autonomica": "2009-03",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por mesa",
+   "motivo": "fuera de alcance (previa a 2011)"
+  },
+  "aut13": {
+   "K": 129,
+   "comunidad": "aut13",
+   "contrato_base": {
+    "ruta": "territorios/aut13/config/aut13_2025.yaml",
+    "sha256": "bbe0735321dc5078789dacf2f8cced7f4bc984f33e089bfd3e966b09e9b954f0"
+   },
+   "cuota": {
+    "28": 129
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/13-201105.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "065f7deda47654c70d65236615912c0cc0abded8c85ee51e72f5f86d6ea2ab8c"
+   },
+   "objetivo_por_distrito": 49514.5,
+   "poblacion": {
+    "28": 6387375
+   },
+   "poblacion_total": 6387375,
+   "provincias": [
+    "28"
+   ],
+   "razon_con_objetivo": {
+    "28": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2011-05",
+    "hauteskundea": "hauteskundea/13-201105.json",
+    "sekzioa": [
+     "sekzioa/13-201105/28.json"
+    ]
+   }
+  },
+  "aut14": {
+   "comunidad": "aut14",
+   "contrato_base": {
+    "ruta": "territorios/aut14/config/aut14_2025.yaml",
+    "sha256": "20a292264ad8ca93673a7b0c29281ecc19b8805755e71d25506cecd165e2d453"
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, completos; D-113)"
+  },
+  "aut15": {
+   "K": 50,
+   "comunidad": "aut15",
+   "contrato_base": {
+    "ruta": "territorios/aut15/config/aut15_2025.yaml",
+    "sha256": "9f64e32823ce5011ae8d86fdff3bf7d8a5795a2fa898e6ffe1b92f885ba3b8bf"
+   },
+   "cuota": {
+    "31": 50
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/15-201105.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "8f4a329c85919a9f632b16b3a7b6d580a40f58302f0927853e9b7769384c3370"
+   },
+   "objetivo_por_distrito": 12702.8,
+   "poblacion": {
+    "31": 635140
+   },
+   "poblacion_total": 635140,
+   "provincias": [
+    "31"
+   ],
+   "razon_con_objetivo": {
+    "31": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2011-05",
+    "hauteskundea": "hauteskundea/15-201105.json",
+    "sekzioa": [
+     "sekzioa/15-201105/31.json"
+    ]
+   }
+  },
+  "aut16": {
+   "comunidad": "aut16",
+   "contrato_base": {
+    "ruta": "territorios/aut16/config/aut16_2025.yaml",
+    "sha256": "06293f4403c86a0453398233c55a96e68169be8cca90f900d9e5e6965c29f740"
+   },
+   "eleccion_autonomica": "2009-03",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por mesa",
+   "motivo": "fuera de alcance (previa a 2011)"
+  },
+  "aut17": {
+   "K": 33,
+   "comunidad": "aut17",
+   "contrato_base": {
+    "ruta": "territorios/aut17/config/aut17_2025.yaml",
+    "sha256": "a3bea94351e01069ef63b2a8a0f1b9552c0210bc4ac6eff7b7c9c608d0a1058e"
+   },
+   "cuota": {
+    "26": 33
+   },
+   "eleccion_autonomica": "2011-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/17-201105.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "6ce6ec09372ebc5393998365fbb3cfd3658b6d3da26a9d6835119dabb89370cd"
+   },
+   "objetivo_por_distrito": 9679.7,
+   "poblacion": {
+    "26": 319430
+   },
+   "poblacion_total": 319430,
+   "provincias": [
+    "26"
+   ],
+   "razon_con_objetivo": {
+    "26": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2011-05",
+    "hauteskundea": "hauteskundea/17-201105.json",
+    "sekzioa": [
+     "sekzioa/17-201105/26.json"
+    ]
+   }
+  }
+ },
+ "contrato_nacional": {
+  "ruta": "configuracion/historico_epoca/contrato_2011_11.json",
+  "sha256": "fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222"
+ },
+ "decision": "D-125 con K oficial por legislatura (propietario, 12-12)",
+ "epoca": "2011-11",
+ "generado_con": "herramientas/contrato_epoca_autonomica.py 1.0.0",
+ "schema": "ddd.contrato-historico-epoca-aut/1.0",
+ "version": "1.0.0"
+}

@@ -1,0 +1,384 @@
+{
+ "comunidades": {
+  "aut01": {
+   "K": 109,
+   "comunidad": "aut01",
+   "contrato_base": {
+    "ruta": "territorios/aut01/config/aut01_2025.yaml",
+    "sha256": "6a0c8fce97a43406c190e4cd475264bb57fa68734456ae3fae43c016f3178e80"
+   },
+   "eleccion_autonomica": "2015-03",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por sección",
+   "k_fuente": {
+    "fichero": "hauteskundea/01-201503.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "4e23978a6d1d8be8ed0876d7a4be22fe7b08b0e3a005e6c125f27e3dc35c7ac8"
+   },
+   "motivo": "provincias no LISTA en la época 2016-06: {'18': 'BLOQUEADA_RELLENO', '29': 'BLOQUEADA_RELLENO', '41': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "04",
+    "11",
+    "14",
+    "18",
+    "21",
+    "23",
+    "29",
+    "41"
+   ]
+  },
+  "aut02": {
+   "comunidad": "aut02",
+   "contrato_base": {
+    "ruta": "territorios/aut02/config/aut02_2025.yaml",
+    "sha256": "9543cf0370460502267433ff55234e14a55e8621a1a6d15b18eecfb814ef8161"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, completos; D-113)"
+  },
+  "aut03": {
+   "K": 45,
+   "comunidad": "aut03",
+   "contrato_base": {
+    "ruta": "territorios/aut03/config/aut03_2025.yaml",
+    "sha256": "68024314eff2bebd78fd64e004ce3221d4b8fd3cebf50b26d8a13cc0841435b6"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "APROXIMADA",
+   "granularidad": "por municipio",
+   "k_fuente": {
+    "fichero": "hauteskundea/03-201505.json",
+    "procedencia": "secundaria (Observatorio, D-259) · huella medida en el run 49258285272 y fijada aquí (sin MANIFEST)",
+    "sha256": "ceacc3838529c373d57463adbbc640340a387fd3646fba6e95b5a1eeab26eada"
+   },
+   "motivo": "aproximado por municipio (D-183)",
+   "provincias": [
+    "33"
+   ]
+  },
+  "aut04": {
+   "comunidad": "aut04",
+   "contrato_base": {
+    "ruta": "territorios/aut04/config/aut04_2025.yaml",
+    "sha256": "f91c7157fa2f11ad451dba5f5a25053189b9b8cd29ceb2fd45b3a7047e7289ea"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "NO_SOPORTADA",
+   "granularidad": "por mesa",
+   "motivo": "reparto distinto de Hamilton simple por provincia (particiones insulares)"
+  },
+  "aut05": {
+   "comunidad": "aut05",
+   "contrato_base": {
+    "ruta": "territorios/aut05/config/aut05_2025.yaml",
+    "sha256": "1abcd808d3457c115e63e13e9a55c8cd0439625119de7719fb63fc86009a93e9"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "NO_SOPORTADA",
+   "granularidad": "por mesa",
+   "motivo": "reparto distinto de Hamilton simple por provincia (particiones insulares)"
+  },
+  "aut06": {
+   "comunidad": "aut06",
+   "contrato_base": {
+    "ruta": "territorios/aut06/config/aut06_2025.yaml",
+    "sha256": "f0071240fcb04b79e838207ad3611c2bd5a1843380298a68d942bd6066fa885c"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, incompletos; D-113)"
+  },
+  "aut07": {
+   "K": 84,
+   "comunidad": "aut07",
+   "contrato_base": {
+    "ruta": "territorios/aut07/config/aut07_2025.yaml",
+    "sha256": "47c27720935f687a9b6d9ffbb579669d386c1e9616572848f2363d7184511007"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/07-201505.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "316b29d09289087d89bae5b7d9f1fb07b98dc8c9b38f6a167ae2ea78367325ef"
+   },
+   "motivo": "provincias no LISTA en la época 2016-06: {'05': 'BLOQUEADA_RELLENO', '09': 'BLOQUEADA_RELLENO', '24': 'BLOQUEADA_RELLENO', '34': 'BLOQUEADA_RELLENO', '37': 'BLOQUEADA_RELLENO', '40': 'BLOQUEADA_RELLENO', '42': 'BLOQUEADA_RELLENO', '47': 'BLOQUEADA_RELLENO', '49': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "05",
+    "09",
+    "24",
+    "34",
+    "37",
+    "40",
+    "42",
+    "47",
+    "49"
+   ]
+  },
+  "aut08": {
+   "comunidad": "aut08",
+   "contrato_base": {
+    "ruta": "territorios/aut08/config/aut08_2025.yaml",
+    "sha256": "ff72d8997a4ccb4d0e2d863e3cf42024aeb59bf4bef6f926d2d2eced4541cb1f"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, incompletos; D-113)"
+  },
+  "aut09": {
+   "K": 135,
+   "comunidad": "aut09",
+   "contrato_base": {
+    "ruta": "territorios/aut09/config/aut09_2025.yaml",
+    "sha256": "3efa50f3357f9b4bbd3ee34b7f2dc7758cf89b8e16522386d5ee7611d5382f51"
+   },
+   "cuota": {
+    "08": 100,
+    "17": 13,
+    "25": 8,
+    "43": 14
+   },
+   "eleccion_autonomica": "2015-09",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/09-201509.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "774443e3a2a9f0cd64b9e0dea2474c48f2cf15ed65304ce714db81cf4f4de757"
+   },
+   "objetivo_por_distrito": 55067.6,
+   "poblacion": {
+    "08": 5481524,
+    "17": 743701,
+    "25": 426735,
+    "43": 782167
+   },
+   "poblacion_total": 7434127,
+   "provincias": [
+    "08",
+    "17",
+    "25",
+    "43"
+   ],
+   "razon_con_objetivo": {
+    "08": 0.9954,
+    "17": 1.0389,
+    "25": 0.9687,
+    "43": 1.0146
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2015-09",
+    "hauteskundea": "hauteskundea/09-201509.json",
+    "sekzioa": [
+     "sekzioa/09-201509/08.json",
+     "sekzioa/09-201509/17.json",
+     "sekzioa/09-201509/25.json",
+     "sekzioa/09-201509/43.json"
+    ]
+   }
+  },
+  "aut10": {
+   "K": 99,
+   "comunidad": "aut10",
+   "contrato_base": {
+    "ruta": "territorios/aut10/config/aut10_2025.yaml",
+    "sha256": "1624fe9a6a0d43cc6ddd73e8c994b89c0ca9a7b0d3074528b22d7927417a750b"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/10-201505.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "348aa5c319d96cf8c36170072791edca3d05c106f2e24e0b5757582f3cb9ea39"
+   },
+   "motivo": "provincias no LISTA en la época 2016-06: {'12': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "03",
+    "12",
+    "46"
+   ]
+  },
+  "aut11": {
+   "comunidad": "aut11",
+   "contrato_base": {
+    "ruta": "territorios/aut11/config/aut11_2025.yaml",
+    "sha256": "726ecc48d401ad7266376c89be6de2bbf7d95a37681f560532f879ad60e5cb1f"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por provincia",
+   "motivo": "sin datos por sección (por provincia, incompletos; D-113)"
+  },
+  "aut12": {
+   "K": 75,
+   "comunidad": "aut12",
+   "contrato_base": {
+    "ruta": "territorios/aut12/config/aut12_2025.yaml",
+    "sha256": "c1da2ab2105ed67d3cd86d1c99e55da2f5c6dd8b4dbaf3899995f08189967d52"
+   },
+   "eleccion_autonomica": "2012-10",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/12-201210.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "1bb0a84265f71910a18c7d97fddb3bc2b1c9dea569c0faf96b608c19d98455f5"
+   },
+   "motivo": "provincias no LISTA en la época 2016-06: {'36': 'BLOQUEADA_SIN_DATO'}",
+   "provincias": [
+    "15",
+    "27",
+    "32",
+    "36"
+   ]
+  },
+  "aut13": {
+   "K": 129,
+   "comunidad": "aut13",
+   "contrato_base": {
+    "ruta": "territorios/aut13/config/aut13_2025.yaml",
+    "sha256": "bbe0735321dc5078789dacf2f8cced7f4bc984f33e089bfd3e966b09e9b954f0"
+   },
+   "cuota": {
+    "28": 129
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/13-201505.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "7a3855574fe72521cb8f8a1382eaa78c657aa06d7962260c6dab5e1aa1013152"
+   },
+   "objetivo_por_distrito": 49615.6,
+   "poblacion": {
+    "28": 6400408
+   },
+   "poblacion_total": 6400408,
+   "provincias": [
+    "28"
+   ],
+   "razon_con_objetivo": {
+    "28": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2015-05",
+    "hauteskundea": "hauteskundea/13-201505.json",
+    "sekzioa": [
+     "sekzioa/13-201505/28.json"
+    ]
+   }
+  },
+  "aut14": {
+   "comunidad": "aut14",
+   "contrato_base": {
+    "ruta": "territorios/aut14/config/aut14_2025.yaml",
+    "sha256": "20a292264ad8ca93673a7b0c29281ecc19b8805755e71d25506cecd165e2d453"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, completos; D-113)"
+  },
+  "aut15": {
+   "K": 50,
+   "comunidad": "aut15",
+   "contrato_base": {
+    "ruta": "territorios/aut15/config/aut15_2025.yaml",
+    "sha256": "9f64e32823ce5011ae8d86fdff3bf7d8a5795a2fa898e6ffe1b92f885ba3b8bf"
+   },
+   "cuota": {
+    "31": 50
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/15-201505.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "df21171b45e635ebf9246903895f26ecff393b02a977fe7aa2200afe6ff59578"
+   },
+   "objetivo_por_distrito": 12688.9,
+   "poblacion": {
+    "31": 634446
+   },
+   "poblacion_total": 634446,
+   "provincias": [
+    "31"
+   ],
+   "razon_con_objetivo": {
+    "31": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2015-05",
+    "hauteskundea": "hauteskundea/15-201505.json",
+    "sekzioa": [
+     "sekzioa/15-201505/31.json"
+    ]
+   }
+  },
+  "aut16": {
+   "K": 75,
+   "comunidad": "aut16",
+   "contrato_base": {
+    "ruta": "territorios/aut16/config/aut16_2025.yaml",
+    "sha256": "06293f4403c86a0453398233c55a96e68169be8cca90f900d9e5e6965c29f740"
+   },
+   "eleccion_autonomica": "2012-10",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/16-201210.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "cbbaa3f75a347314d3d6aee3445db786471998d1f1083d0ddfb991b8fa2b4bc6"
+   },
+   "motivo": "provincias no LISTA en la época 2016-06: {'48': 'BLOQUEADA_SIN_DATO'}",
+   "provincias": [
+    "01",
+    "20",
+    "48"
+   ]
+  },
+  "aut17": {
+   "K": 33,
+   "comunidad": "aut17",
+   "contrato_base": {
+    "ruta": "territorios/aut17/config/aut17_2025.yaml",
+    "sha256": "a3bea94351e01069ef63b2a8a0f1b9552c0210bc4ac6eff7b7c9c608d0a1058e"
+   },
+   "eleccion_autonomica": "2015-05",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/17-201505.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "f3308ea309c7ec5c1ae8cd5fe9aa65b9b2ffae942e91919428f6a12c5876c0b8"
+   },
+   "motivo": "provincias no LISTA en la época 2016-06: {'26': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "26"
+   ]
+  }
+ },
+ "contrato_nacional": {
+  "ruta": "configuracion/historico_epoca/contrato_2016_06.json",
+  "sha256": "4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67"
+ },
+ "decision": "D-125 con K oficial por legislatura (propietario, 12-12)",
+ "epoca": "2016-06",
+ "generado_con": "herramientas/contrato_epoca_autonomica.py 1.0.0",
+ "schema": "ddd.contrato-historico-epoca-aut/1.0",
+ "version": "1.0.0"
+}

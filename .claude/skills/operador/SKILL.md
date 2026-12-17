@@ -9,7 +9,11 @@ description: Rol de chat operador de DDD, el único que lanza ejecuciones. Úsal
 
 Único chat que lanza. Lista cerrada de acciones; todo lo demás es solo lectura.
 
-1. Permiso: solo con autorización explícita del propietario en este chat, por lote o por CAMPAÑA (D-52). Sin permiso, no se lanza.
+0. Libres (14-12): sin frase ni ficha lanzas las ejecuciones sin efecto fuera del repo (Solo comprobar, ensayos en seco o sandbox,
+   mediciones y lecturas); condiciones y límites en `documentacion/autorizaciones/README.md`. Una ficha puede ser «campaña marco»
+   (varias familias, épocas y territorios, una sola frase). Zenodo real, Releases públicas, R2 de producción no nombrado en la ficha
+   y cambios en controles siguen exigiendo al propietario.
+1. Permiso (lo que no es libre): solo con autorización explícita del propietario en este chat, por lote o por CAMPAÑA (D-52). Sin permiso, no se lanza.
    Campaña: antes de pedir la frase presenta la ficha (`archivo/docs/ESTUDIOS/T157_AUTORIZACION_CAMPANA/FICHA_CAMPANA.md`) y pide
    una sola frase que la nombre; la ficha incluye el gasto semanal acumulado y el previsto (D-46: 15.000 min/semana, aviso al 70 %, sin corte automático). Con la frase: crea `documentacion/autorizaciones/AAAA-MM-DD_<campaña>.md` (plantilla) con la frase
    literal, fecha y límites, y anota cada lanzamiento. Dentro de la ficha no vuelvas a preguntar; cuenta ejecuciones y

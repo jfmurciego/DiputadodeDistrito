@@ -1,24 +1,24 @@
 {
  "schema": "ddd.metricas-proceso/1",
- "generado": "2026-12-07T17:00:35Z",
+ "generado": "2026-12-14T22:41:31Z",
  "repo": "jfmurciego/DiputadodeDistrito",
  "ventana": {
-  "desde": "2026-10-26",
+  "desde": "2026-11-02",
   "dias": 42
  },
  "completo": false,
- "runs_tuberia_sin_desglose": 40,
+ "runs_tuberia_sin_desglose": 1,
  "ejecuciones_00": {
   "objetivo_pct_a_la_primera": 60.0,
-  "territorios": 63,
-  "con_exito": 28,
+  "territorios": 82,
+  "con_exito": 42,
   "a_la_primera": 15,
-  "pct_a_la_primera": 23.8,
-  "intentos_medianos_hasta_exito": 1.0,
+  "pct_a_la_primera": 18.3,
+  "intentos_medianos_hasta_exito": 2.0,
   "runs_cancelados_u_omitidos": 3,
   "runs_sin_territorio": 0,
   "runs_por_actor": {
-   "jfmurciego": 39
+   "jfmurciego": 88
   },
   "por_semana": [
    {
@@ -41,15 +41,32 @@
    },
    {
     "semana": "2026-W50",
+    "territorios": 19,
+    "primera": 0,
+    "runs": 109,
+    "runs_ok": 27,
+    "pct_a_la_primera": 0.0,
+    "pct_runs_ok": 24.8
+   },
+   {
+    "semana": "2026-W51",
     "territorios": 0,
     "primera": 0,
-    "runs": 11,
-    "runs_ok": 0,
+    "runs": 34,
+    "runs_ok": 2,
     "pct_a_la_primera": null,
-    "pct_runs_ok": 0.0
+    "pct_runs_ok": 5.9
    }
   ],
   "por_territorio": [
+   {
+    "territorio": "aut01",
+    "semana_inicio": "2026-W50",
+    "runs": 5,
+    "intentos_hasta_exito": null,
+    "a_la_primera": false,
+    "con_exito": false
+   },
    {
     "territorio": "aut02",
     "semana_inicio": "2026-W49",
@@ -75,10 +92,26 @@
     "con_exito": true
    },
    {
+    "territorio": "aut08",
+    "semana_inicio": "2026-W50",
+    "runs": 5,
+    "intentos_hasta_exito": 5,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
     "territorio": "aut12",
     "semana_inicio": "2026-W49",
     "runs": 2,
     "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
+    "territorio": "aut14",
+    "semana_inicio": "2026-W50",
+    "runs": 10,
+    "intentos_hasta_exito": 9,
     "a_la_primera": false,
     "con_exito": true
    },
@@ -109,10 +142,58 @@
    {
     "territorio": "campaña",
     "semana_inicio": "2026-W47",
-    "runs": 4,
+    "runs": 29,
     "intentos_hasta_exito": 2,
     "a_la_primera": false,
     "con_exito": true
+   },
+   {
+    "territorio": "congreso",
+    "semana_inicio": "2026-W50",
+    "runs": 7,
+    "intentos_hasta_exito": 4,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
+    "territorio": "congreso350_barcelona",
+    "semana_inicio": "2026-W50",
+    "runs": 5,
+    "intentos_hasta_exito": null,
+    "a_la_primera": false,
+    "con_exito": false
+   },
+   {
+    "territorio": "congreso350_cadiz",
+    "semana_inicio": "2026-W50",
+    "runs": 5,
+    "intentos_hasta_exito": null,
+    "a_la_primera": false,
+    "con_exito": false
+   },
+   {
+    "territorio": "congreso350_malaga",
+    "semana_inicio": "2026-W50",
+    "runs": 5,
+    "intentos_hasta_exito": null,
+    "a_la_primera": false,
+    "con_exito": false
+   },
+   {
+    "territorio": "congreso350_murcia",
+    "semana_inicio": "2026-W50",
+    "runs": 5,
+    "intentos_hasta_exito": null,
+    "a_la_primera": false,
+    "con_exito": false
+   },
+   {
+    "territorio": "congreso350_pontevedra",
+    "semana_inicio": "2026-W50",
+    "runs": 5,
+    "intentos_hasta_exito": null,
+    "a_la_primera": false,
+    "con_exito": false
    },
    {
     "territorio": "nac01",
@@ -173,7 +254,7 @@
    {
     "territorio": "nac08",
     "semana_inicio": "2026-W49",
-    "runs": 3,
+    "runs": 8,
     "intentos_hasta_exito": 3,
     "a_la_primera": false,
     "con_exito": true
@@ -181,7 +262,7 @@
    {
     "territorio": "nac08_h2019_11",
     "semana_inicio": "2026-W49",
-    "runs": 4,
+    "runs": 5,
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
@@ -205,7 +286,7 @@
    {
     "territorio": "nac11",
     "semana_inicio": "2026-W49",
-    "runs": 1,
+    "runs": 6,
     "intentos_hasta_exito": 1,
     "a_la_primera": true,
     "con_exito": true
@@ -217,6 +298,14 @@
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
+   },
+   {
+    "territorio": "nac12_h2019_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
    },
    {
     "territorio": "nac13",
@@ -232,6 +321,14 @@
     "runs": 1,
     "intentos_hasta_exito": 1,
     "a_la_primera": true,
+    "con_exito": true
+   },
+   {
+    "territorio": "nac14_h2019_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
     "con_exito": true
    },
    {
@@ -301,7 +398,7 @@
    {
     "territorio": "nac22_h2019_11",
     "semana_inicio": "2026-W49",
-    "runs": 4,
+    "runs": 5,
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
@@ -321,6 +418,14 @@
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
+   },
+   {
+    "territorio": "nac24_h2011_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
    },
    {
     "territorio": "nac25",
@@ -347,6 +452,22 @@
     "con_exito": false
    },
    {
+    "territorio": "nac27_h2011_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
+    "territorio": "nac27_h2019_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
     "territorio": "nac28",
     "semana_inicio": "2026-W49",
     "runs": 3,
@@ -357,15 +478,15 @@
    {
     "territorio": "nac28_h2019_11",
     "semana_inicio": "2026-W49",
-    "runs": 4,
-    "intentos_hasta_exito": null,
+    "runs": 7,
+    "intentos_hasta_exito": 7,
     "a_la_primera": false,
-    "con_exito": false
+    "con_exito": true
    },
    {
     "territorio": "nac29",
     "semana_inicio": "2026-W49",
-    "runs": 2,
+    "runs": 7,
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
@@ -373,7 +494,7 @@
    {
     "territorio": "nac30",
     "semana_inicio": "2026-W49",
-    "runs": 1,
+    "runs": 6,
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
@@ -395,12 +516,36 @@
     "con_exito": false
    },
    {
+    "territorio": "nac32_h2011_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
+    "territorio": "nac32_h2019_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
     "territorio": "nac33",
     "semana_inicio": "2026-W49",
     "runs": 1,
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
+   },
+   {
+    "territorio": "nac33_h2011_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
    },
    {
     "territorio": "nac34",
@@ -413,7 +558,7 @@
    {
     "territorio": "nac35",
     "semana_inicio": "2026-W49",
-    "runs": 3,
+    "runs": 8,
     "intentos_hasta_exito": 3,
     "a_la_primera": false,
     "con_exito": true
@@ -421,7 +566,7 @@
    {
     "territorio": "nac36",
     "semana_inicio": "2026-W49",
-    "runs": 1,
+    "runs": 6,
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
@@ -531,12 +676,28 @@
     "con_exito": false
    },
    {
+    "territorio": "nac49_h2019_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
+   },
+   {
     "territorio": "nac50",
     "semana_inicio": "2026-W49",
     "runs": 1,
     "intentos_hasta_exito": null,
     "a_la_primera": false,
     "con_exito": false
+   },
+   {
+    "territorio": "nac50_h2019_11",
+    "semana_inicio": "2026-W50",
+    "runs": 2,
+    "intentos_hasta_exito": 2,
+    "a_la_primera": false,
+    "con_exito": true
    },
    {
     "territorio": "nac51",
@@ -557,14 +718,14 @@
   ]
  },
  "minutos_actions": {
-  "total": 29437.4,
-  "runs": 4109,
-  "runs_con_reloj_en_vez_de_jobs": 3380,
+  "total": 43669.2,
+  "runs": 5191,
+  "runs_con_reloj_en_vez_de_jobs": 4044,
   "por_workflow": [
    {
     "workflow": "P10 Fuentes",
-    "runs": 88,
-    "minutos": 1677.6
+    "runs": 93,
+    "minutos": 1680.1
    },
    {
     "workflow": "registro: numerar 1 entrada(s) de docs/registro",
@@ -572,24 +733,69 @@
     "minutos": 1389.6
    },
    {
+    "workflow": "P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac09,nac10,nac11,nac13,nac14,nac15,nac16,nac19 · legislatura vigente · Comprobar y lanzar",
+    "runs": 2,
+    "minutos": 959.4
+   },
+   {
+    "workflow": "P70 Archivo · P71 Archivar paquete de fuentes de un territorio",
+    "runs": 94,
+    "minutos": 946.0
+   },
+   {
+    "workflow": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar",
+    "runs": 5,
+    "minutos": 815.6
+   },
+   {
+    "workflow": "P40 Publicación",
+    "runs": 45,
+    "minutos": 700.2
+   },
+   {
     "workflow": "P00 Campaña · campaña · nac12,nac17,nac18,nac20,nac21,nac22,nac23,nac24,nac25,nac26,nac27,nac30,nac31,nac32,nac33 · legislatura vigente · Comprobar y lanzar",
     "runs": 1,
     "minutos": 681.9
    },
    {
-    "workflow": "P40 Publicación",
-    "runs": 39,
-    "minutos": 672.9
+    "workflow": "P90 · nocturna de pruebas",
+    "runs": 27,
+    "minutos": 496.3
    },
    {
     "workflow": "PAUT · fusión automática",
-    "runs": 367,
-    "minutos": 383.0
+    "runs": 498,
+    "minutos": 459.9
+   },
+   {
+    "workflow": "Reproducción por un tercero: guía, comprobador de huellas y arreglo del lanzador local",
+    "runs": 11,
+    "minutos": 429.2
+   },
+   {
+    "workflow": "P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar",
+    "runs": 5,
+    "minutos": 380.9
+   },
+   {
+    "workflow": "P40: paquete de datos abiertos reutilizable en el sitio",
+    "runs": 8,
+    "minutos": 353.8
    },
    {
     "workflow": "P00 Campaña · campaña · nac43 · legislatura vigente · Comprobar y lanzar",
     "runs": 8,
-    "minutos": 355.6
+    "minutos": 348.2
+   },
+   {
+    "workflow": "registro: numerar 1 entrada(s) de documentacion/registro",
+    "runs": 88,
+    "minutos": 326.3
+   },
+   {
+    "workflow": "T-754 paso 2: el motor a motor/ sin cambiar ninguna huella (borrador)",
+    "runs": 32,
+    "minutos": 282.2
    },
    {
     "workflow": "T-598b: P10, P20, P30 y la cadena de P00 escriben su producto en R2 con identidad canónica",
@@ -602,9 +808,14 @@
     "minutos": 258.7
    },
    {
-    "workflow": "P90 · nocturna de pruebas",
-    "runs": 20,
-    "minutos": 251.5
+    "workflow": "P00 Campaña · campaña · prueba de humo",
+    "runs": 207,
+    "minutos": 242.9
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac28,nac29,nac43 · legislatura vigente · Comprobar y lanzar",
+    "runs": 2,
+    "minutos": 241.9
    },
    {
     "workflow": "T-750: mudanza de la raíz, fase 1 (D-293)",
@@ -612,19 +823,19 @@
     "minutos": 241.0
    },
    {
+    "workflow": "P00 Campaña · campaña · aut02,aut07,aut12 · legislatura vigente · Comprobar y lanzar",
+    "runs": 1,
+    "minutos": 211.4
+   },
+   {
     "workflow": "T-721: toda descarga de artefactos de la cadena pasa por un envoltorio con cuota acotada y respaldo en R2",
     "runs": 13,
     "minutos": 210.1
    },
    {
-    "workflow": "P00 Campaña · campaña · prueba de humo",
-    "runs": 157,
-    "minutos": 201.2
-   },
-   {
-    "workflow": "P00 Campaña · campaña · nac28,nac29,nac43 · legislatura vigente · Comprobar y lanzar",
-    "runs": 2,
-    "minutos": 192.7
+    "workflow": "Promoción de fuente: el receipt del producto territorial se busca bajo motor/",
+    "runs": 3,
+    "minutos": 200.1
    },
    {
     "workflow": "P00 Campaña · campaña · nac26,nac46,nac47,nac48 · legislatura vigente · Comprobar y lanzar",
@@ -637,9 +848,29 @@
     "minutos": 186.6
    },
    {
+    "workflow": "Documentación pública: página «Qué garantías hay» (borrador)",
+    "runs": 5,
+    "minutos": 184.5
+   },
+   {
     "workflow": "P00 Campaña · campaña · nac47,nac25 · legislatura vigente · Comprobar y lanzar",
     "runs": 1,
     "minutos": 180.3
+   },
+   {
+    "workflow": "Comparador entre legislaturas en el Explorar",
+    "runs": 4,
+    "minutos": 170.2
+   },
+   {
+    "workflow": "Histórico autonómico: escaños por época y lectura en P10",
+    "runs": 5,
+    "minutos": 168.2
+   },
+   {
+    "workflow": "feat(roles): marca de rol por hilo en rol_herramientas 1.2.0",
+    "runs": 4,
+    "minutos": 167.7
    },
    {
     "workflow": "P00 Campaña · campaña · aut18,aut19 · legislatura vigente · Comprobar y lanzar",
@@ -652,19 +883,49 @@
     "minutos": 158.2
    },
    {
+    "workflow": "chore: sincronizar estado operativo compartido",
+    "runs": 36,
+    "minutos": 155.2
+   },
+   {
     "workflow": "T-550: el revisor independiente es obligatorio en rutas protegidas (P90 1.9.0)",
     "runs": 9,
     "minutos": 154.7
    },
    {
-    "workflow": "chore: sincronizar estado operativo compartido",
-    "runs": 34,
-    "minutos": 147.2
+    "workflow": "Histórico autonómico: épocas por comunidad",
+    "runs": 3,
+    "minutos": 149.0
    },
    {
     "workflow": "B (tema 6): ningún workflow sube artefactos de Actions; el histórico de P00 Campaña pasa a R2",
     "runs": 9,
     "minutos": 146.6
+   },
+   {
+    "workflow": "Promoción de fuente: el contrato materializado se resuelve bajo motor/",
+    "runs": 2,
+    "minutos": 143.2
+   },
+   {
+    "workflow": "P70 Archivo · P73 Podar",
+    "runs": 3,
+    "minutos": 141.6
+   },
+   {
+    "workflow": "Histórico autonómico: contrato M01-M06 por época (piloto Castilla y León)",
+    "runs": 2,
+    "minutos": 140.6
+   },
+   {
+    "workflow": "Medir los trozos sueltos de Alicante en 2011-11 con un paso de solo lectura (T-784)",
+    "runs": 7,
+    "minutos": 139.0
+   },
+   {
+    "workflow": "P70 Archivo · P71 archivo diario",
+    "runs": 26,
+    "minutos": 136.3
    },
    {
     "workflow": "T-713: una sola run viva por PR y tope de runners de la suite",
@@ -677,6 +938,16 @@
     "minutos": 127.2
    },
    {
+    "workflow": "T-747i: reagregación oficial por secciones y vía en la P77 (aut04, 06, 10, 15, 16)",
+    "runs": 6,
+    "minutos": 127.2
+   },
+   {
+    "workflow": "T-785: vías de aut03, aut08, aut14 (árbol) y aut09 (Generalitat) en la P77",
+    "runs": 6,
+    "minutos": 126.7
+   },
+   {
     "workflow": "T-711: espejo único (INE por edición + Censo 2011) para el ordenador del propietario",
     "runs": 12,
     "minutos": 126.1
@@ -687,6 +958,11 @@
     "minutos": 121.3
    },
    {
+    "workflow": "Histórico autonómico: ensayo en seco de una comunidad en P00",
+    "runs": 3,
+    "minutos": 117.6
+   },
+   {
     "workflow": "T-689b: ninguna página del INE entra sin huella",
     "runs": 9,
     "minutos": 117.1
@@ -694,7 +970,7 @@
    {
     "workflow": "T-737: productor del snapshot de EleccionesDB en R2 (P10 1.2.0) y tabla de productos fijos",
     "runs": 9,
-    "minutos": 116.6
+    "minutos": 116.7
    },
    {
     "workflow": "T-687: M05, M06 y el validador aceptan los peldaños ②–④ de la escalera D-268 solo con certificado",
@@ -707,9 +983,19 @@
     "minutos": 113.5
    },
    {
+    "workflow": "Huella del calendario en la reagregación oficial de aut12 (T-787)",
+    "runs": 7,
+    "minutos": 113.1
+   },
+   {
     "workflow": "T-599 PR 2a: producto de un mapa por época en R2 (MANIFEST, semáforo y medidas del ensayo)",
     "runs": 7,
     "minutos": 112.5
+   },
+   {
+    "workflow": "Observatorio autonómico: R2 primero y control de provincia (T-771)",
+    "runs": 8,
+    "minutos": 112.4
    },
    {
     "workflow": "T-707: un test que no comprueba nada no sale en verde",
@@ -727,11 +1013,6 @@
     "minutos": 111.1
    },
    {
-    "workflow": "P00 Campaña · campaña · nac08 · legislatura vigente · Comprobar y lanzar",
-    "runs": 4,
-    "minutos": 110.9
-   },
-   {
     "workflow": "T-599 PR2d: el padrón 29005 del INE en el índice de fuentes y P76 desde un release espejo",
     "runs": 7,
     "minutos": 110.9
@@ -740,11 +1021,6 @@
     "workflow": "T-552: test de custodia de llaves de R2 y guía de pasos para el propietario (T-551)",
     "runs": 6,
     "minutos": 110.7
-   },
-   {
-    "workflow": "P70 Archivo · P71 archivo diario",
-    "runs": 19,
-    "minutos": 110.5
    },
    {
     "workflow": "T-550: revisión independiente obligatoria en las PR que tocan rutas protegidas (herramienta)",
@@ -762,9 +1038,9 @@
     "minutos": 105.5
    },
    {
-    "workflow": "P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac09,nac10,nac11,nac13,nac14,nac15,nac16,nac19 · legislatura vigente · Comprobar y lanzar",
-    "runs": 2,
-    "minutos": 104.4
+    "workflow": "P00 Campaña · campaña · nac08 · legislatura vigente · Comprobar y lanzar",
+    "runs": 4,
+    "minutos": 103.2
    },
    {
     "workflow": "T-599: P00 1.5.3, ensayo en seco de la época",
@@ -775,6 +1051,11 @@
     "workflow": "T-730: lista del guardián T-728, lote 2 (12 casos)",
     "runs": 6,
     "minutos": 102.3
+   },
+   {
+    "workflow": "R2: copias de los paquetes P10 por edición preparadas",
+    "runs": 7,
+    "minutos": 101.6
    },
    {
     "workflow": "T-730: lote 4 de foto_vivo, tope 57 a 42",
@@ -792,14 +1073,44 @@
     "minutos": 98.9
    },
    {
+    "workflow": "La copia nacional verificada se busca también bajo motor/ (T-522)",
+    "runs": 2,
+    "minutos": 98.9
+   },
+   {
+    "workflow": "T-756: árbol bajo el tope de 820 MB y t546 con git",
+    "runs": 6,
+    "minutos": 98.5
+   },
+   {
+    "workflow": "El Censo 2011 llega como donante a la 00 de 2011-11 (T-781)",
+    "runs": 6,
+    "minutos": 95.6
+   },
+   {
     "workflow": "T-685: entorno del motor fijado (numpy, shapely, GEOS)",
     "runs": 12,
     "minutos": 95.0
    },
    {
+    "workflow": "Bump anthropics/claude-code-action from 1.0.295 to 1.0.297 in the acciones group",
+    "runs": 5,
+    "minutos": 92.5
+   },
+   {
     "workflow": "T-751: README nuevo para el público, portada de la documentación y README sin estado",
     "runs": 5,
     "minutos": 92.4
+   },
+   {
+    "workflow": "Medir los votos de secciones sin geometría en el seccionado del año (T-780)",
+    "runs": 5,
+    "minutos": 92.0
+   },
+   {
+    "workflow": "Equivalencia 2020→2023: secciones con votos de 2019-11 que faltaban (T-775)",
+    "runs": 5,
+    "minutos": 91.9
    },
    {
     "workflow": "T-548: todo fichero de código tiene cita viva o motivo escrito (D1 lote 1)",
@@ -829,17 +1140,17 @@
    {
     "workflow": "T-513: el libro de costes falla si un chat pasa de 200.000 tokens o de linaje 6",
     "runs": 5,
-    "minutos": 84.3
+    "minutos": 84.4
+   },
+   {
+    "workflow": "T-757: congelar por contenido la base de los contratos de época",
+    "runs": 6,
+    "minutos": 84.4
    },
    {
     "workflow": "T-716: Resolver territorio de P20 lee el catálogo de la campaña",
     "runs": 6,
     "minutos": 84.2
-   },
-   {
-    "workflow": "P00 Campaña · campaña · nac28 · legislatura vigente · Comprobar y lanzar",
-    "runs": 1,
-    "minutos": 84.1
    },
    {
     "workflow": "T-682: la P75 aparta la comunidad que no cuadra y publica las demás",
@@ -852,9 +1163,19 @@
     "minutos": 82.4
    },
    {
-    "workflow": "P00 Campaña · campaña · aut02,aut07,aut12 · legislatura vigente · Comprobar y lanzar",
+    "workflow": "P00 Campaña · campaña · nac28 · legislatura vigente · Comprobar y lanzar",
     "runs": 1,
-    "minutos": 81.8
+    "minutos": 82.1
+   },
+   {
+    "workflow": "T-790: Sevilla, óptimo de 9 partidas con población 2025 en el test T-502",
+    "runs": 4,
+    "minutos": 81.9
+   },
+   {
+    "workflow": "Histórico autonómico: escaños de las 35 elecciones fijados",
+    "runs": 1,
+    "minutos": 81.9
    },
    {
     "workflow": "T-666c: entradas de Deslinde en M01 y M02, P31 sin activar y Las Palmas 7/1/2",
@@ -867,6 +1188,11 @@
     "minutos": 81.5
    },
    {
+    "workflow": "Huellas de checkpoint: la raíz del repositorio se resuelve a motor/",
+    "runs": 1,
+    "minutos": 81.4
+   },
+   {
     "workflow": "T-704: P26 de P20 fija Python al parche exacto 3.13.18",
     "runs": 8,
     "minutos": 80.5
@@ -877,9 +1203,39 @@
     "minutos": 80.5
    },
    {
+    "workflow": "Medir el nomenclátor de partidos judiciales (T-461b)",
+    "runs": 1,
+    "minutos": 79.5
+   },
+   {
+    "workflow": "T-762 (1/4): tests/ → pruebas/tests (fase 3 de D-293)",
+    "runs": 5,
+    "minutos": 79.1
+   },
+   {
+    "workflow": "P00 campaña 49326090287 · cierre · huella 44f9c4241045b7f6afa2ee98d4c51320156fd7864759145b480b9a52211f3512",
+    "runs": 1,
+    "minutos": 79.1
+   },
+   {
+    "workflow": "T-764: jobs Histórico de P00 instalan el lock exacto (OR-Tools)",
+    "runs": 4,
+    "minutos": 79.0
+   },
+   {
+    "workflow": "Histórico autonómico: Asturias aproximada por municipio",
+    "runs": 1,
+    "minutos": 78.7
+   },
+   {
     "workflow": "[tras la tanda] T-666b PR-2: Deslinde 1.6, componentes físicos, reparto exacto de K e islas en la formación global",
     "runs": 9,
     "minutos": 78.6
+   },
+   {
+    "workflow": "Legacy de workflows: volver al límite de test_t585",
+    "runs": 1,
+    "minutos": 78.2
    },
    {
     "workflow": "T-554: puerta humana irreversible para publicar, podar R2 y Zenodo real",
@@ -887,9 +1243,29 @@
     "minutos": 77.6
    },
    {
+    "workflow": "Histórico autonómico: contrato M01-M06 por época (piloto Castilla y León) (#1580)",
+    "runs": 1,
+    "minutos": 77.2
+   },
+   {
+    "workflow": "El histórico toma los seccionados del INE del espejo de R2 antes que del sitio (T-772)",
+    "runs": 3,
+    "minutos": 76.6
+   },
+   {
+    "workflow": "T-764b: hash cp312 de ortools en el lock exacto",
+    "runs": 4,
+    "minutos": 76.4
+   },
+   {
     "workflow": "T-710: M05 equilibra entre sí los distritos exentos de suelo",
     "runs": 5,
     "minutos": 76.0
+   },
+   {
+    "workflow": "T-747h: fuentes oficiales por mesa de 5 autonómicas, con lector y control",
+    "runs": 5,
+    "minutos": 75.8
    },
    {
     "workflow": "T-748: comparar la partición del P30 con el publicado (herramienta y P80, solo lectura)",
@@ -902,9 +1278,34 @@
     "minutos": 75.0
    },
    {
+    "workflow": "Huellas de checkpoint: --params con y sin motor/",
+    "runs": 1,
+    "minutos": 74.6
+   },
+   {
+    "workflow": "Histórico autonómico: lector de escaños corregido y 26 elecciones fijadas",
+    "runs": 1,
+    "minutos": 73.5
+   },
+   {
     "workflow": "T-704B: P26 de P20 dentro de la imagen de producción, con fallo cerrado",
     "runs": 5,
     "minutos": 72.7
+   },
+   {
+    "workflow": "P79: leer el paquete de la ruta por territorio",
+    "runs": 1,
+    "minutos": 72.5
+   },
+   {
+    "workflow": "Estudio de provincias difíciles: análisis y pruebas en Málaga",
+    "runs": 1,
+    "minutos": 72.4
+   },
+   {
+    "workflow": "Huellas de checkpoint: --params con y sin motor/ (#1585)",
+    "runs": 1,
+    "minutos": 72.1
    },
    {
     "workflow": "T-677 (T-550): fusión automática sin rutas protegidas y revisor sobre main",
@@ -917,9 +1318,59 @@
     "minutos": 71.9
    },
    {
+    "workflow": "T-532: publicado/<sha256> y DOI solo desde P50",
+    "runs": 3,
+    "minutos": 71.9
+   },
+   {
+    "workflow": "Legacy de workflows: volver al límite de test_t585 (#1571)",
+    "runs": 1,
+    "minutos": 71.5
+   },
+   {
+    "workflow": "Promoción de fuente: el contrato materializado se resuelve bajo motor/ (#1570)",
+    "runs": 1,
+    "minutos": 71.5
+   },
+   {
+    "workflow": "P70 Archivo 1.7.1: P71 baja el recibo del territorio pedido, no el primero de todos (#1549)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "runs": 1,
+    "minutos": 71.4
+   },
+   {
+    "workflow": "P79: leer el paquete de la ruta por territorio (#1574)",
+    "runs": 1,
+    "minutos": 71.3
+   },
+   {
+    "workflow": "T-777: la comparativa lee bien el plan de GerryChain",
+    "runs": 3,
+    "minutos": 71.2
+   },
+   {
     "workflow": "T-500: visor V5, situación actual del Congreso 2023 con un punto por diputado",
     "runs": 8,
     "minutos": 71.1
+   },
+   {
+    "workflow": "Histórico autonómico: contrato por época y piloto de Castilla y León (#1578)",
+    "runs": 1,
+    "minutos": 70.8
+   },
+   {
+    "workflow": "feat(roles): marca de rol por hilo en rol_herramientas 1.2.0 (#1566)\n\n* feat(roles): marca de rol por hilo en rol_herramientas 1.2.0\n\n* registro: encabezado con número de tarea\n\n* fix(roles): una marca de rol por hilo (session_id) y solo roles validos\n\n* fix(roles): retrazar test_t78 en el catalogo vivo; skills fallan si falta el id de sesion\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "runs": 1,
+    "minutos": 70.5
+   },
+   {
+    "workflow": "T-599: bajar_fuentes.sh 1.3.6, seccionados donantes de geometría (2012, 2021, 2022)",
+    "runs": 4,
+    "minutos": 70.2
+   },
+   {
+    "workflow": "Histórico autonómico: Asturias aproximada por municipio (#1564)",
+    "runs": 1,
+    "minutos": 69.2
    },
    {
     "workflow": "T-678: DOI por versión de P50 (sandbox) con plan B en la web",
@@ -932,9 +1383,9 @@
     "minutos": 68.6
    },
    {
-    "workflow": "P00 Campaña · campaña · aut11 · vigente · comprobar y lanzar",
-    "runs": 2,
-    "minutos": 68.1
+    "workflow": "DOI de la versión 1.1.0 en la citación y el README (T-767)",
+    "runs": 6,
+    "minutos": 67.2
    },
    {
     "workflow": "T-376 · P30 Resultados electorales sustituye a la incorporación electoral y su reutilizable",
@@ -942,14 +1393,44 @@
     "minutos": 67.0
    },
    {
+    "workflow": "Lista de poda de R2 (ola 2) y poda de más prefijos (T-760)",
+    "runs": 3,
+    "minutos": 66.8
+   },
+   {
+    "workflow": "Huellas de checkpoint: la raíz del repositorio se resuelve a motor/ (#1583)",
+    "runs": 1,
+    "minutos": 66.8
+   },
+   {
     "workflow": "T-375: P10 Fuentes sustituye a preparacion-fuentes y preparacion-resultados-electorales (D-136)",
     "runs": 6,
     "minutos": 66.6
    },
    {
+    "workflow": "Licencia del código: AGPL-3.0-only y licencia comercial (D-301)",
+    "runs": 9,
+    "minutos": 66.3
+   },
+   {
     "workflow": "T-717: aws con tope en la cadena y cierre repetible",
     "runs": 9,
     "minutos": 66.2
+   },
+   {
+    "workflow": "Reproducción por un tercero: guía, comprobador de huellas y arreglo del lanzador local (#1556)\n\n* docs: guía de reproducción por un tercero, comprobador de huellas y arreglo del lanzador local\n\n* registro: cabecera con el formato que exige el guardián\n\n* autorización puntual: paquetes de fuentes de referencia para la reproducción\n\n* P70 1.8.0: acción P79 para publicar los paquetes de fuentes de referencia\n\n* P70 1.8.0: poda de la copia 1.6.2 para respetar el límite de legacy/workflows\n\n* ficha y...",
+    "runs": 1,
+    "minutos": 66.2
+   },
+   {
+    "workflow": "Comparador entre legislaturas en el Explorar (#1557)",
+    "runs": 1,
+    "minutos": 66.1
+   },
+   {
+    "workflow": "Histórico autonómico: contrato por época y piloto de Castilla y León",
+    "runs": 1,
+    "minutos": 65.7
    },
    {
     "workflow": "T-686: la puerta de P20 compara la fuente con el paquete del run",
@@ -962,6 +1443,11 @@
     "minutos": 64.6
    },
    {
+    "workflow": "P00 Campaña · campaña · aut11 · vigente · comprobar y lanzar",
+    "runs": 2,
+    "minutos": 64.2
+   },
+   {
     "workflow": "T-379 PR 3: P00 Campaña (botón, cadena de un territorio, cierres y resultado)",
     "runs": 5,
     "minutos": 63.9
@@ -972,14 +1458,24 @@
     "minutos": 63.7
    },
    {
-    "workflow": "T-754 paso 2: el motor a motor/ sin cambiar ninguna huella (borrador)",
-    "runs": 8,
-    "minutos": 63.7
+    "workflow": "Los bajadores autonómicos del seccionado INE usan R2 antes que www.ine.es (T-773)",
+    "runs": 4,
+    "minutos": 63.6
+   },
+   {
+    "workflow": "Espejo de R2 primero para la 202307 y aviso en espejar (T-771)",
+    "runs": 3,
+    "minutos": 63.0
    },
    {
     "workflow": "T-747a (2/2): P70 1.6.0, acción P77 Reagregar votos aut con el mapa vigente",
     "runs": 7,
     "minutos": 60.6
+   },
+   {
+    "workflow": "T-758: P40 exige los votos reagregados del run en los aut (D-292)",
+    "runs": 4,
+    "minutos": 58.4
    },
    {
     "workflow": "T-651: Cataluña a oficial desde el CSV de la Generalitat; Cantabria sigue secundaria (D-259)",
@@ -992,9 +1488,24 @@
     "minutos": 56.5
    },
    {
+    "workflow": "Histórico autonómico: escaños de las 35 elecciones fijados (#1576)",
+    "runs": 1,
+    "minutos": 56.5
+   },
+   {
+    "workflow": "El histórico toma las fuentes del Observatorio del espejo de R2 antes que del sitio vivo (T-769)",
+    "runs": 6,
+    "minutos": 55.5
+   },
+   {
     "workflow": "T-409: diseño de la doble vuelta con coaliciones y tabla de bloques propuesta",
     "runs": 7,
     "minutos": 55.4
+   },
+   {
+    "workflow": "T-513: el tope de tokens y linaje del relevo avisa, no falla",
+    "runs": 2,
+    "minutos": 54.5
    },
    {
     "workflow": "T-741: P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior",
@@ -1020,6 +1531,16 @@
     "workflow": "T-747d: homologación de siglas con el id nuevo, SALF decidida y P77 con la copia fijada del Observatorio (D-198)",
     "runs": 4,
     "minutos": 52.4
+   },
+   {
+    "workflow": "T-754 paso 2: el motor a motor/ sin cambiar ninguna huella",
+    "runs": 2,
+    "minutos": 52.0
+   },
+   {
+    "workflow": "Convención de títulos de PR en las skills (T-765)",
+    "runs": 6,
+    "minutos": 51.9
    },
    {
     "workflow": "T-543: diseño del ejecutor único (#1364)",
@@ -1052,6 +1573,11 @@
     "minutos": 50.5
    },
    {
+    "workflow": "P00 Campaña · campaña · congreso · generales 2019-11 · Comprobar y lanzar",
+    "runs": 3,
+    "minutos": 50.5
+   },
+   {
     "workflow": "T-582: publicar con comprobación y vuelta atrás (P40 1.9.0)",
     "runs": 5,
     "minutos": 50.3
@@ -1060,6 +1586,11 @@
     "workflow": "T-377 · P20 Distritos sustituye a la 02 y al reutilizable de generación; se retira P28 Alternativas",
     "runs": 5,
     "minutos": 50.2
+   },
+   {
+    "workflow": "P90 · métricas del proceso",
+    "runs": 3,
+    "minutos": 50.1
    },
    {
     "workflow": "T-742c: pin de autonómicas al informe intermedio 17/19 (no publicable)",
@@ -1107,9 +1638,19 @@
     "minutos": 48.6
    },
    {
+    "workflow": "T-523: estudio de cota y certificado",
+    "runs": 2,
+    "minutos": 48.6
+   },
+   {
     "workflow": "T-747b: P77 con cada par su resultado (ya no todo o nada)",
     "runs": 2,
     "minutos": 48.5
+   },
+   {
+    "workflow": "T-747g: homologación de siglas autonómicas de 11 comunidades",
+    "runs": 5,
+    "minutos": 48.4
    },
    {
     "workflow": "T-454: P40 espera al artefacto github-pages antes de deploy-pages",
@@ -1122,14 +1663,49 @@
     "minutos": 47.7
    },
    {
+    "workflow": "P00 Campaña · campaña · congreso · generales 2019-04 · Comprobar y lanzar",
+    "runs": 1,
+    "minutos": 47.7
+   },
+   {
     "workflow": "T-750b: fuentes y publicado a datos/ (fase 1b)",
     "runs": 3,
     "minutos": 47.5
    },
    {
+    "workflow": "T-762 (3/4): docs/ residual → archivo/docs (fase 3 de D-293)",
+    "runs": 4,
+    "minutos": 47.5
+   },
+   {
+    "workflow": "Publicación académica: paper JOSS al día con AGPL y requisitos verificados",
+    "runs": 2,
+    "minutos": 47.1
+   },
+   {
+    "workflow": "P00 Campaña · campaña · congreso · generales 2016 · Comprobar y lanzar",
+    "runs": 1,
+    "minutos": 46.8
+   },
+   {
     "workflow": "T-599: bajar_fuentes.sh 1.3.5, diagnóstico del control D-198",
     "runs": 4,
     "minutos": 46.6
+   },
+   {
+    "workflow": "Revertir los votos de las autonómicas del P77 que dejaron main en rojo (D-286)",
+    "runs": 3,
+    "minutos": 46.5
+   },
+   {
+    "workflow": "AL_DIA en el P77 con el sha de la tabla de homologación estampado (T-785)",
+    "runs": 3,
+    "minutos": 46.5
+   },
+   {
+    "workflow": "P50 Publicación académica",
+    "runs": 7,
+    "minutos": 46.4
    },
    {
     "workflow": "T-666b PR-1: Deslinde 1.5, entradas de la formación con código",
@@ -1142,9 +1718,24 @@
     "minutos": 46.3
    },
    {
+    "workflow": "registro: numerar 2 entrada(s) de documentacion/registro",
+    "runs": 10,
+    "minutos": 46.2
+   },
+   {
+    "workflow": "P00 Campaña · campaña · congreso · generales 2011 · Comprobar y lanzar",
+    "runs": 1,
+    "minutos": 46.0
+   },
+   {
     "workflow": "T-605: Busca tu distrito encendido con la cita del INE",
     "runs": 7,
     "minutos": 45.9
+   },
+   {
+    "workflow": "P00 Campaña · campaña · congreso · generales 2015 · Comprobar y lanzar",
+    "runs": 1,
+    "minutos": 45.7
    },
    {
     "workflow": "T-599 PR 3a: kinds historico_m06 e historico_m08 en el registro del visor",
@@ -1152,7 +1743,22 @@
     "minutos": 45.6
    },
    {
+    "workflow": "T-744: Regenerar acredita dentro de la campaña (p00_funciones 1.1.0)",
+    "runs": 5,
+    "minutos": 45.5
+   },
+   {
     "workflow": "T-430 fase 1: P40 sube los datos de la web a R2 con actual.json",
+    "runs": 5,
+    "minutos": 45.4
+   },
+   {
+    "workflow": "chore(archivo): manifiesto R2 de artefactos archivados",
+    "runs": 13,
+    "minutos": 45.4
+   },
+   {
+    "workflow": "T-762 (4/4): legacy/ → archivo/legacy (fase 3 de D-293)",
     "runs": 5,
     "minutos": 45.4
    },
@@ -1187,6 +1793,11 @@
     "minutos": 44.6
    },
    {
+    "workflow": "T-750b2: docs/ a documentacion/ y archivo/docs/ (fase 1b2)",
+    "runs": 4,
+    "minutos": 44.6
+   },
+   {
     "workflow": "T-731: P10 imágenes de distritos reintenta el 429 (Retry-After, ritmo máximo)",
     "runs": 5,
     "minutos": 44.5
@@ -1197,9 +1808,19 @@
     "minutos": 44.5
    },
    {
+    "workflow": "Guía de carpetas en lenguaje claro (T-765)",
+    "runs": 3,
+    "minutos": 44.5
+   },
+   {
     "workflow": "T-702: las lecturas de R2 del estado de campaña reintentan ante PreconditionFailed",
     "runs": 5,
     "minutos": 44.3
+   },
+   {
+    "workflow": "La medida de trozos sueltos llega también al log del ensayo (T-784)",
+    "runs": 3,
+    "minutos": 43.9
    },
    {
     "workflow": "T-458: diseño al detalle del mapa de la V4 (solo documentación)",
@@ -1212,6 +1833,11 @@
     "minutos": 43.7
    },
    {
+    "workflow": "Vía de árbol para Ceuta y Melilla en el P77, aut18 y aut19 (T-785)",
+    "runs": 3,
+    "minutos": 43.6
+   },
+   {
     "workflow": "T-430b: rediseño, la web servida desde R2 con entorno de pruebas (solo documento)",
     "runs": 5,
     "minutos": 43.2
@@ -1222,14 +1848,39 @@
     "minutos": 43.0
    },
    {
+    "workflow": "Histórico autonómico: épocas por comunidad (#1555)",
+    "runs": 1,
+    "minutos": 42.6
+   },
+   {
+    "workflow": "Visor v4: selector del histórico con cobertura por provincias (D-302)",
+    "runs": 2,
+    "minutos": 42.5
+   },
+   {
     "workflow": "Plan: D-286, modelo de trabajo autónomo por semana",
     "runs": 5,
     "minutos": 42.3
    },
    {
-    "workflow": "Bump anthropics/claude-code-action from 1.0.290 to 1.0.294 in the acciones group",
-    "runs": 6,
-    "minutos": 41.9
+    "workflow": "Main en verde: test de Ceuta y Melilla con el campo estampado de homologación (T-785)",
+    "runs": 3,
+    "minutos": 42.2
+   },
+   {
+    "workflow": "El ensayo en seco de la época mide las provincias apartadas por votos antes y después del reparto (T-782)",
+    "runs": 4,
+    "minutos": 42.0
+   },
+   {
+    "workflow": "León, Lugo, Orense y Asturias pasan a LISTA en el histórico 2011-11 (D-298) T-783",
+    "runs": 3,
+    "minutos": 42.0
+   },
+   {
+    "workflow": "D-306: contacto de Wikimedia en el User-Agent",
+    "runs": 2,
+    "minutos": 41.6
    },
    {
     "workflow": "T-400 (D-185 2): exención de suelo de 38-G01 en 2011-11",
@@ -1245,6 +1896,16 @@
     "workflow": "T-379 PR 2a: secretos de la app de registro en entornos limitados a main (D-147, D-162)",
     "runs": 5,
     "minutos": 41.4
+   },
+   {
+    "workflow": "Pruebas de licencia: menos aserciones de texto (T-548 bajo el tope)",
+    "runs": 2,
+    "minutos": 41.4
+   },
+   {
+    "workflow": "Acreditar la sección suelta 0301404041 de Alicante en el histórico 2011-11 (T-784)",
+    "runs": 2,
+    "minutos": 41.3
    },
    {
     "workflow": "T-599 PR 1: ids del histórico por época y su catálogo lateral",
@@ -1297,6 +1958,11 @@
     "minutos": 39.4
    },
    {
+    "workflow": "Informe de normalidad del motor (T-778)",
+    "runs": 2,
+    "minutos": 39.4
+   },
+   {
     "workflow": "Medidas T-547, T-542 y T-539 tal cual (#1365)",
     "runs": 1,
     "minutos": 39.2
@@ -1305,6 +1971,16 @@
     "workflow": "T-541a: reanudar por clave y huella (diseño y librería)",
     "runs": 8,
     "minutos": 39.1
+   },
+   {
+    "workflow": "El job de documentación reparte en 3 grupos con pesos reales y cabe en sus 15 minutos (T-770)",
+    "runs": 3,
+    "minutos": 38.9
+   },
+   {
+    "workflow": "Guion del motor M01-M08 con discrepancias (T-776)",
+    "runs": 2,
+    "minutos": 38.8
    },
    {
     "workflow": "T-706b: sexto grupo en la batería de la CI",
@@ -1332,6 +2008,11 @@
     "minutos": 38.4
    },
    {
+    "workflow": "Histórico 2019-11: participación con secciones no asignadas declaradas por M07 (T-774)",
+    "runs": 3,
+    "minutos": 38.2
+   },
+   {
     "workflow": "docs: tablas «Ejecutado» de las fichas de autorización",
     "runs": 3,
     "minutos": 38.0
@@ -1357,6 +2038,11 @@
     "minutos": 37.0
    },
    {
+    "workflow": "T-526: estudio de distritos fuera de tolerancia con otra población",
+    "runs": 1,
+    "minutos": 36.6
+   },
+   {
     "workflow": "T-366: P90 Automático (pruebas, revisor, fusión, forense y métricas)",
     "runs": 5,
     "minutos": 35.7
@@ -1377,6 +2063,11 @@
     "minutos": 35.3
    },
    {
+    "workflow": "T-762 (2/4): visor/ → web/visor (fase 3 de D-293)",
+    "runs": 6,
+    "minutos": 35.3
+   },
+   {
     "workflow": "T-379 PR 2b: entrada `campana` en P10-P30, solo lectura, registro saltado en campaña (D-163)",
     "runs": 3,
     "minutos": 35.2
@@ -1387,14 +2078,19 @@
     "minutos": 35.2
    },
    {
-    "workflow": "P90 · métricas del proceso",
-    "runs": 2,
+    "workflow": "P00 Campaña · campaña · aut02,aut07,aut12,aut17 · legislatura vigente · Comprobar y lanzar",
+    "runs": 1,
     "minutos": 35.1
    },
    {
     "workflow": "T-423: V4 = portada + Explorar con la V3 completa y la doble vuelta como capa electoral",
     "runs": 5,
     "minutos": 35.0
+   },
+   {
+    "workflow": "La copia nacional verificada se busca también bajo motor/ (T-522) (#1550)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "runs": 1,
+    "minutos": 34.8
    },
    {
     "workflow": "T-623: los tests Playwright del visor se ejecutan en la CI",
@@ -1410,6 +2106,11 @@
     "workflow": "T-661: Worker 404 (sin desplegar), estado de T-294 y diseño de T-532",
     "runs": 6,
     "minutos": 34.2
+   },
+   {
+    "workflow": "M04: respetar la acreditación de municipio no conexo en las entradas (T-784)",
+    "runs": 1,
+    "minutos": 34.0
    },
    {
     "workflow": "T-649: procedencia en tres niveles y aviso suave (D-259)",
@@ -1437,6 +2138,11 @@
     "minutos": 33.6
    },
    {
+    "workflow": "P80: comparativa GerryChain y redist desde un run (T-777)",
+    "runs": 1,
+    "minutos": 33.6
+   },
+   {
     "workflow": "T-368: P70 Archivo (D-131, D-132)",
     "runs": 3,
     "minutos": 33.1
@@ -1450,6 +2156,11 @@
     "workflow": "T-705: vigilar el límite de legacy/workflows en la imagen de CI y podar a 219",
     "runs": 4,
     "minutos": 32.6
+   },
+   {
+    "workflow": "Borrador de propuesta de licencia doble (D-301)",
+    "runs": 5,
+    "minutos": 32.1
    },
    {
     "workflow": "T-644: el visor pinta las cinco generales anteriores a 2023 por distrito",
@@ -1472,6 +2183,11 @@
     "minutos": 31.3
    },
    {
+    "workflow": "P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+    "runs": 5,
+    "minutos": 31.2
+   },
+   {
     "workflow": "T-370: P50 Publicación académica sustituye a publicar-version-mapa.yml (D-133)",
     "runs": 4,
     "minutos": 31.0
@@ -1482,8 +2198,28 @@
     "minutos": 30.9
    },
    {
+    "workflow": "Ficha: descubrir leyes de capitalidad (T-461b)",
+    "runs": 1,
+    "minutos": 30.8
+   },
+   {
+    "workflow": "Índice de fuentes: 215 rutas autonómicas del Observatorio (T-771)",
+    "runs": 1,
+    "minutos": 30.7
+   },
+   {
+    "workflow": "T-543: diseño del ejecutor único (solo documento)",
+    "runs": 2,
+    "minutos": 30.7
+   },
+   {
     "workflow": "T-735: RUTAS_ROBOT admite las rutas YAML de la preparación territorial de aut01..aut19",
     "runs": 4,
+    "minutos": 30.6
+   },
+   {
+    "workflow": "docs(autorizaciones): ejecuciones libres y campaña marco",
+    "runs": 1,
     "minutos": 30.6
    },
    {
@@ -1497,6 +2233,16 @@
     "minutos": 30.2
    },
    {
+    "workflow": "P70 Archivo 1.7.1: P71 baja el recibo del territorio pedido",
+    "runs": 1,
+    "minutos": 30.2
+   },
+   {
+    "workflow": "Revertir los votos de aut08 y aut14 que dejaron main en rojo",
+    "runs": 1,
+    "minutos": 30.2
+   },
+   {
     "workflow": "T-585: diseño de la limpieza de los workflows (solo documento)",
     "runs": 4,
     "minutos": 30.0
@@ -1507,13 +2253,13 @@
     "minutos": 29.8
    },
    {
-    "workflow": "T-591b: cadena de la P00 como único paso interno y tres huecos de la 00",
-    "runs": 5,
+    "workflow": "T-629: P20 alinea el contrato del runner con el paquete de fuentes antes de M01",
+    "runs": 6,
     "minutos": 29.7
    },
    {
-    "workflow": "T-629: P20 alinea el contrato del runner con el paquete de fuentes antes de M01",
-    "runs": 6,
+    "workflow": "T-591b: cadena de la P00 como único paso interno y tres huecos de la 00",
+    "runs": 5,
     "minutos": 29.7
    },
    {
@@ -1542,9 +2288,19 @@
     "minutos": 29.6
    },
    {
+    "workflow": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+    "runs": 7,
+    "minutos": 29.6
+   },
+   {
     "workflow": "docs: lecciones 11-15/16 (Coordinador)",
     "runs": 4,
     "minutos": 29.5
+   },
+   {
+    "workflow": "Ficha: publicar el comparador de legislaturas (P40 solo sitio)",
+    "runs": 1,
+    "minutos": 29.3
    },
    {
     "workflow": "T-579: «Busca tu distrito» por calle (indicador apagado)",
@@ -1555,6 +2311,11 @@
     "workflow": "T-598a: P40, P50, P70 y P80 guardan su producto en R2 con sha256 y dejan de usar artefactos de Actions",
     "runs": 5,
     "minutos": 29.0
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época",
+    "runs": 6,
+    "minutos": 28.9
    },
    {
     "workflow": "T-646: aviso de fuente no oficial en el visor (Castilla-La Mancha)",
@@ -1592,6 +2353,11 @@
     "minutos": 28.6
    },
    {
+    "workflow": "M04: el puente intramunicipal declarado une el municipio con acreditados (T-784)",
+    "runs": 1,
+    "minutos": 28.6
+   },
+   {
     "workflow": "T-651: votos autonómicos de Galicia desde la fuente oficial de la Xunta (D-259)",
     "runs": 4,
     "minutos": 28.3
@@ -1622,6 +2388,11 @@
     "minutos": 27.9
    },
    {
+    "workflow": "T-763: subcomando desde-cadena en historico_epoca_r2.py",
+    "runs": 1,
+    "minutos": 27.9
+   },
+   {
     "workflow": "T-660: vigilancia de fuentes del INE (CUSEC, geometría y población)",
     "runs": 5,
     "minutos": 27.8
@@ -1642,6 +2413,16 @@
     "minutos": 27.6
    },
    {
+    "workflow": "Bump anthropics/claude-code-action from 1.0.290 to 1.0.294 in the acciones group",
+    "runs": 6,
+    "minutos": 27.5
+   },
+   {
+    "workflow": "Bump anthropics/claude-code-action from 1.0.294 to 1.0.295 in the acciones group",
+    "runs": 5,
+    "minutos": 27.3
+   },
+   {
     "workflow": "T-402: histórico por época — materializar normaliza la geometría (no-automerge)",
     "runs": 2,
     "minutos": 27.1
@@ -1659,6 +2440,16 @@
    {
     "workflow": "T-399: 2011-11 con el seccionado del Censo 2011 y relleno de las secciones sin fila (D-156) [no-automerge]",
     "runs": 3,
+    "minutos": 27.0
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac12_h2019_11,nac14_h2019_11,nac27_h2019_11,nac32_h2019_11,nac49_h2019_11,nac50_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+    "runs": 2,
+    "minutos": 27.0
+   },
+   {
+    "workflow": "Motor de mapas: retira el canal de excepción D-66 (P43)",
+    "runs": 1,
     "minutos": 27.0
    },
    {
@@ -1682,13 +2473,28 @@
     "minutos": 26.8
    },
    {
+    "workflow": "T-777: estado M06 desde arc-p en la comparativa de P80",
+    "runs": 1,
+    "minutos": 26.8
+   },
+   {
     "workflow": "Permisos: comunicación entre sesiones sin pregunta",
     "runs": 3,
     "minutos": 26.6
    },
    {
+    "workflow": "autorizaciones: adelanto parcial de semana autónoma 2",
+    "runs": 2,
+    "minutos": 26.5
+   },
+   {
     "workflow": "T-573: la ejecución completa guarda en R2 la copia durable del producto territorial",
     "runs": 3,
+    "minutos": 26.4
+   },
+   {
+    "workflow": "Ficha: publicar en Zenodo real con P50",
+    "runs": 1,
     "minutos": 26.4
    },
    {
@@ -1714,6 +2520,11 @@
    {
     "workflow": "T-738a: revertir #1344 (P26 vuelve al runner)",
     "runs": 3,
+    "minutos": 26.0
+   },
+   {
+    "workflow": "T-777: P80 instala R y redist para la comparativa",
+    "runs": 1,
     "minutos": 26.0
    },
    {
@@ -1779,6 +2590,21 @@
    {
     "workflow": "T-753: cargador de resultados oficiales 2026-11 (a la espera del BOE)",
     "runs": 2,
+    "minutos": 24.4
+   },
+   {
+    "workflow": "Lecciones del Coordinador 06-09/12: guardas de CI, fuentes y registro (T-775)",
+    "runs": 4,
+    "minutos": 24.4
+   },
+   {
+    "workflow": "P80 · motor vigente · aut17,aut06,aut03,nac50,nac03,nac46",
+    "runs": 2,
+    "minutos": 24.4
+   },
+   {
+    "workflow": "P80: el CLI aws corre dentro de la imagen (T-522)",
+    "runs": 1,
     "minutos": 24.4
    },
    {
@@ -1869,6 +2695,11 @@
    {
     "workflow": "T-667: inventario de parches del motor (D-265)",
     "runs": 6,
+    "minutos": 23.2
+   },
+   {
+    "workflow": "plan: D-301 aplicada",
+    "runs": 3,
     "minutos": 23.1
    },
    {
@@ -1878,6 +2709,11 @@
    },
    {
     "workflow": "T-589: retirar el workflow _P00 Campaña — Elección",
+    "runs": 3,
+    "minutos": 22.9
+   },
+   {
+    "workflow": "docs: regla de notación de fases P, no M01-M08",
     "runs": 3,
     "minutos": 22.9
    },
@@ -1895,6 +2731,16 @@
     "workflow": "chore: registrar evaluación pre-generación de nac22",
     "runs": 3,
     "minutos": 22.7
+   },
+   {
+    "workflow": "Lecciones del Coordinador 09/12 y estado del histórico por época (T-782)",
+    "runs": 4,
+    "minutos": 22.7
+   },
+   {
+    "workflow": "P70 Archivo · P77 Reagregar votos aut con el mapa vigente",
+    "runs": 10,
+    "minutos": 22.6
    },
    {
     "workflow": "T-409: la salida de la doble vuelta solo se archiva si ambas herramientas terminan bien (P30 1.0.3)",
@@ -1952,6 +2798,11 @@
     "minutos": 21.7
    },
    {
+    "workflow": "Registro: plan B del coste de la CI",
+    "runs": 3,
+    "minutos": 21.7
+   },
+   {
     "workflow": "T-449: espejo oficial 1.2.0, copias archivadas y descubrimiento de la fuente de la Junta en un solo run (P10 1.0.5)",
     "runs": 3,
     "minutos": 21.6
@@ -1984,6 +2835,11 @@
    {
     "workflow": "T-699b: regla única del MANIFEST de comunidad (D-17 sin CERA, CERA con D-274)",
     "runs": 5,
+    "minutos": 21.3
+   },
+   {
+    "workflow": "Histórico autonómico: lector de escaños corregido y 26 elecciones fijadas (#1572)",
+    "runs": 1,
     "minutos": 21.3
    },
    {
@@ -2072,18 +2928,8 @@
     "minutos": 19.8
    },
    {
-    "workflow": "chore(archivo): manifiesto R2 de artefactos archivados",
-    "runs": 6,
-    "minutos": 19.7
-   },
-   {
     "workflow": "T-634: el registro de P26 en campaña no confunde el commit de ensayo con un cambio de código",
     "runs": 5,
-    "minutos": 19.7
-   },
-   {
-    "workflow": "P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar",
-    "runs": 4,
     "minutos": 19.7
    },
    {
@@ -2132,11 +2978,6 @@
     "minutos": 19.4
    },
    {
-    "workflow": "P00 Campaña · campaña · nac43 · legislatura vigente · Solo comprobar",
-    "runs": 9,
-    "minutos": 19.4
-   },
-   {
     "workflow": "T-415 PR 3: «La doble vuelta» en Comprender y tokens de bloques (sobre #918)",
     "runs": 2,
     "minutos": 19.2
@@ -2149,6 +2990,26 @@
    {
     "workflow": "T-449: espejo oficial 1.2.0, descubrir en solo lectura dónde está ahora el fichero de la Junta (P10 1.0.5)",
     "runs": 3,
+    "minutos": 19.1
+   },
+   {
+    "workflow": "Plan 1.0.115: decisiones D-287 a D-296 y tareas T-744 a T-761 (T-761)",
+    "runs": 2,
+    "minutos": 19.1
+   },
+   {
+    "workflow": "El job de documentación no carga el test del árbol plano (T-766)",
+    "runs": 3,
+    "minutos": 19.1
+   },
+   {
+    "workflow": "T-791: nac26 mide los solapes en EPSG:25830",
+    "runs": 2,
+    "minutos": 19.1
+   },
+   {
+    "workflow": "docs: el propietario no revisa ni fusiona PR",
+    "runs": 1,
     "minutos": 19.1
    },
    {
@@ -2192,6 +3053,11 @@
     "minutos": 18.6
    },
    {
+    "workflow": "T-513: el tope de tokens y linaje del relevo avisa, no falla (#1527)",
+    "runs": 1,
+    "minutos": 18.6
+   },
+   {
     "workflow": "Coordinador: lecciones del 21 al 23-11 y traspaso (D-160)",
     "runs": 2,
     "minutos": 18.5
@@ -2207,6 +3073,11 @@
     "minutos": 18.4
    },
    {
+    "workflow": "Visor v4: selector del histórico con cobertura por provincias (D-302) (#1508)",
+    "runs": 1,
+    "minutos": 18.4
+   },
+   {
     "workflow": "T-427 (1/2): P75 para los aut con su autonómica vigente",
     "runs": 2,
     "minutos": 18.3
@@ -2215,6 +3086,11 @@
     "workflow": "Registro: D-287, criterios de seguridad T-550, T-552 y T-554",
     "runs": 1,
     "minutos": 18.3
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac43 · legislatura vigente · Solo comprobar",
+    "runs": 9,
+    "minutos": 18.2
    },
    {
     "workflow": "T-691: espejo del Censo 2011 (dos piezas) y P76 lee el release (#1260)",
@@ -2247,6 +3123,11 @@
     "minutos": 18.0
    },
    {
+    "workflow": "Plan de medición de los parches restantes del motor de mapas",
+    "runs": 1,
+    "minutos": 18.0
+   },
+   {
     "workflow": "T-372: P40 Publicación sustituye a desplegar-visor-publico, cadena-publicacion y _reutilizable-publicar-sitio (D-134)",
     "runs": 3,
     "minutos": 17.9
@@ -2262,6 +3143,21 @@
     "minutos": 17.5
    },
    {
+    "workflow": "T-764: P00 Histórico instala el lock exacto con ortools (#1453)",
+    "runs": 1,
+    "minutos": 17.2
+   },
+   {
+    "workflow": "registro: numerar 3 entrada(s) de documentacion/registro",
+    "runs": 3,
+    "minutos": 17.2
+   },
+   {
+    "workflow": "T-551: guía de ajustes de GitHub con pasos y enlaces",
+    "runs": 1,
+    "minutos": 17.2
+   },
+   {
     "workflow": "Coordinador: estado, lecciones y decisión sobre Asturias (05-12)",
     "runs": 4,
     "minutos": 17.1
@@ -2274,6 +3170,16 @@
    {
     "workflow": "T-443 (3/5): escritores al árbol nuevo de R2",
     "runs": 2,
+    "minutos": 16.9
+   },
+   {
+    "workflow": "Guardar las lecciones del 10-11/12 (T-784)",
+    "runs": 3,
+    "minutos": 16.9
+   },
+   {
+    "workflow": "T-777: P80 instala R y redist para la comparativa (#1548)",
+    "runs": 1,
     "minutos": 16.9
    },
    {
@@ -2292,14 +3198,29 @@
     "minutos": 16.8
    },
    {
+    "workflow": "T-762 3/4: docs/ESTUDIOS residual a archivo/docs/ESTUDIOS (#1455)",
+    "runs": 1,
+    "minutos": 16.7
+   },
+   {
     "workflow": "T-400 (D-185 1): total municipal del Censo 2011 para cuadrar secciones sin población",
     "runs": 2,
     "minutos": 16.6
    },
    {
-    "workflow": "P00 Campaña · campaña · nac12,nac17,nac18,nac20,nac21,nac22,nac23,nac24,nac25,nac26,nac27,nac30,nac31,nac32,nac33 · legislatura vigente · Solo comprobar",
-    "runs": 3,
-    "minutos": 16.5
+    "workflow": "Workflows: ficha del borrado de ejecuciones de lo retirado (sábado 6:05)",
+    "runs": 2,
+    "minutos": 16.6
+   },
+   {
+    "workflow": "T-785: vías de aut03, aut08, aut14 (árbol) y aut09 (Generalitat) en la P77 (#1529)",
+    "runs": 1,
+    "minutos": 16.6
+   },
+   {
+    "workflow": "T-532: publicado/<sha256> y DOI solo desde P50 (#1531)",
+    "runs": 1,
+    "minutos": 16.6
    },
    {
     "workflow": "T-604: mapa/datos.json no puede quedar con actual vacío (R3)",
@@ -2307,8 +3228,28 @@
     "minutos": 16.4
    },
    {
+    "workflow": "T-754 paso 2: el motor pasa a motor/ sin cambiar ninguna huella (D-295)",
+    "runs": 1,
+    "minutos": 16.4
+   },
+   {
     "workflow": "T-637: tests que daban por hecho nac43 en 2023, tras el cierre de Tarragona",
     "runs": 4,
+    "minutos": 16.3
+   },
+   {
+    "workflow": "Bump anthropics/claude-code-action de 1.0.290 a 1.0.294 en p90-automatico",
+    "runs": 1,
+    "minutos": 16.3
+   },
+   {
+    "workflow": "Tabla de cobertura del espejo del INE en archivo/docs y guiones del espejo 1.0.6 (T-762)",
+    "runs": 1,
+    "minutos": 16.3
+   },
+   {
+    "workflow": "T-790: Sevilla, óptimo de 9 partidas con población 2025 en el test T-502 (#1543)",
+    "runs": 1,
     "minutos": 16.3
    },
    {
@@ -2322,6 +3263,11 @@
     "minutos": 16.2
    },
    {
+    "workflow": "T-764b: hash cp312 de ortools en el lock exacto (#1457)",
+    "runs": 1,
+    "minutos": 16.2
+   },
+   {
     "workflow": "T-596: PAUT Automáticos — P90, fusión automática y revisor de PR en un solo workflow (PR 1 de 2)",
     "runs": 4,
     "minutos": 16.1
@@ -2329,6 +3275,16 @@
    {
     "workflow": "T-628: la cadena de P00 conserva en R2 el producto territorial tras la puerta 02",
     "runs": 4,
+    "minutos": 16.1
+   },
+   {
+    "workflow": "El histórico toma los seccionados del INE del espejo de R2 antes que del sitio (T-772) (#1474)",
+    "runs": 1,
+    "minutos": 16.1
+   },
+   {
+    "workflow": "plan: D-309, plan B de la CI",
+    "runs": 1,
     "minutos": 16.1
    },
    {
@@ -2345,6 +3301,26 @@
     "workflow": "T-747d: homologación de siglas autonómicas por id y copia fijada del Observatorio (#1418)",
     "runs": 1,
     "minutos": 16.0
+   },
+   {
+    "workflow": "T-747h: fuentes oficiales por mesa de 5 autonómicas, con lector y control (#1449)",
+    "runs": 1,
+    "minutos": 16.0
+   },
+   {
+    "workflow": "T-762 2/4: visor/v2 a web/visor/v2 (#1454)",
+    "runs": 1,
+    "minutos": 16.0
+   },
+   {
+    "workflow": "Lista de poda de R2 (ola 2) y poda de más prefijos (T-760) (#1491)",
+    "runs": 1,
+    "minutos": 16.0
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac12,nac17,nac18,nac20,nac21,nac22,nac23,nac24,nac25,nac26,nac27,nac30,nac31,nac32,nac33 · legislatura vigente · Solo comprobar",
+    "runs": 3,
+    "minutos": 15.9
    },
    {
     "workflow": "T-653: diagnóstico automático como artefacto del job, sin push (#1257)",
@@ -2392,6 +3368,11 @@
     "minutos": 15.6
    },
    {
+    "workflow": "T-777: estado M06 desde arc-p en la comparativa de P80 (#1544)",
+    "runs": 1,
+    "minutos": 15.6
+   },
+   {
     "workflow": "T-749: buscar() acepta el nombre de artefacto de campaña con territorio (#1400)",
     "runs": 1,
     "minutos": 15.5
@@ -2408,6 +3389,11 @@
    },
    {
     "workflow": "T-748: P80 comparar con el publicado, job de solo lectura (#1396)",
+    "runs": 1,
+    "minutos": 15.4
+   },
+   {
+    "workflow": "M04: el puente intramunicipal declarado une el municipio con acreditados (T-784) (#1546)",
     "runs": 1,
     "minutos": 15.4
    },
@@ -2429,6 +3415,11 @@
    {
     "workflow": "T-747a: herramienta que reagrega los votos de aut sobre el mapa vigente (1/2) (#1411)",
     "runs": 1,
+    "minutos": 15.2
+   },
+   {
+    "workflow": "Guion del motor con la notación P (T-776)",
+    "runs": 4,
     "minutos": 15.2
    },
    {
@@ -2557,6 +3548,11 @@
     "minutos": 14.5
    },
    {
+    "workflow": "T-747g: homologación de siglas autonómicas de 11 comunidades (reglas 1.2.0)",
+    "runs": 1,
+    "minutos": 14.5
+   },
+   {
     "workflow": "T-430 paso 3b: atajo de CI para las PR que solo tocan la web (#987)\n\n* T-430 paso 3b: atajo de CI para las PR que solo tocan la web (P90 1.4.0)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuyL5pbt5UfWdoL8g4\n\n* T-430 paso 3b: el job web corre todos los tests que leen la web; grep con error y Python fijado\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuyL5pbt5UfWdoL8g4\n\n-------...",
     "runs": 1,
     "minutos": 14.4
@@ -2573,6 +3569,11 @@
    },
    {
     "workflow": "P00 campaña 47598808416 · cierre · huella 7a2d6d4cf1ea4506c40121897bab72d9653dec71d54950c5c30805e5dea0b0bd",
+    "runs": 1,
+    "minutos": 14.4
+   },
+   {
+    "workflow": "T-762 4/4: legacy/ a archivo/legacy/ (#1458)",
     "runs": 1,
     "minutos": 14.4
    },
@@ -2603,6 +3604,11 @@
    },
    {
     "workflow": "P00 campaña 47713023418 · cierre · huella 99c0c88da15b20f3b51cd927b6c49d7c833e35994e72e1a626c727cf62bce343",
+    "runs": 1,
+    "minutos": 14.3
+   },
+   {
+    "workflow": "plan: T-790 y T-791 del estudio T-523",
     "runs": 1,
     "minutos": 14.3
    },
@@ -2777,6 +3783,11 @@
     "minutos": 13.9
    },
    {
+    "workflow": "Espejo de R2 primero para la 202307 y aviso en espejar (T-771) (#1469)",
+    "runs": 1,
+    "minutos": 13.9
+   },
+   {
     "workflow": "T-563: plan 1.0.82 (D-221, D-222; T-561 a T-563) (#1057)",
     "runs": 1,
     "minutos": 13.8
@@ -2792,13 +3803,13 @@
     "minutos": 13.8
    },
    {
-    "workflow": "T-677 (T-554): permisos por job en la P40 (#1317)\n\n* T-677 (T-554): permisos por job en la P40 (en curso)\n\n* T-677 (T-554): permisos por job en la P40 y equivalencias\n\n* T-677 (T-554): huellas del catálogo vivo de los tests de P40\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
-    "runs": 1,
+    "workflow": "Tablero: la web pública pasa a verde",
+    "runs": 2,
     "minutos": 13.8
    },
    {
-    "workflow": "Tablero: la web pública pasa a verde",
-    "runs": 2,
+    "workflow": "T-677 (T-554): permisos por job en la P40 (#1317)\n\n* T-677 (T-554): permisos por job en la P40 (en curso)\n\n* T-677 (T-554): permisos por job en la P40 y equivalencias\n\n* T-677 (T-554): huellas del catálogo vivo de los tests de P40\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "runs": 1,
     "minutos": 13.8
    },
    {
@@ -2842,8 +3853,23 @@
     "minutos": 13.7
    },
    {
-    "workflow": "_Pruebas · guiones del espejo (macOS y Windows)",
-    "runs": 7,
+    "workflow": "T-763: subcomando desde-cadena en historico_epoca_r2.py (#1451)",
+    "runs": 1,
+    "minutos": 13.7
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac28_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+    "runs": 2,
+    "minutos": 13.7
+   },
+   {
+    "workflow": "Lecciones del Coordinador del 10/12: CI, datos de bot y 2011-11 (T-787)",
+    "runs": 3,
+    "minutos": 13.7
+   },
+   {
+    "workflow": "T-747i: reagregación oficial por secciones y vía en la P77 (aut04, 06, 10, 15, 16) (#1514)",
+    "runs": 1,
     "minutos": 13.7
    },
    {
@@ -2867,6 +3893,11 @@
     "minutos": 13.6
    },
    {
+    "workflow": "docs: fichas D-52 del histórico de las cinco épocas y de semana autónoma 2",
+    "runs": 1,
+    "minutos": 13.6
+   },
+   {
     "workflow": "T-389: contratos del histórico por época con las tablas de T-364b (#865)\n\n* T-389: contratos del histórico por época con las tablas de T-364b (1.2.0)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFt4fks1ZK3sjNCqvWo\n\n* T-389: el test de contratos valida 'anterior' por forma (la imagen de CI excluye legacy/)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFt4fks1ZK3sjNCqvWo\n...",
     "runs": 1,
     "minutos": 13.5
@@ -2878,6 +3909,16 @@
    },
    {
     "workflow": "P00 campaña 46998529785 · cierre · huella a20d8ef52b7aa62e00bab26d8af013f28f3cd365f645f5b1d65aa62d2381d671",
+    "runs": 1,
+    "minutos": 13.5
+   },
+   {
+    "workflow": "P00 Campaña · campaña · aut18 · legislatura vigente · Solo comprobar",
+    "runs": 2,
+    "minutos": 13.5
+   },
+   {
+    "workflow": "T-758: P40 exige los votos reagregados del run en Territorios (p40_resolver 1.3.0, D-292)",
     "runs": 1,
     "minutos": 13.5
    },
@@ -3007,11 +4048,6 @@
     "minutos": 13.2
    },
    {
-    "workflow": "P00 Campaña · campaña · nac08 · legislatura vigente · Solo comprobar",
-    "runs": 4,
-    "minutos": 13.2
-   },
-   {
     "workflow": "chore: registrar evaluación pre-generación de nac14",
     "runs": 1,
     "minutos": 13.2
@@ -3019,6 +4055,16 @@
    {
     "workflow": "T-725: carrera en el test de nietos de T-717 (main en rojo)",
     "runs": 3,
+    "minutos": 13.2
+   },
+   {
+    "workflow": "T-762 1/4: tests/ pasa a pruebas/tests (D-293)",
+    "runs": 1,
+    "minutos": 13.2
+   },
+   {
+    "workflow": "T-777: la comparativa lee bien el plan de GerryChain (#1545)",
+    "runs": 1,
     "minutos": 13.2
    },
    {
@@ -3067,12 +4113,12 @@
     "minutos": 13.1
    },
    {
-    "workflow": "P00 Campaña · campaña · aut02,aut07,aut12,aut17 · legislatura vigente · Comprobar y lanzar",
+    "workflow": "Coordinador: lecciones 05-06/12, causas del forense y estado del 06-12 (#1410)",
     "runs": 1,
     "minutos": 13.1
    },
    {
-    "workflow": "Coordinador: lecciones 05-06/12, causas del forense y estado del 06-12 (#1410)",
+    "workflow": "docs/ pasa a documentacion/ y archivo/docs/ (T-750b2, D-293)",
     "runs": 1,
     "minutos": 13.1
    },
@@ -3147,6 +4193,11 @@
     "minutos": 12.9
    },
    {
+    "workflow": "D-306: contacto de Wikimedia en el User-Agent (#1506)",
+    "runs": 1,
+    "minutos": 12.9
+   },
+   {
     "workflow": "T-397b: workflows sin botón con «_» (revisor-pr, activación por elección) + test de nombres",
     "runs": 1,
     "minutos": 12.8
@@ -3168,6 +4219,11 @@
    },
    {
     "workflow": "T-599: herramienta de producto histórico de época en R2 (PR 2a) (#1399)",
+    "runs": 1,
+    "minutos": 12.8
+   },
+   {
+    "workflow": "Promoción de fuente: el receipt del producto territorial se busca bajo motor/ (#1562)",
     "runs": 1,
     "minutos": 12.8
    },
@@ -3197,12 +4253,12 @@
     "minutos": 12.7
    },
    {
-    "workflow": "T-687: menores de la revisión (test invariante, cabecera M06, M04 reconciliado) (#1343)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "workflow": "T-710: M05 equilibra entre sí los distritos exentos de suelo (#1301)\n\n* T-666c: M01 y M02 con las entradas de Deslinde; Las Palmas 7/1/2\n\n* T-666c: documentación de M01/M02, tabla de parches y medidor de P31\n\n* T-666c: el expediente N08 de Cáceres acredita el M01 7.2.0 archivado\n\n* T-666c: compatibilidad con caducidad de la evidencia pre-M04 de M01 7.2.0 y M02 7.4.0, con su prueba de equivalencia\n\n* T-666c: caducidad en la tabla de parches y script de comparación de M01/M02\n\n* T-666c: informe, huella...",
     "runs": 1,
     "minutos": 12.7
    },
    {
-    "workflow": "T-710: M05 equilibra entre sí los distritos exentos de suelo (#1301)\n\n* T-666c: M01 y M02 con las entradas de Deslinde; Las Palmas 7/1/2\n\n* T-666c: documentación de M01/M02, tabla de parches y medidor de P31\n\n* T-666c: el expediente N08 de Cáceres acredita el M01 7.2.0 archivado\n\n* T-666c: compatibilidad con caducidad de la evidencia pre-M04 de M01 7.2.0 y M02 7.4.0, con su prueba de equivalencia\n\n* T-666c: caducidad en la tabla de parches y script de comparación de M01/M02\n\n* T-666c: informe, huella...",
+    "workflow": "T-687: menores de la revisión (test invariante, cabecera M06, M04 reconciliado) (#1343)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 12.7
    },
@@ -3222,8 +4278,8 @@
     "minutos": 12.6
    },
    {
-    "workflow": "P00 Campaña · campaña · aut18 · legislatura vigente · Solo comprobar",
-    "runs": 1,
+    "workflow": "plan: D-300, parte por temas",
+    "runs": 2,
     "minutos": 12.6
    },
    {
@@ -3287,6 +4343,11 @@
     "minutos": 12.4
    },
    {
+    "workflow": "P00 Campaña · campaña · nac08 · legislatura vigente · Solo comprobar",
+    "runs": 4,
+    "minutos": 12.4
+   },
+   {
     "workflow": "T-704B: P26 de P20 dentro de la imagen de producción, con fallo cerrado (#1344)\n\n* T-704B: herramienta que compara los ganadores de P26 de dos runs\n\n* T-704B: P26 de P20 dentro de la imagen de producción con fallo cerrado, ensayo en CI (P20 1.0.15)\n\n* T-704B: poda de una copia de legacy, tests de P26 al día\n\n* T-704B: catálogo vivo regenerado tras fusionar main\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 12.4
@@ -3298,6 +4359,11 @@
    },
    {
     "workflow": "T-708: la P40 se para si una provincia tiene un mapa más nuevo sin resultados (#1294)",
+    "runs": 1,
+    "minutos": 12.3
+   },
+   {
+    "workflow": "R2: copias de los paquetes P10 por edición preparadas (#1534)\n\n* R2: copias de los paquetes P10 por edición preparadas (herramienta, lista y ficha)\n\n* P70 1.7.0: acción P71 Copiar paquetes P10 a su edición\n\n* Copias P10: ficha y registro al día con la acción de P70\n\n* Copias P10: la prueba no usa ids viejos (test_t220)\n\n* Copias P10: fila en llaves_r2_jobs (aprobada) y acción renombrada a P78\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 12.3
    },
@@ -3353,6 +4419,11 @@
    },
    {
     "workflow": "T-752: clasificación de docs/ para la mudanza y lista de ramas REVISAR (#1420)",
+    "runs": 1,
+    "minutos": 12.1
+   },
+   {
+    "workflow": "Acción de Claude a la versión 1.0.295 (Dependabot, #1460)\n\nBumps the acciones group with 1 update: [anthropics/claude-code-action](https://github.com/anthropics/claude-code-action).\n\n\nUpdates `anthropics/claude-code-action` from 1.0.294 to 1.0.295\n- [Release notes](https://github.com/anthropics/claude-code-action/releases)\n- [Commits](https://github.com/anthropics/claude-code-action/compare/8691f69327002595490e21392d8cf8d0308763df...55f40d5a5f8e26ab89392273c9ba4aa91db07a19)\n\n---\nupdated-dependencies:\n-...",
     "runs": 1,
     "minutos": 12.1
    },
@@ -3422,12 +4493,12 @@
     "minutos": 11.7
    },
    {
-    "workflow": "T-368: P70 Archivo (D-131, D-132) (#851)\n\n* T-368: P70 Archivo (poda, recuperación, archivo diario, paquete de fuentes y composición M06) sustituye a tres workflows\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFt4GSwvGiQwBxU4aWt\n\n* T-368: arreglos de la revisión (rc de la fecha, errores a stderr, paths de la 00, tests, textos de protección)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/co...",
+    "workflow": "T-384: el error de paquete P10 ausente remite a P70/P71 (#854)\n\n* T-384: BATERIA_FALTA_PAQUETE_P10 remite a P70/P71 (bateria_motor 1.4.3)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuhsA7VTfm2CHFGXum\n\n* T-384: BATERIA_PAQUETE_P10_CORRUPTO también remite a P70/P71\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuhsA7VTfm2CHFGXum\n\n---------\n\nCo-authored-by: Claude <noreply@...",
     "runs": 1,
     "minutos": 11.6
    },
    {
-    "workflow": "T-384: el error de paquete P10 ausente remite a P70/P71 (#854)\n\n* T-384: BATERIA_FALTA_PAQUETE_P10 remite a P70/P71 (bateria_motor 1.4.3)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuhsA7VTfm2CHFGXum\n\n* T-384: BATERIA_PAQUETE_P10_CORRUPTO también remite a P70/P71\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuhsA7VTfm2CHFGXum\n\n---------\n\nCo-authored-by: Claude <noreply@...",
+    "workflow": "T-368: P70 Archivo (D-131, D-132) (#851)\n\n* T-368: P70 Archivo (poda, recuperación, archivo diario, paquete de fuentes y composición M06) sustituye a tres workflows\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFt4GSwvGiQwBxU4aWt\n\n* T-368: arreglos de la revisión (rc de la fecha, errores a stderr, paths de la 00, tests, textos de protección)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/co...",
     "runs": 1,
     "minutos": 11.6
    },
@@ -3462,6 +4533,11 @@
     "minutos": 11.6
    },
    {
+    "workflow": "plan: D-305 y D-306, decisiones del 11-12",
+    "runs": 1,
+    "minutos": 11.6
+   },
+   {
     "workflow": "T-453: P75 imprime votos_total y % de cobertura por territorio (1.2.1) (#1006)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFrrGbf6vYLfmEQJf4R\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 11.5
@@ -3487,12 +4563,17 @@
     "minutos": 11.5
    },
    {
+    "workflow": "T-742c: pin de doble vuelta autonómica intermedio 17/19, no publicable (#1402)",
+    "runs": 1,
+    "minutos": 11.5
+   },
+   {
     "workflow": "T-746e: votos de aut18 y aut19 sobre el mapa vigente 47598808416 (#1409)",
     "runs": 1,
     "minutos": 11.5
    },
    {
-    "workflow": "T-742c: pin de doble vuelta autonómica intermedio 17/19, no publicable (#1402)",
+    "workflow": "Poner al día la licencia en el tablero de estado (D-301)",
     "runs": 1,
     "minutos": 11.5
    },
@@ -3503,6 +4584,11 @@
    },
    {
     "workflow": "T-599: visor v4 «Distritos de su época» (PR 5b) (#1398)",
+    "runs": 1,
+    "minutos": 11.4
+   },
+   {
+    "workflow": "T-514: fichas de 16 acciones del plan de mejora del 28-11",
     "runs": 1,
     "minutos": 11.4
    },
@@ -3538,6 +4624,11 @@
    },
    {
     "workflow": "T-746d: test_t527 sin número fijo, el espejo iguala al registro (#1408)",
+    "runs": 1,
+    "minutos": 11.3
+   },
+   {
+    "workflow": "autorizaciones: adelantar semana autónoma 2 al 12-12 06:05",
     "runs": 1,
     "minutos": 11.3
    },
@@ -3632,6 +4723,11 @@
     "minutos": 11.0
    },
    {
+    "workflow": "plan: reetiquetar tareas del plan de mejora",
+    "runs": 1,
+    "minutos": 11.0
+   },
+   {
     "workflow": "docs(T-445): diseño del repositorio público de publicación",
     "runs": 1,
     "minutos": 10.9
@@ -3653,6 +4749,11 @@
    },
    {
     "workflow": "T-599: el control D-198 del ensayo de época vuelca el diagnóstico de las cinco tablas (#1433)",
+    "runs": 1,
+    "minutos": 10.9
+   },
+   {
+    "workflow": "docs: experiencia de sesión 2026-12-11",
     "runs": 1,
     "minutos": 10.9
    },
@@ -3777,11 +4878,6 @@
     "minutos": 10.5
    },
    {
-    "workflow": "P50 Publicación académica",
-    "runs": 4,
-    "minutos": 10.5
-   },
-   {
     "workflow": "T-430: diseño de la web editable en minutos (solo documento) (#951)\n\n* T-430: diseño de la web editable en minutos (solo documento)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuyL5pbt5UfWdoL8g4\n\n* T-430: menores del revisor (cifras por verificar, tamaño en R2, preguntas en llano)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuyL5pbt5UfWdoL8g4\n\n* T-430: decisiones D-186 (V...",
     "runs": 1,
     "minutos": 10.5
@@ -3902,6 +4998,11 @@
     "minutos": 10.3
    },
    {
+    "workflow": "ESTADO.md: catorce temas fijos para el parte",
+    "runs": 1,
+    "minutos": 10.3
+   },
+   {
     "workflow": "chore(deps): bump anthropics/claude-code-action from 1.0.269 to 1.0.276 in the acciones group across 1 directory",
     "runs": 1,
     "minutos": 10.2
@@ -3949,6 +5050,11 @@
    {
     "workflow": "registro: numerar 4 entrada(s) de docs/registro",
     "runs": 2,
+    "minutos": 10.1
+   },
+   {
+    "workflow": "P70 Archivo · P74 Listar",
+    "runs": 15,
     "minutos": 10.1
    },
    {
@@ -4287,6 +5393,11 @@
     "minutos": 9.8
    },
    {
+    "workflow": "P80 · huellas del motor · todos",
+    "runs": 2,
+    "minutos": 9.8
+   },
+   {
     "workflow": "T-408: plan 1.0.65 (D-165 y D-163 con la 2b mínima)",
     "runs": 1,
     "minutos": 9.7
@@ -4332,11 +5443,6 @@
     "minutos": 9.7
    },
    {
-    "workflow": "T-452: plan 1.0.76 (D-197 a D-202; T-448 a T-452; T-281 presentada)",
-    "runs": 1,
-    "minutos": 9.7
-   },
-   {
     "workflow": " (#993)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFvDoEF5a59RZiRWRUh\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 9.7
@@ -4348,6 +5454,11 @@
    },
    {
     "workflow": "T-443 (5/5): podar_r2 protege el árbol nuevo y guarda arc-e/paquetes-p10/ (D-198) (#998)\n\n* T-443 (5/5): podar_r2 protege fuentes/, interno/ y mapas/ y no poda arc-e/paquetes-p10/ sin la copia por edición (D-198)\n\n* T-443 (5/5): podar_r2 falla cerrado sin paquetes citados o con el catálogo incompleto (revisión de f7ac946)\n\n* T-443 (5/5): marca t220 en las rutas nuevas de R2 de los tests (test_t220_renombrado)\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "runs": 1,
+    "minutos": 9.7
+   },
+   {
+    "workflow": "T-452: plan 1.0.76 (D-197 a D-202; T-448 a T-452; T-281 presentada)",
     "runs": 1,
     "minutos": 9.7
    },
@@ -4517,12 +5628,12 @@
     "minutos": 9.5
    },
    {
-    "workflow": "T-605: Busca tu distrito encendido con la cita del INE (#1141)",
+    "workflow": "T-591a-3b: equivalentes en la P00 nueva de los tests de la 00 antigua",
     "runs": 1,
     "minutos": 9.5
    },
    {
-    "workflow": "T-591a-3b: equivalentes en la P00 nueva de los tests de la 00 antigua",
+    "workflow": "T-605: Busca tu distrito encendido con la cita del INE (#1141)",
     "runs": 1,
     "minutos": 9.5
    },
@@ -4538,6 +5649,11 @@
    },
    {
     "workflow": "T-717: aws con tope en la cadena y cierre repetible (#1319)\n\n* T-717: toda llamada aws de la cadena con timeouts, reintentos acotados y fallo cerrado; cierre repetible probado\n\n* T-717: traza por llamada aws en el estado de campaña\n\n* T-717: presupuesto total por llamada, grupo de procesos, put-object condicional sin reintento; ANTERIOR único\n\n* T-717: peso del test en tiempos_ci, esperas por variable en el test de la CLI, catálogo vivo\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "runs": 1,
+    "minutos": 9.5
+   },
+   {
+    "workflow": "T-791: nac26 mide los solapes en EPSG:25830 (#1542)",
     "runs": 1,
     "minutos": 9.5
    },
@@ -4652,12 +5768,12 @@
     "minutos": 9.3
    },
    {
-    "workflow": "T-409: diseño de la doble vuelta con coaliciones y tabla de bloques propuesta (#901)\n\n* T-409: diseño de la doble vuelta con coaliciones y tabla de bloques propuesta\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqr78xj4XUkuM7EoeX\n\n* T-409: v2 con las respuestas del propietario (escenarios A/B, bloques, tabla fechada)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqr78xj4X...",
+    "workflow": "T-405: nac14 2011-11 — acreditación topológica de Fuente Palmera (no-automerge) (#893)\n\n* T-405: nac14 2011-11: acreditación topológica de Fuente Palmera (municipio no conexo) emitida por materializar\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFr59iw276ZktDJir6B\n\n* T-405: corrige sintaxis del test de topología\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFr59iw276...",
     "runs": 1,
     "minutos": 9.3
    },
    {
-    "workflow": "T-405: nac14 2011-11 — acreditación topológica de Fuente Palmera (no-automerge) (#893)\n\n* T-405: nac14 2011-11: acreditación topológica de Fuente Palmera (municipio no conexo) emitida por materializar\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFr59iw276ZktDJir6B\n\n* T-405: corrige sintaxis del test de topología\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFr59iw276...",
+    "workflow": "T-409: diseño de la doble vuelta con coaliciones y tabla de bloques propuesta (#901)\n\n* T-409: diseño de la doble vuelta con coaliciones y tabla de bloques propuesta\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqr78xj4XUkuM7EoeX\n\n* T-409: v2 con las respuestas del propietario (escenarios A/B, bloques, tabla fechada)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFqr78xj4X...",
     "runs": 1,
     "minutos": 9.3
    },
@@ -4977,6 +6093,11 @@
     "minutos": 9.0
    },
    {
+    "workflow": "Informe de normalidad y comparativa con GerryChain y redist (T-778, T-777) (#1528)",
+    "runs": 1,
+    "minutos": 9.0
+   },
+   {
     "workflow": "T-404: plan 1.0.62 (D-156 corregida, D-158 a D-160) y traspaso del Planificador (#887)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFsPWJU3AMdHjHmWcvp\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 8.9
@@ -5172,13 +6293,13 @@
     "minutos": 8.2
    },
    {
-    "workflow": "P00 Campaña · campaña · nac01 · legislatura vigente · Solo comprobar",
-    "runs": 1,
+    "workflow": "T-599: diseño de los mapas por época 2011-2019 (solo documento)",
+    "runs": 3,
     "minutos": 8.2
    },
    {
-    "workflow": "T-599: diseño de los mapas por época 2011-2019 (solo documento)",
-    "runs": 3,
+    "workflow": "P00 Campaña · campaña · nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Comprobar y lanzar",
+    "runs": 2,
     "minutos": 8.2
    },
    {
@@ -5197,13 +6318,13 @@
     "minutos": 8.1
    },
    {
-    "workflow": "T-669: plan (D-266, D-267: motor general y resiliente)",
-    "runs": 2,
+    "workflow": "T-683 (ii): guion del Mac 1.0.1 con las cinco guardas de la revisión (#1242)",
+    "runs": 1,
     "minutos": 8.1
    },
    {
-    "workflow": "T-683 (ii): guion del Mac 1.0.1 con las cinco guardas de la revisión (#1242)",
-    "runs": 1,
+    "workflow": "T-669: plan (D-266, D-267: motor general y resiliente)",
+    "runs": 2,
     "minutos": 8.1
    },
    {
@@ -5223,6 +6344,11 @@
    },
    {
     "workflow": "T-615: portada con la pregunta «¿En el sistema de partidos controlas a tu representante?» (#1159)",
+    "runs": 1,
+    "minutos": 8.0
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac01 · legislatura vigente · Solo comprobar",
     "runs": 1,
     "minutos": 8.0
    },
@@ -5250,11 +6376,6 @@
     "workflow": "T-647: plan (D-256, D-257)",
     "runs": 2,
     "minutos": 7.9
-   },
-   {
-    "workflow": "P70 Archivo · P74 Listar",
-    "runs": 11,
-    "minutos": 7.8
    },
    {
     "workflow": "T-614: renombrar la 00 antigua y la Legislatura como «_P00 en retirada» (#1161)",
@@ -5294,11 +6415,6 @@
    {
     "workflow": "T-675: plan de la tarde (D-268 a D-270) (#1226)",
     "runs": 1,
-    "minutos": 7.6
-   },
-   {
-    "workflow": "P70 Archivo · P77 Reagregar votos aut con el mapa vigente",
-    "runs": 5,
     "minutos": 7.6
    },
    {
@@ -5347,6 +6463,11 @@
     "minutos": 6.9
    },
    {
+    "workflow": "M04: respetar la acreditación de municipio no conexo en las entradas (T-784) (#1536)",
+    "runs": 1,
+    "minutos": 6.9
+   },
+   {
     "workflow": "docs: lecciones 11-15/16 (Coordinador) (#871)\n\n* docs: lecciones 11-15/16 (ruleset exige solo veredicto, workflows, contratos)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFu1megDcVH451BXPQv\n\n* registro: entrada de la PR de lecciones\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFu1megDcVH451BXPQv\n\n* docs: lecciones T-391\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropi...",
     "runs": 1,
     "minutos": 6.8
@@ -5360,6 +6481,21 @@
     "workflow": "T-619: plan 1.0.96 (D-250, corte a Cloudflare)",
     "runs": 1,
     "minutos": 6.8
+   },
+   {
+    "workflow": "T-543: diseño del ejecutor único (solo documento) (#1526)",
+    "runs": 1,
+    "minutos": 6.8
+   },
+   {
+    "workflow": "Plan de medición de los parches restantes del motor de mapas (#1532)",
+    "runs": 1,
+    "minutos": 6.8
+   },
+   {
+    "workflow": "Motor de mapas: retira el canal de excepción D-66 (P43) (#1510)",
+    "runs": 1,
+    "minutos": 6.7
    },
    {
     "workflow": "T-678b: acotar el filtro de pasos R2 en test_t598a (#1241)",
@@ -5407,6 +6543,11 @@
     "minutos": 6.3
    },
    {
+    "workflow": "datos: métricas del proceso",
+    "runs": 2,
+    "minutos": 6.3
+   },
+   {
     "workflow": "T-608: scripts de los workflows ejecutados por ruta resuelven la raíz de herramientas (#1144)",
     "runs": 1,
     "minutos": 6.3
@@ -5444,6 +6585,11 @@
    {
     "workflow": "Ficha de campaña 52 provincias 2025, cierre (D-52)",
     "runs": 1,
+    "minutos": 6.2
+   },
+   {
+    "workflow": "T-762 5/5: tabla de cobertura del espejo del INE en archivo/docs/ESTUDIOS",
+    "runs": 2,
     "minutos": 6.2
    },
    {
@@ -5487,6 +6633,11 @@
     "minutos": 5.6
    },
    {
+    "workflow": "Estudio de provincias difíciles: análisis y pruebas en Málaga (#1563)",
+    "runs": 1,
+    "minutos": 5.6
+   },
+   {
     "workflow": "CLAUDE.md: criterios de aceptación y línea de objeción (D-216) (#1033)",
     "runs": 1,
     "minutos": 5.5
@@ -5522,7 +6673,17 @@
     "minutos": 5.3
    },
    {
+    "workflow": "T-551: guía de ajustes de GitHub con pasos y enlaces (#1530)",
+    "runs": 1,
+    "minutos": 5.3
+   },
+   {
     "workflow": "T-611: plan 1.0.93 (D-245: lista de Actions de destino)",
+    "runs": 1,
+    "minutos": 5.2
+   },
+   {
+    "workflow": "T-650: plan (D-259, procedencia de las autonómicas)",
     "runs": 1,
     "minutos": 5.2
    },
@@ -5532,7 +6693,7 @@
     "minutos": 5.2
    },
    {
-    "workflow": "T-650: plan (D-259, procedencia de las autonómicas)",
+    "workflow": "Revertir los votos de aut08 y aut14 que dejaron main en rojo (#1561)",
     "runs": 1,
     "minutos": 5.2
    },
@@ -5557,12 +6718,22 @@
     "minutos": 5.1
    },
    {
+    "workflow": "P00 Campaña · campaña · nac12_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+    "runs": 2,
+    "minutos": 5.1
+   },
+   {
     "workflow": "T-464: plan 1.0.78 (D-205 a D-214; T-455 a T-500) (#1018)\n\n* T-464: plan 1.0.78 (D-205 a D-214; T-455 a T-500)\n\n* T-464: precisiones de la auditoría (T-478, T-473, referencia y sesiones)\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 5.0
    },
    {
     "workflow": "chore: registrar preparación territorial de nac14",
+    "runs": 1,
+    "minutos": 5.0
+   },
+   {
+    "workflow": "T-756: árbol bajo el tope de 820 MiB y t546 con git (P90 1.11.0)",
     "runs": 1,
     "minutos": 5.0
    },
@@ -5597,6 +6768,11 @@
     "minutos": 4.8
    },
    {
+    "workflow": "P80: el CLI aws corre dentro de la imagen (T-522) (#1547)",
+    "runs": 1,
+    "minutos": 4.8
+   },
+   {
     "workflow": "T-681: informe de los 211 votos de Melilla sin mesa (#1234)",
     "runs": 1,
     "minutos": 4.7
@@ -5627,8 +6803,8 @@
     "minutos": 4.5
    },
    {
-    "workflow": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
-    "runs": 2,
+    "workflow": "docs: el propietario no revisa ni fusiona PR (#1535)",
+    "runs": 1,
     "minutos": 4.5
    },
    {
@@ -5677,6 +6853,11 @@
     "minutos": 4.2
    },
    {
+    "workflow": "autorizaciones: adelanto parcial de semana autónoma 2 (#1525)",
+    "runs": 1,
+    "minutos": 4.2
+   },
+   {
     "workflow": "T-585: poda de legacy/workflows/ (526 a 201 ficheros) (#1114)",
     "runs": 1,
     "minutos": 4.1
@@ -5708,6 +6889,16 @@
    },
    {
     "workflow": "chore(votos): votos de las autonómicas sobre el run vigente (aut17:47713023418)",
+    "runs": 1,
+    "minutos": 4.0
+   },
+   {
+    "workflow": "P80 · comparativa GerryChain y redist · nac42:47096278205,nac50:47096278205,nac46:47144745368,nac28:47186701552,nac35:47272988089",
+    "runs": 3,
+    "minutos": 4.0
+   },
+   {
+    "workflow": "T-526: estudio de distritos fuera de tolerancia con otra población (#1533)",
     "runs": 1,
     "minutos": 4.0
    },
@@ -5752,11 +6943,6 @@
     "minutos": 3.8
    },
    {
-    "workflow": "P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac09,nac10,nac11,nac13,nac14,nac15,nac16,nac19 · legislatura vigente · Solo comprobar",
-    "runs": 3,
-    "minutos": 3.8
-   },
-   {
     "workflow": "T-390: plan 1.0.57 (D-145 a D-147, cola T-387 a T-390) (#860)\n\n* T-390: plan 1.0.57 (D-146, D-147, cola T-388 a T-390)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFsPWJU3AMdHjHmWcvp\n\n* T-390: contenido del plan 1.0.57 (D-145 a D-147, T-387 a T-390)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFsPWJU3AMdHjHmWcvp\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 3.7
@@ -5772,6 +6958,11 @@
     "minutos": 3.7
    },
    {
+    "workflow": "registro: numerar 4 entrada(s) de documentacion/registro",
+    "runs": 1,
+    "minutos": 3.7
+   },
+   {
     "workflow": "T-374: diseño del Revisor de PR dentro de P90 (solo documento) (#852)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFsnwTCuwvRigwBH1YD\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 3.6
@@ -5782,12 +6973,17 @@
     "minutos": 3.6
    },
    {
-    "workflow": "datos: métricas del proceso",
+    "workflow": "Lista de corte: estado de E1-E5 (02-12) (#1229)",
     "runs": 1,
     "minutos": 3.6
    },
    {
-    "workflow": "Lista de corte: estado de E1-E5 (02-12) (#1229)",
+    "workflow": "chore(votos): votos de las autonómicas sobre el run vigente (aut02:47557396352,aut03:47542153579,aut04:43734347063,aut05:43733630946,aut06:43745191560,aut07:47557396352,aut08:43745006294,aut09:43748279920,aut10:43748866318,aut11:43746572251,aut12:47557396352,aut13:43749008571,aut14:43752744562,aut15:43753347645,aut16:43752121775,aut17:47713023418,aut18:47598808416,aut19:47598808416)",
+    "runs": 1,
+    "minutos": 3.6
+   },
+   {
+    "workflow": "T-523: estudio de cota y certificado (#1540)",
     "runs": 1,
     "minutos": 3.6
    },
@@ -5802,14 +6998,9 @@
     "minutos": 3.5
    },
    {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1658470266",
+    "workflow": "T-747i: reagregación desde fuente oficial (aut04, 06, 10, 15, 16)",
     "runs": 1,
-    "minutos": 3.4
-   },
-   {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1660413133",
-    "runs": 1,
-    "minutos": 3.4
+    "minutos": 3.5
    },
    {
     "workflow": "T-504: plan 1.0.79 (D-215; T-501 a T-504; cierres del 26-11) (#1031)",
@@ -5822,9 +7013,9 @@
     "minutos": 3.4
    },
    {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1661260011",
+    "workflow": "P80: comparativa GerryChain y redist lanzable desde un run (T-777) (#1539)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
-    "minutos": 3.3
+    "minutos": 3.4
    },
    {
     "workflow": "T-369: P80 Verificación del motor sustituye a bateria-motor.yml (D-131, D-132) (#853)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFtLffgRwdswKTnCzYC\n\nCo-authored-by: Claude <noreply@anthropic.com>",
@@ -5847,14 +7038,19 @@
     "minutos": 3.3
    },
    {
+    "workflow": "P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac09,nac10,nac11,nac13,nac14,nac15,nac16,nac19 · legislatura vigente · Solo comprobar",
+    "runs": 3,
+    "minutos": 3.3
+   },
+   {
     "workflow": "T-736: aut03 lleva el total oficial de SADEI con fuente y sha256 en el MANIFEST",
     "runs": 3,
     "minutos": 3.3
    },
    {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1661756249",
+    "workflow": "chore(votos): votos de las autonómicas sobre el run vigente (aut03:47542153579,aut09:43748279920,aut14:43752744562,aut18:47598808416,aut19:47598808416)",
     "runs": 1,
-    "minutos": 3.2
+    "minutos": 3.3
    },
    {
     "workflow": "Borrador de la ficha de campaña: regeneración con el exacto a un hilo (#1065)",
@@ -5892,24 +7088,9 @@
     "minutos": 3.2
    },
    {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1656550584",
+    "workflow": "P00 Campaña · campaña · nac01_h2011_11 · generales 2011 · Ensayo en seco de la época",
     "runs": 1,
-    "minutos": 3.1
-   },
-   {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1656455147",
-    "runs": 1,
-    "minutos": 3.1
-   },
-   {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1656274573",
-    "runs": 1,
-    "minutos": 3.1
-   },
-   {
-    "workflow": "github_actions in / for actions/checkout, actions/upload-artifact, actions/download-artifact, actions/setup-python - Update #1660557192",
-    "runs": 1,
-    "minutos": 3.1
+    "minutos": 3.2
    },
    {
     "workflow": "Ficha del borrado de ejecuciones antiguas, ola 1 (D-235) (#1120)",
@@ -5937,11 +7118,6 @@
     "minutos": 3.1
    },
    {
-    "workflow": "github_actions in /. - Update #1662807474",
-    "runs": 1,
-    "minutos": 3.0
-   },
-   {
     "workflow": "T-585: test de gobernanza con la lista aprobada de workflows (PR 1 de 4) (#1111)",
     "runs": 1,
     "minutos": 3.0
@@ -5953,6 +7129,16 @@
    },
    {
     "workflow": "chore: registrar evaluación pre-generación de nac33",
+    "runs": 1,
+    "minutos": 3.0
+   },
+   {
+    "workflow": "chore(votos): votos de las autonómicas sobre el run vigente (aut02:47557396352,aut04:43734347063,aut05:43733630946,aut06:43745191560,aut07:47557396352,aut10:43748866318,aut12:47557396352,aut13:43749008571,aut15:43753347645,aut16:43752121775,aut17:47713023418)",
+    "runs": 1,
+    "minutos": 3.0
+   },
+   {
+    "workflow": "P70 Archivo · P78 Copiar paquetes P10 a su edición",
     "runs": 1,
     "minutos": 3.0
    },
@@ -5972,14 +7158,29 @@
     "minutos": 2.8
    },
    {
+    "workflow": "P00 Campaña · campaña · nac01_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 2.8
+   },
+   {
     "workflow": "T-548: motivo de catalogo_historico_epoca.py en el inventario (#1378)",
     "runs": 1,
     "minutos": 2.7
    },
    {
-    "workflow": "github_actions in /. - Update #1675665607",
+    "workflow": "P00 Campaña · campaña · nac01_h2015_12 · generales 2015 · Ensayo en seco de la época",
     "runs": 1,
-    "minutos": 2.6
+    "minutos": 2.7
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac01_h2016_06 · generales 2016 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 2.7
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac24_h2011_11 · generales 2011 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 2.7
    },
    {
     "workflow": "T-400 (D-180 1+2): K por partición insular y exención de suelo en 2011-11 (#934)\n\n* T-400: puente de La Graciosa ausente del seccionado 2012 (nac35 2011-11)\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFsCke8hnfmXq4acK2V\n\n* T-400: informe de faltantes de 2011-11\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFsCke8hnfmXq4acK2V\n\n* T-400 (D-180): K por partición insular y e...",
@@ -5994,6 +7195,11 @@
    {
     "workflow": "chore: registrar preparación territorial de nac32",
     "runs": 1,
+    "minutos": 2.6
+   },
+   {
+    "workflow": "P70 Archivo · P79 Publicar paquetes de fuentes de referencia",
+    "runs": 4,
     "minutos": 2.6
    },
    {
@@ -6027,6 +7233,26 @@
     "minutos": 2.5
    },
    {
+    "workflow": "P00 Campaña · campaña · nac33_h2011_11 · generales 2011 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 2.5
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac32_h2011_11 · generales 2011 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 2.5
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac27_h2011_11 · generales 2011 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 2.5
+   },
+   {
+    "workflow": "chore(votos): votos de las autonómicas sobre el run vigente (aut08:43745006294,aut14:43752744562)",
+    "runs": 1,
+    "minutos": 2.5
+   },
+   {
     "workflow": "Operador: traspaso del 20-11 (#941)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFqw1LBgGn6nCuxP8Yx\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 2.4
@@ -6038,6 +7264,21 @@
    },
    {
     "workflow": "chore: registrar evaluación pre-generación de nac19",
+    "runs": 1,
+    "minutos": 2.4
+   },
+   {
+    "workflow": "plan: reetiquetar tareas del plan de mejora (#1513)",
+    "runs": 1,
+    "minutos": 2.4
+   },
+   {
+    "workflow": "T-514: fichas de 16 acciones del plan de mejora del 28-11 (#1512)",
+    "runs": 1,
+    "minutos": 2.4
+   },
+   {
+    "workflow": "Documentación pública: página «Qué garantías hay» (borrador) (#1552)\n\n* Documentación pública: página «Qué garantías hay» en lenguaje llano (borrador)\n\n* Documentación pública: reescribir «Cómo se hace este mapa» en lenguaje más llano\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 2.4
    },
@@ -6062,6 +7303,26 @@
     "minutos": 2.3
    },
    {
+    "workflow": "P00 Campaña · campaña · nac02_h2019_04 · generales 2019-04 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 2.3
+   },
+   {
+    "workflow": "Acreditar la sección suelta 0301404041 de Alicante en el histórico 2011-11 (T-784) (#1509)",
+    "runs": 1,
+    "minutos": 2.3
+   },
+   {
+    "workflow": "Ficha: publicar el comparador de legislaturas (P40 solo sitio) (#1565)",
+    "runs": 1,
+    "minutos": 2.3
+   },
+   {
+    "workflow": "Ficha: publicar en Zenodo real con P50 (#1573)",
+    "runs": 1,
+    "minutos": 2.3
+   },
+   {
     "workflow": "chore: registrar preparación territorial de nac11",
     "runs": 1,
     "minutos": 2.2
@@ -6082,8 +7343,23 @@
     "minutos": 2.1
    },
    {
-    "workflow": "P00 Campaña · campaña · nac28,nac29,nac43 · legislatura vigente · Solo comprobar",
-    "runs": 2,
+    "workflow": "plan: D-301 aplicada (#1519)",
+    "runs": 1,
+    "minutos": 2.1
+   },
+   {
+    "workflow": "plan: D-309, plan B de la CI (#1560)",
+    "runs": 1,
+    "minutos": 2.1
+   },
+   {
+    "workflow": "P40: paquete de datos abiertos reutilizable en el sitio (#1554)\n\n* P40: empaquetar y validar el paquete de datos abiertos (datapackage, votos, JSON-LD)\n\n* registro: primera línea con T-531\n\n* legacy: poda una copia sin citas en lugar de la v1.1.0 de la P40\n\n* datos abiertos: test del orden en la P40 y licencia confirmada en el registro\n\n* test_t377: ignorar los pasos nuevos de datos abiertos de la P40 1.15.2\n\n* tests: deshacer los pasos de datos abiertos de la P40 1.15.2 en las equivalencias\n\n* tests: r...",
+    "runs": 1,
+    "minutos": 2.1
+   },
+   {
+    "workflow": "docs(autorizaciones): ejecuciones libres y campaña marco (#1577)",
+    "runs": 1,
     "minutos": 2.1
    },
    {
@@ -6103,6 +7379,16 @@
    },
    {
     "workflow": "Ensayo de carga de resultados 2026 y hoja del operador (#1356)",
+    "runs": 1,
+    "minutos": 2.0
+   },
+   {
+    "workflow": "ESTADO.md: catorce temas fijos para el parte (#1522)",
+    "runs": 1,
+    "minutos": 2.0
+   },
+   {
+    "workflow": "Ficha: descubrir leyes de capitalidad (T-461b) (#1567)",
     "runs": 1,
     "minutos": 2.0
    },
@@ -6127,12 +7413,22 @@
     "minutos": 1.9
    },
    {
+    "workflow": "P00 Campaña · campaña · nac28,nac29,nac43 · legislatura vigente · Solo comprobar",
+    "runs": 2,
+    "minutos": 1.9
+   },
+   {
     "workflow": "T-724b: inventario de referencias al Gestor y la Legislatura; quita el aviso de la skill lanzar-campana (#1329)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 1.9
    },
    {
     "workflow": "T-741: P12 de aut18 y aut19 desde la fuente oficial por mesa de Interior (#1384)",
+    "runs": 1,
+    "minutos": 1.9
+   },
+   {
+    "workflow": "Registro: plan B del coste de la CI (#1559)",
     "runs": 1,
     "minutos": 1.9
    },
@@ -6158,6 +7454,16 @@
    },
    {
     "workflow": "T-688: plan (D-273 a D-276) (#1246)",
+    "runs": 1,
+    "minutos": 1.8
+   },
+   {
+    "workflow": "chore(archivo): poda de R2 con lista aprobada (T-145)",
+    "runs": 1,
+    "minutos": 1.8
+   },
+   {
+    "workflow": "Publicación académica: paper JOSS al día con AGPL y requisitos verificados (#1553)",
     "runs": 1,
     "minutos": 1.8
    },
@@ -6198,6 +7504,26 @@
    },
    {
     "workflow": "Tema 2: retira P58 y P59 de aut02, aut07, aut12 y aut17 e inventario (#1358)",
+    "runs": 1,
+    "minutos": 1.7
+   },
+   {
+    "workflow": "github_actions in / for anthropics/claude-code-action - Update #1767473726",
+    "runs": 1,
+    "minutos": 1.7
+   },
+   {
+    "workflow": "docs: regla de notación de fases P, no M01-M08 (#1517)",
+    "runs": 1,
+    "minutos": 1.7
+   },
+   {
+    "workflow": "Guion del motor con la notación P (T-776) (#1518)",
+    "runs": 1,
+    "minutos": 1.7
+   },
+   {
+    "workflow": "Guion del motor M01-M08 con discrepancias (T-776) (#1515)",
     "runs": 1,
     "minutos": 1.7
    },
@@ -6248,6 +7574,36 @@
    },
    {
     "workflow": "T-543: restricciones de diseño que absorbe de T-540 (solo docs) (#1395)",
+    "runs": 1,
+    "minutos": 1.6
+   },
+   {
+    "workflow": "P00 Campaña · campaña · congreso · generales 2019-11 · Solo comprobar",
+    "runs": 1,
+    "minutos": 1.6
+   },
+   {
+    "workflow": "docs: fichas D-52 del histórico de las cinco épocas y de semana autónoma 2 (#1493)",
+    "runs": 1,
+    "minutos": 1.6
+   },
+   {
+    "workflow": "autorizaciones: adelantar semana autónoma 2 al 12-12 06:05 (#1504)",
+    "runs": 1,
+    "minutos": 1.6
+   },
+   {
+    "workflow": "plan: D-300, parte por temas (#1503)",
+    "runs": 1,
+    "minutos": 1.6
+   },
+   {
+    "workflow": "Histórico autonómico: escaños por época y lectura en P10 (#1568)\n\n* histórico autonómico: épocas por comunidad (qué elección rige en cada época de las generales)\n\n* pruebas: clasificar test_epocas_autonomicas en el catálogo vivo\n\n* pruebas: peso en tiempos_ci de test_epocas_autonomicas\n\n* histórico autonómico: Asturias aproximada por municipio (D-183)\n\n* histórico autonómico: escaños por época (herramienta, tipo de solo lectura en P10 y ficha)\n\n* pruebas: retrazar catálogo vivo\n\n* P10 1...",
+    "runs": 1,
+    "minutos": 1.6
+   },
+   {
+    "workflow": "github_actions in /. - Update #1790577150",
     "runs": 1,
     "minutos": 1.6
    },
@@ -6347,6 +7703,26 @@
     "minutos": 1.5
    },
    {
+    "workflow": "github_actions in /. - Update #1770745073",
+    "runs": 1,
+    "minutos": 1.5
+   },
+   {
+    "workflow": "Borrador de propuesta de licencia doble (D-301) (#1507)",
+    "runs": 1,
+    "minutos": 1.5
+   },
+   {
+    "workflow": "plan: D-305 y D-306, decisiones del 11-12 (#1505)",
+    "runs": 1,
+    "minutos": 1.5
+   },
+   {
+    "workflow": "plan: T-790 y T-791 del estudio T-523 (#1541)",
+    "runs": 1,
+    "minutos": 1.5
+   },
+   {
     "workflow": "T-528: diseño de segunda copia, bloqueo de borrado y simulacro de restauración (#1054)",
     "runs": 1,
     "minutos": 1.4
@@ -6407,11 +7783,6 @@
     "minutos": 1.4
    },
    {
-    "workflow": "T-624: plan (D-252, huecos de T-591a-3c; T-623) (#1170)",
-    "runs": 1,
-    "minutos": 1.4
-   },
-   {
     "workflow": "Traspaso del Operador 2026-12-01 y frases anotadas en las fichas (#1166)",
     "runs": 1,
     "minutos": 1.4
@@ -6423,6 +7794,11 @@
    },
    {
     "workflow": "T-617: plan 1.0.94 (D-246, D-247, filas T-612 a T-617) (#1157)",
+    "runs": 1,
+    "minutos": 1.4
+   },
+   {
+    "workflow": "T-624: plan (D-252, huecos de T-591a-3c; T-623) (#1170)",
     "runs": 1,
     "minutos": 1.4
    },
@@ -6537,27 +7913,12 @@
     "minutos": 1.4
    },
    {
-    "workflow": "pip in /. - Update #1675665599",
-    "runs": 1,
-    "minutos": 1.3
-   },
-   {
     "workflow": "T-616: traspaso del Planificador al entorno con rol (#1156)",
     "runs": 1,
     "minutos": 1.3
    },
    {
     "workflow": "T-635: plan (T-628 a T-632 hechas; T-633, T-634) (#1187)",
-    "runs": 1,
-    "minutos": 1.3
-   },
-   {
-    "workflow": "T-667: inventario de parches del motor (D-265) (#1216)",
-    "runs": 1,
-    "minutos": 1.3
-   },
-   {
-    "workflow": "T-521a: línea base de repetibilidad M04-M05 con datos de 2025 (46 provincias) (#1217)",
     "runs": 1,
     "minutos": 1.3
    },
@@ -6587,6 +7948,16 @@
     "minutos": 1.3
    },
    {
+    "workflow": "T-667: inventario de parches del motor (D-265) (#1216)",
+    "runs": 1,
+    "minutos": 1.3
+   },
+   {
+    "workflow": "T-521a: línea base de repetibilidad M04-M05 con datos de 2025 (46 provincias) (#1217)",
+    "runs": 1,
+    "minutos": 1.3
+   },
+   {
     "workflow": "chore: registrar evaluación pre-generación de nac40",
     "runs": 1,
     "minutos": 1.3
@@ -6603,6 +7974,21 @@
    },
    {
     "workflow": "ESTADO: tema 1 en verde con T-733 (#1346)\n\n* ESTADO: tema 1 en verde con T-733 (#1341)\n\n* registro: formato del rótulo\n\n---------\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "runs": 1,
+    "minutos": 1.3
+   },
+   {
+    "workflow": "Plan 1.0.115: decisiones D-287 a D-296 y tareas T-744 a T-761 (T-761) (#1444)",
+    "runs": 1,
+    "minutos": 1.3
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac22_h2019_04 · generales 2019-04 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 1.3
+   },
+   {
+    "workflow": "Workflows: ficha del borrado de ejecuciones de lo retirado, preparada para el sábado (#1516)\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 1.3
    },
@@ -6657,9 +8043,14 @@
     "minutos": 1.2
    },
    {
-    "workflow": "pip in /. - Update #1656455070",
+    "workflow": "Graph Update: pip in /motor/paquetes/deslinde, /paquetes/deslinde #1769301408",
     "runs": 1,
-    "minutos": 1.1
+    "minutos": 1.2
+   },
+   {
+    "workflow": "P00 Campaña · campaña · congreso · generales 2019-04 · Solo comprobar",
+    "runs": 1,
+    "minutos": 1.2
    },
    {
     "workflow": "T-379 PR 1: estado de campaña de P00 (sin workflows) (#861)\n\n* T-379 PR 1: estado de campaña de P00 (herramienta nueva, sin workflows)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFt2odwTp9xMwLvAz7t\n\n* T-379 PR 1: arreglos del revisor de #861 (semáforo inmutable, causas acreditadas, parada fijada, R2, saneado, D-147)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFt2odwTp9xMw...",
@@ -6693,11 +8084,6 @@
    },
    {
     "workflow": "pip in /. - Update #1741544707",
-    "runs": 1,
-    "minutos": 1.1
-   },
-   {
-    "workflow": "P00 Campaña · campaña · nac28 · legislatura vigente · Solo comprobar",
     "runs": 1,
     "minutos": 1.1
    },
@@ -6742,6 +8128,21 @@
     "minutos": 1.1
    },
    {
+    "workflow": "P00 Campaña · campaña · nac03_h2011_11,nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 1.1
+   },
+   {
+    "workflow": "Graph Update: pip in /motor/paquetes/deslinde #1781315754",
+    "runs": 1,
+    "minutos": 1.1
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac03 · generales 2011 · Ensayo en seco de la época",
+    "runs": 1,
+    "minutos": 1.1
+   },
+   {
     "workflow": "Graph Update: pip in /paquetes/deslinde #1704528891",
     "runs": 1,
     "minutos": 1.0
@@ -6773,6 +8174,11 @@
    },
    {
     "workflow": "T-585: inventario exacto de la ola 1 de borrado de ejecuciones (#1115)",
+    "runs": 1,
+    "minutos": 1.0
+   },
+   {
+    "workflow": "P00 Campaña · campaña · nac28 · legislatura vigente · Solo comprobar",
     "runs": 1,
     "minutos": 1.0
    },
@@ -6812,14 +8218,9 @@
     "minutos": 1.0
    },
    {
-    "workflow": "github_actions in /. - Update #1656455025",
+    "workflow": "T-757: congelar por contenido la base de los contratos de época (opción A, D-296)",
     "runs": 1,
-    "minutos": 0.9
-   },
-   {
-    "workflow": "pip in /. - Update #1662807496",
-    "runs": 1,
-    "minutos": 0.9
+    "minutos": 1.0
    },
    {
     "workflow": "T-392: la equivalencia congelada ignora la versión de las acciones de terceros (#868)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFvDvv7WLYuzL5MxY6L\n\nCo-authored-by: Claude <noreply@anthropic.com>",
@@ -6832,12 +8233,12 @@
     "minutos": 0.9
    },
    {
-    "workflow": "T-427 (1/2): P75 para los aut con su autonómica vigente (#945)\n\n* T-427: P75 para los aut con su autonómica vigente sobre el mapa del run M08 vigente\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuKyGp31ognLycSnNo\n\n* T-427: P75 aut acepta el MANIFEST de T-426 (#944)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuKyGp31ognLycSnNo\n\n---------\n\nCo-authored-by: Claude <noreply@an...",
+    "workflow": "T-433: fijar el P75 de los aut 44747623035-1 (15 aut) (#955)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFr7en2VdCKjBahmrWT\n\nCo-authored-by: Claude <noreply@anthropic.com>",
     "runs": 1,
     "minutos": 0.9
    },
    {
-    "workflow": "T-433: fijar el P75 de los aut 44747623035-1 (15 aut) (#955)\n\nClaude-Session: https://claude.ai/code/session_01KQDtFr7en2VdCKjBahmrWT\n\nCo-authored-by: Claude <noreply@anthropic.com>",
+    "workflow": "T-427 (1/2): P75 para los aut con su autonómica vigente (#945)\n\n* T-427: P75 para los aut con su autonómica vigente sobre el mapa del run M08 vigente\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuKyGp31ognLycSnNo\n\n* T-427: P75 aut acepta el MANIFEST de T-426 (#944)\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_01KQDtFuKyGp31ognLycSnNo\n\n---------\n\nCo-authored-by: Claude <noreply@an...",
     "runs": 1,
     "minutos": 0.9
    },
@@ -6873,6 +8274,11 @@
    },
    {
     "workflow": "T-739: conservar copia durable con copy-object y error que nombra el campo (#1381)",
+    "runs": 1,
+    "minutos": 0.9
+   },
+   {
+    "workflow": "pip in /operacion - Update #1770745092",
     "runs": 1,
     "minutos": 0.9
    },
@@ -6933,6 +8339,31 @@
    },
    {
     "workflow": "T-599 PR 3b: preparar_visor_ejecucion y resultados_ligeros con kind histórico (#1382)",
+    "runs": 1,
+    "minutos": 0.8
+   },
+   {
+    "workflow": "pip in /operacion - Update #1767490239",
+    "runs": 1,
+    "minutos": 0.8
+   },
+   {
+    "workflow": "github_actions in /. - Update #1767473595",
+    "runs": 1,
+    "minutos": 0.8
+   },
+   {
+    "workflow": "P80 · comparativa GerryChain y redist · nac42:43793874826,nac50:43804263815,nac46:43798079539,nac28:43785503828,nac35:43790313521",
+    "runs": 1,
+    "minutos": 0.8
+   },
+   {
+    "workflow": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Solo comprobar",
+    "runs": 1,
+    "minutos": 0.8
+   },
+   {
+    "workflow": "pip in /operacion - Update #1790591455",
     "runs": 1,
     "minutos": 0.8
    },
@@ -7117,11 +8548,6 @@
     "minutos": 0.0
    },
    {
-    "workflow": "P90 · P00 Campaña · run 44570364800",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
     "workflow": "P90 · P00 Campaña · run 44560332480",
     "runs": 1,
     "minutos": 0.0
@@ -7227,7 +8653,7 @@
     "minutos": 0.0
    },
    {
-    "workflow": "P90 · P00 Campaña · run 44723840451",
+    "workflow": "P90 · P00 Campaña · run 44570364800",
     "runs": 1,
     "minutos": 0.0
    },
@@ -7303,6 +8729,11 @@
    },
    {
     "workflow": "P90 · P00 Campaña · run 44724372505",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · run 44723840451",
     "runs": 1,
     "minutos": 0.0
    },
@@ -7552,16 +8983,6 @@
     "minutos": 0.0
    },
    {
-    "workflow": "P90 · P00 Campaña · run 46403425162",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
-    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46403424978",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
     "workflow": "P90 · P00 Campaña · run 46400901178",
     "runs": 1,
     "minutos": 0.0
@@ -7632,6 +9053,16 @@
     "minutos": 0.0
    },
    {
+    "workflow": "P90 · P00 Campaña · run 46403425162",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46403424978",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
     "workflow": "P90 · P00 Campaña · run 46480429886",
     "runs": 1,
     "minutos": 0.0
@@ -7668,16 +9099,6 @@
    },
    {
     "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46538486240",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
-    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46630679432",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
-    "workflow": "P90 · P00 Campaña · run 46629410049",
     "runs": 1,
     "minutos": 0.0
    },
@@ -7777,11 +9198,6 @@
     "minutos": 0.0
    },
    {
-    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46694960563",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
     "workflow": "P90 · P00 Campaña · campaña · nac43 · legislatura vigente · Solo comprobar · run 46694223584",
     "runs": 1,
     "minutos": 0.0
@@ -7852,6 +9268,16 @@
     "minutos": 0.0
    },
    {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46630679432",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · run 46629410049",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
     "workflow": "P90 · P00 Campaña · campaña · nac43 · legislatura vigente · Solo comprobar · run 46753678004",
     "runs": 1,
     "minutos": 0.0
@@ -7898,6 +9324,11 @@
    },
    {
     "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46700467904",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 46694960563",
     "runs": 1,
     "minutos": 0.0
    },
@@ -8072,11 +9503,6 @@
     "minutos": 0.0
    },
    {
-    "workflow": "P90 · P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac08,nac09,nac10,nac11,nac13,nac14,nac15,nac16 · legislatura vigente · Solo comprobar · run 47090328978",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
     "workflow": "P90 · P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac08,nac09,nac10,nac11,nac13,nac14,nac15,nac16 · legislatura vigente · Solo comprobar · run 47078869705",
     "runs": 1,
     "minutos": 0.0
@@ -8123,11 +9549,6 @@
    },
    {
     "workflow": "P90 · P00 Campaña · campaña · nac28,nac29,nac43 · legislatura vigente · Solo comprobar · run 47049200051",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
-    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47153849418",
     "runs": 1,
     "minutos": 0.0
    },
@@ -8193,6 +9614,11 @@
    },
    {
     "workflow": "P90 · P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac08,nac09,nac10,nac11,nac13,nac14,nac15,nac16 · legislatura vigente · Comprobar y lanzar · run 47090607867",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac01,nac02,nac03,nac04,nac05,nac06,nac07,nac08,nac09,nac10,nac11,nac13,nac14,nac15,nac16 · legislatura vigente · Solo comprobar · run 47090328978",
     "runs": 1,
     "minutos": 0.0
    },
@@ -8267,7 +9693,7 @@
     "minutos": 0.0
    },
    {
-    "workflow": "P90 · P00 Campaña · campaña · nac45,nac35 · legislatura vigente · Comprobar y lanzar · run 47259703909",
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47153849418",
     "runs": 1,
     "minutos": 0.0
    },
@@ -8318,11 +9744,6 @@
    },
    {
     "workflow": "P90 · P00 Campaña · campaña · nac43 · legislatura vigente · Comprobar y lanzar · run 47215912597",
-    "runs": 1,
-    "minutos": 0.0
-   },
-   {
-    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47321430155",
     "runs": 1,
     "minutos": 0.0
    },
@@ -8407,6 +9828,11 @@
     "minutos": 0.0
    },
    {
+    "workflow": "P90 · P00 Campaña · campaña · nac45,nac35 · legislatura vigente · Comprobar y lanzar · run 47259703909",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
     "workflow": "P90 · P00 Campaña · campaña · aut18,aut19 · legislatura vigente · Comprobar y lanzar · run 47367120519",
     "runs": 1,
     "minutos": 0.0
@@ -8428,6 +9854,11 @@
    },
    {
     "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47335209485",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47321430155",
     "runs": 1,
     "minutos": 0.0
    },
@@ -8735,20 +10166,560 @@
     "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47807700255",
     "runs": 1,
     "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47936054212",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47936007805",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 47935456806",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut18 · legislatura vigente · Solo comprobar · run 47929104757",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47928782265",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47928430375",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47926969752",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47918663048",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47917463988",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47914228221",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47914190827",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47913817257",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47909523473",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47909494811",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47906272535",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47905101085",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47904239530",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47889087439",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47881650253",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47960130872",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47950614704",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47947800275",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47947634032",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47947394270",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47947009870",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47944851525",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47944541544",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47943824236",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 47942756917",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48039422551",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48037472337",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 48036678808",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48035794536",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48034804382",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 48029759966",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48091940895",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48089225299",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac28_h2019_11 · generales 2019-11 · Comprobar y lanzar · run 48085730169",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48082039296",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac28_h2019_11 · generales 2019-11 · Comprobar y lanzar · run 48064704617",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48057232279",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48052606114",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 48051116274",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48050870078",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48048462197",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar · run 48045495281",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 48044887719",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48043799949",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2019-11 · Comprobar y lanzar · run 48166640465",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac01_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 48165837257",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2019-11 · Comprobar y lanzar · run 48144711177",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48134218678",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48133708705",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48133591871",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48133098834",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2019-11 · Comprobar y lanzar · run 48128077444",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2019-11 · Solo comprobar · run 48127586418",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48230263974",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac01_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48228306936",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03_h2011_11,nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48227939710",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2015 · Comprobar y lanzar · run 48223684009",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac01_h2015_12 · generales 2015 · Ensayo en seco de la época · run 48223301890",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2016 · Comprobar y lanzar · run 48220867743",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac01_h2016_06 · generales 2016 · Ensayo en seco de la época · run 48220407701",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2019-04 · Comprobar y lanzar · run 48217914128",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac02_h2019_04 · generales 2019-04 · Ensayo en seco de la época · run 48217500817",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2019-04 · Solo comprobar · run 48217096882",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac22_h2019_04 · generales 2019-04 · Ensayo en seco de la época · run 48216804751",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac12_h2019_11,nac14_h2019_11,nac27_h2019_11,nac32_h2019_11,nac49_h2019_11,nac50_h2019_11 · generales 2019-11 · Comprobar y lanzar · run 48215827985",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac12_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 48215397852",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac12_h2019_11 · generales 2019-11 · Ensayo en seco de la época · run 48197699904",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac12_h2019_11,nac14_h2019_11,nac27_h2019_11,nac32_h2019_11,nac49_h2019_11,nac50_h2019_11 · generales 2019-11 · Comprobar y lanzar · run 48195105330",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac33_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48237507597",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac32_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48237115470",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac27_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48236721404",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac24_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48236249313",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48235734066",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · congreso · generales 2011 · Comprobar y lanzar · run 48228905122",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Comprobar y lanzar · run 48470057412",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Comprobar y lanzar · run 48432068607",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48550527808",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48543000696",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48534659638",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 48529209407",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48677320047",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48903128768",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar · run 48897200299",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Solo comprobar · run 48895707151",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48893149159",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03 · generales 2011 · Ensayo en seco de la época · run 48892352009",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época · run 48954432716",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar · run 49032700081",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar · run 49018862259",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar · run 49017051081",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar · run 49295648121",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar · run 49289755211",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 49283603930",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 49281411787",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · prueba de humo · run 49280983030",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar · run 49271123530",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar · run 49265991381",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar · run 49354867587",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "PAUT Automáticos",
+    "runs": 1,
+    "minutos": 0.0
+   },
+   {
+    "workflow": "P90 · P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar · run 49326090287",
+    "runs": 1,
+    "minutos": 0.0
    }
   ],
   "por_territorio_00": [
+   {
+    "territorio": "nac01, nac02, nac03, nac04, nac05, nac06, nac07, nac09, nac10, nac11, nac13, nac14, nac15, nac16, nac19",
+    "minutos": 959.4
+   },
+   {
+    "territorio": "aut01, aut14, congreso350_barcelona, congreso350_cadiz, congreso350_malaga, congreso350_murcia, congreso350_pontevedra, nac08, nac11, nac29, nac30, nac35, nac36",
+    "minutos": 815.6
+   },
    {
     "territorio": "nac12, nac17, nac18, nac20, nac21, nac22, nac23, nac24, nac25, nac26, nac27, nac30, nac31, nac32, nac33",
     "minutos": 681.9
    },
    {
+    "territorio": "aut08, aut14",
+    "minutos": 380.9
+   },
+   {
     "territorio": "nac43",
-    "minutos": 355.6
+    "minutos": 348.2
    },
    {
     "territorio": "nac28, nac29, nac43",
-    "minutos": 192.7
+    "minutos": 241.9
+   },
+   {
+    "territorio": "congreso",
+    "minutos": 236.7
+   },
+   {
+    "territorio": "aut02, aut07, aut12",
+    "minutos": 211.4
    },
    {
     "territorio": "nac26, nac46, nac47, nac48",
@@ -8767,16 +10738,16 @@
     "minutos": 159.0
    },
    {
-    "territorio": "nac08",
-    "minutos": 110.9
+    "territorio": "campaña",
+    "minutos": 155.4
    },
    {
     "territorio": "nac35, nac45",
     "minutos": 105.5
    },
    {
-    "territorio": "nac01, nac02, nac03, nac04, nac05, nac06, nac07, nac09, nac10, nac11, nac13, nac14, nac15, nac16, nac19",
-    "minutos": 104.4
+    "territorio": "nac08",
+    "minutos": 103.2
    },
    {
     "territorio": "nac35",
@@ -8784,11 +10755,7 @@
    },
    {
     "territorio": "nac28",
-    "minutos": 84.1
-   },
-   {
-    "territorio": "aut02, aut07, aut12",
-    "minutos": 81.8
+    "minutos": 82.1
    },
    {
     "territorio": "nac01, nac02, nac03, nac04, nac05, nac06, nac07, nac08, nac09, nac10, nac11, nac13, nac14, nac15, nac16",
@@ -8799,20 +10766,28 @@
     "minutos": 75.0
    },
    {
-    "territorio": "campaña",
-    "minutos": 72.6
+    "territorio": "aut02, aut07, aut12, aut17",
+    "minutos": 35.1
+   },
+   {
+    "territorio": "nac08_h2019_11, nac22_h2019_11, nac28_h2019_11",
+    "minutos": 31.2
+   },
+   {
+    "territorio": "nac12_h2019_11, nac14_h2019_11, nac27_h2019_11, nac32_h2019_11, nac49_h2019_11, nac50_h2019_11",
+    "minutos": 27.0
    },
    {
     "territorio": "nac34, nac35, nac36, nac37, nac38, nac39, nac40, nac41, nac42, nac44, nac45, nac49, nac50, nac51, nac52",
     "minutos": 23.4
    },
    {
-    "territorio": "nac08_h2019_11, nac22_h2019_11, nac28_h2019_11",
-    "minutos": 19.7
+    "territorio": "nac28_h2019_11",
+    "minutos": 13.7
    },
    {
-    "territorio": "aut02, aut07, aut12, aut17",
-    "minutos": 13.1
+    "territorio": "nac24_h2011_11, nac27_h2011_11, nac32_h2011_11, nac33_h2011_11",
+    "minutos": 8.2
    }
   ],
   "gasto_semanal": {
@@ -8824,18 +10799,6 @@
    "corte_automatico": false,
    "por_semana": [
     {
-     "semana": "2026-W44",
-     "minutos": 31.6,
-     "pct_tope": 0.2,
-     "aviso": null
-    },
-    {
-     "semana": "2026-W45",
-     "minutos": 3.9,
-     "pct_tope": 0.0,
-     "aviso": null
-    },
-    {
      "semana": "2026-W46",
      "minutos": 5.5,
      "pct_tope": 0.0,
@@ -8843,8 +10806,8 @@
     },
     {
      "semana": "2026-W47",
-     "minutos": 4195.7,
-     "pct_tope": 28.0,
+     "minutos": 4191.8,
+     "pct_tope": 27.9,
      "aviso": null
     },
     {
@@ -8855,14 +10818,20 @@
     },
     {
      "semana": "2026-W49",
-     "minutos": 20727.5,
-     "pct_tope": 138.2,
+     "minutos": 21749.1,
+     "pct_tope": 145.0,
      "aviso": 100
     },
     {
      "semana": "2026-W50",
-     "minutos": 1200.0,
-     "pct_tope": 8.0,
+     "minutos": 11611.3,
+     "pct_tope": 77.4,
+     "aviso": 70
+    },
+    {
+     "semana": "2026-W51",
+     "minutos": 2838.1,
+     "pct_tope": 18.9,
      "aviso": null
     }
    ],
@@ -8870,16 +10839,9 @@
   }
  },
  "pr": {
-  "fusionadas": 1012,
+  "fusionadas": 1028,
   "fusionadas_por_dia": {
-   "2026-10-26": 4,
-   "2026-10-27": 2,
-   "2026-10-28": 9,
-   "2026-10-29": 36,
-   "2026-10-30": 5,
-   "2026-10-31": 8,
-   "2026-11-01": 26,
-   "2026-11-02": 17,
+   "2026-11-02": 4,
    "2026-11-03": 11,
    "2026-11-07": 62,
    "2026-11-08": 50,
@@ -8910,10 +10872,17 @@
    "2026-12-04": 28,
    "2026-12-05": 44,
    "2026-12-06": 22,
-   "2026-12-07": 13
+   "2026-12-07": 17,
+   "2026-12-08": 26,
+   "2026-12-09": 10,
+   "2026-12-10": 10,
+   "2026-12-11": 27,
+   "2026-12-12": 25,
+   "2026-12-13": 7,
+   "2026-12-14": 10
   },
-  "horas_abierta_mediana": 0.46,
-  "horas_abierta_p90": 6.53,
+  "horas_abierta_mediana": 0.51,
+  "horas_abierta_p90": 7.1,
   "pruebas": {
    "runs_ok": 0,
    "minutos_mediana": null,
@@ -8921,12 +10890,39 @@
   }
  },
  "motor_por_territorio": {
-  "territorios": 15,
+  "territorios": 27,
   "pct_motor_mediano": 0.6,
-  "runs_sin_territorio": 89,
-  "runs_sin_desglose": 40,
+  "runs_sin_territorio": 94,
+  "runs_sin_desglose": 1,
   "nota": "pasos «Ejecutar módulo» y «P26 rehacer M06» = motor; entorno = imagen, dependencias, checkout; porcentajes sobre la suma de pasos de los jobs",
   "por_territorio": [
+   {
+    "territorio": "aut01, aut14, congreso350_barcelona, congreso350_cadiz, congreso350_malaga, congreso350_murcia, congreso350_pontevedra, nac08, nac11, nac29, nac30, nac35, nac36",
+    "runs": 6,
+    "minutos_pasos": 785.3,
+    "minutos_motor": 50.2,
+    "minutos_entorno": 432.6,
+    "pct_motor": 6.4,
+    "pct_entorno": 55.1
+   },
+   {
+    "territorio": "aut02, aut07, aut12",
+    "runs": 1,
+    "minutos_pasos": 205.2,
+    "minutos_motor": 3.5,
+    "minutos_entorno": 103.8,
+    "pct_motor": 1.7,
+    "pct_entorno": 50.5
+   },
+   {
+    "territorio": "aut02, aut07, aut12, aut17",
+    "runs": 1,
+    "minutos_pasos": 32.0,
+    "minutos_motor": 0.0,
+    "minutos_entorno": 13.7,
+    "pct_motor": 0.0,
+    "pct_entorno": 42.7
+   },
    {
     "territorio": "aut03",
     "runs": 4,
@@ -8935,6 +10931,15 @@
     "minutos_entorno": 105.0,
     "pct_motor": 0.9,
     "pct_entorno": 58.1
+   },
+   {
+    "territorio": "aut08, aut14",
+    "runs": 5,
+    "minutos_pasos": 372.7,
+    "minutos_motor": 8.8,
+    "minutos_entorno": 115.4,
+    "pct_motor": 2.4,
+    "pct_entorno": 31.0
    },
    {
     "territorio": "aut17",
@@ -8947,12 +10952,12 @@
    },
    {
     "territorio": "aut18",
-    "runs": 1,
-    "minutos_pasos": 12.5,
+    "runs": 2,
+    "minutos_pasos": 13.3,
     "minutos_motor": 0.0,
-    "minutos_entorno": 0.4,
+    "minutos_entorno": 1.0,
     "pct_motor": 0.0,
-    "pct_entorno": 3.5
+    "pct_entorno": 7.5
    },
    {
     "territorio": "aut18, aut19",
@@ -8965,12 +10970,30 @@
    },
    {
     "territorio": "campaña",
-    "runs": 2,
-    "minutos_pasos": 4.2,
+    "runs": 29,
+    "minutos_pasos": 147.8,
+    "minutos_motor": 1.4,
+    "minutos_entorno": 70.6,
+    "pct_motor": 0.9,
+    "pct_entorno": 47.8
+   },
+   {
+    "territorio": "congreso",
+    "runs": 9,
+    "minutos_pasos": 226.7,
     "minutos_motor": 0.0,
-    "minutos_entorno": 1.9,
+    "minutos_entorno": 67.3,
     "pct_motor": 0.0,
-    "pct_entorno": 44.6
+    "pct_entorno": 29.7
+   },
+   {
+    "territorio": "nac01",
+    "runs": 1,
+    "minutos_pasos": 7.8,
+    "minutos_motor": 0.0,
+    "minutos_entorno": 0.7,
+    "pct_motor": 0.0,
+    "pct_entorno": 9.2
    },
    {
     "territorio": "nac01, nac02, nac03, nac04, nac05, nac06, nac07, nac08, nac09, nac10, nac11, nac13, nac14, nac15, nac16",
@@ -8982,22 +11005,58 @@
     "pct_entorno": 43.1
    },
    {
+    "territorio": "nac01, nac02, nac03, nac04, nac05, nac06, nac07, nac09, nac10, nac11, nac13, nac14, nac15, nac16, nac19",
+    "runs": 5,
+    "minutos_pasos": 926.9,
+    "minutos_motor": 7.0,
+    "minutos_entorno": 634.1,
+    "pct_motor": 0.8,
+    "pct_entorno": 68.4
+   },
+   {
+    "territorio": "nac08",
+    "runs": 8,
+    "minutos_pasos": 110.6,
+    "minutos_motor": 1.9,
+    "minutos_entorno": 59.0,
+    "pct_motor": 1.7,
+    "pct_entorno": 53.4
+   },
+   {
     "territorio": "nac08_h2019_11, nac22_h2019_11, nac28_h2019_11",
-    "runs": 4,
-    "minutos_pasos": 19.1,
+    "runs": 5,
+    "minutos_pasos": 30.3,
     "minutos_motor": 0.0,
-    "minutos_entorno": 3.7,
+    "minutos_entorno": 5.1,
     "pct_motor": 0.0,
-    "pct_entorno": 19.6
+    "pct_entorno": 16.8
    },
    {
     "territorio": "nac12, nac17, nac18, nac20, nac21, nac22, nac23, nac24, nac25, nac26, nac27, nac30, nac31, nac32, nac33",
-    "runs": 1,
-    "minutos_pasos": 659.3,
+    "runs": 4,
+    "minutos_pasos": 674.9,
     "minutos_motor": 7.3,
-    "minutos_entorno": 426.9,
+    "minutos_entorno": 429.0,
     "pct_motor": 1.1,
-    "pct_entorno": 64.7
+    "pct_entorno": 63.6
+   },
+   {
+    "territorio": "nac12_h2019_11, nac14_h2019_11, nac27_h2019_11, nac32_h2019_11, nac49_h2019_11, nac50_h2019_11",
+    "runs": 2,
+    "minutos_pasos": 26.2,
+    "minutos_motor": 0.0,
+    "minutos_entorno": 3.5,
+    "pct_motor": 0.0,
+    "pct_entorno": 13.3
+   },
+   {
+    "territorio": "nac24_h2011_11, nac27_h2011_11, nac32_h2011_11, nac33_h2011_11",
+    "runs": 2,
+    "minutos_pasos": 7.7,
+    "minutos_motor": 0.0,
+    "minutos_entorno": 2.1,
+    "pct_motor": 0.0,
+    "pct_entorno": 27.4
    },
    {
     "territorio": "nac25, nac47",
@@ -9018,13 +11077,31 @@
     "pct_entorno": 64.0
    },
    {
-    "territorio": "nac28, nac29, nac43",
+    "territorio": "nac28",
     "runs": 2,
-    "minutos_pasos": 157.3,
-    "minutos_motor": 17.8,
-    "minutos_entorno": 86.1,
-    "pct_motor": 11.3,
-    "pct_entorno": 54.8
+    "minutos_pasos": 81.8,
+    "minutos_motor": 3.3,
+    "minutos_entorno": 17.8,
+    "pct_motor": 4.1,
+    "pct_entorno": 21.7
+   },
+   {
+    "territorio": "nac28, nac29, nac43",
+    "runs": 4,
+    "minutos_pasos": 236.1,
+    "minutos_motor": 18.2,
+    "minutos_entorno": 135.2,
+    "pct_motor": 7.7,
+    "pct_entorno": 57.3
+   },
+   {
+    "territorio": "nac28_h2019_11",
+    "runs": 2,
+    "minutos_pasos": 13.3,
+    "minutos_motor": 0.0,
+    "minutos_entorno": 1.9,
+    "pct_motor": 0.0,
+    "pct_entorno": 14.6
    },
    {
     "territorio": "nac34, nac35, nac36, nac37, nac38, nac39, nac40, nac41, nac42, nac44, nac45, nac49, nac50, nac51, nac52",
@@ -9055,19 +11132,19 @@
    },
    {
     "territorio": "nac43",
-    "runs": 3,
-    "minutos_pasos": 73.0,
-    "minutos_motor": 0.5,
-    "minutos_entorno": 37.2,
-    "pct_motor": 0.7,
-    "pct_entorno": 50.9
+    "runs": 17,
+    "minutos_pasos": 358.5,
+    "minutos_motor": 1.1,
+    "minutos_entorno": 107.5,
+    "pct_motor": 0.3,
+    "pct_entorno": 30.0
    }
   ]
  },
  "fallos_ci_pr": {
-  "total": 251,
+  "total": 289,
   "por_causa": {
-   "(sin clasificar)": 251
+   "(sin clasificar)": 289
   }
  },
  "coste_agentes": {
@@ -9096,9 +11173,9 @@
   "nota": "tokens de la tabla + primera cifra «N tokens» de cada nota; aproximado"
  },
  "coste_por_territorio_cerrado": {
-  "territorios_con_exito_00": 28,
-  "minutos_actions_por_territorio": 1051.3,
-  "tokens_agentes_por_territorio": 16968
+  "territorios_con_exito_00": 42,
+  "minutos_actions_por_territorio": 1039.7,
+  "tokens_agentes_por_territorio": 11312
  },
  "cache": {
   "territorio_por_run": {},
@@ -9133,7 +11210,306 @@
    "47090607867": 81.45,
    "47090328978": 1.15,
    "47078869705": 15.85,
-   "47056274691": 681.883
+   "47056274691": 681.883,
+   "49354867587": 452.05,
+   "49326090287": 169.7,
+   "49295648121": 159.35,
+   "49289755211": 15.533,
+   "49271123530": 279.3,
+   "49265991381": 27.917,
+   "49032700081": 29.917,
+   "49018862259": 8.433,
+   "49017051081": 29.283,
+   "48954432716": 15.5,
+   "48903128768": 2.5,
+   "48897200299": 25.05,
+   "48895707151": 0.767,
+   "48893149159": 2.633,
+   "48892352009": 1.15,
+   "48677320047": 2.417,
+   "48550527808": 3.017,
+   "48470057412": 7.4,
+   "48432068607": 0.75,
+   "48237507597": 2.533,
+   "48237115470": 2.467,
+   "48236721404": 2.483,
+   "48236249313": 2.733,
+   "48235734066": 2.85,
+   "48228905122": 46.033,
+   "48228306936": 3.25,
+   "48227939710": 1.1,
+   "48223684009": 45.667,
+   "48223301890": 2.7,
+   "48220867743": 46.817,
+   "48220407701": 2.733,
+   "48217914128": 47.733,
+   "48217500817": 2.3,
+   "48217096882": 1.2,
+   "48216804751": 1.317,
+   "48215827985": 12.067,
+   "48215397852": 2.633,
+   "48197699904": 2.5,
+   "48195105330": 14.967,
+   "48166640465": 46.717,
+   "48165837257": 2.8,
+   "48144711177": 2.217,
+   "48128077444": 1.55,
+   "48127586418": 1.6,
+   "48085730169": 11.95,
+   "48064704617": 1.733,
+   "48051116274": 2.417,
+   "48045495281": 11.467,
+   "48044887719": 2.533,
+   "48036678808": 2.333,
+   "48029759966": 15.367,
+   "47935456806": 2.483,
+   "47929104757": 0.933,
+   "47557396352": 211.367,
+   "47552418059": 35.15,
+   "47056086336": 1.0,
+   "47054097244": 13.283,
+   "47053624428": 1.65,
+   "47049380663": 81.05,
+   "47049200051": 0.933,
+   "46998529785": 739.567,
+   "46998331163": 0.9,
+   "46992643491": 0.867,
+   "46961719612": 219.85,
+   "46961357693": 1.55,
+   "46955416688": 7.95,
+   "46941228328": 68.85,
+   "46940860232": 0.983,
+   "46934388054": 3.067,
+   "46930295861": 23.0,
+   "46930047183": 1.117,
+   "46907855327": 8.25,
+   "46907565829": 0.933,
+   "46871769443": 9.317,
+   "46834486074": 82.083,
+   "46834278066": 0.967,
+   "46776024414": 69.783,
+   "46775709696": 0.983,
+   "46759275496": 73.15,
+   "46753678004": 1.017,
+   "46695828840": 68.667,
+   "46694223584": 1.067,
+   "46637207433": 58.95,
+   "46636948559": 0.917,
+   "46624635943": 4.3,
+   "46623180880": 1.117,
+   "46612238390": 4.483,
+   "46611201813": 1.05,
+   "46592953095": 5.167,
+   "46592720001": 0.783,
+   "44615209522": 33.583,
+   "44609048607": 30.6,
+   "49405064009": 0.85,
+   "49404860183": 92.45,
+   "49404523451": 1.55,
+   "49374546592": null,
+   "49354875932": 0.617,
+   "49350930947": 84.817,
+   "49347774598": 79.133,
+   "49319764427": 4.467,
+   "49319558017": 72.083,
+   "49319444654": 0.383,
+   "49313747937": 74.617,
+   "49289896311": 5.533,
+   "49289738145": 66.833,
+   "49289641875": 0.433,
+   "49288012547": 0.3,
+   "49284398130": 81.367,
+   "49283603930": 0.717,
+   "49283603406": 68.383,
+   "49281411398": 39.033,
+   "49281411787": 0.517,
+   "49280983030": 0.683,
+   "49280982854": 10.2,
+   "49279117241": 5.4,
+   "49278952854": 77.217,
+   "49278871074": 0.383,
+   "49274142293": 70.433,
+   "49270756497": 0.35,
+   "49269791467": 70.183,
+   "49269569171": 4.517,
+   "49269412366": 70.817,
+   "49269336042": 0.35,
+   "49266121426": 4.25,
+   "49265969127": 71.467,
+   "49265881309": 0.4,
+   "49264790015": 65.7,
+   "49264550477": 5.15,
+   "49264494570": 2.133,
+   "49264406639": 0.417,
+   "49264371345": 56.55,
+   "49264289235": 0.383,
+   "49262333118": 30.633,
+   "49261703684": 66.333,
+   "49259139332": 0.6,
+   "49258952928": 4.4,
+   "49258818746": 0.717,
+   "49258808981": 71.333,
+   "49258782195": 81.917,
+   "49258717002": 0.433,
+   "49258418329": 4.017,
+   "49258285272": 0.5,
+   "49258273864": 21.267,
+   "49258169466": 0.467,
+   "49255666175": 4.367,
+   "49255523434": 0.267,
+   "49255512614": 2.333,
+   "49255407518": 0.483,
+   "49253813569": 79.517,
+   "49253730553": 72.55,
+   "49253688005": 26.35,
+   "49253390497": 73.45,
+   "49253115700": 0.75,
+   "49252737630": 0.517,
+   "49161723314": 0.9,
+   "49161717414": 1.033,
+   "49161711927": 0.917,
+   "49161706248": 0.783,
+   "49161700872": 0.783,
+   "49161695428": 0.833,
+   "49161689335": 0.9,
+   "49161683218": 0.883,
+   "49161676803": 0.833,
+   "49161671277": 0.983,
+   "49161665823": 0.717,
+   "49161659876": 0.967,
+   "49161654361": 0.8,
+   "49161648468": 1.05,
+   "49161642709": 0.717,
+   "49161636820": 0.85,
+   "49161630767": 0.883,
+   "49161624949": 1.117,
+   "49161618450": 0.7,
+   "49161612366": 0.817,
+   "49161606447": 1.167,
+   "49161600120": 1.017,
+   "49161593402": 0.933,
+   "49161587176": 0.917,
+   "49161580709": 0.917,
+   "49161573851": 0.883,
+   "49161566514": 0.75,
+   "49161560940": 0.667,
+   "49161555659": 1.033,
+   "49161550065": 0.933,
+   "49161544755": 0.8,
+   "49161539151": 0.783,
+   "49161533832": 0.817,
+   "49161528313": 0.867,
+   "49161522531": 0.767,
+   "49161516952": 0.9,
+   "49161511385": 1.05,
+   "49161505538": 0.817,
+   "49161499762": 0.733,
+   "49161494252": 0.833,
+   "49161488796": 0.817,
+   "49161482995": 0.783,
+   "49161336010": 4.617,
+   "49161286049": 0.583,
+   "49161254138": 66.25,
+   "49161184587": 0.267,
+   "49158556527": 0.583,
+   "49158408530": 75.633,
+   "49158312744": 0.55,
+   "49158282077": 5.5,
+   "49158201010": 70.517,
+   "49158188073": 2.35,
+   "49157190452": 4.45,
+   "49156864137": 2.9,
+   "49156508299": 4.233,
+   "49156417544": 71.483,
+   "49156366013": 0.483,
+   "49153286788": 78.25,
+   "49152908105": 76.85,
+   "49152650483": 5.633,
+   "49152585058": 71.383,
+   "49152572340": 2.083,
+   "49152557918": 1.6,
+   "49132619041": 76.75,
+   "49037880522": 0.383,
+   "49035343626": 72.45,
+   "49035100135": 9.033,
+   "49034302354": 0.267,
+   "49033825576": 0.35,
+   "49033770998": 0.4,
+   "49032762997": 4.367,
+   "49032746631": 70.95,
+   "49032632578": 20.317,
+   "49032408163": 11.8,
+   "49032324754": 3.983,
+   "49031308125": 74.933,
+   "49031013563": 77.333,
+   "49030899047": 81.75,
+   "49029681201": 4.2,
+   "49029594502": 69.233,
+   "49029554667": 0.35,
+   "49029506840": 3.55,
+   "49029409131": 12.783,
+   "49029280579": 0.467,
+   "49029263723": 5.567,
+   "49029230307": 3.583,
+   "49029153119": 0.317,
+   "49029141402": 2.017,
+   "49029036121": 0.433,
+   "49029020060": 0.333,
+   "49029002362": 2.283,
+   "49028927322": 54.633,
+   "49028876934": 5.1,
+   "49028841928": 0.383,
+   "49028051471": 34.767,
+   "49027967383": 0.267,
+   "49027942343": 0.283,
+   "49027739902": 14.0,
+   "49027376930": 75.083,
+   "49027010348": 4.417,
+   "49026967662": 83.317,
+   "49026941877": 30.817,
+   "49026383545": 17.317,
+   "49026280204": 29.283,
+   "49026227936": 66.067,
+   "49026144299": 78.65,
+   "49026084997": 0.3,
+   "49026057601": 67.15,
+   "49026053252": 72.417,
+   "49025994905": 4.967,
+   "49025542863": 42.567,
+   "49025504823": 0.317,
+   "49025218094": 4.717,
+   "49025058263": 53.883,
+   "49024719796": 3.717,
+   "49024524462": 74.283,
+   "49024511947": 78.25,
+   "49024315690": 73.1,
+   "49023440902": 76.867,
+   "49023260787": 80.55,
+   "49023198306": 40.217,
+   "49022731660": 4.583,
+   "49022690657": 72.183,
+   "49022510790": 68.4,
+   "49022492026": 5.2,
+   "49022442582": 0.317,
+   "49022380378": 2.917,
+   "49022277434": 1.783,
+   "49022176169": 0.35,
+   "49021624045": 4.7,
+   "49021548175": 72.733,
+   "49021367675": 56.033,
+   "49021348284": 1.917,
+   "49021312015": 50.6,
+   "49021295397": 4.317,
+   "49021264990": 0.317,
+   "49021106002": 37.917,
+   "49020976065": 2.1,
+   "49020870828": 0.383,
+   "49020870002": 7.383,
+   "49020828570": 69.35,
+   "49020594757": 10.667,
+   "49020481724": 8.167,
+   "49020248387": 57.45,
+   "49019935774": 30.333
   },
   "causa_por_run": {},
   "desglose_por_run": {
@@ -9291,6 +11667,1496 @@
     659.283,
     7.333,
     426.867
+   ],
+   "49354867587": [
+    439.267,
+    31.133,
+    225.967
+   ],
+   "49326090287": [
+    166.483,
+    4.0,
+    57.1
+   ],
+   "49295648121": [
+    156.567,
+    4.85,
+    48.817
+   ],
+   "49289755211": [
+    15.433,
+    0.0,
+    0.433
+   ],
+   "49271123530": [
+    268.9,
+    19.067,
+    173.667
+   ],
+   "49265991381": [
+    26.6,
+    0.0,
+    5.633
+   ],
+   "49032700081": [
+    27.167,
+    0.0,
+    11.35
+   ],
+   "49018862259": [
+    7.633,
+    0.0,
+    3.433
+   ],
+   "49017051081": [
+    26.683,
+    0.0,
+    11.033
+   ],
+   "48954432716": [
+    15.433,
+    0.0,
+    0.483
+   ],
+   "48903128768": [
+    2.35,
+    0.0,
+    0.9
+   ],
+   "48897200299": [
+    22.617,
+    0.0,
+    10.183
+   ],
+   "48895707151": [
+    0.7,
+    0.0,
+    0.417
+   ],
+   "48893149159": [
+    2.45,
+    0.0,
+    0.967
+   ],
+   "48892352009": [
+    1.067,
+    0.0,
+    0.7
+   ],
+   "48677320047": [
+    2.25,
+    0.0,
+    0.85
+   ],
+   "48550527808": [
+    2.8,
+    0.0,
+    1.133
+   ],
+   "48470057412": [
+    7.067,
+    0.0,
+    1.6
+   ],
+   "48432068607": [
+    0.667,
+    0.0,
+    0.517
+   ],
+   "48237507597": [
+    2.417,
+    0.0,
+    0.883
+   ],
+   "48237115470": [
+    2.3,
+    0.0,
+    0.9
+   ],
+   "48236721404": [
+    2.3,
+    0.0,
+    1.033
+   ],
+   "48236249313": [
+    2.567,
+    0.0,
+    0.95
+   ],
+   "48235734066": [
+    2.65,
+    0.0,
+    1.117
+   ],
+   "48228905122": [
+    43.783,
+    0.0,
+    12.567
+   ],
+   "48228306936": [
+    3.067,
+    0.0,
+    0.95
+   ],
+   "48227939710": [
+    0.983,
+    0.0,
+    0.65
+   ],
+   "48223684009": [
+    43.2,
+    0.0,
+    12.883
+   ],
+   "48223301890": [
+    2.517,
+    0.0,
+    1.0
+   ],
+   "48220867743": [
+    44.483,
+    0.0,
+    12.283
+   ],
+   "48220407701": [
+    2.517,
+    0.0,
+    1.0
+   ],
+   "48217914128": [
+    45.283,
+    0.0,
+    13.15
+   ],
+   "48217500817": [
+    2.133,
+    0.0,
+    0.833
+   ],
+   "48217096882": [
+    1.033,
+    0.0,
+    0.7
+   ],
+   "48216804751": [
+    1.183,
+    0.0,
+    0.8
+   ],
+   "48215827985": [
+    11.5,
+    0.0,
+    2.35
+   ],
+   "48215397852": [
+    2.417,
+    0.0,
+    1.0
+   ],
+   "48197699904": [
+    2.3,
+    0.0,
+    0.933
+   ],
+   "48195105330": [
+    14.733,
+    0.0,
+    1.133
+   ],
+   "48166640465": [
+    44.133,
+    0.0,
+    13.0
+   ],
+   "48165837257": [
+    2.617,
+    0.0,
+    1.0
+   ],
+   "48144711177": [
+    2.033,
+    0.0,
+    0.95
+   ],
+   "48128077444": [
+    1.383,
+    0.0,
+    0.883
+   ],
+   "48127586418": [
+    1.383,
+    0.0,
+    0.917
+   ],
+   "48085730169": [
+    11.767,
+    0.0,
+    0.933
+   ],
+   "48064704617": [
+    1.517,
+    0.0,
+    1.0
+   ],
+   "48051116274": [
+    2.183,
+    0.0,
+    0.883
+   ],
+   "48045495281": [
+    11.233,
+    0.0,
+    1.333
+   ],
+   "48044887719": [
+    2.317,
+    0.0,
+    0.967
+   ],
+   "48036678808": [
+    2.25,
+    0.0,
+    0.85
+   ],
+   "48029759966": [
+    15.233,
+    0.0,
+    0.483
+   ],
+   "47935456806": [
+    2.267,
+    0.0,
+    0.967
+   ],
+   "47929104757": [
+    0.817,
+    0.0,
+    0.567
+   ],
+   "47557396352": [
+    205.25,
+    3.483,
+    103.75
+   ],
+   "47552418059": [
+    32.017,
+    0.0,
+    13.667
+   ],
+   "47056086336": [
+    0.9,
+    0.0,
+    0.517
+   ],
+   "47054097244": [
+    13.167,
+    0.0,
+    0.617
+   ],
+   "47053624428": [
+    1.55,
+    0.0,
+    1.033
+   ],
+   "47049380663": [
+    77.933,
+    0.417,
+    48.567
+   ],
+   "47049200051": [
+    0.883,
+    0.0,
+    0.517
+   ],
+   "46998529785": [
+    715.05,
+    6.983,
+    496.617
+   ],
+   "46998331163": [
+    0.817,
+    0.0,
+    0.467
+   ],
+   "46992643491": [
+    0.767,
+    0.0,
+    0.533
+   ],
+   "46961719612": [
+    208.817,
+    0.033,
+    135.983
+   ],
+   "46961357693": [
+    1.45,
+    0.0,
+    0.483
+   ],
+   "46955416688": [
+    7.817,
+    0.0,
+    0.717
+   ],
+   "46941228328": [
+    66.65,
+    1.683,
+    35.633
+   ],
+   "46940860232": [
+    0.883,
+    0.0,
+    0.483
+   ],
+   "46934388054": [
+    2.683,
+    0.0,
+    1.55
+   ],
+   "46930295861": [
+    22.017,
+    0.167,
+    16.217
+   ],
+   "46930047183": [
+    0.983,
+    0.0,
+    0.583
+   ],
+   "46907855327": [
+    7.317,
+    0.0,
+    3.467
+   ],
+   "46907565829": [
+    0.867,
+    0.0,
+    0.517
+   ],
+   "46871769443": [
+    9.2,
+    0.0,
+    0.6
+   ],
+   "46834486074": [
+    80.95,
+    3.333,
+    17.217
+   ],
+   "46834278066": [
+    0.883,
+    0.0,
+    0.55
+   ],
+   "46776024414": [
+    68.283,
+    0.317,
+    23.733
+   ],
+   "46775709696": [
+    0.867,
+    0.0,
+    0.533
+   ],
+   "46759275496": [
+    71.933,
+    0.35,
+    22.633
+   ],
+   "46753678004": [
+    0.917,
+    0.0,
+    0.583
+   ],
+   "46695828840": [
+    67.733,
+    0.0,
+    10.467
+   ],
+   "46694223584": [
+    0.967,
+    0.0,
+    0.533
+   ],
+   "46637207433": [
+    58.5,
+    0.0,
+    2.733
+   ],
+   "46636948559": [
+    0.85,
+    0.0,
+    0.533
+   ],
+   "46624635943": [
+    3.917,
+    0.0,
+    2.1
+   ],
+   "46623180880": [
+    0.983,
+    0.0,
+    0.6
+   ],
+   "46612238390": [
+    4.1,
+    0.0,
+    2.233
+   ],
+   "46611201813": [
+    0.917,
+    0.0,
+    0.633
+   ],
+   "46592953095": [
+    4.817,
+    0.0,
+    2.55
+   ],
+   "46592720001": [
+    0.7,
+    0.0,
+    0.483
+   ],
+   "44615209522": [
+    32.183,
+    0.7,
+    24.467
+   ],
+   "44609048607": [
+    28.9,
+    0.7,
+    22.067
+   ],
+   "49405064009": [
+    0.8,
+    0.0,
+    0.017
+   ],
+   "49404860183": [
+    91.733,
+    0.0,
+    4.533
+   ],
+   "49404523451": [
+    1.517,
+    0.0,
+    0.017
+   ],
+   "49354875932": [
+    0.583,
+    0.0,
+    0.55
+   ],
+   "49350930947": [
+    84.25,
+    0.0,
+    2.617
+   ],
+   "49347774598": [
+    78.583,
+    0.0,
+    2.95
+   ],
+   "49319764427": [
+    4.217,
+    0.0,
+    1.433
+   ],
+   "49319558017": [
+    71.633,
+    0.0,
+    2.233
+   ],
+   "49319444654": [
+    0.333,
+    0.0,
+    0.233
+   ],
+   "49313747937": [
+    74.017,
+    0.0,
+    2.883
+   ],
+   "49289896311": [
+    5.317,
+    0.0,
+    1.433
+   ],
+   "49289738145": [
+    66.333,
+    0.0,
+    2.5
+   ],
+   "49289641875": [
+    0.417,
+    0.0,
+    0.283
+   ],
+   "49288012547": [
+    0.267,
+    0.0,
+    0.233
+   ],
+   "49284398130": [
+    80.85,
+    0.0,
+    2.633
+   ],
+   "49283603930": [
+    0.583,
+    0.0,
+    0.483
+   ],
+   "49283603406": [
+    67.767,
+    0.0,
+    3.133
+   ],
+   "49281411398": [
+    38.45,
+    0.0,
+    3.217
+   ],
+   "49281411787": [
+    0.433,
+    0.0,
+    0.367
+   ],
+   "49280983030": [
+    0.567,
+    0.0,
+    0.483
+   ],
+   "49280982854": [
+    9.667,
+    0.0,
+    2.433
+   ],
+   "49279117241": [
+    5.2,
+    0.0,
+    1.233
+   ],
+   "49278952854": [
+    76.7,
+    0.0,
+    2.417
+   ],
+   "49278871074": [
+    0.35,
+    0.0,
+    0.233
+   ],
+   "49274142293": [
+    69.783,
+    0.0,
+    2.65
+   ],
+   "49270756497": [
+    0.25,
+    0.0,
+    0.183
+   ],
+   "49269791467": [
+    69.65,
+    0.0,
+    2.717
+   ],
+   "49269569171": [
+    4.267,
+    0.0,
+    1.417
+   ],
+   "49269412366": [
+    70.433,
+    0.0,
+    2.2
+   ],
+   "49269336042": [
+    0.317,
+    0.0,
+    0.2
+   ],
+   "49266121426": [
+    4.05,
+    0.0,
+    1.3
+   ],
+   "49265969127": [
+    70.967,
+    0.0,
+    2.4
+   ],
+   "49265881309": [
+    0.367,
+    0.0,
+    0.233
+   ],
+   "49264790015": [
+    65.15,
+    0.0,
+    2.583
+   ],
+   "49264550477": [
+    4.883,
+    0.0,
+    1.833
+   ],
+   "49264494570": [
+    1.917,
+    0.0,
+    1.133
+   ],
+   "49264406639": [
+    0.383,
+    0.0,
+    0.233
+   ],
+   "49264371345": [
+    56.0,
+    0.0,
+    2.817
+   ],
+   "49264289235": [
+    0.333,
+    0.0,
+    0.183
+   ],
+   "49262333118": [
+    30.183,
+    0.0,
+    1.9
+   ],
+   "49261703684": [
+    65.733,
+    0.0,
+    3.017
+   ],
+   "49259139332": [
+    0.583,
+    0.0,
+    0.25
+   ],
+   "49258952928": [
+    4.2,
+    0.0,
+    1.417
+   ],
+   "49258818746": [
+    0.65,
+    0.0,
+    0.35
+   ],
+   "49258808981": [
+    70.833,
+    0.0,
+    2.6
+   ],
+   "49258782195": [
+    81.217,
+    0.0,
+    2.633
+   ],
+   "49258717002": [
+    0.383,
+    0.0,
+    0.25
+   ],
+   "49258418329": [
+    3.817,
+    0.0,
+    1.233
+   ],
+   "49258285272": [
+    0.417,
+    0.0,
+    0.233
+   ],
+   "49258273864": [
+    20.717,
+    0.0,
+    2.583
+   ],
+   "49258169466": [
+    0.417,
+    0.0,
+    0.283
+   ],
+   "49255666175": [
+    4.15,
+    0.0,
+    1.317
+   ],
+   "49255523434": [
+    0.233,
+    0.0,
+    0.2
+   ],
+   "49255512614": [
+    2.083,
+    0.0,
+    1.117
+   ],
+   "49255407518": [
+    0.45,
+    0.0,
+    0.3
+   ],
+   "49253813569": [
+    78.95,
+    0.0,
+    2.7
+   ],
+   "49253730553": [
+    72.0,
+    0.0,
+    2.8
+   ],
+   "49253688005": [
+    25.9,
+    0.0,
+    1.9
+   ],
+   "49253390497": [
+    72.95,
+    0.0,
+    2.533
+   ],
+   "49253115700": [
+    0.683,
+    0.0,
+    0.433
+   ],
+   "49252737630": [
+    0.417,
+    0.0,
+    0.267
+   ],
+   "49161723314": [
+    0.85,
+    0.0,
+    0.333
+   ],
+   "49161717414": [
+    0.967,
+    0.0,
+    0.417
+   ],
+   "49161711927": [
+    0.867,
+    0.0,
+    0.317
+   ],
+   "49161706248": [
+    0.767,
+    0.0,
+    0.283
+   ],
+   "49161700872": [
+    0.767,
+    0.0,
+    0.3
+   ],
+   "49161695428": [
+    0.8,
+    0.0,
+    0.25
+   ],
+   "49161689335": [
+    0.85,
+    0.0,
+    0.333
+   ],
+   "49161683218": [
+    0.833,
+    0.0,
+    0.3
+   ],
+   "49161676803": [
+    0.8,
+    0.0,
+    0.267
+   ],
+   "49161671277": [
+    0.917,
+    0.0,
+    0.4
+   ],
+   "49161665823": [
+    0.667,
+    0.0,
+    0.217
+   ],
+   "49161659876": [
+    0.917,
+    0.0,
+    0.35
+   ],
+   "49161654361": [
+    0.767,
+    0.0,
+    0.267
+   ],
+   "49161648468": [
+    0.983,
+    0.0,
+    0.367
+   ],
+   "49161642709": [
+    0.683,
+    0.0,
+    0.25
+   ],
+   "49161636820": [
+    0.783,
+    0.0,
+    0.283
+   ],
+   "49161630767": [
+    0.833,
+    0.0,
+    0.333
+   ],
+   "49161624949": [
+    1.05,
+    0.0,
+    0.417
+   ],
+   "49161618450": [
+    0.65,
+    0.0,
+    0.233
+   ],
+   "49161612366": [
+    0.767,
+    0.0,
+    0.217
+   ],
+   "49161606447": [
+    1.1,
+    0.0,
+    0.333
+   ],
+   "49161600120": [
+    0.95,
+    0.0,
+    0.283
+   ],
+   "49161593402": [
+    0.867,
+    0.0,
+    0.317
+   ],
+   "49161587176": [
+    0.85,
+    0.0,
+    0.317
+   ],
+   "49161580709": [
+    0.867,
+    0.0,
+    0.267
+   ],
+   "49161573851": [
+    0.85,
+    0.0,
+    0.317
+   ],
+   "49161566514": [
+    0.717,
+    0.0,
+    0.25
+   ],
+   "49161560940": [
+    0.633,
+    0.0,
+    0.233
+   ],
+   "49161555659": [
+    0.983,
+    0.0,
+    0.333
+   ],
+   "49161550065": [
+    0.867,
+    0.0,
+    0.283
+   ],
+   "49161544755": [
+    0.767,
+    0.0,
+    0.267
+   ],
+   "49161539151": [
+    0.767,
+    0.0,
+    0.3
+   ],
+   "49161533832": [
+    0.8,
+    0.0,
+    0.267
+   ],
+   "49161528313": [
+    0.833,
+    0.0,
+    0.283
+   ],
+   "49161522531": [
+    0.733,
+    0.0,
+    0.233
+   ],
+   "49161516952": [
+    0.833,
+    0.0,
+    0.317
+   ],
+   "49161511385": [
+    0.983,
+    0.0,
+    0.4
+   ],
+   "49161505538": [
+    0.75,
+    0.0,
+    0.233
+   ],
+   "49161499762": [
+    0.683,
+    0.0,
+    0.217
+   ],
+   "49161494252": [
+    0.8,
+    0.0,
+    0.267
+   ],
+   "49161488796": [
+    0.783,
+    0.0,
+    0.317
+   ],
+   "49161482995": [
+    0.75,
+    0.0,
+    0.3
+   ],
+   "49161336010": [
+    4.367,
+    0.0,
+    1.367
+   ],
+   "49161286049": [
+    0.533,
+    0.0,
+    0.3
+   ],
+   "49161254138": [
+    65.8,
+    0.0,
+    2.05
+   ],
+   "49161184587": [
+    0.217,
+    0.0,
+    0.183
+   ],
+   "49158556527": [
+    0.45,
+    0.0,
+    0.183
+   ],
+   "49158408530": [
+    74.933,
+    0.0,
+    2.8
+   ],
+   "49158312744": [
+    0.467,
+    0.0,
+    0.2
+   ],
+   "49158282077": [
+    5.317,
+    0.0,
+    1.317
+   ],
+   "49158201010": [
+    70.033,
+    0.0,
+    2.567
+   ],
+   "49158188073": [
+    1.833,
+    0.0,
+    1.6
+   ],
+   "49157190452": [
+    4.217,
+    0.0,
+    1.55
+   ],
+   "49156864137": [
+    2.883,
+    0.0,
+    0.217
+   ],
+   "49156508299": [
+    4.017,
+    0.0,
+    1.317
+   ],
+   "49156417544": [
+    70.95,
+    0.0,
+    2.433
+   ],
+   "49156366013": [
+    0.417,
+    0.0,
+    0.333
+   ],
+   "49153286788": [
+    77.7,
+    0.0,
+    2.417
+   ],
+   "49152908105": [
+    76.233,
+    0.0,
+    2.3
+   ],
+   "49152650483": [
+    5.35,
+    0.0,
+    1.433
+   ],
+   "49152585058": [
+    70.8,
+    0.0,
+    2.4
+   ],
+   "49152572340": [
+    1.317,
+    0.0,
+    1.25
+   ],
+   "49152557918": [
+    1.167,
+    0.0,
+    1.05
+   ],
+   "49132619041": [
+    76.233,
+    0.0,
+    2.95
+   ],
+   "49037880522": [
+    0.317,
+    0.0,
+    0.25
+   ],
+   "49035343626": [
+    71.883,
+    0.0,
+    2.683
+   ],
+   "49035100135": [
+    8.6,
+    0.0,
+    2.217
+   ],
+   "49034302354": [
+    0.217,
+    0.0,
+    0.183
+   ],
+   "49033825576": [
+    0.3,
+    0.0,
+    0.233
+   ],
+   "49033770998": [
+    0.367,
+    0.0,
+    0.267
+   ],
+   "49032762997": [
+    4.15,
+    0.0,
+    1.25
+   ],
+   "49032746631": [
+    70.3,
+    0.0,
+    3.15
+   ],
+   "49032632578": [
+    20.1,
+    0.0,
+    1.1
+   ],
+   "49032408163": [
+    11.25,
+    0.0,
+    2.183
+   ],
+   "49032324754": [
+    3.533,
+    0.0,
+    2.233
+   ],
+   "49031308125": [
+    74.267,
+    0.0,
+    2.983
+   ],
+   "49031013563": [
+    76.6,
+    0.0,
+    3.267
+   ],
+   "49030899047": [
+    81.083,
+    0.0,
+    2.9
+   ],
+   "49029681201": [
+    4.033,
+    0.0,
+    1.35
+   ],
+   "49029594502": [
+    68.75,
+    0.0,
+    2.317
+   ],
+   "49029554667": [
+    0.3,
+    0.0,
+    0.217
+   ],
+   "49029506840": [
+    3.333,
+    0.0,
+    1.4
+   ],
+   "49029409131": [
+    12.383,
+    0.0,
+    2.383
+   ],
+   "49029280579": [
+    0.4,
+    0.0,
+    0.267
+   ],
+   "49029263723": [
+    5.133,
+    0.0,
+    2.117
+   ],
+   "49029230307": [
+    3.083,
+    0.0,
+    1.067
+   ],
+   "49029153119": [
+    0.283,
+    0.0,
+    0.183
+   ],
+   "49029141402": [
+    1.767,
+    0.0,
+    0.967
+   ],
+   "49029036121": [
+    0.383,
+    0.0,
+    0.267
+   ],
+   "49029020060": [
+    0.283,
+    0.0,
+    0.25
+   ],
+   "49029002362": [
+    2.067,
+    0.0,
+    1.183
+   ],
+   "49028927322": [
+    54.033,
+    0.0,
+    2.867
+   ],
+   "49028876934": [
+    3.65,
+    0.0,
+    0.967
+   ],
+   "49028841928": [
+    0.317,
+    0.0,
+    0.233
+   ],
+   "49028051471": [
+    34.25,
+    0.0,
+    2.15
+   ],
+   "49027967383": [
+    0.2,
+    0.0,
+    0.167
+   ],
+   "49027942343": [
+    0.267,
+    0.0,
+    0.2
+   ],
+   "49027739902": [
+    13.567,
+    0.0,
+    2.15
+   ],
+   "49027376930": [
+    74.4,
+    0.0,
+    3.467
+   ],
+   "49027010348": [
+    4.15,
+    0.0,
+    1.233
+   ],
+   "49026967662": [
+    82.717,
+    0.0,
+    3.1
+   ],
+   "49026941877": [
+    30.467,
+    0.0,
+    1.75
+   ],
+   "49026383545": [
+    16.883,
+    0.0,
+    2.25
+   ],
+   "49026280204": [
+    28.833,
+    0.0,
+    1.933
+   ],
+   "49026227936": [
+    65.417,
+    0.0,
+    3.05
+   ],
+   "49026144299": [
+    78.067,
+    0.0,
+    2.633
+   ],
+   "49026084997": [
+    0.267,
+    0.0,
+    0.183
+   ],
+   "49026057601": [
+    66.55,
+    0.0,
+    2.533
+   ],
+   "49026053252": [
+    71.85,
+    0.0,
+    2.617
+   ],
+   "49025994905": [
+    4.733,
+    0.0,
+    1.383
+   ],
+   "49025542863": [
+    42.05,
+    0.0,
+    2.283
+   ],
+   "49025504823": [
+    0.283,
+    0.0,
+    0.183
+   ],
+   "49025218094": [
+    4.417,
+    0.0,
+    1.45
+   ],
+   "49025058263": [
+    52.667,
+    0.0,
+    2.667
+   ],
+   "49024719796": [
+    3.65,
+    0.0,
+    0.25
+   ],
+   "49024524462": [
+    73.633,
+    0.0,
+    3.033
+   ],
+   "49024511947": [
+    77.717,
+    0.0,
+    2.683
+   ],
+   "49024315690": [
+    72.55,
+    0.0,
+    2.533
+   ],
+   "49023440902": [
+    76.383,
+    0.0,
+    2.4
+   ],
+   "49023260787": [
+    79.95,
+    0.0,
+    3.133
+   ],
+   "49023198306": [
+    39.583,
+    0.0,
+    2.7
+   ],
+   "49022731660": [
+    4.417,
+    0.0,
+    1.433
+   ],
+   "49022690657": [
+    71.617,
+    0.0,
+    3.25
+   ],
+   "49022510790": [
+    67.783,
+    0.0,
+    2.883
+   ],
+   "49022492026": [
+    4.883,
+    0.0,
+    2.6
+   ],
+   "49022442582": [
+    0.283,
+    0.0,
+    0.2
+   ],
+   "49022380378": [
+    2.683,
+    0.0,
+    1.367
+   ],
+   "49022277434": [
+    1.6,
+    0.0,
+    0.933
+   ],
+   "49022176169": [
+    0.317,
+    0.0,
+    0.217
+   ],
+   "49021624045": [
+    4.5,
+    0.0,
+    1.317
+   ],
+   "49021548175": [
+    72.1,
+    0.0,
+    2.817
+   ],
+   "49021367675": [
+    55.567,
+    0.0,
+    2.45
+   ],
+   "49021348284": [
+    1.767,
+    0.0,
+    1.0
+   ],
+   "49021312015": [
+    50.067,
+    0.0,
+    2.667
+   ],
+   "49021295397": [
+    4.067,
+    0.0,
+    1.2
+   ],
+   "49021264990": [
+    0.283,
+    0.0,
+    0.183
+   ],
+   "49021106002": [
+    37.483,
+    0.0,
+    2.35
+   ],
+   "49020976065": [
+    1.933,
+    0.0,
+    1.05
+   ],
+   "49020870828": [
+    0.333,
+    0.0,
+    0.217
+   ],
+   "49020870002": [
+    7.017,
+    0.0,
+    2.333
+   ],
+   "49020828570": [
+    68.817,
+    0.0,
+    2.9
+   ],
+   "49020594757": [
+    10.217,
+    0.0,
+    2.517
+   ],
+   "49020481724": [
+    7.717,
+    0.0,
+    2.467
+   ],
+   "49020248387": [
+    57.033,
+    0.0,
+    2.4
+   ],
+   "49019935774": [
+    29.967,
+    0.0,
+    2.017
    ]
   }
  }
