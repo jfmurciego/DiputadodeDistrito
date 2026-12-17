@@ -1907,3 +1907,5 @@ c2fd99347e873dc5376ca0ba66063faafe49cfb8e1d404d9952d49389289b196	5112	archivo/le
 027fe2d4441fe866bb051e003bed54c506960184670ebc49595dedbca7b94bf1	3781	archivo/legacy/workflows/metricas-proceso_v1.0.1_20261110.yml
 # 2026-12-13: copia no citada, retirada para dejar sitio a la de p70-archivo 1.7.0 (límite de test_t585). Recuperar: git show 812de98997e7691a6eec6a13c71c97b7065c227e:<ruta>.
 c503d22d6effae9066d74fe74c8841937edf4a7cf588b1db1f928b3723c58511	4198	archivo/legacy/workflows/numerar-registro_v1.0.1_20261110.yml
+# 2026-12-17: copia de la 1.5.6 ya no citada (la 1.5.8 apunta a la 1.5.7), retirada por el límite de test_t585. Recuperar: git show 86d9ef58370ecf6c74a430c820c82a73b386565f:<ruta>.
+9a47fc644a2358dab2ff265daad4e89e97e5e1a7e6ee5860ca4660f081c6e118	73230	archivo/legacy/workflows/p00-campana_v1.5.6_20261210.yml
