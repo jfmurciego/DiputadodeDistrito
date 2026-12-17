@@ -94,6 +94,24 @@ class ConCampana(unittest.TestCase):
                     self.assertEqual(job["steps"][-1]["if"], "${{ success() && inputs.campana }}")
                     self.assertEqual(orden_de(job["steps"][cred + 1]["run"]), orden_de(job["steps"][-1]["run"]))
 
+    def test_control_negativo_p11_registrar(self):
+        """T-673: `deshacer` sustituye p11 por un volcado; la mutación va sobre el job real `p11_registrar` (registro atómico)."""
+        def malos(d):
+            job = d["jobs"]["p11_registrar"]
+            nombres = [s.get("name") for s in job["steps"]]
+            cred = nombres.index("Credencial de registro")
+            atom = next(i for i, s in enumerate(job["steps"]) if "registrar_preparacion_atomica" in str(s.get("run", "")))
+            return [job["steps"][cred].get("if") != SOLO_SIN_CAMPANA, nombres[cred + 1] != ENSAYO, atom < nombres.index(ENSAYO),
+                    nombres[-1] != CAPTURA, "!inputs.campana" in job["if"]]
+        self.assertEqual(malos(self.docs["p10-fuentes"]), [False] * 5)
+        for muta in (lambda j: j["steps"][[s.get("name") for s in j["steps"]].index("Credencial de registro")].pop("if"),
+                     lambda j: j["steps"].insert(0, j["steps"].pop(next(i for i, s in enumerate(j["steps"]) if "registrar_preparacion_atomica" in str(s.get("run", ""))))),
+                     lambda j: j["steps"].pop(),
+                     lambda j: j.__setitem__("if", j["if"][:-3] + " && !inputs.campana }}")):
+            d = copy.deepcopy(self.docs["p10-fuentes"])
+            muta(d["jobs"]["p11_registrar"])
+            self.assertTrue(any(malos(d)))
+
     def test_el_orden_crece_en_la_cadena(self):
         ordenes = [orden_de(next(s for s in pasos(self.docs[n], j) if s.get("name") == ENSAYO)["run"])
                    for n, jobs in JOBS.items() for j in jobs if j in self.docs[n]["jobs"]]  # T-673: sin p11_generation_pending

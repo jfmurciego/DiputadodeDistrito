@@ -233,6 +233,38 @@ class Registro(Base):
         self.assertEqual(registro_sin_condicion(docs), [("p20-distritos", "m05", "intruso"), ("p20-distritos", "registrar")])
 
 
+class RegistroAtomicoP11(unittest.TestCase):
+    """T-673: `_t673.deshacer` sustituye p11 por un volcado fijo, así que las equivalencias no ven `p11_registrar`; estas reglas
+    miran el fichero real: el paso que invoca `registrar_preparacion_atomica` pasa `--campana` (ensayo) y va tras el ensayo."""
+
+    @staticmethod
+    def problemas(d):
+        pasos = d["jobs"]["p11_registrar"]["steps"]
+        i = [k for k, s in enumerate(pasos) if "herramientas.registrar_preparacion_atomica" in str(s.get("run", ""))]
+        if len(i) != 1:
+            return ["no hay exactamente un paso atómico"]
+        out = []
+        run = pasos[i[0]]["run"]
+        if '"${campana_args[@]}"' not in run or "campana_args=(--campana)" not in run or "CAMPANA" not in (pasos[i[0]].get("env") or {}):
+            out.append("el paso atómico no recibe la campaña")
+        if not any(s.get("name") == "Registro en ensayo (campaña)" for s in pasos[:i[0]]):
+            out.append("el paso atómico no va tras el ensayo")
+        return out
+
+    def test_real_sin_problemas(self):
+        self.assertEqual(self.problemas(leer("p10-fuentes")), [])
+
+    def test_control_negativo_atomico(self):
+        d = leer("p10-fuentes")
+        paso = next(s for s in d["jobs"]["p11_registrar"]["steps"] if "registrar_preparacion_atomica" in str(s.get("run", "")))
+        paso["run"] = paso["run"].replace('"${campana_args[@]}" ', "")  # mutación: el registro atómico ignora la campaña
+        self.assertEqual(self.problemas(d), ["el paso atómico no recibe la campaña"])
+        d = leer("p10-fuentes")
+        pasos = d["jobs"]["p11_registrar"]["steps"]
+        pasos[:] = [s for s in pasos if s.get("name") != "Registro en ensayo (campaña)"]  # mutación: sin ensayo
+        self.assertEqual(self.problemas(d), ["el paso atómico no va tras el ensayo"])
+
+
 class RutaDeCampana(Base):
     def test_cada_cadena_es_una_serie(self):
         self.assertEqual(paralelos(ruta_de_campana(self.docs["p20-distritos"])), [])
