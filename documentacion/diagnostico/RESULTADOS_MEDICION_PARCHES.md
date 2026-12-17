@@ -43,3 +43,10 @@ Se apagaron a la vez P33, P34, P35, P36, P39 y P41 con `motor/configuracion/medi
 | aut14 | M05 NO_FEASIBLE_REPAIR_FOUND, 1 violación dura (job 154189708721). Al menos uno de P33, P36, P39 o P41 es necesario en Murcia (Beniel); no se aisló cuál. nac30 pasa sin P33, así que lo más probable es P41 (ancla del municipio exento de Beniel) |
 
 Lectura: en siete territorios las heurísticas apagadas no cambian la aceptación de M05. Para decidir su retirada falta (1) comparar el mapa con el publicado y (2) aislar el parche necesario en aut14. P37, P38, P40 y P42: sin medir.
+
+## Aislamiento en Murcia (aut14) y P40
+
+- **aut14, un parche apagado cada vez** (ramas `claude/medicion-aut14-p41` y `-p33`): con solo P41 apagado, M05 da NO_FEASIBLE_REPAIR_FOUND con 1 violación dura (run 50048440565, job 154310177254): **P41 es necesario** (ancla del municipio exento de Beniel). Con solo P33 y P34 apagados, M05 se acepta y P26 consolida (run 50056051855, job 154338689304): **P33 y P34 no hacen falta en Murcia**. P36 y P39 no se aislaron (no hacía falta tras P41).
+- **P40, reparación de población apagada** (rama `claude/medicion-p40`, run 50067952404): aut14, nac03, nac08, nac11, nac29, nac36 y aut16: M05 aceptado, sin violaciones duras, P26 en verde (job P25 de aut16: 154419729448). La reparación configurada por contrato no es necesaria para que M05 acepte en esos siete. Mapa sin comparar con el publicado.
+- **Siguen sin medir**: P29, P37, P38, P42, P46 (P37 y P38 están entrelazados con la búsqueda; P42 es una limitación del resolutor; P46 exige las secciones de los 52 mapas).
+- **Pendiente para decidir retirada** (todos los candidatos): comparar el mapa con el publicado; el registro durable de las ramas `claude/medicion-*` cae en el entorno `publicacion`.
