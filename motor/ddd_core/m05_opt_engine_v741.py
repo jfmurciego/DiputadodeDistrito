@@ -116,6 +116,9 @@ def bounds_move_ok(old, new, floor, cap):
     """7.4.4: un distrito dentro de [suelo, techo] no puede salir; uno que ya está fuera solo admite
     movimientos que reduzcan estrictamente su violación (en 7.4.3 un distrito sobre el techo no podía ceder)."""
     viol_new = max(0.0, floor - new, new - cap)
+    from ddd_core.medicion_parches import apagado  # medición P38: sin él, como en 7.4.3 (solo se acepta quedar dentro)
+    if apagado("P38"):
+        return viol_new == 0
     return viol_new == 0 or viol_new < max(0.0, floor - old, old - cap)
 
 
