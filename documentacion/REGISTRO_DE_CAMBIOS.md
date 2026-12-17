@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1131
+Versión: 1.0.1132
 Fecha: 2026-12-17
-Alcance: T-000 — Filas obsoletas de la cola real de PLAN.md (propuesta al Planificador)
+Alcance: Motor de mapas — Aislamiento en Murcia y medición de P40
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-project-thread-8xc02l.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:f31a71b298f62e3f3d7386aa197a881b8de1af06
+Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-resultados-aislados-p40.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:9dad65003df8f081b44e6b32dbda99697a20893d
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:f31a71b298f62e3f3d7386aa197a881b8de1af06
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1132 · [2026-12-17 — Motor de mapas — Aislamiento en Murcia y medición de P40](registro/2026-12-17_claude-resultados-aislados-p40.md)
 - 1.0.1131 · [2026-12-17 — T-000 — Filas obsoletas de la cola real de PLAN.md (propuesta al Planificador)](registro/2026-12-17_claude-project-thread-8xc02l.md)
 - 1.0.1130 · [2026-12-11 — T-000 — Experiencia de sesión del Operador](registro/2026-12-11_docs-experiencia-2026-12-11.md)
 - 1.0.1129 · [2026-12-17 — Motor de mapas — Resultados del lote 3 de medición de parches](registro/2026-12-17_claude-resultados-lote3.md)
