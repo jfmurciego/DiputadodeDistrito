@@ -68,7 +68,7 @@
   "territorios": 142,
   "productos": 690,
   "errores": 0,
-  "avisos": 120
+  "avisos": 121
  },
  "territorios": {
   "andalucia": {
@@ -1642,11 +1642,11 @@
   },
   "aut14": {
    "fuente_territorial": {
-    "run_id": "49326090287",
+    "run_id": "50067952404",
     "package_sha256": "d2b63491275a270210ee326443d3ce9d7223ab3a6155a2d58e58ffc7b67e3046",
     "artifact_sha256": "2704b939ce399641b9b2c5f62459b456aa106702c35521885a554e95a7e9c23a",
     "territorial_identity_sha256": "d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3",
-    "receipt_path": "territorios/aut14/evidencia/fuentes_territoriales/2025/d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3/49326090287/receipt.json",
+    "receipt_path": "territorios/aut14/evidencia/fuentes_territoriales/2025/d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3/50067952404/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
@@ -1696,12 +1696,7 @@
       "blob_sha": "370774f165240654f2b135bf6397ee5c08c9047a",
       "ruta": null
      },
-     "copias_r2": [
-      {
-       "url": "r2://ddd-research-archive/interno/estados/autonomicas/region-de-murcia/ultimo/minimo-m06.zip",
-       "sha256": "7d11cb216c8f59133e191ddbcc5ee459d8f699385bef3feb42d456c8bacf7cf8"
-      }
-     ],
+     "copias_r2": [],
      "publicacion": "PUBLICABLE"
     },
     {
@@ -1842,11 +1837,11 @@
   },
   "aut16": {
    "fuente_territorial": {
-    "run_id": "43747089801",
+    "run_id": "50067952404",
     "package_sha256": "8d487ba8cc73c393a03638b3bb908772d1d427692eb674d82e5480642fe8b228",
-    "artifact_sha256": "2a82c96399054be8fb2553e0ab19d5bfad24855904eb23c2ea2cd0945860f49b",
+    "artifact_sha256": "d9338753da2c0df7003fc5f56c055298086b7705e9164f63d6b7a5adb7b7938e",
     "territorial_identity_sha256": "02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922",
-    "receipt_path": "territorios/aut16/evidencia/fuentes_territoriales/2025/02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922/43747089801/receipt.json",
+    "receipt_path": "territorios/aut16/evidencia/fuentes_territoriales/2025/02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922/50067952404/receipt.json",
     "population_year": 2024,
     "section_year": 2024
    },
@@ -3789,11 +3784,11 @@
   },
   "congreso_alicante": {
    "fuente_territorial": {
-    "run_id": "46998529785",
+    "run_id": "50067952404",
     "package_sha256": "7e856a4e3f527fd15d48991a37ca0ffd5c56fd90963cf9f29a3076b877c05d63",
-    "artifact_sha256": "38e6fff5cd6a9dfa95834dc955b8a2bef2cadd7f3e396cbed06c9b101a4ad4de",
+    "artifact_sha256": "faff6f3fef3979e89201997a6d4e47c40fc7633716fd209fcc0e81d1dce2a84a",
     "territorial_identity_sha256": "0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e",
-    "receipt_path": "territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/46998529785/receipt.json",
+    "receipt_path": "territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -4547,11 +4542,11 @@
   },
   "congreso_barcelona": {
    "fuente_territorial": {
-    "run_id": "46941228328",
+    "run_id": "50067952404",
     "package_sha256": "9b94f6b275423a7209a93dc9e48777dfd2422d82cefc52067164061c0b0a9dae",
-    "artifact_sha256": "a53473b7ad255149bc2fbe20b7dad40dcf777bf2934b58569a6a92a4c25681b2",
+    "artifact_sha256": "12d35d5132dce1e4ca80c9b9910e27f165de2ac23196513e1117975f4fea1d51",
     "territorial_identity_sha256": "6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a",
-    "receipt_path": "territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/46941228328/receipt.json",
+    "receipt_path": "territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -4884,11 +4879,11 @@
   },
   "congreso_cadiz": {
    "fuente_territorial": {
-    "run_id": "46998529785",
+    "run_id": "50067952404",
     "package_sha256": "17d632dffca2adbadb41591a76f97ec5fc883f6d8bab80d72cea7c10068e6bc3",
-    "artifact_sha256": "e91cc970526360c0086cfc69ee702a4a718460dc03564d1421b03a70b29ca5fc",
+    "artifact_sha256": "080ac6f478642a9b0d1aef8796a8edb64d3b259301b6f1250e64c75dca7497f6",
     "territorial_identity_sha256": "6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756",
-    "receipt_path": "territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/46998529785/receipt.json",
+    "receipt_path": "territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -7391,11 +7386,11 @@
   },
   "congreso_malaga": {
    "fuente_territorial": {
-    "run_id": "47186701552",
+    "run_id": "50067952404",
     "package_sha256": "eeaab02da5571fef1f45d03b986d2e36f538d6011c793e794929dde4adc56ad8",
-    "artifact_sha256": "62bd166fad1b894aa0df1c8d051786d1a5afeac85d3f0ba0c77f041cb5afda28",
+    "artifact_sha256": "e9757b1dce5d766eb4e553f0e9875374922950a3cae9a3fb2f0c0fef2a05beac",
     "territorial_identity_sha256": "6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e",
-    "receipt_path": "territorios/nac29/evidencia/fuentes_territoriales/2025/6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e/47186701552/receipt.json",
+    "receipt_path": "territorios/nac29/evidencia/fuentes_territoriales/2025/6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -8061,11 +8056,11 @@
   },
   "congreso_pontevedra": {
    "fuente_territorial": {
-    "run_id": "47096278205",
+    "run_id": "50067952404",
     "package_sha256": "d1199244393c06e9ecd74701986dddbfb18e0978ab4e3116cd545186c32162d9",
-    "artifact_sha256": "c028fa8a9877d9ae655654c47cdc594695569dff4fa55ee8b04b4579ebf9b49e",
+    "artifact_sha256": "8c6cffc2c646d9adb547ddb982181f7cb070f69afd0305a74ff83050300d1606",
     "territorial_identity_sha256": "240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7",
-    "receipt_path": "territorios/nac36/evidencia/fuentes_territoriales/2025/240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7/47096278205/receipt.json",
+    "receipt_path": "territorios/nac36/evidencia/fuentes_territoriales/2025/240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -10808,11 +10803,11 @@
   },
   "nac03": {
    "fuente_territorial": {
-    "run_id": "46998529785",
+    "run_id": "50067952404",
     "package_sha256": "7e856a4e3f527fd15d48991a37ca0ffd5c56fd90963cf9f29a3076b877c05d63",
-    "artifact_sha256": "38e6fff5cd6a9dfa95834dc955b8a2bef2cadd7f3e396cbed06c9b101a4ad4de",
+    "artifact_sha256": "faff6f3fef3979e89201997a6d4e47c40fc7633716fd209fcc0e81d1dce2a84a",
     "territorial_identity_sha256": "0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e",
-    "receipt_path": "territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/46998529785/receipt.json",
+    "receipt_path": "territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -11323,11 +11318,11 @@
   },
   "nac08": {
    "fuente_territorial": {
-    "run_id": "46941228328",
+    "run_id": "50067952404",
     "package_sha256": "9b94f6b275423a7209a93dc9e48777dfd2422d82cefc52067164061c0b0a9dae",
-    "artifact_sha256": "a53473b7ad255149bc2fbe20b7dad40dcf777bf2934b58569a6a92a4c25681b2",
+    "artifact_sha256": "12d35d5132dce1e4ca80c9b9910e27f165de2ac23196513e1117975f4fea1d51",
     "territorial_identity_sha256": "6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a",
-    "receipt_path": "territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/46941228328/receipt.json",
+    "receipt_path": "territorios/nac08/evidencia/fuentes_territoriales/2025/6b02f5872d800caa461d58e9969efa151a82bba547b45dd63c9a53c3788cf47a/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -11632,11 +11627,11 @@
   },
   "nac11": {
    "fuente_territorial": {
-    "run_id": "46998529785",
+    "run_id": "50067952404",
     "package_sha256": "17d632dffca2adbadb41591a76f97ec5fc883f6d8bab80d72cea7c10068e6bc3",
-    "artifact_sha256": "e91cc970526360c0086cfc69ee702a4a718460dc03564d1421b03a70b29ca5fc",
+    "artifact_sha256": "080ac6f478642a9b0d1aef8796a8edb64d3b259301b6f1250e64c75dca7497f6",
     "territorial_identity_sha256": "6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756",
-    "receipt_path": "territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/46998529785/receipt.json",
+    "receipt_path": "territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -13486,11 +13481,11 @@
   },
   "nac29": {
    "fuente_territorial": {
-    "run_id": "47186701552",
+    "run_id": "50067952404",
     "package_sha256": "eeaab02da5571fef1f45d03b986d2e36f538d6011c793e794929dde4adc56ad8",
-    "artifact_sha256": "62bd166fad1b894aa0df1c8d051786d1a5afeac85d3f0ba0c77f041cb5afda28",
+    "artifact_sha256": "e9757b1dce5d766eb4e553f0e9875374922950a3cae9a3fb2f0c0fef2a05beac",
     "territorial_identity_sha256": "6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e",
-    "receipt_path": "territorios/nac29/evidencia/fuentes_territoriales/2025/6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e/47186701552/receipt.json",
+    "receipt_path": "territorios/nac29/evidencia/fuentes_territoriales/2025/6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -14207,11 +14202,11 @@
   },
   "nac36": {
    "fuente_territorial": {
-    "run_id": "47096278205",
+    "run_id": "50067952404",
     "package_sha256": "d1199244393c06e9ecd74701986dddbfb18e0978ab4e3116cd545186c32162d9",
-    "artifact_sha256": "c028fa8a9877d9ae655654c47cdc594695569dff4fa55ee8b04b4579ebf9b49e",
+    "artifact_sha256": "8c6cffc2c646d9adb547ddb982181f7cb070f69afd0305a74ff83050300d1606",
     "territorial_identity_sha256": "240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7",
-    "receipt_path": "territorios/nac36/evidencia/fuentes_territoriales/2025/240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7/47096278205/receipt.json",
+    "receipt_path": "territorios/nac36/evidencia/fuentes_territoriales/2025/240c97ae9c6244888fad523aa7f9c7a7f548f029ae940ebf0f2bd189ff4061f7/50067952404/receipt.json",
     "population_year": 2025,
     "section_year": 2025
    },
@@ -15958,11 +15953,11 @@
   },
   "pais_vasco": {
    "fuente_territorial": {
-    "run_id": "43747089801",
+    "run_id": "50067952404",
     "package_sha256": "8d487ba8cc73c393a03638b3bb908772d1d427692eb674d82e5480642fe8b228",
-    "artifact_sha256": "2a82c96399054be8fb2553e0ab19d5bfad24855904eb23c2ea2cd0945860f49b",
+    "artifact_sha256": "d9338753da2c0df7003fc5f56c055298086b7705e9164f63d6b7a5adb7b7938e",
     "territorial_identity_sha256": "02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922",
-    "receipt_path": "territorios/aut16/evidencia/fuentes_territoriales/2025/02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922/43747089801/receipt.json",
+    "receipt_path": "territorios/aut16/evidencia/fuentes_territoriales/2025/02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922/50067952404/receipt.json",
     "population_year": 2024,
     "section_year": 2024
    },
@@ -16314,11 +16309,11 @@
   },
   "region_de_murcia": {
    "fuente_territorial": {
-    "run_id": "49326090287",
+    "run_id": "50067952404",
     "package_sha256": "d2b63491275a270210ee326443d3ce9d7223ab3a6155a2d58e58ffc7b67e3046",
     "artifact_sha256": "2704b939ce399641b9b2c5f62459b456aa106702c35521885a554e95a7e9c23a",
     "territorial_identity_sha256": "d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3",
-    "receipt_path": "territorios/aut14/evidencia/fuentes_territoriales/2025/d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3/49326090287/receipt.json",
+    "receipt_path": "territorios/aut14/evidencia/fuentes_territoriales/2025/d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3/50067952404/receipt.json",
     "population_year": 2023,
     "section_year": 2023
    },
@@ -17311,6 +17306,13 @@
    "producto": "201904",
    "codigo": "SIN_CONTRASTE_OFICIAL",
    "detalle": "sin fuente oficial local para contrastar"
+  },
+  {
+   "nivel": "AVISO",
+   "territorio": "aut14",
+   "producto": "M06",
+   "codigo": "SIN_COPIA_R2",
+   "detalle": "run 49326090287: sin copia en R2 (índice orchestracion/archivo_r2.json)"
   }
  ]
 }
