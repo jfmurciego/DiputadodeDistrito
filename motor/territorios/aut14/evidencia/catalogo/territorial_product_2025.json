@@ -4,11 +4,11 @@
   "territory_id": "aut14",
   "territory_name": "Región de Murcia",
   "edition": "2025",
-  "run_id": 49326090287,
-  "artifact_name": "ddd-state-49326090287-M06-campaign-49326090287-1--01--aut14",
-  "artifact_sha256": "77e4ff53e43eadc62c6ccad227d406c2feb5854e43eb6a1ae79af70b91e18ca7",
-  "source_commit": "4acb299b9dbc6e6f98a5324f7e19a37a2a4e7633",
+  "run_id": 50056051855,
+  "artifact_name": "ddd-state-50056051855-M06-campaign-50056051855-1--01--aut14",
+  "artifact_sha256": "b1ae123107f12b51b8376b3bdcc5d2e0699cb3b42c135b088ec40c271dddcedf",
+  "source_commit": "dc07b58d334d2eed78d3a48683dbb723d034da9c",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut14/evidencia/generaciones_m06/49326090287.json"
+  "producer_manifest_path": "territorios/aut14/evidencia/generaciones_m06/50056051855.json"
 }
