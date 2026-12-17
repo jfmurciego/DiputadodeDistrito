@@ -4,11 +4,11 @@
   "territory_id": "nac05",
   "territory_name": "Congreso Ávila",
   "edition": "2025",
-  "run_id": 46998529785,
-  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac05",
-  "artifact_sha256": "d26da0945bd42a17b929a468539c6f6acdfc2545417ca666f2610e0cddcf7066",
-  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "run_id": 50013136199,
+  "artifact_name": "ddd-state-50013136199-M06-campaign-50013136199-1--01--nac05",
+  "artifact_sha256": "72e2a59c01cbbf051c53a60b8f14cd5252b4f5eb97c4ab616dccbe080499aaa4",
+  "source_commit": "d39aaaf049062786071587a5f7672e4ef81324d4",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac05/evidencia/generaciones_m06/46998529785.json"
+  "producer_manifest_path": "territorios/nac05/evidencia/generaciones_m06/50013136199.json"
 }
