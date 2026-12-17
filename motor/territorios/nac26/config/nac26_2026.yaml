@@ -98,7 +98,7 @@ modulos:
     id_field: CUSEC_KEY
     out_edges_jsonl: territorios/nac26/.cache/ddd/preparacion/{run_name}/nac26_2026_m02_adyacencias.jsonl
     predicate: contact
-    working_crs: EPSG:3035
+    working_crs: EPSG:25830
     min_shared_border_m: 1.0
     max_precision_overlap_area_m2: 1.0
     buffer_m: 0.0

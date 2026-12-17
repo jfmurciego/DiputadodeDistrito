@@ -4,7 +4,7 @@
   "country_code": "ES",
   "country_name": "España",
   "country_display_name": "ES · España",
-  "generated_at": "2026-12-07T07:42:36.161229+00:00",
+  "generated_at": "2026-12-16T00:57:19.185429+00:00",
   "source_of_truth": "configuracion/catalogo_territorios_espana_2025.yaml + configuracion/catalogo_preparacion.yaml + configuracion/preparacion_legislatura_vigente.yaml + configuracion/registro_electoral.yaml + territorios/*/evidencia/catalogo/*.json",
   "source_readiness": {
     "schema": "ddd-source-readiness/1.0",
@@ -26,8 +26,8 @@
       "action_required": 98,
       "blocked": 0,
       "unavailable": 0,
-      "activated": 22,
-      "activable": 0,
+      "activated": 0,
+      "activable": 22,
       "territorial_pending": 46,
       "electoral_pending": 98,
       "temporal_substitution": 55,
@@ -39,7 +39,7 @@
       "years_resolved": 120,
       "territorial_source": 74,
       "electoral_source": 22,
-      "durable_pair": 22
+      "durable_pair": 0
     },
     "territories": [
       {
@@ -78,12 +78,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut01/evidencia/pares_fuentes/2025/d357ac25c9756f45592a807846b7e6b1f03d0d05e6779a0624765af5f6d7a0c6.json",
-            "pair_sha256": "d357ac25c9756f45592a807846b7e6b1f03d0d05e6779a0624765af5f6d7a0c6",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -129,12 +129,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut02/evidencia/pares_fuentes/2025/aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f.json",
-            "pair_sha256": "aee119c685077b79d4f52ba7ab1e865baee943bb7e782dc60411e9fc6f26a95f",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -180,12 +180,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut03/evidencia/pares_fuentes/2025/e5d17641c96ffc0ae58170078272b071edb167d9ac5165ceb9e3b544a4b757ee.json",
-            "pair_sha256": "e5d17641c96ffc0ae58170078272b071edb167d9ac5165ceb9e3b544a4b757ee",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -231,12 +231,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut04/evidencia/pares_fuentes/2025/966a6fb86b274b3d278369f2ce7f79c1a4769e8b2a940fde73c2a5bb68186ec5.json",
-            "pair_sha256": "966a6fb86b274b3d278369f2ce7f79c1a4769e8b2a940fde73c2a5bb68186ec5",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -282,12 +282,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut05/evidencia/pares_fuentes/2025/2c9e2d03e0521b48d658d5c56538f85f2e509002f253ea462a0ecd7ea3d51bc5.json",
-            "pair_sha256": "2c9e2d03e0521b48d658d5c56538f85f2e509002f253ea462a0ecd7ea3d51bc5",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -333,12 +333,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut06/evidencia/pares_fuentes/2025/f3d9ac0e520682e9b67131b84a65f4e2f2076f58c4977327dfac3ede3658bca0.json",
-            "pair_sha256": "f3d9ac0e520682e9b67131b84a65f4e2f2076f58c4977327dfac3ede3658bca0",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -384,12 +384,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut07/evidencia/pares_fuentes/2025/905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f.json",
-            "pair_sha256": "905acfb3914d4bfb848547fe83be8a96c86ca6da9a4564a0df516bca20639c7f",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -422,8 +422,8 @@
           "accredited": {
             "population_year": 2023,
             "section_year": 2023,
-            "run_id": 43739268213,
-            "receipt_path": "territorios/aut08/evidencia/fuentes_territoriales/2025/00a78f065ede677a44e9f396d9b6ef66c33a62b478e1a6677853a9e04ff0c4ba/43739268213/receipt.json"
+            "run_id": 49326090287,
+            "receipt_path": "territorios/aut08/evidencia/fuentes_territoriales/2025/00a78f065ede677a44e9f396d9b6ef66c33a62b478e1a6677853a9e04ff0c4ba/49326090287/receipt.json"
           }
         },
         "electoral": {
@@ -435,12 +435,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut08/evidencia/pares_fuentes/2025/956c61fe6cb070bd13c687bf7f4f3150b96c53cc11b05224e30c37bcb0ceeead.json",
-            "pair_sha256": "956c61fe6cb070bd13c687bf7f4f3150b96c53cc11b05224e30c37bcb0ceeead",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -486,12 +486,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut09/evidencia/pares_fuentes/2025/7768927c6694f6dffb092978aea7e88312986ff69fcf534be1dde853ff1cd9bf.json",
-            "pair_sha256": "7768927c6694f6dffb092978aea7e88312986ff69fcf534be1dde853ff1cd9bf",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -537,12 +537,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut10/evidencia/pares_fuentes/2025/805e3ce3471495a65eb897b83de722e6d067837ff155c189844eceba0c23687f.json",
-            "pair_sha256": "805e3ce3471495a65eb897b83de722e6d067837ff155c189844eceba0c23687f",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -588,12 +588,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut11/evidencia/pares_fuentes/2025/43ef065fb2acae0b9b942454a30ae94b25b670aba8f2c6e68c9c17b560934c6b.json",
-            "pair_sha256": "43ef065fb2acae0b9b942454a30ae94b25b670aba8f2c6e68c9c17b560934c6b",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -639,12 +639,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut12/evidencia/pares_fuentes/2025/f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6.json",
-            "pair_sha256": "f11bbd0377f5cbd4be4a03079acf7f1ba95e540918480b62167600dc912c99b6",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -690,12 +690,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut13/evidencia/pares_fuentes/2025/51ddba47c9ee9019238dbaa08ef0d18b470e702afb7874b12bdbac901e993d12.json",
-            "pair_sha256": "51ddba47c9ee9019238dbaa08ef0d18b470e702afb7874b12bdbac901e993d12",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -728,8 +728,8 @@
           "accredited": {
             "population_year": 2023,
             "section_year": 2023,
-            "run_id": 43747068843,
-            "receipt_path": "territorios/aut14/evidencia/fuentes_territoriales/2025/d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3/43747068843/receipt.json"
+            "run_id": 49326090287,
+            "receipt_path": "territorios/aut14/evidencia/fuentes_territoriales/2025/d4b95774189be423a25f70f32e3ab491dfeae81a96704b393afa1419b109bfe3/49326090287/receipt.json"
           }
         },
         "electoral": {
@@ -741,12 +741,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut14/evidencia/pares_fuentes/2025/5ab3ee5bfdca7541e6c6c7d81551ef193b75b73ce0c755fcd18b99c5a033744b.json",
-            "pair_sha256": "5ab3ee5bfdca7541e6c6c7d81551ef193b75b73ce0c755fcd18b99c5a033744b",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -792,12 +792,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut15/evidencia/pares_fuentes/2025/e667bb3ac8e1b18e8cb7514fcafcea8e618063f4d881d15111dcb8bfedf585b4.json",
-            "pair_sha256": "e667bb3ac8e1b18e8cb7514fcafcea8e618063f4d881d15111dcb8bfedf585b4",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -843,12 +843,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut16/evidencia/pares_fuentes/2025/b07dcb41b181aa826b6ef9224e3c9fa6d7e58f4500c2eec0e2e371b440037164.json",
-            "pair_sha256": "b07dcb41b181aa826b6ef9224e3c9fa6d7e58f4500c2eec0e2e371b440037164",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -894,12 +894,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut17/evidencia/pares_fuentes/2025/6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a.json",
-            "pair_sha256": "6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -945,12 +945,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut18/evidencia/pares_fuentes/2025/be30d44f379834e5d5b07cf023e8cf01df627c8ec43f534bf0ed2c794ca67722.json",
-            "pair_sha256": "be30d44f379834e5d5b07cf023e8cf01df627c8ec43f534bf0ed2c794ca67722",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -996,12 +996,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/aut19/evidencia/pares_fuentes/2025/ae5a224b6f0e511d1a5e1a7f1b503d1a3dc5ef4c9f64e809b80a6999145d236e.json",
-            "pair_sha256": "ae5a224b6f0e511d1a5e1a7f1b503d1a3dc5ef4c9f64e809b80a6999145d236e",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -5623,12 +5623,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/congreso350_madrid/evidencia/pares_fuentes/2025/2a7eadbe4577da15caf3453026c028e731ea2b1a48b4640fb4a95432fdccf3a2.json",
-            "pair_sha256": "2a7eadbe4577da15caf3453026c028e731ea2b1a48b4640fb4a95432fdccf3a2",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -6356,12 +6356,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/congreso350_soria/evidencia/pares_fuentes/2025/a4f08c8f46a4cd133c236b329d3dea9babdc25bcd4242d708b65697cfedadeb9.json",
-            "pair_sha256": "a4f08c8f46a4cd133c236b329d3dea9babdc25bcd4242d708b65697cfedadeb9",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -6655,12 +6655,12 @@
         },
         "status": "ADMISSIBLE",
         "activation": {
-          "state": "ACTIVATED",
+          "state": "ACTIVABLE",
           "pair": {
-            "current": true,
+            "current": false,
             "receipt_path": "territorios/congreso350_valladolid/evidencia/pares_fuentes/2025/94406f6259254e89a210e32a59bcda52689894f0ac45860871ffa2de0dd84c86.json",
-            "pair_sha256": "94406f6259254e89a210e32a59bcda52689894f0ac45860871ffa2de0dd84c86",
-            "reason": "CURRENT_DURABLE_PAIR"
+            "pair_sha256": null,
+            "reason": "PAIR_NOT_ACCREDITED"
           }
         },
         "activity": {
@@ -7426,28 +7426,28 @@
       "name": "Castilla-La Mancha",
       "ft": "green",
       "g": "green",
-      "fe": "green",
-      "re": "green",
-      "status": "Cadena completa validada",
+      "fe": "yellow",
+      "re": "yellow",
+      "status": "Generación territorial validada",
       "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
-      "run_id": 43745006294,
+      "run_id": 49326090287,
       "last_run": {
-        "run_id": 43745006294,
+        "run_id": 49326090287,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
         "reason": null,
         "publication": "not_requested"
       },
-      "stage": "M08",
+      "stage": "M06",
       "edition": "2025",
       "phase_evidence": {
         "territorial_source": {
           "territory_id": "aut08",
           "edition": "2025",
-          "run_id": 43739268213,
-          "artifact_name": "ddd-source-package-aut08-2025-43739268213",
-          "artifact_sha256": "136841157a7e2c79a7492a4dfeb2febe628e86bf95ef84ad3bf9ff791284de25",
+          "run_id": 49326090287,
+          "artifact_name": "ddd-source-package-aut08-2025-49326090287",
+          "artifact_sha256": "01b847611f587f9485cb88bd6fb79daa9d908b81b40f5dadc3e56c68042a63d1",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -7456,13 +7456,13 @@
           "territory_id": "aut08",
           "territory_name": "Castilla-La Mancha",
           "edition": "2025",
-          "run_id": 43739268213,
-          "artifact_name": "ddd-state-43739268213-M06",
-          "artifact_sha256": "f9635f2e6d5f1c82315c7ad13ea237e767b534b4593775792c7740eb537b0bca",
-          "source_commit": "40e1b95158dbc2af1648edda82e6619b87e19be3",
+          "run_id": 49326090287,
+          "artifact_name": "ddd-state-49326090287-M06-campaign-49326090287-1--01--aut08",
+          "artifact_sha256": "c502a49c88ad802e543ebc63d05ad85cb99f8e452740f1565524b25935c58924",
+          "source_commit": "4acb299b9dbc6e6f98a5324f7e19a37a2a4e7633",
           "decision": "PASS_WITH_EXCEPTIONS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut08/evidencia/generaciones_m06/43739268213.json"
+          "producer_manifest_path": "territorios/aut08/evidencia/generaciones_m06/49326090287.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -7480,7 +7480,7 @@
       },
       "autonomous_community_code_ine": "08",
       "display_name": "08 Castilla-La Mancha",
-      "next_step": "—"
+      "next_step": "preparar fuentes electorales"
     },
     {
       "territory_id": "aut09",
@@ -7792,28 +7792,28 @@
       "name": "Región de Murcia",
       "ft": "green",
       "g": "green",
-      "fe": "green",
-      "re": "green",
-      "status": "Cadena completa validada",
+      "fe": "yellow",
+      "re": "yellow",
+      "status": "Generación territorial validada",
       "certification": "PASS_WITH_GOVERNED_EXCEPTIONS",
-      "run_id": 43752744562,
+      "run_id": 49326090287,
       "last_run": {
-        "run_id": 43752744562,
+        "run_id": 49326090287,
         "status": "SUCCESS",
         "completion_status": "COMPLETE",
         "stopped_at": null,
         "reason": null,
         "publication": "not_requested"
       },
-      "stage": "M08",
+      "stage": "M06",
       "edition": "2025",
       "phase_evidence": {
         "territorial_source": {
           "territory_id": "aut14",
           "edition": "2025",
-          "run_id": 43747068843,
-          "artifact_name": "ddd-source-package-aut14-2025-43747068843",
-          "artifact_sha256": "9a90eb1b8ce385c736dba65d07cd17263885a00cbaa6434015352c18b170a433",
+          "run_id": 49326090287,
+          "artifact_name": "ddd-source-package-aut14-2025-49326090287",
+          "artifact_sha256": "2704b939ce399641b9b2c5f62459b456aa106702c35521885a554e95a7e9c23a",
           "decision": "VALIDADO"
         },
         "territorial_product": {
@@ -7822,13 +7822,13 @@
           "territory_id": "aut14",
           "territory_name": "Región de Murcia",
           "edition": "2025",
-          "run_id": 43747068843,
-          "artifact_name": "ddd-state-43747068843-M06",
-          "artifact_sha256": "7d52f2b58f0fa3ff0fd5435649672670543110b04ae09e29bf0d89e9491478de",
-          "source_commit": "ff469e339d797e2f634795bd870d476d57fd6fba",
+          "run_id": 49326090287,
+          "artifact_name": "ddd-state-49326090287-M06-campaign-49326090287-1--01--aut14",
+          "artifact_sha256": "77e4ff53e43eadc62c6ccad227d406c2feb5854e43eb6a1ae79af70b91e18ca7",
+          "source_commit": "4acb299b9dbc6e6f98a5324f7e19a37a2a4e7633",
           "decision": "PASS_WITH_EXCEPTIONS",
           "stage": "M06",
-          "producer_manifest_path": "territorios/aut14/evidencia/generaciones_m06/43747068843.json"
+          "producer_manifest_path": "territorios/aut14/evidencia/generaciones_m06/49326090287.json"
         },
         "electoral_source": null,
         "electoral_product": {
@@ -7846,7 +7846,7 @@
       },
       "autonomous_community_code_ine": "14",
       "display_name": "14 Región de Murcia",
-      "next_step": "—"
+      "next_step": "preparar fuentes electorales"
     },
     {
       "territory_id": "aut15",
@@ -11996,7 +11996,7 @@
     }
   ],
   "kpis": {
-    "complete": 22,
+    "complete": 20,
     "complete_names": [
       "01 Andalucía",
       "02 Aragón",
@@ -12005,13 +12005,11 @@
       "05 Canarias",
       "06 Cantabria",
       "07 Castilla y León",
-      "08 Castilla-La Mancha",
       "09 Cataluña",
       "10 Comunidad Valenciana",
       "11 Extremadura",
       "12 Galicia",
       "13 Comunidad de Madrid",
-      "14 Región de Murcia",
       "15 Comunidad Foral de Navarra",
       "16 País Vasco",
       "17 La Rioja",
@@ -12241,6 +12239,18 @@
   },
   "alerts": [
     {
+      "territory": "08 Castilla-La Mancha",
+      "territory_id": "aut08",
+      "autonomous_community_code_ine": "08",
+      "action": "incorporar resultados electorales"
+    },
+    {
+      "territory": "14 Región de Murcia",
+      "territory_id": "aut14",
+      "autonomous_community_code_ine": "14",
+      "action": "incorporar resultados electorales"
+    },
+    {
       "territory": "Nacional 350 Álava",
       "territory_id": "congreso350_alava",
       "autonomous_community_code_ine": "R01",
@@ -12275,21 +12285,21 @@
       "territory_id": "congreso350_badajoz",
       "autonomous_community_code_ine": "R06",
       "action": "completar puerta de validación territorial"
-    },
-    {
-      "territory": "Nacional 350 Barcelona",
-      "territory_id": "congreso350_barcelona",
-      "autonomous_community_code_ine": "R08",
-      "action": "completar puerta de validación territorial"
-    },
-    {
-      "territory": "Nacional 350 Burgos",
-      "territory_id": "congreso350_burgos",
-      "autonomous_community_code_ine": "R09",
-      "action": "completar puerta de validación territorial"
     }
   ],
   "next_actions": [
+    {
+      "territory": "08 Castilla-La Mancha",
+      "territory_id": "aut08",
+      "autonomous_community_code_ine": "08",
+      "action": "preparar fuentes electorales"
+    },
+    {
+      "territory": "14 Región de Murcia",
+      "territory_id": "aut14",
+      "autonomous_community_code_ine": "14",
+      "action": "preparar fuentes electorales"
+    },
     {
       "territory": "Nacional Álava",
       "territory_id": "nac01",
@@ -12324,18 +12334,6 @@
       "territory": "Nacional Badajoz",
       "territory_id": "nac06",
       "autonomous_community_code_ine": "C06",
-      "action": "preparar fuentes electorales"
-    },
-    {
-      "territory": "Nacional Baleares",
-      "territory_id": "nac07",
-      "autonomous_community_code_ine": "C07",
-      "action": "preparar fuentes electorales"
-    },
-    {
-      "territory": "Nacional Barcelona",
-      "territory_id": "nac08",
-      "autonomous_community_code_ine": "C08",
       "action": "preparar fuentes electorales"
     }
   ]

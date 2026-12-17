@@ -3,12 +3,14 @@
 """Registro versión → DOI de las versiones que publica P50 (T-678, diseño T-532, D-243, D-271).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Registro de DOI por versión
 FECHA: 2026-12-08
 ESTADO: candidato
-ANTERIOR: archivo/legacy/herramientas/doi_versiones_v1.0.0_20261202.py
-CAMBIOS: 1.0.1 (T-767): SERIE = concepto 24093967 (el 24448721 era DOI de una versión). 1.0.0: fichero nuevo.
+ANTERIOR: git:origin/main (1.0.1)
+CAMBIOS: 1.1.0 (T-532, D-307 a): `indice` genera `web/visor/v4/publicado/<sha256>.json` por cada paquete de una versión con DOI real, para que
+  todo sha256 publicado responda con su territorio, versión y DOI; `indice --comprobar` falla si el árbol no coincide. Solo filas `Zenodo`.
+  1.0.1 (T-767): SERIE = concepto 24093967 (el 24448721 era DOI de una versión). 1.0.0: fichero nuevo.
 QUÉ HACE: `anadir --informe informe_zenodo.json --sumas SHA256SUMS [--ruta web/visor/v4/doi_versiones.json]` añade una fila por versión
   depositada (versión, etiqueta, entorno, DOI de versión y de concepto, fecha, paquetes con su sha256). Solo añade: si la versión ya
   está en ese entorno con otro DOI, falla; si es idéntica, no hace nada. `comprobar --version V --entorno E` falla si falta la fila.
@@ -25,6 +27,7 @@ import sys
 from pathlib import Path
 
 RUTA = Path(__file__).resolve().parents[2] / "web/visor" / "v4" / "doi_versiones.json"
+PUBLICADO = RUTA.parent / "publicado"
 SERIE = "10.5281/zenodo.24093967"  # DOI de concepto de la serie (README y CITATION.cff)
 DOI = {"Zenodo": re.compile(r"^10\.5281/zenodo\.\d+$"), "prueba": re.compile(r"^10\.5072/zenodo\.\d+$")}
 _VERSION = re.compile(r"^\d+\.\d+\.\d+$")
@@ -90,6 +93,41 @@ def faltantes(versiones: list[str], filas: list[dict], entorno: str = "Zenodo") 
     return sorted(v for v in versiones if v not in con)
 
 
+def indice_publicado(filas: list[dict]) -> dict[str, dict]:
+    """sha256 del paquete → respuesta de `publicado/<sha256>.json`. Solo versiones con DOI real: el sandbox no se publica."""
+    out: dict[str, dict] = {}
+    for f in filas:
+        if f.get("entorno") != "Zenodo" or not f.get("doi"):
+            continue
+        for p in f.get("paquetes", []):
+            r = {"sha256": p["sha256"], "territorio": p["territorio"], "version": f["version"], "tag": f.get("tag"),
+                 "doi": f["doi"], "doi_url": f"https://doi.org/{f['doi']}", "concepto": f.get("concepto"), "fecha": f.get("fecha")}
+            if out.setdefault(p["sha256"], r) != r:
+                raise ErrorDoi(f"DOI_SHA_DUPLICADO: {p['sha256']} aparece en dos versiones con datos distintos")
+    return out
+
+
+def escribir_indice(filas: list[dict], salida: Path) -> bool:
+    """Crea los `<sha256>.json` que falten; nunca reescribe uno distinto (inmutable). True si añadió alguno."""
+    cambio = False
+    for sha, r in indice_publicado(filas).items():
+        ruta = salida / f"{sha}.json"
+        texto = json.dumps(r, ensure_ascii=False, indent=2) + "\n"
+        if ruta.exists():
+            if ruta.read_text(encoding="utf-8") != texto:
+                raise ErrorDoi(f"DOI_SHA_CAMBIADO: {ruta.name} ya existe con otro contenido; es inmutable")
+            continue
+        salida.mkdir(parents=True, exist_ok=True)
+        ruta.write_text(texto, encoding="utf-8")
+        cambio = True
+    return cambio
+
+
+def sobrantes_indice(filas: list[dict], salida: Path) -> list[str]:
+    esperado = set(indice_publicado(filas))
+    return sorted(p.stem for p in salida.glob("*.json") if p.stem not in esperado) if salida.is_dir() else []
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -102,8 +140,22 @@ def main(argv=None) -> int:
     c.add_argument("--version", required=True)
     c.add_argument("--entorno", required=True, choices=sorted(DOI))
     c.add_argument("--ruta", default=str(RUTA))
+    i = sub.add_parser("indice")
+    i.add_argument("--ruta", default=str(RUTA))
+    i.add_argument("--salida", default=str(PUBLICADO))
+    i.add_argument("--comprobar", action="store_true", help="no escribe: falla si falta o sobra algún fichero")
     a = ap.parse_args(argv)
     try:
+        if a.cmd == "indice":
+            filas = leer(Path(a.ruta)).get("versiones", [])
+            salida = Path(a.salida)
+            if a.comprobar:
+                falta = [s for s in indice_publicado(filas) if not (salida / f"{s}.json").exists()]
+                if falta or sobrantes_indice(filas, salida):
+                    raise ErrorDoi(f"DOI_INDICE: faltan {len(falta)} y sobran {len(sobrantes_indice(filas, salida))} en {salida}")
+                return 0
+            print("escrito" if escribir_indice(filas, salida) else "sin cambios")
+            return 0
         if a.cmd == "anadir":
             informe = json.loads(Path(a.informe).read_text(encoding="utf-8"))
             fila = fila_de(informe, Path(a.sumas).read_text(encoding="utf-8"), a.fecha)

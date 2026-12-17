@@ -2,7 +2,8 @@
 # -*- coding: utf-8 -*-
 """T-785: `reagregar_votos_aut.preparar` regenera aut18 y aut19 (Asambleas de Ceuta y Melilla) por la vía de ÁRBOL, sin red ni R2.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-10 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t785_votos_aut18_19_v1.0.0_20261210.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-12 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t785_votos_aut18_19_v1.0.1_20261212.py
+CAMBIOS: 1.0.2 (T-785): la comunidad «sin vía» del ejemplo pasa de aut09 (ya tiene la suya) a aut11.
 CAMBIOS: 1.0.1 (T-785 2/2): la raíz de prueba lleva la tabla de homologación vigente y se comprueba que `preparar` estampa su sha256.
 
 Usa los recortes oficiales de Interior ya versionados (datos/fuentes/infoelectoral_asambleas_2023, sha256 de cada recorte en ORIGEN.json) en una raíz
@@ -95,12 +96,12 @@ class ViaArbol(Base):
         self.assertRegex(str(e.exception), "FUENTE_ARBOL|CUADRE_NO_OK")
         self.assertEqual((self.raiz / rv.SALIDA / "aut18/202305/aut18_partidos.csv").read_bytes(), antes)
 
-    def test_aut09_sigue_sin_via(self):
-        d = self.raiz / rv.SALIDA / "aut09/202405"
+    def test_aut11_sigue_sin_via(self):
+        d = self.raiz / rv.SALIDA / "aut11/202405"
         d.mkdir(parents=True)
         (d / "MANIFEST.json").write_text(json.dumps({"procedencia": "oficial"}), encoding="utf-8")
         with self.assertRaises(rv.VotosError) as e:
-            rv.preparar("aut09", "2", self.trabajo, self.raiz)
+            rv.preparar("aut11", "2", self.trabajo, self.raiz)
         self.assertIn("VIA_NO_SOPORTADA", str(e.exception))
 
 

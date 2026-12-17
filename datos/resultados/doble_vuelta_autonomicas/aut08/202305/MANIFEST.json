@@ -1,7 +1,7 @@
 {
  "aproximado_en_distrito": true,
- "composicion_ruta": "datos/composicion/runs/aut08_43745006294.csv",
- "composicion_sha256": "3969e98a76170999d138b2b8037cdb700b073abc4a18c8e3e0ed96bc3570bb21",
+ "composicion_ruta": "datos/composicion/runs/aut08_49326090287.csv",
+ "composicion_sha256": "5938011ca9c6bec78a4ec49af160d49ae4d36cb1ce87843307e5ddd4dc5c617d",
  "cuadre": {
   "distritos": 33,
   "fuera_de_distritos": {
@@ -22,13 +22,16 @@
    }
   },
   "ok": true,
+  "sin_cuadre_oficial": {
+   "motivo": "sin total oficial independiente con el que contrastar los votos (copia de archivo del fichero de la Junta)"
+  },
   "votos_entrada": 1070325,
   "votos_salida": 1070325
  },
  "eleccion": "202305",
  "entrada_sha256": "f904833608627e567d3313868be37882eac69e4fe9a934766c7473c808c7abc3",
  "fuentes": {
-  "composicion": "3969e98a76170999d138b2b8037cdb700b073abc4a18c8e3e0ed96bc3570bb21",
+  "composicion": "5938011ca9c6bec78a4ec49af160d49ae4d36cb1ce87843307e5ddd4dc5c617d",
   "cuadre_observatorio": {
    "cuadra": true,
    "escanos_dhondt": {
@@ -75,9 +78,10 @@
    "volcado_sha256": "6d44efc55d936c02e2d95379ce54516a3a844e28cf45c837ba149daebaa11967"
   }
  },
+ "homologacion_sha256": "45dd79604c9b27e684f432f5db57c916a18589048ad84b1700fedbcccafb145c",
  "nivel": "municipio",
  "procedencia": "archivo",
- "run_m08": "43745006294",
+ "run_m08": "49326090287",
  "schema": "ddd.doble-vuelta-votos-aut/1.0",
  "territorio": "aut08"
 }

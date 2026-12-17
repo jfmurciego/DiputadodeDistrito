@@ -1,0 +1,6 @@
+## 2026-12-14 — T-xx — Contrato autonómico por época (piloto Castilla y León 2019-11)
+
+- Causa: histórico de autonómicas del ciclo anterior (propietario): mismas épocas que las generales y K oficial por legislatura. Con los escaños ya fijados, faltaba decidir, por comunidad y época, qué se puede generar y con qué reparto.
+- Cambio: `motor/herramientas/contrato_epoca_autonomica.py` 1.0.0 y cinco contratos `motor/configuracion/historico_epoca/autonomicas/contrato_AAAA_MM.json`: elección autonómica, K con su huella, reparto Hamilton por provincia con la población de la época (contrato nacional de la época), razón con el objetivo frente a suelo y techo, fuentes de voto y estado (LISTA, BLOQUEADA_PROVINCIA, BLOQUEADA_SUELO, APROXIMADA, SIN_VOTOS_POR_SECCION, NO_SOPORTADA). En 2019-11: 8 LISTA (aut02, 07, 10, 12, 13, 14, 16, 17), 4 bloqueadas por una provincia BLOQUEADA_RELLENO del contrato nacional (aut01, 08, 09, 15), Asturias APROXIMADA, Baleares y Canarias NO_SOPORTADA (particiones insulares). Piloto: Castilla y León, K 81, cuota {05: 5, 09: 12, 24: 16, 34: 5, 37: 11, 40: 5, 42: 3, 47: 18, 49: 6}.
+- Pruebas: `test_contrato_epoca_autonomica` (6, sin red).
+- Riesgos: ninguno en datos; no se materializa ni se ejecuta nada. Sin tocar M04, M05, huellas, K del catálogo ni el contrato nacional.

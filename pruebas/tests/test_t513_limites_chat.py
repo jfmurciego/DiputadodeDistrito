@@ -1,10 +1,11 @@
 """Pruebas de los límites de chat del libro de costes (T-513, D-217).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-11 · ESTADO: candidato
+CAMBIOS 1.1.0: pasar de 200.000 tokens o de linaje 6 es un aviso (salida 0, `::warning::`), no un error; `--anotar` escribe la fila.
 CAMBIOS 1.0.0: fichero nuevo.
-ANTERIOR: ninguna (fichero nuevo)
-MOTIVO: criterio de aceptación de T-513 (informe T-509, apartado 4): el guion del libro de costes sale con error si un
+ANTERIOR: archivo/legacy/tests/test_t513_limites_chat_v1.0.0_20261205.py
+MOTIVO: criterio de aceptación de T-513 (informe T-509, apartado 4): el guion del libro de costes avisa (sin error) si un
   chat de rol pasa de 200.000 tokens usados o de linaje 6; el resumen semanal da el porcentaje de coordinación (objetivo
   < 15 %). Los topes (200.000 y 6) y el objetivo (15 %) son literales del criterio, no leídos del código.
 """
@@ -38,17 +39,27 @@ def libro(*filas: dict) -> Path:
 
 
 class LimitesDeChat(unittest.TestCase):
-    def test_200000_tokens_pasa_y_200001_falla(self):
-        self.assertEqual(correr("--comprobar", "--libro", str(libro(dict(NUEVA, tokens=200_000))))[0], 0)
+    def test_200000_tokens_sin_aviso_y_200001_avisa_sin_error(self):
+        rc, _, err = correr("--comprobar", "--libro", str(libro(dict(NUEVA, tokens=200_000))))
+        self.assertEqual((rc, err), (0, ""))
         rc, _, err = correr("--comprobar", "--libro", str(libro(dict(NUEVA, tokens=200_001))))
-        self.assertEqual(rc, 1)
+        self.assertEqual(rc, 0)
+        self.assertIn("::warning::", err)
         self.assertIn("200000", err)
+        self.assertNotIn("::error", err)
 
-    def test_linaje_6_pasa_y_7_falla(self):
-        self.assertEqual(correr("--comprobar", "--libro", str(libro(dict(NUEVA, linaje=6))))[0], 0)
+    def test_linaje_6_sin_aviso_y_7_avisa_sin_error(self):
+        rc, _, err = correr("--comprobar", "--libro", str(libro(dict(NUEVA, linaje=6))))
+        self.assertEqual((rc, err), (0, ""))
         rc, _, err = correr("--comprobar", "--libro", str(libro(dict(NUEVA, linaje=7))))
-        self.assertEqual(rc, 1)
+        self.assertEqual(rc, 0)
+        self.assertIn("::warning::", err)
         self.assertIn("linaje", err)
+
+    def test_el_resumen_tambien_solo_avisa(self):
+        rc, _, err = correr("--resumen", "--libro", str(libro(dict(NUEVA, tokens=900_000))))
+        self.assertEqual(rc, 0)
+        self.assertIn("::warning::", err)
 
     def test_tokens_o_linaje_que_no_son_enteros_fallan(self):
         for malo in ({"tokens": "mucho"}, {"tokens": -1}, {"linaje": 1.5}, {"linaje": -2}):
@@ -68,10 +79,15 @@ class LimitesDeChat(unittest.TestCase):
         self.assertEqual(rc, 0)
         fila = json.loads(ruta.read_text(encoding="utf-8").splitlines()[0])
         self.assertEqual((fila["tokens"], fila["linaje"]), (150000, 5))
+        rc, _, err = correr("--anotar", "--libro", str(ruta), "--sesion", "session_01XYZ", "--rol", "coordinador",
+                            "--tarea", "T-10", "--coste", "1", "--fecha", "2026-12-05", "--tokens", "250000")
+        self.assertEqual(rc, 0)
+        self.assertIn("::warning::", err)
+        self.assertEqual(len(ruta.read_text(encoding="utf-8").splitlines()), 2, "escribe la fila y avisa")
         rc, _, _ = correr("--anotar", "--libro", str(ruta), "--sesion", "session_01XYZ", "--rol", "coordinador",
-                          "--tarea", "T-10", "--coste", "1", "--fecha", "2026-12-05", "--tokens", "250000")
+                          "--tarea", "T-11", "--coste", "1", "--fecha", "2026-12-05", "--tokens", "-3")
         self.assertEqual(rc, 1)
-        self.assertEqual(len(ruta.read_text(encoding="utf-8").splitlines()), 1, "no escribe una fila fuera de límite")
+        self.assertEqual(len(ruta.read_text(encoding="utf-8").splitlines()), 2, "un valor mal formado sí es error")
 
 
 class PorcentajeDeCoordinacion(unittest.TestCase):

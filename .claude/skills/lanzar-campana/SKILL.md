@@ -20,7 +20,7 @@ territorios dentro de su alcance y la frase del propietario que nombra la ficha 
 Una campaña = una ejecución (D-130). Botón: territorios (`todos`, `congreso`, `autonómicas` o códigos `nac22, aut11`),
 elección («legislatura vigente» o, desde T-591a-1, «generales 2019-11», «2019-04», «2016», «2015», «2011»: solo provincias del Congreso, sin publicar; un plan del histórico y el paso A por provincia, prueba primero y el resto de 3 en 3), cómo empezar (por defecto «Regenerar desde la fuente acreditada»; «Reutilizar lo ya hecho»;
 «Desde el principio»), qué hacer («Solo comprobar» por defecto | «Comprobar y lanzar»), publicar al terminar (T-590).
-1. Siempre primero «Solo comprobar» (sin efectos salvo el issue «P00 Campaña · <run>»): semáforo y gasto semanal (D-46)
+1. Siempre primero «Solo comprobar» (libre, sin frase ni ficha; sin efectos salvo el issue «P00 Campaña · <run>»): semáforo y gasto semanal (D-46)
    en el resumen y en el issue. Con eso, la ficha D-52 y la frase del propietario; luego «Comprobar y lanzar».
    ```
    gh api -X POST repos/jfmurciego/DiputadodeDistrito/actions/workflows/p00-campana.yml/dispatches -f ref=main \

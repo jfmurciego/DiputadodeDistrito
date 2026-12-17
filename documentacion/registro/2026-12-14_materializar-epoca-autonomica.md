@@ -1,0 +1,6 @@
+## 2026-12-14 — T-xx — Contrato M01-M06 autonómico por época (piloto Castilla y León 2019-11)
+
+- Causa: con el contrato por época (K oficial, reparto Hamilton y estado) faltaba generar el contrato M01-M06 de la comunidad con el seccionado y la población de la época.
+- Cambio: `motor/herramientas/materializar_epoca_autonomica.py` 1.0.0. `config_aut` (puro) deriva el contrato vigente de la comunidad al de la época (fuentes, años, K, reparto por provincia, puentes, acreditaciones de topología y línea base; política, tolerancias y reparto, idénticos). `materializar` resuelve la población de cada provincia como `contrato_historico_epoca.materializar` (reutilizando sus funciones, sin tocarlas), normaliza el seccionado por provincia, junta las provincias en un zip y una tabla, y escribe `territorios/<aut>/config/<aut>_hAAAA_MM.yaml` (no versionado). `cadena` añade la admisión del contrato y M01-M06; sin M07/M08 (los votos por época son el paso siguiente). Solo comunidades LISTA; las demás fallan cerradas con su estado. Sin tocar M04, M05, huellas, K del catálogo ni el contrato nacional.
+- Pruebas: `test_materializar_epoca_autonomica` (8, sin red ni geometría). La parte con geometría (junta de seccionados) solo se puede probar con las fuentes de R2: va al ensayo en seco.
+- Riesgos: ninguno en datos; no se ejecuta nada hasta el ensayo en seco.

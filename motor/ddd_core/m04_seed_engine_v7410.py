@@ -3,16 +3,17 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 04 — Generar distritos iniciales
-VERSIÓN: 7.4.18
+VERSIÓN: 7.4.19
 NOMBRE DE VERSIÓN: Cardinalidad residual de unidades indivisibles
-FECHA: 2026-10-26
+FECHA: 2026-12-12
 FUNCIÓN: construir exactamente K distritos dentro de sus provincias, preservando municipios completos mientras sean compatibles con el contrato territorial y dividiendo municipios sobredimensionados sin aislar el residuo municipal abierto.
 ENTRADAS: grafo M03, geometría M01, configuración territorial y topology_bridges declarados en M02.
 SALIDAS: GeoJSON M04 con district_id, ddd_unit_id y ddd_closed_urban; informe M04.
 ESTADO: candidato CYL-03.
 CAMBIOS: mantiene la búsqueda de núcleo cerrado y el fallback residual-first, pero separa las cotas duras de población (suelo/techo contractuales) de la banda ±tolerancia, que queda exclusivamente como objetivo de calidad.
 MOTIVO: CYL-03 v7.4.4 identificó correctamente dos puertas reales de Aranda de Duero, pero el BFS orientado al núcleo no encontró una solución aunque el problema natural es pequeño: reservar un residuo de borde y cerrar el complemento urbano.
-ANTERIOR: legacy/ddd_core/m04_seed_engine_v7.4.17_pre_ideal_count_order.py
+ANTERIOR: archivo/legacy/ddd_core/m04_seed_engine_v7410_v7.4.18_20261026.py
+CAMBIO 7.4.19 (T-784, propietario 12-12): en la comprobación física de municipios acreditados, un puente `municipal_discontinuity` declarado entre dos secciones del MISMO municipio cuenta como unión (Orihuela 03099, 2011-11, con Alicante acreditado en la misma provincia); el resto de puentes sigue sin contar y las provincias sin municipio acreditado no pasan por ahí.
 CAMBIO 7.4.18: el residuo primero (7.4.17) se intenta antes que el crecimiento conexo, porque reparte en piezas cercanas al objetivo; y los reintentos equilibrado y de crecimiento prueban primero el número de núcleos más cercano al reparto ideal (round(pop/target)-1) en vez del mínimo; la búsqueda primaria no cambia. Motivo: Cartagena salía en 3 núcleos de ~52k + residuo de 60k y dejaba distritos encajonados bajo el suelo (Aledo, Pliego, Beniel, La Unión).
 CAMBIO 7.4.17: si también se agota el crecimiento conexo, construye primero el residuo (árbol mínimo que une las unidades protegidas y las bolsas que aísla) y reparte el resto con hybrid_partition+rebalance; las particiones que hoy tienen éxito no cambian. Motivo: municipio de Murcia (run 40853664303), 4 protegidas que la búsqueda secuencial nunca reunía en el residuo.
 CAMBIO 7.4.16: solo si las búsquedas secuencial y equilibrada se agotan, reintenta con núcleos que crecen añadiendo únicamente unidades que dejan el resto conexo; las particiones que hoy tienen éxito no cambian. Motivo: Cartagena (Murcia, run 40850405847, 'no connected core' con banda amplia).
@@ -43,6 +44,18 @@ def write_geo(gdf,path):
     gdf.to_file(tmp,driver='GeoJSON')
     with zipfile.ZipFile(out,'w',compression=zipfile.ZIP_DEFLATED) as z:z.write(tmp,arcname=tmp.name)
     tmp.unlink(missing_ok=True)
+
+def adyacencia_fisica_acreditacion(edges,pop,meta,munf):
+    """7.4.19 (T-784): adyacencia física para los municipios acreditados: solo aristas geométricas, más los puentes `municipal_discontinuity`
+    declarados entre dos secciones del MISMO municipio (Orihuela, 665 m). Ningún otro puente cuenta."""
+    adj={n:set() for n in pop}
+    for edge in edges:
+        u,v=str(edge['u']),str(edge['v'])
+        if edge.get('edge_type','geometric')!='geometric':
+            if not(edge.get('edge_type')=='municipal_discontinuity' and u in meta and v in meta and meta[u][munf]==meta[v][munf]):continue
+        if u in adj and v in adj:
+            adj[u].add(v);adj[v].add(u)
+    return adj
 
 def connected(nodes,adj):
     nodes=set(nodes)
@@ -380,12 +393,7 @@ def main():
                 operational_edges=[(edge['u'],edge['v']) for edge in G['edges']])
             if rejected:
                 raise SystemExit(f'M04: invalid administrative component evidence: {rejected}')
-            physical_adj={n:set() for n in pop}
-            for edge in G['edges']:
-                if edge.get('edge_type','geometric')!='geometric':continue
-                u,v=str(edge['u']),str(edge['v'])
-                if u in physical_adj and v in physical_adj:
-                    physical_adj[u].add(v);physical_adj[v].add(u)
+            physical_adj=adyacencia_fisica_acreditacion(G['edges'],pop,meta,munf)
             try:
                 groups,administrative_group_audit=connected_atomic_municipality_groups(
                     mun_nodes,physical_adj,pop,accredited,atomic_limit=min(atomic_limit,cap))

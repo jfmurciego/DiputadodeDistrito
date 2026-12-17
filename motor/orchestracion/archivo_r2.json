@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-11T22:08:22Z",
+  "actualizado_en": "2026-12-16T16:07:36Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -9879,16 +9879,16 @@
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/castilla-la-mancha/ultimo/audit.zip"
     },
     "interno/estados/autonomicas/castilla-la-mancha/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:19:36Z",
-      "artefacto": "ddd-minimo-43739268213-M06",
-      "artefacto_origen": "ddd-state-43739268213-M06",
-      "artifact_id": 14172796986,
-      "caducidad_original": "2026-11-29T17:45:44Z",
-      "run_id": "43739268213",
-      "sha256": "1bf7a425f83548656854b6854300f197f94e174b794affe19d4d5cd0e4a531f1",
-      "sha256_estado_original": "f9635f2e6d5f1c82315c7ad13ea237e767b534b4593775792c7740eb537b0bca",
-      "tamano_bytes": 1337523,
-      "tamano_estado_original": 106958633,
+      "archivado_en": "2026-12-14T17:21:47Z",
+      "artefacto": "ddd-minimo-49326090287-M06-campaign-49326090287-1--01--aut08",
+      "artefacto_origen": "ddd-state-49326090287-M06-campaign-49326090287-1--01--aut08",
+      "artifact_id": 3465842277255896,
+      "caducidad_original": null,
+      "run_id": "49326090287",
+      "sha256": "67c438e90ba1c025413bf15a147f77fff07ae2ff41ac906491c5c8355e1ebc0d",
+      "sha256_estado_original": "f44e6813c716fdea309d45da82b5404e8fbc582f0ba7e9136b640267de32401b",
+      "tamano_bytes": 1212992,
+      "tamano_estado_original": 105909927,
       "territorio": "aut08",
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/castilla-la-mancha/ultimo/minimo-m06.zip"
     },
@@ -10851,16 +10851,16 @@
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/region-de-murcia/ultimo/audit.zip"
     },
     "interno/estados/autonomicas/region-de-murcia/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-11-23T16:22:38Z",
-      "artefacto": "ddd-minimo-43747068843-M06",
-      "artefacto_origen": "ddd-state-43747068843-M06",
-      "artifact_id": 14176507535,
-      "caducidad_original": "2026-11-29T19:17:36Z",
-      "run_id": "43747068843",
-      "sha256": "85fdda2dafbf1abc5b418b45183defb8164310e91c00f7bd71fb933ab87aa138",
-      "sha256_estado_original": "7d52f2b58f0fa3ff0fd5435649672670543110b04ae09e29bf0d89e9491478de",
-      "tamano_bytes": 603138,
-      "tamano_estado_original": 84990543,
+      "archivado_en": "2026-12-14T16:57:44Z",
+      "artefacto": "ddd-minimo-49326090287-M06-campaign-49326090287-1--01--aut14",
+      "artefacto_origen": "ddd-state-49326090287-M06-campaign-49326090287-1--01--aut14",
+      "artifact_id": 2109206718989290,
+      "caducidad_original": null,
+      "run_id": "49326090287",
+      "sha256": "7d11cb216c8f59133e191ddbcc5ee459d8f699385bef3feb42d456c8bacf7cf8",
+      "sha256_estado_original": "660ca1aa0bf4534e1f98be03e0ef42f433dbd55d80d772a6d9f78ede5bd0427c",
+      "tamano_bytes": 651402,
+      "tamano_estado_original": 84092600,
       "territorio": "aut14",
       "url": "r2://ddd-research-archive/interno/estados/autonomicas/region-de-murcia/ultimo/minimo-m06.zip"
     },
@@ -10915,7 +10915,7 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/alava/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/alava/ultimo/audit.zip": {
-      "archivado_en": "2026-12-11T22:06:05Z",
+      "archivado_en": "2026-12-16T16:05:40Z",
       "artefacto": "ddd-audit-46998529785-campaign-46998529785-1--01--nac15",
       "artifact_id": 15671818135,
       "caducidad_original": "2026-12-17T00:43:41Z",
@@ -11890,7 +11890,7 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/castellon/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/castellon/ultimo/audit.zip": {
-      "archivado_en": "2026-12-11T22:06:51Z",
+      "archivado_en": "2026-12-16T16:06:20Z",
       "artefacto": "ddd-audit-47056274691-campaign-47056274691-1--01--nac17",
       "artifact_id": 15699328609,
       "caducidad_original": "2026-12-17T08:26:40Z",
@@ -12865,7 +12865,7 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/la-rioja/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/la-rioja/ultimo/audit.zip": {
-      "archivado_en": "2026-12-11T22:07:47Z",
+      "archivado_en": "2026-12-16T16:07:08Z",
       "artefacto": "ddd-audit-47144745368-campaign-47144745368-1--01--nac46",
       "artifact_id": 15752671354,
       "caducidad_original": "2026-12-17T17:07:11Z",
@@ -13090,7 +13090,7 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/lerida/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/lerida/ultimo/audit.zip": {
-      "archivado_en": "2026-12-11T22:08:01Z",
+      "archivado_en": "2026-12-16T16:07:20Z",
       "artefacto": "ddd-audit-47233763337-campaign-47233763337-1--01--nac47",
       "artifact_id": 15793222640,
       "caducidad_original": "2026-12-18T01:43:07Z",
@@ -13240,7 +13240,7 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/madrid/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/madrid/ultimo/audit.zip": {
-      "archivado_en": "2026-12-11T22:07:54Z",
+      "archivado_en": "2026-12-16T16:07:14Z",
       "artefacto": "ddd-audit-47186701552-campaign-47186701552-1--01--nac28",
       "artifact_id": 15772615158,
       "caducidad_original": "2026-12-17T20:46:56Z",
@@ -13690,7 +13690,7 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/palencia/ultimo/audit-electoral.zip"
     },
     "interno/estados/nacionales/palencia/ultimo/audit.zip": {
-      "archivado_en": "2026-12-11T22:07:37Z",
+      "archivado_en": "2026-12-16T16:06:59Z",
       "artefacto": "ddd-audit-47096278205-campaign-47096278205-1--01--nac50",
       "artifact_id": 15721904689,
       "caducidad_original": "2026-12-17T13:07:09Z",

@@ -10,6 +10,23 @@ no transitorio). Dentro de esos límites el Operador no vuelve a preguntar.
 - No sustituye la aprobación del entorno `produccion` (Review deployments) ni autoriza fusionar PR `no-automerge`.
 - Fuera de los límites, caducada o tras el primer fallo no transitorio: parar e informar.
 
+## Ejecuciones libres (propietario, 14-12): sin frase ni ficha
+El Operador lanza directamente, sin pedir frase ni ficha, toda ejecución que no deje efecto fuera del repositorio ni gaste
+más que una prueba: «Solo comprobar» de la P00 Campaña, ensayos en seco o en sandbox, mediciones y lecturas (diagnósticos,
+inventarios, P77 en seco). Condiciones: ningún paso escribe en R2 de producción, publica, crea una Release, toca Zenodo,
+comenta o cierra PR, ni cambia controles. Cuenta igual en el gasto semanal (D-46) y los reintentos siguen en 3 por territorio
+y familia. Si hay duda de que deja un efecto, no es libre: pide frase.
+
+## Campaña marco: una frase, toda la campaña
+Una ficha puede agrupar varias familias, épocas y territorios de un mismo objetivo («campaña marco») con UNA frase que la
+nombre. Topes agregados en la ficha: coste (gasto semanal D-46), 3 intentos por territorio y familia, y caducidad. Dentro
+no se vuelve a preguntar por cada lanzamiento. Si la campaña escribe en R2 de producción, la ficha debe decir «R2 producción:
+sí» y nombrar los territorios (como «publica: sí»); sin eso, solo corre en seco.
+
+## Siempre con aprobación explícita del propietario (ni ejecución libre ni campaña marco)
+Zenodo real, Releases públicas, publicar en el visor si no se pidió, escrituras en R2 de producción que la ficha no nombre y
+cambios en los controles del repositorio (hooks, `settings.json`, roles, guardián, CODEOWNERS, reglas de fusión).
+
 ## FUERA siempre (ninguna ficha puede recortar esta lista)
 Borrados irreversibles (poda del archivo ARC, borrado de runs), relevo de motor, publicar si no se pidió, fusión automática,
 forense, check `veredicto`, fusionar PR `no-automerge` y el clic de `produccion`.

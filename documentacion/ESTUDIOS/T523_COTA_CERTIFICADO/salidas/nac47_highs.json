@@ -1,0 +1,16 @@
+{
+ "estado": "Optimal",
+ "valor": 2.0,
+ "cota_mip": 2.0,
+ "gap": 0.0,
+ "cota_lp": 0.0,
+ "t_lp_s": 0.7,
+ "t_mip_s": 241.2,
+ "territorio": "nac47",
+ "atomos": 226,
+ "aristas": 587,
+ "k": 4,
+ "cpsat_partidas": 2,
+ "cpsat_partidas_estado": "OPTIMAL",
+ "cpsat_exceso_8": 468525
+}

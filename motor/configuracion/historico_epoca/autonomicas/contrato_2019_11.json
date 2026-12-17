@@ -1,0 +1,568 @@
+{
+ "comunidades": {
+  "aut01": {
+   "K": 109,
+   "comunidad": "aut01",
+   "contrato_base": {
+    "ruta": "territorios/aut01/config/aut01_2025.yaml",
+    "sha256": "6a0c8fce97a43406c190e4cd475264bb57fa68734456ae3fae43c016f3178e80"
+   },
+   "eleccion_autonomica": "2018-12",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por sección",
+   "k_fuente": {
+    "fichero": "hauteskundea/01-201812.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "d27fc07861c970453e5a7e87730b1f5e739577c80b8b5f0b3e2c2c9316dde06a"
+   },
+   "motivo": "provincias no LISTA en la época 2019-11: {'18': 'BLOQUEADA_RELLENO', '29': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "04",
+    "11",
+    "14",
+    "18",
+    "21",
+    "23",
+    "29",
+    "41"
+   ]
+  },
+  "aut02": {
+   "K": 67,
+   "comunidad": "aut02",
+   "contrato_base": {
+    "ruta": "territorios/aut02/config/aut02_2025.yaml",
+    "sha256": "9543cf0370460502267433ff55234e14a55e8621a1a6d15b18eecfb814ef8161"
+   },
+   "cuota": {
+    "22": 11,
+    "44": 7,
+    "50": 49
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/02-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "1871af0c38cf23ef80a4556028af421b764417bf8b9b2f76a44927b1b3960e3c"
+   },
+   "objetivo_por_distrito": 19627.8,
+   "poblacion": {
+    "22": 220834,
+    "44": 132612,
+    "50": 961618
+   },
+   "poblacion_total": 1315064,
+   "provincias": [
+    "22",
+    "44",
+    "50"
+   ],
+   "razon_con_objetivo": {
+    "22": 1.0228,
+    "44": 0.9652,
+    "50": 0.9998
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2019-05",
+    "hauteskundea": "hauteskundea/02-201905.json",
+    "sekzioa": [
+     "sekzioa/02-201905/22.json",
+     "sekzioa/02-201905/44.json",
+     "sekzioa/02-201905/50.json"
+    ]
+   }
+  },
+  "aut03": {
+   "K": 45,
+   "comunidad": "aut03",
+   "contrato_base": {
+    "ruta": "territorios/aut03/config/aut03_2025.yaml",
+    "sha256": "68024314eff2bebd78fd64e004ce3221d4b8fd3cebf50b26d8a13cc0841435b6"
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "APROXIMADA",
+   "granularidad": "por municipio",
+   "k_fuente": {
+    "fichero": "hauteskundea/03-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259) · huella medida en el run 49258285272 y fijada aquí (sin MANIFEST)",
+    "sha256": "12ab011e6ddd72b80114cf498d7a392e4896065d77acf50a134e1f6329a3c09b"
+   },
+   "motivo": "aproximado por municipio (D-183)",
+   "provincias": [
+    "33"
+   ]
+  },
+  "aut04": {
+   "comunidad": "aut04",
+   "contrato_base": {
+    "ruta": "territorios/aut04/config/aut04_2025.yaml",
+    "sha256": "f91c7157fa2f11ad451dba5f5a25053189b9b8cd29ceb2fd45b3a7047e7289ea"
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "NO_SOPORTADA",
+   "granularidad": "por mesa",
+   "motivo": "reparto distinto de Hamilton simple por provincia (particiones insulares)"
+  },
+  "aut05": {
+   "comunidad": "aut05",
+   "contrato_base": {
+    "ruta": "territorios/aut05/config/aut05_2025.yaml",
+    "sha256": "1abcd808d3457c115e63e13e9a55c8cd0439625119de7719fb63fc86009a93e9"
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "NO_SOPORTADA",
+   "granularidad": "por mesa",
+   "motivo": "reparto distinto de Hamilton simple por provincia (particiones insulares)"
+  },
+  "aut06": {
+   "comunidad": "aut06",
+   "contrato_base": {
+    "ruta": "territorios/aut06/config/aut06_2025.yaml",
+    "sha256": "f0071240fcb04b79e838207ad3611c2bd5a1843380298a68d942bd6066fa885c"
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por municipio",
+   "motivo": "sin datos por sección (por municipio, incompletos; D-113)"
+  },
+  "aut07": {
+   "K": 81,
+   "comunidad": "aut07",
+   "contrato_base": {
+    "ruta": "territorios/aut07/config/aut07_2025.yaml",
+    "sha256": "47c27720935f687a9b6d9ffbb579669d386c1e9616572848f2363d7184511007"
+   },
+   "cuota": {
+    "05": 5,
+    "09": 12,
+    "24": 16,
+    "34": 5,
+    "37": 11,
+    "40": 5,
+    "42": 3,
+    "47": 18,
+    "49": 6
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/07-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "23033b05e2571348d7338ef4cbd66565336a32c7dfe340cc35e61f4bdb243024"
+   },
+   "objetivo_por_distrito": 29188.1,
+   "poblacion": {
+    "05": 156907,
+    "09": 351322,
+    "24": 451140,
+    "34": 157145,
+    "37": 324681,
+    "40": 152104,
+    "42": 87474,
+    "47": 515714,
+    "49": 167748
+   },
+   "poblacion_total": 2364235,
+   "provincias": [
+    "05",
+    "09",
+    "24",
+    "34",
+    "37",
+    "40",
+    "42",
+    "47",
+    "49"
+   ],
+   "razon_con_objetivo": {
+    "05": 1.0751,
+    "09": 1.003,
+    "24": 0.966,
+    "34": 1.0768,
+    "37": 1.0113,
+    "40": 1.0422,
+    "42": 0.999,
+    "47": 0.9816,
+    "49": 0.9579
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2019-05",
+    "hauteskundea": "hauteskundea/07-201905.json",
+    "sekzioa": [
+     "sekzioa/07-201905/05.json",
+     "sekzioa/07-201905/09.json",
+     "sekzioa/07-201905/24.json",
+     "sekzioa/07-201905/34.json",
+     "sekzioa/07-201905/37.json",
+     "sekzioa/07-201905/40.json",
+     "sekzioa/07-201905/42.json",
+     "sekzioa/07-201905/47.json",
+     "sekzioa/07-201905/49.json"
+    ]
+   }
+  },
+  "aut08": {
+   "K": 33,
+   "comunidad": "aut08",
+   "contrato_base": {
+    "ruta": "territorios/aut08/config/aut08_2025.yaml",
+    "sha256": "ff72d8997a4ccb4d0e2d863e3cf42024aeb59bf4bef6f926d2d2eced4541cb1f"
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/08-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "6126ad8d93559eb16b2b48d6942bbb3d5bc03f70a5d1a5c4fd10e2200773e518"
+   },
+   "motivo": "provincias no LISTA en la época 2019-11: {'19': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "02",
+    "13",
+    "16",
+    "19",
+    "45"
+   ]
+  },
+  "aut09": {
+   "K": 135,
+   "comunidad": "aut09",
+   "contrato_base": {
+    "ruta": "territorios/aut09/config/aut09_2025.yaml",
+    "sha256": "3efa50f3357f9b4bbd3ee34b7f2dc7758cf89b8e16522386d5ee7611d5382f51"
+   },
+   "eleccion_autonomica": "2017-12",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/09-201712.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "08b948860dfbcc4ac574fb1c276d746d0b910a3166b3a006ecf17aa78f8b1fd7"
+   },
+   "motivo": "provincias no LISTA en la época 2019-11: {'17': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "08",
+    "17",
+    "25",
+    "43"
+   ]
+  },
+  "aut10": {
+   "K": 99,
+   "comunidad": "aut10",
+   "contrato_base": {
+    "ruta": "territorios/aut10/config/aut10_2025.yaml",
+    "sha256": "1624fe9a6a0d43cc6ddd73e8c994b89c0ca9a7b0d3074528b22d7927417a750b"
+   },
+   "cuota": {
+    "03": 37,
+    "12": 11,
+    "46": 51
+   },
+   "eleccion_autonomica": "2019-04",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/10-201904.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "f300eb60004d0ac9083848961017a3e8576bd2b0ba8cacdb90801faba47d103d"
+   },
+   "objetivo_por_distrito": 50667.0,
+   "poblacion": {
+    "03": 1867083,
+    "12": 584790,
+    "46": 2564164
+   },
+   "poblacion_total": 5016037,
+   "provincias": [
+    "03",
+    "12",
+    "46"
+   ],
+   "razon_con_objetivo": {
+    "03": 0.9959,
+    "12": 1.0493,
+    "46": 0.9923
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2019-04",
+    "hauteskundea": "hauteskundea/10-201904.json",
+    "sekzioa": [
+     "sekzioa/10-201904/03.json",
+     "sekzioa/10-201904/12.json",
+     "sekzioa/10-201904/46.json"
+    ]
+   }
+  },
+  "aut11": {
+   "comunidad": "aut11",
+   "contrato_base": {
+    "ruta": "territorios/aut11/config/aut11_2025.yaml",
+    "sha256": "726ecc48d401ad7266376c89be6de2bbf7d95a37681f560532f879ad60e5cb1f"
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "SIN_VOTOS_POR_SECCION",
+   "granularidad": "por provincia",
+   "motivo": "sin datos por sección (por provincia, incompletos; D-113)"
+  },
+  "aut12": {
+   "K": 75,
+   "comunidad": "aut12",
+   "contrato_base": {
+    "ruta": "territorios/aut12/config/aut12_2025.yaml",
+    "sha256": "c1da2ab2105ed67d3cd86d1c99e55da2f5c6dd8b4dbaf3899995f08189967d52"
+   },
+   "cuota": {
+    "15": 31,
+    "27": 9,
+    "32": 9,
+    "36": 26
+   },
+   "eleccion_autonomica": "2016-09",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/12-201609.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "bee29cd03d9c516af6e3dc1560b6e2f6eafa82269af0e45caa84cb214c64917b"
+   },
+   "objetivo_por_distrito": 35672.5,
+   "poblacion": {
+    "15": 1113346,
+    "27": 322597,
+    "32": 300803,
+    "36": 938691
+   },
+   "poblacion_total": 2675437,
+   "provincias": [
+    "15",
+    "27",
+    "32",
+    "36"
+   ],
+   "razon_con_objetivo": {
+    "15": 1.0068,
+    "27": 1.0048,
+    "32": 0.9369,
+    "36": 1.0121
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2016-09",
+    "hauteskundea": "hauteskundea/12-201609.json",
+    "sekzioa": [
+     "sekzioa/12-201609/15.json",
+     "sekzioa/12-201609/27.json",
+     "sekzioa/12-201609/32.json",
+     "sekzioa/12-201609/36.json"
+    ]
+   }
+  },
+  "aut13": {
+   "K": 132,
+   "comunidad": "aut13",
+   "contrato_base": {
+    "ruta": "territorios/aut13/config/aut13_2025.yaml",
+    "sha256": "bbe0735321dc5078789dacf2f8cced7f4bc984f33e089bfd3e966b09e9b954f0"
+   },
+   "cuota": {
+    "28": 132
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/13-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "1f343fe5cdef2e920f811dd21eff5f437c9e770654bc61b6bf0c34f600bac6fb"
+   },
+   "objetivo_por_distrito": 50311.0,
+   "poblacion": {
+    "28": 6641046
+   },
+   "poblacion_total": 6641046,
+   "provincias": [
+    "28"
+   ],
+   "razon_con_objetivo": {
+    "28": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2019-05",
+    "hauteskundea": "hauteskundea/13-201905.json",
+    "sekzioa": [
+     "sekzioa/13-201905/28.json"
+    ]
+   }
+  },
+  "aut14": {
+   "K": 45,
+   "comunidad": "aut14",
+   "contrato_base": {
+    "ruta": "territorios/aut14/config/aut14_2025.yaml",
+    "sha256": "20a292264ad8ca93673a7b0c29281ecc19b8805755e71d25506cecd165e2d453"
+   },
+   "cuota": {
+    "30": 45
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/14-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "9360531fa4796871a05a69a6afd0368cfa2b1c251738c76f954ef35145606784"
+   },
+   "objetivo_por_distrito": 33380.4,
+   "poblacion": {
+    "30": 1502120
+   },
+   "poblacion_total": 1502120,
+   "provincias": [
+    "30"
+   ],
+   "razon_con_objetivo": {
+    "30": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2019-05",
+    "hauteskundea": "hauteskundea/14-201905.json",
+    "sekzioa": [
+     "sekzioa/14-201905/30.json"
+    ]
+   }
+  },
+  "aut15": {
+   "K": 50,
+   "comunidad": "aut15",
+   "contrato_base": {
+    "ruta": "territorios/aut15/config/aut15_2025.yaml",
+    "sha256": "9f64e32823ce5011ae8d86fdff3bf7d8a5795a2fa898e6ffe1b92f885ba3b8bf"
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "BLOQUEADA_PROVINCIA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/15-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "9304814c59aa104f0fdd3db830c094f68abadbc98e228257493b60e4c683710e"
+   },
+   "motivo": "provincias no LISTA en la época 2019-11: {'31': 'BLOQUEADA_RELLENO'}",
+   "provincias": [
+    "31"
+   ]
+  },
+  "aut16": {
+   "K": 75,
+   "comunidad": "aut16",
+   "contrato_base": {
+    "ruta": "territorios/aut16/config/aut16_2025.yaml",
+    "sha256": "06293f4403c86a0453398233c55a96e68169be8cca90f900d9e5e6965c29f740"
+   },
+   "cuota": {
+    "01": 11,
+    "20": 25,
+    "48": 39
+   },
+   "eleccion_autonomica": "2016-09",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/16-201609.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "248527a0b21fdc78ee1af2ad86df2bdacc5f70b16b29da7cd6b3b42dae6d5950"
+   },
+   "objetivo_por_distrito": 29286.5,
+   "poblacion": {
+    "01": 330646,
+    "20": 719814,
+    "48": 1146029
+   },
+   "poblacion_total": 2196489,
+   "provincias": [
+    "01",
+    "20",
+    "48"
+   ],
+   "razon_con_objetivo": {
+    "01": 1.0264,
+    "20": 0.9831,
+    "48": 1.0034
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2016-09",
+    "hauteskundea": "hauteskundea/16-201609.json",
+    "sekzioa": [
+     "sekzioa/16-201609/01.json",
+     "sekzioa/16-201609/20.json",
+     "sekzioa/16-201609/48.json"
+    ]
+   }
+  },
+  "aut17": {
+   "K": 33,
+   "comunidad": "aut17",
+   "contrato_base": {
+    "ruta": "territorios/aut17/config/aut17_2025.yaml",
+    "sha256": "a3bea94351e01069ef63b2a8a0f1b9552c0210bc4ac6eff7b7c9c608d0a1058e"
+   },
+   "cuota": {
+    "26": 33
+   },
+   "eleccion_autonomica": "2019-05",
+   "estado": "LISTA",
+   "granularidad": "por mesa",
+   "k_fuente": {
+    "fichero": "hauteskundea/17-201905.json",
+    "procedencia": "secundaria (Observatorio, D-259)",
+    "sha256": "a9bf07e775c24e3cbfcb3a2b4d38fc4670a69fec6a51bd69d4d866e85aa3fc94"
+   },
+   "objetivo_por_distrito": 9599.0,
+   "poblacion": {
+    "26": 316766
+   },
+   "poblacion_total": 316766,
+   "provincias": [
+    "26"
+   ],
+   "razon_con_objetivo": {
+    "26": 1.0
+   },
+   "suelo": 0.8,
+   "techo": 1.75,
+   "votos": {
+    "calendario": "2019-05",
+    "hauteskundea": "hauteskundea/17-201905.json",
+    "sekzioa": [
+     "sekzioa/17-201905/26.json"
+    ]
+   }
+  }
+ },
+ "contrato_nacional": {
+  "ruta": "configuracion/historico_epoca/contrato_2019_11.json",
+  "sha256": "b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58"
+ },
+ "decision": "D-125 con K oficial por legislatura (propietario, 12-12)",
+ "epoca": "2019-11",
+ "generado_con": "herramientas/contrato_epoca_autonomica.py 1.0.0",
+ "schema": "ddd.contrato-historico-epoca-aut/1.0",
+ "version": "1.0.0"
+}

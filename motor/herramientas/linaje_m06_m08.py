@@ -3,7 +3,9 @@
 """Linaje M06/M08 de un territorio publicado (T-249).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-16 · ESTADO: candidato
+CAMBIOS: 1.1.0 (P40 sin M08, opción A del propietario): `pares_incompletos` deja pasar un aut cuyo M06 vigente es de una 00 sin puerta 04 (no hay M08 de su linaje) si sus votos P77 son de ESE run (`p40_resolver._votos_p77`: run_m08, sha256 de la composición, cuadre ok, aunque `sin_cuadre_oficial`). Se registra solo el M06: el visor sigue pintando el último M08 hasta que exista uno nuevo. Cualquier otro territorio, sin cambios (cierre estricto).
+ANTERIOR (1.0.2): archivo/legacy/herramientas/linaje_m06_m08_v1.0.2_20261207.py
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 ANTERIOR: archivo/legacy/herramientas/linaje_m06_m08_v1.0.0_20261112.py
@@ -57,6 +59,22 @@ def m06_del_m08(products: list[dict], p8: dict, root: Path = ROOT) -> dict | Non
     return m6.get(acreditado) if acreditado else None
 
 
+def _solo_mapa_con_votos_p77(root: Path, territorio: str, p6: dict) -> bool:
+    """True si el M06 es de una 00 SIN puerta 04 (su manifiesto no acredita M08) y los votos P77 del territorio son de ese run."""
+    run = str(p6.get("run_id"))
+    ruta = raiz_motor(root) / "territorios" / carpeta_de(raiz_motor(root), territorio) / "evidencia" / "ejecuciones_completas" / f"{run}.json"
+    try:
+        man = json.loads(ruta.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return False
+    fases = {str(p.get("name", ""))[:2]: p for p in man.get("phases") or [] if isinstance(p, dict)}
+    from resolver_cadena_publicacion import _validada
+    if _validada(fases.get("04") or {}):  # con puerta 04 hay M08 propio: se exige el par de siempre
+        return False
+    import p40_resolver
+    return p40_resolver._votos_p77(root, territorio, run) is not None
+
+
 def pares_incompletos(products: list[dict], claves: set[tuple[str, str]], root: Path = ROOT) -> list[str]:
     """Para cada (territorio, elección): el M08 vigente debe existir y ser del linaje del M06 vigente."""
     err = []
@@ -66,9 +84,12 @@ def pares_incompletos(products: list[dict], claves: set[tuple[str, str]], root: 
         if not p6:
             continue
         if not p8:
-            err.append(f"{t} ({elec}): M06 {p6['run_id']} sin M08")
+            if not _solo_mapa_con_votos_p77(root, t, p6):
+                err.append(f"{t} ({elec}): M06 {p6['run_id']} sin M08")
             continue
         m6 = m06_del_m08(products, p8, root)
         if not m6 or m6.get("run_id") != p6.get("run_id"):
+            if _solo_mapa_con_votos_p77(root, t, p6):
+                continue
             err.append(f"{t} ({elec}): M08 {p8['run_id']} no es del linaje del M06 {p6['run_id']}")
     return err

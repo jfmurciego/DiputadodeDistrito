@@ -3,11 +3,13 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: adquisición genérica de fuentes oficiales
-VERSIÓN: 1.6.1
+VERSIÓN: 1.6.2
+CAMBIOS: 1.6.2 (T-522): la copia verificada (`snapshot.path`, p. ej. `inputs/_nacional/…`) se busca también bajo la raíz del motor si no está bajo la del repositorio (tras D-295 los datos viven en motor/; la batería con --desde-fuente y la línea base de P80 fallaban con «No existe la copia oficial declarada»). Solo cambia dónde se busca; nombre, sha256 y evidencia, idénticos.
 CAMBIOS: 1.6.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/herramientas/adquirir_fuentes_oficiales_v1.6.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/adquirir_fuentes_oficiales_v1.6.1_20261207.py
+ANTERIOR (1.6.1): archivo/legacy/herramientas/adquirir_fuentes_oficiales_v1.6.0_20261207.py
 NOMBRE DE VERSIÓN: Ninguna página del INE entra sin huella (T-689b)
-FECHA: 2026-12-07
+FECHA: 2026-12-12
 ESTADO: candidato
 FUNCIÓN: materializar fuentes territoriales por declaración, preservando inmutables las copias oficiales nacionales.
 CAMBIOS 1.6.0 (T-689b): en la adquisición real (sin fetcher inyectado), tras juntar todas las páginas OGC de una provincia, el conjunto se compara con `sha256_normalizado` de esa provincia en el índice del espejo (cualquiera de sus ediciones; `huella_conjunto`, con la canonización de `espejo_ine_ogc`). Distinta = `OGC_CONJUNTO_HUELLA_DISTINTA`; provincia sin pieza o sin `sha256_normalizado` = `OGC_PROVINCIA_SIN_ESPEJO` (antes iba al INE sin huella). `fetch_con_espejo` ya no compara la respuesta viva cruda de una pieza con `sha256_normalizado` (una página suelta no es la provincia): lo hace el conjunto. Las URL con huella cruda o `contenido_sha256` (padrón) siguen verificadas por pieza. Una edición sin espejo da rojo en la ruta viva. Sin otro cambio.
@@ -420,6 +422,9 @@ def _ensure_snapshot_metadata(binding: dict, edition: int) -> dict:
 def _read_snapshot(root_dir: Path, evidence_dir: Path, binding: dict, configured_path: str, edition: int) -> tuple[bytes, dict]:
     snapshot = _ensure_snapshot_metadata(binding, edition)
     path = _resolve(root_dir, str(snapshot["path"])).resolve()
+    if not path.is_file():  # T-522: los datos del motor viven bajo motor/ (D-295)
+        alterno = _resolve(raiz_motor(root_dir), str(snapshot["path"])).resolve()
+        path = alterno if alterno.is_file() else path
     destination = _territorial_destination(evidence_dir, configured_path)
     if path == destination:
         raise ValueError(f"Origen oficial y destino territorial resuelven al mismo fichero: {path}")

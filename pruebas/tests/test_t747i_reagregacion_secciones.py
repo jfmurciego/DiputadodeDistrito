@@ -1,6 +1,7 @@
 """T-747i: la salida del adaptador oficial (secciones.csv + MANIFEST) solo entra a la reagregación si cuadra y lleva sha256.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-12-11 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-12 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t747i_reagregacion_secciones_v1.0.0_20261212.py
+CAMBIOS: 1.0.1 (T-785): aut01 entra en COMUNIDADES.
 CAMBIOS: 1.0.0: fichero nuevo.
 Muestras sintéticas del formato del adaptador (sin red ni datos reales).
 """
@@ -53,7 +54,7 @@ class Fuente(unittest.TestCase):
             self.leer("aut12")
 
     def test_las_cinco_comunidades_y_el_tipo_de_error(self):
-        self.assertEqual(R.COMUNIDADES, ("aut04", "aut06", "aut10", "aut15", "aut16"))
+        self.assertEqual(R.COMUNIDADES, ("aut01", "aut04", "aut06", "aut10", "aut15", "aut16"))
         self.assertTrue(issubclass(R.FuenteError, ValueError))
         self.assertEqual(R.SCHEMA_FUENTE, "ddd-oficial-autonomicas/1.0")
         self.assertEqual(len(R.COMUNIDADES), len(set(R.COMUNIDADES)))
