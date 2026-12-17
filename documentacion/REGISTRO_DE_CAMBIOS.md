@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1129
+Versión: 1.0.1131
 Fecha: 2026-12-17
-Alcance: Motor de mapas — Resultados del lote 3 de medición de parches
+Alcance: T-000 — Filas obsoletas de la cola real de PLAN.md (propuesta al Planificador)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-resultados-lote3.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b938063ca72954845fe5f372a53b6574e7eaeb83
+Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-project-thread-8xc02l.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f31a71b298f62e3f3d7386aa197a881b8de1af06
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:b938063ca72954845fe5f372a53b6574e7eaeb83
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1131 · [2026-12-17 — T-000 — Filas obsoletas de la cola real de PLAN.md (propuesta al Planificador)](registro/2026-12-17_claude-project-thread-8xc02l.md)
+- 1.0.1130 · [2026-12-11 — T-000 — Experiencia de sesión del Operador](registro/2026-12-11_docs-experiencia-2026-12-11.md)
 - 1.0.1129 · [2026-12-17 — Motor de mapas — Resultados del lote 3 de medición de parches](registro/2026-12-17_claude-resultados-lote3.md)
 - 1.0.1128 · [2026-12-17 — Motor de mapas — Medición de P05 (suelo de Melilla)](registro/2026-12-17_claude-resultado-p05-melilla.md)
 - 1.0.1127 · [2026-12-14 — T-461b — Medir el nomenclátor de partidos judiciales del Ministerio de Justicia](registro/2026-12-14_claude-project-thread-5pytao.md)
