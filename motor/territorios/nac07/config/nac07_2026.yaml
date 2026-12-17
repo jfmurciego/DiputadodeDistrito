@@ -149,7 +149,7 @@ modulos:
     hard_partition_territory_id: nac07
   modulo_05_optimizar_distritos:
     population_repair:
-      enabled: true
+      enabled: false
       max_depth: 6
       max_transfer_set: 3
       max_candidates: 500000

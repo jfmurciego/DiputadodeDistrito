@@ -137,7 +137,7 @@ modulos:
     out_report: territorios/nac03/.cache/ddd/preparacion/{run_name}/nac03_2026_m04_informe.json
   modulo_05_optimizar_distritos:
     population_repair:
-      enabled: true
+      enabled: false
       max_depth: 6
       max_transfer_set: 3
       max_candidates: 500000
