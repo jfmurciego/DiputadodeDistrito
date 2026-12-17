@@ -241,7 +241,8 @@ def main():
         relaj = escalera_d268.cargar(cfg)
     except escalera_d268.EscaleraError as exc:
         raise SystemExit(f"M05: escalera D-268: {exc}") from exc
-    mun_field = municipality_discipline_field(cfg, s5, g.columns, idf)
+    from ddd_core.medicion_parches import apagado  # medición P39
+    mun_field = None if apagado("P39") else municipality_discipline_field(cfg, s5, g.columns, idf)
     discipline = None
     if mun_field is not None:
         mun_values = g[mun_field].astype(str) if mun_field != idf else g[idf].astype(str).str[:5]
