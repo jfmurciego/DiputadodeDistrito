@@ -1,0 +1,2 @@
+## 2026-12-17 — T-800 — Histórico autonómico: votos por época (M07/M08 y puerta)
+`motor/herramientas/electoral_epoca_autonomica.py` 1.0.0: tras M01-M06 por época, toma las secciones de la autonómica del contrato por época (Observatorio, sha256 del MANIFEST del paso B; R2 antes que el sitio), reparte con los donantes las secciones sin geometría de la época, ejecuta M07/M08 sobre el M06 de la época y emite la PUERTA (M07 PASS con ≤ 0,1 % sin asignar y tantos distritos como K oficial). No publica ni escribe en R2. Sin cableado en P00 todavía.
