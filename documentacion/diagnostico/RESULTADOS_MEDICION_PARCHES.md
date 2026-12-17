@@ -32,3 +32,14 @@ Los dos pasos que quedan para cerrar A/B: que el registro durable acepte las ram
 - **P46** («primera» frente a «todas»): solo importa en distritos con varias particiones de distinto estado de exención (territorios con `population_floor_exempt_partitions`: aut04, aut05, nac07, nac08, nac35 y gemelos). No medido: exige las secciones de los 52 mapas (geopandas, no disponible en la sesión).
 - **P44**: sin efecto en mapas; lo vigila el test de igualdad con `population_cap_exemptions.py`.
 - **P05**: la primera medición cayó en P11 por un error de la variante (`limits_profile: exception` con límites estándar); corregido en la rama, pendiente de relanzar solo aut19.
+
+## Lote 3 · heurísticas apagadas (run 50013136199, rama `claude/medicion-lote3`)
+
+Se apagaron a la vez P33, P34, P35, P36, P39 y P41 con `motor/configuracion/medicion_apagar.json` (interruptores en `motor/ddd_core/medicion_parches.py`, solo en la rama). No incluye P37, P38 ni P40.
+
+| territorio (parche de origen) | resultado |
+|---|---|
+| nac30 (P33), nac29 (P34), nac03 (P35), nac01 (P36), nac05 (P39), nac11 (P41), aut16 (P36) | M05 aceptado, sin violaciones duras; P26 en verde (jobs P25: 154191532735, 154189645133, 154188638939, 154189634320, 154187775623, 154187629799, 154202058426). Mapa sin comparar con el publicado (el registro durable cae en el entorno `publicacion`). Candidatos a retirada, pendientes de esa comparación |
+| aut14 | M05 NO_FEASIBLE_REPAIR_FOUND, 1 violación dura (job 154189708721). Al menos uno de P33, P36, P39 o P41 es necesario en Murcia (Beniel); no se aisló cuál. nac30 pasa sin P33, así que lo más probable es P41 (ancla del municipio exento de Beniel) |
+
+Lectura: en siete territorios las heurísticas apagadas no cambian la aceptación de M05. Para decidir su retirada falta (1) comparar el mapa con el publicado y (2) aislar el parche necesario en aut14. P37, P38, P40 y P42: sin medir.
