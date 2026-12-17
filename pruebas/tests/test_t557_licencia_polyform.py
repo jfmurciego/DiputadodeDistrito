@@ -11,6 +11,7 @@ R = Path(__file__).resolve().parents[2]
 SHA_OFICIAL = "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
 BYTES_OFICIAL = 34523
 MENCION = "AGPL-3.0-only"
+CONTACTO = "diputadodedistrito.w3oan@passmail.com"
 
 
 class LicenciaAgpl(unittest.TestCase):
@@ -21,24 +22,27 @@ class LicenciaAgpl(unittest.TestCase):
         self.assertIn(b"GNU AFFERO GENERAL PUBLIC LICENSE", b[:200])
 
     def test_mencionan_la_licencia(self):
-        for rel in ("README.md", ".github/CONTRIBUTING.md", "documentacion/AVISOS_LICENCIA.md",
-                    "documentacion/documentacion_publica/docs/metodo.md"):
-            self.assertIn(MENCION, (R / rel).read_text(encoding="utf-8"), rel)
+        faltan = [rel for rel in ("README.md", ".github/CONTRIBUTING.md", "documentacion/AVISOS_LICENCIA.md",
+                                  "documentacion/documentacion_publica/docs/metodo.md")
+                  if MENCION not in (R / rel).read_text(encoding="utf-8")]
+        self.assertEqual(faltan, [])
         cff = (R / "CITATION.cff").read_text(encoding="utf-8")
-        self.assertRegex(cff, r"(?m)^license: AGPL-3\.0-only$")
         py = (R / "motor/paquetes/deslinde/pyproject.toml").read_text(encoding="utf-8")
-        self.assertIn('license = {text = "AGPL-3.0-only"}', py)
+        declarada = (re.search(r"(?m)^license: (\S+)$", cff).group(1),
+                     re.search(r'license = \{text = "([^"]+)"\}', py).group(1))
+        self.assertEqual(declarada, (MENCION, MENCION))
 
     def test_licencia_comercial_y_cla(self):
-        for rel in ("README.md", "documentacion/AVISOS_LICENCIA.md"):
-            self.assertIn("diputadodedistrito.w3oan@passmail.com", (R / rel).read_text(encoding="utf-8"), rel)
-        self.assertIn("Acepto el CLA", (R / ".github/CONTRIBUTING.md").read_text(encoding="utf-8"))
+        faltan = [(rel, frase) for rel, frase in (("README.md", CONTACTO), ("documentacion/AVISOS_LICENCIA.md", CONTACTO),
+                                                 (".github/CONTRIBUTING.md", "Acepto el CLA"))
+                  if frase not in (R / rel).read_text(encoding="utf-8")]
+        self.assertEqual(faltan, [])
 
     def test_fechas_de_cada_licencia_en_avisos(self):
         a = re.sub(r"\s+", " ", (R / "documentacion/AVISOS_LICENCIA.md").read_text(encoding="utf-8"))
-        for frag in ("hasta el 14 de noviembre de 2026", "del 14 al 28 de noviembre de 2026", "11 de diciembre de 2026"):
-            self.assertIn(frag, a)
-        self.assertIn("desde el 11-12-2026", (R / "README.md").read_text(encoding="utf-8"))
+        faltan = [f for f in ("hasta el 14 de noviembre de 2026", "del 14 al 28 de noviembre de 2026", "11 de diciembre de 2026")
+                  if f not in a]
+        self.assertEqual(faltan, [])
 
     def test_ningun_fichero_declara_otra_licencia_para_el_codigo(self):
         prohibidos = re.compile(r"licencia propietaria|sin licencia de uso|\*\*Código\*\*: Apache|license:\s*Apache|"

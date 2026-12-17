@@ -2,12 +2,13 @@
 
 Generado por `herramientas/generar_tablero.py` desde `archivo/docs/tareas/` (T-514). No se edita a mano: cambia la ficha y ejecuta `python herramientas/generar_tablero.py --escribir`.
 
-Resumen: PENDIENTE 16 · EN_CURSO 8 · REVISION 6 · RETENIDA 1 · HECHA 1 · total 32
+Resumen: PENDIENTE 16 · EN_CURSO 8 · REVISION 6 · RETENIDA 2 · HECHA 10 · CERRADA 4 · total 46
 
 ## Abiertas
 
 | Tarea | Estado | Responsable | Criterio | Refs |
 |---|---|---|---|---|
+| T-309 | RETENIDA | D1 | inventario de los usos de `mismo_territorio(` clasificados por riesgo y un test que impide usos nuevos sin clasificar; el endurecimiento espera a que `LECTURAS_LEGACY` esté a cero un ciclo. | archivo/docs/PLAN_TRIAGE_P2P3_2026-12-16.md; D-229 (sin motor que cambie huellas hasta la regeneración) |
 | T-513 | REVISION | D1 | El guion del libro de costes sale con error si un chat de rol pasa de 200.000 tokens usados o de linaje 6; en su resumen semanal, coordinación < 15 %. | #1366; D-160, D-272; informe T-509 apartado 4 |
 | T-514 | EN_CURSO | D1 | wc -c del plan < 20.000; un test falla si una tarea abierta no tiene ficha con criterio; la CI falla si el tablero versionado difiere del generado. | D-272; informe T-509 apartado 4 |
 | T-517 | PENDIENTE | D1 | ≥ 15 escenarios (3 por rol) y un resultado por agente y modelo posterior al último cambio de reglas. | Informe T-509 apartado 4; tras las dos primeras semanas |
@@ -42,4 +43,4 @@ Resumen: PENDIENTE 16 · EN_CURSO 8 · REVISION 6 · RETENIDA 1 · HECHA 1 · to
 
 ## Cerradas
 
-T-545
+T-203, T-205, T-208, T-226, T-227, T-235, T-242, T-248, T-251, T-258, T-259, T-260, T-269, T-545

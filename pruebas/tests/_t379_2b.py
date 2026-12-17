@@ -48,6 +48,8 @@ GRUPO_T449 = "${{ inputs.tipo == 'Espejo de fuente oficial' && format('ddd-espej
 
 def sin_t449(d):
     from tests import _t737  # T-737 (P10 1.2.0), posterior: su opción y su caso están entre el espejo y las imágenes; se quitan antes
+    from tests import _t800  # P10 1.3.0 (escaños de autonómicas), la más reciente: se quita antes que la T-737
+    _t800.deshacer_en_sitio(d)
     _t737.deshacer_en_sitio(d)
     (d.get("jobs") or {}).pop("p13_espejo", None)
     (d.get("jobs") or {}).pop("p14_imagenes", None)

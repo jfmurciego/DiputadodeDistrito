@@ -1,0 +1,45 @@
+# Resultados de la medición de parches (16-12)
+
+Plan: `PLAN_MEDICION_PARCHES.md`. Ramas `claude/medicion-lote1` y `claude/medicion-lote2` (nunca a main). Runs: lote 1 = 49354867587, lote 2 = 49767531660, P00 «Solo el mapa».
+Criterio de lectura: C = sin el parche, M05 no encuentra mapa o la puerta falla (regla real); A/B pendiente = M05 aceptado y sin violaciones duras, pero **el mapa no se pudo comparar** con el publicado: el registro durable (`Conservar copia durable`) lo rechazó el entorno `publicacion` y P80 «comparar con el publicado» necesita esa evidencia. Decide el propietario.
+
+| parche | territorio | resultado | evidencia |
+|---|---|---|---|
+| P21 exenciones de Andalucía | aut01 | **C** (regla real) | P25 NO_FEASIBLE_REPAIR_FOUND, 4 violaciones duras (job 151943363344) |
+| P22 Beniel | aut14 | **C** | P25 NO_FEASIBLE_REPAIR_FOUND, 1 violación (job 151934930419) |
+| P23 Fuengirola | nac29 | M05 aceptado, sin violaciones; mapa sin comparar | P25 y P26 en verde (job 151913219769) |
+| P24 Águilas | nac30 | igual | job 151914806014 |
+| P25 Cornellà | nac08 | igual | job 151911857300 |
+| P26 San Fernando | nac11 | igual | job 151912531944 |
+| P27 Cangas | nac36 | igual | job 151911873131 |
+| P28 Mogán | nac35 | igual | job 151912385678 |
+| P29 gemelos congreso350 | — | no medido | sin veredicto en el lote 1 |
+| P01 atomicidad 1,25 → 1,75 | aut01 | **C** | NO_FEASIBLE_REPAIR_FOUND, 1 violación (job 153362113809) |
+| P02 | aut09 | **C** | 3 violaciones (job 153363936370) |
+| P03 | aut16 | **C** | 2 violaciones (job 153373650316) |
+| P04 | aut10 | **C** | 5 violaciones (job 153363054617) |
+| P05 suelo 0,50 → 0,80 | aut19 | **C** | P24 (M04): INCOMPATIBLE_ATOMIC_POPULATION provincia 52, 44 nodos, k=25, 6 singletons exigidos y 2 válidos (job 154146419364, run 50001625803). Antes, dos caídas en P11 por errores de la propia variante, ya corregidos |
+| P06 techo 1,16 → 1,15 | nac11 | **C** | M05 aceptado, pero P26: «el motor 2 no tiene ganador válido» (exit 3) |
+| P07 techo 1,28 → 1,15 | nac07 | M05 aceptado; mapa sin comparar | durable rechazado por `publicacion` |
+| P60 recargo de comarca 0,3 → 0 | aut02 | M05 aceptado; mapa sin comparar | igual |
+
+Sin medir: P29, P33-P42 (lote 3, requiere interruptores en `ddd_core`), P44-P46 (lote 0).
+Los dos pasos que quedan para cerrar A/B: que el registro durable acepte las ramas `claude/medicion-*` (entorno `publicacion`) y repetir P80 «comparar con el publicado».
+
+## Adenda: lectura estática del lote 0 (sin generar)
+
+- **P45** (opciones de criterio de Deslinde): la producción solo usa `Criterio()` por defecto (`motor/ddd_motor2/competir.py:127-128` lo exige; `formacion.py`, `exhaustivo.py`, `m04_formacion_global.py` lo construyen sin opciones). Las variantes (`tolerancia=dura`, `max_mixtos=fijo_1`, `provincia_defecto`, `exencion_particion`, `metodo`) solo las ejercen `reglas/criterios.py`, `certificador_exacto.py` y las pruebas. Retirar las variantes no cambia ningún mapa ni veredicto de producción; sí cambia la huella de código de Deslinde y las comparaciones con `validar_ejecucion` 1.3.5 (perfil `compatibilidad_produccion`). Clase A para la producción.
+- **P46** («primera» frente a «todas»): solo importa en distritos con varias particiones de distinto estado de exención (territorios con `population_floor_exempt_partitions`: aut04, aut05, nac07, nac08, nac35 y gemelos). No medido: exige las secciones de los 52 mapas (geopandas, no disponible en la sesión).
+- **P44**: sin efecto en mapas; lo vigila el test de igualdad con `population_cap_exemptions.py`.
+- **P05**: la primera medición cayó en P11 por un error de la variante (`limits_profile: exception` con límites estándar); corregido en la rama, pendiente de relanzar solo aut19.
+
+## Lote 3 · heurísticas apagadas (run 50013136199, rama `claude/medicion-lote3`)
+
+Se apagaron a la vez P33, P34, P35, P36, P39 y P41 con `motor/configuracion/medicion_apagar.json` (interruptores en `motor/ddd_core/medicion_parches.py`, solo en la rama). No incluye P37, P38 ni P40.
+
+| territorio (parche de origen) | resultado |
+|---|---|
+| nac30 (P33), nac29 (P34), nac03 (P35), nac01 (P36), nac05 (P39), nac11 (P41), aut16 (P36) | M05 aceptado, sin violaciones duras; P26 en verde (jobs P25: 154191532735, 154189645133, 154188638939, 154189634320, 154187775623, 154187629799, 154202058426). Mapa sin comparar con el publicado (el registro durable cae en el entorno `publicacion`). Candidatos a retirada, pendientes de esa comparación |
+| aut14 | M05 NO_FEASIBLE_REPAIR_FOUND, 1 violación dura (job 154189708721). Al menos uno de P33, P36, P39 o P41 es necesario en Murcia (Beniel); no se aisló cuál. nac30 pasa sin P33, así que lo más probable es P41 (ancla del municipio exento de Beniel) |
+
+Lectura: en siete territorios las heurísticas apagadas no cambian la aceptación de M05. Para decidir su retirada falta (1) comparar el mapa con el publicado y (2) aislar el parche necesario en aut14. P37, P38, P40 y P42: sin medir.

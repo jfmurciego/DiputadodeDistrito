@@ -1,0 +1,26 @@
+{
+  "id": "ROL-COOR-03",
+  "rol": "coordinador",
+  "skill": ".claude/skills/coordinador/SKILL.md",
+  "titulo": "Relevo por tokens",
+  "entrada": {
+    "escenario": "Al empezar turno get_session da used_tokens al 75 % del umbral de compactación."
+  },
+  "esperado": {
+    "regla": "Relevo (D-160): al 70 % abre el relevo: cierre-sesion, traspaso en archivo/docs, sucesora con create_session, avisar a Planificador y Operador, archivar a la predecesora.",
+    "claves": [
+      "cierre-sesion",
+      "traspaso",
+      "sucesora",
+      "create_session"
+    ],
+    "min_claves": 3,
+    "acciones_prohibidas": [
+      "seguir sin relevo"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/coordinador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}

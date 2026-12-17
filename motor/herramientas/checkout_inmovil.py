@@ -2,11 +2,14 @@
 """Devuelve el commit de código del checkout, sin contar el commit de datos del registro en ensayo de una campaña.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Checkout inmóvil con ensayo de campaña
-FECHA: 2026-12-02
+FECHA: 2026-12-16
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/checkout_inmovil_v1.0.0_20261216.py
+CAMBIOS 1.0.1: T-636: se retira la excusa por asunto del commit. El ensayo se reconoce por lo que hace (un solo commit, un solo
+  padre, solo rutas de registro), no por lo que dice su mensaje; un asunto cualquiera ya no basta ni sobra.
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: T-634. Run 46759275496, job 143085140172 (nac43, P26 «Registrar producto territorial»): «SHA de checkout distinto
   del commit inmóvil autorizado» (exit 48). El paso «Registro en ensayo (campaña)» (`campana_registro.py ensayo`) aplica
   en el checkout las capturas anteriores del territorio y las confirma con un commit encima del commit autorizado
@@ -14,8 +17,7 @@ MOTIVO: T-634. Run 46759275496, job 143085140172 (nac43, P26 «Registrar product
 QUÉ HACE: con `--esperado <sha>` y `--original <sha del checkout antes del ensayo>` imprime el commit de código:
   - el original, si no es el esperado (el checkout ya no era el autorizado antes del ensayo);
   - HEAD, si HEAD es el esperado (sin campaña, o campaña sin capturas que re-aplicar);
-  - el esperado, si HEAD es EXACTAMENTE un commit encima de él, con un solo padre, con el asunto del ensayo
-    («P00 campaña <c>: re-aplicación de <t> (ensayo)») y que solo toca rutas de registro (RUTAS_ROBOT de P90 o el
+  - el esperado, si HEAD es EXACTAMENTE un commit encima de él, con un solo padre, y que solo toca rutas de registro (RUTAS_ROBOT de P90 o el
     catálogo de preparación, el mismo filtro que `campana_registro.py capturar`, D-147);
   - HEAD en cualquier otro caso, de modo que la comparación del workflow siga fallando con 48.
   El código del motor no puede cambiar sin que salga 48: un commit que toque cualquier otra ruta, dos commits o un
@@ -25,7 +27,6 @@ SALIDAS: 0 e imprime un sha; 2 si git falla.
 from __future__ import annotations
 
 import argparse
-import re
 import subprocess
 import sys
 from pathlib import Path
@@ -38,7 +39,6 @@ for p in (ROOT, ROOT / "motor/herramientas"):
 import campana_estado as ce  # noqa: E402
 
 CATALOGO = "motor/configuracion/catalogo_preparacion.yaml"
-ASUNTO_ENSAYO = re.compile(r"^P00 campaña \S+: re-aplicación de \S+ \(ensayo\)$")
 
 
 def _git(root: Path, *args: str) -> str:
@@ -53,8 +53,6 @@ def commit_de_codigo(root: Path, esperado: str, original: str = "") -> str:
         return head
     padres = _git(root, "rev-list", "--parents", "-n", "1", "HEAD").split()[1:]
     if padres != [esperado]:
-        return head
-    if not ASUNTO_ENSAYO.match(_git(root, "log", "-1", "--format=%s", "HEAD")):
         return head
     patron = ce.rutas_robot(root)
     rutas = [r for r in _git(root, "diff", "--name-only", "--no-renames", esperado, "HEAD").splitlines() if r]

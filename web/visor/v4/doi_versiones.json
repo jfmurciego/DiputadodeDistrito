@@ -296,6 +296,300 @@
           "sha256": "cce27baba413411c55c2b643d76cd81312628edb579616bc4671896393cf8df1"
         }
       ]
+    },
+    {
+      "version": "1.2.0",
+      "tag": "mapas-v1.2.0",
+      "entorno": "prueba",
+      "doi": "10.5072/zenodo.662263",
+      "concepto": "10.5072/zenodo.662262",
+      "fecha": "2026-12-16",
+      "paquetes": [
+        {
+          "territorio": "aut01",
+          "sha256": "58fb7b89e0892b6176cda27df8bbc5a81957dd435fc7d40bb2694ed8a0fed382"
+        },
+        {
+          "territorio": "aut02",
+          "sha256": "aef8db61ebd4a47e77b94b9b78de471d519e50ff868338e697c33d43359f563d"
+        },
+        {
+          "territorio": "aut03",
+          "sha256": "bfe94ebf5ae733475b96d122d2e568685d0557609d59cb7a24c41a53e3d18cf0"
+        },
+        {
+          "territorio": "aut04",
+          "sha256": "dbcb8af7f209d028ad70a475c91f90f23e0076c511ff6ef9aa21c6c7902857cf"
+        },
+        {
+          "territorio": "aut05",
+          "sha256": "b8ac8be8fa37813018c56e16c3446ef402fe707107c41e178d7f91f134b391b2"
+        },
+        {
+          "territorio": "aut06",
+          "sha256": "58831ad4450121edc2cc68d32c8db3d0a55018f7748f41cfc7aeca3676a101a2"
+        },
+        {
+          "territorio": "aut07",
+          "sha256": "fe78fdd879399af7359294da9e34e36cdc95a3cc616ecb9829b1e0d7c2ba3365"
+        },
+        {
+          "territorio": "aut08",
+          "sha256": "577683bf7b372d19c2934126626fbb2d374da7bb440c24df52d348648a6610f9"
+        },
+        {
+          "territorio": "aut09",
+          "sha256": "36d97a1893ca11849edd88445e6c5d07da079c6f9f2635fd7b87296d1ae35ac8"
+        },
+        {
+          "territorio": "aut10",
+          "sha256": "9f1f4fdaaf8022e6b90a3cb10df939546ecab5c60d71d4b213b1b2ab0628738c"
+        },
+        {
+          "territorio": "aut11",
+          "sha256": "cc2b79b1b80e7e7438bfad8699f36b82c330414a9d47e60422da76f9d5a010dc"
+        },
+        {
+          "territorio": "aut12",
+          "sha256": "c6d7f99f58c15e548ea38710eb145543c155a16c25744ce5c2d4ee8fd05fbf52"
+        },
+        {
+          "territorio": "aut13",
+          "sha256": "6284767fed320306e679fc5dddaa5753ec0a119a91631e5a10d7c0166b3d02e0"
+        },
+        {
+          "territorio": "aut14",
+          "sha256": "3ae5287e558c7793e3bcb91787f4d506264eaa3c04b3824d3363979ce5a62a45"
+        },
+        {
+          "territorio": "aut15",
+          "sha256": "fda26c83213b3429cce0ba4dd1dd30c61cec124ec8d978fef3d45cbcbecb8b21"
+        },
+        {
+          "territorio": "aut16",
+          "sha256": "ed30378af64b36d4860275fa72a936b65bdad7993ad736973d70541181ece5aa"
+        },
+        {
+          "territorio": "aut17",
+          "sha256": "5cdbc68104a96cb934cb3bd979473bf0bc2463049422585d7e74a26fc59d81aa"
+        },
+        {
+          "territorio": "aut18",
+          "sha256": "9273ca5884dd50868abcd137696ad528c7a418e635a288ee7b836daf359fe10f"
+        },
+        {
+          "territorio": "aut19",
+          "sha256": "e9df112383c12dc1c3173b5b7752083bb8f2cdd63dad8209b2d3fd333bb70fac"
+        },
+        {
+          "territorio": "nac01",
+          "sha256": "19c11a3f9b2c79a00fb4d5d34cc7d2d5e093bca275998c569f4d2aa54f180a6d"
+        },
+        {
+          "territorio": "nac02",
+          "sha256": "d89dc714f9c6791e6e4d7943551b9cac3d1760624f7e3534f5918a7aa8a254af"
+        },
+        {
+          "territorio": "nac03",
+          "sha256": "2a1adf55f5f7504916abaccc058f7d56dca28fe459de0dd0ee585a7efdb5ac62"
+        },
+        {
+          "territorio": "nac04",
+          "sha256": "dcd5465461371f202354982c211644657590665b7b7bc479bb0a2e7d44476ce5"
+        },
+        {
+          "territorio": "nac05",
+          "sha256": "552596dcf45b60fa64f2b427bc5f9416441c063b98fc08f0f662839b7b2ec93c"
+        },
+        {
+          "territorio": "nac06",
+          "sha256": "8d92f212f5f5d0b58a41175b096570f2ee7c6b72a8c021dd73e7430409781575"
+        },
+        {
+          "territorio": "nac07",
+          "sha256": "2414ff7c429fd8514b109e174fa63876dae54ca69ca5a631ea3e557a7680b581"
+        },
+        {
+          "territorio": "nac08",
+          "sha256": "9c9732a4744db7dca2242477d41d063fd1183d5d567cb025b53b12729dfe176f"
+        },
+        {
+          "territorio": "nac09",
+          "sha256": "7e7a5aef503dd8c8104a5de07e4c6fe2529cf3c13f747477d79780cff6fb7c0b"
+        },
+        {
+          "territorio": "nac10",
+          "sha256": "a8bb293463a2ee1dba75cc289093fcbf9ff905bd4d1abd1c7185181ab3b9d594"
+        },
+        {
+          "territorio": "nac11",
+          "sha256": "b82d3932a4cd8ff23796015ac54dee25af81e7ecf11b17a7b9b7a6de579857c9"
+        },
+        {
+          "territorio": "nac12",
+          "sha256": "b9dcc861867867c60aef352acf5e947719856a1e0bd254832443f688364d4492"
+        },
+        {
+          "territorio": "nac13",
+          "sha256": "5f24e187dc067c72d0a76206e84a1ede47ac0813ac22ea67f0d507c462454a1d"
+        },
+        {
+          "territorio": "nac14",
+          "sha256": "8f8c6afc11e3604cce15c163f71aa160c7cc68e6fc6459b01e65a093fc21ec31"
+        },
+        {
+          "territorio": "nac15",
+          "sha256": "fdc49df3e6f8ea50238268a7a74c468f97c15bfa47376e1ff62f245ed10f364f"
+        },
+        {
+          "territorio": "nac16",
+          "sha256": "079cedcf1bc404286886b6b3036a1a6ceac3231b5497d2ef3c92cc9b4a009da1"
+        },
+        {
+          "territorio": "nac17",
+          "sha256": "1e50cda7f93b8a34bb54659bf32e3bad8c3622bcdce003eb61f4fe8e920d4b12"
+        },
+        {
+          "territorio": "nac18",
+          "sha256": "89f9a7e3be31a0be18bc06d5671b167001cd5bbaaa50202a44412194638bfd9e"
+        },
+        {
+          "territorio": "nac19",
+          "sha256": "3cc8def5dbc28b6a39e410778b72acca9ab1a6a0250f57698a42d2d4108132ed"
+        },
+        {
+          "territorio": "nac20",
+          "sha256": "5c698594caaa54b9133594b7d0ac7cbeb947d042e2a37bfb5bb4b94d8f37a33f"
+        },
+        {
+          "territorio": "nac21",
+          "sha256": "195faf6353ac102329903a635a3433cafa8470c73c0b6b29cf4975e7d4b366c3"
+        },
+        {
+          "territorio": "nac22",
+          "sha256": "0f3603eec1407a58048a8d64739ffc23309259b794fd0530ed6136e4ece084af"
+        },
+        {
+          "territorio": "nac23",
+          "sha256": "9fa42e9a11f4d136c084eac9dd2dff2a7254878abf11c1f94914333589749f50"
+        },
+        {
+          "territorio": "nac24",
+          "sha256": "e05f5b46bdd5bb0be652707633da459da7e2de51daae0290a6f74047f292aaba"
+        },
+        {
+          "territorio": "nac25",
+          "sha256": "fbc5fb822535efd5e3e9182643ffceb3a83264e7f4602c64fa753b60100fe6b4"
+        },
+        {
+          "territorio": "nac26",
+          "sha256": "859525823559da605ab09a1296d01168508df59db4a77678e7a12004d4673934"
+        },
+        {
+          "territorio": "nac27",
+          "sha256": "acfa38d0d6cd117d9ed74d3bffa736bed5ea0293cf9dee71c4cf412ea8e95ef7"
+        },
+        {
+          "territorio": "nac28",
+          "sha256": "a73aa4095b15c6913cae3cc99984d857049de1a6f9c24ca4ed84d10c4f272dd9"
+        },
+        {
+          "territorio": "nac29",
+          "sha256": "b78ac5a9239a2ceaf170a19e16cc0791d8890a92871171814d78571816cb78cf"
+        },
+        {
+          "territorio": "nac30",
+          "sha256": "9bdd59200d2fd4672c479429bf71684e296132c1533350fbdc3c51c4bb1a2d34"
+        },
+        {
+          "territorio": "nac31",
+          "sha256": "e8c0dbd759902efba651ee172f6107f2adf8fdc3cbe953234d22b8ea32f59016"
+        },
+        {
+          "territorio": "nac32",
+          "sha256": "3e3761055dbd018977e5fa483fd9cedb67082168b3269ac79080f57ab60ce478"
+        },
+        {
+          "territorio": "nac33",
+          "sha256": "9fea0f70b92755b3d97317b6d459cc9d4ce56466a4c5455c90b516384daa25ef"
+        },
+        {
+          "territorio": "nac34",
+          "sha256": "61fcae844127e789401de5086dfa23e43194d58fb033294d390aaa29e7eb7657"
+        },
+        {
+          "territorio": "nac35",
+          "sha256": "6fb3e6b9fd5631262feae074b3935774d8fce82dd8e76dd96147aeca64f5ff2b"
+        },
+        {
+          "territorio": "nac36",
+          "sha256": "924e289a8de8205a4c64bce191f25307e567ca6e7dc1cdbd7e52b050a95c13f3"
+        },
+        {
+          "territorio": "nac37",
+          "sha256": "d73bdb42b2775fe5b2dfa26dc472573a3edd15455e0c622ff5835d5235a431cb"
+        },
+        {
+          "territorio": "nac38",
+          "sha256": "5f04eaa0bc40f13d0a0c9f487afcf156d36bc16aaa89b382e93289b238aedce8"
+        },
+        {
+          "territorio": "nac39",
+          "sha256": "3a8c8f282b333ba3171be773d5452c488a81b572bdda808ff25a0e9fc26e3303"
+        },
+        {
+          "territorio": "nac40",
+          "sha256": "7fd369674e8b2d0860105b80a2b6c2fd2aa1ae1b4101779ce981224976dbb54c"
+        },
+        {
+          "territorio": "nac41",
+          "sha256": "1a13ac0ed605885fb020c4dd024d5e93ff9d4124c7959eb2bec0edac65f3b1d8"
+        },
+        {
+          "territorio": "nac42",
+          "sha256": "7cb12e87f352e657744c2e6f202bb19b398a243837e40c6a978cea2f16ac0aea"
+        },
+        {
+          "territorio": "nac43",
+          "sha256": "c72602278c2fbfbfa26f521f4e015c3d4bdf9e22e00f478025650eff7bff17f9"
+        },
+        {
+          "territorio": "nac44",
+          "sha256": "227f472c14ae18efee09036dd1fcf2d1fe1fe1f067a17045ab2559a3e487e863"
+        },
+        {
+          "territorio": "nac45",
+          "sha256": "946f0200228b84fa2c9810b1ee6c1276bbc1de121372fb7de09660385fb33c20"
+        },
+        {
+          "territorio": "nac46",
+          "sha256": "848fa0e6277d1ac2c5a5d3cb8ad80bfc3a9b5f4abb88fd035b32b7f74ac3fa11"
+        },
+        {
+          "territorio": "nac47",
+          "sha256": "18e8f13383bcc99d5129a5a5dcc2a0ad964fa00bd14ecb40d2e16c076c6157d7"
+        },
+        {
+          "territorio": "nac48",
+          "sha256": "a16986fbc80404f5de7c8b737924bcc5bc891c898ca3760bbd05b63a075d6f09"
+        },
+        {
+          "territorio": "nac49",
+          "sha256": "2cdb669b4a7e3aaf11da587a2f3c4021971fe5f8027557ead3276a1b3c2f546b"
+        },
+        {
+          "territorio": "nac50",
+          "sha256": "be730100f0abf3f2cdded1b105c3ce267326931cca78d3bcf2a2bd7ee35035c9"
+        },
+        {
+          "territorio": "nac51",
+          "sha256": "997a6330427d1bbb99f295fc371382004097ff6a90fa9b906c2f7af936ee932f"
+        },
+        {
+          "territorio": "nac52",
+          "sha256": "41180de20c31dee2832f8912670767fa178388386560b6d9169a23a424c9f4b5"
+        }
+      ]
     }
   ]
 }

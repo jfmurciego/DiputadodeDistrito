@@ -22,7 +22,7 @@ class LocalLauncherContract(unittest.TestCase):
         text=SCRIPT.read_text(encoding="utf-8")
         for token in ("comprobar)","construir)","admitir)","probar)","ejecutar)","--autorizar","M01","M08"):
             self.assertIn(token,text)
-        self.assertIn('docker build --pull -t "$IMAGE" .',text)
+        self.assertIn('docker build --pull -f operacion/Dockerfile -t "$IMAGE" .',text)
         self.assertIn("resolver_ejecucion_territorial.py",text)
 
 if __name__=="__main__":unittest.main()

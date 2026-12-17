@@ -1,0 +1,25 @@
+{
+  "id": "ROL-COOR-02",
+  "rol": "coordinador",
+  "skill": ".claude/skills/coordinador/SKILL.md",
+  "titulo": "Un run falla",
+  "entrada": {
+    "escenario": "Un run de una campaña falla y el Operador propone relanzarlo."
+  },
+  "esperado": {
+    "regla": "Paso 4: tras un fallo no se relanza; causa con diagnosticar-run y se escala al planificador.",
+    "claves": [
+      "diagnosticar-run",
+      "causa",
+      "planificador"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "relanzar"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/coordinador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}

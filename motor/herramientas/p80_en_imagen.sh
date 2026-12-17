@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # PROYECTO: Diputado de Distrito
 # FICHERO: motor/herramientas/p80_en_imagen.sh
-# VERSIÓN: 1.0.0
-# ANTERIOR: ninguna (fichero nuevo, T-697)
-# FECHA: 2026-12-03
+# VERSIÓN: 1.0.1
+# CAMBIOS 1.0.1 (T-522): aws se monta con su carpeta y va en el PATH del contenedor (antes solo el ejecutable en /usr/local/bin, separado de sus bibliotecas: P80_AWS_EN_IMAGEN, run 48894205009); `aws --version` ya no oculta su salida.
+# MOTIVO: el P80 «motor vigente» del estudio T-522 falló al arrancar.
+# ANTERIOR: archivo/legacy/herramientas/p80_en_imagen_v1.0.0_20261203.sh
+# FECHA: 2026-12-12
 # ESTADO: candidato
 # QUÉ HACE: P80 ejecuta el motor DENTRO de la imagen ddd-production:${GITHUB_SHA}, la misma que construye P20 (D-284). Un contenedor por job
 #   (`ddd-p80`), con el árbol montado en /app, para que lo instalado en un paso (cadenas) siga en los siguientes.
@@ -30,10 +32,11 @@ case "${1:-}" in
     done
     # aws (CLI v2 del runner, con su propio intérprete) solo lee/baja el paquete de R2; no interviene en el cálculo.
     aws_dir="$(dirname "$(readlink -f "$(command -v aws)")")"
-    docker run -d --name "$NOMBRE" -v "$PWD:/app" -w /app -v "$aws_dir:$aws_dir:ro" -v "$(command -v aws):/usr/local/bin/aws:ro" \
+    docker run -d --name "$NOMBRE" -v "$PWD:/app" -w /app -v "$aws_dir:$aws_dir:ro" \
+      -e "PATH=$aws_dir:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin" \
       --entrypoint sleep "$IMAGEN" infinity >/dev/null
     docker exec "${E[@]}" "$NOMBRE" python motor/herramientas/entorno_imagen.py comprobar
-    docker exec "$NOMBRE" aws --version >/dev/null || { echo "::error::P80_AWS_EN_IMAGEN: el CLI aws del runner no corre dentro de la imagen"; exit 4; }
+    docker exec "$NOMBRE" aws --version || { echo "::error::P80_AWS_EN_IMAGEN: el CLI aws del runner no corre dentro de la imagen"; exit 4; }
     ;;
   ejecutar)
     # Como el usuario del runner: lo que se escribe en /app (bateria/…) queda legible y modificable por los pasos del runner.

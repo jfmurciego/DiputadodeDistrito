@@ -1,11 +1,11 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.18.0
- * FECHA: 2026-12-11
+ * VERSIÓN: 1.20.0
+ * FECHA: 2026-12-12
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.17.0_20261211.js (historial 1.0.0-1.17.0 en esa copia y en las anteriores de legacy)
- * CAMBIOS: 1.18.0 (D-302): al elegir una general anterior a 2023 con mapas de su época, el Explorar pinta ya «Distritos de su época» (el botón #epoca-toggle los quita) y el pie de la línea de tiempo dice en cuántas provincias hay mapa y cuáles faltan (p. ej. Alicante): el selector tolera provincias ausentes.
- * CAMBIOS: 1.17.0 (T-599 PR 5b, D-125/D-154): capa «Distritos de su época» (historico_m08 de viewer-results.json) y botón #epoca-toggle; body[data-epoca] para las pruebas.
+ * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.19.0_20261212.js (historial 1.0.0-1.19.0 en esa copia y en las anteriores de legacy)
+ * CAMBIOS: 1.20.0 (tema 4): comparador entre legislaturas en el panel «Evolución».
+ * CAMBIOS: 1.19.0 (T-785): aviso «Sin cuadre oficial: <motivo>» cuando el INDEX trae `excepcion.tipo = sin_cuadre_oficial` (Murcia y Castilla-La Mancha); se suma al aviso de fuente (archivo) con « · ».
  * MOTIVO: T-423, la V4 es la portada de la autora + la V3 completa enriquecida con la doble vuelta (decisión del propietario, 19-11). */
 "use strict";
 (function () {
@@ -93,7 +93,7 @@
   function color(n){return PALETA[family(n)]||PALETA.OTROS;}
   function randomNeutral(n){const pal=["#91aabb","#a5bcc8","#b5c8d0","#9baac2","#c2d0da","#afbeca","#8eabb7"];let h=0;for(const ch of String(n))h=(h*31+ch.charCodeAt(0))>>>0;return pal[h%pal.length];}
   const REGLA0=(window.DV&&typeof location!=="undefined")?DV.leerEnlace(location.search).regla:"tres";
-  const S={regla:REGLA0,scope:"nacional",system:"proporcional",view:"electoral",layer:"puntos",level:"provincia",election:"202307",region:"",panel:"territorio",province:null,unit:null,selected:null,epoca:false};
+  const S={regla:REGLA0,scope:"nacional",system:"proporcional",view:"electoral",layer:"puntos",level:"provincia",election:"202307",region:"",panel:"territorio",province:null,unit:null,selected:null,epoca:false,cmp:{a:"201911",b:"202307",on:false}};
   const D={puntos:null,v5:null,prov:null,communities:null,index:null,sectionsIndex:null,territorial:null,products:null,provenance:null,calendar:{},rot:null,
     districtCache:new Map(),epocaCache:new Map(),sectionCache:new Map(),regionCache:new Map(),allDistricts:new Map(),allSections:new Map()};
   let districtBulkPromise=null, renderRevision=0;
@@ -381,6 +381,12 @@
   function showLayer(id,show){if(map?.getLayer(id))map.setLayoutProperty(id,"visibility",show?"visible":"none");}
   function rows(partyColorsAvailable){
     let parties=["PP","PSOE","VOX","SUMAR","PODEMOS","EAJ-PNV","EH BILDU","ERC","JUNTS","BNG","CC","OTROS"];
+    if(cmpActiva()&&partyColorsAvailable){  // 
+      const hay=new Set(shownDistricts.features.filter(f=>f.properties.cambio).map(f=>f.properties.party));
+      legend("<h3>Cambios · "+esc(etiquetaEleccion(S.cmp.a))+" \u2192 "+esc(etiquetaEleccion(S.cmp.b))+"</h3><ul>"+
+        [...parties.slice(0,11),"UPN","CS","TERUEL"].filter(p=>hay.has(p)).map(p=>"<li><i style='background:"+PALETA[p]+"'></i>Pasa a "+esc(NOM_LEYENDA[p]||p)+"</li>").join("")+
+        "<li><i style='background:"+PALETA.OTROS+"'></i>Sin cambio de ganador</li></ul><small>Mismos distritos DDD actuales en las dos elecciones.</small>");
+      return;}
     if(histActiva()){ // histórico: solo los partidos que ganan algún distrito mostrado (la leyenda de móvil es corta), con UPN, Cs y Teruel Existe
       const hay=new Set(shownDistricts.features.map(f=>f.properties.party));
       parties=[...parties.slice(0,11),"UPN","CS","TERUEL","OTROS"].filter(p=>hay.has(p));}
@@ -402,7 +408,7 @@
   function epocaItems(id){const f=fechaEpoca(id);if(!f)return[];
     return (D.products?.results||[]).filter(x=>x.kind==="historico_m08"&&x.publication_status==="PUBLICABLE"&&x.viewer_path&&String(x.election_date||"").slice(0,7)===f);}
   function epocaDisp(id){return id!=="202307"&&epocaItems(id).length>0;}
-  function epocaActiva(){return S.scope==="nacional"&&S.view==="electoral"&&S.system==="mayoritario"&&S.epoca&&epocaDisp(S.election);}
+  function epocaActiva(){return S.scope==="nacional"&&S.view==="electoral"&&S.system==="mayoritario"&&S.epoca&&!S.cmp.on&&epocaDisp(S.election);}
   function epocaDe(cod){return epocaItems(S.election).filter(x=>x.territory_id==="nac"+cod).sort((a,b)=>Number(b.run_id)-Number(a.run_id))[0]||null;}
   async function loadEpocaProvincia(cod){
     const prod=epocaDe(cod);if(!prod)return null;
@@ -432,6 +438,51 @@
       const g=(D.rot.provincias?.[f.properties.province]?.distritos||[]).find(x=>Number(x.d)===Number(f.properties.distrito))?.g?.[i]||"";
       return {...f,properties:{...f.properties,ganador:g,party:g?family(g):"OTROS"}};})};
   }
+  // Comparador entre legislaturas: ganadores de dos generales sobre los distritos DDD actuales (rotacion.json).
+  function cmpDisp(){return !!(D.rot&&S.scope==="nacional");}
+  function cmpActiva(){return cmpDisp()&&S.cmp.on&&S.view==="electoral"&&S.system==="mayoritario";}
+  function cmpPar(cod,d){const e=D.rot.elecciones||[],ia=e.indexOf(S.cmp.a),ib=e.indexOf(S.cmp.b);
+    const x=(D.rot.provincias?.[cod]?.distritos||[]).find(y=>Number(y.d)===Number(d));
+    return x&&ia>=0&&ib>=0?[x.g?.[ia]||"",x.g?.[ib]||""]:["",""];}
+  function cmpDecorate(fc){
+    return {type:"FeatureCollection",features:fc.features.map(f=>{
+      const [ga,gb]=cmpPar(f.properties.province,f.properties.distrito),cambio=!!(ga&&gb&&family(ga)!==family(gb));
+      return {...f,properties:{...f.properties,ganador:gb,ganadorA:ga,cambio,party:cambio?family(gb):"OTROS"}};})};
+  }
+  function cmpResumen(){
+    const cods=S.province?[S.province]:Object.keys(D.rot.provincias||{});
+    const A={},B={},T={};let n=0,cam=0,sin=0;
+    for(const c of cods)for(const x of (D.rot.provincias?.[c]?.distritos||[])){
+      const [ga,gb]=cmpPar(c,x.d);if(!ga||!gb){sin++;continue;}
+      const fa=family(ga),fb=family(gb);n++;A[fa]=(A[fa]||0)+1;B[fb]=(B[fb]||0)+1;
+      if(fa!==fb){cam++;const k=fa+"\u2192"+fb;T[k]=(T[k]||0)+1;}}
+    return {n,cam,sin,A,B,T};
+  }
+  function cmpHtml(){
+    if(!cmpDisp())return "<p class='small-note'>Comparador no disponible aquí (sin datos de rotación o ámbito autonómico).</p>";
+    const E=D.rot.elecciones,opt=v=>E.map(id=>"<option value='"+id+"'"+(id===v?" selected":"")+">"+esc(etiquetaEleccion(id))+"</option>").join("");
+    const r=cmpResumen(),sel=S.province?provinceByCode(S.province):null,ea=etiquetaEleccion(S.cmp.a),eb=etiquetaEleccion(S.cmp.b);
+    const partidos=[...new Set([...Object.keys(r.A),...Object.keys(r.B)])].sort((x,y)=>(r.B[y]||0)-(r.B[x]||0)||(r.A[y]||0)-(r.A[x]||0));
+    const trans=Object.entries(r.T).sort((x,y)=>y[1]-x[1]).slice(0,8);
+    return "<div class='cmp-ctl'><label>Desde <select id='cmp-a'>"+opt(S.cmp.a)+"</select></label> <label>hasta <select id='cmp-b'>"+opt(S.cmp.b)+"</select></label></div>"+
+      "<p><button type='button' id='cmp-mapa' aria-pressed='"+(S.cmp.on?"true":"false")+"'>"+(S.cmp.on?"Quitar los cambios del mapa":"Pintar los cambios en el mapa")+"</button></p>"+
+      (S.cmp.a===S.cmp.b?"<p class='small-note'>Elige dos elecciones distintas.</p>":
+      "<p class='small-note'>"+esc(sel?sel.properties.nombre:"España")+" · "+esc(ea)+" frente a "+esc(eb)+" · distritos DDD actuales.</p>"+
+      "<p><strong>"+fmt(r.cam)+"</strong> de "+fmt(r.n)+" distritos cambian de partido ganador"+(r.sin?" ("+fmt(r.sin)+" sin dato en alguna de las dos)":"")+".</p>"+
+      "<table class='comparison-table'><thead><tr><th>Partido</th><th>"+esc(ea)+"</th><th>"+esc(eb)+"</th></tr></thead><tbody>"+
+      partidos.map(p=>"<tr><td><i style='background:"+(PALETA[p]||PALETA.OTROS)+"'></i>"+esc(p)+"</td><td>"+fmt(r.A[p]||0)+"</td><td><strong>"+fmt(r.B[p]||0)+"</strong></td></tr>").join("")+"</tbody></table>"+
+      (trans.length?"<p class='small-note'>Cambios más frecuentes: "+trans.map(([k,v])=>esc(k.replace("\u2192"," \u2192 "))+" ("+fmt(v)+")").join(" · ")+".</p>":"")+
+      "<p class='small-note'>Ganadores de cada elección sobre los distritos DDD de hoy, no un reparto de escaños.</p>");
+  }
+  function cmpEnlazar(){
+    const a=$("cmp-a"),b=$("cmp-b"),m=$("cmp-mapa");if(!a||!b||!m)return;
+    a.onchange=()=>{S.cmp.a=a.value;cmpCambio();};b.onchange=()=>{S.cmp.b=b.value;cmpCambio();};
+    m.onclick=()=>{S.cmp.on=!S.cmp.on;
+      if(S.cmp.on){S.epoca=false;S.system="mayoritario";updateSegments("system","mayoritario");S.view="electoral";updateSegments("view","electoral");
+        S.layer="ganador";$("layer").value="ganador";S.level=S.province?"distrito":"provincia";$("level").value=S.level;}
+      cmpCambio();};
+  }
+  function cmpCambio(){renderTimeline();refresh();}
   function availability(){
     if(S.scope==="autonomico"&&S.system==="proporcional"&&S.view==="electoral")
       return "Todavía no se ha publicado aquí un producto de resultados autonómicos proporcionales con cartografía para la elección seleccionada.";
@@ -685,7 +736,8 @@
       try{sections=await loadSections(provinceByCode(province));}
       catch(e){faults.push("Sin secciones INE publicadas: "+e.message);}
     }
-    if(scope==="nacional"&&histActiva()&&!epocaActiva()&&districts.features.length)districts=histDecorate(districts);
+    if(scope==="nacional"&&histActiva()&&!epocaActiva()&&!cmpActiva()&&districts.features.length)districts=histDecorate(districts);
+    if(scope==="nacional"&&cmpActiva()&&districts.features.length)districts=cmpDecorate(districts);
     if(dvActiva()&&DVD.indice&&scope==="autonomico"&&region&&districts.features.length){
       const t=DV.entrada(DVD.indice,region);
       if(t&&product&&String(product.run_id)!==String(t.run_m08)){DVD.fallos.set(region,"el mapa publicado (ejecución "+product.run_id+") no es el de la doble vuelta ("+t.run_m08+")");}
@@ -702,6 +754,7 @@
     document.body.dataset.distritos=String(districts.features.length);document.body.dataset.secciones=String(sections.features.length);
     document.body.dataset.epoca=epocaActiva()?"1":"0";
     document.body.dataset.eleccion=S.election; // T-644: la pruebas de navegador leen qué elección y cuántos distritos llevan ganador y color
+    document.body.dataset.cambios=cmpActiva()?String(districts.features.filter(f=>f.properties.cambio).length):"";
     document.body.dataset.coloreados=String(districts.features.filter(f=>f.properties.ganador).length);
     document.body.dataset.colores=[...new Set(districts.features.filter(f=>f.properties.ganador).map(f=>PALETA[f.properties.party]||PALETA.OTROS))].sort().join(",");
     if(product)$("source-label").textContent=textoP(product.label||"Producto certificado P26 / resultados P32")+
@@ -909,9 +962,9 @@
           "<p class='small-note'>No existe aquí un desglose electoral detallado acreditado para esta selección y fecha.</p>";
     }
     if(S.panel==="comparar")content=compareModels();
-    if(S.panel==="evolucion")content="<p class='small-note'>Elige elecciones en el navegador inferior. La comparación temporal de una sección exige acreditar la identidad y geometría equivalentes; no se dibujan series ficticias.</p>";
-    const headings={territorio:"Perfil territorial",resultados:"Resultados electorales",comparar:"Comparar sistemas",evolucion:"Evolución temporal"};
-    $("detail-heading").textContent=headings[S.panel];$("detail-content").innerHTML=content;
+    if(S.panel==="evolucion")content=cmpHtml()+"<p class='small-note'>La comparación temporal de una sección exige acreditar la identidad y geometría equivalentes; no se dibujan series ficticias.</p>";
+    const headings={territorio:"Perfil territorial",resultados:"Resultados electorales",comparar:"Comparar sistemas",evolucion:"Cambios entre legislaturas"};
+    $("detail-heading").textContent=headings[S.panel];$("detail-content").innerHTML=content;if(S.panel==="evolucion")cmpEnlazar();
     $("prov-content").innerHTML=provenanceHtml(kind,obj);
     const aut=S.scope==="autonomico";
     const dvBox=$("dv-mode"),dvDist=aut?(kind==="distrito"?obj.dvDistrito:null):kind==="distrito"?obj.distrito:kind==="seccion"?(obj.parentDistrict??obj.d):null;
@@ -966,7 +1019,8 @@
   function renderFuenteAviso(){
     const a=$("fuente-aviso");if(!a)return;
     const t=S.scope==="autonomico"&&S.region&&DVD.indice&&window.DV?DV.entrada(DVD.indice,S.region):null;
-    const exc=t?AVISO_EXCEPCION[t.excepcion?.tipo]:null,txt=t?(AVISO_FUENTE[t.procedencia]||exc):null;
+    const sc=t?.excepcion?.tipo==="sin_cuadre_oficial"&&t.excepcion.referencia?"Sin cuadre oficial: "+t.excepcion.referencia:null;
+    const exc=t?(sc||AVISO_EXCEPCION[t.excepcion?.tipo]):null,txt=t?(sc?[AVISO_FUENTE[t.procedencia],sc].filter(Boolean).join(" · "):(AVISO_FUENTE[t.procedencia]||exc)):null;
     a.textContent=txt||"";a.hidden=!txt;a.classList?.toggle("fuente-aviso--suave",t?.procedencia==="secundaria"||(!AVISO_FUENTE[t?.procedencia]&&!!exc));
   }
   function refresh(){

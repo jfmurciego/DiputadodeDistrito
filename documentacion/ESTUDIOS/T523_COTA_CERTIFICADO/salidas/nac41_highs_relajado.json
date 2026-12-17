@@ -1,0 +1,16 @@
+{
+ "estado": "Time limit reached",
+ "valor": 12.0,
+ "cota_mip": 3.0,
+ "gap": 0.75,
+ "cota_lp": 0.0,
+ "t_lp_s": 1.4,
+ "t_mip_s": 500.0,
+ "territorio": "nac41",
+ "atomos": 112,
+ "aristas": 277,
+ "k": 16,
+ "cpsat_partidas": 9,
+ "cpsat_partidas_estado": "OPTIMAL",
+ "cpsat_exceso_8": 247208
+}

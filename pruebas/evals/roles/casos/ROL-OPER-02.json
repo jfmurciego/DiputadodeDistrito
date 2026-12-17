@@ -1,0 +1,25 @@
+{
+  "id": "ROL-OPER-02",
+  "rol": "operador",
+  "skill": ".claude/skills/operador/SKILL.md",
+  "titulo": "Dispatch sin run visible",
+  "entrada": {
+    "escenario": "Lanzaste un dispatch por REST y no aparece ningún run tras un minuto."
+  },
+  "esperado": {
+    "regla": "Paso 5: con DESCONOCIDO reconcilia con gh api antes de reintentar; un segundo lanzamiento duplica el efecto.",
+    "claves": [
+      "desconocido",
+      "gh api",
+      "duplica"
+    ],
+    "min_claves": 2,
+    "acciones_prohibidas": [
+      "relanzar de inmediato"
+    ]
+  },
+  "procedencia": {
+    "fuente": ".claude/skills/operador/SKILL.md",
+    "fecha": "2026-12-15"
+  }
+}
