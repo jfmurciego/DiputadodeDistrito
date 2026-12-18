@@ -753,6 +753,7 @@
   "test_admision_estricta": 3.0,
   "test_puerta_geometrica_publica": 1.2,
   "test_estado_publicabilidad": 1.0,
-  "test_visor_v4_publicabilidad_textos": 3.0
+  "test_visor_v4_publicabilidad_textos": 3.0,
+  "test_verificar_publicado": 2.0
  }
 }

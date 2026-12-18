@@ -470,5 +470,9 @@
  "test_visor_v4_publicabilidad_textos.py": {
   "motivo": "sin node",
   "n": 1
+ },
+ "test_verificar_publicado.py": {
+  "motivo": "sin la composición de nac01 del run del INDEX",
+  "n": 1
  }
 }
