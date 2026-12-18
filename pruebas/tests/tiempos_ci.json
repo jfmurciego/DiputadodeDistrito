@@ -363,6 +363,8 @@
   "test_relevo_motor2": 0.0,
   "test_repartir_tests": 0.0,
   "test_reparto_art162": 0.0,
+  "test_reproduccion_reproducir": 0.2,
+  "test_reproduccion_rutas_vivas": 0.5,
   "test_reproduccion_tercero": 0.1,
   "test_resolved_source_contract_consumers": 2.5,
   "test_resolver_cadena_publicacion": 0.1,
