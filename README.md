@@ -75,7 +75,7 @@ La explicación completa, con el ejemplo de Huesca, está en la página «Cómo 
 Solo se usan datos oficiales y públicos. Ninguna cifra oficial se escribe de memoria: cada una sale de un fichero con su fuente y su huella digital (sha256).
 
 - **Instituto Nacional de Estadística (INE)**: secciones censales, seccionado y padrón.
-- **Ministerio del Interior (Infoelectoral)**: resultados electorales, mesa a mesa.
+- **Ministerio del Interior (Infoelectoral)**: resultados electorales de 2023, mesa a mesa. Los de 2011 a 2019 vienen de una fuente de terceros (Observatorio Electoral de las Naciones) y se contrastan con el BOE, no con Interior.
 - **Boletín Oficial del Estado (BOE)**: escaños y normativa electoral.
 
 El catálogo de fuentes está en `datos/fuentes/` y cada territorio guarda la huella de las entradas que usó. Las fuentes oficiales conservan sus propias condiciones de reutilización.
@@ -97,7 +97,7 @@ Proyecto: Jesus Murciego (Independent researcher). *Diputado de Distrito: motor 
 Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la serie es [10.5281/zenodo.24093967](https://doi.org/10.5281/zenodo.24093967) y lleva siempre a la última versión; no es la cita del proyecto entero. Para citar un mapa concreto usa el DOI de su versión: la última, la 1.1.0, es [10.5281/zenodo.24983393](https://doi.org/10.5281/zenodo.24983393); la primera, el mapa de Huesca, es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968).
 
 <!--
-README rev. 5.0.0-r8 (M-A3-19, auditoría del 18-12: la frase de la semilla distingue las cadenas, con semilla derivada, del canónico, con semilla fija 12345; r7: D-301: la licencia del código es AGPL-3.0-only más licencia comercial bajo consulta; r6: T-767 DOI de la serie corregido y DOI de la versión 1.1.0, T-765 guía de carpetas en lenguaje claro)
-**README rev. 5.0.0-r8**
-Anterior: archivo/legacy/docs/README_v5.0.0-r7.md
+README rev. 5.0.0-r9 (M-A5-10, revisión R4: «Fuentes» ya no atribuye a Interior los votos de 2011 a 2019, de una fuente de terceros contrastada con el BOE; r8: M-A3-19, auditoría del 18-12: la frase de la semilla distingue las cadenas, con semilla derivada, del canónico, con semilla fija 12345; r7: D-301: la licencia del código es AGPL-3.0-only más licencia comercial bajo consulta; r6: T-767 DOI de la serie corregido y DOI de la versión 1.1.0, T-765 guía de carpetas en lenguaje claro)
+**README rev. 5.0.0-r9**
+Anterior: archivo/legacy/docs/README_v5.0.0-r8.md
 -->

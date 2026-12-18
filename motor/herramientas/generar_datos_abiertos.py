@@ -3,13 +3,17 @@
 """Datos abiertos y fichas por distrito de las provincias nacionales completas (T-60).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.3 · FECHA: 2026-12-18 · ESTADO: candidato
+VERSIÓN: 1.3.4 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.3.4 (M-A5-10, M-A5-18): el README declara que `votos_totales` suma solo los votos asignados a algún distrito (puede quedar por debajo del total oficial de la provincia; se mide con
+  `datos_abiertos_votos.py conservacion`) y presenta `cobertura_epoca.json` (cobertura por elección anterior y provincia, `cobertura_epoca.py`). Solo cambia el texto de `readme()`; INDEX.json, CSV, fichas y GeoJSON, idénticos.
+MOTIVO 1.3.4: H-A5-02, H-A5-11 y H-A5-13 de la auditoría del 18-12-2026; el README se escribe desde esta plantilla (texto a revisar por el propietario).
 CAMBIOS: 1.3.3 (M-A6-05): el README del paquete dejaba de ser cierto: decía que no constaban los votos de cada partido y el paquete publicado los trae en `votos/`
   (`paquete_datos_abiertos.py empaquetar`). Solo cambia el texto de `readme()`; INDEX.json, CSV, fichas y GeoJSON, idénticos.
 MOTIVO 1.3.3: H-A6-15 de la auditoría del 17-12-2026 (documentación pública desfasada); el README se escribe desde esta plantilla, así que corregir solo el fichero se perdería en la siguiente generación.
 CAMBIOS: 1.3.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.3.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/generar_datos_abiertos_v1.3.2_20261218.py
+ANTERIOR: archivo/legacy/herramientas/generar_datos_abiertos_v1.3.3_20261218.py
+ANTERIOR (1.3.3): archivo/legacy/herramientas/generar_datos_abiertos_v1.3.2_20261218.py
 CAMBIOS 1.3.0 (T-249): el paquete usa el par de cada territorio: el M08 vigente y el M06 de su linaje (mismo run o el
   que acredita el manifiesto del run del M08, `linaje_m06_m08`; `pares_vigentes`), no el M06 más reciente. MOTIVO: el lote P50 43030563528 registró solo M06 nuevos de 34 territorios;
   su M06 vigente quedó sin M08 del mismo run, se omitieron en silencio y el paquete borró sus directorios (51 → 17).
@@ -177,11 +181,14 @@ Paquete por provincia ({len(idx['territorios'])} provincias nacionales completas
 - `<territorio>/distritos.geojson`: distritos del producto territorial M06 publicado (EPSG:4326 / CRS84), con la propiedad `distrito` (1..K) en lugar
   del `district_id` interno del motor; `INDEX.json` lleva su sha256 (`geojson.sha256`) y el del GeoJSON M06 de origen (`sha256_origen`).
 - `<territorio>/resultados.csv`: ganador por distrito en las {ELECCION.lower()} (columnas: distrito, poblacion,
-  votos_totales, ganador, votos_ganador, porcentaje_ganador). Solo consta el ganador.
+  votos_totales, ganador, votos_ganador, porcentaje_ganador). Solo consta el ganador. `votos_totales` suma los votos que se asignaron a algún distrito de la provincia y puede quedar
+  por debajo del total oficial de la provincia (`motor/herramientas/datos_abiertos_votos.py conservacion` mide la diferencia por provincia).
 - `<territorio>/distrito-<n>.html`: ficha estática del distrito. Los distritos se numeran de 1 a K en cada provincia
   (no existe el distrito 0); hasta la versión 1.0 del paquete se numeraban desde 0 (`distrito-0.html` pasa a ser `distrito-1.html`, etc.).
 - `votos/` (solo en el paquete publicado, no en el repositorio): `votos_partido_distrito.csv` (votos de cada partido por distrito) y `composicion_distrito.csv`;
   `datapackage.json` describe cada fichero.
+- `cobertura_epoca.json`: para cada provincia y cada elección general anterior (2011-11, 2015-12, 2016-06, 2019-04 y 2019-11), si la provincia está lista para generar el mapa de su época (`LISTA`; no quiere decir que ese mapa esté ya generado ni publicado) o no (`BLOQUEADA_…` o `APARTADA_…`) y el motivo;
+  lo escribe `motor/herramientas/cobertura_epoca.py` desde los contratos por época.
 - `INDEX.json`: por territorio, run de origen, `blob_sha` del producto en git, sha256 del ZIP de origen, del GeoJSON y del CSV.
 
 ## Licencia

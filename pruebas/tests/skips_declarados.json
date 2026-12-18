@@ -39,6 +39,10 @@
   "motivo": "node no disponible",
   "n": 1
  },
+ "test_contraste_boe_historico.py": {
+  "motivo": "falta shapely",
+  "n": 1
+ },
  "test_controles_obligatorios.py": {
   "motivo": "comarca desactivada explícitamente en el registro; forma desactivada explícitamente en el registro",
   "n": 2
