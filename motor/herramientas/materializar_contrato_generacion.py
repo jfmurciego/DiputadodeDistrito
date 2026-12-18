@@ -6,6 +6,14 @@ La puerta contractual se conserva como validación estructural, pero deja de exi
 industrialización manual territorio a territorio. 01 prepara fuentes y este
 materializador completa automáticamente el contrato que 02 necesita.
 
+CAMBIOS 2026-12-18 (i): M-A2-06 (auditoría), `hamilton` y el reparto base de `component_hamilton` calculan cociente y resto en
+  enteros (`divmod(k·p, T)`) y comparan los restos sin coma flotante: comparten el denominador T, así que el producto cruzado
+  r_i·T > r_j·T se reduce a r_i > r_j. El desempate vigente (resto, población y clave, los tres descendentes) no cambia; tampoco
+  suelo, techo, K, atomicidad ni el paso de `component_hamilton` que reasigna asientos por el suelo (sigue como estaba).
+MOTIVO (i): con coma flotante el ruido de redondeo contradecía el propio desempate (resto igual y gana el último asiento la de
+  menor población: 1.060 de 200.000 repartos aleatorios, 0,53 %). Con los 71 territorios del catálogo (y los 120 de la lista)
+  no cambia ningún reparto. Pruebas: test_hamilton_exacto_enteros (propiedad frente a `fractions.Fraction`).
+ANTERIOR (i): archivo/legacy/herramientas/materializar_contrato_generacion_pre_hamilton_exacto_20261218.py
 CAMBIOS 2026-12-01 (h): T-612, el catálogo territorial maestro es dato de referencia y la preparación ya no lo
   escribe: `update_master_entry` nunca toca `status`; con la fila ya en producción solo comprueba K, k_source,
   k_rationale, contract_level y production_authorization (MASTER_DESALINEADO si difieren); solo el alta (fila
@@ -737,14 +745,25 @@ def _component_populations(root: Path, territory_id: str, section_pop: dict[str,
     return populations
 
 
+def _cociente_y_resto(populations: dict[str, int], escanos: int) -> tuple[dict[str, int], dict[str, int]]:
+    """Cociente y resto enteros exactos de la cuota `escanos`·p/T de cada clave (T = Σ p): cuota = cociente + resto/T.
+
+    Todos los restos comparten el denominador T: r_i/T > r_j/T equivale a r_i > r_j (el producto cruzado r_i·T > r_j·T
+    se reduce a eso), así que se comparan los restos enteros y no hay ruido de coma flotante (M-A2-06).
+    """
+    total = sum(populations.values())
+    partes = {key: divmod(escanos * value, total) for key, value in populations.items()}
+    return {key: int(q) for key, (q, _) in partes.items()}, {key: r for key, (_, r) in partes.items()}
+
+
 def hamilton(populations: dict[str, int], k: int) -> dict[str, int]:
     total = sum(populations.values())
     if total <= 0 or k <= 0:
         raise ValueError("Población/K inválidos para Hamilton")
-    exact = {key: k * value / total for key, value in populations.items()}
-    out = {key: math.floor(value) for key, value in exact.items()}
+    out, resto = _cociente_y_resto(populations, k)
     remaining = k - sum(out.values())
-    order = sorted(exact, key=lambda key: (exact[key] - math.floor(exact[key]), populations[key], key), reverse=True)
+    # Desempate vigente, los tres descendentes: resto, población, clave.
+    order = sorted(resto, key=lambda key: (resto[key], populations[key], key), reverse=True)
     for key in order[:remaining]:
         out[key] += 1
     if sum(out.values()) != k:
@@ -768,11 +787,11 @@ def component_hamilton(populations: dict[str, int], k: int, floor_ratio: float) 
     # Un asiento base por componente; Hamilton reparte el resto.
     q = {key: 1 for key in keys}
     rest = k - len(keys)
-    exact_rest = {key: rest * populations[key] / total for key in keys}
+    cociente, resto = _cociente_y_resto(populations, rest)
     for key in keys:
-        q[key] += math.floor(exact_rest[key])
+        q[key] += cociente[key]
     remaining = k - sum(q.values())
-    order = sorted(keys, key=lambda key: (exact_rest[key] - math.floor(exact_rest[key]), populations[key], key), reverse=True)
+    order = sorted(keys, key=lambda key: (resto[key], populations[key], key), reverse=True)
     for key in order[:remaining]:
         q[key] += 1
 
