@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1176
+Versión: 1.0.1178
 Fecha: 2026-12-18
-Alcance: Auditoría — Registro de adaptadores, batería de mutación sobre los adaptadores registrados y guía «añadir una fuente o un país» (M-A1-17)
+Alcance: Auditoría — Verificador independiente desde `datos/abiertos`: ganador y doble vuelta reproducidos por un tercero, con lo que no se puede comprobar dicho (M-A5-11)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-registro-adaptadores-guia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ab00a730ba34eae6fbe4d6dbac5395936c676bce
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-verificar-desde-abiertos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:c354fc22f84aecd4a6101b7d6e61b5c54c343cdc
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:ab00a730ba34eae6fbe4d6dbac5395936c676bce
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1178 · [2026-12-18 — Auditoría — Verificador independiente desde `datos/abiertos`: ganador y doble vuelta reproducidos por un tercero, con lo que no se puede comprobar dicho (M-A5-11)](registro/2026-12-18_auditoria-verificar-desde-abiertos.md)
+- 1.0.1177 · [2026-12-18 — Auditoría — Medición del CRS de trabajo, `source` de los puentes comprobable y sin `shell=True` en `evaluar_oro` (M-A2-19, M-A2-14, M-A8-17)](registro/2026-12-18_auditoria-crs-puentes-evaluar-oro.md)
 - 1.0.1176 · [2026-12-18 — Auditoría — Registro de adaptadores, batería de mutación sobre los adaptadores registrados y guía «añadir una fuente o un país» (M-A1-17)](registro/2026-12-18_auditoria-registro-adaptadores-guia.md)
 - 1.0.1175 · [2026-12-18 — Auditoría — Inventario de aproximaciones por elección y provincia y guardia de consistencia sitio-registro-R2 (M-A5-14, M-A6-11)](registro/2026-12-18_auditoria-aproximaciones-consistencia-sitio.md)
 - 1.0.1174 · [2026-12-18 — T-461b — Huella fijada del nomenclátor de partidos judiciales](registro/2026-12-18_claude-nomenclator-url-directa.md)
