@@ -514,5 +514,9 @@
  "test_t527_espejo_registro_vivo.py": {
   "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1; el cableado en el workflow (job de estado vivo y nocturna) está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado",
   "n": 1
+ },
+ "test_p40_consistencia_vivo.py": {
+  "motivo": "estado vivo solo en el job de estado vivo y la nocturna (DDD_ESTADO_VIVO=1)",
+  "n": 1
  }
 }

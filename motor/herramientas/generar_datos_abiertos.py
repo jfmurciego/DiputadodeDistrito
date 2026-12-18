@@ -3,7 +3,9 @@
 """Datos abiertos y fichas por distrito de las provincias nacionales completas (T-60).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.4 · FECHA: 2026-12-18 · ESTADO: candidato
+VERSIÓN: 1.3.5 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.3.5 (M-A5-14): si junto a INDEX.json existe `aproximaciones.json` (inventario de votos reubicados por elección y provincia, `inventario_aproximaciones.py`), INDEX.json lleva su resumen en `aproximaciones` (ruta, sha256 y totales por elección). Sin ese fichero (hoy no está versionado) INDEX.json, CSV, fichas, GeoJSON y README salen idénticos.
+MOTIVO 1.3.5: H-A5-14 de la auditoría del 18-12-2026: la aproximación geográfica de los votos reubicados solo constaba en informes internos.
 CAMBIOS: 1.3.4 (M-A5-10, M-A5-18): el README declara que `votos_totales` suma solo los votos asignados a algún distrito (puede quedar por debajo del total oficial de la provincia; se mide con
   `datos_abiertos_votos.py conservacion`) y presenta `cobertura_epoca.json` (cobertura por elección anterior y provincia, `cobertura_epoca.py`). Solo cambia el texto de `readme()`; INDEX.json, CSV, fichas y GeoJSON, idénticos.
 MOTIVO 1.3.4: H-A5-02, H-A5-11 y H-A5-13 de la auditoría del 18-12-2026; el README se escribe desde esta plantilla (texto a revisar por el propietario).
@@ -12,7 +14,8 @@ CAMBIOS: 1.3.3 (M-A6-05): el README del paquete dejaba de ser cierto: decía que
 MOTIVO 1.3.3: H-A6-15 de la auditoría del 17-12-2026 (documentación pública desfasada); el README se escribe desde esta plantilla, así que corregir solo el fichero se perdería en la siguiente generación.
 CAMBIOS: 1.3.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.3.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/generar_datos_abiertos_v1.3.3_20261218.py
+ANTERIOR: archivo/legacy/herramientas/generar_datos_abiertos_v1.3.4_20261218.py
+ANTERIOR (1.3.4): archivo/legacy/herramientas/generar_datos_abiertos_v1.3.3_20261218.py
 ANTERIOR (1.3.3): archivo/legacy/herramientas/generar_datos_abiertos_v1.3.2_20261218.py
 CAMBIOS 1.3.0 (T-249): el paquete usa el par de cada territorio: el M08 vigente y el M06 de su linaje (mismo run o el
   que acredita el manifiesto del run del M08, `linaje_m06_m08`; `pares_vigentes`), no el M06 más reciente. MOTIVO: el lote P50 43030563528 registró solo M06 nuevos de 34 territorios;
@@ -284,6 +287,9 @@ def generar(salida: Path = SALIDA, registro: Path = REGISTRO, resultados: Path =
     idx = {"schema": ESQUEMA, "licencia": LICENCIA, "atribucion": ATRIBUCION, "eleccion": ELECCION,
            "origen": "orchestracion/publicaciones_visor.json (canonical_m08 vigente + canonical_m06 de su linaje)",
            "territorios": dict(sorted(terr.items()))}
+    if (salida / "aproximaciones.json").is_file():  # M-A5-14: inventario de votos reubicados, junto al producto
+        import inventario_aproximaciones as ia
+        idx["aproximaciones"] = ia.resumen_indice(salida / "aproximaciones.json")
     escribir(salida / "INDEX.json", (json.dumps(idx, ensure_ascii=False, indent=1) + "\n").encode("utf-8"))
     escribir(salida / "README.md", readme(idx).encode("utf-8"))
     escribir(salida / "index.html", indice_general(idx).encode("utf-8"))
