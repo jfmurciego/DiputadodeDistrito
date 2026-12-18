@@ -3,7 +3,7 @@ title: Cómo se hace este mapa
 hide:
   - navigation
 ---
-<!-- VERSIÓN: 2.1.0 · FECHA: 2026-12-12 · T-xx: frases más cortas, ejemplos cotidianos, enlace a «Qué garantías hay» y bloque «Derecha nacional» (antes «Patriotas», como en el visor). ANTERIOR: archivo/legacy/documentacion_publica/docs/metodo_v2.0.3_20261211.md. 2.0.3 · 2026-12-11 · D-301: la licencia del código es AGPL-3.0-only más licencia comercial. ANTERIOR: archivo/legacy/documentacion_publica/docs/metodo_v2.0.2_20261211.md. 2.0.2 · 2026-11-28 · T-557 (D-218): PolyForm Strict 1.0.0. 2.0.1 · 2026-11-26 · T-463: solo afirmaciones ciertas hoy (sin «miles de mapas alternativos», sin «repetirlo»). 2.0.0 · 2026-11-19 · T-423: reescrita para el público general (decisión del propietario): capítulos en español llano,
+<!-- VERSIÓN: 2.1.1 · FECHA: 2026-12-18 · M-A5-07: la doble vuelta dice cómo se cuenta la mitad (votos a candidaturas), qué pasa con un partido sin bloque (se abstiene) y cómo se desempata (orden alfabético). ANTERIOR: archivo/legacy/documentacion_publica/docs/metodo_v2.1.0_20261218.md. 2.1.0 · 2026-12-12 · T-xx: frases más cortas, ejemplos cotidianos, enlace a «Qué garantías hay» y bloque «Derecha nacional» (antes «Patriotas», como en el visor). ANTERIOR: archivo/legacy/documentacion_publica/docs/metodo_v2.0.3_20261211.md. 2.0.3 · 2026-12-11 · D-301: la licencia del código es AGPL-3.0-only más licencia comercial. ANTERIOR: archivo/legacy/documentacion_publica/docs/metodo_v2.0.2_20261211.md. 2.0.2 · 2026-11-28 · T-557 (D-218): PolyForm Strict 1.0.0. 2.0.1 · 2026-11-26 · T-463: solo afirmaciones ciertas hoy (sin «miles de mapas alternativos», sin «repetirlo»). 2.0.0 · 2026-11-19 · T-423: reescrita para el público general (decisión del propietario): capítulos en español llano,
      sin jerga ni códigos internos. Ejemplo de Huesca: cifras de datos/abiertos/INDEX.json (nac22) y web/visor/v2/datos/provincias.json.
      ANTERIOR: archivo/legacy/documentacion_publica/docs/metodo_pre_t463_20261126.md -->
 
@@ -76,6 +76,8 @@ La doble vuelta se puede ver con tres reglas:
 - **Tres bloques**: cada bloque va unido desde el principio.
 - **Dos bloques**: solo Izquierdas y Derecha nacional van unidos.
 - **Sin coaliciones**: cada partido va por su cuenta.
+
+En la doble vuelta, la mitad se cuenta sobre los votos a candidaturas: los votos en blanco y los nulos no entran. Un partido que no está en ningún bloque se abstiene: sus votos no pasan a ninguno de los dos finalistas. Si hay un empate, gana la candidatura que va antes por orden alfabético del nombre con que figura en los datos; es una regla fija, no un sorteo, y el distrito queda anotado como empate.
 
 No se inventan porcentajes de trasvase de votos: solo se suman votos reales.
 

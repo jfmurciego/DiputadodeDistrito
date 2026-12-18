@@ -34,7 +34,13 @@ class ElectoralReconciliation(unittest.TestCase):
             policy={},
         )
 
-        self.assertEqual(report["status"], "PASS_WITH_DECLARED_EXCEPTIONS")
+        # M-A5-04: la sección 3999901001 (10 votos) no está declarada en la política; la puerta pasa (1 % ≤ 1,5 %) pero
+        # ya no llama «declarada» a una pérdida que nadie declaró.
+        self.assertEqual(report["status"], "PASS_WITH_UNDECLARED_LOSS")
+        self.assertEqual(
+            report["undeclared_loss_sections"],
+            [{"section_id": "3999901001", "votes": 10, "cause": "RESULT_ONLY"}],
+        )
         self.assertEqual(report["population_total"], 3000)
         self.assertEqual(report["source_votes"], 1000)
         self.assertEqual(report["incorporated_votes"], 990)
@@ -102,7 +108,8 @@ class ElectoralReconciliation(unittest.TestCase):
         )
         self.assertEqual(report["source_votes"], 1000)
         self.assertEqual(report["ddd_unassigned_votes"], 15)
-        self.assertEqual(report["status"], "PASS_WITH_DECLARED_EXCEPTIONS")
+        # M-A5-04: el 1,5 % exacto sigue pasando, ahora rotulado como pérdida sin declarar (nada la declara en la política).
+        self.assertEqual(report["status"], "PASS_WITH_UNDECLARED_LOSS")
         self.assertEqual(report["ddd_loss_ratio"], 0.015)
 
     def test_one_vote_above_1_5_percent_is_rejected(self):

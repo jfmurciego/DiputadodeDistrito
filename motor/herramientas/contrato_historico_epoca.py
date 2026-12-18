@@ -3,9 +3,11 @@
 """Histórico de las generales por época (T-365, D-125): contrato por elección, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.5 · FECHA: 2026-12-09 · ESTADO: candidato
+VERSIÓN: 1.6.6 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.6.6 (M-A5-04): la PUERTA acepta también PASS_WITH_UNDECLARED_LOSS de M07 con el mismo tope de votos sin asignar que PASS_WITH_DECLARED_EXCEPTIONS (≤ 0,1 %; D-70); el criterio de validez no cambia, solo la etiqueta de M07.
 CAMBIOS: 1.6.5 (T-783, D-298): `apartadas_por_votos` ya no aparta 24, 27, 32 y 33 en 2011-11 (`LISTAS_POR_D298`: sustituye D-158 para ellas; reparto T-780 + Censo 2011 T-781: 0 votos perdidos); solo la 03 sigue APARTADA_VOTOS. M04, M05, huellas y bases congeladas, sin cambios.
-ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.4_20261209.py
+ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.5_20261218.py
+ANTERIOR (1.6.5): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.4_20261209.py
 CAMBIOS (1.6.4): 1.6.4 (T-782, D-158 con datos): `cadena`/`materializar`/`electoral` aceptan `en_seco` (`--en-seco`, solo el «Ensayo en seco de la época» de P00; por defecto False): una provincia
   APARTADA_VOTOS pasa `_exigir_lista` y la cadena corre, SIN cambiar su estado ni escribir el contrato, el catálogo ni R2. Con él `electoral` escribe SIEMPRE (también si M07 o la PUERTA fallan)
   `perdidas_antes_despues.json` y `.md` en la carpeta de la provincia y ambos (el JSON en un bloque desplegable) en $GITHUB_STEP_SUMMARY: ANTES (votos de secciones con votos que no están en el M06) y DESPUÉS del reparto
@@ -1119,7 +1121,7 @@ def puerta(c: dict, cpro: str, rec: dict, contraste: dict, distritos_m08: int) -
     pct_p = perdidos / fuente if isinstance(perdidos, int) and isinstance(fuente, int) and fuente > 0 else None
     d70 = cpro in hc.D70.get(clave, {})
     tope = hc.D70[clave][cpro] if d70 else hc.MAX_PERDIDOS
-    m07_ok = rec.get("status") in ("PASS", "PASS_WITH_DECLARED_EXCEPTIONS") and pct_p is not None \
+    m07_ok = rec.get("status") in ("PASS", "PASS_WITH_DECLARED_EXCEPTIONS", "PASS_WITH_UNDECLARED_LOSS") and pct_p is not None \
         and (perdidos <= tope if d70 else pct_p <= tope)
     escanos_ok = distritos_m08 == k
     out = {"territorio": c["provincias"][cpro]["territorio"], "eleccion": c["eleccion"], "election_date": c["fecha"],

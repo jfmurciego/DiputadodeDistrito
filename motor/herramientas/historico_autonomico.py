@@ -3,7 +3,8 @@
 """Histórico AUTONÓMICO en el Gestor 2.0: plan y paso A (M07/M08) por comunidad y elección, con puerta (T-133).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-12-08 · ESTADO: candidato
+VERSIÓN: 1.2.1 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.2.1 (M-A5-04): la puerta acepta también PASS_WITH_UNDECLARED_LOSS de M07 (mismo criterio que PASS_WITH_DECLARED_EXCEPTIONS; solo cambia la etiqueta de M07).
 CAMBIOS: 1.2.0 (T-773): los seccionados INE del paso A (`seccionado_<año>.zip`) se bajan con `historico_campana._bajar_seccionado`: R2 (clave y sha256 de fuentes_r2.json) ANTES que www.ine.es, cuyo TLS desde runners y nube no trae el intermedio FNMT (nunca se desactiva la verificación); el sitio solo vale con el sha256 del MANIFEST del paso B; sin copia válida, ESPEJO_SIN_COPIA_VALIDA con URL y clave. Blob de GitHub y Observatorio, idénticos.
 CAMBIOS: 1.1.0 (T-771): los ficheros `sekzioa/<cca>-<AAAAMM>/<cpro>.json` del Observatorio se toman de la copia fijada en R2 (`fuentes/nazioenbehatokia/data/autonomikoak/<ruta>`)
   ANTES que del sitio vivo (`_bajar_obs`): un objeto de R2 con otro sha256 que el MANIFEST falla cerrado (OBSERVATORIO_R2_HUELLA_DISTINTA) sin probar el sitio; sin objeto
@@ -18,7 +19,8 @@ MOTIVO: orden del propietario (09-11): el Gestor lanza TODO el histórico, tambi
   comunidad con sus propias fechas (motor/configuracion/calendario_autonomicas.csv, sin calendario común). Reproduce para
   las comunidades el paso A de las generales (historico_campana.py + historico_m07m08.py).
 CAMBIOS 1.0.2 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/historico_autonomico_v1.1.0_20261208.py
+ANTERIOR: archivo/legacy/herramientas/historico_autonomico_v1.2.0_20261218.py
+ANTERIOR (1.2.0): archivo/legacy/herramientas/historico_autonomico_v1.1.0_20261208.py
   historico_m07m08.py sin modificarlas)
 QUÉ HACE: `plan(comunidades, explicito)` devuelve, por comunidad, las elecciones del calendario (en alcance, no vigentes,
   con dato por sección en el Observatorio) y lo que falta (M06 publicado en motor/orchestracion/publicaciones_visor.json con
@@ -58,7 +60,7 @@ PUBLICACIONES = "orchestracion/publicaciones_visor.json"
 COMPOSICION_MANIFEST = "datos/composicion/MANIFEST.json"
 B = "datos/resultados/historico/autonomicas"
 DESDE = "2011"
-PASS = {"PASS", "PASS_WITH_DECLARED_EXCEPTIONS"}
+PASS = {"PASS", "PASS_WITH_DECLARED_EXCEPTIONS", "PASS_WITH_UNDECLARED_LOSS"}
 
 
 class NoDisponible(ValueError):

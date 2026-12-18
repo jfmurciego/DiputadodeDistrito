@@ -151,7 +151,7 @@ def certify(
     else:
         errors.extend(_validate_geometric_v1(audit))
 
-    if reconciliation.get("status") not in {"PASS", "PASS_WITH_DECLARED_EXCEPTIONS"}:
+    if reconciliation.get("status") not in {"PASS", "PASS_WITH_DECLARED_EXCEPTIONS", "PASS_WITH_UNDECLARED_LOSS"}:
         errors.append("ELECTORAL_RECONCILIATION_FAILED")
     if reconciliation.get("errors"):
         errors.append("ELECTORAL_RECONCILIATION_ERRORS")
@@ -182,7 +182,7 @@ def certify(
         certification = "CERTIFIED_WITH_GOVERNED_EXCEPTIONS" if (
             status.get("decision") == "PASS_WITH_EXCEPTIONS"
             or audit.get("decision") == "PASS_WITH_EXCEPTIONS"
-            or reconciliation.get("status") == "PASS_WITH_DECLARED_EXCEPTIONS"
+            or reconciliation.get("status") in {"PASS_WITH_DECLARED_EXCEPTIONS", "PASS_WITH_UNDECLARED_LOSS"}
         ) else "CERTIFIED"
 
     return {

@@ -3,8 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: pruebas de la doble vuelta con coaliciones (T-409, D-167) sobre casos sintéticos
-VERSIÓN: 1.2.0 · FECHA: 2026-11-19 · ESTADO: candidato
-ANTERIOR: archivo/legacy/tests/test_t409_doble_vuelta_v1.1.0_20261119.py
+VERSIÓN: 1.3.0 · FECHA: 2026-12-18 · ESTADO: candidato
+ANTERIOR: archivo/legacy/tests/test_t409_doble_vuelta_v1.2.0_20261218.py
+ANTERIOR (1.2.0): archivo/legacy/tests/test_t409_doble_vuelta_v1.1.0_20261119.py
+CAMBIOS: 1.3.0 (M-A5-06): `test_generar_informa_en_manifiesto_y_stderr` (40 % sin casar) pasa `max_sin_casar_pct=100`: con el tope por defecto (0,5 %) `generar` ya falla (lo prueba test_siglas_sin_casar_fallo_cerrado); aquí solo se comprueba el aviso y el manifiesto bajo el tope.
 FUNCIÓN: valores esperados calculados a mano (archivo/docs/ESTUDIOS/T409_DOBLE_VUELTA/DISENO.md §7), no recalculados con el código.
 """
 import csv
@@ -128,7 +130,7 @@ class SinCasar(unittest.TestCase):
             (d / "b.csv").write_text("eleccion,siglas,denominacion,bloque_propuesto,motivo\n2023-07,PP,PP,Derecha nacional,x\n", encoding="utf-8")
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
-                dv.generar(d / "v.csv", d / "b.csv", "2023-07", d / "s.csv", d / "m.json")
+                dv.generar(d / "v.csv", d / "b.csv", "2023-07", d / "s.csv", d / "m.json", max_sin_casar_pct=100)
             self.assertIn("::warning title=DOBLE_VUELTA_SIN_CASAR::1 partidos con 40 votos (40.00 %)", err.getvalue())
             m = json.loads((d / "m.json").read_text())["sin_casar"]
             self.assertEqual((m["n_partidos"], m["votos"], m["lista"]), (1, 40, [{"partido": "SUMAR", "votos": 40}]))
