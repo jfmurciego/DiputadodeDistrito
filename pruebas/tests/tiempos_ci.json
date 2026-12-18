@@ -740,6 +740,9 @@
   "test_linaje_solo_mapa_votos_p77": 1.0,
   "test_t309_mismo_territorio": 0.3,
   "test_mutacion_certificacion": 4.0,
-  "test_validar_ejecucion_comprobaciones": 2.0
+  "test_validar_ejecucion_comprobaciones": 2.0,
+  "test_neutralidad_dibujo": 6.0,
+  "test_conservacion_votos_boe": 0.3,
+  "test_doble_vuelta_oraculo": 1.5
  }
 }
