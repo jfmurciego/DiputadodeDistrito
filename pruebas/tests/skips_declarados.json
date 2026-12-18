@@ -399,6 +399,10 @@
   "motivo": "sin node; sin DDD_CALLEJERO_ZIP (ZIP oficial del INE de 30-06-2023) o sin node",
   "n": 2
  },
+ "test_visor_v4_consola_csp_movil.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
  "test_visor_v4_datos_caidos.py": {
   "motivo": "sin node o playwright",
   "n": 1
@@ -485,6 +489,10 @@
  },
  "test_siglas_sin_casar_fallo_cerrado.py": {
   "motivo": "sin shapely",
+  "n": 1
+ },
+ "test_visor_v4_tabla_distritos.py": {
+  "motivo": "sin node",
   "n": 1
  }
 }

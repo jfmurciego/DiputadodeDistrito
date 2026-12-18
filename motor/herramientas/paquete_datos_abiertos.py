@@ -3,21 +3,27 @@
 """Paquete de datos abiertos reutilizable (T-531, E-4): descriptor de máquina, JSON-LD, validador y guion de ejemplo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-18 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.2.0 (M-A6-18): `empaquetar` genera `votos/*.csv` con `datos_abiertos_votos.paquete_votos()` (desde las entradas versionadas con sha256) en vez de copiarlos de archivo/docs/ESTUDIOS/T476/votos
+  (`--votos` desaparece), escribe `votos/FUENTES.json` (por CSV, la lista ruta → sha256 de lo que lo determina) y REGISTRA los CSV en el INDEX.json del paquete (bloque `votos`: ruta, sha256, bytes,
+  filas y `fuente_sha256` de cada uno, y la huella de FUENTES.json). `validar` falla si el INDEX.json no lista algún CSV de votos, si falta en el paquete o en el descriptor, si su sha256 no es el
+  registrado o si `fuente_sha256` no sale de la lista de FUENTES.json. El INDEX.json de datos/abiertos/ del repositorio no cambia (el paquete es una copia); lo demás, idéntico.
 CAMBIOS: 1.1.0 (M-A6-01): `validar` pasa cada GeoJSON del paquete por la puerta geométrica `validar_geojson_publico` (validez, vacíos, rango WGS84,
   ids 1..K, K obligatorio y > 0, solape por encima de la línea base medida) y sus fallos son errores del paquete; los avisos (solapes menores,
   huecos) y el resumen salen por la salida de error y la estándar. `validar(raiz, exigir_geometria=None, informe=None)`: con `exigir_geometria` (o
   `--exigir-geometria`, o DDD_EXIGIR_GEOMETRIA=1) que shapely no esté instalado es un error; sin él es un aviso y se hacen las comprobaciones que no lo
   necesitan. Lo demás, idéntico: el valor de retorno sigue siendo la lista de errores y la salida «paquete válido» / «N errores».
   1.0.0: fichero nuevo.
-ANTERIOR: archivo/legacy/herramientas/paquete_datos_abiertos_v1.0.0_20261218.py
+ANTERIOR: archivo/legacy/herramientas/paquete_datos_abiertos_v1.1.0_20261218.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/paquete_datos_abiertos_v1.0.0_20261218.py
+MOTIVO 1.2.0: H-A6-12 de la auditoría del 17-12-2026: los votos publicados se copiaban de archivo/docs/ESTUDIOS/T476/votos y INDEX.json no los mencionaba ni registraba su procedencia (CLAUDE.md: datos oficiales de un fichero con fuente y sha256).
 MOTIVO 1.1.0: H-A6-02 de la auditoría del 17-12-2026: la P40 ejecuta `validar` sobre el paquete candidato, pero este solo comprobaba que los ids fueran 1..K
   (con `n_distritos` 0 y un GeoJSON vacío pasaba); un polígono inválido, vacío o fuera de rango se publicaba con todo en verde.
 MOTIVO: T-531. Un tercero con solo el paquete (y su DOI, cuando exista) debe poder validarlo y pintar una provincia sin
   leer ningún otro documento. Hasta hoy el paquete solo traía INDEX.json (propio), README y fichas: sin descriptor estándar,
   sin datos estructurados de conjunto de datos y sin los votos por partido de T-476.
 QUÉ HACE: sobre un paquete ya materializado (`generar_datos_abiertos.py --materializar DIR`; trae los GeoJSON):
-  `empaquetar DIR` copia los votos por partido y la composición de T-476 a DIR/votos/, el guion de 10 líneas
+  `empaquetar DIR` genera los votos por partido y la composición de T-476 en DIR/votos/ (con su procedencia en DIR/votos/FUENTES.json y registrados en DIR/INDEX.json), copia el guion de 10 líneas
   `pintar_provincia.py` (SVG, sin dependencias), escribe DIR/datapackage.json
   (Frictionless Data Package: licencia CC BY 4.0, fuentes oficiales con la licencia acreditada por `licencias_fuentes.py`,
   un recurso por GeoJSON y CSV con bytes y sha256 y esquema de tabla) e inserta en DIR/index.html un bloque
@@ -28,7 +34,7 @@ QUÉ HACE: sobre un paquete ya materializado (`generar_datos_abiertos.py --mater
   No toca `generar_datos_abiertos.py` ni la P40: trabaja sobre una copia del paquete, no sobre `datos/abiertos/` del árbol
   (que no lleva los GeoJSON). Que el bloque JSON-LD y el descriptor salgan en `datos/abiertos/` de main exige tocar el
   generador y la P40: queda fuera de esta tarea.
-USO: python motor/herramientas/paquete_datos_abiertos.py empaquetar DIR [--votos archivo/docs/ESTUDIOS/T476/votos] [--url-base URL]
+USO: python motor/herramientas/paquete_datos_abiertos.py empaquetar DIR [--url-base URL]
      python motor/herramientas/paquete_datos_abiertos.py validar DIR [--exigir-geometria]
 """
 from __future__ import annotations
@@ -46,9 +52,12 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import licencias_fuentes as lf  # noqa: E402
 import validar_geojson_publico as vgp  # noqa: E402  (M-A6-01: la puerta geométrica importa shapely solo al usarla)
+import datos_abiertos_votos as dav  # noqa: E402  (M-A6-18: los CSV de votos se generan desde las entradas versionadas)
 
-VOTOS = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T476" / "votos"
-CSV_VOTOS = ("votos_partido_distrito.csv", "composicion_distrito.csv")
+CSV_VOTOS = (dav.F_VOTOS, dav.F_COMP)  # votos_partido_distrito.csv, composicion_distrito.csv
+F_FUENTES = "FUENTES.json"
+ESQUEMA_VOTOS = "ddd.datos-abiertos-votos/1.0"
+RE_SHA = re.compile(r"[0-9a-f]{64}")
 NOMBRE = "diputado-de-distrito-congreso-2023"
 TITULO = "Diputado de Distrito: distritos y resultados por provincia (Congreso, 2023)"
 DESCRIPCION = ("Distritos uninominales propuestos para las 52 provincias del Congreso, con población, ganador y votos por "
@@ -133,11 +142,26 @@ def _bloque_ld(ld: dict) -> str:
 RE_LD = re.compile(r'<script type="application/ld\+json">\n(.*?)\n</script>\n', re.S)
 
 
-def empaquetar(raiz: Path, votos: Path = VOTOS, url_base: str = "") -> dict:
-    idx = json.loads((raiz / "INDEX.json").read_text(encoding="utf-8"))
+def registrar_votos(raiz: Path, votos: dict) -> dict:
+    """Escribe votos/*.csv y votos/FUENTES.json en `raiz` y devuelve el bloque `votos` que va en su INDEX.json (ruta, sha256, bytes, filas y `fuente_sha256` de cada CSV)."""
     (raiz / "votos").mkdir(exist_ok=True)
+    ficheros, fuentes = {}, {}
     for nombre in CSV_VOTOS:
-        shutil.copyfile(votos / nombre, raiz / "votos" / nombre)
+        v = votos[nombre]
+        (raiz / "votos" / nombre).write_bytes(v["datos"])
+        ficheros[nombre] = {"ruta": f"votos/{nombre}", "sha256": sha(v["datos"]), "bytes": len(v["datos"]), "filas": v["filas"],
+                            "fuente_sha256": v["fuente_sha256"], "entradas": len(v["fuentes"])}
+        fuentes[nombre] = v["fuentes"]
+    lista = (json.dumps(fuentes, ensure_ascii=False, indent=1, sort_keys=True) + "\n").encode("utf-8")
+    (raiz / "votos" / F_FUENTES).write_bytes(lista)
+    return {"schema": ESQUEMA_VOTOS, "generador": "motor/herramientas/datos_abiertos_votos.py", "numeracion": "1..K", "ficheros": ficheros,
+            "fuentes": {"ruta": f"votos/{F_FUENTES}", "sha256": sha(lista)}}
+
+
+def empaquetar(raiz: Path, votos: dict | None = None, url_base: str = "") -> dict:
+    idx = json.loads((raiz / "INDEX.json").read_text(encoding="utf-8"))
+    idx["votos"] = registrar_votos(raiz, votos if votos is not None else dav.paquete_votos())  # M-A6-18: generados, no copiados; registrados con ruta, sha256 y fuente
+    (raiz / "INDEX.json").write_text(json.dumps(idx, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     shutil.copyfile(ROOT / "motor/herramientas" / "pintar_provincia.py", raiz / "pintar_provincia.py")
     desc = construir_descriptor(raiz, idx, url_base)
     (raiz / "datapackage.json").write_text(json.dumps(desc, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
@@ -145,6 +169,41 @@ def empaquetar(raiz: Path, votos: Path = VOTOS, url_base: str = "") -> dict:
     html = RE_LD.sub("", html).replace("</head>", _bloque_ld(construir_jsonld(desc, idx)) + "</head>", 1)
     (raiz / "index.html").write_text(html, encoding="utf-8")
     return desc
+
+
+def validar_votos(raiz: Path, idx: dict, desc: dict) -> list[str]:
+    """Errores del bloque `votos` de INDEX.json: lista cada CSV con sha256 y fuente, y todo cuadra con el disco, el descriptor y votos/FUENTES.json."""
+    v = idx.get("votos")
+    if not isinstance(v, dict) or not isinstance(v.get("ficheros"), dict):
+        return ["INDEX.json sin «votos»: no registra los CSV de votos con su sha256 y su fuente"]
+    err: list[str] = []
+    rutas_desc = {r.get("path") for r in desc.get("resources", [])}
+    try:
+        fuentes = json.loads((raiz / v["fuentes"]["ruta"]).read_text(encoding="utf-8"))
+        if sha((raiz / v["fuentes"]["ruta"]).read_bytes()) != v["fuentes"].get("sha256"):
+            err.append(f"{v['fuentes']['ruta']}: sha256 distinto del de INDEX.json")
+    except (OSError, ValueError, KeyError, TypeError):
+        fuentes = {}
+        err.append(f"INDEX.json: votos/{F_FUENTES} (lista de fuentes) falta o no se lee")
+    for nombre in CSV_VOTOS:
+        e = v["ficheros"].get(nombre)
+        if not isinstance(e, dict):
+            err.append(f"INDEX.json no lista votos/{nombre}")
+            continue
+        f = raiz / str(e.get("ruta", ""))
+        if not f.is_file():
+            err.append(f"votos/{nombre}: falta en el paquete")
+        elif sha(f.read_bytes()) != e.get("sha256"):
+            err.append(f"votos/{nombre}: sha256 distinto del de INDEX.json")
+        if not RE_SHA.fullmatch(str(e.get("sha256", ""))):
+            err.append(f"INDEX.json: votos/{nombre} sin sha256")
+        if not RE_SHA.fullmatch(str(e.get("fuente_sha256", ""))):
+            err.append(f"INDEX.json: votos/{nombre} sin fuente_sha256")
+        elif not fuentes.get(nombre) or dav.digest_fuentes(fuentes[nombre]) != e["fuente_sha256"]:
+            err.append(f"INDEX.json: fuente_sha256 de votos/{nombre} no sale de la lista de {F_FUENTES}")
+        if e.get("ruta") not in rutas_desc:
+            err.append(f"datapackage.json no lista {e.get('ruta')}")
+    return err
 
 
 def _leer_csv(ruta: Path):
@@ -198,6 +257,7 @@ def validar(raiz: Path, exigir_geometria: bool | None = None, informe: dict | No
             ds = sorted(ft["properties"].get("distrito") for ft in json.loads(f.read_text(encoding="utf-8"))["features"])
             if ds != list(range(1, e["n_distritos"] + 1)):
                 err.append(f"{t}: distritos del GeoJSON {ds} distintos de 1..{e['n_distritos']}")
+    err += validar_votos(raiz, idx, desc)  # M-A6-18: INDEX.json lista cada CSV de votos con sha256 y fuente; si falta o no cuadra, error
     geo = vgp.validar_paquete(raiz, exigir_shapely=exigir_geometria)  # M-A6-01: validez, vacíos, rango, ids, K > 0 y solapes de cada GeoJSON
     if informe is not None:
         informe["geometria"] = geo
@@ -237,14 +297,13 @@ def main(argv=None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     e = sub.add_parser("empaquetar")
     e.add_argument("dir", type=Path)
-    e.add_argument("--votos", type=Path, default=VOTOS)
     e.add_argument("--url-base", default="")
     v = sub.add_parser("validar")
     v.add_argument("dir", type=Path)
     v.add_argument("--exigir-geometria", action="store_true", help="sin shapely la puerta geométrica falla (también DDD_EXIGIR_GEOMETRIA=1)")
     a = ap.parse_args(argv)
     if a.cmd == "empaquetar":
-        d = empaquetar(a.dir, a.votos, a.url_base)
+        d = empaquetar(a.dir, url_base=a.url_base)
         print(f"datapackage.json: {len(d['resources'])} recursos, versión {d['version']}")
         return 0
     informe: dict = {}
