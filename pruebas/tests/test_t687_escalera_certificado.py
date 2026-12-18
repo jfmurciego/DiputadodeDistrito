@@ -3,10 +3,14 @@
 """
 PROYECTO: Diputado de Distrito
 TEST: T-687 — M05, M06 y el validador aceptan los peldaños ②, ③ y ④ de la escalera D-268 solo con certificado
-VERSIÓN: 1.0.2
-CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-FECHA: 2026-12-07
-ANTERIOR: archivo/legacy/tests/test_t687_escalera_certificado_v1.0.0_20261204.py
+VERSIÓN: 1.0.3
+CAMBIOS: 1.0.3 (auditoría 18-12, M-A4CERT-04): el contrato sintético declara las claves que el validador 1.4.0 exige y antes omitía en silencio
+  (`require_graph_contiguity`, `require_m06_population_conservation`, `require_m06_assignment_identity_with_m05` y `source_baseline` con la
+  población y las secciones del caso); sin ellas el validador da FAIL `CLAVE_CONTRATO_AUSENTE`. Ninguna aserción cambia.
+FECHA: 2026-12-18
+ANTERIOR: archivo/legacy/tests/test_t687_escalera_certificado_v1.0.2_20261218.py
+CAMBIOS 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR 1.0.2: archivo/legacy/tests/test_t687_escalera_certificado_v1.0.0_20261204.py
 CAMBIOS 1.0.1: el test de empaquetado ya no fija cuántos contratos de producción hay (era > 50 sobre contratos vivos):
   exige al menos uno y que el certificado quede dentro del checkpoint en todos.
 CRITERIOS: (1) el mismo plan pasa con certificado y da rojo sin él; (2) un certificado que nombra unidades distintas de
@@ -92,7 +96,11 @@ class Territorio:
                     "validation": {"expected_districts": 3, "population_floor_ratio": 0.5, "population_cap_ratio": 1.15,
                                    "target_tolerance_ratio": 0.5, "require_single_province_per_district": True,
                                    "require_municipality_discipline": True, "province_districts": {"11": 3},
-                                   "municipality_field": "CUMUN", "province_field": "CPRO"},
+                                   "municipality_field": "CUMUN", "province_field": "CPRO",
+                                   "require_graph_contiguity": True, "require_m06_population_conservation": True,
+                                   "require_m06_assignment_identity_with_m05": True,
+                                   "source_baseline": {"population_total": sum(x[2] for x in SECCIONES),
+                                                       "target_section_count": len(SECCIONES)}},
                     "modulos": {"modulo_03_construir_grafo": {"out_graph_json": str(self.grafo)},
                                 "modulo_04_generar_semillas": {"out_geojson": str(self.m04), "id_field": "CUSEC"},
                                 "modulo_05_optimizar_distritos": s5, "modulo_06_consolidar_distritos": s6}}
