@@ -3,21 +3,23 @@
 """Restaura desde R2 el estado M08/M06 de un run cuyo artefacto de Actions ya no existe (T-305).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.3.0
 NOMBRE DE VERSIÓN: Restauración del estado final desde R2
-FECHA: 2026-12-05
+FECHA: 2026-12-18
 ESTADO: candidato
-CAMBIOS: 1.2.0 (T-749): `buscar(..., territorio=)` acepta también el artefacto de campaña `ddd-minimo-<run>-<estado>-campaign-<run>-<intento>--<ranura>--<territorio>`
+CAMBIOS: 1.3.0 (auditoría 18-12-2026, M-A8-01): una entrada de archivo_r2.json sin `sha256` falla cerrado ANTES de bajar nada (RESTAURAR_R2_SHA_AUSENTE, salida 53); antes solo fallaba
+  de rebote (`real != None`), sin mensaje propio ni test, y bastaba tocar esa comparación para aceptar un paquete sin verificar. El resto, idéntico. 1.2.0 (T-749): `buscar(..., territorio=)` acepta también el artefacto de campaña `ddd-minimo-<run>-<estado>-campaign-<run>-<intento>--<ranura>--<territorio>`
   (lo que registran las P00 de campaña; antes aut03 daba SIN_PAQUETE_EN_R2): solo con territorio, que debe coincidir (nombre y entrada), y con UNA sola entrada
   (dos = ambiguo, falla cerrado). `restaurar(..., territorio=)` y `--territorio` lo propagan. 1.1.0 (T-443, D-188): si la entrada de motor/orchestracion/archivo_r2.json lleva `clave_anterior` (ruta vieja, transición al árbol nuevo), la
   prueba cuando falta el objeto de la clave de la entrada; sha256 distinto sigue fallando cerrado (53). 1.0.0: fichero nuevo (T-305).
+MOTIVO 1.3.0: auditoría a8 (H-A8-01, mutante M6 superviviente): la verificación de sha256 es la garantía de integridad del estado restaurado y su ausencia no estaba probada.
 MOTIVO: la poda T-278 borró de Actions el ddd-state-<run>-M08 de los runs ya archivados en R2 y la P50 por lotes solo lo buscaba
   allí (LOTE_RECHAZADO «sin producto publicable», run 43617006619).
-ANTERIOR: archivo/legacy/herramientas/restaurar_estado_r2_v1.1.0_20261205.py
+ANTERIOR: archivo/legacy/herramientas/restaurar_estado_r2_v1.2.0_20261218.py
 QUÉ HACE: busca en motor/orchestracion/archivo_r2.json el paquete ``ddd-minimo-<run>-<estado>`` (por defecto M08 y luego M06), lo baja de R2
   (aws s3 cp, como fuente_r2.py), verifica su sha256 contra el manifiesto y extrae ``estado/`` en
   ``<destino>/ddd-state-<run>-<estado>/``. Salidas: 0 restaurado; 3 no está en el manifiesto o R2 no disponible/sin credenciales
-  (mensaje ::error con run, estado y claves buscadas); 53 sha256 distinto (se borra lo bajado).
+  (mensaje ::error con run, estado y claves buscadas); 53 sha256 distinto o ausente en el manifiesto (se borra lo bajado; sin sha256 no se baja nada).
 USO: python motor/herramientas/restaurar_estado_r2.py <run> <destino> [--estados M08,M06]
 """
 from __future__ import annotations
@@ -77,6 +79,11 @@ def restaurar(run: str, destino: Path, estados=("M08", "M06"), manifiesto: Path 
         if not hallado:
             continue
         clave, e = hallado
+        sha_declarado = e.get("sha256")
+        if not isinstance(sha_declarado, str) or not sha_declarado.strip():  # sin sha256 declarado no hay nada que verificar: no se restaura
+            print(f"::error::RESTAURAR_R2_SHA_AUSENTE run {run} estado {estado}: la entrada {clave} de archivo_r2.json no declara sha256; "
+                  "no se baja ni se restaura un paquete que no se puede verificar", file=sys.stderr)
+            return 53
         bucket = os.environ.get("R2_BUCKET")
         if not bucket or not os.environ.get("R2_ACCOUNT_ID"):
             print(f"::error::RESTAURAR_R2_SIN_CREDENCIALES run {run} estado {estado}: falta R2_BUCKET/R2_ACCOUNT_ID; clave {clave}", file=sys.stderr)
@@ -90,8 +97,8 @@ def restaurar(run: str, destino: Path, estados=("M08", "M06"), manifiesto: Path 
                       file=sys.stderr)
                 return 3
             real = fuente_r2.sha256(zip_)
-            if real != e.get("sha256"):
-                print(f"::error::RESTAURAR_R2_SHA256 run {run} estado {estado}: {clave} {real} != {e.get('sha256')}", file=sys.stderr)
+            if real != sha_declarado:
+                print(f"::error::RESTAURAR_R2_SHA256 run {run} estado {estado}: {clave} {real} != {sha_declarado}", file=sys.stderr)
                 return 53
             n = _extraer(zip_, Path(destino) / f"ddd-state-{run}-{estado}")
         print(f"restaurar_estado_r2: run {run} {estado} desde R2 ({clave}) sha256 verificado, {n} ficheros")

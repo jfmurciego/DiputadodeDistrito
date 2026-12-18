@@ -107,9 +107,17 @@
   "motivo": "sin gerrychain; sin DDD_SECCIONADO_DIR o geopandas; sin DDD_BATERIA_OUT o geopandas",
   "n": 4
  },
+ "test_motor2_exacto_fuerza_bruta.py": {
+  "motivo": "sin ortools (entorno mínimo)",
+  "n": 1
+ },
  "test_motor2_exhaustivo.py": {
   "motivo": "sin ortools; sin geopandas",
   "n": 2
+ },
+ "test_motor2_frontera.py": {
+  "motivo": "sin ortools (entorno mínimo)",
+  "n": 1
  },
  "test_motor2_naturalidad.py": {
   "motivo": "sin shapely; necesita el seccionado INE (DDD_SECCIONADO_DIR)",

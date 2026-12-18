@@ -68,6 +68,38 @@ class RestaurarR2(unittest.TestCase):
         self.assertIn("RESTAURAR_R2_SHA256", err.getvalue())
         self.assertFalse((self.tmp / "root" / f"ddd-state-{RUN}-M08").exists())
 
+    def test_entrada_sin_sha256_se_rechaza_antes_de_bajar_nada(self):
+        # M-A8-01 (mutante M6 de la auditoría 18-12-2026): sin sha256 declarado no hay nada que verificar. Falla cerrado (53),
+        # con su propio código, sin llamar a R2 y sin extraer; ni la clave ausente, ni nula, ni vacía, ni en blanco valen.
+        clave = f"aut01/{RUN}/ddd-minimo-{RUN}-M08.zip"
+        base = {"run_id": RUN, "artefacto": f"ddd-minimo-{RUN}-M08"}
+        for nombre, entrada in (("ausente", dict(base)), ("nulo", {**base, "sha256": None}), ("vacío", {**base, "sha256": ""}),
+                                ("en blanco", {**base, "sha256": "  "})):
+            with self.subTest(nombre):
+                self.man.write_text(json.dumps({"artefactos": {clave: entrada}}), encoding="utf-8")
+                llamadas = []
+                with mock.patch.dict("os.environ", ENV), mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+                    rc = r2.restaurar(RUN, self.tmp / "root", manifiesto=self.man, cp=lambda *a, **k: llamadas.append(a))
+                self.assertEqual(rc, 53)
+                self.assertIn("RESTAURAR_R2_SHA_AUSENTE", err.getvalue())
+                self.assertNotIn("RESTAURAR_R2_SHA256", err.getvalue())
+                self.assertEqual(llamadas, [])
+                self.assertFalse((self.tmp / "root").exists())
+
+    def test_sin_sha256_no_cae_al_m06_ni_pide_credenciales(self):
+        # una entrada M08 rota no se sustituye por el M06 (como con un sha256 distinto) y se detecta aunque falten credenciales
+        clave = f"aut01/{RUN}/ddd-minimo-{RUN}-M08.zip"
+        self.man.write_text(json.dumps({"artefactos": {
+            clave: {"run_id": RUN, "artefacto": f"ddd-minimo-{RUN}-M08"},
+            f"aut01/{RUN}/ddd-minimo-{RUN}-M06.zip": {"run_id": RUN, "artefacto": f"ddd-minimo-{RUN}-M06",
+                                                      "sha256": hashlib.sha256(self.datos).hexdigest()}}}), encoding="utf-8")
+        with mock.patch.dict("os.environ", {}, clear=True), mock.patch("sys.stderr", new_callable=io.StringIO) as err:
+            rc = r2.restaurar(RUN, self.tmp / "root", manifiesto=self.man, cp=self._cp)
+        self.assertEqual(rc, 53)
+        self.assertIn("RESTAURAR_R2_SHA_AUSENTE", err.getvalue())
+        self.assertNotIn("SIN_CREDENCIALES", err.getvalue())
+        self.assertFalse((self.tmp / "root").exists())
+
     def test_sin_el_en_ninguno_falla_con_mensaje(self):
         self.man.write_text(json.dumps({"artefactos": {}}), encoding="utf-8")
         with mock.patch("sys.stderr", new_callable=io.StringIO) as err:
