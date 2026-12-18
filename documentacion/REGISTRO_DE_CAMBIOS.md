@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1150
+Versión: 1.0.1153
 Fecha: 2026-12-18
-Alcance: Auditoría — Hamilton exacto en enteros, batería de la regla de adyacencia de M02 y auditoría de K recalculada (M-A2-04, M-A2-06, M-A2-12)
+Alcance: Auditoría — Paquete de país: esquema, paquete `es` derivado del contrato actual y prueba de equivalencia, sin cambio de comportamiento (M-A9GOB-07)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-hamilton-adyacencia-k.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9df9cd22fd84918a82944a38e8b6f852bd224ca8
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-paquete-de-pais.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:1ecfb58ffcda3fd4a033ef5a51ff16a225b47f6b
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,9 @@ Anterior: git:9df9cd22fd84918a82944a38e8b6f852bd224ca8
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1153 · [2026-12-18 — Auditoría — Paquete de país: esquema, paquete `es` derivado del contrato actual y prueba de equivalencia, sin cambio de comportamiento (M-A9GOB-07)](registro/2026-12-18_auditoria-paquete-de-pais.md)
+- 1.0.1152 · [2026-12-18 — Auditoría — País sintético «Cuadrícula» de extremo a extremo: cada acoplamiento a España es una tarea (M-A9GOB-17)](registro/2026-12-18_auditoria-pais-sintetico.md)
+- 1.0.1151 · [2026-12-18 — Auditoría — M01: ZIP determinista, source_baseline comprobado y clave de sección estricta](registro/2026-12-18_auditoria-m01-determinista.md)
 - 1.0.1150 · [2026-12-18 — Auditoría — Hamilton exacto en enteros, batería de la regla de adyacencia de M02 y auditoría de K recalculada (M-A2-04, M-A2-06, M-A2-12)](registro/2026-12-18_auditoria-hamilton-adyacencia-k.md)
 - 1.0.1149 · [2026-12-18 — Auditoría — Equivalencia entre los validadores de «plan válido» y tabla de discrepancias (M-A3-03)](registro/2026-12-18_auditoria-equivalencia-validadores.md)
 - 1.0.1148 · [2026-12-18 — Auditoría — Verificador independiente generalizado y puerta P40 con el mapa obligatorio y el digest en transición (M-A4CERT-07, M-A4CERT-18)](registro/2026-12-18_auditoria-verificador-independiente-puerta-p40.md)
