@@ -3,9 +3,12 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta (R2 → sitio, V4) con R2 simulado y un repositorio sintético
-VERSIÓN: 1.0.1 · FECHA: 2026-11-19 · ESTADO: candidato
-CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.2 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.0.2 (auditoría 18-12): `zip_de` escribe los miembros con fecha fija. Con la hora de ahora el ZIP (y su sha256, que el INDEX copia) cambiaba cada
+  2 s y `test_salida_determinista` fallaba al caer las dos ejecuciones en tramos distintos (visto en la CI de #1638). El resto, idéntico.
+  1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_t419_publicar_doble_vuelta_v1.0.1_20261218.py
+ANTERIOR (1.0.1): ninguna (fichero nuevo; la 1.0.0 no tiene copia)
 FUNCIÓN: valores esperados a mano (un distrito de 100 votos: PP 30, Sumar 28, PSOE 22, VOX 15, XX 5); controles negativos: sha256 del informe distinto,
   clave ausente, sha256 del ZIP distinto, id de distrito fuera de rango, informe incompleto, primero incoherente, escenario desconocido; sin fijado = no-op.
 """
@@ -50,9 +53,8 @@ def detalle(ids=(0, 1)):
 def zip_de(res, det) -> bytes:
     b = io.BytesIO()
     with zipfile.ZipFile(b, "w") as z:
-        z.writestr("doble_vuelta.csv", res)
-        z.writestr("detalle.csv", det)
-        z.writestr("manifiesto.json", "{}")
+        for nombre, datos in (("doble_vuelta.csv", res), ("detalle.csv", det), ("manifiesto.json", "{}")):
+            z.writestr(zipfile.ZipInfo(nombre, date_time=(2026, 11, 19, 0, 0, 0)), datos)  # fecha fija: con la hora de ahora el sha256 cambia cada 2 s
     return b.getvalue()
 
 
