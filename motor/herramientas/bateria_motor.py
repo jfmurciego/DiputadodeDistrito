@@ -3,10 +3,15 @@
 """Batería del motor (T-132): entradas reproducibles desde fuente, M04-M06 en local y matriz territorio × regla.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.1
-CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+VERSIÓN: 1.6.2
+CAMBIOS: 1.6.2 (M-A3-13, auditoría del 18-12): `entradas --desde-fuente` pide solo las copias nacionales de las ediciones que declara el
+  contrato de cada territorio (antes, siempre seccionado_2023/2024/2025: sin R2, un contrato de 2025 abortaba en seccionado_2023 con
+  FuenteNacionalError) y los subprocesos de `entradas_uno` (adquisición y M01-M03) llevan motor/ en PYTHONPATH (lanzados con cwd=raíz,
+  `-m herramientas.ejecutar_fuentes_workflow` daba ModuleNotFoundError). `_run`, `motor_uno` y M04-M06 no cambian.
+MOTIVO 1.6.2: H-A3-09 de la auditoría del motor: la herramienta de diagnóstico local no llegaba a M03 con un contrato de 2025 sin R2.
+CAMBIOS 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Batería del motor
-FECHA: 2026-12-07
+FECHA: 2026-12-18
 ESTADO: candidato
 CAMBIOS 1.6.0 (T-609, D-236): antes de bajar el paquete P10 registrado, `entradas` pregunta al comprobador de T-600
   (`campana_estado.causa_paquete_territorial`, el mismo preflight que P10/P00) si es de la referencia temporal del territorio.
@@ -91,7 +96,8 @@ MOTIVO: responder en minutos y sin lanzar nada si el motor vigente produce distr
   (52 circunscripciones del Congreso + 19 comunidades) y qué cambia entre versiones del motor (decisión del
   propietario: opción B, batería primero).
 CAMBIOS 1.2.6 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/bateria_motor_v1.5.1_20261201.py
+ANTERIOR: archivo/legacy/herramientas/bateria_motor_v1.6.1_20261218.py
+ANTERIOR (1.6.1): archivo/legacy/herramientas/bateria_motor_v1.5.1_20261201.py
 QUÉ HACE: subcomandos
   nacionales  copias nacionales oficiales con sha256 en motor/inputs/_nacional/: seccionado INE 2023/2024/2025 (shapefile
               nacional; el 2025 sale de motor/inputs/partes) y la tabla INE 65034 (de motor/inputs/partes, convertida a «;» como
@@ -338,6 +344,15 @@ def _huellas_contrato(cfg: dict) -> dict:
     return out
 
 
+def _pythonpath_motor() -> str:
+    """PYTHONPATH de los subprocesos de `entradas_uno` (M-A3-13): `herramientas` y `ddd_core` viven bajo motor/ (D-295) y los subprocesos
+    se lanzan con cwd = raíz del repositorio; sin motor/ en la ruta, `-m herramientas.ejecutar_fuentes_workflow` da ModuleNotFoundError.
+    Si motor/ no estaba, va el primero; el PYTHONPATH previo se conserva tal cual."""
+    motor = str(raiz_motor(ROOT))
+    previo = [p for p in os.environ.get("PYTHONPATH", "").split(os.pathsep) if p]
+    return os.pathsep.join(previo if motor in previo else [motor, *previo])
+
+
 def _run(cmd: list[str], log: Path, env: dict) -> tuple[int, float]:
     t0 = time.time()
     with open(log, "a", encoding="utf-8") as fh:
@@ -386,7 +401,7 @@ def entradas_uno(t: str, out: Path, nac: dict, seccionado: str = "shapefile", pa
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
     log = dest / "log.txt"
-    env = dict(os.environ, DDD_RUN_ID=f"bateria-{t}", PYTHONHASHSEED="0")
+    env = dict(os.environ, DDD_RUN_ID=f"bateria-{t}", PYTHONHASHSEED="0", PYTHONPATH=_pythonpath_motor())
     res: dict = {"territorio": t, "tiempos": {}}
     decl = _declaracion_temporal(t, nac, "ogc" if paquete is not None else seccionado)
     res["seccionado"] = "paquete_p10" if paquete is not None else seccionado
@@ -607,6 +622,7 @@ def entradas(args) -> int:
     ``--desde-fuente`` (solo diagnóstico local) reconstruye desde las fuentes nacionales verificadas. T-609: antes de bajar nada, el
     comprobador de T-600 decide si el paquete registrado es de la referencia; si no, se preparan las fuentes de la referencia."""
     nac = None
+    cubiertas: set[int] = set()  # ediciones del INE cuyas copias nacionales ya están preparadas (solo --desde-fuente)
     out = Path(args.out)
     fallos = 0
     for t in (territorios() if args.todos else args.territorios):
@@ -656,11 +672,10 @@ def entradas(args) -> int:
             if args.seccionado == "ogc" and not args.permitir_red_ine:
                 print("::error::BATERIA_RED_INE_PROHIBIDA: --seccionado ogc exige --permitir-red-ine (OGC e INE solo existen dentro de P10)")
                 return 2
-            if nac is None:
-                for nombre in ["65034.csv.zip", *(f"seccionado_{ed}.zip" for ed in EDICIONES)]:
-                    obtener_fuente_nacional(nombre, NACIONAL)
-                nacionales(args)
-                nac = json.loads((NACIONAL / "NACIONALES.json").read_text(encoding="utf-8"))["ficheros"]
+            if nac is None or not set(ediciones_referencia(t)) <= cubiertas:
+                # M-A3-13: solo las ediciones que declara el contrato de ``t`` (un 2025 sale de motor/inputs/partes, sin R2)
+                nac = fuentes_de_referencia(t)
+                cubiertas.update(ediciones_referencia(t))
         r = entradas_uno(t, out, nac_t if nac_t is not None else (nac or {}), secc, paquete=paquete)
         iguales = {k: v["igual_contrato"] for k, v in (r.get("fuentes") or {}).items()}
         print(f"{t}: {r['estado']} {r['tiempos']} huella=contrato {iguales}", flush=True)

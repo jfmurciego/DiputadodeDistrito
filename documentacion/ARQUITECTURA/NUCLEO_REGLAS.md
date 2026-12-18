@@ -1,6 +1,9 @@
 # Núcleo único de reglas (T-137, motor 2 · fase 0)
 
-Estado: propuesta para decidir (propietario + Planificador). Sin código de producción en esta PR.
+Estado (18-12-2026): diseño de partida de T-137 (F0). La fase F1 está hecha: el núcleo existe (T-160) y vive en el paquete Deslinde, en
+`motor/paquetes/deslinde/src/deslinde/reglas/` (salió de `ddd_motor2` en T-257, D-88); su definición vigente está en `DESLINDE_1_0.md` §2. El relevo de la
+validación de producción (F4) no consta hecho: `validar_ejecucion.py` y M05 siguen con sus propias comprobaciones. El resto de este documento es el
+diseño original, con la ruta corregida; las opciones de criterio que lista no se han decidido aquí.
 Inventario de partida: `archivo/docs/ESTUDIOS/T137_NUCLEO_REGLAS/INVENTARIO_DIVERGENCIAS.md`.
 
 ## Objetivo
@@ -11,7 +14,7 @@ tocan hasta que el propietario decida el relevo.
 
 ## Diseño
 
-Paquete `motor/ddd_motor2/reglas/`, Python puro (sin pandas, geopandas ni shapely; solo stdlib), dos capas:
+Paquete `motor/paquetes/deslinde/src/deslinde/reglas/`, Python puro (sin pandas, geopandas ni shapely; solo stdlib), dos capas:
 
 1. **Datos declarativos** (`modelo.py`, dataclasses congeladas):
    - `Unidad(id, poblacion:int, municipio, particion, provincia, nucleo_cerrado:str|None)`: unidad atómica; la sección
@@ -68,7 +71,7 @@ Umbral entre cadena y enumeración (opciones para decidir; T-136 mide cuántos p
 ## Migración sin invalidar huellas
 
 1. **F0 (esta tarea)**: documento + inventario.
-2. **F1**: `motor/ddd_motor2/reglas/` + tests unitarios con planes sintéticos de cada divergencia del inventario; sin
+2. **F1** (hecha, T-160): el paquete `reglas/` + tests unitarios con planes sintéticos de cada divergencia del inventario; sin
    importarlo desde producción. Huellas intactas.
 3. **F2 · sombra**: la batería T-132 evalúa cada plan con VAL **y** con el núcleo; un informe de discrepancias por
    territorio (71). Toda discrepancia se explica por una decisión de criterio o se corrige en el núcleo.
@@ -84,6 +87,6 @@ Umbral entre cadena y enumeración (opciones para decidir; T-136 mide cuántos p
   (mayor K) antes de F3.
 - **Puentes topológicos**: hoy el ensemble no los admite; el núcleo los modela, pero el generador debe respetarlos.
 - **Copias que reaparecen**: regla de revisión: ningún módulo nuevo define suelo/techo/R012; un test busca
-  `population_floor_ratio` fuera de `motor/ddd_motor2/reglas/` y de los módulos de producción congelados.
+  `population_floor_ratio` fuera de `motor/paquetes/deslinde/src/deslinde/reglas/` y de los módulos de producción congelados.
 - **Datos de entrada**: el formato de `ddd_unit_id` no se interpreta; el municipio va como campo de la unidad
   (corrige la divergencia 4).
