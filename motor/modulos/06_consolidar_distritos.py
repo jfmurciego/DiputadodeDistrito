@@ -3,20 +3,25 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 06 — Consolidar y describir distritos
-VERSIÓN: 7.2.6
-NOMBRE DE VERSIÓN: ZIP determinista · estado estructural honesto (checks_run) · aviso de tolerancia
+VERSIÓN: 7.2.7
+NOMBRE DE VERSIÓN: Lector de geodatos único con registro del lector usado
 FECHA: 2026-12-18
 QUÉ HACE: transforma la asignación M05 en productos territoriales finales de sección y distrito, catálogo distrital auditable y composición exacta por sección.
 POR QUÉ ES SEPARADO: M05 optimiza la partición; M06 no puede cambiarla. Su responsabilidad es materializar, medir, describir y validar la solución antes de incorporar datos electorales u otros atributos posteriores.
 ESTADO: candidato multi-territorio — CYL-05.
-CAMBIOS: (1) el ZIP de GeoJSON es determinista (fecha fija 1980-01-01, atributos fijos, escritura atómica `.tmp` + `os.replace`) y el
+CAMBIOS: 7.2.7 (auditoría; M-A8-18) — la lectura del GeoJSON de M05 pasa de la copia local `_gpd_read_file` (pyogrio → geopandas con
+pyogrio → geopandas, con `except Exception: pass`) a `ddd_core.lector_geodatos.leer_geodatos`: mismo lector (pyogrio) y mismos argumentos,
+pero cada lectura deja una línea en el registro con el lector usado y, si pyogrio cayó, el motivo. Los productos son los mismos bytes
+que con 7.2.6 salvo `version` del diagnóstico. 7.2.6: (1) el ZIP de GeoJSON es determinista (fecha fija 1980-01-01, atributos fijos, escritura atómica `.tmp` + `os.replace`) y el
 diagnóstico registra el sha256 del GeoJSON interno; (2) `structural_status` deja de ser el literal «PASS» y pasa a «MATERIALIZED», con la
 lista `checks_run` de lo que esta ejecución comprobó de verdad; (3) el diagnóstico añade `tolerance_conformance` (medición; no cambia ningún
 veredicto); (4) el `print` final toma la versión del diagnóstico (decía v7.2.3 siendo 7.2.5). No cambia asignaciones, geometrías, población ni límites.
-MOTIVO: auditoría 2026-12-18 (M-A4CERT-06, M-A4CERT-16, M-A4CERT-15): dos ejecuciones con las mismas entradas daban ZIP distintos (la cabecera
+MOTIVO: 7.2.7 — la auditoría del 18-12 (H-A8-11) halló la misma función de lectura copiada en M02, M03 y M06 con un `except Exception: pass`
+que dejaba caer el lector sin rastro: una divergencia de lector (tipo de columna, CRS) no constaba en ningún sitio.
+7.2.6 — auditoría 2026-12-18 (M-A4CERT-06, M-A4CERT-16, M-A4CERT-15): dos ejecuciones con las mismas entradas daban ZIP distintos (la cabecera
 llevaba la hora del fichero) y un tercero no podía rehacer el sha256 del mapa; `structural_status: PASS` afirmaba más de lo que M06 comprueba (no mira
 contigüidad, disciplina municipal ni universo de secciones; eso lo hace `validar_ejecucion`); la tolerancia objetivo solo constaba como contador.
-ANTERIOR: legacy/modulo06/06_consolidar_distritos_v7.2.5_20261218.py
+ANTERIOR: archivo/legacy/modulo06/06_consolidar_distritos_v7.2.6_20261218.py
 CAMBIO 7.2.3: suelo 0 para el distrito que contiene un municipio de validation.population_floor_exempt_municipalities.
 CAMBIO 7.2.4 (T-235, D-83): techo por distrito con ddd_core.population_cap_exemptions: el distrito de una partición exenta
 con K=1 queda dentro de límites duros (population_cap_exempt=True); sin la clave nada cambia.
@@ -39,7 +44,7 @@ import sys
 import zipfile
 from pathlib import Path
 
-import geopandas as gpd
+import geopandas as gpd  # noqa: F401  (se conserva el orden de importación; la lectura vive en ddd_core.lector_geodatos)
 import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
@@ -50,19 +55,8 @@ from ddd_core.config import load_params_yaml, module_cfg, require, hard_limits
 from ddd_core.population_floor_exemptions import exempt_municipalities, municipalities_touch_exempt
 from ddd_core.population_cap_exemptions import CapExemptionError, cap_exempt_partitions, district_cap
 from ddd_core import escalera_d268
+from ddd_core.lector_geodatos import leer_geodatos
 from ddd_core.territorial_validation import strict_population_series, validate_geodataframe
-
-
-def _gpd_read_file(path_or_buf, layer=None):
-    try:
-        import pyogrio
-        return pyogrio.read_dataframe(path_or_buf, layer=layer)
-    except Exception:
-        pass
-    try:
-        return gpd.read_file(path_or_buf, layer=layer, engine="pyogrio")
-    except Exception:
-        return gpd.read_file(path_or_buf, layer=layer)
 
 
 def load_geojson_any(path_str):
@@ -72,8 +66,8 @@ def load_geojson_any(path_str):
             members = [n for n in z.namelist() if n.lower().endswith((".geojson", ".json")) and not n.endswith("/")]
             if not members:
                 raise SystemExit(f"[Módulo 6] ZIP sin GeoJSON: {p}")
-            return _gpd_read_file(io.BytesIO(z.read(members[0])))
-    return _gpd_read_file(str(p))
+            return leer_geodatos(io.BytesIO(z.read(members[0])), etiqueta=f"{p.name}!{members[0]}")
+    return leer_geodatos(str(p))
 
 
 ZIP_FECHA_FIJA = (1980, 1, 1, 0, 0, 0)  # mínimo representable en ZIP; sin esto la cabecera lleva la hora del fichero
@@ -363,7 +357,7 @@ def main():
     diagnostic = {
         "schema": "ddd.m06-population-diagnostic/1.0",
         "module": "06",
-        "version": "7.2.6",
+        "version": "7.2.7",
         # 7.2.6: «PASS» (literal hasta 7.2.5) afirmaba más de lo que M06 comprueba. MATERIALIZED = los productos se escribieron y
         # las comprobaciones de `checks_run` pasaron. Contigüidad, disciplina municipal y universo de secciones NO se comprueban
         # aquí: son de `validar_ejecucion` y del verificador independiente.

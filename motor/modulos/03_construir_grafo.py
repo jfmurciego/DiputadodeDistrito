@@ -3,13 +3,17 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 03 — Construir grafo territorial
-VERSIÓN: 7.7.0
-NOMBRE DE VERSIÓN: Validar antes de escribir y escritura atómica
+VERSIÓN: 7.7.1
+NOMBRE DE VERSIÓN: Lector de geodatos único con registro del lector usado
 FECHA: 2026-12-18
 QUÉ HACE: construye el grafo canónico, preserva atributos comunitarios opcionales y audita conectividad global, provincial y municipal.
 POR QUÉ ES SEPARADO: M03 es la frontera entre GIS y optimización; una discontinuidad administrativa debe detectarse aquí, no durante M04/M05, para impedir que el algoritmo trabaje sobre unidades atómicas topológicamente inválidas.
 ESTADO: vigente — integración local-first.
-CAMBIOS: 7.7.0 (auditoría P33; M-A2-08) — las comprobaciones que paran M03 (acreditación topológica obsoleta, componentes acreditados
+CAMBIOS: 7.7.1 (auditoría; M-A8-18) — la lectura del GeoJSON de M01 pasa de la copia local `_gpd_read_file` (pyogrio → geopandas con
+  pyogrio → geopandas, con `except Exception:pass`) a `ddd_core.lector_geodatos.leer_geodatos`: mismo lector (pyogrio) y mismos argumentos,
+  pero cada lectura deja una línea en el registro con el lector usado y, si pyogrio cayó, el motivo. El grafo y el informe son los mismos
+  bytes que con 7.7.0 salvo `version`.
+  7.7.0 (auditoría P33; M-A2-08) — las comprobaciones que paran M03 (acreditación topológica obsoleta, componentes acreditados
   inválidos, provincias o municipios desconectados con su `require_*` activo) se evalúan ANTES de escribir nada: si alguna falla no se
   escribe el grafo ni el informe, se borran los de una ejecución anterior en el mismo destino y solo se escribe
   `<informe>_fallido.json` (el mismo informe más `status`, `failure` y `graph_written`; `<grafo>_informe_fallido.json` si el contrato no
@@ -18,10 +22,12 @@ CAMBIOS: 7.7.0 (auditoría P33; M-A2-08) — las comprobaciones que paran M03 (a
   7.6.0 (T-297, Deslinde 1.1) — conserva en cada arista `shared_border_m` de M02 7.4.0 (número; si falta, no
   se inventa). La conectividad y las auditorías no cambian.
   7.5.0 — conserva COMARCA_CODIGO y COMARCA_NOMBRE en nodos y preserva en cada arista la semántica declarada por M02 (edge_type, admin_scope, reason y source); la conectividad no cambia.
-MOTIVO: 7.7.0 — la auditoría del 18-12 (H-A2-05) midió que M03 escribía el grafo y el informe antes de poder fallar: tras parar por una
+MOTIVO: 7.7.1 — la auditoría del 18-12 (H-A8-11) halló la misma función de lectura copiada en M02, M03 y M06 con un `except Exception:pass`
+  que dejaba caer el lector sin rastro: una divergencia de lector (tipo de columna, CRS) no constaba en ningún sitio.
+  7.7.0 — la auditoría del 18-12 (H-A2-05) midió que M03 escribía el grafo y el informe antes de poder fallar: tras parar por una
   provincia desconectada con `require_one_graph_component_per_province` quedaba en disco un grafo con pinta válida.
   7.6.0 — transportar comunidades de interés como evidencia sin alterar el optimizador ni la topología certificada.
-ANTERIOR: archivo/legacy/modulo03/03_construir_grafo_v7.6.0_20261218.py
+ANTERIOR: archivo/legacy/modulo03/03_construir_grafo_v7.7.0_20261218.py
 """
 from __future__ import annotations
 import sys,argparse,io,json,zipfile,collections
@@ -34,14 +40,8 @@ import pandas as pd
 from ddd_core.config import load_params_yaml,module_cfg,require
 from ddd_core.territorial_validation import strict_population_series, validate_geodataframe
 from ddd_core.escritura_atomica import escribir_texto_atomico,quitar
+from ddd_core.lector_geodatos import leer_geodatos
 from ddd_core.topology_preflight import validate_administrative_components, validate_topology_accreditation_binding
-
-def _gpd_read_file(path_or_buf,layer=None):
-    try:
-        import pyogrio;return pyogrio.read_dataframe(path_or_buf,layer=layer)
-    except Exception:pass
-    try:return gpd.read_file(path_or_buf,layer=layer,engine="pyogrio")
-    except Exception:return gpd.read_file(path_or_buf,layer=layer)
 
 def load_geojson_any(path_str:str)->gpd.GeoDataFrame:
     p=Path(path_str).expanduser().resolve()
@@ -51,8 +51,8 @@ def load_geojson_any(path_str:str)->gpd.GeoDataFrame:
             members=[n for n in z.namelist() if n.lower().endswith((".geojson",".json")) and not n.endswith("/")]
             if not members:raise ValueError(f"ZIP GeoJSON sin .geojson/.json: {p}")
             data=z.read(members[0])
-        return _gpd_read_file(io.BytesIO(data))
-    return _gpd_read_file(str(p))
+        return leer_geodatos(io.BytesIO(data),etiqueta=f"{p.name}!{members[0]}")
+    return leer_geodatos(str(p))
 
 def load_edges_jsonl(path_str:str)->List[dict]:
     p=Path(path_str).expanduser().resolve()
@@ -207,7 +207,7 @@ def main():
         item for item in municipality_bad
         if f"municipality:{str(item.get('key','')).split('/')[-1].zfill(5)}" not in admitted_scopes
     ]
-    report={"module":"03","version":"7.7.0","nodes":len(nodes),"edges":len(edges_f),"isolated":isolated,"total_pop":total_pop,"id_field":id_field,"pop_field":pop_field,"optional_node_fields":optional_fields,"out_graph_json":out_graph,"global_component_audit":global_audit,"topology_accreditation":{**accreditation,"administrative_components":{"accepted":component_accepted,"rejected":component_rejected}},"province_component_audit":{"enabled":audit_province,"enforced":bool(val.get("require_one_graph_component_per_province",False)),"groups":len(province_audit),"disconnected":len(province_bad),"admitted_disconnected":len([x for x in component_accepted if str(x.get("admin_scope","")).startswith("province:")]),"unresolved":len(province_unresolved),"details":province_audit,"violations":province_bad,"unresolved_violations":province_unresolved},"municipality_component_audit":{"enabled":audit_municipality,"enforced":bool(val.get("require_connected_municipalities",False)),"groups":len(municipality_audit),"disconnected":len(municipality_bad),"admitted_disconnected":len([x for x in component_accepted if str(x.get("admin_scope","")).startswith("municipality:")]),"unresolved":len(municipality_unresolved),"details":municipality_audit,"violations":municipality_bad,"unresolved_violations":municipality_unresolved}}
+    report={"module":"03","version":"7.7.1","nodes":len(nodes),"edges":len(edges_f),"isolated":isolated,"total_pop":total_pop,"id_field":id_field,"pop_field":pop_field,"optional_node_fields":optional_fields,"out_graph_json":out_graph,"global_component_audit":global_audit,"topology_accreditation":{**accreditation,"administrative_components":{"accepted":component_accepted,"rejected":component_rejected}},"province_component_audit":{"enabled":audit_province,"enforced":bool(val.get("require_one_graph_component_per_province",False)),"groups":len(province_audit),"disconnected":len(province_bad),"admitted_disconnected":len([x for x in component_accepted if str(x.get("admin_scope","")).startswith("province:")]),"unresolved":len(province_unresolved),"details":province_audit,"violations":province_bad,"unresolved_violations":province_unresolved},"municipality_component_audit":{"enabled":audit_municipality,"enforced":bool(val.get("require_connected_municipalities",False)),"groups":len(municipality_audit),"disconnected":len(municipality_bad),"admitted_disconnected":len([x for x in component_accepted if str(x.get("admin_scope","")).startswith("municipality:")]),"unresolved":len(municipality_unresolved),"details":municipality_audit,"violations":municipality_bad,"unresolved_violations":municipality_unresolved}}
     failed_path=failed_report_path(out_report,out_graph)
     failure=blocking_failure(val,accreditation,component_rejected,province_unresolved,municipality_unresolved)
     if failure:
@@ -219,5 +219,5 @@ def main():
     write_json({"nodes":nodes,"edges":edges_f},out_graph)
     if out_report:write_json(report,out_report)
     quitar(failed_path)
-    print(f"[Módulo 3] OK v7.7.0 nodes={len(nodes)} edges={len(edges_f)} isolated={isolated} provincias_bad={len(province_bad)} provincias_sin_acreditar={len(province_unresolved)} municipios_bad={len(municipality_bad)} municipios_sin_acreditar={len(municipality_unresolved)} out={out_graph}")
+    print(f"[Módulo 3] OK v7.7.1 nodes={len(nodes)} edges={len(edges_f)} isolated={isolated} provincias_bad={len(province_bad)} provincias_sin_acreditar={len(province_unresolved)} municipios_bad={len(municipality_bad)} municipios_sin_acreditar={len(municipality_unresolved)} out={out_graph}")
 if __name__=="__main__":main()
