@@ -2,6 +2,8 @@
 # -*- coding: utf-8 -*-
 """T-205 · D8 en la competición del motor nuevo: clave compartida con el laboratorio de naturalidad, generador
 «ponderado» y --funcion. Sintético y solo stdlib salvo lo marcado (gerrychain; seccionado INE con DDD_SECCIONADO_DIR).
+M-A8-07: con D8 y K ≤ 4 compite el candidato exacto (CP-SAT); los tests que lo ejercen se saltan sin OR-Tools
+(la imagen de CI lo trae: test_t297_deslinde_1_1.InstalacionOrtools.test_la_imagen_de_ci_trae_ortools).
 """
 from __future__ import annotations
 
@@ -16,6 +18,8 @@ from unittest import mock
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+TIENE_ORTOOLS = importlib.util.find_spec("ortools") is not None
+requiere_ortools = unittest.skipUnless(TIENE_ORTOOLS, "sin OR-Tools")
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -56,6 +60,7 @@ class EligeConD8(unittest.TestCase):
         return competir(entrada(tmp), Fijo("canonico", {None: plan_corte(2)}), Fijo("cadena", {7: plan_corte(3)}),
                         [7], tmp / "out", exhaustivo=False, funcion=funcion)
 
+    @requiere_ortools
     def test_a_y_d8(self):
         a, d8 = self.competir("A"), self.competir("D8")
         self.assertEqual(a.ganador.id, "canonico")
@@ -76,6 +81,7 @@ class EligeConD8(unittest.TestCase):
 
 
 class Interfaz(unittest.TestCase):
+    @requiere_ortools
     def test_competir_territorio_d8_y_reanudar(self):
         from ddd_motor2.competir import competir_territorio, fila_guardada
         from tests.test_motor2_semilla import cfg as cfg_con_ancla
@@ -135,6 +141,7 @@ class FueraDelContrato(unittest.TestCase):
         return competir(EntradaTerritorio("sintetico", cfg, g), Gen("canonico", self.CANONICO),
                         Gen("cadena", self.CADENA), [5], tmp / "out", exhaustivo=False, funcion=funcion)
 
+    @requiere_ortools
     def test_d8_no_elige_mas_fuera_que_el_canonico(self):
         r = self.competir("D8")
         cad = next(c for c in r.candidatos if c.id == "cadena-s5")
@@ -152,6 +159,7 @@ class FueraDelContrato(unittest.TestCase):
         self.assertNotIn("metricas_circunscripcion", r.canonico.extra)
 
 
+@requiere_ortools
 class VigenteCompite(unittest.TestCase):
     """T-217: el vigente válido compite (orden 1) y el ganador nunca es peor; si no cumple el núcleo no compite."""
 
@@ -183,6 +191,7 @@ class VigenteCompite(unittest.TestCase):
         self.assertNotIn("vigente", r.a_dict())
 
 
+@requiere_ortools
 class VigenteReparado(unittest.TestCase):
     """T-217 (D-66): el vigente publicado mete C en el núcleo cerrado {A, B} del canónico (R-NUCLEO); la reparación
     mínima pasa C al distrito de su vecina D, se juzga de nuevo y compite; lo publicado queda en «publicado»."""
@@ -339,6 +348,7 @@ class PiezasFinas(unittest.TestCase):
         self.assertEqual(Vigente(carpeta).generar(e, None, tmp / "v2").estado, "VIGENTE_OTRO_SECCIONADO")
 
 
+@requiere_ortools
 @unittest.skipUnless(importlib.util.find_spec("gerrychain"), "sin gerrychain")
 class PonderadoDesdeVigente(unittest.TestCase):
     def test_mitad_desde_el_vigente(self):
@@ -351,6 +361,7 @@ class PonderadoDesdeVigente(unittest.TestCase):
         self.assertLessEqual(r.ganador.clave()[:-1], next(c for c in r.candidatos if c.id == "vigente").clave()[:-1])
 
 
+@requiere_ortools
 @unittest.skipUnless(importlib.util.find_spec("gerrychain"), "sin gerrychain")
 class Ponderado(unittest.TestCase):
     def test_parte_del_canonico_y_no_empeora(self):

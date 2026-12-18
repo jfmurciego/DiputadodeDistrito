@@ -1,0 +1,81 @@
+# PROYECTO: Diputado de Distrito
+# ENTORNO: imagen Docker de CI (operacion/Dockerfile): entorno principal de CPython CON HASHES, par de operacion/requirements.lock
+# VERSIÓN: 1.0.0
+# FECHA: 2026-12-18
+# ESTADO: candidato
+# ANTERIOR: ninguna (fichero nuevo)
+# MOTIVO: auditoría M-A8-03, M-A9GOB-15, M-A7-07. La imagen instalaba operacion/requirements.lock (7 pines directos; los transitivos flotaban y nada se verificaba por hash).
+#   Aquí van LOS MISMOS pines directos (pandas, numpy, shapely, geopandas, pyogrio, pyproj y PyYAML no cambian) más sus dependencias transitivas con versión
+#   exacta y el sha256 de cada rueda. operacion/requirements.lock NO se toca: su sha256 entra en la clave de reanudación (`@entorno` de motor/herramientas/reanudacion.py) y los
+#   workflows lo leen por línea (grep de `PyYAML==` en p80 y p90, `pins()` de P20, motor/herramientas/entorno_imagen.py); una línea con «\» o con `--hash` rompería esas lecturas.
+#   pruebas/tests/test_locks_con_hashes.py exige que ambos lleven los mismos pines directos.
+# TRANSITIVAS (las que resuelve `pip install -r operacion/requirements.lock` el 2026-12-18 con CPython 3.11, sin cambiarlas): certifi, packaging, python-dateutil, pytz, tzdata.
+# HERRAMIENTAS DE LA IMAGEN: pytest 8.4.2 con iniconfig, pluggy y Pygments (antes `pip install pytest==8.4.2` suelto, con sus dependencias flotantes).
+# HASHES: todas las ruedas de PyPI para CPython 3.11, 3.12 y 3.13 en Linux glibc (manylinux x86_64 y aarch64) y las universales; sin sdist (sin rueda, pip falla en vez de compilar).
+# REGENERAR: `pip install --dry-run --ignore-installed --report r.json -r operacion/requirements.lock pytest==8.4.2` da el cierre; los sha256 salen de https://pypi.org/pypi/<paquete>/<versión>/json.
+# USO: python -m pip install --no-deps --require-hashes -r operacion/requirements-hashes.lock
+certifi==2026.11.20 \
+    --hash=sha256:7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f
+geopandas==1.1.1 \
+    --hash=sha256:589e61aaf39b19828843df16cb90234e72897e2579be236f10eee0d052ad98e8
+iniconfig==2.3.1 \
+    --hash=sha256:9121e2c1fdb355232495be3194c8dfe87ccc2d5dee45947b78e68f499790d7a7
+numpy==2.4.6 \
+    --hash=sha256:0ab0a9c4ffb1a6d95ef519fe4247dba8eb6b18ad93999f76b7f657039acabd47 \
+    --hash=sha256:89cd468399cfd2504718f0ba50e410dca55a170b61a02ad92bb18c8a65186e93 \
+    --hash=sha256:5f9fb9157b4ce2971008323afe46053787b526ef624fea915b261468a8421a0f \
+    --hash=sha256:90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853 \
+    --hash=sha256:72fbe16c6fac95aedf5937fa873445cec2110be35d8a4e9433d7501fd98dae6b \
+    --hash=sha256:a7830bab239b79cda9c08c2da014761cafb48da6150e1da17ac06283f43b6089
+packaging==26.4 \
+    --hash=sha256:81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2
+pandas==2.3.2 \
+    --hash=sha256:b98bdd7c456a05eef7cd21fd6b29e3ca243591fe531c62be94a2cc987efb5ac2 \
+    --hash=sha256:1d81573b3f7db40d020983f78721e9bfc425f411e616ef019a10ebf597aedb2e \
+    --hash=sha256:0bd281310d4f412733f319a5bc552f86d62cddc5f51d2e392c8787335c994175 \
+    --hash=sha256:96d31a6b4354e3b9b8a2c848af75d31da390657e3ac6f30c05c82068b9ed79b9 \
+    --hash=sha256:0064187b80a5be6f2f9c9d6bdde29372468751dfa89f4211a3c5871854cfbf7a \
+    --hash=sha256:4ac8c320bded4718b298281339c1a50fb00a6ba78cb2a63521c39bec95b0209b
+pluggy==1.7.0 \
+    --hash=sha256:7dd7b0d8832ba3cb632c306926ded123429211b83641b35dc5c41ad2d34f9bec
+Pygments==2.21.0 \
+    --hash=sha256:2363c69b61c4a97c838da3b130dcd6468f4848992b21a82f2a63ec34377137d9
+pyogrio==0.11.1 \
+    --hash=sha256:50aa869509f189fa1bff4d90d2d4c7860b963e693af85f2957646306e882b631 \
+    --hash=sha256:dd0f44dd2d849d32aea3f73647c74083996917e446479645bf93de6656160f2d \
+    --hash=sha256:36b910d4037694b2935b5b1c1eb757dcc2906dca05cb2992cbdaf1291b54ff97 \
+    --hash=sha256:afce80b4b32f043fcf76a50e8572e3ad8d9d3e6abbbfa6137f0975ba55c4eeb8 \
+    --hash=sha256:0cfd79caf0b8cb7bbf30b419dff7f21509169efcf4d431172c61b44fe1029dba \
+    --hash=sha256:ab3aa6dbf2441d2407ce052233f2966324a3cff752bd43d99e4c779ea54e0a16 \
+    --hash=sha256:5d61aae22e67030fd354f03e21c6462537bf56160134dd8663709335a5a46b28 \
+    --hash=sha256:76150a3cd787c31628191c7abc6f8c796660125852fb65ae15dd7be1e9196816 \
+    --hash=sha256:e929452f6988c0365dd32ff2485d9488160a709fee28743abbbc18d663169ed0
+pyproj==3.7.2 \
+    --hash=sha256:5e26484d80fea56273ed1555abaea161e9661d81a6c07815d54b8e883d4ceb25 \
+    --hash=sha256:281cb92847814e8018010c48b4069ff858a30236638631c1a91dd7bfa68f8a8a \
+    --hash=sha256:c203101d1dc3c038a56cff0447acc515dd29d6e14811406ac539c21eed422b2a \
+    --hash=sha256:1edc34266c0c23ced85f95a1ee8b47c9035eae6aca5b6b340327250e8e281630 \
+    --hash=sha256:ceecf374cacca317bc09e165db38ac548ee3cad07c3609442bd70311c59c21aa \
+    --hash=sha256:5141a538ffdbe4bfd157421828bb2e07123a90a7a2d6f30fa1462abcfb5ce681
+pytest==8.4.2 \
+    --hash=sha256:872f880de3fc3a5bdc88a11b39c9710c3497a547cfa9320bc3c5e62fbf272e79
+python-dateutil==4.0.0 \
+    --hash=sha256:a5e246f79eb80475e691bf93862cead98decd8a498cf53ba0516fcdc0f50dc1c
+pytz==2026.6 \
+    --hash=sha256:7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3
+PyYAML==6.0.2 \
+    --hash=sha256:5d225db5a45f21e78dd9358e58a98702a0302f2659a3c6cd320564b75b86f47c \
+    --hash=sha256:3ad2a3decf9aaba3d29c8f537ac4b243e36bef957511b4766cb0057d32b0be85 \
+    --hash=sha256:1f71ea527786de97d1a0cc0eacd1defc0985dcf6b3f17bb77dcfc8c34bec4dc5 \
+    --hash=sha256:80bab7bfc629882493af4aa31a4cfa43a4c57c83813253626916b8c7ada83476 \
+    --hash=sha256:0ffe8360bab4910ef1b9e87fb812d8bc0a308b0d0eef8c8f44e0254ab3b07133 \
+    --hash=sha256:70b189594dbe54f75ab3a1acec5f1e3faa7e8cf2f1e08d9b561cb41b845f69d5
+shapely==2.1.1 \
+    --hash=sha256:aabecd038841ab5310d23495253f01c2a82a3aedae5ab9ca489be214aa458aa7 \
+    --hash=sha256:586f6aee1edec04e16227517a866df3e9a2e43c1f635efc32978bb3dc9c63753 \
+    --hash=sha256:78dec4d4fbe7b1db8dc36de3031767e7ece5911fb7782bc9e95c5cdec58fb1e9 \
+    --hash=sha256:872d3c0a7b8b37da0e23d80496ec5973c4692920b90de9f502b5beb994bbaaef \
+    --hash=sha256:21fcab88b7520820ec16d09d6bea68652ca13993c84dffc6129dc3607c95594c \
+    --hash=sha256:e5ce6a5cc52c974b291237a96c08c5592e50f066871704fb5b12be2639d9026a
+tzdata==2026.6 \
+    --hash=sha256:0a10eec6e13ef16b627fabed9a5f2ba61a62b1c67f327305f4e7e412a70b4aec

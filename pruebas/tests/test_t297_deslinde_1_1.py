@@ -3,10 +3,14 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de Deslinde 1.1 (T-297): frontera medida (M02 7.4.0 / M03 7.6.0) y candidato exacto (exacto.py)
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS 1.0.2 (M-A8-07): los tests del candidato exacto que necesitan OR-Tools se saltan sin él (antes fallaban con EXACTO_SIN_ORTOOLS en un entorno
+  local sin OR-Tools); nuevo `test_la_imagen_de_ci_trae_ortools`: en la imagen de CI (operacion/Dockerfile) la falta de OR-Tools FALLA, no se salta.
 CAMBIOS 1.0.1 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
-FECHA: 2026-12-07
-ANTERIOR: legacy/tests/test_t297_deslinde_1_1_v1.0.0_20261114.py (fichero nuevo)
+FECHA: 2026-12-18
+MOTIVO 1.0.2: auditoría 18-12-2026 (M-A8-07): el diagnóstico local sin OR-Tools no debe dar error, y la CI no debe perder estos tests sin avisar.
+ANTERIOR: archivo/legacy/tests/test_t297_deslinde_1_1_v1.0.1_20261218.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t297_deslinde_1_1_v1.0.0_20261114.py (fichero nuevo)
 Sintéticos; las partes de CP-SAT se saltan sin ortools y las de M02 sin shapely.
 """
 from __future__ import annotations
@@ -26,6 +30,8 @@ if str(ROOT) not in sys.path:
 from ddd_motor2.reglas import Criterio, Problema, Reglas, Unidad, evaluar  # noqa: E402
 
 TIENE_ORTOOLS = importlib.util.find_spec("ortools") is not None
+requiere_ortools = unittest.skipUnless(TIENE_ORTOOLS, "sin OR-Tools")
+MARCA_IMAGEN_CI = Path("/opt/ddd-gerrychain/bin/python")  # el venv que crea operacion/Dockerfile: solo existe en la imagen de CI
 TIENE_GEO = importlib.util.find_spec("shapely") is not None and importlib.util.find_spec("geopandas") is not None
 
 
@@ -50,14 +56,16 @@ def rejilla():
 
 
 class Exacto(unittest.TestCase):
-    """Sin skip: ortools es dependencia de Deslinde 1.1 (operacion/requirements-exacto.lock, imagen de CI con operacion/Dockerfile 1.3.0);
-    si falta donde debe estar, estos tests fallan en vez de saltarse."""
+    """ortools es dependencia de Deslinde 1.1 (operacion/requirements-exacto.lock, imagen de CI con operacion/Dockerfile 1.3.0).
+    Sin él (diagnóstico local) los tests que resuelven con CP-SAT se saltan; donde debe estar (la imagen de CI) su falta
+    la detecta InstalacionOrtools.test_la_imagen_de_ci_trae_ortools, que falla en vez de saltarse."""
     def _resolver(self, nat, **kw):
         from deslinde.exacto import resolver
         p = rejilla()
         r = Reglas.desde_contrato(contrato(), Criterio())
         return p, r, resolver(p, r, nat, None, **kw)
 
+    @requiere_ortools
     def test_optimo_por_demarcacion_y_valido(self):
         # partido A = fila de arriba, B = fila de abajo: el óptimo D8 corta entre filas (0 partidos partidos)
         pj = {f"u{i}": ("A" if i < 3 else "B") for i in range(6)}
@@ -69,6 +77,7 @@ class Exacto(unittest.TestCase):
         self.assertNotEqual(plan["u0"], plan["u3"])
         self.assertEqual([e[2] for e in info["etapas"] if e[0] == "partidas"], [0])
 
+    @requiere_ortools
     def test_frontera_decide_a_igualdad_de_demarcaciones(self):
         # sin demarcaciones; aristas entre filas de 1 m y dentro de cada fila de 100 m: el único reparto 3+3 que no
         # corta ninguna de 100 m es fila contra fila (corta las 3 de 1 m = 3000 mm)
@@ -80,6 +89,7 @@ class Exacto(unittest.TestCase):
         self.assertEqual([e[2] for e in info["etapas"] if e[0] == "frontera_mm"], [3000])
         self.assertNotEqual(plan["u0"], plan["u3"])
 
+    @requiere_ortools
     def test_determinista(self):
         nat = _Natural({f"u{i}": None for i in range(6)}, {f"u{i}": None for i in range(6)}, {})
         _, _, (a, ia) = self._resolver(nat)
@@ -111,6 +121,7 @@ class ExactoEnLaCompeticion(unittest.TestCase):
         return competir(entrada(tmp), canonico or Fijo("canonico", {None: plan_corte(2)}),
                         Fijo("cadena", {7: plan_corte(2)}), [7], tmp / "out", exhaustivo=False, funcion="D8")
 
+    @requiere_ortools
     def test_gana_el_exacto_con_el_optimo(self):
         r = self.competir()
         self.assertEqual(r.exacto["estado"], "OPTIMO")
@@ -128,6 +139,7 @@ class ExactoEnLaCompeticion(unittest.TestCase):
         self.assertNotEqual(r.ganador.id, "exacto")
         self.assertEqual(r.ganador.estado, "VALIDO")
 
+    @requiere_ortools
     def test_el_limite_no_depende_del_reloj(self):
         import itertools
         from unittest import mock
@@ -194,6 +206,12 @@ class InstalacionOrtools(unittest.TestCase):
                 texto = (ROOT / "motor/herramientas/p80_cadenas.sh").read_text()
             self.assertRegex(texto, r"pip install (--no-cache-dir )?--no-deps --require-hashes (--requirement|-r) "
                                     r"(/app/)?(operacion/)?requirements-exacto\.lock", f)
+
+    def test_la_imagen_de_ci_trae_ortools(self):
+        if not MARCA_IMAGEN_CI.exists():
+            self.skipTest("fuera de la imagen de CI (operacion/Dockerfile)")
+        self.assertTrue(TIENE_ORTOOLS, "la imagen de CI debe instalar operacion/requirements-exacto.lock: sin OR-Tools "
+                                       "estos tests se saltarían en silencio")
 
     def test_sin_ortools_falla_con_error_claro(self):
         from unittest import mock
