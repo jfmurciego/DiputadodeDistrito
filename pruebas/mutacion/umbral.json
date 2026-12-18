@@ -1,0 +1,23 @@
+{
+ "umbral_tasa": 0.777,
+ "meta_tasa": 0.8,
+ "minimo_ejecutados": 36,
+ "vivos_conocidos": {
+  "HAM-03": "ningún test fija un componente cuyo cociente población/suelo sea un entero exacto en coma flotante (se pierde la holgura 1e-12)",
+  "HAM-04": "ningún test deja la media de una componente exactamente en el suelo al redistribuir un distrito",
+  "M04-01": "ningún test lleva un distrito exactamente al techo en el contrato de partición M04",
+  "M05-05": "ningún test deja un distrito exactamente en el suelo tras un intercambio de swap_polish",
+  "SHA-02": "los tests de restaurar_estado_r2 solo alteran el sha256 entero, no su cola",
+  "SHA-04": "los tests de admisión estricta solo alteran el digest entero, no su cola",
+  "VAL-01": "ningún test lleva un distrito exactamente al techo en el validador de ejecución",
+  "VAL-02": "ningún test lleva un distrito exactamente al suelo en el validador de ejecución"
+ },
+ "medido": {
+  "fecha": "2026-12-18",
+  "detectados": 28,
+  "ejecutados": 36,
+  "omitidos": ["M05-03", "M05-04"],
+  "entorno": "CPython 3.11 con OR-Tools y sin GerryChain (el de la imagen de la suite); los dos omitidos se miden con --python /opt/ddd-gerrychain/bin/python --ids M05-03 M05-04 y salieron vivos (18-12)"
+ },
+ "nota": "Suelo del ratchet = tasa medida el 18-12-2026 (28 de 36 = 77,8 %, redondeada hacia abajo). La meta del 80 % de la auditoría (M-A8-02) NO es el suelo: se alcanza matando 1 de los 8 vivos con un test de frontera (29 de 36 = 80,6 %). Subir el suelo exige tests nuevos: ejecuta `python motor/herramientas/mutacion_nocturna.py --medir` y copia el umbral.json que imprime."
+}
