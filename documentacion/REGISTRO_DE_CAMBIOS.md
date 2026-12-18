@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1171
+Versión: 1.0.1173
 Fecha: 2026-12-18
-Alcance: T-461b — Nueva ruta del PDF del nomenclátor de partidos judiciales
+Alcance: Auditoría — Ensemble: sin límites por defecto en el contrato y diagnósticos de mezcla (M-A3-20, M-A3-08)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_claude-nomenclator-url-nueva.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ef5d8410cea5c0eb59eed3e0911b563a5848a19b
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-ensemble-contract-diagnosticos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4e691eac952082bf4b8fcd4f1026006ae4948f6c
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:ef5d8410cea5c0eb59eed3e0911b563a5848a19b
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1173 · [2026-12-18 — Auditoría — Ensemble: sin límites por defecto en el contrato y diagnósticos de mezcla (M-A3-20, M-A3-08)](registro/2026-12-18_auditoria-ensemble-contract-diagnosticos.md)
+- 1.0.1172 · [2026-12-18 — Auditoría — Certificado técnico endurecido y una sola compuerta; cada comprobación del validador tiene un test que falla al mutarla (M-A4CERT-10, M-A4CERT-17)](registro/2026-12-18_auditoria-certificado-endurecido.md)
 - 1.0.1171 · [2026-12-18 — T-461b — Nueva ruta del PDF del nomenclátor de partidos judiciales](registro/2026-12-18_claude-nomenclator-url-nueva.md)
 - 1.0.1170 · [2026-12-18 — Auditoría — Pruebas: red bloqueada en la suite y estado vivo separado del código (M-A1-13, M-A7-03)](registro/2026-12-18_auditoria-pruebas-estado-vivo-red.md)
 - 1.0.1169 · [2026-12-18 — Auditoría — Documentos de los votos al día, cuadre de las seis generales contra el BOE y cobertura por época publicada (M-A5-10, M-A5-12, M-A5-18)](registro/2026-12-18_auditoria-votos-docs-cuadre-cobertura.md)
