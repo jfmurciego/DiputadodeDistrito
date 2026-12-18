@@ -1,6 +1,7 @@
 {
  "leen": [
   "test_00_reuse_real_regressions",
+  "test_admision_estricta",
   "test_binding_lineage_architecture",
   "test_castilla_y_leon_electoral_reuse",
   "test_catalogo_preparacion_cli",
@@ -765,6 +766,7 @@
   "test_adaptador_minsait_csv": "53dae616ab38985b50af1846d3109c0f920e07cbbae5a90dedeb9c6ce8d808d0",
   "test_adaptador_sadei_asturias_2023": "951fd725fa96c5a8b657d1a0e66d47eea76a1e224c3c5e9ffa3f8c25823b6604",
   "test_adaptador_siel_andalucia_2026": "fca927c4e6389c750f37d4e362d1de32363a808005af50e32ed23fd105016244",
+  "test_admision_estricta": "d4f08caf77e91a15ff4cf29a0d92c07e3457639ab88e288df26b610a4953d1e6",
   "test_adquirir_siel_andalucia_2026": "0fc1de518bcf75928ba9b8f01d95eac48337777eccd3f019f1ba4242be496f1e",
   "test_adquisicion_electoral_especial": "e9eb3c4fc1b1d44990f45f206738727494d9481f7abdcb7d72fd1c424cd077ed",
   "test_adquisicion_manifiesto_territorial": "7490757d6c3551b36541b011d4e6f14a6d02b3c7b608564d6b2c1d1518177505",
@@ -1330,7 +1332,7 @@
   "test_t623_playwright_ci": "51b873e900e57739894359e4039c8459e226078623f0b7b9ff4df7b37cf350cb",
   "test_t625_p20_bytes_paquete": "9e94dcf22752dc8efbcf92aa9b875a6665b811218e170cc55ff43d9d3509916c",
   "test_t626_par_falla": "94cdd3b175add9a90b83713ca8a3dadf90be00ea6ecbc9fa7d004cb946c17a92",
-  "test_t629_contrato_m01_paquete": "d4876a633163e73b526bcb2b26b87f684b6197cf33e6e039813f8bf46086fda3",
+  "test_t629_contrato_m01_paquete": "0f7fe5860fd333a607df950ed37f087f53d25753d95618d63cab83aabb881ed7",
   "test_t630_paut_sin_artefactos": "b2024abc2d94d84ac43dca20799a769209db6694d6559ae3b9fbe7589d9c1c22",
   "test_t632_p27_puerta_2025": "7674e9e199a82b0df1d68c01336cab963c989e3d46337cf6341b100eb34c36fb",
   "test_t634_checkout_tras_ensayo": "8b578c0dd4cbc0096338e9fa3766cb83b8aa6a572c0f31a7e06e81310b5ff414",

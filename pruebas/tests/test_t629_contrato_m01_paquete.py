@@ -1,9 +1,13 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-629, P21 alinea el contrato del runner con el paquete de fuentes antes de M01.
-VERSIÓN: 1.0.3
+VERSIÓN: 1.0.4
+CAMBIOS: 1.0.4 (auditoría M-A1-02): las fuentes instaladas en motor/inputs/ y en .ddd-sources/materialized/ son las del propio paquete (copias de
+  evidence/materialized/inputs/), no bytes `b"x"`: la admisión compara ahora el sha256 real del fichero con el declarado y los bytes
+  inventados no coinciden con ninguno. Lo que se comprueba no cambia.
 CAMBIOS: 1.0.3 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.2_20261218.py
+ANTERIOR: archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.3_20261218.py
+ANTERIOR (1.0.3): archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.2_20261218.py
 ANTERIOR (1.0.2): archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.1_20261207.py
 FECHA: 2026-12-18
 ANTERIOR (1.0.1): archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.0_20261202.py
@@ -35,10 +39,11 @@ class ContratoM01DesdePaquete(unittest.TestCase):
         params = root / REL
         params.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(CONTRATO_2023, params)
-        # Lo que P21 instala desde ddd-official-inputs con la declaración de 2025.
-        for rel in ("motor/inputs/seccionado_2025.zip", "motor/inputs/65034.csv.zip"):
-            (root / rel).write_bytes(b"x")
         package = population_package(root, [("4300101001", 830_000)], population_year=2025, section_year=2025)
+        # Lo que P21 instala desde ddd-official-inputs con la declaración de 2025: los ficheros del propio paquete (1.0.3).
+        (root / "motor/inputs").mkdir(parents=True, exist_ok=True)
+        for nombre in ("seccionado_2025.zip", "65034.csv.zip"):
+            shutil.copy2(package / "evidence/materialized/inputs" / nombre, root / "motor/inputs" / nombre)
         return root, params, package
 
     # foto: 2026-12-18 contrato de nac43 previo al cierre (fixture t568_2023_evidencia) copiado a tmp: 2025 es la edición a la que el arreglo lo alinea (D-236), no un cierre
@@ -154,9 +159,9 @@ class PasoDelWorkflow(unittest.TestCase):
         shutil.copy2(CONTRATO_2023, root / REL)
         mat = root / ".ddd-sources/materialized/inputs"
         mat.mkdir(parents=True)
-        (mat / "seccionado_2025.zip").write_bytes(b"x")
-        (mat / "65034.csv.zip").write_bytes(b"x")
         package = population_package(root, [("4300101001", 830_000)], population_year=2025, section_year=2025)
+        for nombre in ("seccionado_2025.zip", "65034.csv.zip"):  # 1.0.3: las del paquete, no bytes inventados
+            shutil.copy2(package / "evidence/materialized/inputs" / nombre, mat / nombre)
         package.rename(root / ".ddd-source-package")
         return root
 
