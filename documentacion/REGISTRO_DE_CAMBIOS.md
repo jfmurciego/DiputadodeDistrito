@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1134
-Fecha: 2026-12-17
-Alcance: Motor de mapas — Comparación de los parches con el publicado por huella de resultado
+Versión: 1.0.1135
+Fecha: 2026-12-18
+Alcance: Auditoría — Validador de ejecución: cierra los escapes, falla cerrado y test de mutación (M-A4CERT-02, -03, -04)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-17_claude-comparacion-huellas-parches.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9e5a250934dc3cee9d85c0689aa6988cb3d9c521
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-validador-ejecucion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:cade545811fa204b5ca1b71372593cfbfe7a9294
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:9e5a250934dc3cee9d85c0689aa6988cb3d9c521
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1135 · [2026-12-18 — Auditoría — Validador de ejecución: cierra los escapes, falla cerrado y test de mutación (M-A4CERT-02, -03, -04)](registro/2026-12-18_auditoria-validador-ejecucion.md)
 - 1.0.1134 · [2026-12-17 — Motor de mapas — Comparación de los parches con el publicado por huella de resultado](registro/2026-12-17_claude-comparacion-huellas-parches.md)
 - 1.0.1133 · [2026-12-17 — Motor de mapas — Cierre de la medición de parches (P38 y no medibles)](registro/2026-12-17_claude-cierre-medicion-p38.md)
 - 1.0.1132 · [2026-12-17 — Motor de mapas — Aislamiento en Murcia y medición de P40](registro/2026-12-17_claude-resultados-aislados-p40.md)
