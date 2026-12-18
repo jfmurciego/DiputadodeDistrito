@@ -1,9 +1,9 @@
 # Artículo JOSS — requisitos y pendientes
 
-**Versión:** 2.0.0
-**Fecha:** 2026-12-12
-**Anterior:** 1.0.0 (2026-11-08)
-**Motivo:** licencia AGPL-3.0 ya aplicada (D-301, PR 1511) y requisitos de JOSS comprobados en joss.readthedocs.io/en/latest/submitting.html (12-12).
+**Versión:** 2.1.0
+**Fecha:** 2026-12-18
+**Anterior:** `archivo/legacy/docs/REQUISITOS_Y_PENDIENTES_v2.0.0_20261218.md`
+**Motivo:** las cifras del paper salen de las fuentes (`cifras.json`, M-A9GOB-11; §3). 2.0.0 (12-12): licencia AGPL-3.0 ya aplicada (D-301, PR 1511) y requisitos de JOSS comprobados en joss.readthedocs.io/en/latest/submitting.html.
 
 ## 1. Requisitos de JOSS (verificados el 12-12)
 
@@ -29,7 +29,8 @@
 6. El envío lo hace el propietario.
 
 ## 3. Origen de las cifras del paper
-- 49 escenarios y 325 distritos: suma de `n_distritos` en `datos/abiertos/INDEX.json`.
-- Límites 0.80 / 1.75 / 0.12: `documentacion/POLITICA_K_LIMITES_Y_ESQUEMA.md` y `documentacion/CONTRATO_TERRITORIO.md`.
+`python motor/herramientas/cifras_articulo.py generar` escribe `documentacion/ARTICULO_JOSS/cifras.json` y `pruebas/tests/test_articulo_cifras.py` falla si `paper.md` cita una cifra distinta o si `cifras.json` se editó a mano.
+- 52 escenarios y 407 distritos: suma de `n_distritos` en `datos/abiertos/INDEX.json`.
+- Límites 0.80 / 1.75 / 0.12: `documentacion/POLITICA_K_LIMITES_Y_ESQUEMA.md` y `documentacion/CONTRATO_TERRITORIO.md` (valor vivo: `defaults` de `motor/configuracion/politica_generacion_territorial_2025.yaml`).
 - GerryChain 1.0.0 y NetworkX 3.6.1: `operacion/requirements-gerrychain-m05.lock`.
-- Líneas de código y tests: recuento local del 2026-11-08; **recontar antes del envío**.
+- Líneas de código y tests: en `cifras.json` (grupo `aproximadas`); el paper aún no las cita. Si las cita deben ser las de `cifras.json`: regenerarlo antes del envío.
