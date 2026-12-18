@@ -769,6 +769,8 @@
   "test_auditoria_reparto_k_independiente": 7.8,
   "test_hamilton_exacto_enteros": 15.6,
   "test_m02_regla_adyacencia": 1.2,
-  "test_paquete_de_pais": 7.5
+  "test_paquete_de_pais": 7.5,
+  "test_locks_con_hashes": 0.1,
+  "test_pyproject_raiz": 0.2
  }
 }

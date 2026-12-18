@@ -1,7 +1,9 @@
-# VERSIÓN: 1.0.0; NOMBRE: análisis cartográfico nacional; FECHA: 2026-10-08.
-# ALCANCE: entorno local aislado; ESTADO: CI_PENDIENTE; CAMBIOS: fija dependencias analíticas.
+# VERSIÓN: 1.1.0; NOMBRE: análisis cartográfico nacional; FECHA: 2026-12-18.
+# ALCANCE: entorno local aislado; ESTADO: CI_PENDIENTE; CAMBIOS: 1.1.0 (auditoría M-A8-04) certifi 2026.7.22 -> 2026.11.20 (PYSEC-2026-4320, corregido desde 2026.10.18); shapely, pyproj y numpy igual.
 # MOTIVO: fixtures y diagnósticos reproducibles; ORIGEN: nuevo, sin predecesor.
+# ANTERIOR: archivo/legacy/operacion/requirements-cartografia-nacional_v1.0.0_20261008.lock
+# SIN HASHES a propósito: es un entorno local (también macOS/Windows) y un lock con ruedas solo de Linux no se instalaría allí.
 shapely==2.1.1
 pyproj==3.7.2
 numpy==2.4.6
-certifi==2026.7.22
+certifi==2026.11.20

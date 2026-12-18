@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """T-257 (D-88) · paquete independiente Deslinde (motor/paquetes/deslinde): fuente única, aislamiento y equivalencia.
-VERSIÓN: 1.0.1
-CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.2
+FECHA: 2026-12-18
+CAMBIOS: 1.0.2 (M-A8-07): la equivalencia en 3 territorios (candidato exacto, D8: necesita OR-Tools) se salta sin OR-Tools en vez de
+  fallar con EXACTO_SIN_ORTOOLS; en la imagen de CI OR-Tools está y se ejecuta (la guarda es test_t297_deslinde_1_1.InstalacionOrtools).
+  1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+MOTIVO: M-A8-07 (auditoría 18-12-2026): el diagnóstico local sin OR-Tools no debe dar error.
+ANTERIOR: archivo/legacy/tests/test_t257_paquete_deslinde_v1.0.1_20261218.py
 (a) ddd_motor2.<módulo movido> ES deslinde.<módulo> (mismo objeto) y no queda copia en motor/ddd_motor2/;
 (b) el paquete no importa ddd_core, ddd_motor2 ni herramientas (salvo la lectura de contrato del repo, en diferido) y
     se carga sin el repo en sys.path;
@@ -17,6 +21,7 @@ Solo stdlib (fixture sintético con generador determinista por semilla, como tes
 from __future__ import annotations
 
 import ast
+import importlib.util
 import json
 import os
 import subprocess
@@ -26,6 +31,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+TIENE_ORTOOLS = importlib.util.find_spec("ortools") is not None
 SRC = ROOT / "motor/paquetes" / "deslinde" / "src"
 PAQ = SRC / "deslinde"
 if str(ROOT) not in sys.path:
@@ -174,6 +180,7 @@ class CopiaVigiladaExenciones(unittest.TestCase):
 class Equivalencia(unittest.TestCase):
     """(d) mismo resultado con el paquete solo (sin repo) que con ddd_motor2 (tabla maestra del repo)."""
 
+    @unittest.skipUnless(TIENE_ORTOOLS, "sin OR-Tools")  # D8 con K ≤ 4: compite el exacto (CP-SAT)
     def test_tres_territorios(self):
         ns: dict = {}
         exec(FIXTURE, ns)  # noqa: S102  (fixture propio del test)
