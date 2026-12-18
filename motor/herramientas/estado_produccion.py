@@ -32,6 +32,9 @@ BASE_M05 = "BASE_M05"
 MOTOR2_P30 = "MOTOR2_P30"
 MOTORES = ("m05", "motor2")
 P30_ESTADOS_VALIDOS = {"P30_GANA_CANONICO", "P30_GANA_OTRO_PLAN"}
+# `structural_status` del diagnóstico M06: «PASS» es el literal de M06 ≤ 7.2.5 (diagnósticos ya generados); «MATERIALIZED» lo emite
+# M06 ≥ 7.2.6 junto con `checks_run` (lo que comprobó de verdad). Ninguno de los dos prueba contigüidad ni disciplina municipal.
+M06_ESTRUCTURAL_ACEPTADO = ("PASS", "MATERIALIZED")
 
 
 def _m05_report_path(params: Path, run_id: str | None = None) -> Path:
@@ -122,13 +125,18 @@ def _load_m06_population_evidence(params: Path, run_id: str) -> dict | None:
             raise ValueError("hard_population_violations negativo")
         structural = str(payload.get("structural_status") or "")
         conformance = str(payload.get("population_conformance") or "")
+        checks_run = payload.get("checks_run")
+        if structural == "MATERIALIZED" and not (
+            isinstance(checks_run, list) and checks_run and all(isinstance(c, str) and c for c in checks_run)
+        ):
+            raise ValueError("structural_status MATERIALIZED sin checks_run (lista no vacía de comprobaciones)")
     except Exception as exc:
         return {
             "m06_population_diagnostic_status": "INVALID_CONTENT",
             "m06_population_diagnostic_path": path.as_posix(),
             "m06_population_diagnostic_error": f"{type(exc).__name__}: {exc}",
         }
-    return {
+    evidence = {
         "m06_population_diagnostic_status": "VALID",
         "m06_population_diagnostic_path": path.as_posix(),
         "m06_population_diagnostic_error": None,
@@ -137,6 +145,12 @@ def _load_m06_population_evidence(params: Path, run_id: str) -> dict | None:
         "m06_hard_population_violations": hard,
         "m06_population_violations": payload.get("violations") or [],
     }
+    # M06 ≥ 7.2.6: se copia tal cual lo que declara (solo si está), para que el estado diga qué se comprobó y cuántos distritos
+    # quedan fuera de la tolerancia. Es información: ninguna de las dos claves interviene en la decisión.
+    for source, target in (("checks_run", "m06_checks_run"), ("tolerance_conformance", "m06_tolerance_conformance")):
+        if source in payload:
+            evidence[target] = payload[source]
+    return evidence
 
 
 def _merge_m06_population_evidence(population: dict, m06: dict | None) -> dict:
@@ -155,12 +169,12 @@ def _merge_m06_population_evidence(population: dict, m06: dict | None) -> dict:
             population_evidence_error=m06.get("m06_population_diagnostic_error"),
         )
         return merged
-    if m06.get("m06_structural_status") != "PASS":
+    if m06.get("m06_structural_status") not in M06_ESTRUCTURAL_ACEPTADO:
         merged.update(
             population_outcome="failure",
             population_decision=HARD_BLOCK,
             population_evidence_status="INVALID_CONTENT",
-            population_evidence_error="M06 no declara integridad estructural PASS",
+            population_evidence_error="M06 no declara integridad estructural (" + " o ".join(M06_ESTRUCTURAL_ACEPTADO) + ")",
         )
         return merged
 
