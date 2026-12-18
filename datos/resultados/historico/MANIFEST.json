@@ -7,7 +7,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00322,
+      "defecto_total": 0.00178,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 167160,
      "votos_espejo": 167160,
@@ -16,7 +29,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00419,
+      "defecto_total": 0.00256,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 177448,
      "votos_espejo": 177448,
@@ -25,7 +51,20 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00454,
+      "defecto_total": 0.00309,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 165985,
      "votos_espejo": 165985,
@@ -34,7 +73,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00607,
+      "defecto_total": 0.00292,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 175733,
      "votos_espejo": 175733,
@@ -110,7 +162,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00313,
+      "defecto_total": 0.00165,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 228824,
      "votos_espejo": 228824,
@@ -119,7 +183,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00511,
+      "defecto_total": 0.00213,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 229347,
      "votos_espejo": 229347,
@@ -128,7 +204,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00291,
+      "defecto_total": 0.00222,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 217414,
      "votos_espejo": 217414,
@@ -137,7 +225,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00316,
+      "defecto_total": 0.00239,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 232074,
      "votos_espejo": 232074,
@@ -209,7 +309,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 17,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00489,
+      "defecto_total": 0.00351,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 874199,
      "votos_espejo": 876076,
@@ -218,7 +330,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 17,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00233,
+      "defecto_total": 0.00168,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»",
+       "PODEMOS-COMPROMÍS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 897901,
      "votos_espejo": 897901,
@@ -227,7 +352,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 17,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00328,
+      "defecto_total": 0.0023,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-COMPROMÍS-EUPV"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 867612,
      "votos_espejo": 867612,
@@ -236,7 +373,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 17,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00311,
+      "defecto_total": 0.00249,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COMPROMÍS 2019",
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 908630,
      "votos_espejo": 908630,
@@ -313,7 +463,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00812,
+      "defecto_total": 0.0041,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 308108,
      "votos_espejo": 308108,
@@ -322,7 +484,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00749,
+      "defecto_total": 0.00381,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 306446,
      "votos_espejo": 306446,
@@ -331,7 +505,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00554,
+      "defecto_total": 0.00435,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 302695,
      "votos_espejo": 302695,
@@ -340,7 +526,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00565,
+      "defecto_total": 0.00399,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 324309,
      "votos_espejo": 324309,
@@ -414,7 +612,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01496,
+      "defecto_total": 0.0105,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 617667,
      "votos_espejo": 619208,
@@ -423,7 +633,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00734,
+      "defecto_total": 0.0065,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 613309,
      "votos_espejo": 613309,
@@ -432,7 +654,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00962,
+      "defecto_total": 0.00888,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 583752,
      "votos_espejo": 583752,
@@ -441,7 +675,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00804,
+      "defecto_total": 0.00785,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 614846,
      "votos_espejo": 614846,
@@ -516,7 +762,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00844,
+      "defecto_total": 0.00363,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 104345,
      "votos_espejo": 104345,
@@ -525,7 +783,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00753,
+      "defecto_total": 0.00394,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 100859,
      "votos_espejo": 100859,
@@ -534,7 +804,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00695,
+      "defecto_total": 0.00465,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 97658,
      "votos_espejo": 97658,
@@ -543,7 +825,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00698,
+      "defecto_total": 0.00426,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 100881,
      "votos_espejo": 100881,
@@ -615,7 +909,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00176,
+      "defecto_total": 0.00115,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 403522,
      "votos_espejo": 403522,
@@ -624,7 +930,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00348,
+      "defecto_total": 0.00145,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 395612,
      "votos_espejo": 395612,
@@ -633,7 +951,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00317,
+      "defecto_total": 0.00176,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 374365,
      "votos_espejo": 374365,
@@ -642,7 +972,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00209,
+      "defecto_total": 0.00176,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 404139,
      "votos_espejo": 404139,
@@ -714,7 +1056,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00211,
+      "defecto_total": 0.00137,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 429718,
      "votos_espejo": 429718,
@@ -723,7 +1077,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00159,
+      "defecto_total": 0.00115,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 479413,
      "votos_espejo": 479413,
@@ -732,7 +1098,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0013,
+      "defecto_total": 0.00109,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 459891,
      "votos_espejo": 459891,
@@ -741,7 +1119,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00219,
+      "defecto_total": 0.00199,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 512754,
      "votos_espejo": 512754,
@@ -818,7 +1208,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 50,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00278,
+      "defecto_total": 0.00148,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "ERC/ESQUERRA",
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 2564814,
      "votos_espejo": 2564814,
@@ -827,7 +1230,17 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 50,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00388,
+      "defecto_total": 0.00289,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 2831889,
      "votos_espejo": 2831889,
@@ -836,7 +1249,17 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 50,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00549,
+      "defecto_total": 0.00455,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 2610887,
      "votos_espejo": 2610887,
@@ -845,7 +1268,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 50,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00573,
+      "defecto_total": 0.00426,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "ECP-GUANYEM EL CANVI",
+       "ERC-SOBIRANISTES"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 3089979,
      "votos_espejo": 3089979,
@@ -924,7 +1360,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00516,
+      "defecto_total": 0.00419,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 209197,
      "votos_espejo": 209197,
@@ -933,7 +1381,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00587,
+      "defecto_total": 0.00402,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 212835,
      "votos_espejo": 212835,
@@ -942,7 +1402,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00652,
+      "defecto_total": 0.00492,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 203959,
      "votos_espejo": 203959,
@@ -951,7 +1423,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00516,
+      "defecto_total": 0.00464,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 216166,
      "votos_espejo": 216166,
@@ -1023,7 +1507,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00451,
+      "defecto_total": 0.00277,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 250328,
      "votos_espejo": 250328,
@@ -1032,7 +1528,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00513,
+      "defecto_total": 0.00302,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 246633,
      "votos_espejo": 246633,
@@ -1041,7 +1549,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00587,
+      "defecto_total": 0.00352,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 233626,
      "votos_espejo": 233626,
@@ -1050,7 +1570,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0037,
+      "defecto_total": 0.00325,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 246055,
      "votos_espejo": 246055,
@@ -1122,7 +1654,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 11,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00129,
+      "defecto_total": 0.00099,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 611124,
      "votos_espejo": 611124,
@@ -1131,7 +1675,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 11,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00397,
+      "defecto_total": 0.00216,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 638360,
      "votos_espejo": 638360,
@@ -1140,7 +1696,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 11,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00369,
+      "defecto_total": 0.0024,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 606847,
      "votos_espejo": 606847,
@@ -1149,7 +1717,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 11,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00274,
+      "defecto_total": 0.00245,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 657430,
      "votos_espejo": 657430,
@@ -1224,7 +1804,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00586,
+      "defecto_total": 0.00374,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 345790,
      "votos_espejo": 345790,
@@ -1233,7 +1825,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00559,
+      "defecto_total": 0.00354,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 345963,
      "votos_espejo": 345963,
@@ -1242,7 +1846,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00506,
+      "defecto_total": 0.0045,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 333281,
      "votos_espejo": 333281,
@@ -1251,7 +1867,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00579,
+      "defecto_total": 0.00473,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 354992,
      "votos_espejo": 354992,
@@ -1323,7 +1951,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00278,
+      "defecto_total": 0.00147,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 291901,
      "votos_espejo": 291901,
@@ -1332,7 +1972,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00223,
+      "defecto_total": 0.00175,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»",
+       "PODEMOS-COMPROMÍS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 306662,
      "votos_espejo": 306662,
@@ -1341,7 +1994,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00288,
+      "defecto_total": 0.00207,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-COMPROMÍS-EUPV"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 296233,
      "votos_espejo": 296233,
@@ -1350,7 +2015,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00329,
+      "defecto_total": 0.00235,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COMPROMÍS 2019",
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 310195,
      "votos_espejo": 310195,
@@ -1427,7 +2105,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00419,
+      "defecto_total": 0.00186,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 31247,
      "votos_espejo": 31247,
@@ -1436,7 +2126,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00367,
+      "defecto_total": 0.0027,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 32515,
      "votos_espejo": 32515,
@@ -1445,7 +2147,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00387,
+      "defecto_total": 0.0026,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 30421,
      "votos_espejo": 30421,
@@ -1454,7 +2168,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00352,
+      "defecto_total": 0.00244,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 37562,
      "votos_espejo": 37562,
@@ -1526,7 +2252,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00146,
+      "defecto_total": 0.0009,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 294041,
      "votos_espejo": 294041,
@@ -1535,7 +2273,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0042,
+      "defecto_total": 0.00161,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 292793,
      "votos_espejo": 292793,
@@ -1544,7 +2294,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00344,
+      "defecto_total": 0.00165,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 276822,
      "votos_espejo": 276822,
@@ -1553,7 +2315,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00215,
+      "defecto_total": 0.0016,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 290881,
      "votos_espejo": 290881,
@@ -1625,7 +2399,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00196,
+      "defecto_total": 0.00135,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 461489,
      "votos_espejo": 461489,
@@ -1634,7 +2420,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0042,
+      "defecto_total": 0.00205,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 462203,
      "votos_espejo": 462203,
@@ -1643,7 +2441,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00355,
+      "defecto_total": 0.00235,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 440947,
      "votos_espejo": 440947,
@@ -1652,7 +2462,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0029,
+      "defecto_total": 0.0025,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 467567,
      "votos_espejo": 467567,
@@ -1726,7 +2548,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00162,
+      "defecto_total": 0.00109,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 123202,
      "votos_espejo": 123202,
@@ -1735,7 +2569,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00468,
+      "defecto_total": 0.00163,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 119954,
      "votos_espejo": 119954,
@@ -1744,7 +2590,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00313,
+      "defecto_total": 0.00126,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 114807,
      "votos_espejo": 114807,
@@ -1753,7 +2611,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00182,
+      "defecto_total": 0.0014,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 118308,
      "votos_espejo": 118308,
@@ -1825,7 +2695,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00445,
+      "defecto_total": 0.00217,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "ERC/ESQUERRA",
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 299983,
      "votos_espejo": 299983,
@@ -1834,7 +2717,17 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00454,
+      "defecto_total": 0.0033,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 328997,
      "votos_espejo": 328997,
@@ -1843,7 +2736,17 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00564,
+      "defecto_total": 0.00421,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 303922,
      "votos_espejo": 303922,
@@ -1852,7 +2755,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00529,
+      "defecto_total": 0.00434,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "ECP-GUANYEM EL CANVI",
+       "ERC-SOBIRANISTES"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 378765,
      "votos_espejo": 378765,
@@ -1931,7 +2847,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00523,
+      "defecto_total": 0.00355,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 501612,
      "votos_espejo": 501612,
@@ -1940,7 +2868,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00679,
+      "defecto_total": 0.00365,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 504861,
      "votos_espejo": 504861,
@@ -1949,7 +2889,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.006,
+      "defecto_total": 0.00425,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 483451,
      "votos_espejo": 483451,
@@ -1958,7 +2910,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00503,
+      "defecto_total": 0.00426,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 517553,
      "votos_espejo": 517553,
@@ -2033,7 +2997,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00257,
+      "defecto_total": 0.00159,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 130150,
      "votos_espejo": 130150,
@@ -2042,7 +3018,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00382,
+      "defecto_total": 0.00199,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 134997,
      "votos_espejo": 134997,
@@ -2051,7 +3039,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00366,
+      "defecto_total": 0.00257,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 130275,
      "votos_espejo": 130275,
@@ -2060,7 +3060,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00292,
+      "defecto_total": 0.0024,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 141331,
      "votos_espejo": 141331,
@@ -2132,7 +3144,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00837,
+      "defecto_total": 0.00365,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 368191,
      "votos_espejo": 368191,
@@ -2141,7 +3166,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01294,
+      "defecto_total": 0.00554,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 384722,
      "votos_espejo": 384722,
@@ -2150,7 +3188,20 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01566,
+      "defecto_total": 0.00638,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 360082,
      "votos_espejo": 360082,
@@ -2159,7 +3210,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0143,
+      "defecto_total": 0.00558,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 407107,
      "votos_espejo": 407107,
@@ -2235,7 +3299,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00243,
+      "defecto_total": 0.00084,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 259853,
      "votos_espejo": 259853,
@@ -2244,7 +3320,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00294,
+      "defecto_total": 0.00123,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 256351,
      "votos_espejo": 256351,
@@ -2253,7 +3341,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0031,
+      "defecto_total": 0.00157,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 242780,
      "votos_espejo": 242780,
@@ -2262,7 +3362,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00154,
+      "defecto_total": 0.0013,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 261234,
      "votos_espejo": 261234,
@@ -2336,7 +3448,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00732,
+      "defecto_total": 0.00484,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 117081,
      "votos_espejo": 117081,
@@ -2345,7 +3469,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00477,
+      "defecto_total": 0.00386,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "COALICIÓN «PODEMOS - AHORA ALTO ARAGÓN EN COMÚN»",
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 120323,
      "votos_espejo": 120323,
@@ -2354,7 +3491,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00574,
+      "defecto_total": 0.00473,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 114975,
      "votos_espejo": 114975,
@@ -2363,7 +3512,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 2,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00679,
+      "defecto_total": 0.00495,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 123335,
      "votos_espejo": 123335,
@@ -2437,7 +3598,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00226,
+      "defecto_total": 0.00115,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 398827,
      "votos_espejo": 398827,
@@ -2446,7 +3619,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0043,
+      "defecto_total": 0.00154,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 384142,
      "votos_espejo": 384142,
@@ -2455,7 +3640,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00329,
+      "defecto_total": 0.00162,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 367340,
      "votos_espejo": 367340,
@@ -2464,7 +3661,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 5,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00252,
+      "defecto_total": 0.00176,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 383565,
      "votos_espejo": 383565,
@@ -2538,7 +3747,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00789,
+      "defecto_total": 0.00718,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 648295,
      "votos_espejo": 648295,
@@ -2547,7 +3769,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00609,
+      "defecto_total": 0.00603,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 2,
+      "sin_homologar": [
+       "PODEMOS-En Marea-ANOVA-EU",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 662574,
      "votos_espejo": 662574,
@@ -2556,7 +3791,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00981,
+      "defecto_total": 0.00939,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 630936,
      "votos_espejo": 630936,
@@ -2565,7 +3812,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00636,
+      "defecto_total": 0.00562,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-EU-MAREAS EN COMÚN-EQUO",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 665691,
      "votos_espejo": 665691,
@@ -2643,7 +3903,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00437,
+      "defecto_total": 0.0041,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 170397,
      "votos_espejo": 170397,
@@ -2652,7 +3924,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00467,
+      "defecto_total": 0.00319,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 175131,
      "votos_espejo": 175131,
@@ -2661,7 +3945,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00467,
+      "defecto_total": 0.00413,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 170903,
      "votos_espejo": 170903,
@@ -2670,7 +3966,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00603,
+      "defecto_total": 0.00431,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 178541,
      "votos_espejo": 178541,
@@ -2742,7 +4050,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00266,
+      "defecto_total": 0.0017,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 464247,
      "votos_espejo": 464247,
@@ -2751,7 +4071,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00223,
+      "defecto_total": 0.00145,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 511235,
      "votos_espejo": 511235,
@@ -2760,7 +4092,20 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00281,
+      "defecto_total": 0.00174,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "CCa",
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 497874,
      "votos_espejo": 497874,
@@ -2769,7 +4114,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00306,
+      "defecto_total": 0.00193,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 539708,
      "votos_espejo": 539708,
@@ -2843,7 +4200,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01276,
+      "defecto_total": 0.00994,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 284871,
      "votos_espejo": 285678,
@@ -2852,7 +4221,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0092,
+      "defecto_total": 0.0066,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 287500,
      "votos_espejo": 287500,
@@ -2861,7 +4242,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00806,
+      "defecto_total": 0.00775,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 275952,
      "votos_espejo": 275952,
@@ -2870,7 +4263,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00735,
+      "defecto_total": 0.00657,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 286645,
      "votos_espejo": 286645,
@@ -2942,7 +4347,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00468,
+      "defecto_total": 0.00287,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "ERC/ESQUERRA",
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 187388,
      "votos_espejo": 187388,
@@ -2951,7 +4369,17 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00576,
+      "defecto_total": 0.00479,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 195587,
      "votos_espejo": 195587,
@@ -2960,7 +4388,17 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00689,
+      "defecto_total": 0.00549,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 178017,
      "votos_espejo": 178017,
@@ -2969,7 +4407,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00668,
+      "defecto_total": 0.00593,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "ECP-GUANYEM EL CANVI",
+       "ERC-SOBIRANISTES"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 222800,
      "votos_espejo": 222800,
@@ -3048,7 +4499,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0203,
+      "defecto_total": 0.01484,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 208979,
      "votos_espejo": 210107,
@@ -3057,7 +4521,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00736,
+      "defecto_total": 0.00717,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 2,
+      "sin_homologar": [
+       "PODEMOS-En Marea-ANOVA-EU",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 199426,
      "votos_espejo": 199426,
@@ -3066,7 +4543,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01163,
+      "defecto_total": 0.00961,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 189036,
      "votos_espejo": 189036,
@@ -3075,7 +4564,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00887,
+      "defecto_total": 0.00722,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-EU-MAREAS EN COMÚN-EQUO",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 196190,
      "votos_espejo": 196190,
@@ -3152,7 +4654,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 59,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00412,
+      "defecto_total": 0.00364,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 3326413,
      "votos_espejo": 3326413,
@@ -3161,7 +4675,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 59,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00708,
+      "defecto_total": 0.00541,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 3580532,
      "votos_espejo": 3580532,
@@ -3170,7 +4696,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 59,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00955,
+      "defecto_total": 0.00695,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 3421222,
      "votos_espejo": 3421222,
@@ -3179,7 +4717,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 59,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0075,
+      "defecto_total": 0.00681,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 3731602,
      "votos_espejo": 3731602,
@@ -3253,7 +4803,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 15,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00347,
+      "defecto_total": 0.00217,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 710077,
      "votos_espejo": 710077,
@@ -3262,7 +4824,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 15,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00478,
+      "defecto_total": 0.00285,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 768592,
      "votos_espejo": 768592,
@@ -3271,7 +4845,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 15,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00406,
+      "defecto_total": 0.00328,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 735595,
      "votos_espejo": 735595,
@@ -3280,7 +4866,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 15,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00374,
+      "defecto_total": 0.00343,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 806447,
      "votos_espejo": 806447,
@@ -3355,7 +4953,17 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00605,
+      "defecto_total": 0.0025,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 26163,
      "votos_espejo": 26163,
@@ -3364,7 +4972,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0028,
+      "defecto_total": 0.00213,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 27721,
      "votos_espejo": 27721,
@@ -3373,7 +4993,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00325,
+      "defecto_total": 0.00317,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 26745,
      "votos_espejo": 26745,
@@ -3382,7 +5014,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00052,
+      "defecto_total": 0.00032,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 33512,
      "votos_espejo": 33512,
@@ -3454,7 +5098,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 13,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00359,
+      "defecto_total": 0.00167,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 726687,
      "votos_espejo": 726687,
@@ -3463,7 +5119,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 13,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00422,
+      "defecto_total": 0.0022,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 721461,
      "votos_espejo": 721461,
@@ -3472,7 +5140,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 13,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00346,
+      "defecto_total": 0.00259,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 707549,
      "votos_espejo": 707549,
@@ -3481,7 +5161,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 13,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00294,
+      "defecto_total": 0.00209,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 762443,
      "votos_espejo": 762443,
@@ -3555,7 +5247,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00439,
+      "defecto_total": 0.00272,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 323505,
      "votos_espejo": 323505,
@@ -3564,7 +5268,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00617,
+      "defecto_total": 0.00331,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 348490,
      "votos_espejo": 348490,
@@ -3573,7 +5289,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0079,
+      "defecto_total": 0.00456,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 330354,
      "votos_espejo": 330354,
@@ -3582,7 +5310,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00748,
+      "defecto_total": 0.00426,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 361699,
      "votos_espejo": 361699,
@@ -3659,7 +5399,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.02147,
+      "defecto_total": 0.01561,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 197956,
      "votos_espejo": 198355,
@@ -3668,7 +5421,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01089,
+      "defecto_total": 0.01078,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 2,
+      "sin_homologar": [
+       "PODEMOS-En Marea-ANOVA-EU",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 189166,
      "votos_espejo": 189166,
@@ -3677,7 +5443,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01654,
+      "defecto_total": 0.0159,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 181783,
      "votos_espejo": 181783,
@@ -3686,7 +5464,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.02454,
+      "defecto_total": 0.01427,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-EU-MAREAS EN COMÚN-EQUO",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 188172,
      "votos_espejo": 188172,
@@ -3763,7 +5554,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00378,
+      "defecto_total": 0.00328,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 104413,
      "votos_espejo": 104413,
@@ -3772,7 +5575,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00724,
+      "defecto_total": 0.00355,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 103300,
      "votos_espejo": 103300,
@@ -3781,7 +5596,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00523,
+      "defecto_total": 0.00367,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 99330,
      "votos_espejo": 99330,
@@ -3790,7 +5617,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00546,
+      "defecto_total": 0.00408,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 104545,
      "votos_espejo": 104545,
@@ -3862,7 +5701,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0078,
+      "defecto_total": 0.00698,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 546434,
      "votos_espejo": 546434,
@@ -3871,7 +5723,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00709,
+      "defecto_total": 0.00685,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 2,
+      "sin_homologar": [
+       "PODEMOS-En Marea-ANOVA-EU",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 562734,
      "votos_espejo": 562734,
@@ -3880,7 +5745,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01048,
+      "defecto_total": 0.00942,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 535416,
      "votos_espejo": 535416,
@@ -3889,7 +5766,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.012,
+      "defecto_total": 0.00934,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-EU-MAREAS EN COMÚN-EQUO",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 566481,
      "votos_espejo": 566481,
@@ -3967,7 +5857,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00989,
+      "defecto_total": 0.00544,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 210259,
      "votos_espejo": 210259,
@@ -3976,7 +5878,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01146,
+      "defecto_total": 0.00647,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 206062,
      "votos_espejo": 206062,
@@ -3985,7 +5899,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00816,
+      "defecto_total": 0.0065,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 199423,
      "votos_espejo": 199423,
@@ -3994,7 +5920,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 3,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00956,
+      "defecto_total": 0.00674,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 207207,
      "votos_espejo": 207207,
@@ -4066,7 +6004,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00249,
+      "defecto_total": 0.0016,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 452028,
      "votos_espejo": 452028,
@@ -4075,7 +6025,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00223,
+      "defecto_total": 0.00135,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 474123,
      "votos_espejo": 474123,
@@ -4084,7 +6046,20 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00365,
+      "defecto_total": 0.0023,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "CCa",
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 472641,
      "votos_espejo": 472641,
@@ -4093,7 +6068,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 9,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00361,
+      "defecto_total": 0.00268,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 511747,
      "votos_espejo": 511747,
@@ -4167,7 +6154,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00282,
+      "defecto_total": 0.00186,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 90834,
      "votos_espejo": 90834,
@@ -4176,7 +6175,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00593,
+      "defecto_total": 0.00263,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 90693,
      "votos_espejo": 90693,
@@ -4185,7 +6196,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00522,
+      "defecto_total": 0.00284,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 87594,
      "votos_espejo": 87594,
@@ -4194,7 +6217,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00418,
+      "defecto_total": 0.00319,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 91409,
      "votos_espejo": 91409,
@@ -4266,7 +6301,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 16,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00149,
+      "defecto_total": 0.00126,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1045208,
      "votos_espejo": 1045208,
@@ -4275,7 +6322,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 16,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00381,
+      "defecto_total": 0.00202,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1081828,
      "votos_espejo": 1081828,
@@ -4284,7 +6343,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 16,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00395,
+      "defecto_total": 0.00227,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1020448,
      "votos_espejo": 1020448,
@@ -4293,7 +6364,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 16,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00292,
+      "defecto_total": 0.00236,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1108057,
      "votos_espejo": 1108057,
@@ -4368,7 +6451,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0005,
+      "defecto_total": 0.00028,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 49782,
      "votos_espejo": 49782,
@@ -4377,7 +6472,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00732,
+      "defecto_total": 0.00533,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 50886,
      "votos_espejo": 50886,
@@ -4386,7 +6493,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0088,
+      "defecto_total": 0.00595,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 48678,
      "votos_espejo": 48678,
@@ -4395,7 +6514,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00389,
+      "defecto_total": 0.0034,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 51252,
      "votos_espejo": 51252,
@@ -4467,7 +6598,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00463,
+      "defecto_total": 0.00203,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "ERC/ESQUERRA",
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 338887,
      "votos_espejo": 338887,
@@ -4476,7 +6620,17 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0036,
+      "defecto_total": 0.00285,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 369396,
      "votos_espejo": 369396,
@@ -4485,7 +6639,17 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00471,
+      "defecto_total": 0.00347,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 6,
+      "sin_homologar": [],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 340375,
      "votos_espejo": 340375,
@@ -4494,7 +6658,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 7,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00435,
+      "defecto_total": 0.00391,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "ECP-GUANYEM EL CANVI",
+       "ERC-SOBIRANISTES"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 414377,
      "votos_espejo": 414377,
@@ -4573,7 +6750,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00751,
+      "defecto_total": 0.00392,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 75236,
      "votos_espejo": 75236,
@@ -4582,7 +6771,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00748,
+      "defecto_total": 0.00359,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 76534,
      "votos_espejo": 76534,
@@ -4591,7 +6792,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00436,
+      "defecto_total": 0.00335,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 73893,
      "votos_espejo": 73893,
@@ -4600,7 +6813,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00503,
+      "defecto_total": 0.00336,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 76985,
      "votos_espejo": 76985,
@@ -4674,7 +6899,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00167,
+      "defecto_total": 0.00105,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 380086,
      "votos_espejo": 380086,
@@ -4683,7 +6920,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00342,
+      "defecto_total": 0.00165,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 382506,
      "votos_espejo": 382506,
@@ -4692,7 +6941,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00302,
+      "defecto_total": 0.00197,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 364607,
      "votos_espejo": 364607,
@@ -4701,7 +6962,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 6,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0025,
+      "defecto_total": 0.00208,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 393505,
      "votos_espejo": 393505,
@@ -4773,7 +7046,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 23,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00199,
+      "defecto_total": 0.00123,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1407025,
      "votos_espejo": 1407025,
@@ -4782,7 +7067,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 23,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00268,
+      "defecto_total": 0.00177,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»",
+       "PODEMOS-COMPROMÍS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1453882,
      "votos_espejo": 1453882,
@@ -4791,7 +7089,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 23,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0035,
+      "defecto_total": 0.00252,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-COMPROMÍS-EUPV"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1405975,
      "votos_espejo": 1405975,
@@ -4800,7 +7110,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 23,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00322,
+      "defecto_total": 0.00281,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COMPROMÍS 2019",
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 1442568,
      "votos_espejo": 1442568,
@@ -4877,7 +7200,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00288,
+      "defecto_total": 0.0023,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 320827,
      "votos_espejo": 320827,
@@ -4886,7 +7221,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00645,
+      "defecto_total": 0.00346,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 324879,
      "votos_espejo": 324879,
@@ -4895,7 +7242,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00631,
+      "defecto_total": 0.00383,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 311988,
      "votos_espejo": 311988,
@@ -4904,7 +7263,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 4,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00463,
+      "defecto_total": 0.00393,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 332264,
      "votos_espejo": 332264,
@@ -4976,7 +7347,20 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00551,
+      "defecto_total": 0.00231,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 630938,
      "votos_espejo": 630938,
@@ -4985,7 +7369,20 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00628,
+      "defecto_total": 0.00267,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 647537,
      "votos_espejo": 647537,
@@ -4994,7 +7391,20 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.0089,
+      "defecto_total": 0.00346,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 615025,
      "votos_espejo": 615025,
@@ -5003,7 +7413,20 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 10,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00893,
+      "defecto_total": 0.00314,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 5,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO",
+       "PSOE"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 680191,
      "votos_espejo": 680191,
@@ -5080,7 +7503,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.01024,
+      "defecto_total": 0.00684,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 115264,
      "votos_espejo": 115264,
@@ -5089,7 +7524,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00908,
+      "defecto_total": 0.00656,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 111173,
      "votos_espejo": 111173,
@@ -5098,7 +7545,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00891,
+      "defecto_total": 0.00842,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 106876,
      "votos_espejo": 106876,
@@ -5107,7 +7566,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 1,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00783,
+      "defecto_total": 0.00695,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 108767,
      "votos_espejo": 108767,
@@ -5179,7 +7650,19 @@
     "201111": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00361,
+      "defecto_total": 0.00273,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "LA IZQUIERDA PLURAL"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 502546,
      "votos_espejo": 502546,
@@ -5188,7 +7671,19 @@
     "201512": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00368,
+      "defecto_total": 0.00251,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "COALICIÓN «UNIDAD POPULAR»"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 527720,
      "votos_espejo": 527720,
@@ -5197,7 +7692,19 @@
     "201606": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00603,
+      "defecto_total": 0.00392,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 3,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO-CLIAS"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 506597,
      "votos_espejo": 506597,
@@ -5206,7 +7713,19 @@
     "201904": {
      "dif_max_partido": 0,
      "distritos": 8,
-     "oficial": "sin fuente oficial local: AVISO",
+     "oficial": {
+      "avisos": [],
+      "base": "distritos",
+      "defecto_max_partido": 0.00456,
+      "defecto_total": 0.00402,
+      "errores": [],
+      "explicacion": "el espejo suma secciones y excluye el voto CERA",
+      "partidos_comparados": 4,
+      "sin_homologar": [
+       "PODEMOS-IU-EQUO"
+      ],
+      "tolerancia": 0.1
+     },
      "ok": true,
      "votos_distritos": 547136,
      "votos_espejo": 547136,

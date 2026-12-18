@@ -3,7 +3,7 @@ title: Qué garantías hay
 hide:
   - navigation
 ---
-<!-- VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · T-xx: página nueva en lenguaje llano; aprobada por el propietario el 2026-12-12. Solo afirma lo que ya dicen metodo.md, datos-abiertos.md y el README. -->
+<!-- VERSIÓN: 1.0.1 · FECHA: 2026-12-18 · CAMBIOS: punto 2: los votos del Ministerio del Interior son solo los de 2023; los de 2011 a 2019 vienen de una fuente de terceros contrastada con el BOE (M-A5-10; texto a revisar por el propietario). 1.0.0 (2026-12-12): página nueva en lenguaje llano; aprobada por el propietario el 2026-12-12. Solo afirma lo que ya dicen metodo.md, datos-abiertos.md y el README. · ANTERIOR: archivo/legacy/documentacion_publica/docs/garantias_v1.0.0_20261218.md -->
 
 # Qué garantías hay
 
@@ -15,7 +15,7 @@ El mapa se hace primero y los votos se suman después. El dibujo **nunca depende
 
 ## 2. Los datos son oficiales y de fuente conocida
 
-Población del INE, votos del Ministerio del Interior y escaños del BOE. Ninguna cifra oficial se escribe de memoria ni se estima a ojo: cada una sale de un fichero que indica de dónde viene y lleva su huella digital.
+Población del INE y escaños del BOE. Los votos de 2023 son del Ministerio del Interior; los de 2011 a 2019 vienen de una fuente de terceros (el Observatorio Electoral de las Naciones) y se contrastan con los resultados oficiales del BOE, no con Interior. Ninguna cifra oficial se escribe de memoria ni se estima a ojo: cada una sale de un fichero que indica de dónde viene y lleva su huella digital.
 
 ## 3. Las reglas están escritas antes de dibujar
 

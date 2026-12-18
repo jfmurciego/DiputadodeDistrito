@@ -5,7 +5,7 @@
 ## What it does
 
 - Each province is split into districts that each elect **one** representative, instead of the current closed provincial party lists. Across Spain this gives **407 districts**.
-- Districts are drawn from census sections (INE), with population from the INE municipal register. Votes come from official Ministry of the Interior results by polling station; current seats come from the Official State Gazette (BOE).
+- Districts are drawn from census sections (INE), with population from the INE municipal register. Votes for 2023 come from official Ministry of the Interior results by polling station; votes for 2011 to 2019 come from a third-party source (the Observatorio Electoral de las Naciones) and are checked against the official BOE results, not against the Interior; current seats come from the Official State Gazette (BOE).
 - **The drawing never uses election results.** Votes are added afterwards, on a map that already existed.
 
 ## Drawing rules

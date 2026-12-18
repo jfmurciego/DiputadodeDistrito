@@ -3,12 +3,15 @@
 """Tabla de homologación de siglas de las generales 2011-2023 para la capa de rotación del visor (T-97).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-11-08 · ESTADO: candidato
-CAMBIOS: 1.1.0: nivel DECIDIDA (D-20: las 83 filas BAJA las resuelve el propietario); el resumen lista las decididas y las BAJA que queden.
-  1.0.0: fichero nuevo.
+VERSIÓN: 1.1.1 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.1.1 (M-A5-12, auditoría 18-12-2026): la corroboración con Interior sigue limitada a 2019-11 y 2023 (`ELECCIONES_INTERIOR`), como cuando se aprobó la tabla (D-20);
+  antes leía todo `fuente_nazioenbehatokia.OFICIALES`, que ahora cablea los seis CSV del BOE para el cuadre de la reagregación y habría cambiado la columna `interior`
+  de 2011-11, 2015-12, 2016-06 y 2019-04 sin decisión sobre las reglas `interior` de esas elecciones. La tabla, su JSON y sus huellas no cambian.
+  1.1.0: nivel DECIDIDA (D-20: las 83 filas BAJA las resuelve el propietario); el resumen lista las decididas y las BAJA que queden. 1.0.0: fichero nuevo.
 MOTIVO: la rotación (T-84) cuenta «PP-EU → PP» como cambio de ganador (hallazgo de T-83A). La tabla se presenta al
   propietario ANTES de usarse; esta herramienta NO la aplica a la rotación ni toca el visor.
-ANTERIOR: archivo/legacy/herramientas/homologacion_siglas_v1.0.0_20261108.py
+ANTERIOR: archivo/legacy/herramientas/homologacion_siglas_v1.1.0_20261218.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/homologacion_siglas_v1.0.0_20261108.py
 QUÉ HACE: `construir` lee el espejo T-89 (data/<elección>/sekzioa/<cpro>.json: siglas `s` y familia `f`), comprueba el
   sha256 de cada fichero contra motor/orchestracion/fuente_nazioenbehatokia.json y escribe, por elección, circunscripción y
   sigla con votos, el partido homologado según datos/homologacion_siglas/reglas_generales.json (regla de sigla > regla
@@ -47,6 +50,7 @@ COLUMNAS = ["eleccion", "provincia", "sigla_fuente", "votos_fuente", "familia_fu
             "nivel_certeza", "regla", "interior", "ruta_fuente", "sha256_fuente"]
 FAMILIA_RE = re.compile(r"^a\d+$")
 FECHA = "2026-11-08"
+ELECCIONES_INTERIOR = ("201911", "202307")  # M-A5-12: las elecciones con CSV del BOE que corroboran la tabla D-20 (OFICIALES trae ahora las seis)
 
 
 def sha256(p: Path) -> str:
@@ -99,6 +103,8 @@ def leer_interior(root: Path = ROOT) -> dict[str, dict[str, set[str]]]:
     """{elección: {provincia: {siglas oficiales con escaño}}} de motor/configuracion/resultados_oficiales_congreso_*.csv."""
     out = {}
     for e, ruta in fn.OFICIALES.items():
+        if e not in ELECCIONES_INTERIOR:
+            continue
         p = root / ruta
         if not p.exists():
             continue
@@ -205,7 +211,7 @@ def escribir_json(filas: list[dict], reglas_p: Path, csv_p: Path, destino: Path,
     reglas = json.loads(reglas_p.read_text(encoding="utf-8"))
     interior_f = {}
     for e, ruta in fn.OFICIALES.items():
-        if (root / ruta).exists():
+        if e in ELECCIONES_INTERIOR and (root / ruta).exists():
             interior_f[e] = {"ruta": ruta, "sha256": sha256(root / ruta)}
     doc = {"schema": SCHEMA, "version": VERSION, "fecha": FECHA, "estado": "APLICADA_D20",
            "uso": "Resuelta por D-20 (documentacion/PLAN.md); la aplicación a la rotación (T-84) es otra tarea.",
