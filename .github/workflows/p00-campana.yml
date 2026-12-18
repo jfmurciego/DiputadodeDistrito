@@ -1,7 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.5.7 · FECHA: 2026-12-10 · ESTADO: candidato
-# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.6_20261210.yml
+# VERSIÓN: 1.5.8 · FECHA: 2026-12-14 · ESTADO: candidato
+# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.7_20261210.yml
+# CAMBIOS 1.5.8: histórico de autonómicas (propietario 12-12): en «Ensayo en seco de la época», un id autNN_hAAAA_MM (una comunidad LISTA del contrato por época) arma la fila de «Histórico prueba» sin el plan nacional; el paso de la cadena ejecuta `materializar_epoca_autonomica.py cadena` (M01-M06) y `electoral_epoca_autonomica.py` (M07/M08 y puerta; sin producto, sin R2 de escritura) con las llaves de lectura que ya tenía. El camino nacNN, idéntico.
 # CAMBIOS 1.5.7: T-784 (D-299): UN paso nuevo, solo de lectura, en «Histórico prueba» y SOLO en «Ensayo en seco de la época» («Distritos de su época (ensayo) - medir trozos sueltos»): con el seccionado ya bajado a
 #   fuentes_epoca, `medir_trozos_municipio.py --provincia` vuelca al resumen los municipios con trozos sueltos (sección, centroide, área, sección más cercana y distancia) para declarar el enlace de isla (Tabarca) con
 #   evidencia. `continue-on-error`: nunca cambia el rc del job ni oculta el fallo de la cadena; sin seccionado no hace nada. Sin jobs, entradas ni llaves nuevas; el resto, idéntico.
@@ -361,6 +362,17 @@ jobs:
           # El histórico es solo de generales al Congreso: «todos» y «congreso» son todas las provincias.
           t="$(printf '%s' "$TERRITORIOS" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
           [[ "$t" == congreso ]] && TERRITORIOS=todos
+          # Autonómicas (histórico del ciclo anterior): id autNN_hAAAA_MM, SOLO en el ensayo en seco: una fila directa, sin el plan nacional
+          ida="$(printf '%s' "$TERRITORIOS" | tr -d ' ' | tr '[:upper:]' '[:lower:]')"
+          if [[ "$ida" =~ ^aut[0-9]{2}_h[0-9]{4}_[0-9]{2}$ ]]; then
+            [[ "$MODO" == 'Ensayo en seco de la época' ]] || { echo "::error::Los ids autNN_hAAAA_MM solo valen en «Ensayo en seco de la época»."; exit 22; }
+            [[ "$PUBLICAR" != 'sí' ]] || { echo "::error::El ensayo de autonómicas no se publica."; exit 22; }
+            python3 motor/herramientas/materializar_epoca_autonomica.py id --id "$ida" > aut_id.json
+            { echo "## Ensayo en seco de autonómicas"; echo '```json'; cat aut_id.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            jq -c '[{clave: .clave, territorio: .comunidad, provincia: "", epoca: "true", aut: "true"}]' aut_id.json > pruebas.json
+            echo "historico_prueba=$(jq -c '{include: .}' pruebas.json)" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           # T-599: ids nacNN_hAAAA_MM = ensayo de los distritos de su época (una elección; sin publicar)
           EPOCA=false; epoca="$(python3 motor/herramientas/historico_epoca_r2.py ids --territorios "$TERRITORIOS")"
           if [[ "$(jq -r .epoca <<<"$epoca")" == true ]]; then
@@ -414,6 +426,7 @@ jobs:
       TERRITORIO: ${{ matrix.territorio }}
       PROVINCIA: ${{ matrix.provincia }}
       EPOCA: ${{ matrix.epoca }}  # T-599: «true» solo en el ensayo de los distritos de su época (la fila lo trae); vacío, el paso A de siempre
+      AUT: ${{ matrix.aut }}  # «true» solo en el ensayo de autonómicas (autNN_hAAAA_MM); vacío en el camino nacional
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -439,6 +452,20 @@ jobs:
         run: |
           set -euo pipefail
           ELECCION="$(python3 motor/herramientas/historico_epoca_r2.py eleccion-de-clave "$CLAVE")"
+          if [[ "${AUT:-}" == true ]]; then  # autonómicas: seccionado y población nacionales de la época (bajar_fuentes.sh con una provincia de la comunidad) y M01-M06
+            CPRO="$(python3 motor/herramientas/materializar_epoca_autonomica.py id --id "${TERRITORIO}_h${ELECCION/-/_}" | jq -r .cpro)"
+            bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "$CPRO" fuentes_epoca
+            t0="$(date +%s)"; rc=0
+            python motor/herramientas/materializar_epoca_autonomica.py cadena --epoca "$ELECCION" --comunidad "$TERRITORIO" --fuentes fuentes_epoca || rc=$?
+            seg=$(( $(date +%s) - t0 ))
+            if [[ "$rc" != 0 ]]; then echo "| $ELECCION | $TERRITORIO | FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$TERRITORIO $ELECCION: M01-M06 terminó con rc $rc tras $seg s."; exit "$rc"; fi
+            echo "| $ELECCION | $TERRITORIO | M01-M06 OK (ensayo en seco, sin producto) | $seg s |" >> "$GITHUB_STEP_SUMMARY"
+            python motor/herramientas/electoral_epoca_autonomica.py --epoca "$ELECCION" --comunidad "$TERRITORIO" --fuentes fuentes_epoca --salida salida_epoca || rc=$?
+            seg=$(( $(date +%s) - t0 ))
+            if [[ -f "salida_epoca/PUERTA_${TERRITORIO}_${ELECCION/-/_}.json" ]]; then { echo '```json'; cat "salida_epoca/PUERTA_${TERRITORIO}_${ELECCION/-/_}.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"; fi
+            if [[ "$rc" != 0 ]]; then echo "| $ELECCION | $TERRITORIO | VOTOS/PUERTA FALLO (rc $rc) | $seg s |" >> "$GITHUB_STEP_SUMMARY"; echo "::error::$TERRITORIO $ELECCION: votos y puerta terminaron con rc $rc."; exit "$rc"; fi
+            exit 0
+          fi
           bash archivo/docs/ESTUDIOS/T365_HISTORICO_POR_EPOCA/bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca
           t0="$(date +%s)"; rc=0
           FLAG_SECO=""; [[ "$MODO_BOTON" != 'Ensayo en seco de la época' ]] || FLAG_SECO="--en-seco"  # T-782: tabla de pérdidas antes/después en el resumen
@@ -460,7 +487,7 @@ jobs:
           [[ -d fuentes_epoca ]] || exit 0
           { echo "## sha256 de las fuentes bajadas"; (cd fuentes_epoca && find . -type f -print0 | sort -z | xargs -0 sha256sum); } >> "$GITHUB_STEP_SUMMARY"
       - name: Distritos de su época (ensayo) - medir trozos sueltos
-        if: ${{ always() && env.EPOCA == 'true' && github.event_name != 'pull_request' && inputs.modo == 'Ensayo en seco de la época' }}  # T-784: solo lectura, solo en seco
+        if: ${{ always() && env.EPOCA == 'true' && github.event_name != 'pull_request' && inputs.modo == 'Ensayo en seco de la época' && env.AUT != 'true' }}  # T-784: solo lectura, solo en seco; no en autonómicas
         continue-on-error: true  # no cambia el rc del job ni oculta el fallo de la cadena
         shell: bash
         run: |

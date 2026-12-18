@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del contrato M01-M06 autonómico por época (piloto Castilla y León 2019-11)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-14 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-14 · ESTADO: candidato
+CAMBIOS: 1.1.0: acción `id` y el cableado del ensayo en seco en P00 (el camino nac, intacto).
+ANTERIOR: archivo/legacy/tests/test_materializar_epoca_autonomica_v1.0.0_20261214.py
 FUNCIÓN: sin red ni geometría; deriva el contrato de aut07 de 2019-11 desde el vigente y comprueba lo que cambia y lo que no.
 """
 import copy
@@ -100,6 +101,30 @@ class Config(unittest.TestCase):
         self.assertEqual(len(mea._poblacion_provincia(nac, "05", tabla, geo)), 3)
         with self.assertRaises(mea.ErrorContrato):
             mea._poblacion_provincia(nac, "05", tabla, geo | {"0599999999"})
+
+
+class IdYEnsayoP00(unittest.TestCase):
+    def test_id_valido_y_cerrado(self):
+        r = mea.identificar("aut07_h2019_11")
+        self.assertEqual((r["epoca"], r["comunidad"], r["clave"], r["cpro"]), ("2019-11", "aut07", "201911", "05"))
+        for malo in ("nac07_h2019_11", "aut07", "aut07_h2019_12", "aut99_h2019_11", "aut04_h2019_11", "aut01_h2019_11"):
+            with self.assertRaises(mea.ErrorContrato, msg=malo):
+                mea.identificar(malo)
+
+    def test_p00_solo_anade_la_rama_autonomica(self):
+        t = (ROOT / ".github/workflows/p00-campana.yml").read_text(encoding="utf-8")
+        # rama del plan: solo en el ensayo en seco y sin publicar
+        self.assertIn("materializar_epoca_autonomica.py id --id", t)
+        self.assertIn("solo valen en «Ensayo en seco de la época»", t)
+        # el camino nacional sigue donde estaba: ids, filtro y cadena de contrato_historico_epoca
+        for linea in ('historico_epoca_r2.py ids --territorios "$TERRITORIOS"', "historico_epoca_r2.py filtrar --clave",
+                      "contrato_historico_epoca.py cadena --eleccion", 'bajar_fuentes.sh "$ELECCION" "${TERRITORIO#nac}" fuentes_epoca'):
+            self.assertIn(linea, t)
+        # la rama autonómica no añade secretos: solo el paso que ya tenía las llaves de R2 la ejecuta
+        self.assertEqual(t.count("python motor/herramientas/materializar_epoca_autonomica.py cadena"), 1)  # sin contar la cabecera
+        self.assertEqual(t.count("python motor/herramientas/electoral_epoca_autonomica.py --epoca"), 1)
+        self.assertEqual(t.count('if [[ "${AUT:-}" == true ]]'), 1)
+        self.assertEqual(t.count("AUT: ${{ matrix.aut }}"), 1)
 
 
 if __name__ == "__main__":

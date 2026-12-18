@@ -1,7 +1,11 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de campaña (P00 Campaña, diseño T-378 1.1.4)
-# VERSIÓN: 1.5.6 · FECHA: 2026-12-09 · ESTADO: candidato
-# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.5_20261208.yml
+# VERSIÓN: 1.5.7 · FECHA: 2026-12-10 · ESTADO: candidato
+# ANTERIOR: archivo/legacy/workflows/p00-campana_v1.5.6_20261210.yml
+# CAMBIOS 1.5.7: T-784 (D-299): UN paso nuevo, solo de lectura, en «Histórico prueba» y SOLO en «Ensayo en seco de la época» («Distritos de su época (ensayo) - medir trozos sueltos»): con el seccionado ya bajado a
+#   fuentes_epoca, `medir_trozos_municipio.py --provincia` vuelca al resumen los municipios con trozos sueltos (sección, centroide, área, sección más cercana y distancia) para declarar el enlace de isla (Tabarca) con
+#   evidencia. `continue-on-error`: nunca cambia el rc del job ni oculta el fallo de la cadena; sin seccionado no hace nada. Sin jobs, entradas ni llaves nuevas; el resto, idéntico.
+# ANTERIOR (1.5.6): archivo/legacy/workflows/p00-campana_v1.5.5_20261208.yml
 # CAMBIOS 1.5.6: T-782 (D-158 con datos): SOLO en «Ensayo en seco de la época» el plan pasa `--en-seco` a `historico_epoca_r2.py filtrar` y el paso de la cadena de «Histórico prueba» a
 #   `contrato_historico_epoca.py cadena`: así las provincias APARTADA_VOTOS (2011-11: nac03, nac24, nac27, nac32, nac33) corren en seco y el resumen del job trae la tabla de pérdidas
 #   de votos antes/después del reparto a la sucesora (y su JSON). No cambia su estado, ni el contrato ni el catálogo; no escribe en R2 (el paso de subir sigue excluido en seco); sin jobs,
@@ -455,6 +459,14 @@ jobs:
         run: |
           [[ -d fuentes_epoca ]] || exit 0
           { echo "## sha256 de las fuentes bajadas"; (cd fuentes_epoca && find . -type f -print0 | sort -z | xargs -0 sha256sum); } >> "$GITHUB_STEP_SUMMARY"
+      - name: Distritos de su época (ensayo) - medir trozos sueltos
+        if: ${{ always() && env.EPOCA == 'true' && github.event_name != 'pull_request' && inputs.modo == 'Ensayo en seco de la época' }}  # T-784: solo lectura, solo en seco
+        continue-on-error: true  # no cambia el rc del job ni oculta el fallo de la cadena
+        shell: bash
+        run: |
+          Z="$(ls fuentes_epoca/seccionado_*.zip 2>/dev/null | head -n 1 || true)"
+          [[ -n "$Z" ]] || exit 0
+          { echo "## Trozos sueltos de ${TERRITORIO#nac} ($Z)"; echo '```json'; python3 -E motor/herramientas/medir_trozos_municipio.py "$Z" --provincia "${TERRITORIO#nac}"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
       - name: Distritos de su época (ensayo) - subir el producto a R2
         if: ${{ env.EPOCA == 'true' && github.event_name != 'pull_request' && inputs.modo != 'Ensayo en seco de la época' }}  # T-552: sin llaves de R2 en la prueba de humo; 1.5.3: el ensayo en seco no escribe en R2
         shell: bash
