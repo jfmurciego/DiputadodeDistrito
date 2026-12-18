@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1135
+Versión: 1.0.1136
 Fecha: 2026-12-18
-Alcance: Auditoría — Validador de ejecución: cierra los escapes, falla cerrado y test de mutación (M-A4CERT-02, -03, -04)
+Alcance: Auditoría — Pruebas de neutralidad del dibujo, conservación de votos frente al BOE y oráculo de la doble vuelta (M-A5-01, M-A5-02, M-A5-03)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-validador-ejecucion.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:cade545811fa204b5ca1b71372593cfbfe7a9294
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-neutralidad-conservacion.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2db3ef747be4618626fc2e961e290cdd44413634
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:cade545811fa204b5ca1b71372593cfbfe7a9294
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1136 · [2026-12-18 — Auditoría — Pruebas de neutralidad del dibujo, conservación de votos frente al BOE y oráculo de la doble vuelta (M-A5-01, M-A5-02, M-A5-03)](registro/2026-12-18_auditoria-neutralidad-conservacion.md)
 - 1.0.1135 · [2026-12-18 — Auditoría — Validador de ejecución: cierra los escapes, falla cerrado y test de mutación (M-A4CERT-02, -03, -04)](registro/2026-12-18_auditoria-validador-ejecucion.md)
 - 1.0.1134 · [2026-12-17 — Motor de mapas — Comparación de los parches con el publicado por huella de resultado](registro/2026-12-17_claude-comparacion-huellas-parches.md)
 - 1.0.1133 · [2026-12-17 — Motor de mapas — Cierre de la medición de parches (P38 y no medibles)](registro/2026-12-17_claude-cierre-medicion-p38.md)
