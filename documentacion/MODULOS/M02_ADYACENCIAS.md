@@ -37,6 +37,9 @@ El índice espacial genera un superset de candidatos; todos sus resultados se or
 ## Validaciones
 CUSEC de ambos extremos debe existir en M01; no se permiten auto-aristas; la pareja se canonicaliza para no duplicar A-B/B-A; el número de aislados se verifica en M03.
 
+## Escritura atómica (M02 7.5.1, auditoría P33)
+El JSONL se escribe a `<salida>.tmp` y se mueve con `os.replace` (`ddd_core.escritura_atomica`): una excepción a mitad de la escritura no deja un JSONL parcial ni pisa el anterior. Las aristas, su orden y los bytes son los de 7.5.0.
+
 ## Huecos cartográficos (M02 7.5.0, T-666c, P31)
 En los territorios continentales sin particiones físicas, M02 llama a `deslinde.entradas.normalizar_huecos` (`ENTRADA_HUECO`): une los componentes de cada provincia por los huecos más cortos ≤ `TOLERANCIA_HUECO_M` y los escribe como `cartographic_gap` (uno ya declarado en el contrato no se repite). La tolerancia es única y vive en Deslinde; hoy está sin activar (None, D-275) porque 15 comunidades no se han podido medir con la edición de su seccionado, así que la salida no cambia y los dos enlaces de Burgos siguen declarados en sus contratos.
 

@@ -1,6 +1,6 @@
 # M01 — Preparar base territorial y población
 
-**Código activo:** M01 v7.4.0
+**Código activo:** M01 v7.4.1
 
 ## Propósito
 M01 convierte dos fuentes oficiales heterogéneas —cartografía censal y población— en la **unidad territorial canónica del procedimiento**. Su producto no es un contador de secciones: son las entidades censales individualizadas de cada territorio, con identificador CUSEC normalizado, atributos administrativos, población y geometría.
@@ -37,6 +37,9 @@ La clave de sección son 10 dígitos (provincia 2, municipio 5, distrito 2, secc
 
 ## Año del campo de población
 `population_field` conserva su nombre. En 52 contratos del Congreso guarda la población de 2025 en `POP_2023`; el informe añade `population_field_year` (el año de `meta.source_population_year`) para que el nombre no se lea como el año del dato.
+
+## Escritura atómica (M01 7.4.1, auditoría P33)
+El informe se escribe, igual que el ZIP, a `<salida>.tmp` y se mueve con `os.replace` (`ddd_core.escritura_atomica`): una excepción a mitad de la escritura no deja un fichero parcial, no pisa el anterior y no deja un `.tmp` huérfano. Los bytes son los de 7.4.0 salvo `version`.
 
 ## Reutilización
 M01 pertenece a la preparación M01-M03. En ejecución iterativa no se recalcula si la clave de preparación coincide; la ejecución debe referenciar explícitamente la preparación reutilizada y hacer accesible su producto.
