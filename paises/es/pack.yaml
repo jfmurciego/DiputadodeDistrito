@@ -1,0 +1,98 @@
+# PROYECTO: Diputado de Distrito
+# COMPONENTE: paquete de país — España (ddd-country-pack/1.0)
+# VERSIÓN: 1.0.0
+# NOMBRE DE VERSIÓN: Paquete de España derivado del contrato vigente
+# FECHA: 2026-12-18
+# ESTADO: candidato
+# FUNCIÓN: declarar como datos lo que M01-M06 leen hoy para España (columnas, estructura de la clave de sección, fuentes, CRS), sin cambiar nada del motor.
+# CAMBIOS: fichero nuevo.
+# MOTIVO: M-A9GOB-07 (auditoría 18-12-2026): primer paquete de país; punto de partida para sustituir los literales CPRO/CUMUN/CUSEC_KEY por roles (M-A9GOB-19, seguimiento) y para un segundo país.
+# ANTERIOR: ninguna (fichero nuevo)
+#
+# Procedencia (cada valor sale de un fichero o del código del repositorio, no de memoria):
+#  - nombres de columna y roles: motor/territorios/nac22/config/nac22_2025.yaml (`modulos.*`, `validation`, `territory_contract`,
+#    `resolved_source_contract.runtime`); los 172 contratos vivos usan los mismos (los territorios con islas sustituyen la provincia y el
+#    municipio por particiones derivadas: DDD_PARTITION, DDD_MUNICIPALITY_PARTITION; no son campos del país y quedan fuera de este pack).
+#  - valores por defecto del código: motor/modulos/01_preparar_base_territorial.py (CUSEC, CUSEC_KEY, POP_<año>, claves de 10 cifras),
+#    03_construir_grafo.py (CPRO, CUMUN, NMUN; zfill 2 y 5) y 06_consolidar_distritos.py (NPRO, CUDIS).
+#  - estructura de la clave: 2+3+2+3 (provincia, municipio, distrito censal, sección) = 10 cifras, según
+#    motor/herramientas/crosswalk_nacional.py (CUSEC=10, CUMUN=5, CPRO=2, CMUN=3, CDIS=2, CSEC=3; CUMUN = CPRO+CMUN; CUSEC = CUMUN+CDIS+CSEC) y la
+#    salida real de M01 de Aragón (motor/territorios/aut02/resultados/ejecuciones/gh-34592470470-1/M01/secciones.csv, 1463 filas).
+#  - fuentes: datos/fuentes/catalogo_oficial.yaml (INE 65034 y secciones censales); columnas de la población: `io.input.population_cip`.
+#  - CRS: `resolved_source_contract.sources.sectioning.crs` y `modulos.modulo_02.working_crs` / `modulo_06.metric_crs` de nac22.
+#  - escaños: motor/configuracion/resultados_oficiales_congreso_2023.csv (BOE-A-2023-18907): 52 circunscripciones, 350 escaños.
+schema: ddd-country-pack/1.0
+country:
+  iso3166_1: ES
+  name: España
+  languages: [es]
+  toponym_language: es
+unit:
+  kind: census_section          # territory_contract.unit_id_role
+  name: sección censal
+  id_field: CUSEC_KEY           # rol unit_id: clave normalizada (M01 la escribe; M02-M06 la leen como id_field)
+  source_id_field: CUSEC        # columna del seccionado de origen (io.input.seccionado.section_key_col)
+  key:
+    charset: digits
+    width: 10
+    levels:
+      - {name: province, width: 2}
+      - {name: municipality, width: 3}
+      - {name: census_district, width: 2}
+      - {name: section, width: 3}
+levels:
+  - role: admin1
+    kind: province              # territory_contract.admin_level_1_role
+    name: provincia
+    id_field: CPRO              # rol admin1_id
+    name_field: NPRO            # rol admin1_name (M06 province_name_field)
+    key_levels: [province]
+    uses: [apportionment, hard_barrier]
+  - role: admin2
+    kind: municipality          # territory_contract.admin_level_2_role
+    name: municipio
+    id_field: CUMUN             # rol admin2_id (CPRO + CMUN, 5 cifras)
+    name_field: NMUN            # rol admin2_name
+    key_levels: [province, municipality]
+    uses: [municipal_discipline]
+  - role: admin3
+    kind: census_district
+    name: distrito censal
+    id_field: CUDIS             # rol admin3_id (7 cifras; M06 cudis_field, solo se arrastra)
+    key_levels: [province, municipality, census_district]
+    uses: []
+population:
+  field_pattern: '^POP_[0-9]{4}$'   # los contratos vivos usan POP_2023, POP_2024 y POP_2025 (nombre heredado: en nac22 POP_2023 guarda población de 2025)
+sources:
+  population:
+    provider: INE
+    dataset: '65034'
+    format: csv
+    delimiter: ';'
+    encoding: utf-8-sig
+    edition: annual
+    columns: {unit_id: Secciones, population: Total, year: Periodo, sex: Sexo, age: Edad}
+    integrity: sha256_in_contract
+    catalog: {file: datos/fuentes/catalogo_oficial.yaml, id: poblacion_por_sexo_y_edad}
+  geometry:
+    provider: INE
+    format: geojson
+    edition: annual
+    crs: EPSG:4326
+    columns: {unit_id: CUSEC, admin1_id: CPRO}
+    integrity: sha256_in_contract
+    catalog: {file: datos/fuentes/catalogo_oficial.yaml, id: secciones_censales}
+crs:
+  source: EPSG:4326
+  metric: EPSG:3035             # 157 contratos trabajan M02 en 3035 y 13 en EPSG:25830; M06 usa 3035 en los 172
+electoral:
+  status: declared
+  consumed_by_engine: false
+  chamber:
+    name: Congreso de los Diputados
+    seats: 350
+    constituency_level: admin1
+  rules:                        # hoy en motor/herramientas y en los contratos electorales; pasan al pack con M-A9GOB-20
+    seat_allocation: {status: not_implemented}
+    overseas_vote: {status: not_implemented}
+    runoff: {status: not_implemented}
