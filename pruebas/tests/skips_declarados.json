@@ -502,5 +502,17 @@
  "test_tableros_vivos.py": {
   "motivo": "estado vivo solo en la comprobación semanal",
   "n": 1
+ },
+ "test_t427_p75_aut_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1; el cableado en el workflow (job de estado vivo y nocturna) está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado",
+  "n": 1
+ },
+ "test_contrato_epoca_autonomica_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1; el cableado en el workflow (job de estado vivo y nocturna) está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado",
+  "n": 1
+ },
+ "test_t527_espejo_registro_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1; el cableado en el workflow (job de estado vivo y nocturna) está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado",
+  "n": 1
  }
 }

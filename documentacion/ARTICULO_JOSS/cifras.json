@@ -1,8 +1,8 @@
 {
  "aproximadas": {
-  "lineas_codigo_motor": 112802,
-  "modulos_de_prueba": 751,
-  "tests": 7032
+  "lineas_codigo_motor": 118763,
+  "modulos_de_prueba": 803,
+  "tests": 7851
  },
  "esquema": "ddd.cifras-articulo/1",
  "exactas": {

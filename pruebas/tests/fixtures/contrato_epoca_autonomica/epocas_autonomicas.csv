@@ -1,0 +1,96 @@
+epoca,fecha_epoca,comunidad,eleccion,en_alcance,granularidad,completitud,coincide_mes,aplicable,motivo
+2011-11,2011-11-20,aut01,2008-03,no,por sección,completos,no,no,fuera de alcance (previa a 2011)
+2011-11,2011-11-20,aut02,2011-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2011-11,2011-11-20,aut03,2011-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
+2011-11,2011-11-20,aut04,2011-05,si,por mesa,completos,no,si,
+2011-11,2011-11-20,aut05,2011-05,si,por mesa,completos,no,si,
+2011-11,2011-11-20,aut06,2011-05,si,–,sin datos,no,no,"sin datos por sección (–, sin datos; D-113)"
+2011-11,2011-11-20,aut07,2011-05,si,por mesa,completos,no,si,
+2011-11,2011-11-20,aut08,2011-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2011-11,2011-11-20,aut09,2010-11,no,por mesa,completos,no,no,fuera de alcance (previa a 2011)
+2011-11,2011-11-20,aut10,2011-05,si,por mesa,completos,no,si,
+2011-11,2011-11-20,aut11,2011-05,si,por provincia,incompletos,no,no,"sin datos por sección (por provincia, incompletos; D-113)"
+2011-11,2011-11-20,aut12,2009-03,no,por mesa,completos,no,no,fuera de alcance (previa a 2011)
+2011-11,2011-11-20,aut13,2011-05,si,por mesa,completos,no,si,
+2011-11,2011-11-20,aut14,2011-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2011-11,2011-11-20,aut15,2011-05,si,por mesa,completos,no,si,
+2011-11,2011-11-20,aut16,2009-03,no,por mesa,completos,no,no,fuera de alcance (previa a 2011)
+2011-11,2011-11-20,aut17,2011-05,si,por mesa,completos,no,si,
+2011-11,2011-11-20,aut18,,,,,no,no,sin elección anterior en el calendario
+2011-11,2011-11-20,aut19,,,,,no,no,sin elección anterior en el calendario
+2015-12,2015-12-20,aut01,2015-03,si,por sección,completos,no,si,
+2015-12,2015-12-20,aut02,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2015-12,2015-12-20,aut03,2015-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
+2015-12,2015-12-20,aut04,2015-05,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut05,2015-05,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut06,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2015-12,2015-12-20,aut07,2015-05,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut08,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2015-12,2015-12-20,aut09,2015-09,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut10,2015-05,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut11,2015-05,si,por provincia,incompletos,no,no,"sin datos por sección (por provincia, incompletos; D-113)"
+2015-12,2015-12-20,aut12,2012-10,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut13,2015-05,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut14,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2015-12,2015-12-20,aut15,2015-05,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut16,2012-10,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut17,2015-05,si,por mesa,completos,no,si,
+2015-12,2015-12-20,aut18,,,,,no,no,sin elección anterior en el calendario
+2015-12,2015-12-20,aut19,,,,,no,no,sin elección anterior en el calendario
+2016-06,2016-06-26,aut01,2015-03,si,por sección,completos,no,si,
+2016-06,2016-06-26,aut02,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2016-06,2016-06-26,aut03,2015-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
+2016-06,2016-06-26,aut04,2015-05,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut05,2015-05,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut06,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2016-06,2016-06-26,aut07,2015-05,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut08,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2016-06,2016-06-26,aut09,2015-09,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut10,2015-05,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut11,2015-05,si,por provincia,incompletos,no,no,"sin datos por sección (por provincia, incompletos; D-113)"
+2016-06,2016-06-26,aut12,2012-10,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut13,2015-05,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut14,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2016-06,2016-06-26,aut15,2015-05,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut16,2012-10,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut17,2015-05,si,por mesa,completos,no,si,
+2016-06,2016-06-26,aut18,,,,,no,no,sin elección anterior en el calendario
+2016-06,2016-06-26,aut19,,,,,no,no,sin elección anterior en el calendario
+2019-04,2019-04-28,aut01,2018-12,si,por sección,completos,no,si,
+2019-04,2019-04-28,aut02,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2019-04,2019-04-28,aut03,2015-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
+2019-04,2019-04-28,aut04,2015-05,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut05,2015-05,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut06,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2019-04,2019-04-28,aut07,2015-05,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut08,2015-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2019-04,2019-04-28,aut09,2017-12,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut10,2019-04,si,por mesa,completos,si,si,
+2019-04,2019-04-28,aut11,2015-05,si,por provincia,incompletos,no,no,"sin datos por sección (por provincia, incompletos; D-113)"
+2019-04,2019-04-28,aut12,2016-09,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut13,2015-05,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut14,2015-05,si,por municipio,completos,no,no,"sin datos por sección (por municipio, completos; D-113)"
+2019-04,2019-04-28,aut15,2015-05,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut16,2016-09,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut17,2015-05,si,por mesa,completos,no,si,
+2019-04,2019-04-28,aut18,,,,,no,no,sin elección anterior en el calendario
+2019-04,2019-04-28,aut19,,,,,no,no,sin elección anterior en el calendario
+2019-11,2019-11-10,aut01,2018-12,si,por sección,completos,no,si,
+2019-11,2019-11-10,aut02,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut03,2019-05,si,por municipio,completos,no,aproximado,aproximado por municipio (D-183)
+2019-11,2019-11-10,aut04,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut05,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut06,2019-05,si,por municipio,incompletos,no,no,"sin datos por sección (por municipio, incompletos; D-113)"
+2019-11,2019-11-10,aut07,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut08,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut09,2017-12,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut10,2019-04,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut11,2019-05,si,por provincia,incompletos,no,no,"sin datos por sección (por provincia, incompletos; D-113)"
+2019-11,2019-11-10,aut12,2016-09,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut13,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut14,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut15,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut16,2016-09,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut17,2019-05,si,por mesa,completos,no,si,
+2019-11,2019-11-10,aut18,,,,,no,no,sin elección anterior en el calendario
+2019-11,2019-11-10,aut19,,,,,no,no,sin elección anterior en el calendario

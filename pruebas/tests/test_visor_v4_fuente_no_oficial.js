@@ -1,6 +1,8 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de navegador (Playwright) del aviso «Fuente no oficial: copia de archivo» en el Explorar de la V4 (T-646, D-257)
- * VERSIÓN: 1.4.0 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_fuente_no_oficial_v1.3.0_20261212.js
+ * VERSIÓN: 1.5.0 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_fuente_no_oficial_v1.4.0_20261218.js
+ * CAMBIOS 1.5.0 (M-A1-13, auditoría 18-12): la página filtra las peticiones a hosts que no sean 127.* (`route` las aborta); antes el navegador de la prueba intentaba
+ * conectar con contador.diputadodedistrito.es. Lo que se comprueba (el aviso por fuente) no cambia.
  * CAMBIOS 1.4.0 (M-A6-09, auditoría 18-12): en móvil (390) las herramientas van plegadas tras #tools-toggle; la prueba las abre antes de elegir el ámbito. Motivo del ajuste: el control ya no está a la vista en ese ancho; lo que se comprueba no cambia.
  * CAMBIOS 1.3.0 (T-785): Murcia (`oficial` + `excepcion` sin_cuadre_oficial) y Valencia (`archivo` + `sin_cuadre_oficial`, caso de Castilla-La Mancha real) con el aviso «Sin cuadre oficial: …».
  * CAMBIOS 1.2.0 (T-736): Asturias (`oficial` + `excepcion` cera_sin_evidencia) con el aviso suave del voto del extranjero.
@@ -56,6 +58,7 @@ async function leer(pag, region) {
   const salida = [];
   for (const [nombre, w, h] of [["escritorio", 1366, 800], ["movil", 390, 844]]) {
     const pag = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2 });
+    await pag.route(u => !u.hostname.startsWith("127."), r => r.abort()); // M-A1-13: sin red externa (la prueba solo habla con el servidor local)
     await pag.goto(url, { waitUntil: "load" });
     await pag.waitForFunction(() => document.querySelector("#map canvas, #map .maplibregl-canvas"), null, { timeout: 30000 });
     await pag.waitForTimeout(1500);
