@@ -272,8 +272,11 @@ class ConsolidationStatusCertificationIntegration(unittest.TestCase):
             self.assertEqual(status["population_evidence_status"], "VALID")
             self.assertNotEqual(status["population_decision"], "HARD_BLOCK")
             self.assertIn(status["decision"], {"PASS", "PASS_WITH_EXCEPTIONS"})
-            self.assertEqual(certify.returncode, 0, certify.stdout + certify.stderr)
+            # Sin --outputs-dir (M-A4CERT-10, R6) las salidas solo constan declaradas: la decisión técnica sigue siendo CERTIFIED*, pero la
+            # compuerta de producción del certificado es BLOCK (OUTPUTS_NOT_VERIFIED) y la línea de órdenes sale con código 3, no 0.
+            self.assertEqual(certify.returncode, 3, certify.stdout + certify.stderr)
             self.assertIn(result["decision"], {"CERTIFIED", "CERTIFIED_WITH_GOVERNED_EXCEPTIONS"})
+            self.assertEqual(result["production_gate"]["block_cause"], "OUTPUTS_NOT_VERIFIED")
         finally:
             td.cleanup()
 
@@ -285,8 +288,11 @@ class ConsolidationStatusCertificationIntegration(unittest.TestCase):
             self.assertEqual(status["population_hard_constraints_after"], 0)
             self.assertNotEqual(status["population_decision"], "HARD_BLOCK")
             self.assertIn(status["decision"], {"PASS", "PASS_WITH_EXCEPTIONS"})
-            self.assertEqual(certify.returncode, 0, certify.stdout + certify.stderr)
+            # Sin --outputs-dir (M-A4CERT-10, R6) las salidas solo constan declaradas: la decisión técnica sigue siendo CERTIFIED*, pero la
+            # compuerta de producción del certificado es BLOCK (OUTPUTS_NOT_VERIFIED) y la línea de órdenes sale con código 3, no 0.
+            self.assertEqual(certify.returncode, 3, certify.stdout + certify.stderr)
             self.assertIn(result["decision"], {"CERTIFIED", "CERTIFIED_WITH_GOVERNED_EXCEPTIONS"})
+            self.assertEqual(result["production_gate"]["block_cause"], "OUTPUTS_NOT_VERIFIED")
             self.assertEqual(result["errors"], [])
             # M06 7.2.6: el diagnóstico real dice «MATERIALIZED» + checks_run y el estado de producción lo recoge sin cambiar la decisión.
             self.assertEqual(diagnostic["structural_status"], "MATERIALIZED")

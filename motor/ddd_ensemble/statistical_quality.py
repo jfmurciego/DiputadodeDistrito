@@ -14,6 +14,7 @@ from dataclasses import asdict, dataclass
 import json
 import math
 import random
+from operator import mul
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 
@@ -32,6 +33,9 @@ from ddd_core.m05_gerrychain_engine import (
 
 STATISTICAL_STATE_SCHEMA = "ddd.statistical-state/1.0"
 STATISTICAL_SUMMARY_SCHEMA = "ddd.statistical-ensemble-summary/1.0"
+MIXING_INTERPRETATION_SCHEMA = "ddd.mixing-interpretation/1.0"
+NO_THRESHOLD_DECLARED = "sin umbral declarado"
+AUTOCORRELATION_LAGS = (1, 5, 10)
 
 
 @dataclass(frozen=True)
@@ -503,14 +507,339 @@ def summarize_distribution(
     return {"distributions": distributions, "reference_position": reference_positions}
 
 
+@dataclass(frozen=True)
+class MixingPolicy:
+    """Lectura de mezcla (M-A3-20/M-A3-08). Los umbrales son del propietario: SIN valor por defecto.
+
+    ``burn_in_steps`` descarta los primeros pasos de cada cadena (0 = no cambia nada). Sin umbral declarado el informe
+    publica los valores y la frase «sin umbral declarado»; con alguno, un incumplimiento es bandera roja y suprime el percentil.
+    """
+
+    burn_in_steps: int = 0
+    rhat_max: float | None = None
+    ess_min: float | None = None
+    autocorrelation_lag1_max: float | None = None
+
+    def __post_init__(self) -> None:
+        if isinstance(self.burn_in_steps, bool) or int(self.burn_in_steps) != self.burn_in_steps or self.burn_in_steps < 0:
+            raise ValueError("burn_in_steps debe ser un entero >= 0")
+        if self.rhat_max is not None and not float(self.rhat_max) >= 1.0:
+            raise ValueError("rhat_max debe ser >= 1")
+        if self.ess_min is not None and not float(self.ess_min) > 0.0:
+            raise ValueError("ess_min debe ser positivo")
+        if self.autocorrelation_lag1_max is not None and not -1.0 < float(self.autocorrelation_lag1_max) <= 1.0:
+            raise ValueError("autocorrelation_lag1_max debe estar en (-1, 1]")
+
+    @property
+    def thresholds(self) -> dict[str, float | None]:
+        return {
+            "rhat_max": self.rhat_max,
+            "ess_min": self.ess_min,
+            "autocorrelation_lag1_max": self.autocorrelation_lag1_max,
+        }
+
+    @property
+    def declared(self) -> bool:
+        return any(value is not None for value in self.thresholds.values())
+
+
+def _mean(values: Sequence[float]) -> float:
+    if all(value == values[0] for value in values):
+        return values[0]  # sin ruido de redondeo: una serie constante tiene varianza exactamente 0
+    return math.fsum(values) / len(values)
+
+
+def _variance(values: Sequence[float], mean: float) -> float:
+    return math.fsum((value - mean) ** 2 for value in values) / (len(values) - 1)
+
+
+def _equal_length(chains: Sequence[Sequence[float]]) -> list[list[float]]:
+    size = min(len(chain) for chain in chains)
+    return [[float(value) for value in chain[:size]] for chain in chains]
+
+
+def _all_finite(chains: Sequence[Sequence[float]]) -> bool:
+    return all(math.isfinite(value) for chain in chains for value in chain)
+
+
+def _split_halves(chains: Sequence[Sequence[float]]) -> list[list[float]]:
+    halves: list[list[float]] = []
+    for chain in chains:
+        half = len(chain) // 2
+        halves.append(list(chain[:half]))
+        halves.append(list(chain[len(chain) - half:]))
+    return halves
+
+
+def split_rhat(chains: Sequence[Sequence[float]]) -> tuple[float | None, str]:
+    """R-hat dividido (Gelman-Rubin; cada cadena en dos mitades) sin normalizar por rangos.
+
+    Devuelve (valor, estado): ``ok``, ``constant`` (sin varianza), ``infinite`` (cadenas fijas en valores distintos),
+    ``insufficient_chains`` (< 2 cadenas), ``insufficient_samples`` (< 4 observaciones por cadena) o ``non_finite``
+    (algún valor NaN o infinito: no es evaluable; nunca se publica un NaN con estado ``ok``).
+    """
+    if len(chains) < 2:
+        return None, "insufficient_chains"
+    halves = _split_halves(_equal_length(chains))
+    n = len(halves[0])
+    if n < 2:
+        return None, "insufficient_samples"
+    if not _all_finite(halves):
+        return None, "non_finite"
+    means = [_mean(half) for half in halves]
+    within = _mean([_variance(half, mean) for half, mean in zip(halves, means)])
+    between = n * _variance(means, _mean(means))
+    if within == 0.0:
+        return (None, "constant") if between == 0.0 else (None, "infinite")
+    var_plus = (n - 1) / n * within + between / n
+    value = math.sqrt(var_plus / within)
+    return (value, "ok") if math.isfinite(value) else (None, "non_finite")
+
+
+def effective_sample_size(chains: Sequence[Sequence[float]]) -> tuple[float | None, str]:
+    """ESS dividido de varias cadenas (Geyer: secuencia inicial positiva y monótona; tope de Stan S·log10 S).
+
+    Se expresa en observaciones ALMACENADAS, no en pasos de la cadena. Estados como ``split_rhat`` (más ``insufficient_samples`` si n < 8).
+    """
+    if not chains:
+        return None, "insufficient_chains"
+    halves = _split_halves(_equal_length(chains))
+    n, m = len(halves[0]), len(halves)
+    if n < 4:
+        return None, "insufficient_samples"
+    if not _all_finite(halves):
+        return None, "non_finite"
+    means = [_mean(half) for half in halves]
+    centered = [[value - mean for value in half] for half, mean in zip(halves, means)]
+    within = _mean([sum(value * value for value in half) / (n - 1) for half in centered])
+    var_plus = within * (n - 1) / n + _variance(means, _mean(means))
+    if var_plus == 0.0:
+        return None, "constant"
+    if within == 0.0:
+        return None, "infinite"
+
+    def rho(lag: int) -> float:
+        acov = _mean([sum(map(mul, half[: n - lag], half[lag:])) / n for half in centered])
+        return 1.0 - (within - acov) / var_plus
+
+    # Secuencia inicial positiva y monótona de Geyer, con la mejora de Stan (suma el primer rho par que sigue a la última pareja positiva).
+    total = m * n
+    rho_t = [0.0] * n
+    rho_even, rho_odd = 1.0, rho(1)
+    rho_t[0], rho_t[1] = rho_even, rho_odd
+    lag = 1
+    while lag < n - 3 and (rho_even + rho_odd) > 0.0:
+        rho_even, rho_odd = rho(lag + 1), rho(lag + 2)
+        if rho_even + rho_odd >= 0.0:
+            rho_t[lag + 1], rho_t[lag + 2] = rho_even, rho_odd
+        lag += 2
+    max_lag = lag - 2
+    if rho_even >= 0.0:
+        rho_t[max_lag + 1] = rho_even
+    lag = 1
+    while lag <= max_lag - 2:
+        if rho_t[lag + 1] + rho_t[lag + 2] > rho_t[lag - 1] + rho_t[lag]:
+            rho_t[lag + 1] = rho_t[lag + 2] = (rho_t[lag - 1] + rho_t[lag]) / 2.0
+        lag += 2
+    tau = -1.0 + 2.0 * math.fsum(rho_t[: max_lag + 1]) + rho_t[max_lag + 1]
+    tau = max(tau, 1.0 / math.log10(total))
+    value = total / tau
+    return (value, "ok") if math.isfinite(value) else (None, "non_finite")
+
+
+def autocorrelation(series: Sequence[float], lag: int) -> float | None:
+    """Autocorrelación muestral de una cadena en el retardo ``lag`` (None si es constante, demasiado corta o con valores no finitos)."""
+    n = len(series)
+    if lag < 1 or n <= lag + 1 or not _all_finite([series]):
+        return None
+    mean = _mean(series)
+    centered = [float(value) - mean for value in series]
+    denominator = sum(value * value for value in centered)
+    if denominator == 0.0:
+        return None
+    value = sum(map(mul, centered[: n - lag], centered[lag:])) / denominator
+    return value if math.isfinite(value) else None
+
+
+NO_METRIC_EVALUATED = "no_metric_evaluated"
+
+
+def mixing_diagnostics(
+    series_by_chain: Mapping[str, Sequence[Mapping[str, Any]]],
+    policy: MixingPolicy = MixingPolicy(),
+) -> dict[str, Any]:
+    """R-hat dividido, ESS y autocorrelación (media entre cadenas) por métrica, con el veredicto de los umbrales declarados.
+
+    Con algún umbral declarado, lo que no se puede evaluar es bandera roja, nunca «sin incumplimientos»: una métrica con valores no
+    finitos (estado ``non_finite``), una sola cadena o muy pocas observaciones, cadenas fijas en valores distintos con un umbral que
+    no se puede calcular sobre ellas, y que no haya ninguna métrica evaluada (``no_metric_evaluated``: sin datos, o solo métricas
+    constantes). Las métricas constantes por separado no cuentan. ``status`` por métrica: ``constant``, ``not_evaluable``,
+    ``exceeds_declared_threshold`` o ``evaluated``.
+    """
+    metrics: dict[str, Any] = {}
+    reasons: list[str] = []
+    for metric in DISTRIBUTION_METRICS:
+        chains = [
+            [float(record[metric]) for record in records if record.get(metric) is not None]
+            for records in series_by_chain.values()
+        ]
+        chains = [chain for chain in chains if chain]
+        if not chains:
+            continue
+        non_finite = not _all_finite(chains)
+        if non_finite:
+            rhat, rhat_status, ess, ess_status = None, "non_finite", None, "non_finite"
+            lags: dict[str, float | None] = {f"lag_{lag}": None for lag in AUTOCORRELATION_LAGS}
+        else:
+            rhat, rhat_status = split_rhat(chains)
+            ess, ess_status = effective_sample_size(chains)
+            lags = {}
+            for lag in AUTOCORRELATION_LAGS:
+                values = [value for value in (autocorrelation(chain, lag) for chain in chains) if value is not None]
+                lags[f"lag_{lag}"] = _mean(values) if values else None
+        constant = "constant" in (rhat_status, ess_status)
+        exceeded: list[str] = []
+        if policy.declared and not constant:
+            infinite = "infinite" in (rhat_status, ess_status)
+            if policy.rhat_max is not None:
+                if infinite or (rhat is not None and rhat > policy.rhat_max):
+                    exceeded.append("rhat_above_maximum")
+                elif rhat is None:
+                    exceeded.append("rhat_not_evaluable")
+            if policy.ess_min is not None:
+                if infinite or (ess is not None and ess < policy.ess_min):
+                    exceeded.append("ess_below_minimum")
+                elif ess is None:
+                    exceeded.append("ess_not_evaluable")
+            if policy.autocorrelation_lag1_max is not None:
+                lag1 = lags["lag_1"]
+                if lag1 is not None and lag1 > policy.autocorrelation_lag1_max:
+                    exceeded.append("autocorrelation_lag1_above_maximum")
+                elif lag1 is None:  # también con cadenas fijas en valores distintos: sin autocorrelación no hay lectura
+                    exceeded.append("autocorrelation_not_evaluable")
+        reasons.extend(f"{metric}:{reason}" for reason in exceeded)
+        if constant:
+            status = "constant"
+        elif non_finite or (exceeded and all(reason.endswith("_not_evaluable") for reason in exceeded)):
+            status = "not_evaluable"
+        else:
+            status = "exceeds_declared_threshold" if exceeded else "evaluated"
+        metrics[metric] = {
+            "chains": len(chains),
+            "samples_per_chain_used": min(len(chain) for chain in chains),
+            "rhat": rhat,
+            "rhat_status": rhat_status,
+            "ess": ess,
+            "ess_status": ess_status,
+            "autocorrelation": lags,
+            "status": status,
+            "exceeded": exceeded,
+        }
+    metrics_evaluated = sum(1 for entry in metrics.values() if entry["status"] in ("evaluated", "exceeds_declared_threshold"))
+    if policy.declared and not metrics_evaluated:
+        reasons.append(NO_METRIC_EVALUATED)
+    return {
+        "metrics": metrics,
+        "metrics_evaluated": metrics_evaluated,
+        "red_flag": (bool(reasons) if policy.declared else None),
+        "red_flag_reasons": reasons,
+    }
+
+
+def interpret_mixing(
+    series_by_chain: Mapping[str, Sequence[Mapping[str, Any]]],
+    policy: MixingPolicy = MixingPolicy(),
+    *,
+    thinned_by_reservoir: bool = False,
+    discarded_by_burn_in: int = 0,
+) -> dict[str, Any]:
+    """Bloque ``interpretation``: valores, umbrales declarados, bandera roja y qué se puede y qué NO se puede afirmar."""
+    diagnostics = mixing_diagnostics(series_by_chain, policy)
+    red_flag = diagnostics["red_flag"]
+    if red_flag is None:
+        can_state = [
+            "Los valores publicados de R-hat dividido, ESS y autocorrelación; " + NO_THRESHOLD_DECLARED
+            + ": no se afirma ni se descarta la mezcla."
+        ]
+    elif red_flag:
+        reasons = diagnostics["red_flag_reasons"]
+        not_evaluable = [reason for reason in reasons if reason.endswith("_not_evaluable")]
+        can_state = []
+        if any(reason not in not_evaluable and reason != NO_METRIC_EVALUATED for reason in reasons):
+            can_state.append(
+                "La cadena incumple algún umbral declarado: el percentil de favorabilidad se suprime y no hay lectura estadística de la posición del mapa de referencia."
+            )
+        if not_evaluable:
+            can_state.append(
+                "Alguna métrica con umbral declarado no es evaluable (una sola cadena, pocas observaciones, valores no finitos o cadenas fijas en valores distintos): "
+                "con umbral declarado lo no evaluable cuenta como bandera roja, el percentil de favorabilidad se suprime y no hay lectura estadística de la posición del mapa de referencia."
+            )
+        if not diagnostics["metrics_evaluated"]:
+            can_state.append(
+                "Ninguna métrica evaluada: no hay lectura de mezcla (sin datos o solo métricas constantes); con umbral declarado se trata como bandera roja, "
+                "el percentil de favorabilidad se suprime y no hay lectura estadística de la posición del mapa de referencia."
+            )
+    else:
+        can_state = [
+            "Ninguna métrica incumple los umbrales declarados: no hay evidencia de falta de mezcla en las métricas medidas (no es prueba de mezcla)."
+        ]
+    cannot_state = [
+        "Que las cadenas hayan mezclado: R-hat y ESS solo pueden refutar la mezcla, no demostrarla.",
+        "Que la muestra siga una distribución objetivo conocida (por ejemplo, uniforme sobre los mapas válidos): la cadena no lo verifica.",
+        "Que las observaciones sean independientes: están autocorrelacionadas y el ESS es menor que su número.",
+        "Que el percentil de favorabilidad sea una probabilidad o una prueba de imparcialidad o de sesgo del mapa de referencia: es su posición entre los estados visitados.",
+    ]
+    if thinned_by_reservoir:
+        cannot_state.append(
+            "Que el ESS y la autocorrelación estén medidos en pasos de la cadena: hay muestreo por reservorio y los retardos no son equiespaciados (orientativos)."
+        )
+    chain_count = len(series_by_chain)
+    return {
+        "schema": MIXING_INTERPRETATION_SCHEMA,
+        "burn_in_steps": policy.burn_in_steps,
+        "observations_discarded_by_burn_in": int(discarded_by_burn_in),
+        "chains": chain_count,
+        "thinned_by_reservoir": bool(thinned_by_reservoir),
+        "thresholds": policy.thresholds,
+        "threshold_status": "umbral declarado" if policy.declared else NO_THRESHOLD_DECLARED,
+        "metrics": diagnostics["metrics"],
+        "metrics_evaluated": diagnostics["metrics_evaluated"],
+        "red_flag": red_flag,
+        "red_flag_reasons": diagnostics["red_flag_reasons"],
+        "favorability_percentile": "suppressed" if red_flag else "published",
+        "can_state": can_state,
+        "cannot_state": cannot_state,
+    }
+
+
+def suppress_reference_percentiles(distribution: Mapping[str, Any]) -> dict[str, Any]:
+    """Con bandera roja el percentil no se publica: el valor y la dirección se conservan, los percentiles pasan a None."""
+    result = dict(distribution)
+    result["reference_position"] = {
+        metric: {
+            **position,
+            "raw_percentile": None,
+            "favorability_percentile": None,
+            "suppressed": "mixing_red_flag",
+        }
+        for metric, position in distribution.get("reference_position", {}).items()
+    }
+    return result
+
+
 def aggregate_statistical_results(
     results_dir: str | Path,
     *,
     candidate_count_expected: int,
     candidate_gallery_count: int,
+    mixing_policy: MixingPolicy | None = None,
 ) -> dict[str, Any]:
+    policy = mixing_policy if mixing_policy is not None else MixingPolicy()
     root = Path(results_dir)
     records: list[dict[str, Any]] = []
+    series_by_chain: dict[str, list[dict[str, Any]]] = {}
+    discarded_by_burn_in = 0
+    thinned_by_reservoir = False
     valid_chain_ids: list[str] = []
     missing_or_failed: list[str] = []
     states_observed_total = 0
@@ -539,13 +868,25 @@ def aggregate_statistical_results(
             reference = chain_reference
         elif _reference_signature(reference) != _reference_signature(chain_reference):
             raise ValueError("Las cadenas no comparten el mismo mapa de referencia")
-        records.extend(chain_records)
+        kept = [record for record in chain_records if int(record["step"]) >= policy.burn_in_steps]
+        discarded_by_burn_in += len(chain_records) - len(kept)
+        records.extend(kept)
+        series_by_chain[candidate_dir.name] = kept
+        thinned_by_reservoir = thinned_by_reservoir or int(engine.get("run", {}).get("states_observed", 0)) > len(chain_records)
         states_observed_total += int(engine.get("run", {}).get("states_observed", 0))
         valid_chain_ids.append(candidate_dir.name)
 
     distribution = summarize_distribution(records, reference) if records else {
         "distributions": {}, "reference_position": {}
     }
+    interpretation = interpret_mixing(
+        series_by_chain,
+        policy,
+        thinned_by_reservoir=thinned_by_reservoir,
+        discarded_by_burn_in=discarded_by_burn_in,
+    )
+    if interpretation["red_flag"]:
+        distribution = suppress_reference_percentiles(distribution)
     return {
         "schema": STATISTICAL_SUMMARY_SCHEMA,
         "complete": len(valid_chain_ids) == candidate_count_expected,
@@ -563,6 +904,7 @@ def aggregate_statistical_results(
             "statistical_state_count": "number_of_compact_visited-state_observations",
         },
         **distribution,
+        "interpretation": interpretation,
     }
 
 

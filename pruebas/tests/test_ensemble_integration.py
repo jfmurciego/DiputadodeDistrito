@@ -1,7 +1,7 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: integración ensemble / GerryChain
-VERSIÓN: 1.2.3
+VERSIÓN: 1.2.4
 FECHA: 2026-12-18
 CAMBIO: mantiene GerryChain como capacidad reutilizable interna y comprueba que
 no reaparece como control en la interfaz productiva de cuatro campos.
@@ -12,7 +12,10 @@ CAMBIOS 1.2.3 (M-A8-07): los dos tests con GerryChain real se saltan si GerryCha
   del entorno (se importa de verdad, no solo `find_spec`) o la galería del ensemble no encuentra su vendor (`gallery._VENDOR`
   apunta a la carpeta del visor anterior a la mudanza T-762, hoy vacía; mudanza_mapa.json: «no se toca»). Antes daban error.
 CAMBIOS 1.2.2 (T-730): marca «# foto» / copia congelada.
-ANTERIOR: archivo/legacy/tests/test_ensemble_integration_v1.2.2_20261218.py
+CAMBIOS 1.2.4 (M-A3-20): el `Contract` de `test_component_graph_detects_multipart_discontinuity…` declara suelo, techo y atomicidad
+  (0,80/1,75/1,75, los valores que antes recibía por defecto): `Contract` ya no los hereda en silencio. Nada más cambia.
+ANTERIOR: archivo/legacy/tests/test_ensemble_integration_v1.2.3_20261218.py
+ANTERIOR (1.2.3): archivo/legacy/tests/test_ensemble_integration_v1.2.2_20261218.py
 ANTERIOR (1.2.2): archivo/legacy/tests/test_ensemble_integration_v1.2.1_20261205.py
 """
 from __future__ import annotations
@@ -152,6 +155,9 @@ class IntegratedRunnerTests(unittest.TestCase):
         contract = Contract(
             k=1,
             target_tolerance_ratio=1.0,
+            population_floor_ratio=0.80,
+            population_cap_ratio=1.75,
+            municipality_atomicity_limit_ratio=1.75,
             require_single_province=False,
             require_municipality_discipline=False,
             preserve_closed_urban=False,

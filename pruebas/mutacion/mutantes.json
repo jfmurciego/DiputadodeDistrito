@@ -380,36 +380,30 @@
   {
    "id": "M05-03",
    "familia": "techo",
-   "descripcion": "Validador GerryChain: la holgura del techo cambia de signo (+1e-9 pasa a -1e-9)",
+   "descripcion": "Validador GerryChain (límites exactos, M-A3-20): un distrito justo en el techo se rechaza (> pasa a >=); sustituye al cambio de signo de la holgura +1e-9, que ya no existe",
    "archivo": "motor/ddd_core/m05_gerrychain_engine.py",
-   "antes": "if pop > target * contract.population_cap_ratio + 1e-9:",
-   "despues": "if pop > target * contract.population_cap_ratio - 1e-9:",
+   "antes": "if pop_exact > cap_limit:",
+   "despues": "if pop_exact >= cap_limit:",
    "tests": [
+    "test_ensemble_limites_contrato",
     "test_m05_gerrychain_engine",
-    "test_ensemble_integration",
-    "test_m05_gerrychain_strategy"
+    "test_validadores_equivalentes"
    ],
-   "origen": "a3-MC",
-   "requiere": [
-    "gerrychain"
-   ]
+   "origen": "a3-MC"
   },
   {
    "id": "M05-04",
    "familia": "suelo",
-   "descripcion": "Validador GerryChain: la holgura del suelo cambia de signo (-1e-9 pasa a +1e-9)",
+   "descripcion": "Validador GerryChain (límites exactos, M-A3-20): un distrito justo en el suelo se rechaza (< pasa a <=); sustituye al cambio de signo de la holgura -1e-9, que ya no existe",
    "archivo": "motor/ddd_core/m05_gerrychain_engine.py",
-   "antes": "if pop < target * contract.population_floor_ratio - 1e-9 and not exempt:",
-   "despues": "if pop < target * contract.population_floor_ratio + 1e-9 and not exempt:",
+   "antes": "if pop_exact < floor_limit and not exempt:",
+   "despues": "if pop_exact <= floor_limit and not exempt:",
    "tests": [
+    "test_ensemble_limites_contrato",
     "test_m05_gerrychain_engine",
-    "test_ensemble_integration",
-    "test_m05_gerrychain_strategy"
+    "test_validadores_equivalentes"
    ],
-   "origen": "a3-MD",
-   "requiere": [
-    "gerrychain"
-   ]
+   "origen": "a3-MD"
   },
   {
    "id": "M05-05",

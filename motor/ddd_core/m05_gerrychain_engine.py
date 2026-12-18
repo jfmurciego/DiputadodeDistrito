@@ -1,7 +1,16 @@
 """Laboratorio M05 para GerryChain/ReCom, sin dependencias del repositorio DDD.
 
-VERSIÓN DEL ADAPTADOR: 1.3.0 · FECHA: 2026-11-08
-ANTERIOR: legacy/ddd_core/m05_gerrychain_engine_v1.2.0_20261108.py
+VERSIÓN DEL ADAPTADOR: 1.4.0 · FECHA: 2026-12-18
+ANTERIOR: legacy/ddd_core/m05_gerrychain_engine_v1.3.0_20261218.py
+CAMBIOS 1.4.0 (M-A3-20): ``Contract`` ya no trae valores por defecto de suelo, techo ni atomicidad municipal (0,80/1,75/1,75):
+  los fija el contrato del territorio y, si faltan o no son un número finito, ``Contract`` y ``require_contract_limits``
+  fallan cerrado con ``ContractLimitsError`` (código ``ENSEMBLE_CONTRACT_LIMITS``). Suelo, techo y tolerancia de
+  ``hard_constraint_violations`` se comparan con ``Fraction`` (límite = población/K · razón, la razón por su representación
+  decimal más corta, como ``Reglas.desde_contrato`` de Deslinde) en lugar de con la holgura ±1e-9: un distrito exactamente
+  en el límite cumple y uno por encima o por debajo no (``_exact`` admite también escalares de numpy, enteros y flotantes: con numpy 2
+  ``repr(np.float64(1.5))`` ya no es ``'1.5'``). Los VALORES de suelo, techo y atomicidad no cambian (decisión del propietario).
+MOTIVO 1.4.0: un contrato de ensemble sin ``population_cap_ratio`` corría con el techo de otro territorio sin avisar
+  (herencia silenciosa que CONTRATO_TERRITORIO.md §5 prohíbe) y la holgura de signo cambiable dejaba vivos los mutantes MC/MD de la auditoría a3.
 CAMBIOS 1.3.0 (T-98): ``Contract.population_floor_exempt_municipalities`` (códigos INE de 5 cifras, como
   ``validation.population_floor_exempt_municipalities``): el distrito que contiene un municipio exento no tiene suelo
   ni límite inferior de tolerancia (M05 7.8.5 / M06 7.2.3); techo, límite superior, K y atomicidad no cambian.
@@ -27,6 +36,8 @@ import csv
 import hashlib
 import json
 import math
+import numbers
+from fractions import Fraction
 from pathlib import Path
 from typing import Any, Iterable, Mapping, Sequence
 import zipfile
@@ -36,13 +47,45 @@ class InputContractError(ValueError):
     """La entrada no puede cruzar la frontera M03/M04 de forma inequívoca."""
 
 
+class ContractLimitsError(InputContractError):
+    """M-A3-20: falta un límite poblacional del contrato o no es un número finito (falla cerrado, sin valor por defecto)."""
+
+    code = "ENSEMBLE_CONTRACT_LIMITS"
+
+
+# Claves que el contrato del territorio debe declarar; suelo, techo y atomicidad son decisión del propietario y no tienen valor por defecto.
+REQUIRED_CONTRACT_KEYS = (
+    "k",
+    "target_tolerance_ratio",
+    "population_floor_ratio",
+    "population_cap_ratio",
+    "municipality_atomicity_limit_ratio",
+)
+
+
+def _finite_number(value: Any) -> bool:
+    return isinstance(value, numbers.Real) and not isinstance(value, bool) and math.isfinite(float(value))
+
+
+def require_contract_limits(values: Mapping[str, Any]) -> None:
+    """Exige que ``values`` declare k, tolerancia, suelo, techo y atomicidad como números finitos; si no, ``ContractLimitsError``."""
+    missing = [key for key in REQUIRED_CONTRACT_KEYS if key not in values]
+    invalid = [key for key in REQUIRED_CONTRACT_KEYS if key in values and not _finite_number(values[key])]
+    if missing or invalid:
+        partes = ([f"no declara {missing}"] if missing else []) + ([f"declara valores que no son números finitos {invalid}"] if invalid else [])
+        raise ContractLimitsError(
+            f"{ContractLimitsError.code}: el contrato del ensemble " + " y ".join(partes)
+            + ". CONTRATO_TERRITORIO.md §5 prohíbe heredar silenciosamente los límites de otro territorio."
+        )
+
+
 @dataclass(frozen=True)
 class Contract:
     k: int
     target_tolerance_ratio: float
-    population_floor_ratio: float = 0.80
-    population_cap_ratio: float = 1.75
-    municipality_atomicity_limit_ratio: float = 1.75
+    population_floor_ratio: float
+    population_cap_ratio: float
+    municipality_atomicity_limit_ratio: float
     require_single_province: bool = True
     require_contiguity: bool = True
     province_districts: dict[str, int] | None = None
@@ -50,6 +93,27 @@ class Contract:
     max_mixed_districts_per_split_municipality: int = 1
     preserve_closed_urban: bool = True
     population_floor_exempt_municipalities: tuple[str, ...] = ()
+
+    def __post_init__(self) -> None:
+        require_contract_limits({key: getattr(self, key) for key in REQUIRED_CONTRACT_KEYS})
+
+
+def _exact(value: Any) -> Fraction:
+    """Valor decimal exacto: un float entra por su representación más corta (0,8 es 4/5, no su aproximación binaria).
+
+    Admite escalares de numpy, enteros y flotantes: con numpy 2 ``repr(np.float64(1.5))`` es ``'np.float64(1.5)'`` y ``Fraction`` lo rechaza.
+    """
+    if isinstance(value, Fraction):
+        return value
+    if isinstance(value, numbers.Integral):
+        return Fraction(int(value))
+    if isinstance(value, numbers.Real):
+        as_float = float(value)
+        if as_float.is_integer():
+            return Fraction(int(as_float))
+        # float y np.float64: la representación más corta de ese doble; np.float32/np.float16: la del propio escalar (``str``)
+        return Fraction(repr(as_float) if isinstance(value, float) else str(value))
+    return Fraction(value)
 
 
 def _floor_exempt(municipalities: Iterable[str], contract: Contract) -> bool:
@@ -424,15 +488,21 @@ def hard_constraint_violations(
     district_municipalities: dict[Any, set[str]] = defaultdict(set)
     for section, district in assignment.items():
         district_municipalities[district].add(data.nodes[section]["municipality"])
+    # M-A3-20: límites exactos (Fraction), sin holgura: un distrito justo en el suelo o el techo cumple.
+    target_exact = _exact(total) / _exact(contract.k)
+    floor_limit = target_exact * _exact(contract.population_floor_ratio)
+    cap_limit = target_exact * _exact(contract.population_cap_ratio)
+    tolerance_limit = target_exact * _exact(contract.target_tolerance_ratio)
     for district, pop in pops.items():
         exempt = _floor_exempt(district_municipalities[district], contract)
-        if pop < target * contract.population_floor_ratio - 1e-9 and not exempt:
+        pop_exact = _exact(pop)
+        if pop_exact < floor_limit and not exempt:
             violations.append(f"population_floor:{district}")
-        if pop > target * contract.population_cap_ratio + 1e-9:
+        if pop_exact > cap_limit:
             violations.append(f"population_cap:{district}")
-        if pop - target > target * contract.target_tolerance_ratio + 1e-9:
+        if pop_exact - target_exact > tolerance_limit:
             violations.append(f"population_tolerance:{district}")
-        if target - pop > target * contract.target_tolerance_ratio + 1e-9 and not exempt:
+        if target_exact - pop_exact > tolerance_limit and not exempt:
             violations.append(f"population_tolerance:{district}")
     if contract.require_single_province:
         violations.extend(f"province:{d}" for d, values in provinces.items() if len(values) > 1)

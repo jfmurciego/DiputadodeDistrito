@@ -1,7 +1,7 @@
 {
- "umbral_tasa": 0.777,
+ "umbral_tasa": 0.789,
  "meta_tasa": 0.8,
- "minimo_ejecutados": 36,
+ "minimo_ejecutados": 38,
  "vivos_conocidos": {
   "HAM-03": "ningún test fija un componente cuyo cociente población/suelo sea un entero exacto en coma flotante (se pierde la holgura 1e-12)",
   "HAM-04": "ningún test deja la media de una componente exactamente en el suelo al redistribuir un distrito",
@@ -14,10 +14,10 @@
  },
  "medido": {
   "fecha": "2026-12-18",
-  "detectados": 28,
-  "ejecutados": 36,
-  "omitidos": ["M05-03", "M05-04"],
-  "entorno": "CPython 3.11 con OR-Tools y sin GerryChain (el de la imagen de la suite); los dos omitidos se miden con --python /opt/ddd-gerrychain/bin/python --ids M05-03 M05-04 y salieron vivos (18-12)"
+  "detectados": 30,
+  "ejecutados": 38,
+  "omitidos": [],
+  "entorno": "CPython 3.11 con OR-Tools y sin GerryChain (el de la imagen de la suite): `python motor/herramientas/mutacion_nocturna.py --medir --python <ese intérprete>`, 209,7 s; M05-03 y M05-04 ya no llevan `requiere: gerrychain` (sus pruebas no lo necesitan), se ejecutan en la imagen y los dos se detectan (por `test_ensemble_limites_contrato`)"
  },
- "nota": "Suelo del ratchet = tasa medida el 18-12-2026 (28 de 36 = 77,8 %, redondeada hacia abajo). La meta del 80 % de la auditoría (M-A8-02) NO es el suelo: se alcanza matando 1 de los 8 vivos con un test de frontera (29 de 36 = 80,6 %). Subir el suelo exige tests nuevos: ejecuta `python motor/herramientas/mutacion_nocturna.py --medir` y copia el umbral.json que imprime."
+ "nota": "Suelo del ratchet = tasa medida el 18-12-2026 (30 de 38 = 78,9 %, redondeada hacia abajo). La meta del 80 % de la auditoría (M-A8-02) NO es el suelo: se alcanza matando 1 de los 8 vivos con un test de frontera (31 de 38 = 81,6 %). Subir el suelo exige tests nuevos: ejecuta `python motor/herramientas/mutacion_nocturna.py --medir` y copia el umbral.json que imprime."
 }
