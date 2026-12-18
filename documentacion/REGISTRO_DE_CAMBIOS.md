@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1169
+Versión: 1.0.1170
 Fecha: 2026-12-18
-Alcance: Auditoría — Documentos de los votos al día, cuadre de las seis generales contra el BOE y cobertura por época publicada (M-A5-10, M-A5-12, M-A5-18)
+Alcance: Auditoría — Pruebas: red bloqueada en la suite y estado vivo separado del código (M-A1-13, M-A7-03)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-votos-docs-cuadre-cobertura.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2c38e3ae18a2cd6b5b3490ed1710dd58e0807e6a
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-pruebas-estado-vivo-red.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:13d410a7623072475a5266f0a63fd72f2267f304
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:2c38e3ae18a2cd6b5b3490ed1710dd58e0807e6a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1170 · [2026-12-18 — Auditoría — Pruebas: red bloqueada en la suite y estado vivo separado del código (M-A1-13, M-A7-03)](registro/2026-12-18_auditoria-pruebas-estado-vivo-red.md)
 - 1.0.1169 · [2026-12-18 — Auditoría — Documentos de los votos al día, cuadre de las seis generales contra el BOE y cobertura por época publicada (M-A5-10, M-A5-12, M-A5-18)](registro/2026-12-18_auditoria-votos-docs-cuadre-cobertura.md)
 - 1.0.1168 · [2026-12-18 — Auditoría — M01–M03 escriben de forma atómica y M03 valida antes de escribir; medidor de secciones multiparte; la clave de preparación cubre lo que importan M01–M03 (M-A2-08, M-A2-13, M-A2-20)](registro/2026-12-18_auditoria-m01-m03-atomico-multiparte.md)
 - 1.0.1167 · [2026-12-18 — Auditoría — Esquema JSON formal del contrato de territorio, validado en la CI y sin dependencias nuevas (M-A2-16)](registro/2026-12-18_auditoria-esquema-contrato.md)
