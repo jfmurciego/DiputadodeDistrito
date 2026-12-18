@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1158
+Versión: 1.0.1160
 Fecha: 2026-12-18
-Alcance: Auditoría — Tabla de tiempos del motor por territorio con alerta ×2 y benchmark de escala útil (M-A3-18, M-A3-10)
+Alcance: Auditoría — Puerta de cuadre de M07 con etiqueta honesta, siglas sin casar que fallan cerrado y conservación de votos declarada en el producto abierto (M-A5-04, M-A5-05, M-A5-06)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-tiempos-motor-escala.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3a9be8852cfab72a55f397ec0de8a26635790f03
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-cuadre-m07-siglas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:b2b128181505f04ecf9d5eddca8c6fb4cd85f18c
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:3a9be8852cfab72a55f397ec0de8a26635790f03
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1160 · [2026-12-18 — Auditoría — Puerta de cuadre de M07 con etiqueta honesta, siglas sin casar que fallan cerrado y conservación de votos declarada en el producto abierto (M-A5-04, M-A5-05, M-A5-06)](registro/2026-12-18_auditoria-cuadre-m07-siglas.md)
+- 1.0.1159 · [2026-12-18 — Auditoría — Adaptadores de entrada que fallan cerrado: EleccionesDB, generales de Infoelectoral y doble vuelta (M-A1-01, M-A1-04, M-A5-07)](registro/2026-12-18_auditoria-adaptadores-fallo-cerrado.md)
 - 1.0.1158 · [2026-12-18 — Auditoría — Tabla de tiempos del motor por territorio con alerta ×2 y benchmark de escala útil (M-A3-18, M-A3-10)](registro/2026-12-18_auditoria-tiempos-motor-escala.md)
 - 1.0.1157 · [2026-12-18 — Auditoría — Entradas: esquema del contrato electoral aplicado, contraste de población con el RD 1117/2025 e inventario de fuentes con estado controlado (M-A1-10, M-A1-07, M-A1-11)](registro/2026-12-18_auditoria-entradas-contrato-electoral-poblacion-inventario.md)
 - 1.0.1156 · [2026-12-18 — Auditoría — Pruebas que se saltan (no fallan) sin OR-Tools y sin depender del directorio; pyproject.toml en la raíz (M-A8-07, M-A8-10)](registro/2026-12-18_auditoria-pruebas-pyproject-skips.md)
