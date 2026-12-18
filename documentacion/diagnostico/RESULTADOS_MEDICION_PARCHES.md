@@ -74,3 +74,11 @@ Lectura: en siete territorios las heurísticas apagadas no cambian la aceptació
 | P33-P36, P39, P41 apagados a la vez | nac01, nac03, nac11, nac29, nac30, aut16 | 50013136199 | distintas del publicado | **B** (varios parches a la vez: no se atribuye a uno; en nac29 y nac30 el parche P23/P24 solo no cambia el mapa, así que el cambio viene de P33-P36/P41) |
 
 **Lectura.** Retirables sin tocar ningún mapa (A): P23, P24, P25, P26, P27, P38, P39 (en nac05) y P40 en cinco de siete territorios. Cambian el mapa (B, criterio del propietario): P28, P07, P60 y P40 en aut14. P33-P36 y P41 cambian mapas, pero sin atribuir a uno. Pendiente: P41 aislado en aut14 (necesario por M05), un run de control en aut16 y repetir P33/P34 por separado en nac29/nac30 para atribuir.
+
+## Control de aut14 sin apagados (18-12)
+
+Rama `claude/medicion-aut14-control` (igual que `main`), run 50401587913: P25 y P26 en verde, sin diagnóstico de rechazo de M05; huella del mapa `ebab4f6f…`.
+
+- Los runs de aut14 con P36 apagado (50379554150), P39 apagado (50390625480) y P40 apagado (50067952404) dan la **misma** huella `ebab4f6f…`: **A frente al control** para P36, P39 y P40 en aut14. Ninguno cambia el mapa.
+- La huella publicada (`2dc7a670…`, generación 49326090287) es distinta de la del control: la diferencia con lo publicado es **deriva del motor desde esa generación**, no efecto de esos parches. Esto matiza las filas «B» de aut14 de la tabla anterior (P40 en aut14, y los apagados de P33-P36/P39/P41 donde la huella distinta no se comparó con un control): para esos casos hay que comparar con el control de cada territorio, no con el publicado.
+- Con la `main` actual aut14 acepta M05 sin apagar nada (el 14-12 el run con P41 apagado dio 1 violación dura). Queda por repetir P41 apagado sobre la `main` actual para saber si sigue siendo necesario.
