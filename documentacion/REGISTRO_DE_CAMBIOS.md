@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1160
+Versión: 1.0.1162
 Fecha: 2026-12-18
-Alcance: Auditoría — Puerta de cuadre de M07 con etiqueta honesta, siglas sin casar que fallan cerrado y conservación de votos declarada en el producto abierto (M-A5-04, M-A5-05, M-A5-06)
+Alcance: Auditoría — Visor V4: etiquetas sin errores de consola, CSP y móvil (M-A6-03, M-A6-06, M-A6-09)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-cuadre-m07-siglas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b2b128181505f04ecf9d5eddca8c6fb4cd85f18c
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-visor-v4-consola-csp-movil.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f68819236897afc77847a14dbd7ad33fb8e0f4a4
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:b2b128181505f04ecf9d5eddca8c6fb4cd85f18c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1162 · [2026-12-18 — Auditoría — Visor V4: etiquetas sin errores de consola, CSP y móvil (M-A6-03, M-A6-06, M-A6-09)](registro/2026-12-18_auditoria-visor-v4-consola-csp-movil.md)
+- 1.0.1161 · [2026-12-18 — Auditoría — Tabla alternativa por distrito en el visor y procedencia registrada de los CSV de votos (M-A6-16, M-A6-18)](registro/2026-12-18_auditoria-visor-tabla-votos-procedencia.md)
 - 1.0.1160 · [2026-12-18 — Auditoría — Puerta de cuadre de M07 con etiqueta honesta, siglas sin casar que fallan cerrado y conservación de votos declarada en el producto abierto (M-A5-04, M-A5-05, M-A5-06)](registro/2026-12-18_auditoria-cuadre-m07-siglas.md)
 - 1.0.1159 · [2026-12-18 — Auditoría — Adaptadores de entrada que fallan cerrado: EleccionesDB, generales de Infoelectoral y doble vuelta (M-A1-01, M-A1-04, M-A5-07)](registro/2026-12-18_auditoria-adaptadores-fallo-cerrado.md)
 - 1.0.1158 · [2026-12-18 — Auditoría — Tabla de tiempos del motor por territorio con alerta ×2 y benchmark de escala útil (M-A3-18, M-A3-10)](registro/2026-12-18_auditoria-tiempos-motor-escala.md)
