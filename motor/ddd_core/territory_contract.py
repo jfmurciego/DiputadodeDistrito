@@ -3,9 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Puerta de admisión de contrato territorial
-VERSIÓN: 1.5.0
-NOMBRE DE VERSIÓN: K del catálogo de la elección (histórico por época)
-FECHA: 2026-11-16
+VERSIÓN: 1.6.0
+NOMBRE DE VERSIÓN: Admisión estricta: digest real de las fuentes y contrato M01-M03 cerrado
+FECHA: 2026-12-18
 ESTADO: vigente — R036
 QUÉ HACE: valida el contrato M01-M06 y comunica por separado si está autorizado, bloqueado o limitado a preflight.
 CAMBIOS: añade production_authorization coherente entre catálogo y contrato sin confundir validez estructural con permiso de ejecución.
@@ -21,7 +21,23 @@ CAMBIOS 1.5.0 (T-365, D-125): dimensión de elección en el catálogo: un contra
   (nivel y autorización) se sigue leyendo del maestro. La rama exige run_name y fichero `<t>_hAAAA_MM` y meta.year = año de la
   elección (un contrato vigente `<t>_<edición>.yaml` no puede usarla). Sin `historico_epoca` el resultado es idéntico al de 1.4.1.
 MOTIVO 1.5.0: decisión del Planificador (16-11): K por elección como dimensión del catálogo, no excepción suelta.
-ANTERIOR: legacy/ddd_core/territory_contract_v1.4.1_20261116.py
+CAMBIOS 1.6.0 (auditoría 18-12, M-A1-02 y M-A2-05): (1) `_manifest_paths` devuelve ruta→digest y, si la fuente del contrato existe,
+  su sha256 real debe ser uno de los digests declarados (manifiesto o `generation_state.source_inputs`): FUENTE_DIGEST_DISTINTO;
+  con el fichero ausente (la CI solo trae las partes del zip nacional) se admite como antes por checksum declarado; una ruta repetida
+  en el manifiesto con digests distintos es MANIFIESTO_RUTA_CONTRADICTORIA. (2) Contrato M01-M03 cerrado: claves de primer nivel y
+  de `modulos.modulo_01..03` conocidas (CONTRATO_CLAVE_RAIZ_DESCONOCIDA, MODULO_CLAVE_DESCONOCIDA); M02 exige `working_crs`
+  métrico (M02_WORKING_CRS_AUSENTE, M02_CRS_NO_METRICO; aut02 y aut07 no lo declaran y pasan con AVISO
+  M02_WORKING_CRS_AUSENTE_LEGADO), `predicate` admitido (M02_PREDICADO_NO_ADMITIDO), `min_shared_border_m` > 0 en modo tierra
+  (M02_FRONTERA_MINIMA_INVALIDA) y `max_precision_overlap_area_m2` (M02_SOLAPE_MAXIMO_INVALIDO); `validation.require_non_null_population`
+  no puede ser falso (POBLACION_NULA_PERMITIDA); `meta.source_population_year` = `resolved_source_contract.temporal.population_year` =
+  `io.input.population_cip.filters.year_value` (ANIO_POBLACION_INCOHERENTE); una plantilla `{x}` sin resolver en `io`, `modulos` o
+  `partitioning` (p. ej. `{run_nmae}`: `load_params_yaml` la deja literal) es PLANTILLA_DESCONOCIDA (M-A2-15, parte de admisión: `config.py`
+  no se toca, está en el cierre de la huella M05). No cambia ningún umbral ni criterio del motor: solo
+  exige que lo que M02 y M01 leen esté declarado, sea del tipo correcto y coherente. Los 224 contratos vivos con `modulos` siguen admitidos.
+MOTIVO 1.6.0: H-A1-11 (un manifiesto con digest 000…0 para un fichero existente se admitía) y H-A2-06 (9 de 16 mutaciones del contrato
+  de nac42 se admitían en silencio y se descubrían dentro de una ejecución).
+ANTERIOR: archivo/legacy/ddd_core/territory_contract_v1.5.0_20261218.py
+ANTERIOR (1.5.0): legacy/ddd_core/territory_contract_v1.4.1_20261116.py
 """
 from __future__ import annotations
 
@@ -59,6 +75,27 @@ STANDARD_LIMITS = {
 }
 K_SOURCES = {"norma", "formula", "decision_propia", "historico_no_registrado"}
 PRODUCTION_AUTHORIZATIONS = {"AUTHORIZED", "BLOCKED", "PREFLIGHT"}
+# Contrato M01-M03 cerrado (1.6.0). Lo que M01-M03 y los materializadores leen o escriben; una clave nueva se añade aquí a propósito.
+ROOT_KEYS = frozenset({
+    "meta", "io", "territory_contract", "modulos", "validation", "resolved_source_contract", "generation_state", "partitioning",
+})
+MODULE_KEYS = {
+    "modulo_01_preparar_base_territorial": frozenset({
+        "province_codes", "drop_missing_population", "out_geojson", "out_report", "tabla_equivalencias_secciones",
+    }),
+    "modulo_02_construir_adyacencias": frozenset({
+        "in_geojson", "id_field", "out_edges_jsonl", "predicate", "working_crs", "min_shared_border_m",
+        "max_precision_overlap_area_m2", "buffer_m", "simplify_m", "max_candidates", "log_every", "topology_bridges",
+        "bridge_admin_level_1_field", "bridge_admin_level_2_field",
+    }),
+    "modulo_03_construir_grafo": frozenset({"in_geojson", "in_edges_jsonl", "id_field", "pop_field", "out_graph_json", "out_report"}),
+}
+M02_PREDICATES = frozenset({"contact"})  # el único que usan los 224 contratos vivos; M02 soporta además touches e intersects
+# CRS métricos admitidos como `working_crs`: ETRS89-LAEA (3035), ETRS89/UTM 28N-31N y WGS 84/UTM 28N-31N. Sin pyproj en la puerta
+# (la CI de contratos solo instala PyYAML), la lista es cerrada; otro CRS métrico se añade aquí.
+METRIC_CRS = frozenset({3035, 25828, 25829, 25830, 25831, 32628, 32629, 32630, 32631})
+# Los dos contratos vivos que no declaran `working_crs` (M02 usa EPSG:25830 por defecto): aviso hasta que lo declaren.
+CONTRACTS_WITHOUT_WORKING_CRS = frozenset({"aut02", "aut07"})
 
 
 def _get(data: Mapping[str, Any], dotted: str, errors: list[str]) -> Any:
@@ -91,16 +128,126 @@ def _inside(root: Path, raw: Any) -> bool:
         return False
 
 
-def _manifest_paths(root: Path) -> set[Path]:
+def _display(root: Path, path: Path) -> str:
+    return str(path.relative_to(root)) if _inside(root, str(path)) else str(path)
+
+
+def _manifest_paths(root: Path, errors: list[str] | None = None) -> dict[Path, str]:
+    """Ruta resuelta → sha256 declarado en inputs/MANIFEST.sha256 (1.6.0: antes solo devolvía las rutas y descartaba el digest)."""
     manifest = root / "inputs" / "MANIFEST.sha256"
     if not manifest.is_file():
-        return set()
-    result = set()
+        return {}
+    result: dict[Path, str] = {}
     for line in manifest.read_text(encoding="utf-8").splitlines():
         parts = line.strip().split(maxsplit=1)
         if len(parts) == 2 and re.fullmatch(r"[0-9a-fA-F]{64}", parts[0]):
-            result.add((root / parts[1].lstrip("* ")).resolve())
+            path, digest = (root / parts[1].lstrip("* ")).resolve(), parts[0].lower()
+            if result.setdefault(path, digest) != digest and errors is not None:
+                errors.append(f"MANIFIESTO_RUTA_CONTRADICTORIA: {_display(root, path)} figura con digests distintos en inputs/MANIFEST.sha256")
     return result
+
+
+_SHA256_CACHE: dict[tuple[str, int, int], str] = {}
+
+
+def _sha256_file(path: Path) -> str:
+    stat = path.stat()
+    key = (str(path), stat.st_size, stat.st_mtime_ns)
+    if key not in _SHA256_CACHE:
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+        _SHA256_CACHE[key] = digest.hexdigest()
+    return _SHA256_CACHE[key]
+
+
+def _is_number(value: Any) -> bool:
+    return isinstance(value, (int, float)) and not isinstance(value, bool)
+
+
+def _year(value: Any) -> Any:
+    """Año comparable: entero si lo es (2025 y '2025' coinciden), el texto tal cual si no, None si falta."""
+    if value is None or value == "":
+        return None
+    try:
+        return int(str(value).strip())
+    except ValueError:
+        return str(value)
+
+
+_PLACEHOLDER = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
+TEMPLATE_SECTIONS = ("io", "modulos", "partitioning")  # lo que lleva rutas; `load_params_yaml` formatea todo el YAML
+
+
+def _unresolved_templates(node: Any, known: Any, where: str) -> list[tuple[str, str]]:
+    """(campo, nombre) de cada `{nombre}` que `load_params_yaml` dejó literal por no ser una plantilla conocida."""
+    found: list[tuple[str, str]] = []
+    if isinstance(node, Mapping):
+        for key, value in node.items():
+            found += _unresolved_templates(value, known, f"{where}.{key}")
+    elif isinstance(node, list):
+        for index, value in enumerate(node):
+            found += _unresolved_templates(value, known, f"{where}[{index}]")
+    elif isinstance(node, str):
+        found += [(where, name) for name in _PLACEHOLDER.findall(node) if name not in known]
+    return found
+
+
+def _admit_m01_m03(cfg: Mapping[str, Any], m: list[Mapping[str, Any]], errors: list[str], warnings: list[str]) -> None:
+    """M-A2-05: lo que M01-M03 leen del contrato ha de estar declarado, ser del tipo correcto y ser coherente (sin tocar umbrales)."""
+    for key in sorted(k for k in cfg if k != "_internal" and k not in ROOT_KEYS):
+        errors.append(f"CONTRATO_CLAVE_RAIZ_DESCONOCIDA: {key}")
+    for name, allowed in MODULE_KEYS.items():
+        for key in sorted(str(k) for k in (cfg.get("modulos") or {}).get(name, {}) if k not in allowed):
+            errors.append(f"MODULO_CLAVE_DESCONOCIDA: modulos.{name}.{key}")
+
+    known = (cfg.get("_internal") or {}).get("fmt") or {}
+    for section in TEMPLATE_SECTIONS:
+        for where, name in _unresolved_templates(cfg.get(section), known, section)[:5]:
+            errors.append(f"PLANTILLA_DESCONOCIDA: {where} usa {{{name}}}; plantillas conocidas: {sorted(known)}")
+
+    m02, territory = m[1], str((cfg.get("meta") or {}).get("territory_id") or "")
+    crs = m02.get("working_crs")
+    if crs in (None, ""):
+        if territory in CONTRACTS_WITHOUT_WORKING_CRS:
+            warnings.append(
+                "AVISO M02_WORKING_CRS_AUSENTE_LEGADO: modulos.modulo_02_construir_adyacencias no declara working_crs y M02 usa EPSG:25830 "
+                "por defecto; declarar el valor efectivo no cambia ninguna salida"
+            )
+        else:
+            errors.append("M02_WORKING_CRS_AUSENTE: modulos.modulo_02_construir_adyacencias.working_crs debe declararse (EPSG métrico)")
+    else:
+        code = re.fullmatch(r"EPSG:(\d+)", crs.strip(), re.IGNORECASE) if isinstance(crs, str) else None
+        if not code or int(code.group(1)) not in METRIC_CRS:
+            errors.append(f"M02_CRS_NO_METRICO: working_crs={crs!r}; admitidos EPSG:{sorted(METRIC_CRS)}")
+    predicate = m02.get("predicate")
+    if predicate not in (None, "") and predicate not in M02_PREDICATES:
+        errors.append(f"M02_PREDICADO_NO_ADMITIDO: predicate={predicate!r}; admitidos {sorted(M02_PREDICATES)}")
+    border = m02.get("min_shared_border_m")
+    land = str((cfg.get("territory_contract") or {}).get("topology_mode", "land")) == "land"  # igual que M02: «land» o sin declarar
+    if "min_shared_border_m" not in m02:
+        errors.append("M02_FRONTERA_MINIMA_INVALIDA: falta min_shared_border_m (M02 no tiene valor por defecto)")
+    elif not _is_number(border) or border < 0 or (land and border == 0):
+        errors.append(f"M02_FRONTERA_MINIMA_INVALIDA: min_shared_border_m={border!r} debe ser numérico {'y > 0' if land else 'y >= 0'}")
+    overlap = m02.get("max_precision_overlap_area_m2")
+    if not _is_number(overlap) or overlap < 0:
+        errors.append(f"M02_SOLAPE_MAXIMO_INVALIDO: max_precision_overlap_area_m2={overlap!r} debe declararse numérico y >= 0 (M02 suplía 1,0 sin decirlo)")
+
+    validation = cfg.get("validation") or {}
+    if isinstance(validation, Mapping) and "require_non_null_population" in validation and not validation["require_non_null_population"]:
+        errors.append(f"POBLACION_NULA_PERMITIDA: validation.require_non_null_population={validation['require_non_null_population']!r}")
+    years = [
+        ("meta.source_population_year", (cfg.get("meta") or {}).get("source_population_year")),
+        ("resolved_source_contract.temporal.population_year",
+         ((cfg.get("resolved_source_contract") or {}).get("temporal") or {}).get("population_year")),
+        ("io.input.population_cip.filters.year_value",
+         ((((cfg.get("io") or {}).get("input") or {}).get("population_cip") or {}).get("filters") or {}).get("year_value")),
+    ]
+    if years[0][1] in (None, ""):
+        errors.append("ANIO_POBLACION_INCOHERENTE: falta meta.source_population_year (M01 lo exige)")
+    elif len({_year(value) for _, value in years if _year(value) is not None}) > 1:
+        errors.append("ANIO_POBLACION_INCOHERENTE: " + ", ".join(f"{name}={value!r}" for name, value in years if value is not None))
 
 
 def _catalogue_entry(root: Path, territory_id: Any, errors: list[str]) -> Mapping[str, Any]:
@@ -260,6 +407,7 @@ def validate_production_contract(params_path: str | Path, *, expected_territory:
         for key in keys:
             if key not in m[index] or m[index].get(key) in (None, "", []):
                 errors.append(f"falta modulos.{MODULES[index]}.{key}")
+    _admit_m01_m03(cfg, m, errors, warnings)
 
     chains = [
         ("M01→M02 geometría", m[0].get("out_geojson"), m[1].get("in_geojson")),
@@ -367,9 +515,9 @@ def validate_production_contract(params_path: str | Path, *, expected_territory:
         errors.append("falta io.input.population_cip.paths")
     else:
         source_paths.extend(Path(str(x)).resolve() for x in population)
-    manifest_paths = _manifest_paths(root)
+    manifest_digests = _manifest_paths(root, errors)
 
-    dynamic_paths: set[Path] = set()
+    dynamic_digests: dict[Path, str] = {}
     generation_state = cfg.get("generation_state") or {}
     source_inputs = generation_state.get("source_inputs") if isinstance(generation_state, Mapping) else None
     if source_inputs not in (None, []):
@@ -389,16 +537,28 @@ def validate_production_contract(params_path: str | Path, *, expected_territory:
                     errors.append(f"generation_state.source_inputs SHA-256 inválido para {raw_path}")
                     continue
                 path = Path(raw_path).resolve()
-                if path in dynamic_paths:
+                if path in dynamic_digests:
                     errors.append(f"generation_state.source_inputs duplica ruta: {raw_path}")
                     continue
-                dynamic_paths.add(path)
+                dynamic_digests[path] = digest
 
-    if not manifest_paths and not dynamic_paths:
+    if not manifest_digests and not dynamic_digests:
         errors.append("falta procedencia verificable de fuentes: inputs/MANIFEST.sha256 o generation_state.source_inputs")
     for source in source_paths:
-        if source not in manifest_paths and source not in dynamic_paths:
-            errors.append(f"fuente sin checksum declarado: {source.relative_to(root) if _inside(root, str(source)) else source}")
+        if source not in manifest_digests and source not in dynamic_digests:
+            errors.append(f"fuente sin checksum declarado: {_display(root, source)}")
+        elif source.is_file():
+            # 1.6.0 (M-A1-02): con el fichero presente, su sha256 real ha de ser uno de los digests declarados. P20 instala en
+            # inputs/ el extracto del territorio (su sha va en generation_state.source_inputs) y el manifiesto sigue declarando
+            # el fichero nacional: por eso basta que case con uno. Ausente (la CI solo trae las partes del zip), no se compara.
+            declared = sorted({d for d in (manifest_digests.get(source), dynamic_digests.get(source)) if d})
+            try:
+                actual = _sha256_file(source)
+            except OSError as exc:
+                errors.append(f"FUENTE_ILEGIBLE: {_display(root, source)}: {exc.__class__.__name__}")
+                continue
+            if actual not in declared:
+                errors.append(f"FUENTE_DIGEST_DISTINTO: {_display(root, source)} declara sha256 {' o '.join(declared)} y el fichero tiene {actual}")
 
     canonical = json.dumps({k: v for k, v in cfg.items() if k != "_internal"}, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
     return {
