@@ -1,9 +1,10 @@
 # Política de K, límites y esquema territorial
 
-**Versión:** 1.0.0  
-**Fecha:** 2026-09-13  
+**Versión:** 1.1.0  
+**Fecha:** 2026-12-18  
 **Estado:** vigente — R036  
-**Anterior:** ninguno — documento nuevo
+**Anterior:** `archivo/legacy/docs/POLITICA_K_LIMITES_Y_ESQUEMA_v1.0.0_20261218.md`  
+**Motivo:** añade el contraste padrón/cifra oficial como dato medido (M-A2-10); no cambia ningún criterio.
 
 ## Decisión
 
@@ -30,3 +31,7 @@ Antes de M04 debe existir una decisión de K independiente del resultado. El ord
 ## Control ejecutable
 
 `motor/herramientas/validar_contrato_territorial.py` llama a `ddd_core.territory_contract` y rechaza esquema ambiguo, catálogo incoherente, K sin procedencia, límites excepcionales sin expediente o cadena M01–M06 incompleta. La validación no ejecuta módulos territoriales.
+
+## Contraste con la cifra oficial (dato medido)
+
+El K de los distritos usa la tabla INE 65034 (decisión del propietario) y el reparto de escaños, las cifras del RD 1117/2025. Medido en 2025 (`motor/configuracion/contraste_poblacion_seccion_2025_rd1117.csv`; sus 52 filas las recalcula `pruebas/tests/test_contraste_padron_oficial.py` desde la tabla 65034 y `motor/configuracion/poblacion_oficial_provincias_2025-01-01.csv`): por provincia, la diferencia 65034 − RD 1117 va de −0,39 %…+1,00 % (mínimo −0,391 % en Almería y Barcelona; máximo +0,999 % en Baleares) y en España es +0,028 %. Es un dato medido, no un criterio: la fuente de K y la tolerancia aprobada (≤1,5 % por provincia, ≤0,1 % en España) siguen siendo del propietario.
