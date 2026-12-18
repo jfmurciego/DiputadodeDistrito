@@ -743,6 +743,9 @@
   "test_validar_ejecucion_comprobaciones": 2.0,
   "test_neutralidad_dibujo": 6.0,
   "test_conservacion_votos_boe": 0.3,
-  "test_doble_vuelta_oraculo": 1.5
+  "test_doble_vuelta_oraculo": 1.5,
+  "test_motor2_frontera": 1.0,
+  "test_motor2_exacto_fuerza_bruta": 6.0,
+  "test_component_hamilton_desempate": 0.5
  }
 }

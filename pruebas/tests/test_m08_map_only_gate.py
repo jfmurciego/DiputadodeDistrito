@@ -80,6 +80,56 @@ class MapOnlyPopulationGateTests(unittest.TestCase):
             missing["electoral_data_status"],"NO_MATCHING_ELECTION_SECTIONS"
         )
 
+    def test_electoral_district_foreign_to_the_map_is_rejected(self):
+        # M-A8-01 (mutante M7 de la auditoría 18-12-2026): un distrito con votos que NO existe en el mapa no se descarta
+        # en silencio con el merge «left»: M08 para con ajenos_al_mapa (aunque el mapa esté completo).
+        districts=gpd.GeoDataFrame(
+            {"district_id":[39,1],"population":[2100,1500]},
+            geometry=[Point(0,0),Point(2,0)],crs="EPSG:25830",
+        )
+        results=pd.DataFrame({"district_id":[1,39,7],"total_votes":[700,400,90]})
+        with self.assertRaises(ValueError) as caught:
+            m08.integrate_results(districts,results)
+        self.assertEqual(
+            str(caught.exception),
+            "Cobertura distrital electoral incompleta: "
+            "sin_resultados=[], ajenos_al_mapa=['7'], excepciones_obsoletas=[]",
+        )
+
+    def test_foreign_district_is_rejected_even_when_a_missing_one_is_authorized(self):
+        districts=gpd.GeoDataFrame(
+            {"district_id":[39,1],"population":[2100,1500]},
+            geometry=[Point(0,0),Point(2,0)],crs="EPSG:25830",
+        )
+        results=pd.DataFrame({"district_id":[1,7],"total_votes":[700,90]})
+        with self.assertRaisesRegex(ValueError,r"sin_resultados=\[\], ajenos_al_mapa=\['7'\], excepciones_obsoletas=\[\]"):
+            m08.integrate_results(districts,results,allowed_missing_districts=["39"])
+
+    def test_authorization_for_a_district_that_has_results_is_rejected_as_obsolete(self):
+        districts=gpd.GeoDataFrame(
+            {"district_id":[39,1],"population":[2100,1500]},
+            geometry=[Point(0,0),Point(2,0)],crs="EPSG:25830",
+        )
+        results=pd.DataFrame({"district_id":[1,39],"total_votes":[700,400]})
+        with self.assertRaises(ValueError) as caught:
+            m08.integrate_results(districts,results,allowed_missing_districts=["39"])
+        self.assertEqual(
+            str(caught.exception),
+            "Cobertura distrital electoral incompleta: "
+            "sin_resultados=[], ajenos_al_mapa=[], excepciones_obsoletas=['39']",
+        )
+
+    def test_exact_coverage_integrates_every_district_as_available(self):
+        districts=gpd.GeoDataFrame(
+            {"district_id":[39,1],"population":[2100,1500]},
+            geometry=[Point(0,0),Point(2,0)],crs="EPSG:25830",
+        )
+        results=pd.DataFrame({"district_id":[1.0,39.0],"total_votes":[700,400]})
+        integrated=m08.integrate_results(districts,results)
+        self.assertEqual(list(integrated["district_id"]),["39","1"])
+        self.assertEqual(list(integrated["total_votes"]),[400,700])
+        self.assertEqual(set(integrated["electoral_data_status"]),{"AVAILABLE"})
+
     def test_runtime_materializer_does_not_enable_map_only_by_default(self):
         text=(ROOT/"motor/herramientas/materializar_contrato_electoral_runtime.py").read_text(encoding="utf-8")
         self.assertIn('"allow_declared_map_only_districts": False',text)
