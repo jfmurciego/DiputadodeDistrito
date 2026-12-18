@@ -288,6 +288,11 @@ class ConsolidationStatusCertificationIntegration(unittest.TestCase):
             self.assertEqual(certify.returncode, 0, certify.stdout + certify.stderr)
             self.assertIn(result["decision"], {"CERTIFIED", "CERTIFIED_WITH_GOVERNED_EXCEPTIONS"})
             self.assertEqual(result["errors"], [])
+            # M06 7.2.6: el diagnóstico real dice «MATERIALIZED» + checks_run y el estado de producción lo recoge sin cambiar la decisión.
+            self.assertEqual(diagnostic["structural_status"], "MATERIALIZED")
+            self.assertEqual(status["m06_structural_status"], "MATERIALIZED")
+            self.assertEqual(status["m06_checks_run"], diagnostic["checks_run"])
+            self.assertEqual(status["m06_tolerance_conformance"], diagnostic["tolerance_conformance"])
         finally:
             td.cleanup()
 

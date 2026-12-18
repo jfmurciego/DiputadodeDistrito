@@ -104,7 +104,8 @@ class M06PopulationDiagnosticTests(unittest.TestCase):
             self.assertTrue((root / "sections.geojson.zip").is_file())
             self.assertTrue((root / "summary.csv").is_file())
             diagnostic = json.loads((root / "diagnostic.json").read_text(encoding="utf-8"))
-            self.assertEqual(diagnostic["structural_status"], "PASS")
+            # M06 7.2.6 (auditoría M-A4CERT-16): el literal «PASS» pasa a «MATERIALIZED» + `checks_run`; el resto del diagnóstico no cambia.
+            self.assertEqual(diagnostic["structural_status"], "MATERIALIZED")
             self.assertEqual(diagnostic["population_conformance"], "NON_CONFORMING")
             self.assertFalse(diagnostic["conformance_declared"])
             self.assertEqual(diagnostic["hard_population_violations"], 2)
