@@ -1,9 +1,10 @@
 # Visor público MapLibre
 
-Versión: 1.3.0
-Anterior: archivo/legacy/visor/README_v1.2.0_20261218.md
+Versión: 1.4.0
+Anterior: archivo/legacy/visor/README_v1.3.0_20261218.md
+Cambios 1.4.0 (M-A6-05): el registro que lee el visor es el real (`data/viewer-results.json`, generado desde `publicaciones_visor.json`); `productos_publicos.json` es solo el catálogo histórico.
 
-El visor consume un registro declarativo en motor/orchestracion/productos_publicos.json. Cada producto indica fuente canónica, cardinalidad, ruta y estado de publicabilidad. El navegador transforma EPSG:25830 a WGS84 sólo para dibujar. No recalcula M01–M06 ni modifica geometrías.
+El visor lee `data/viewer-results.json`, que la publicación (P40, `motor/herramientas/preparar_visor_ejecucion.py`) genera desde el registro `motor/orchestracion/publicaciones_visor.json`. Cada producto indica fuente canónica, cardinalidad, ruta y estado de publicabilidad. Si ese fichero no está, cae al catálogo histórico `data/public-products.json`, que P90 genera desde `motor/orchestracion/productos_publicos.json` (hoy solo Aragón y Castilla y León, ambos `BLOCKED`). El navegador transforma EPSG:25830 a WGS84 sólo para dibujar. No recalcula M01–M06 ni modifica geometrías.
 
 Los mapas visibles son vistas técnicas auditables. `PASS` acredita geometría y empaquetado; no equivale a autorización de publicación política. La decisión se rige por `documentacion/POLITICA_PUBLICABILIDAD.md`.
 

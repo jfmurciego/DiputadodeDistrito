@@ -1,8 +1,10 @@
 # Protocolo de ejecución asíncrona DDD
 
-**Versión:** 1.0.0  
+**Versión:** 1.0.1  
 **Estado:** vigente  
-**Canal de finalización:** issue #5, `DDD — Orquestación asíncrona`
+**Anterior:** archivo/legacy/docs/ORQUESTACION/PROTOCOLO_EJECUCION_ASINCRONA_v1.0.0_20261218.md  
+**Cambios 1.0.1:** se retira el canal de la issue fija: ningún workflow publica ya el resultado ni menciona a nadie (el workflow de notificación de lote se retiró en T-149). Auditoría del 18-12-2026 (M-A7-15).  
+**Canal de finalización:** ninguno automático; el aviso de CI que existe es el issue «Batería nocturna de main en rojo» (`documentacion/ORQUESTACION/CONFIGURACION_NOTIFICACIONES_CORREO.md`)
 
 ## Principio
 
@@ -13,8 +15,8 @@ GitHub Actions ejecuta; ChatGPT prepara y reanuda. Nunca se mantiene una sesión
 1. ChatGPT prepara un lote autocontenido: cambios, workflow, criterios de aceptación y reversibilidad.
 2. Se lanza una única ejecución pesada, que incluye preflight, cálculo, validación, persistencia de evidencia y resumen.
 3. ChatGPT termina inmediatamente y actualiza `PUNTO_REENGANCHE.md`.
-4. El workflow de finalización publica el resultado en issue #5 y menciona a `@jfmurciego`.
-5. Tras el correo de GitHub, el siguiente chat se reanuda desde el punto registrado.
+4. (Retirado en T-149: ningún workflow de finalización publica ya el resultado ni menciona a nadie.)
+5. El siguiente chat se reanuda desde el punto registrado.
 
 ## Reglas
 
@@ -27,4 +29,4 @@ GitHub Actions ejecuta; ChatGPT prepara y reanuda. Nunca se mantiene una sesión
 
 ## Notificación por correo
 
-El repositorio publica una mención en el issue #5 al terminar cada workflow registrado. GitHub entrega esa notificación por correo si la cuenta tiene activados los avisos de *participación y menciones* y el usuario está suscrito al issue.
+Ningún workflow menciona ya a nadie en un issue al terminar. Cómo asegurar el correo de lo que sí se avisa: `documentacion/ORQUESTACION/CONFIGURACION_NOTIFICACIONES_CORREO.md`.

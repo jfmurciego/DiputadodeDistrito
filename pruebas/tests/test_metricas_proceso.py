@@ -126,7 +126,7 @@ class Generacion(unittest.TestCase):
             e.mkdir(parents=True)
             (e / "1.json").write_text(json.dumps({"territory_id": "congreso_huesca", "territory_name": "Congreso Huesca", "workflow_run_id": 1}))
             r = mp.generar(api, Path(d), 30, 5, 5, ahora=ahora)
-        p = r["ejecuciones_00"]
+        p = r["ejecuciones_00_serie_antigua"]  # M-A7-14: la serie anterior (por territorio) se conserva con otro nombre; `ejecuciones_00` es la definición única
         self.assertEqual([f["territorio"] for f in p["por_territorio"]], ["congreso_huesca"])
         self.assertEqual(p["por_territorio"][0]["intentos_hasta_exito"], 2)
         self.assertEqual(r["cache"]["territorio_por_run"], {"11": "congreso_huesca"})

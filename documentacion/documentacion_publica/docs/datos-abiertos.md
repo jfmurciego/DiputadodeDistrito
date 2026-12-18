@@ -3,7 +3,8 @@
 Los datos publicados viven en [`../datos/`](../datos/INDEX.json) (paquete por provincia):
 
 - `distritos.geojson`: distritos del producto territorial certificado (P26, CRS84).
-- `resultados.csv`: ganador por distrito en las generales de 2023. Solo consta el ganador, no los votos de cada partido.
+- `resultados.csv`: ganador por distrito en las generales de 2023. Solo consta el ganador.
+- `votos/`: votos de cada partido por distrito (`votos_partido_distrito.csv`) y composición de cada distrito (`composicion_distrito.csv`). Solo en el paquete publicado; `datapackage.json` describe cada fichero.
 - `distrito-<n>.html`: ficha estática del distrito.
 - `INDEX.json`: run de origen, `blob_sha` y sha256 de cada fichero.
 

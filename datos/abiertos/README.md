@@ -5,9 +5,11 @@ Paquete por provincia (52 provincias nacionales completas) con:
 - `<territorio>/distritos.geojson`: distritos del producto territorial M06 publicado (EPSG:4326 / CRS84), con la propiedad `distrito` (1..K) en lugar
   del `district_id` interno del motor; `INDEX.json` lleva su sha256 (`geojson.sha256`) y el del GeoJSON M06 de origen (`sha256_origen`).
 - `<territorio>/resultados.csv`: ganador por distrito en las elecciones generales de 2023 (congreso) (columnas: distrito, poblacion,
-  votos_totales, ganador, votos_ganador, porcentaje_ganador). Solo consta el ganador, no los votos de cada partido.
+  votos_totales, ganador, votos_ganador, porcentaje_ganador). Solo consta el ganador.
 - `<territorio>/distrito-<n>.html`: ficha estática del distrito. Los distritos se numeran de 1 a K en cada provincia
   (no existe el distrito 0); hasta la versión 1.0 del paquete se numeraban desde 0 (`distrito-0.html` pasa a ser `distrito-1.html`, etc.).
+- `votos/` (solo en el paquete publicado, no en el repositorio): `votos_partido_distrito.csv` (votos de cada partido por distrito) y `composicion_distrito.csv`;
+  `datapackage.json` describe cada fichero.
 - `INDEX.json`: por territorio, run de origen, `blob_sha` del producto en git, sha256 del ZIP de origen, del GeoJSON y del CSV.
 
 ## Licencia

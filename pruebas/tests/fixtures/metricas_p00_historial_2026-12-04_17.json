@@ -1,0 +1,865 @@
+{
+"_fuente": "Runs de p00-campana.yml del 2026-12-04 al 2026-12-17 (83 workflow_dispatch y 3 pull_request) tal como los lista la API de GitHub Actions; campos recortados. Congelado el 2026-12-18 (auditoría A7).",
+"runs": [
+{
+"conclusion": "success",
+"created_at": "2026-12-04T00:09:05Z",
+"display_title": "P00 Campaña · campaña · nac47,nac25 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47233763337,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-04T03:30:32Z",
+"display_title": "P00 Campaña · campaña · nac45,nac35 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47259703909,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-04T05:19:15Z",
+"display_title": "P00 Campaña · campaña · nac35 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47272988089,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-04T14:04:55Z",
+"display_title": "T-598b: P10, P20, P30 y la cadena de P00 escriben su producto en R2 con identidad canónica",
+"event": "pull_request",
+"head_branch": "t598b-r2-identidad",
+"id": 47350162943,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-04T14:34:32Z",
+"display_title": "T-598b: P10, P20, P30 y la cadena de P00 escriben su producto en R2 con identidad canónica",
+"event": "pull_request",
+"head_branch": "t598b-r2-identidad",
+"id": 47355395589,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-04T15:14:11Z",
+"display_title": "P00 Campaña · campaña · prueba de humo",
+"event": "pull_request",
+"head_branch": "t598b-r2-identidad",
+"id": 47362554322,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-04T15:38:51Z",
+"display_title": "P00 Campaña · campaña · aut18,aut19 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47367120519,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-05T10:02:20Z",
+"display_title": "P00 Campaña · campaña · aut18,aut19 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47507292269,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-05T11:43:38Z",
+"display_title": "P00 Campaña · campaña · aut03 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47515932498,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-05T12:28:51Z",
+"display_title": "P00 Campaña · campaña · aut03 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47519861522,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-05T14:07:43Z",
+"display_title": "P00 Campaña · campaña · aut03 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47528751282,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-05T16:27:42Z",
+"display_title": "P00 Campaña · campaña · aut03 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47542153579,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-05T18:13:34Z",
+"display_title": "P00 Campaña · campaña · aut02,aut07,aut12,aut17 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47552418059,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-05T19:04:04Z",
+"display_title": "P00 Campaña · campaña · aut02,aut07,aut12 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47557396352,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-06T01:04:51Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47591188393,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-06T02:33:04Z",
+"display_title": "P00 Campaña · campaña · aut18,aut19 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47598808416,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-06T22:55:24Z",
+"display_title": "P00 Campaña · campaña · aut17 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47713023418,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-07T00:13:32Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47720959235,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-07T01:11:23Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47727356252,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-07T07:41:27Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47773874520,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-07T10:03:52Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47796315674,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-07T11:11:34Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47807602073,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-07T12:40:45Z",
+"display_title": "P00 Campaña · campaña · aut18 · legislatura vigente · Solo comprobar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47822544677,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-07T21:59:46Z",
+"display_title": "P00 Campaña · campaña · aut18 · legislatura vigente · Solo comprobar",
+"event": "workflow_dispatch",
+"head_branch": "claude/t754b-motor-paso2",
+"id": 47929104757,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-07T22:34:13Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 47935456806,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-08T09:28:29Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48029759966,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-08T10:08:58Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48036678808,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-08T10:57:08Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48044887719,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-08T11:00:56Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11,nac28_h2019_11,nac08_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48045495281,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-08T11:34:45Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48051116274,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-08T12:55:49Z",
+"display_title": "P00 Campaña · campaña · nac28_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48064704617,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-08T14:48:04Z",
+"display_title": "P00 Campaña · campaña · nac28_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48085730169,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-08T18:13:22Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2019-11 · Solo comprobar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48127586418,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-08T18:15:48Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48128077444,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-08T19:39:52Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48144711177,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-08T21:29:53Z",
+"display_title": "P00 Campaña · campaña · nac01_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48165837257,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-08T21:34:00Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48166640465,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-09T00:20:21Z",
+"display_title": "P00 Campaña · campaña · nac12_h2019_11,nac14_h2019_11,nac27_h2019_11,nac32_h2019_11,nac49_h2019_11,nac50_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48195105330,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-09T00:37:37Z",
+"display_title": "P00 Campaña · campaña · nac12_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48197699904,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T02:43:48Z",
+"display_title": "P00 Campaña · campaña · nac12_h2019_11 · generales 2019-11 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48215397852,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T02:47:06Z",
+"display_title": "P00 Campaña · campaña · nac12_h2019_11,nac14_h2019_11,nac27_h2019_11,nac32_h2019_11,nac49_h2019_11,nac50_h2019_11 · generales 2019-11 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48215827985,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-09T02:54:43Z",
+"display_title": "P00 Campaña · campaña · nac22_h2019_04 · generales 2019-04 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48216804751,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T02:57:03Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2019-04 · Solo comprobar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48217096882,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T03:00:18Z",
+"display_title": "P00 Campaña · campaña · nac02_h2019_04 · generales 2019-04 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48217500817,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T03:03:24Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2019-04 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48217914128,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T03:22:40Z",
+"display_title": "P00 Campaña · campaña · nac01_h2016_06 · generales 2016 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48220407701,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T03:26:18Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2016 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48220867743,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T03:45:34Z",
+"display_title": "P00 Campaña · campaña · nac01_h2015_12 · generales 2015 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48223301890,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T03:48:40Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2015 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48223684009,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-09T04:22:06Z",
+"display_title": "P00 Campaña · campaña · nac03_h2011_11,nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48227939710,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T04:25:00Z",
+"display_title": "P00 Campaña · campaña · nac01_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48228306936,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T04:29:50Z",
+"display_title": "P00 Campaña · campaña · congreso · generales 2011 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48228905122,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-09T05:24:09Z",
+"display_title": "P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48235734066,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T05:28:16Z",
+"display_title": "P00 Campaña · campaña · nac24_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48236249313,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T05:31:55Z",
+"display_title": "P00 Campaña · campaña · nac27_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48236721404,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T05:35:02Z",
+"display_title": "P00 Campaña · campaña · nac32_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48237115470,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-09T05:38:09Z",
+"display_title": "P00 Campaña · campaña · nac33_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48237507597,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-09T23:36:28Z",
+"display_title": "P00 Campaña · campaña · nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48432068607,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-10T04:11:22Z",
+"display_title": "P00 Campaña · campaña · nac24_h2011_11,nac27_h2011_11,nac32_h2011_11,nac33_h2011_11 · generales 2011 · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48470057412,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-10T12:54:42Z",
+"display_title": "P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48550527808,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-10T23:58:16Z",
+"display_title": "P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48677320047,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-11T22:48:27Z",
+"display_title": "P00 Campaña · campaña · nac03 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48892352009,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-11T22:53:54Z",
+"display_title": "P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48893149159,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-11T23:11:33Z",
+"display_title": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Solo comprobar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote1",
+"id": 48895707151,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-11T23:21:55Z",
+"display_title": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote1",
+"id": 48897200299,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-12T00:05:40Z",
+"display_title": "P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48903128768,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-12T08:50:41Z",
+"display_title": "P00 Campaña · campaña · nac03_h2011_11 · generales 2011 · Ensayo en seco de la época",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 48954432716,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-12T19:35:34Z",
+"display_title": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote1",
+"id": 49017051081,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-12T19:53:18Z",
+"display_title": "P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 49018862259,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-12T22:10:34Z",
+"display_title": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote1",
+"id": 49032700081,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-14T10:32:27Z",
+"display_title": "P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 49265991381,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-14T11:01:51Z",
+"display_title": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote1",
+"id": 49271123530,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-14T12:47:59Z",
+"display_title": "P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 49289755211,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-14T13:19:39Z",
+"display_title": "P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 49295648121,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "success",
+"created_at": "2026-12-14T15:46:42Z",
+"display_title": "P00 Campaña · campaña · aut08,aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "main",
+"id": 49326090287,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-14T18:00:56Z",
+"display_title": "P00 Campaña · campaña · aut01,aut14,nac29,nac30,nac08,nac11,nac36,nac35,congreso350_malaga,congreso350_murcia,congreso350_barcelona,congreso350_cadiz,congreso350_pontevedra · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote1",
+"id": 49354867587,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-16T09:46:39Z",
+"display_title": "P00 Campaña · campaña · aut01,aut09,aut10,aut16,aut19,nac11,congreso350_cadiz,nac07,aut02 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote2",
+"id": 49767531660,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-16T11:52:41Z",
+"display_title": "P00 Campaña · campaña · aut19 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote2",
+"id": 49790219319,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T07:32:30Z",
+"display_title": "P00 Campaña · campaña · aut19 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote2",
+"id": 50001625803,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T08:44:42Z",
+"display_title": "P00 Campaña · campaña · nac30,aut14,nac29,nac03,nac01,aut16,nac05,nac11 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-lote3",
+"id": 50013136199,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T10:03:42Z",
+"display_title": "P00 Campaña · campaña · aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-aut14-p41",
+"id": 50027162324,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T10:04:05Z",
+"display_title": "P00 Campaña · campaña · aut14,nac29,nac11,nac03,nac08,nac36,aut16 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-p40",
+"id": 50027232240,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T12:03:56Z",
+"display_title": "P00 Campaña · campaña · aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-aut14-p41",
+"id": 50048440565,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T12:45:52Z",
+"display_title": "P00 Campaña · campaña · aut14 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-aut14-p33",
+"id": 50056051855,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T13:48:57Z",
+"display_title": "P00 Campaña · campaña · aut14,nac29,nac11,nac03,nac08,nac36,aut16 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-p40",
+"id": 50067952404,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+},
+{
+"conclusion": "failure",
+"created_at": "2026-12-17T15:52:35Z",
+"display_title": "P00 Campaña · campaña · nac28 · legislatura vigente · Comprobar y lanzar",
+"event": "workflow_dispatch",
+"head_branch": "claude/medicion-p38",
+"id": 50093937594,
+"path": ".github/workflows/p00-campana.yml",
+"run_attempt": 1
+}
+]
+}
