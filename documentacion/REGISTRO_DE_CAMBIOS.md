@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1179
+Versión: 1.0.1181
 Fecha: 2026-12-18
-Alcance: Motor de mapas — Control de aut14 de la medición de parches
+Alcance: Auditoría — M02 escribe el texto de las pasarelas tal como se declara, sin la ruta del checkout (hallazgo H1 de la comprobación de equivalencia)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_claude-control-aut14.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:1878c04d72811aa9647b203c3549849ddda91c1f
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-m02-texto-pasarela-declarado.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:8cb5a81f90b0b9bb198b80cd9db800fffc126dff
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:1878c04d72811aa9647b203c3549849ddda91c1f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1181 · [2026-12-18 — Auditoría — M02 escribe el texto de las pasarelas tal como se declara, sin la ruta del checkout (hallazgo H1 de la comprobación de equivalencia)](registro/2026-12-18_auditoria-m02-texto-pasarela-declarado.md)
+- 1.0.1180 · [2026-12-18 — Auditoría — Un solo lector de geodatos en M02, M03 y M06, con registro del lector usado (M-A8-18)](registro/2026-12-18_auditoria-lector-geodatos-unico.md)
 - 1.0.1179 · [2026-12-18 — Motor de mapas — Control de aut14 de la medición de parches](registro/2026-12-18_claude-control-aut14.md)
 - 1.0.1178 · [2026-12-18 — Auditoría — Verificador independiente desde `datos/abiertos`: ganador y doble vuelta reproducidos por un tercero, con lo que no se puede comprobar dicho (M-A5-11)](registro/2026-12-18_auditoria-verificar-desde-abiertos.md)
 - 1.0.1177 · [2026-12-18 — Auditoría — Medición del CRS de trabajo, `source` de los puentes comprobable y sin `shell=True` en `evaluar_oro` (M-A2-19, M-A2-14, M-A8-17)](registro/2026-12-18_auditoria-crs-puentes-evaluar-oro.md)
