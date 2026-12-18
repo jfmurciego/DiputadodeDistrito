@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1146
+Versión: 1.0.1147
 Fecha: 2026-12-18
-Alcance: Auditoría — Integridad de R2 y de los blobs del registro, solo lectura (M-A9GOB-06, M-A6-10)
+Alcance: Auditoría — Entradas desde fuente robustas, documentación del motor al día y descargas manuales vivas (M-A3-13, M-A3-19, M-A1-03)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-integridad-r2-blobs.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:99ef89a88d7e8193218a330558c4cdebe776e814
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-entradas-docs-descargas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:433080e4f89b88d302fa159039d93f7928347473
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:99ef89a88d7e8193218a330558c4cdebe776e814
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1147 · [2026-12-18 — Auditoría — Entradas desde fuente robustas, documentación del motor al día y descargas manuales vivas (M-A3-13, M-A3-19, M-A1-03)](registro/2026-12-18_auditoria-entradas-docs-descargas.md)
 - 1.0.1146 · [2026-12-18 — Auditoría — Integridad de R2 y de los blobs del registro, solo lectura (M-A9GOB-06, M-A6-10)](registro/2026-12-18_auditoria-integridad-r2-blobs.md)
 - 1.0.1145 · [2026-12-18 — Auditoría — Cifras vivas del artículo y recálculo del contraste padrón/oficial (M-A9GOB-11, M-A2-10)](registro/2026-12-18_auditoria-cifras-vivas.md)
 - 1.0.1144 · [2026-12-18 — Auditoría — Verificador de terceros de lo publicado, fase 1 (M-A4CERT-09)](registro/2026-12-18_auditoria-verificar-publicado.md)
