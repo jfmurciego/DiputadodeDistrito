@@ -206,6 +206,7 @@ class ConsumidoresDeKinds(unittest.TestCase):
         'motor/herramientas/inventario_ids_no_canonicos.py',
         'motor/herramientas/legislatura_vigente.py',
         'motor/herramientas/linaje_m06_m08.py',
+        'motor/herramientas/matriz_reconstruccion.py',  # M-A9GOB-13: solo cuenta los `canonical_m06` por run (blob_sha); no elige vigentes ni toca `historico_*`
         'motor/herramientas/p50_resolver.py',
         'motor/herramientas/p70_resolver.py',
         'motor/herramientas/p75_doble_vuelta_r2.py',

@@ -2,12 +2,18 @@
 """Métricas del proceso (T-65): 00 a la primera, minutos de Actions, PR y CI, coste de agentes.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.5
-CAMBIOS: 1.2.5 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/herramientas/metricas_proceso_v1.2.4_20261207.py
-NOMBRE DE VERSIÓN: Métricas del proceso con porcentaje de motor por territorio y presupuesto de tiempo
-FECHA: 2026-12-07
+VERSIÓN: 1.3.0
+CAMBIOS: 1.3.0 (M-A7-14): definición única de «éxito a la primera» de P00. Clave = (territorios del lanzamiento, elección); numerador = claves cuyo PRIMER run de
+  «Comprobar y lanzar» desde `main` acaba en éxito; fuera los ensayos («Solo comprobar», «Ensayo en seco de la época»), la prueba de humo, las ramas que no son `main`
+  (entre ellas `claude/medicion-*`) y los runs cancelados u omitidos. Se publican también el éxito eventual (alguna vez) y el éxito por run. `ejecuciones_00` pasa a ser esa
+  medida (con los campos que ya lee `web/dashboard/metricas.html`); la serie anterior (T-65, T-633) se conserva sin cambios en `ejecuciones_00_serie_antigua`. El resto, idéntico.
+MOTIVO 1.3.0: auditoría del 18-12-2026 (M-A7-14): 18,3 % (propia) frente a 32 % y 44 % según la definición; mezclaba ensayos y ramas de medición, y la meta del 60 % no era auditable.
+ANTERIOR: archivo/legacy/herramientas/metricas_proceso_v1.2.5_20261218.py
+NOMBRE DE VERSIÓN: Métricas del proceso con definición única de «éxito a la primera» de P00
+FECHA: 2026-12-18
 ESTADO: candidato
+CAMBIOS 1.2.5 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR (1.2.5): archivo/legacy/herramientas/metricas_proceso_v1.2.4_20261207.py
 CAMBIOS 1.2.3: T-633 (D-243): «00 a la primera» se mide con las ejecuciones de p00-campana.yml («P00 Campaña»), no con la 00 borrada
   (ejecucion-completa-proyecto.yml). Filtro extraído a `runs_de_00`. El resto, idéntico.
 ANTERIOR (1.2.3): archivo/legacy/herramientas/metricas_proceso_v1.2.3_20261202.py
@@ -33,7 +39,9 @@ CAMBIOS 1.2.1: T-596 (D-239), el run de CI pasa a llamarse «PAUT Automáticos»
 ANTERIOR (1.2.0): archivo/legacy/herramientas/metricas_proceso_v1.1.2_20261130.py
 QUÉ HACE: con la API REST de GitHub (stdlib; token de GH_TOKEN/GITHUB_TOKEN, o `gh api` si no hay) y los ficheros del
   repo escribe motor/orchestracion/metricas_proceso.json (y un espejo opcional para el dashboard):
-  - 00 por territorio: intentos hasta el primer éxito y % que pasan a la primera, por semana. El territorio sale de
+  - «Éxito a la primera» de P00 (`ejecuciones_00`, M-A7-14): clave = (territorios del lanzamiento, elección); a la primera = el primer run de
+    «Comprobar y lanzar» desde `main` acaba en éxito; también el éxito eventual y el éxito por run (ver `calcular_exito_primera`).
+  - Serie anterior (`ejecuciones_00_serie_antigua`): 00 por territorio, intentos hasta el primer éxito y % que pasan a la primera, por semana. El territorio sale de
     (1) el run-name, (2) motor/territorios/*/evidencia/ejecuciones_completas/<run>.json, (3) la línea `TERRITORY:` del job
     «Planificar» (máximo --max-logs descargas por ejecución; lo resuelto se conserva en `cache`). Cuentan también los
     runs encadenados de github-actions[bot]; cancelados y omitidos no son intentos.
@@ -347,6 +355,90 @@ def calcular_00(runs_00, territorios):
     }
 
 
+# M-A7-14: definición única de «éxito a la primera» de P00. Ejemplo de título:
+# «P00 Campaña · campaña · aut02, aut07 · legislatura vigente · Comprobar y lanzar» (los modos son los tres de la «Qué hacer» de p00-campana.yml).
+RUN_NAME_LANZAMIENTO = re.compile(r"^P00 Campaña · campaña · (.+?) · (.+) · (Solo comprobar|Comprobar y lanzar|Ensayo en seco de la época)$")
+MODO_LANZAMIENTO = "Comprobar y lanzar"
+RAMA_LANZAMIENTO = "main"
+PREFIJO_RAMA_MEDICION = "claude/medicion-"
+DEFINICION_EXITO = ("clave = (territorios del lanzamiento, elección); a la primera = el primer run de «Comprobar y lanzar» desde main "
+                    "acaba en éxito; fuera ensayos, prueba de humo, ramas distintas de main y runs cancelados u omitidos")
+
+
+def clave_lanzamiento(titulo):
+    """(territorios ordenados, elección, modo) del run-name de P00 Campaña; None si el título no es de una campaña."""
+    m = RUN_NAME_LANZAMIENTO.match(titulo or "")
+    if not m:
+        return None
+    territorios = ", ".join(sorted({x.strip() for x in m.group(1).split(",") if x.strip()}))
+    return territorios, m.group(2), m.group(3)
+
+
+def _pct(a, b):
+    return round(100 * a / b, 1) if b else None
+
+
+def calcular_exito_primera(runs):
+    """Definición única de «éxito a la primera» de P00 (M-A7-14). Clave = (territorios del lanzamiento, elección): el lote tal como
+    se lanzó, ordenado; numerador = claves cuyo primer run de «Comprobar y lanzar» desde `main` acaba en éxito (un run relanzado,
+    `run_attempt` > 1, no es a la primera). Excluye ensayos, prueba de humo, ramas distintas de `main` (incluidas
+    `claude/medicion-*`), runs no terminales (cancelados, omitidos) y títulos que no son de campaña. Publica también el éxito
+    eventual (alguna vez) y el éxito por run."""
+    por_clave, excluidos = defaultdict(list), defaultdict(int)
+    for r in sorted(runs, key=lambda x: (x["created_at"], x["id"])):
+        if not (r.get("path") or "").endswith(WF_00) or r.get("event") in EVENTOS_NO_00:
+            continue  # otro workflow, o la prueba de humo (pull_request): no es un lanzamiento
+        k = clave_lanzamiento(r.get("display_title"))
+        if k is None:
+            excluidos["sin_clave"] += 1
+        elif k[2] != MODO_LANZAMIENTO:
+            excluidos["ensayos"] += 1
+        elif (r.get("head_branch") or "") != RAMA_LANZAMIENTO:
+            excluidos["rama_de_medicion" if (r.get("head_branch") or "").startswith(PREFIJO_RAMA_MEDICION) else "otra_rama"] += 1
+        elif r.get("conclusion") not in TERMINALES:
+            excluidos["cancelados_u_omitidos"] += 1
+        else:
+            por_clave[(k[0], k[1])].append(r)
+    filas, semanas = [], defaultdict(lambda: {"claves": 0, "primera": 0, "runs": 0, "runs_ok": 0})
+    for (territorios, eleccion), rs in sorted(por_clave.items()):
+        ok = next((i for i, r in enumerate(rs) if r["conclusion"] == "success"), None)
+        intentos = None if ok is None else sum(r.get("run_attempt") or 1 for r in rs[:ok + 1])  # un relanzamiento del mismo run es otro intento
+        s = semana(rs[0]["created_at"])
+        filas.append({"territorios": territorios, "eleccion": eleccion, "semana_inicio": s, "runs": len(rs),
+                      "intentos_hasta_exito": intentos, "a_la_primera": intentos == 1, "con_exito": ok is not None})
+        semanas[s]["claves"] += 1
+        semanas[s]["primera"] += int(intentos == 1)
+        for r in rs:
+            sr = semana(r["created_at"])
+            semanas[sr]["runs"] += 1
+            semanas[sr]["runs_ok"] += int(r["conclusion"] == "success")
+    n = len(filas)
+    a_la_primera = sum(f["a_la_primera"] for f in filas)
+    con_exito = [f for f in filas if f["con_exito"]]
+    n_runs = sum(f["runs"] for f in filas)
+    runs_ok = sum(v["runs_ok"] for v in semanas.values())
+    por_semana = [{"semana": s, "claves": v["claves"], "territorios": v["claves"], "primera": v["primera"],
+                   "pct_a_la_primera": _pct(v["primera"], v["claves"]), "runs": v["runs"], "runs_ok": v["runs_ok"],
+                   "pct_runs_ok": _pct(v["runs_ok"], v["runs"])} for s, v in sorted(semanas.items())]
+    return {
+        "definicion": DEFINICION_EXITO,
+        "objetivo_pct_a_la_primera": OBJETIVO_PRIMERA,
+        "claves": n,
+        "territorios": n,  # nombre que lee web/dashboard/metricas.html: aquí es el número de claves
+        "a_la_primera": a_la_primera,
+        "con_exito": len(con_exito),
+        "pct_a_la_primera": _pct(a_la_primera, n),
+        "pct_eventual": _pct(len(con_exito), n),
+        "runs": n_runs,
+        "runs_ok": runs_ok,
+        "pct_por_run": _pct(runs_ok, n_runs),
+        "intentos_medianos_hasta_exito": mediana([f["intentos_hasta_exito"] for f in con_exito]),
+        "excluidos": dict(sorted(excluidos.items())),
+        "por_semana": por_semana,
+        "por_clave": filas,
+    }
+
+
 def desglose_de_jobs(jobs):
     """[minutos de pasos, de motor, de entorno] de un run (suma de pasos; los jobs saltados no cuentan)."""
     tot = mot = ent = 0.0
@@ -560,7 +652,8 @@ def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ven
     runs_tub = [r for r in runs if (r.get("path") or "").endswith(WF_TUBERIA) and r.get("event") not in EVENTOS_NO_00
                 and r.get("conclusion") != "skipped"]
     terr = resolver_territorios(api, runs_tub, cargar_evidencia(raiz), c_terr, max_logs, limite)
-    p00 = calcular_00(runs_00, terr)
+    p00_antigua = calcular_00(runs_00, terr)  # serie anterior (T-65, T-633), sin cambios
+    p00 = calcular_exito_primera(runs)  # M-A7-14: definición única de «éxito a la primera»
     con_desglose = {str(r["id"]) for r in runs_tub if terr.get(str(r["id"]))}
     min_run, runs_reloj = minutos_de_runs(api, runs, c_min, max_detalle, c_desg, con_desglose, limite)
     motor = calcular_motor(runs_tub, terr, c_desg)
@@ -570,7 +663,7 @@ def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ven
     costes = leer_costes(raiz)
     por_wf = minutos_por_workflow(runs, min_run)
     min_total = round(sum(f["minutos"] for f in por_wf), 1)
-    cerradas = p00["con_exito"]
+    cerradas = p00_antigua["con_exito"]  # territorios con éxito de la serie anterior (el coste por territorio no cambia de unidad)
     vivos = {str(r["id"]) for r in runs}
     pendientes = sum(1 for r in runs_tub if str(r["id"]) in con_desglose and str(r["id"]) not in c_desg)
     return {
@@ -580,6 +673,7 @@ def generar(api, raiz, dias, max_logs, max_detalle, ahora=None, previo=None, ven
         "completo": not agotado(limite) and pendientes == 0,
         "runs_tuberia_sin_desglose": pendientes,
         "ejecuciones_00": p00,
+        "ejecuciones_00_serie_antigua": {**p00_antigua, "nota": "serie anterior (T-65, T-633), conservada para comparar; la definición vigente es `ejecuciones_00`"},
         "minutos_actions": {"total": min_total, "runs": len(min_run), "runs_con_reloj_en_vez_de_jobs": runs_reloj,
                             "por_workflow": por_wf, "por_territorio_00": por_terr,
                             "gasto_semanal": gasto_semanal(runs, min_run)},
@@ -627,7 +721,8 @@ def main(argv=None):
         if not p.exists() or p.read_text(encoding="utf-8") != texto:
             p.write_text(texto, encoding="utf-8")
     p0 = datos["ejecuciones_00"]
-    print(f"00: {p0['territorios']} territorios, {p0['pct_a_la_primera']} % a la primera (objetivo {OBJETIVO_PRIMERA}); "
+    print(f"00: {p0['claves']} claves (territorios, elección), {p0['pct_a_la_primera']} % a la primera, {p0['pct_eventual']} % eventual, "
+          f"{p0['pct_por_run']} % por run (objetivo {OBJETIVO_PRIMERA}); "
           f"minutos Actions {datos['minutos_actions']['total']}; PR fusionadas {datos['pr']['fusionadas']}; "
           f"fallos CI en PR {datos['fallos_ci_pr']['total']}; tokens agentes {datos['coste_agentes']['tokens_total']}")
     m = datos["motor_por_territorio"]

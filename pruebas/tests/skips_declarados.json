@@ -494,5 +494,9 @@
  "test_visor_v4_tabla_distritos.py": {
   "motivo": "sin node",
   "n": 1
+ },
+ "test_tableros_vivos.py": {
+  "motivo": "estado vivo solo en la comprobación semanal",
+  "n": 1
  }
 }

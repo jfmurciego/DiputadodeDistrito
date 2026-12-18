@@ -1,15 +1,19 @@
 # Guía del runner propio de GitHub Actions (Linux y Windows)
 
-**Versión:** 1.0.0  
-**Fecha:** 2026-11-14  
-**Estado:** candidato
+**Versión:** 1.1.0  
+**Fecha:** 2026-12-18  
+**Estado:** candidato  
+**Anterior:** archivo/legacy/docs/GUIA_RUNNER_PROPIO_v1.0.0_20261218.md  
+**Cambios 1.1.0:** el repositorio es público: los minutos de Actions son gratuitos y la guía solo se aplica si deja de serlo (`documentacion/ESTADO.md`, tema 7; D-309, 12-12). Se corrigen §1 y §9; el resto, idéntico.  
+**Motivo:** auditoría del 18-12-2026 (M-A7-15, H-A7-19): la guía 1.0.0 decía que el repositorio de trabajo es privado.
 
 Tarea T-274 parte A (D-93). Solo documentación: no cambia workflows, catálogo, contratos ni territorios. El cambio de
 `runs-on` (parte B) va después de T-220. Sin secretos ni rutas personales: los valores entre `<…>` los pone quien registra.
 
 ## 1. Cuándo y para qué
-- El repositorio de trabajo es privado (D-91): los minutos de Actions de pago salen de la cuota. Un runner autoalojado
-  (self-hosted) del propietario ejecuta la CI y las Campañas sin consumir minutos; los artefactos pesados van a R2 (ARC).
+- Hoy el repositorio es público: los minutos de Actions son gratuitos y esta guía no se aplica; D-309 (12-12) decidió usar un runner
+  propio si el repositorio deja de ser público. Si pasa a privado (D-91), los minutos de Actions de pago salen de la cuota: un runner
+  autoalojado (self-hosted) del propietario ejecuta la CI y las Campañas sin consumir minutos; los artefactos pesados van a R2 (ARC).
 - Solo en el repositorio privado. **Nunca** se registra un runner en un repositorio público (D-93): un PR de un tercero
   podría ejecutar código en la máquina del propietario.
 
@@ -89,7 +93,8 @@ los llama; los tests de seguridad de workflows (`test_workflow_safety`) tendrán
 ## 9. Coste
 - Runner propio: 0 minutos de Actions, a cambio de electricidad, hardware y mantenimiento. GitHub no cobra por el runner
   autoalojado en el plan actual; la cuota de **artefactos** sigue aplicando (T-271): lo pesado, a R2.
-- Mientras no esté registrado, Actions de pago es el puente temporal (D-93).
+- Mientras el repositorio sea público no hay minutos que pagar (D-309); si pasa a privado y aún no hay runner registrado, Actions de pago
+  es el puente temporal (D-93).
 
 ## 10. Mantenimiento
 - Actualización del agente: automática; si el servicio queda en «offline» tras una versión nueva, reiniciar el servicio.
