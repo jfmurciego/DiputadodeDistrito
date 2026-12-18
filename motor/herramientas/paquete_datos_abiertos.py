@@ -3,9 +3,16 @@
 """Paquete de datos abiertos reutilizable (T-531, E-4): descriptor de máquina, JSON-LD, validador y guion de ejemplo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0 · FECHA: 2026-11-30 · ESTADO: candidato
-CAMBIOS: 1.0.0: fichero nuevo.
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.1.0 (M-A6-01): `validar` pasa cada GeoJSON del paquete por la puerta geométrica `validar_geojson_publico` (validez, vacíos, rango WGS84,
+  ids 1..K, K obligatorio y > 0, solape por encima de la línea base medida) y sus fallos son errores del paquete; los avisos (solapes menores,
+  huecos) y el resumen salen por la salida de error y la estándar. `validar(raiz, exigir_geometria=None, informe=None)`: con `exigir_geometria` (o
+  `--exigir-geometria`, o DDD_EXIGIR_GEOMETRIA=1) que shapely no esté instalado es un error; sin él es un aviso y se hacen las comprobaciones que no lo
+  necesitan. Lo demás, idéntico: el valor de retorno sigue siendo la lista de errores y la salida «paquete válido» / «N errores».
+  1.0.0: fichero nuevo.
+ANTERIOR: archivo/legacy/herramientas/paquete_datos_abiertos_v1.0.0_20261218.py
+MOTIVO 1.1.0: H-A6-02 de la auditoría del 17-12-2026: la P40 ejecuta `validar` sobre el paquete candidato, pero este solo comprobaba que los ids fueran 1..K
+  (con `n_distritos` 0 y un GeoJSON vacío pasaba); un polígono inválido, vacío o fuera de rango se publicaba con todo en verde.
 MOTIVO: T-531. Un tercero con solo el paquete (y su DOI, cuando exista) debe poder validarlo y pintar una provincia sin
   leer ningún otro documento. Hasta hoy el paquete solo traía INDEX.json (propio), README y fichas: sin descriptor estándar,
   sin datos estructurados de conjunto de datos y sin los votos por partido de T-476.
@@ -14,15 +21,15 @@ QUÉ HACE: sobre un paquete ya materializado (`generar_datos_abiertos.py --mater
   `pintar_provincia.py` (SVG, sin dependencias), escribe DIR/datapackage.json
   (Frictionless Data Package: licencia CC BY 4.0, fuentes oficiales con la licencia acreditada por `licencias_fuentes.py`,
   un recurso por GeoJSON y CSV con bytes y sha256 y esquema de tabla) e inserta en DIR/index.html un bloque
-  application/ld+json (schema.org Dataset). `validar DIR` (solo biblioteca estándar; sale con 1 si hay errores) comprueba
+  application/ld+json (schema.org Dataset). `validar DIR` (biblioteca estándar, y shapely para la puerta geométrica si está instalado; sale con 1 si hay errores) comprueba
   que los sha256 y bytes del descriptor y del JSON-LD sean los de INDEX.json y los del disco, que los CSV tengan las
-  columnas de su esquema, que cada GeoJSON tenga tantos distritos 1..K como dice INDEX.json y que los votos cuadren con
-  los distritos. `frictionless validate datapackage.json` sobre el mismo directorio debe salir también sin errores.
+  columnas de su esquema, que cada GeoJSON tenga tantos distritos 1..K como dice INDEX.json, que cada GeoJSON pase la puerta geométrica
+  (`validar_geojson_publico.py`, M-A6-01) y que los votos cuadren con los distritos. `frictionless validate datapackage.json` sobre el mismo directorio debe salir también sin errores.
   No toca `generar_datos_abiertos.py` ni la P40: trabaja sobre una copia del paquete, no sobre `datos/abiertos/` del árbol
   (que no lleva los GeoJSON). Que el bloque JSON-LD y el descriptor salgan en `datos/abiertos/` de main exige tocar el
   generador y la P40: queda fuera de esta tarea.
 USO: python motor/herramientas/paquete_datos_abiertos.py empaquetar DIR [--votos archivo/docs/ESTUDIOS/T476/votos] [--url-base URL]
-     python motor/herramientas/paquete_datos_abiertos.py validar DIR
+     python motor/herramientas/paquete_datos_abiertos.py validar DIR [--exigir-geometria]
 """
 from __future__ import annotations
 
@@ -38,6 +45,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
 import licencias_fuentes as lf  # noqa: E402
+import validar_geojson_publico as vgp  # noqa: E402  (M-A6-01: la puerta geométrica importa shapely solo al usarla)
 
 VOTOS = ROOT / "archivo" / "docs" / "ESTUDIOS" / "T476" / "votos"
 CSV_VOTOS = ("votos_partido_distrito.csv", "composicion_distrito.csv")
@@ -145,7 +153,8 @@ def _leer_csv(ruta: Path):
         return next(r, []), list(r)
 
 
-def validar(raiz: Path) -> list[str]:
+def validar(raiz: Path, exigir_geometria: bool | None = None, informe: dict | None = None) -> list[str]:
+    """Errores del paquete en `raiz` (lista vacía = válido). `informe`, si se pasa, recibe en «geometria» el resultado de la puerta geométrica."""
     err: list[str] = []
     try:
         idx = json.loads((raiz / "INDEX.json").read_text(encoding="utf-8"))
@@ -189,6 +198,14 @@ def validar(raiz: Path) -> list[str]:
             ds = sorted(ft["properties"].get("distrito") for ft in json.loads(f.read_text(encoding="utf-8"))["features"])
             if ds != list(range(1, e["n_distritos"] + 1)):
                 err.append(f"{t}: distritos del GeoJSON {ds} distintos de 1..{e['n_distritos']}")
+    geo = vgp.validar_paquete(raiz, exigir_shapely=exigir_geometria)  # M-A6-01: validez, vacíos, rango, ids, K > 0 y solapes de cada GeoJSON
+    if informe is not None:
+        informe["geometria"] = geo
+    for t, r in geo["resultados"].items():
+        for m in r["errores"]:
+            linea = m if m.startswith("shapely") else f"{t}: {m}"  # «sin shapely» es igual en todos los territorios: una sola vez
+            if linea not in err:  # el texto de los ids coincide con el de la comprobación de arriba: no se repite
+                err.append(linea)
     vp = raiz / "votos" / "votos_partido_distrito.csv"
     if vp.exists():
         cab, filas = _leer_csv(vp)
@@ -222,15 +239,36 @@ def main(argv=None) -> int:
     e.add_argument("dir", type=Path)
     e.add_argument("--votos", type=Path, default=VOTOS)
     e.add_argument("--url-base", default="")
-    sub.add_parser("validar").add_argument("dir", type=Path)
+    v = sub.add_parser("validar")
+    v.add_argument("dir", type=Path)
+    v.add_argument("--exigir-geometria", action="store_true", help="sin shapely la puerta geométrica falla (también DDD_EXIGIR_GEOMETRIA=1)")
     a = ap.parse_args(argv)
     if a.cmd == "empaquetar":
         d = empaquetar(a.dir, a.votos, a.url_base)
         print(f"datapackage.json: {len(d['resources'])} recursos, versión {d['version']}")
         return 0
-    err = validar(a.dir)
+    informe: dict = {}
+    err = validar(a.dir, True if a.exigir_geometria else None, informe)
     for x in err:
         print(f"::error::{x}", file=sys.stderr)
+    g = informe.get("geometria")
+    if g:  # M-A6-01: los avisos no fallan; el aviso de «sin shapely» es el mismo en todos los territorios y sale una vez
+        sin_shapely = any(r["shapely"] is None for r in g["resultados"].values())
+        avisado = False
+        for t, r in g["resultados"].items():
+            for m in r["avisos"]:
+                if m.startswith("shapely"):
+                    if not avisado:
+                        print(f"::warning::{m}", file=sys.stderr)
+                    avisado = True
+                else:
+                    print(f"::warning::{t}: {m}", file=sys.stderr)
+        if sin_shapely:
+            print(f"puerta geométrica: {g['ficheros']} GeoJSON, {g['distritos']} distritos; sin shapely solo se comprueban estructura, rango, ids y K "
+                  f"(validez, vacíos, solapes y huecos NO), {g['segundos']} s")
+        else:
+            print(f"puerta geométrica: {g['ficheros']} GeoJSON, {g['distritos']} distritos, {g['invalidos']} inválidos, "
+                  f"{g['pares_solapados']} pares solapados (≈{g['area_solape_m2']} m²), {g['huecos']} huecos, {g['segundos']} s")
     print("paquete válido" if not err else f"{len(err)} errores")
     return 1 if err else 0
 

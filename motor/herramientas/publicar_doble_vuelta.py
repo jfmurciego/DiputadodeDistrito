@@ -3,10 +3,16 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.10.0 · FECHA: 2026-12-12 · ESTADO: candidato
+VERSIÓN: 1.11.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.11.0 (M-A6-01): cada `distritos.geojson` simplificado pasa por la puerta geométrica `validar_geojson_publico` SOLO COMO AVISO: `publicar` imprime por la
+  salida de error líneas `::warning::` con lo que encuentra (polígonos inválidos, solape por encima de la línea base medida) y una línea de resumen, y no cambia
+  nada más: ni lo que se escribe, ni el INDEX.json, ni la salida estándar, ni se bloquea la publicación. Cualquier fallo de la puerta (shapely ausente, excepción) es otro aviso.
+  Hoy la versión simplificada tiene 84 de 407 polígonos inválidos y 674 pares solapados (14,5 km², H-A6-04): endurecer el aviso a fallo exige antes la simplificación que
+  conserva la topología (M-A6-08) y la decisión de quien manda sobre la publicación existente.
+ANTERIOR: archivo/legacy/herramientas/publicar_doble_vuelta_v1.10.0_20261218.py
 CAMBIOS: 1.10.0 (T-785, decisión del propietario 11-12, opción A): la entrada AUT lleva `excepcion` {tipo: `sin_cuadre_oficial`, referencia: motivo} cuando el MANIFEST de la elección declara `cuadre.sin_cuadre_oficial` {motivo}; se publica marcada con su hueco, sin relajar D-17. FALLA CERRADO (`EXCEPCION_INVALIDA`) si el motivo falta o no es texto. Si hay también `excepcion_cera`, gana `sin_cuadre_oficial`.
 CAMBIOS: 1.9.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/herramientas/publicar_doble_vuelta_v1.9.2_20261212.py
+ANTERIOR (1.10.0): archivo/legacy/herramientas/publicar_doble_vuelta_v1.9.2_20261212.py
 CAMBIOS: 1.9.1 (T-742c): un fijado `autonomicas` con `intermedio: true` (informe parcial, p. ej. 17/19) NO se publica ni se promueve: `publicar_aut` y `_promover_ambito` fallan con `PIN_INTERMEDIO` antes de leer R2. Sirve para fijar el sha256 vivo (y no bloquear al P75) sin que una P40 lo publique.
   1.9.0 (T-736): la entrada AUT del INDEX lleva `excepcion` {tipo: `cera_sin_evidencia`, referencia} cuando el MANIFEST de la elección trae `cuadre.excepcion_cera` válida (decisión del propietario: CERA aceptado sin la evidencia D-274); sin ella, la clave se omite. Una excepción mal formada falla cerrado (`EXCEPCION_INVALIDA`). El visor la muestra como aviso.
   1.8.3 (T-692): `SIN_BLOQUES` (la tabla de bloques no trae filas de la elección; la aparta la P75 1.4.3) entra en ESTADOS_APARTADA: se salta con aviso y las demás se publican (antes: INFORME_INCOMPLETO / APARTADA_EN_ESTADO_DESCONOCIDO).
@@ -50,6 +56,7 @@ QUÉ HACE: lee `motor/configuracion/doble_vuelta_publicada.json` (el run de P75 
   1..K) y comprueba su sha256 contra `<sitio>/datos/INDEX.json`; lo SIMPLIFICA con Douglas-Peucker por anillo (tolerancia fija `TOLERANCIA_GRADOS` = 0,0005° ≈ 55 m, coordenadas a
   5 decimales; sin topología compartida: entre distritos vecinos puede quedar un hueco o solape de hasta la tolerancia, invisible a la escala del mapa), deja solo `district_id` (entero
   público 1..K) y exige que los distritos de la geometría sean EXACTAMENTE los del CSV (ni uno sin geometría ni uno sin dato). En INDEX.json: `geometria` (ruta, sha256, sha256_origen).
+  PUERTA GEOMÉTRICA (M-A6-01, solo aviso): sobre cada geometría simplificada corre `validar_geojson_publico.validar_geojson` (propiedad `district_id`, K = distritos del CSV) y avisa; no bloquea.
 USO: python motor/herramientas/publicar_doble_vuelta.py promover [--fijado F]   (P40, después del despliegue)
      python motor/herramientas/publicar_doble_vuelta.py promover --comprobar      (P40, antes del despliegue: valida sin escribir)
      python motor/herramientas/publicar_doble_vuelta.py --sitio /tmp/site-candidate --destino /tmp/site-candidate/v4/mapa/datos [--fecha AAAA-MM-DD] [--fijado motor/configuracion/doble_vuelta_publicada.json]
@@ -331,6 +338,31 @@ def procesar_geometria(t: str, geojson: bytes, ids_datos: set[int]) -> bytes:
     return (json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
 
 
+def _puerta_geometrica(geo: bytes, k: int) -> dict:
+    """M-A6-01: resultado de la puerta geométrica sobre el GeoJSON simplificado de un territorio. SOLO AVISO: nunca lanza ni bloquea."""
+    try:
+        import validar_geojson_publico as vgp
+        return vgp.validar_geojson(geo, k, propiedad_id="district_id", exigir_shapely=False)
+    except Exception as exc:  # noqa: BLE001 - la puerta no puede romper la publicación existente
+        return {"ok": True, "errores": [], "avisos": [f"puerta geométrica no ejecutada ({type(exc).__name__}: {exc})"], "invalidos": [],
+                "solapes": None, "shapely": None}
+
+
+def _avisar_geometria(resultados: dict[str, dict]) -> None:
+    """M-A6-01: `::warning::` (salida de error) por cada problema que la puerta ve en la geometría simplificada y una línea de resumen."""
+    con_problemas = [t for t, r in sorted(resultados.items()) if r["errores"]]
+    for t in con_problemas:
+        for m in resultados[t]["errores"]:
+            print(f"::warning::[doble_vuelta] {t}: geometría simplificada: {m}", file=sys.stderr)
+    otros = sorted({m for r in resultados.values() for m in r["avisos"] if m.startswith(("shapely", "puerta geométrica no ejecutada"))})
+    for m in otros:
+        print(f"::warning::[doble_vuelta] {m}", file=sys.stderr)
+    inval = sum(len(r["invalidos"]) for r in resultados.values())
+    pares = sum((r["solapes"] or {}).get("pares", 0) for r in resultados.values())
+    print(f"[doble_vuelta] puerta geométrica (solo aviso): {len(con_problemas)} de {len(resultados)} territorios con problemas, "
+          f"{inval} polígonos inválidos, {pares} pares de distritos solapados", file=sys.stderr)
+
+
 def nombres(root: Path) -> dict[str, tuple[str, str]]:
     """id → (nombre, etiqueta) del registro del visor (territory_label; el nombre sin el prefijo «Congreso »)."""
     out = {}
@@ -520,6 +552,7 @@ def publicar(root: Path, destino: Path, cp=fuente_r2._cp, bucket: str = "", fech
     ficheros: dict[str, bytes] = {}
     entradas = []
     fallos_id: list[str] = []
+    puerta: dict[str, dict] = {}  # M-A6-01: territorio → resultado de la puerta geométrica (solo aviso)
     for x in sorted(inf["territorios"], key=lambda x: x["territorio"]):
         t = x["territorio"]
         if not x.get("clave_r2") or not x.get("sha256_salida"):
@@ -543,6 +576,7 @@ def publicar(root: Path, destino: Path, cp=fuente_r2._cp, bucket: str = "", fech
             raise DobleVueltaError(f"GEOMETRIA_SHA256_DISTINTO: {t} {sha256_bytes(gbytes)} != {esperado}")
         geo = procesar_geometria(t, gbytes, {int(r["district_id"]) for r in csv.DictReader(io.StringIO(res.decode("utf-8")))})
         ficheros[f"{t}/distritos.geojson"] = geo
+        puerta[t] = _puerta_geometrica(geo, k)
         nombre, etiqueta = nom.get(t, (t, t))
         entradas.append({"id": t, "ambito": "NAC", "nombre": nombre, "etiqueta": etiqueta, "distritos": k, "run_m08": x["run"],
                          "sin_casar_pct": x.get("sin_casar_pct"), "sha256_paquete_p75": x["sha256_salida"],
@@ -551,6 +585,7 @@ def publicar(root: Path, destino: Path, cp=fuente_r2._cp, bucket: str = "", fech
                          "geometria": {"ruta": f"{t}/distritos.geojson", "sha256": sha256_bytes(geo), "sha256_origen": esperado}})
     if fallos_id:
         raise DobleVueltaError(f"{len(fallos_id)} territorios con ids de distrito inválidos: " + " | ".join(fallos_id))
+    _avisar_geometria(puerta)
     sin_dv, cab_aut = [], None
     if pin.get("autonomicas"):
         f_aut, e_aut, sin_dv, cab_aut = publicar_aut(pin["autonomicas"], cp, bucket, nom, root)
