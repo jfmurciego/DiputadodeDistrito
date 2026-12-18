@@ -3,7 +3,9 @@
 """Reagregación del histórico de generales 2011-2023 a los distritos vigentes (T-83, paso B).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.3.2 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.4.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.4.0 (M-A5-06, auditoría 18-12-2026, H-A5-06): sale con código 2 si queda alguna sigla sin homologar (`sin_hom`: sin regla en la tabla T-97/D-20) y con `::error`; antes solo
+  la anotaba en `siglas_sin_homologar.json` y devolvía 0 (un alias omitido degradaba el ganador homologado en silencio). 1 sigue siendo cuadre fuera de tolerancia (prevalece). `cerrar()` lo decide.
 CAMBIOS: 1.3.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.3.0 (T-113): `--elecciones CLAVE…` limita las elecciones procesadas (Gestor 2.0, histórico por elección);
   sin él, todas las del espejo. Las geometrías de los seccionados de todos los años se siguen cargando
@@ -15,7 +17,8 @@ CAMBIOS: 1.3.0 (T-113): `--elecciones CLAVE…` limita las elecciones procesadas
 MOTIVO: decisiones D-9, D-10, D-12 y D-13 del propietario: los votos de cada general 2011-2023 se trasladan a los
   distritos vigentes (sin redibujar por elección) con la equivalencia de seccionados de T-85 (peso = población).
 CAMBIOS 1.3.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/reagregacion_historico_v1.3.0_20261112.py
+ANTERIOR: archivo/legacy/herramientas/reagregacion_historico_v1.3.2_20261218.py
+ANTERIOR (1.3.2): archivo/legacy/herramientas/reagregacion_historico_v1.3.0_20261112.py
 QUÉ HACE: fuera de línea (no lanza ni publica). Por territorio (provincia) y elección: (1) asigna cada sección del
   seccionado INE 2025 al distrito M06 de mayor solape; (2) lleva los votos, censo y votantes de cada sección histórica
   del espejo T-89 a las secciones vigentes con `equivalencia_seccionados.equivalencia` y el peso de población (D-13);
@@ -352,6 +355,19 @@ def procesar(t: str, c: str, distritos_path: Path, a, espejo: dict, vig: dict, p
             "cuadre": informe}, ganadores
 
 
+def cerrar(salida: Path, ok: bool, sin_hom: set) -> int:
+    """Código de salida de la reagregación: 1 si el cuadre falla; 2 si queda alguna sigla sin homologar (fallo cerrado, M-A5-06: se anota
+    en `siglas_sin_homologar.json` y se avisa con `::error`); 0 si todo cuadra y toda sigla tiene regla."""
+    if sin_hom:
+        (salida / "siglas_sin_homologar.json").write_text(json.dumps(
+            sorted(sin_hom), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        print(f"::error title=SIGLAS_SIN_HOMOLOGAR::{len(sin_hom)} siglas sin regla de homologación (elección, provincia, sigla): "
+              + ", ".join("/".join(x) for x in sorted(sin_hom)[:5]), file=sys.stderr)
+    if not ok:
+        return 1
+    return 2 if sin_hom else 0
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--espejo", type=Path, required=True)
@@ -404,10 +420,7 @@ def main(argv=None) -> int:
         escribir_rotacion(a.salida / "rotacion" / f"{t}.csv", ganadores)
         ok &= all(x["ok"] for x in entrada["cuadre"].values())
         mp.write_text(json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    if sin_hom:
-        (a.salida / "siglas_sin_homologar.json").write_text(json.dumps(
-            sorted(sin_hom), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
-    return 0 if ok else 1
+    return cerrar(a.salida, ok, sin_hom)
 
 
 if __name__ == "__main__":

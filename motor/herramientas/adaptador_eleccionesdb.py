@@ -1,4 +1,24 @@
 #!/usr/bin/env python3
+"""Adaptador del snapshot SQLite de EleccionesDB al paquete electoral común de la P12 (nueve autonómicas, `ELECTIONS`). Falla cerrado.
+
+PROYECTO: Diputado de Distrito
+VERSIÓN: 1.0.0
+NOMBRE DE VERSIÓN: Primera versión gobernada: siete comprobaciones que fallan cerrado
+FECHA: 2026-12-18
+ESTADO: candidato
+CAMBIOS: 1.0.0 (M-A1-01, auditoría 18-12): el fichero no llevaba cabecera; esta es la primera (copia previa sin cabecera en archivo/legacy). `build` rechaza,
+  con un código estable `EDB_*` y la fila, lo que antes aceptaba en silencio: fila de voto repetida (EDB_VOTO_DUPLICADO), votos de un territorio o de un
+  partido ausente de su tabla (EDB_VOTO_TERRITORIO_AUSENTE, EDB_VOTO_PARTIDO_AUSENTE), secciones declaradas sin ninguna fila de votos (EDB_SECCION_SIN_VOTOS),
+  provincia que no existe en la tabla INE o que no es de la comunidad de la elección (EDB_PROVINCIA_INVALIDA, EDB_PROVINCIA_FUERA_DE_CCAA) y partido sin siglas ni
+  denominación, que caía al id numérico (EDB_SIGLA_VACIA). Para una entrada válida la salida (CSV, contrato, diccionario y manifiesto salvo `generated_at`)
+  es idéntica byte a byte; el CLI no cambia.
+MOTIVO: H-A1-05 de la auditoría: sobre el snapshot de terceros (H-A1-03) el único control era el pin del sha256, así que un duplicado o un huérfano del origen
+  entraba como verdad (380 → 480 votos con una fila repetida; −100 votos con un territorio ausente).
+QUÉ HACE: lee `elecciones`, `elecciones_fuentes`, `territorios`, `resumen_territorial`, `partidos` y `votos_territoriales`, y escribe `data/` (CSV largo), `contract/` y `manifest.json`.
+NO HACE: descargar el snapshot ni contrastar con totales oficiales independientes (H-A1-06); no cambia ningún criterio del motor.
+ANTERIOR: archivo/legacy/herramientas/adaptador_eleccionesdb_pre_versionado_20261218.py
+Uso: python motor/herramientas/adaptador_eleccionesdb.py --sqlite S.sqlite --election-id ID --out DIR --retrieved-at ISO [--snapshot-sha256 H] [--edition 2025]
+"""
 from __future__ import annotations
 import argparse,csv,hashlib,json,sqlite3
 from datetime import datetime,timezone,timedelta
@@ -28,6 +48,20 @@ SERVIDAS_POR_INTERIOR=frozenset({'ceuta_asamblea_local_2023','melilla_asamblea_l
 # T-745: La Rioja sale del CSV oficial por mesa del Gobierno de La Rioja (contrato de contratos_infoelectoral.yaml, `formato: csv_detalle_votos_mesa_larioja`).
 SERVIDAS_POR_FUENTE_OFICIAL=SERVIDAS_POR_INTERIOR|{'la_rioja_parlamento_2023'}
 ELECTIONS={k:v for k,v in ELECTIONS_SNAPSHOT.items() if k not in SERVIDAS_POR_FUENTE_OFICIAL}
+
+# M-A1-01: comunidad (CODAUTO) → provincias (CPRO) del INE, sacadas de datos/fuentes/ine_codigos_territoriales_2026-11-10/cod_ccaa_provincia.htm
+# (su sha256 consta en el SHA256SUMS de esa carpeta); pruebas/tests/test_adaptadores_fallo_cerrado.py las contrasta con ese fichero.
+PROVINCIAS_POR_CCAA={
+ '01':('04','11','14','18','21','23','29','41'),'02':('22','44','50'),'03':('33',),'04':('07',),'05':('35','38'),'06':('39',),
+ '07':('05','09','24','34','37','40','42','47','49'),'08':('02','13','16','19','45'),'09':('08','17','25','43'),'10':('03','12','46'),
+ '11':('06','10'),'12':('15','27','32','36'),'13':('28',),'14':('30',),'15':('31',),'16':('01','20','48'),'17':('26',),'18':('51',),'19':('52',),
+}
+PROVINCIAS_INE=frozenset(p for ps in PROVINCIAS_POR_CCAA.values() for p in ps)
+
+class EleccionesDBError(ValueError):
+ """Entrada rechazada por `build`: `codigo` (EDB_*, estable) y `fila` (identificadores de la fila) para aislar la causa en un ensayo real."""
+ def __init__(self,codigo:str,detalle:str,fila=None):
+  super().__init__(f'{codigo}: {detalle}'); self.codigo=codigo; self.fila=fila
 
 def sha256(path:Path)->str:
  h=hashlib.sha256()
@@ -63,6 +97,39 @@ def _party_expr(con):
  cols=_columns(con,'partidos')
  if 'siglas' in cols: return "COALESCE(NULLIF(p.siglas,''),NULLIF(p.denominacion,''),CAST(p.id AS TEXT))"
  return 'CAST(p.id AS TEXT)'
+def _party_empty_expr(con):
+ # M-A1-01: 1 si el partido no tiene siglas ni denominación (la etiqueta caería al id numérico). Sin columna `siglas` el esquema ya etiqueta por id: no se exige.
+ if 'siglas' in _columns(con,'partidos'): return "(NULLIF(p.siglas,'') IS NULL AND NULLIF(p.denominacion,'') IS NULL)"
+ return '0'
+
+def _comprobar_votos(con,edb_id,sections,votes):
+ """M-A1-01: lo que el JOIN o el CSV aceptaban en silencio. Cada comprobación lleva su código; ninguna escribe nada. El error cuenta todas las filas
+ afectadas y lista las 20 primeras, para que un solo ensayo real las muestre."""
+ huerfanos=con.execute('''SELECT v.territorio_id,v.partido_id,t.id IS NULL FROM votos_territoriales v
+                          LEFT JOIN territorios t ON t.id=v.territorio_id LEFT JOIN partidos p ON p.id=v.partido_id
+                          WHERE v.eleccion_id=? AND (t.id IS NULL OR p.id IS NULL) ORDER BY v.territorio_id,v.partido_id''',(edb_id,)).fetchall()
+ for codigo,filas,donde in (('EDB_VOTO_TERRITORIO_AUSENTE',[h for h in huerfanos if h[2]],'territorio que no está en `territorios`'),
+                            ('EDB_VOTO_PARTIDO_AUSENTE',[h for h in huerfanos if not h[2]],'partido que no está en `partidos`')):
+  if filas: raise EleccionesDBError(codigo,f'{len(filas)} votos de la elección {edb_id} ligados a un {donde}; p. ej. '+'; '.join(f'territorio_id={h[0]}, partido_id={h[1]}' for h in filas[:20]),
+                                    {'territorio_id':filas[0][0],'partido_id':filas[0][1],'filas':[(h[0],h[1]) for h in filas[:20]]})
+ vistos=set(); repetidas=[]
+ for v in votes:
+  clave=(v['territorio_id'],v['partido_id'])
+  if clave in vistos: repetidas.append(clave)
+  vistos.add(clave)
+ if repetidas:
+  raise EleccionesDBError('EDB_VOTO_DUPLICADO',f'{len(repetidas)} filas repetidas (voto repetido en `votos_territoriales`, o id repetido en `territorios` o `partidos`); p. ej. '
+                          +'; '.join(f'territorio_id={a}, partido_id={b}, CUSEC={sections.get(a)}' for a,b in repetidas[:20]),
+                          {'territorio_id':repetidas[0][0],'partido_id':repetidas[0][1],'filas':repetidas[:20]})
+ for v in votes:
+  if v['sigla_vacia']:
+   raise EleccionesDBError('EDB_SIGLA_VACIA',f'el partido_id={v["partido_id"]} no tiene siglas ni denominación (territorio_id={v["territorio_id"]}, CUSEC={sections.get(v["territorio_id"])})',{'territorio_id':v['territorio_id'],'partido_id':v['partido_id']})
+ con_votos={v['territorio_id'] for v in votes}
+ sin_votos=[t for t in sections if t not in con_votos]
+ if sin_votos:
+  raise EleccionesDBError('EDB_SECCION_SIN_VOTOS',f'{len(sin_votos)} de {len(sections)} secciones de resumen_territorial sin ninguna fila de votos; p. ej. '
+                          +'; '.join(f'territorio_id={t}, CUSEC={sections[t]}' for t in sin_votos[:20]),
+                          {'territorio_id':sin_votos[0],'cusec':sections[sin_votos[0]],'cusecs':[sections[t] for t in sin_votos[:20]]})
 
 def build(db:Path,election_id:str,out:Path,snapshot_sha256:str|None=None,edition:str='2025',retrieved_at:str|None=None)->dict:
  if election_id not in ELECTIONS_SNAPSHOT: raise ValueError(f'Elección no autorizada para adaptador EleccionesDB: {election_id}')
@@ -100,16 +167,19 @@ def build(db:Path,election_id:str,out:Path,snapshot_sha256:str|None=None,edition
   parts=[str(r[k] or '').strip() for k in ('codigo_provincia','codigo_municipio','codigo_distrito','codigo_seccion')]
   if not all(parts) or not all(x.isdigit() for x in parts): raise ValueError(f'Sección no identificable: {dict(r)}')
   prov=parts[0].zfill(2); mun=parts[1].zfill(3); dist=parts[2].zfill(2); sec=str(int(parts[3])).zfill(3)
+  if prov not in PROVINCIAS_INE: raise EleccionesDBError('EDB_PROVINCIA_INVALIDA',f'provincia {parts[0]!r} (territorio_id={r["id"]}) no está en la tabla INE de provincias',dict(r))
+  if prov not in PROVINCIAS_POR_CCAA.get(ccaa,()): raise EleccionesDBError('EDB_PROVINCIA_FUERA_DE_CCAA',f'provincia {prov} (territorio_id={r["id"]}) no pertenece a la comunidad {ccaa} de {election_id}',dict(r))
   cusec=prov+mun+dist+sec
   if len(cusec)!=10: raise ValueError(f'CUSEC inválido: {cusec}')
   sections[r['id']]=cusec
  pexpr=_party_expr(con)
- votes=con.execute(f'''SELECT v.territorio_id,{pexpr} party,v.votos FROM votos_territoriales v
+ votes=con.execute(f'''SELECT v.territorio_id,v.partido_id,{pexpr} party,{_party_empty_expr(con)} sigla_vacia,v.votos FROM votos_territoriales v
                        JOIN territorios t ON t.id=v.territorio_id JOIN partidos p ON p.id=v.partido_id
                        WHERE v.eleccion_id=? AND t.tipo='seccion'
                          AND printf('%02d',CAST(t.codigo_ccaa AS INTEGER))=?
                        ORDER BY v.territorio_id,p.id''',(edb_id,ccaa)).fetchall()
  if not votes: raise ValueError('Elección con cero votos por sección')
+ _comprobar_votos(con,edb_id,sections,votes)
  out.mkdir(parents=True,exist_ok=True)
  data_dir=out/'data'; contract_dir=out/'contract'
  data_dir.mkdir(parents=True,exist_ok=True); contract_dir.mkdir(parents=True,exist_ok=True)

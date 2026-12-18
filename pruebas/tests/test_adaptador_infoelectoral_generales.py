@@ -1,10 +1,14 @@
-"""Versión 1.0.0; 2026-12-16; candidato. Adaptador nacional de generales Infoelectoral (todas las provincias, cualquier convocatoria).
-Origen: nuevo, sin predecesor. Los registros siguen el ancho fijo real de 02202307_MESA.zip.
+"""Versión 1.1.0; 2026-12-18; candidato. Adaptador nacional de generales Infoelectoral (todas las provincias, cualquier convocatoria).
+Anterior: archivo/legacy/tests/test_adaptador_infoelectoral_generales_v1.0.0_20261218.py. Los registros siguen el ancho fijo real de 02202307_MESA.zip.
+Cambios 1.1.0 (M-A1-04): `convertir` exige `sha256_esperado` (código GEN_SHA256_AUSENTE sin él): las pruebas pasan el sha256 del ZIP sintético que ellas mismas
+construyen (`_conv`); la prueba del espejo real comprueba además que su sha256 es el del SHA256SUMS versionado. Ninguna prueba se ha quitado ni relajado;
+los rechazos nuevos (cada uno con su código) están en test_adaptadores_fallo_cerrado.py.
 La prueba contra el espejo real (release `fuente-infoelectoral-02202307`) corre si se da DDD_ZIP_INFOELECTORAL_2023; si no, se salta.
 """
 from __future__ import annotations
 
 import csv
+import hashlib
 import os
 import sys
 import tempfile
@@ -16,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor") not in sys.path:
     sys.path.insert(0, str(ROOT / "motor"))
 
-from herramientas.adaptador_infoelectoral_generales import convertir, nombres_ficheros, prefijo  # noqa: E402
+from herramientas.adaptador_infoelectoral_generales import SUMAS_VERSIONADAS, convertir, leer_sumas, nombres_ficheros, prefijo  # noqa: E402
 
 PRE = prefijo(2008, "03")  # 02200803
 
@@ -50,6 +54,10 @@ class AdaptadorGeneralesTests(unittest.TestCase):
             zf.writestr(n["candidaturas"], "\r\n".join(r3 or [r03("000001", "PSOE"), r03("000002", "PP")]).encode("iso-8859-1"))
         return p
 
+    def _conv(self, p, salida, **kw):
+        """`convertir` con el sha256 (obligatorio desde 1.1.0) del ZIP sintético recién escrito."""
+        return convertir(p, 2008, "03", salida, sha256_esperado=hashlib.sha256(Path(p).read_bytes()).hexdigest(), **kw)
+
     def _base(self):
         r9 = [r09("22", "001", "01", "001", "A", 200, 3, 2, 100), r09("22", "001", "01", "001", "B", 150, 1, 1, 80),
               r09("44", "002", "01", "002", "U", 90, 0, 1, 50, ccaa="02"), r09("22", "999", "99", "001", "U", 10, 0, 0, 5)]
@@ -59,7 +67,7 @@ class AdaptadorGeneralesTests(unittest.TestCase):
         return r9, r10_
 
     def test_convierte_por_provincia_y_aparta_cera(self):
-        m = convertir(self._zip(*self._base()), 2008, "03", self.dir / "o")
+        m = self._conv(self._zip(*self._base()), self.dir / "o")
         self.assertEqual(sorted(m["provincias"]), ["22", "44"])
         p = m["provincias"]["22"]
         self.assertEqual((p["mesas"], p["secciones"], p["votos_candidaturas"], p["blancos"], p["nulos"], p["votantes"]),
@@ -71,7 +79,7 @@ class AdaptadorGeneralesTests(unittest.TestCase):
         self.assertEqual({f["partido"] for f in filas}, {"PSOE", "PP"})
 
     def test_filtro_de_provincia(self):
-        m = convertir(self._zip(*self._base()), 2008, "03", self.dir / "o", provincias={"44"})
+        m = self._conv(self._zip(*self._base()), self.dir / "o", provincias={"44"})
         self.assertEqual(list(m["provincias"]), ["44"])
 
     def test_sha256_distinto_falla(self):
@@ -82,18 +90,21 @@ class AdaptadorGeneralesTests(unittest.TestCase):
         r9, r10_ = self._base()
         r9[0] = r09("22", "001", "01", "001", "A", 200, 3, 2, 101)
         with self.assertRaises(ValueError):
-            convertir(self._zip(r9, r10_), 2008, "03", self.dir / "o")
+            self._conv(self._zip(r9, r10_), self.dir / "o")
 
     def test_mesa_duplicada_y_candidatura_sin_siglas(self):
         r9, r10_ = self._base()
         with self.assertRaises(ValueError):
-            convertir(self._zip(r9 + [r9[0]], r10_), 2008, "03", self.dir / "o")
+            self._conv(self._zip(r9 + [r9[0]], r10_), self.dir / "o")
         with self.assertRaises(ValueError):
-            convertir(self._zip(r9, r10_, [r03("000001", "PSOE")]), 2008, "03", self.dir / "o")
+            self._conv(self._zip(r9, r10_, [r03("000001", "PSOE")]), self.dir / "o")
 
     @unittest.skipUnless(os.environ.get("DDD_ZIP_INFOELECTORAL_2023"), "sin el espejo de 2023")
     def test_espejo_2023_cuadra_con_el_contrato_de_huesca(self):
-        m = convertir(Path(os.environ["DDD_ZIP_INFOELECTORAL_2023"]), 2023, "07", self.dir / "o")
+        zip_2023 = Path(os.environ["DDD_ZIP_INFOELECTORAL_2023"])
+        sumas = leer_sumas(SUMAS_VERSIONADAS)  # el sha256 sale del SHA256SUMS versionado, no de aquí
+        self.assertEqual(hashlib.sha256(zip_2023.read_bytes()).hexdigest(), sumas["02202307_MESA.zip"])
+        m = convertir(zip_2023, 2023, "07", self.dir / "o", sha256_esperado=sumas["02202307_MESA.zip"])
         self.assertEqual(len(m["provincias"]), 52)
         p = m["provincias"]["22"]  # contratos_infoelectoral.yaml: congreso_huesca_2023-07-23
         self.assertEqual((p["secciones"], p["mesas"], p["partidos"], p["votos_candidaturas"], p["blancos"], p["nulos"], p["votantes"]),

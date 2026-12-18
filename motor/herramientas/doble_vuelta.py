@@ -3,9 +3,17 @@
 """Doble vuelta con coaliciones por distrito (T-409, D-167): escenarios dv_base, dv_A y dv_B.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.0 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: archivo/legacy/herramientas/doble_vuelta_v1.5.0_20261125.py
-CAMBIOS: 1.6.0 (T-692): `SinFilasBloques(ValueError)`: la tabla no tiene filas de la elección (o de la comunidad); sigue siendo ValueError, pero la P75 la distingue y aparta el territorio con su motivo.
+VERSIÓN: 1.7.1 · FECHA: 2026-12-18 · ESTADO: candidato
+ANTERIOR: archivo/legacy/herramientas/doble_vuelta_v1.7.0_20261218.py
+ANTERIOR (1.7.0): archivo/legacy/herramientas/doble_vuelta_v1.6.0_20261218.py
+ANTERIOR (1.6.0): archivo/legacy/herramientas/doble_vuelta_v1.5.0_20261125.py
+CAMBIOS: 1.7.1 (M-A5-07, auditoría 18-12): `cargar_votos` rechaza con ValueError (código `DV_VOTO_NEGATIVO` o `DV_VOTO_NO_ENTERO`, fichero:línea, distrito y partido) un `votes` negativo, vacío
+  o que no sea un entero escrito con cifras; antes un `-5` restaba votos a la candidatura (`{'PP': -5, 'PSOE': 10}` daba a PSOE el 100 %) y `resolver` ignoraba los `votes ≤ 0`
+  en silencio. El resultado para votos válidos no cambia (ni el desempate ni el denominador); el desempate, el denominador y «sin bloque» quedan documentados en el método público.
+  1.7.0 (M-A5-06, auditoría 18-12-2026, H-A5-06): `generar` falla cerrado (`SinCasarExcedido(ValueError)`, antes de escribir nada) si los votos de partidos sin casar con la tabla de bloques superan
+  `--max-sin-casar-pct` (por defecto 0,5 %, `MAX_SIN_CASAR_PCT_DEFECTO`; el mismo tope que la P75): una sigla sin regla ya no se abstiene en silencio (con un partido inventado con el 30 % de los votos solo avisaba). Hasta el tope sigue el aviso
+  `::warning DOBLE_VUELTA_SIN_CASAR`. La CLI sale con 1 y `::error`. El cálculo de `resolver` no cambia.
+  1.6.0 (T-692): `SinFilasBloques(ValueError)`: la tabla no tiene filas de la elección (o de la comunidad); sigue siendo ValueError, pero la P75 la distingue y aparta el territorio con su motivo.
   1.5.0 (T-460, propietario 25-11): el bloque «Patriotas» pasa a llamarse «Derecha nacional» (BLOQUES, dv_B); ningún partido cambia de bloque. Las tablas con «Patriotas» ya no sirven: usar bloques_partidos_2026-11-25.csv.
   1.4.0 (T-421): `--comunidad`: tabla de bloques y alias de autonómicas llevan columna `comunidad` y se filtran por ella (la tabla va por partido tras el alias); `--comunidad` sin `--alias` falla; sin `--comunidad` nada cambia.
   1.3.0 (T-409): `--alias` (motor/configuracion/alias_partidos_generales.csv): el id de partido de P31 pasa a su partido homologado antes de buscar el bloque
@@ -31,11 +39,13 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 import sys
 from collections import defaultdict
 from pathlib import Path
 
 BLOQUES = ("Izquierdas", "Nacionalistas", "Derecha nacional")
+MAX_SIN_CASAR_PCT_DEFECTO = 0.5  # M-A5-06: % de votos sin casar con la tabla de bloques a partir del cual `generar` falla (el tope de la P75)
 ESCENARIOS = {
     "dv_base": frozenset(),
     "dv_A": frozenset(BLOQUES),
@@ -53,6 +63,10 @@ def sha256(path) -> str:
         for bloque in iter(lambda: f.read(1 << 20), b""):
             h.update(bloque)
     return h.hexdigest()
+
+
+class SinCasarExcedido(ValueError):
+    """M-A5-06: los votos de partidos que no están en la tabla de bloques superan el tope (`max_sin_casar_pct`)."""
 
 
 class SinFilasBloques(ValueError):
@@ -125,10 +139,15 @@ def sin_casar(votos: dict[str, dict[str, int]], tabla: dict[str, str]) -> dict[s
 
 
 def cargar_votos(path) -> dict[str, dict[str, int]]:
+    """Distrito → partido → votos. M-A5-07: un `votes` negativo o que no sea un entero con cifras es un error (con fichero:línea), no un dato."""
     d: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
     with open(path, encoding="utf-8", newline="") as f:
-        for fila in csv.DictReader(f):
-            d[str(fila["district_id"])][fila["party"]] += int(fila["votes"])
+        for n, fila in enumerate(csv.DictReader(f), 2):
+            texto = (fila["votes"] or "").strip()
+            if not re.fullmatch(r"[0-9]+", texto):
+                codigo = "DV_VOTO_NEGATIVO" if re.fullmatch(r"-[0-9]+", texto) else "DV_VOTO_NO_ENTERO"
+                raise ValueError(f"{codigo}: {Path(path).name}:{n}: votes={fila['votes']!r} (distrito {fila['district_id']}, partido {fila['party']})")
+            d[str(fila["district_id"])][fila["party"]] += int(texto)
     return {k: dict(v) for k, v in d.items()}
 
 
@@ -197,9 +216,12 @@ def resolver(votos: dict[str, int], bloque_de: dict[str, str], escenario: str) -
     return fila
 
 
-def generar(votos_csv, bloques_csv, eleccion: str, salida, manifiesto=None, detalle_csv=None, alias_csv=None, comunidad=None) -> list[dict]:
+def generar(votos_csv, bloques_csv, eleccion: str, salida, manifiesto=None, detalle_csv=None, alias_csv=None, comunidad=None,
+            max_sin_casar_pct: float = MAX_SIN_CASAR_PCT_DEFECTO) -> list[dict]:
     if comunidad and not alias_csv:
         raise ValueError("--comunidad exige --alias")
+    if max_sin_casar_pct < 0:
+        raise ValueError("--max-sin-casar-pct no puede ser negativo")
     tabla = cargar_tabla(bloques_csv, eleccion, comunidad)
     bloque_de = {k: v for k, v in tabla.items() if v}
     votos = cargar_votos(votos_csv)
@@ -209,9 +231,13 @@ def generar(votos_csv, bloques_csv, eleccion: str, salida, manifiesto=None, deta
     if huerfanos:
         total = sum(v for d in votos.values() for v in d.values())
         top = sorted(huerfanos.items(), key=lambda a: (-a[1], a[0]))
+        pct = 100 * sum(huerfanos.values()) / total
+        lista = ", ".join(f"{p}={v}" for p, v in top[:5])
+        if pct > max_sin_casar_pct:  # fallo cerrado, antes de escribir ninguna salida
+            raise SinCasarExcedido(f"{len(huerfanos)} partidos con {sum(huerfanos.values())} votos ({pct:.2f} %) no están en la tabla de bloques de "
+                                   f"{eleccion}, por encima del tope del {max_sin_casar_pct:g} %: {lista}")
         print(f"::warning title=DOBLE_VUELTA_SIN_CASAR::{len(huerfanos)} partidos con {sum(huerfanos.values())} votos "
-              f"({100 * sum(huerfanos.values()) / total:.2f} %) no están en la tabla de bloques de {eleccion} y se abstienen: "
-              + ", ".join(f"{p}={v}" for p, v in top[:5]), file=sys.stderr)
+              f"({pct:.2f} %) no están en la tabla de bloques de {eleccion} y se abstienen: " + lista, file=sys.stderr)
     filas, det = [], []
     for distrito in sorted(votos, key=lambda x: (len(x), x)):
         for esc in ESCENARIOS:
@@ -254,10 +280,16 @@ def main():
     ap.add_argument("--comunidad", help="con --alias de autonómicas: id del territorio (aut01…) cuyo alias se usa")
     ap.add_argument("--alias", help="motor/configuracion/alias_partidos_generales.csv: id de partido de P31 → partido homologado (opcional)")
     ap.add_argument("--detalle", help="CSV de detalle por partido, bloque y candidatura (opcional)")
+    ap.add_argument("--max-sin-casar-pct", type=float, default=MAX_SIN_CASAR_PCT_DEFECTO,
+                    help="tope (%% de los votos) de partidos sin casar con la tabla de bloques; por encima falla (por defecto %(default)s)")
     a = ap.parse_args()
     if a.comunidad and not a.alias:
         ap.error("--comunidad exige --alias")
-    filas = generar(a.votos, a.bloques, a.eleccion, a.salida, a.manifiesto, a.detalle, a.alias, a.comunidad)
+    try:
+        filas = generar(a.votos, a.bloques, a.eleccion, a.salida, a.manifiesto, a.detalle, a.alias, a.comunidad, a.max_sin_casar_pct)
+    except SinCasarExcedido as exc:
+        print(f"::error title=DOBLE_VUELTA_SIN_CASAR::{exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
     print(f"[doble_vuelta] OK distritos={len(filas) // len(ESCENARIOS)} filas={len(filas)}")
 
 

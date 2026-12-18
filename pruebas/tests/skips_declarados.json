@@ -482,5 +482,9 @@
  "test_t257_paquete_deslinde.py": {
   "motivo": "sin OR-Tools",
   "n": 1
+ },
+ "test_siglas_sin_casar_fallo_cerrado.py": {
+  "motivo": "sin shapely",
+  "n": 1
  }
 }

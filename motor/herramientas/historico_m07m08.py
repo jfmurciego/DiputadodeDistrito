@@ -3,7 +3,8 @@
 """Histórico de generales 2011-2023 por la cadena M07/M08 sobre los distritos vigentes (T-83, paso A).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.2 · FECHA: 2026-12-08 · ESTADO: candidato
+VERSIÓN: 1.1.3 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.1.3 (M-A5-04): la puerta `ok` acepta también PASS_WITH_UNDECLARED_LOSS de M07 (misma regla que PASS_WITH_DECLARED_EXCEPTIONS; solo cambia la etiqueta de M07).
 CAMBIOS: 1.1.2 (T-774): `participacion_y_fuera()` aparta de los distritos las secciones del CSV de participación que no están en la
   asignación y que M07 declara no asignadas (`result_only_sections` de su reconciliación), con su censo y sus votantes
   (`participacion_no_asignada` en reconciliacion.json); una sección fuera de la asignación y NO declarada por M07 falla cerrado
@@ -17,7 +18,8 @@ CAMBIOS 1.1.0 (T-334): busca el M06 en datos/abiertos/INDEX.json con `en_mapa` (
   añade `mapa` (`--mapa`, por defecto 2025 como hasta ahora) y `tabla` (sha256 de la tabla de equivalencia declarada en el contrato de cada
   elección, o null); `huella_seccionado()` lee también `seccionado_2025` de las entradas ya escritas, que no se reescriben.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/historico_m07m08_v1.1.1_20261208.py
+ANTERIOR: archivo/legacy/herramientas/historico_m07m08_v1.1.2_20261218.py
+ANTERIOR (1.1.2): archivo/legacy/herramientas/historico_m07m08_v1.1.1_20261208.py
 QUÉ HACE: fuera de línea (no lanza ni publica; no toca M01-M06). Por territorio y elección: (1) secciones M06 desde la
   composición publicada (`motor/datos/composicion/<t>.csv`, sección→distrito exacto del M06) y la geometría del seccionado
   INE 2025 (las secciones 2025 recodificadas frente al M06, p. ej. 6 en Badajoz, van al distrito de mayor solape); (2) params temporal con el contrato del paquete de `reagregacion_historico.py --paquete`; (3) ejecuta
@@ -302,7 +304,7 @@ def main(argv=None) -> int:
     man = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else {"schema": SCHEMA, "territorios": {}}
     man["territorios"][t] = entrada_manifiesto(indice, comp_path, a.seccionado, a.mapa, inf_secc, informe)
     mp.write_text(json.dumps(man, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
-    ok = all(x["m07"] in {"PASS", "PASS_WITH_DECLARED_EXCEPTIONS"} and not x["paso_b"].get("ganador_distinto")
+    ok = all(x["m07"] in {"PASS", "PASS_WITH_DECLARED_EXCEPTIONS", "PASS_WITH_UNDECLARED_LOSS"} and not x["paso_b"].get("ganador_distinto")
              for x in informe.values())
     return 0 if ok else 1
 

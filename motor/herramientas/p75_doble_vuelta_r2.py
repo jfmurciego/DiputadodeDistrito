@@ -3,7 +3,10 @@
 """P75 Doble vuelta desde R2: calcula dv_base, dv_A y dv_B de cada territorio a partir del ddd-minimo-<run>-M08 archivado (T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.5.3 · FECHA: 2026-12-15 · ESTADO: candidato
+VERSIÓN: 1.5.4 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.5.4 (M-A5-06): `UMBRAL_SIN_CASAR` baja del 5 % al 0,5 % (`doble_vuelta.MAX_SIN_CASAR_PCT_DEFECTO`, el tope por defecto de `generar`): medido con los datos versionados, ninguno de los 70 territorios
+  (18 autonómicas vigentes con votos y 52 provincias de 2023-07) tiene votos sin casar (máximo 0,0000 %). `generar` falla (`SinCasarExcedido`) por encima del tope y la P75 lo aparta como COBERTURA_BAJA, no como ERROR.
+ANTERIOR: archivo/legacy/herramientas/p75_doble_vuelta_r2_v1.5.3_20261218.py
 CAMBIOS: 1.5.3 (P40, puerta 04): `votos_aut` toma la composición de un run de campaña también de `datos/composicion/MANIFEST.json` (`<aut>/<run>`: run, territorio y sha256 del CSV) cuando `MANIFEST_RUNS.json` aún no la tiene (lo escribe la P50/P40 al publicar, DESPUÉS del resolutor); misma exigencia de run, territorio y sha256 del fichero. Sin esto los votos P77 de una 00 sin 04 daban VOTOS_DE_OTRO_MAPA.
 ANTERIOR (1.5.2): archivo/legacy/herramientas/p75_doble_vuelta_r2_v1.5.2_20261205.py
 CAMBIOS: 1.5.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
@@ -99,7 +102,7 @@ APARTADAS = {"SIN_VOTOS_AUTONOMICOS", "VOTOS_DE_OTRO_MAPA", "CUADRE_NO_OK", "DIS
 MOTIVO_APARTADA = {"SIN_CSV_M07": "el paquete M08 no trae el CSV de votos M07", "VARIOS_CSV_M07": "el paquete M08 trae varios CSV de votos M07",
                    "SIN_BLOQUES": "la tabla de bloques no trae filas de la elección de este territorio",
                    "COBERTURA_BAJA": "demasiados votos sin casar con el alias (elección distinta de la pedida o alias incompleto)"}
-UMBRAL_SIN_CASAR = 5.0  # % de votos sin casar a partir del cual se avisa de elección o alias incorrectos
+UMBRAL_SIN_CASAR = dv.MAX_SIN_CASAR_PCT_DEFECTO  # % de votos sin casar a partir del cual se aparta (0,5; antes 5,0): elección o alias incorrectos
 _FECHA_ZIP = (2020, 1, 1, 0, 0, 0)
 
 
@@ -456,7 +459,11 @@ def procesar_aut(root: Path, aut: str, run: str, trabajo: Path, cp=fuente_r2._cp
         os.chdir(salida)
         c = _cobertura_aut("votos_autonomica.csv", bl.name, ele, al.name, aut)
         Path("cobertura.json").write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        dv.generar("votos_autonomica.csv", bl.name, ele, "doble_vuelta.csv", "manifiesto.json", "detalle.csv", al.name, aut)
+        dv.generar("votos_autonomica.csv", bl.name, ele, "doble_vuelta.csv", "manifiesto.json", "detalle.csv", al.name, aut, UMBRAL_SIN_CASAR)
+    except dv.SinCasarExcedido:  # M-A5-06: apartada como COBERTURA_BAJA (con sus cifras), no ERROR
+        fila["sin_casar_pct"], fila["sin_bloque_pct"], fila["votos_total"] = c["pct_sin_casar"], c["pct_sin_bloque"], c["votos_total"]
+        fila["estado"] = "COBERTURA_BAJA"
+        return fila
     except dv.SinFilasBloques as exc:  # T-692: sin filas de bloques de la elección: apartada con motivo, no fallo
         fila.update(estado="SIN_BLOQUES", motivo=str(exc)[:200])
         return fila
@@ -523,7 +530,12 @@ def procesar(root: Path, territorio: str, run: str, eleccion: str, trabajo: Path
         os.chdir(salida)
         c = cob.cobertura("m07_resultados_partido.csv", bl.name, eleccion, al.name)
         Path("cobertura.json").write_text(json.dumps(c, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        dv.generar("m07_resultados_partido.csv", bl.name, eleccion, "doble_vuelta.csv", "manifiesto.json", "detalle.csv", al.name)
+        dv.generar("m07_resultados_partido.csv", bl.name, eleccion, "doble_vuelta.csv", "manifiesto.json", "detalle.csv", al.name,
+                   max_sin_casar_pct=UMBRAL_SIN_CASAR)
+    except dv.SinCasarExcedido:  # M-A5-06: apartada como COBERTURA_BAJA (con sus cifras), no ERROR
+        fila["sin_casar_pct"], fila["sin_bloque_pct"], fila["votos_total"] = c["pct_sin_casar"], c["pct_sin_bloque"], c["votos_total"]
+        fila["estado"] = "COBERTURA_BAJA"
+        return fila
     except dv.SinFilasBloques as exc:  # T-692: sin filas de bloques de la elección: apartada con motivo, no fallo
         fila.update(estado="SIN_BLOQUES", motivo=str(exc)[:200])
         return fila
