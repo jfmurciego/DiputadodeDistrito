@@ -215,6 +215,7 @@ class ConsumidoresDeKinds(unittest.TestCase):
         'motor/herramientas/registro_publicaciones_visor.py',
         'motor/herramientas/resultados_ligeros.py',
         'motor/herramientas/resultados_partidos.py',
+        'motor/herramientas/verificar_blobs_registro.py',  # M-A6-10: lee TODOS los productos sin filtrar por kind (los `historico_*` también); solo lectura
     ]
 
     def test_no_hay_lectores_nuevos_sin_revisar(self):
