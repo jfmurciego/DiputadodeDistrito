@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1174
+Versión: 1.0.1176
 Fecha: 2026-12-18
-Alcance: T-461b — Huella fijada del nomenclátor de partidos judiciales
+Alcance: Auditoría — Registro de adaptadores, batería de mutación sobre los adaptadores registrados y guía «añadir una fuente o un país» (M-A1-17)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_claude-nomenclator-url-directa.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ac4e71f0c60e40e9bb37e9f5835fffd7589a6525
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-registro-adaptadores-guia.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ab00a730ba34eae6fbe4d6dbac5395936c676bce
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:ac4e71f0c60e40e9bb37e9f5835fffd7589a6525
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1176 · [2026-12-18 — Auditoría — Registro de adaptadores, batería de mutación sobre los adaptadores registrados y guía «añadir una fuente o un país» (M-A1-17)](registro/2026-12-18_auditoria-registro-adaptadores-guia.md)
+- 1.0.1175 · [2026-12-18 — Auditoría — Inventario de aproximaciones por elección y provincia y guardia de consistencia sitio-registro-R2 (M-A5-14, M-A6-11)](registro/2026-12-18_auditoria-aproximaciones-consistencia-sitio.md)
 - 1.0.1174 · [2026-12-18 — T-461b — Huella fijada del nomenclátor de partidos judiciales](registro/2026-12-18_claude-nomenclator-url-directa.md)
 - 1.0.1173 · [2026-12-18 — Auditoría — Ensemble: sin límites por defecto en el contrato y diagnósticos de mezcla (M-A3-20, M-A3-08)](registro/2026-12-18_auditoria-ensemble-contract-diagnosticos.md)
 - 1.0.1172 · [2026-12-18 — Auditoría — Certificado técnico endurecido y una sola compuerta; cada comprobación del validador tiene un test que falla al mutarla (M-A4CERT-10, M-A4CERT-17)](registro/2026-12-18_auditoria-certificado-endurecido.md)
