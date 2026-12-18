@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1156
+Versión: 1.0.1158
 Fecha: 2026-12-18
-Alcance: Auditoría — Pruebas que se saltan (no fallan) sin OR-Tools y sin depender del directorio; pyproject.toml en la raíz (M-A8-07, M-A8-10)
+Alcance: Auditoría — Tabla de tiempos del motor por territorio con alerta ×2 y benchmark de escala útil (M-A3-18, M-A3-10)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-pruebas-pyproject-skips.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:2d66525814999f0b4f0170b52e1f94355fc148fd
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-tiempos-motor-escala.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3a9be8852cfab72a55f397ec0de8a26635790f03
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:2d66525814999f0b4f0170b52e1f94355fc148fd
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1158 · [2026-12-18 — Auditoría — Tabla de tiempos del motor por territorio con alerta ×2 y benchmark de escala útil (M-A3-18, M-A3-10)](registro/2026-12-18_auditoria-tiempos-motor-escala.md)
+- 1.0.1157 · [2026-12-18 — Auditoría — Entradas: esquema del contrato electoral aplicado, contraste de población con el RD 1117/2025 e inventario de fuentes con estado controlado (M-A1-10, M-A1-07, M-A1-11)](registro/2026-12-18_auditoria-entradas-contrato-electoral-poblacion-inventario.md)
 - 1.0.1156 · [2026-12-18 — Auditoría — Pruebas que se saltan (no fallan) sin OR-Tools y sin depender del directorio; pyproject.toml en la raíz (M-A8-07, M-A8-10)](registro/2026-12-18_auditoria-pruebas-pyproject-skips.md)
 - 1.0.1155 · [2026-12-18 — Auditoría — Locks con hashes en la imagen Docker y certifi corregido sin tocar huellas (P19: M-A8-03, M-A9GOB-15, M-A8-04)](registro/2026-12-18_auditoria-locks-hashes.md)
 - 1.0.1154 · [2026-12-18 — P03 — Guion de generales históricas: ZIP bajados con el navegador](registro/2026-12-18_claude-project-thread-2073sq.md)
