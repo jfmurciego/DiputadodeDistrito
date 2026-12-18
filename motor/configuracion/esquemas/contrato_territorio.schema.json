@@ -1,0 +1,1549 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://diputadodedistrito.example/schemas/contrato-territorio-1.0.json",
+  "$comment": "PROYECTO: Diputado de Distrito. VERSIÓN 1.0.0 (2026-12-18, fichero nuevo, ANTERIOR: ninguna). Esquema del contrato de territorio de producción (`ddd-territory`, contract_level production_m01_m06, contract_schema_version 1.0.0; M-A2-16). Lo valida motor/herramientas/validar_esquema_json.py, un validador mínimo de JSON Schema solo con biblioteca estándar (`jsonschema` no está en los locks) que falla cerrado ante palabras clave que no conoce. Es CERRADO (additionalProperties:false) en la raíz, meta, io, territory_contract y modulos.*: una clave con errata se rechaza y una clave nueva se añade aquí a propósito (un test falla si el esquema y la puerta divergen). Describe lo que llevan los 224 contratos vivos (motor/territorios y bases congeladas del histórico): no añade claves obligatorias que alguno no tenga. NO cabe en JSON Schema, y lo sigue comprobando la puerta (motor/ddd_core/territory_contract.py): K frente al catálogo, mismo año de población en tres sitios, cadena de rutas M01-M06, límites frente a la política, digest de las fuentes. Los valores de suelo, techo, tolerancia, atomicidad y K son del propietario: aquí solo hay tipo y rango admisible. Descripción y uso: documentacion/CONTRATO_TERRITORIO.md, sección 11.",
+  "title": "Contrato de territorio DDD de producción (ddd-territory, production_m01_m06)",
+  "description": "Contrato YAML por territorio y edición: identidad, entradas, restricciones duras, parámetros de M01-M06 y validación.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "meta",
+    "io",
+    "territory_contract",
+    "modulos",
+    "validation"
+  ],
+  "properties": {
+    "meta": {
+      "type": "object",
+      "description": "Identidad y nivel del contrato.",
+      "additionalProperties": false,
+      "required": [
+        "procedure_name",
+        "territory_id",
+        "territory",
+        "run_name",
+        "year",
+        "scope",
+        "schema_version",
+        "status",
+        "schema_family",
+        "contract_level",
+        "contract_schema_version",
+        "production_authorization",
+        "source_population_year",
+        "source_section_year"
+      ],
+      "properties": {
+        "procedure_name": {
+          "$ref": "#/$defs/texto"
+        },
+        "territory_id": {
+          "description": "Identificador estable del territorio (minúsculas, cifras y guiones bajos): aut01…, nac01…",
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:_[a-z0-9]+)*$"
+        },
+        "territory": {
+          "$ref": "#/$defs/texto"
+        },
+        "run_name": {
+          "$ref": "#/$defs/texto"
+        },
+        "year": {
+          "description": "Edición del contrato (año de la jornada o del seccionado vigente).",
+          "$ref": "#/$defs/anio"
+        },
+        "scope": {
+          "$ref": "#/$defs/texto"
+        },
+        "schema_version": {
+          "description": "Versión del contrato del territorio (SemVer), no la del esquema.",
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "status": {
+          "$ref": "#/$defs/texto"
+        },
+        "schema_family": {
+          "const": "ddd-territory"
+        },
+        "contract_level": {
+          "const": "production_m01_m06"
+        },
+        "contract_schema_version": {
+          "const": "1.0.0"
+        },
+        "production_authorization": {
+          "description": "Debe coincidir con el catálogo maestro (lo comprueba la puerta).",
+          "enum": [
+            "AUTHORIZED",
+            "BLOCKED",
+            "PREFLIGHT"
+          ]
+        },
+        "source_population_year": {
+          "description": "Año de la población de las secciones. La puerta exige el mismo año en resolved_source_contract.temporal.population_year y en io.input.population_cip.filters.year_value.",
+          "$ref": "#/$defs/anio"
+        },
+        "source_section_year": {
+          "$ref": "#/$defs/anio"
+        },
+        "full_process_readiness": {
+          "$ref": "#/$defs/texto"
+        },
+        "electoral_sources_declaration": {
+          "$ref": "#/$defs/texto"
+        },
+        "product_variant": {
+          "$ref": "#/$defs/texto"
+        },
+        "parent_territory_id": {
+          "$ref": "#/$defs/texto"
+        }
+      }
+    },
+    "io": {
+      "type": "object",
+      "description": "Entradas y carpetas de trabajo.",
+      "additionalProperties": false,
+      "required": [
+        "project_root",
+        "input",
+        "cache",
+        "runs"
+      ],
+      "properties": {
+        "project_root": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        },
+        "input": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seccionado",
+            "population_cip"
+          ],
+          "properties": {
+            "seccionado": {
+              "type": "object",
+              "description": "Geometría de las unidades (secciones).",
+              "additionalProperties": false,
+              "required": [
+                "path",
+                "section_key_col"
+              ],
+              "properties": {
+                "path": {
+                  "$ref": "#/$defs/ruta"
+                },
+                "layer": {
+                  "type": "string"
+                },
+                "section_key_col": {
+                  "$ref": "#/$defs/texto"
+                },
+                "container": {
+                  "$ref": "#/$defs/texto"
+                },
+                "materialized_format": {
+                  "$ref": "#/$defs/texto"
+                },
+                "archive_member": {
+                  "type": "string"
+                }
+              }
+            },
+            "population_cip": {
+              "type": "object",
+              "description": "Población compatible con esas unidades.",
+              "additionalProperties": false,
+              "required": [
+                "paths",
+                "section_key_col",
+                "pop_col"
+              ],
+              "properties": {
+                "paths": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/ruta"
+                  },
+                  "minItems": 1
+                },
+                "sep": {
+                  "$ref": "#/$defs/texto"
+                },
+                "section_key_col": {
+                  "$ref": "#/$defs/texto"
+                },
+                "pop_col": {
+                  "$ref": "#/$defs/texto"
+                },
+                "filters": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "year_col": {
+                      "$ref": "#/$defs/texto"
+                    },
+                    "sexo_col": {
+                      "$ref": "#/$defs/texto"
+                    },
+                    "edad_col": {
+                      "$ref": "#/$defs/texto"
+                    },
+                    "sexo_total_values": {
+                      "$ref": "#/$defs/lista_textos"
+                    },
+                    "edad_total_values": {
+                      "$ref": "#/$defs/lista_textos"
+                    },
+                    "year_value": {
+                      "$ref": "#/$defs/anio"
+                    }
+                  }
+                },
+                "container": {
+                  "$ref": "#/$defs/texto"
+                },
+                "materialized_format": {
+                  "$ref": "#/$defs/texto"
+                },
+                "archive_member": {
+                  "type": "string"
+                },
+                "encoding": {
+                  "$ref": "#/$defs/texto"
+                }
+              }
+            },
+            "comarcas": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled",
+                "path"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "path": {
+                  "$ref": "#/$defs/ruta"
+                },
+                "sep": {
+                  "$ref": "#/$defs/texto"
+                },
+                "require_full_coverage": {
+                  "type": "boolean"
+                },
+                "join": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "comarcas_key_col": {
+                      "$ref": "#/$defs/texto"
+                    },
+                    "comarca_code_col": {
+                      "$ref": "#/$defs/texto"
+                    },
+                    "comarca_name_col": {
+                      "$ref": "#/$defs/texto"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "cache": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dir"
+          ],
+          "properties": {
+            "dir": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        },
+        "runs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "dir"
+          ],
+          "properties": {
+            "dir": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        }
+      }
+    },
+    "territory_contract": {
+      "type": "object",
+      "description": "Restricciones duras y K del territorio. Los VALORES (suelo, techo, tolerancia, atomicidad, K) son del propietario y viven en el contrato y la política: el esquema solo fija tipo y rango admisible, no el valor.",
+      "additionalProperties": false,
+      "required": [
+        "unit_id_role",
+        "admin_level_1_role",
+        "admin_level_2_role",
+        "province_codes",
+        "k_districts",
+        "k_source",
+        "k_rationale",
+        "district_apportionment",
+        "population_floor_ratio",
+        "population_cap_ratio",
+        "target_tolerance_ratio",
+        "require_graph_contiguity",
+        "require_single_admin_level_1_per_district",
+        "require_municipality_discipline",
+        "oversized_municipality_rule",
+        "municipality_atomicity_limit_ratio",
+        "require_auditable_district_catalogue",
+        "limits_profile"
+      ],
+      "properties": {
+        "unit_id_role": {
+          "description": "Rol de la unidad indivisible (census_section, precinct, census_tract…).",
+          "$ref": "#/$defs/texto"
+        },
+        "admin_level_1_role": {
+          "$ref": "#/$defs/texto"
+        },
+        "admin_level_2_role": {
+          "$ref": "#/$defs/texto"
+        },
+        "province_codes": {
+          "description": "Códigos del nivel administrativo 1 que cubre el territorio (lista única).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/texto"
+          }
+        },
+        "k_districts": {
+          "description": "Número de distritos. Decisión del propietario; se compara con el catálogo.",
+          "$ref": "#/$defs/entero_positivo"
+        },
+        "k_source": {
+          "enum": [
+            "norma",
+            "formula",
+            "decision_propia",
+            "historico_no_registrado"
+          ]
+        },
+        "k_rationale": {
+          "type": "string",
+          "minLength": 12
+        },
+        "k_reference_scope": {
+          "$ref": "#/$defs/texto"
+        },
+        "k_reference_source": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "k_institutional_reference": {
+          "$ref": "#/$defs/entero_positivo"
+        },
+        "population_hamilton_reference": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/entero_positivo"
+          }
+        },
+        "apportionment_source": {
+          "$ref": "#/$defs/texto"
+        },
+        "legal_apportionment_reused": {
+          "type": "boolean"
+        },
+        "legal_apportionment_context": {
+          "description": "Texto, null o un objeto con el contexto legal (solo informativo: no es el reparto producido por DDD).",
+          "type": [
+            "string",
+            "null",
+            "object"
+          ]
+        },
+        "district_apportionment": {
+          "$ref": "#/$defs/reparto"
+        },
+        "population_floor_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "population_cap_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 1
+        },
+        "target_tolerance_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "require_graph_contiguity": {
+          "type": "boolean"
+        },
+        "require_single_admin_level_1_per_district": {
+          "type": "boolean"
+        },
+        "require_municipality_discipline": {
+          "type": "boolean"
+        },
+        "oversized_municipality_rule": {
+          "enum": [
+            "split_only_above_hard_cap",
+            "closed_target_cores_plus_open_residual",
+            "connected_internal_units",
+            "connected_internal_units_before_m04"
+          ]
+        },
+        "municipality_atomicity_limit_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "require_auditable_district_catalogue": {
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/texto"
+        },
+        "limits_profile": {
+          "enum": [
+            "standard-1.0.0",
+            "exception"
+          ]
+        },
+        "limits_exception_rationale": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limits_exception_evidence": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "limits_exception_decided_at": {
+          "description": "Fecha AAAA-MM-DD, o null en los contratos con el perfil estándar.",
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "notes": {
+          "type": "array"
+        },
+        "population_floor_exempt_partitions": {
+          "$ref": "#/$defs/lista_textos"
+        },
+        "small_component_exception_policy": {
+          "$ref": "#/$defs/texto"
+        },
+        "topology_mode": {
+          "description": "`land` (por defecto, o sin declarar): M02 exige frontera mínima > 0. `archipelago`: admite 0.",
+          "enum": [
+            "land",
+            "archipelago"
+          ]
+        },
+        "internal_partition_chunk_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "promotion_status": {
+          "$ref": "#/$defs/texto"
+        }
+      }
+    },
+    "modulos": {
+      "type": "object",
+      "description": "Parámetros de cada módulo. Cerrado: una clave con errata o desconocida se rechaza.",
+      "additionalProperties": false,
+      "required": [
+        "modulo_01_preparar_base_territorial",
+        "modulo_02_construir_adyacencias",
+        "modulo_03_construir_grafo",
+        "modulo_04_generar_semillas",
+        "modulo_05_optimizar_distritos",
+        "modulo_06_consolidar_distritos"
+      ],
+      "properties": {
+        "modulo_01_preparar_base_territorial": {
+          "type": "object",
+          "description": "M01: base territorial.",
+          "additionalProperties": false,
+          "required": [
+            "province_codes",
+            "out_geojson",
+            "out_report"
+          ],
+          "properties": {
+            "province_codes": {
+              "description": "Códigos de nivel 1. En aut02 son enteros (22, 44, 50); el resto, texto con ceros a la izquierda.",
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": [
+                  "string",
+                  "integer"
+                ]
+              }
+            },
+            "drop_missing_population": {
+              "type": "boolean"
+            },
+            "out_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_report": {
+              "$ref": "#/$defs/ruta"
+            },
+            "tabla_equivalencias_secciones": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        },
+        "modulo_02_construir_adyacencias": {
+          "type": "object",
+          "description": "M02: adyacencias.",
+          "additionalProperties": false,
+          "required": [
+            "in_geojson",
+            "id_field",
+            "out_edges_jsonl",
+            "predicate",
+            "min_shared_border_m",
+            "max_precision_overlap_area_m2"
+          ],
+          "properties": {
+            "in_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "id_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "out_edges_jsonl": {
+              "$ref": "#/$defs/ruta"
+            },
+            "predicate": {
+              "description": "Predicado de adyacencia. Solo `contact` (frontera lineal compartida); M02 soporta además touches e intersects, que admiten vértices y solapes y la puerta rechaza.",
+              "enum": [
+                "contact"
+              ]
+            },
+            "working_crs": {
+              "description": "CRS métrico de trabajo. Obligatorio salvo en los dos contratos heredados aut02 y aut07 (M02 usa EPSG:25830 por defecto; la puerta los avisa).",
+              "$ref": "#/$defs/epsg_metrico"
+            },
+            "min_shared_border_m": {
+              "description": "Frontera compartida mínima (m) para que haya arista. En modo tierra (`land`) debe ser > 0; con `archipelago` se admite 0.",
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "max_precision_overlap_area_m2": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "buffer_m": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "simplify_m": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "max_candidates": {
+              "$ref": "#/$defs/entero_no_negativo"
+            },
+            "log_every": {
+              "$ref": "#/$defs/entero_no_negativo"
+            },
+            "topology_bridges": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "u",
+                  "v",
+                  "admin_scope",
+                  "edge_type",
+                  "reason",
+                  "source"
+                ],
+                "properties": {
+                  "u": {
+                    "$ref": "#/$defs/texto"
+                  },
+                  "v": {
+                    "$ref": "#/$defs/texto"
+                  },
+                  "admin_scope": {
+                    "$ref": "#/$defs/texto"
+                  },
+                  "edge_type": {
+                    "$ref": "#/$defs/texto"
+                  },
+                  "reason": {
+                    "$ref": "#/$defs/texto"
+                  },
+                  "source": {
+                    "$ref": "#/$defs/texto"
+                  }
+                }
+              }
+            },
+            "bridge_admin_level_1_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "bridge_admin_level_2_field": {
+              "$ref": "#/$defs/texto"
+            }
+          }
+        },
+        "modulo_03_construir_grafo": {
+          "type": "object",
+          "description": "M03: grafo.",
+          "additionalProperties": false,
+          "required": [
+            "in_geojson",
+            "in_edges_jsonl",
+            "id_field",
+            "pop_field",
+            "out_graph_json",
+            "out_report"
+          ],
+          "properties": {
+            "in_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "in_edges_jsonl": {
+              "$ref": "#/$defs/ruta"
+            },
+            "id_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "pop_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "out_graph_json": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_report": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        },
+        "modulo_04_generar_semillas": {
+          "type": "object",
+          "description": "M04: semillas.",
+          "additionalProperties": false,
+          "required": [
+            "in_graph_json",
+            "in_geojson",
+            "id_field",
+            "pop_field",
+            "province_field",
+            "municipality_field",
+            "district_apportionment",
+            "k_districts",
+            "seed",
+            "out_geojson",
+            "out_report"
+          ],
+          "properties": {
+            "in_graph_json": {
+              "$ref": "#/$defs/ruta"
+            },
+            "in_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "id_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "pop_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "province_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "municipality_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "municipality_name_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "district_apportionment": {
+              "$ref": "#/$defs/reparto"
+            },
+            "k_districts": {
+              "$ref": "#/$defs/entero_positivo"
+            },
+            "municipality_atomicity_limit_ratio": {
+              "$ref": "#/$defs/numero_positivo"
+            },
+            "preserve_province_residual_feasibility": {
+              "type": "boolean"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "out_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_report": {
+              "$ref": "#/$defs/ruta"
+            },
+            "source_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "hard_partition_lookup": {
+              "$ref": "#/$defs/ruta"
+            },
+            "hard_partition_territory_id": {
+              "$ref": "#/$defs/texto"
+            }
+          }
+        },
+        "modulo_05_optimizar_distritos": {
+          "type": "object",
+          "description": "M05: optimización.",
+          "additionalProperties": false,
+          "required": [
+            "in_graph_json",
+            "in_geojson",
+            "id_field",
+            "pop_field",
+            "district_field",
+            "province_field",
+            "municipality_field",
+            "seed",
+            "out_geojson",
+            "out_report"
+          ],
+          "properties": {
+            "population_repair": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "enabled"
+              ],
+              "properties": {
+                "enabled": {
+                  "type": "boolean"
+                },
+                "strategy": {
+                  "$ref": "#/$defs/texto"
+                },
+                "seed": {
+                  "type": "integer"
+                },
+                "max_candidates": {
+                  "$ref": "#/$defs/entero_positivo"
+                },
+                "max_seconds": {
+                  "$ref": "#/$defs/numero_positivo"
+                },
+                "max_depth": {
+                  "$ref": "#/$defs/entero_positivo"
+                },
+                "max_transfer_set": {
+                  "$ref": "#/$defs/entero_positivo"
+                }
+              }
+            },
+            "in_graph_json": {
+              "$ref": "#/$defs/ruta"
+            },
+            "in_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "id_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "pop_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "district_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "province_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "municipality_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "greedy_moves_limit": {
+              "$ref": "#/$defs/entero_no_negativo"
+            },
+            "anneal_iters": {
+              "$ref": "#/$defs/entero_no_negativo"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "anneal_seed_offset": {
+              "type": "integer"
+            },
+            "anneal_outside_penalty": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "anneal_maxdev_weight": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "anneal_churn_weight": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "anneal_temp_start": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "anneal_temp_end": {
+              "$ref": "#/$defs/numero_no_negativo"
+            },
+            "swap_polish_max": {
+              "$ref": "#/$defs/entero_no_negativo"
+            },
+            "out_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_report": {
+              "$ref": "#/$defs/ruta"
+            },
+            "gerrychain": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "population_band": {
+                  "$ref": "#/$defs/numero_positivo"
+                },
+                "comarca_surcharge": {
+                  "$ref": "#/$defs/numero_no_negativo"
+                },
+                "metric_crs": {
+                  "$ref": "#/$defs/epsg_metrico"
+                },
+                "min_shared_border_m": {
+                  "$ref": "#/$defs/numero_no_negativo"
+                },
+                "comarca_surcharge_note": {
+                  "$ref": "#/$defs/texto"
+                }
+              }
+            },
+            "unit_id_field": {
+              "$ref": "#/$defs/texto"
+            }
+          }
+        },
+        "modulo_06_consolidar_distritos": {
+          "type": "object",
+          "description": "M06: consolidación.",
+          "additionalProperties": false,
+          "required": [
+            "in_geojson",
+            "id_field",
+            "district_field",
+            "pop_field",
+            "province_field",
+            "municipality_field",
+            "expected_districts",
+            "strict_expected_k",
+            "out_summary_csv",
+            "out_catalog_csv",
+            "out_composition_csv",
+            "out_geojson",
+            "out_district_geojson"
+          ],
+          "properties": {
+            "in_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "id_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "district_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "pop_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "province_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "province_name_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "municipality_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "municipality_name_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "cudis_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "metric_crs": {
+              "$ref": "#/$defs/epsg_metrico"
+            },
+            "expected_districts": {
+              "$ref": "#/$defs/entero_positivo"
+            },
+            "strict_expected_k": {
+              "const": true
+            },
+            "out_summary_csv": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_catalog_csv": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_composition_csv": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_district_geojson": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        },
+        "modulo_07_agregar_resultados_electorales": {
+          "type": "object",
+          "description": "M07 (opcional): resultados electorales.",
+          "additionalProperties": false,
+          "required": [
+            "in_geojson",
+            "section_id_field",
+            "district_field",
+            "election_contract",
+            "out_district_party_csv",
+            "out_district_summary_csv",
+            "out_reconciliation_report",
+            "out_sections_enriched_geojson"
+          ],
+          "properties": {
+            "in_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "section_id_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "district_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "election_contract": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_district_party_csv": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_district_summary_csv": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_reconciliation_report": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_sections_enriched_geojson": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        },
+        "modulo_08_integrar_resultados": {
+          "type": "object",
+          "description": "M08 (opcional): producto final.",
+          "additionalProperties": false,
+          "required": [
+            "in_district_geojson",
+            "in_district_summary_csv",
+            "out_districts_with_results_geojson"
+          ],
+          "properties": {
+            "in_district_geojson": {
+              "$ref": "#/$defs/ruta"
+            },
+            "in_district_summary_csv": {
+              "$ref": "#/$defs/ruta"
+            },
+            "out_districts_with_results_geojson": {
+              "$ref": "#/$defs/ruta"
+            }
+          }
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "description": "Comprobaciones que aplica la validación; las que repiten el contrato (límites, K, contigüidad) deben coincidir con él (lo comprueba la puerta).",
+      "additionalProperties": false,
+      "required": [
+        "population_floor_ratio",
+        "population_cap_ratio",
+        "target_tolerance_ratio",
+        "require_graph_contiguity",
+        "require_single_province_per_district",
+        "require_municipality_discipline",
+        "require_m06_population_conservation",
+        "require_m06_assignment_identity_with_m05"
+      ],
+      "properties": {
+        "expected_province_codes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/texto"
+          }
+        },
+        "expected_sections_geometry": {
+          "$ref": "#/$defs/entero_positivo"
+        },
+        "expected_population_total_2025": {
+          "$ref": "#/$defs/entero_positivo"
+        },
+        "require_unique_section_id": {
+          "type": "boolean"
+        },
+        "require_non_null_population": {
+          "description": "No puede ser false: la población nula no se admite.",
+          "const": true
+        },
+        "province_field": {
+          "$ref": "#/$defs/texto"
+        },
+        "municipality_field": {
+          "$ref": "#/$defs/texto"
+        },
+        "municipality_name_field": {
+          "$ref": "#/$defs/texto"
+        },
+        "audit_graph_components": {
+          "type": "boolean"
+        },
+        "audit_admin_level_1_components": {
+          "type": "boolean"
+        },
+        "audit_admin_level_2_components": {
+          "type": "boolean"
+        },
+        "require_one_graph_component_per_province": {
+          "type": "boolean"
+        },
+        "require_connected_municipalities": {
+          "type": "boolean"
+        },
+        "expected_districts": {
+          "$ref": "#/$defs/entero_positivo"
+        },
+        "population_floor_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "population_cap_ratio": {
+          "type": "number",
+          "exclusiveMinimum": 1
+        },
+        "target_tolerance_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "province_apportionment": {
+          "$ref": "#/$defs/reparto"
+        },
+        "province_districts": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/entero_positivo"
+          }
+        },
+        "require_graph_contiguity": {
+          "type": "boolean"
+        },
+        "require_single_province_per_district": {
+          "type": "boolean"
+        },
+        "require_municipality_discipline": {
+          "type": "boolean"
+        },
+        "municipality_atomicity_limit_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "max_mixed_districts_per_split_municipality": {
+          "$ref": "#/$defs/entero_no_negativo"
+        },
+        "require_m06_population_conservation": {
+          "type": "boolean"
+        },
+        "require_m06_assignment_identity_with_m05": {
+          "type": "boolean"
+        },
+        "population_floor_exempt_municipalities": {
+          "$ref": "#/$defs/lista_textos"
+        },
+        "population_floor_exempt_partitions": {
+          "$ref": "#/$defs/lista_textos"
+        },
+        "population_floor_exempt_decisions": {
+          "type": "object"
+        },
+        "population_floor_exempt_partition_decisions": {
+          "type": "object"
+        },
+        "source_baseline": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "$ref": "#/$defs/texto"
+            },
+            "edition": {
+              "$ref": "#/$defs/texto"
+            },
+            "population_year": {
+              "$ref": "#/$defs/anio"
+            },
+            "section_year": {
+              "$ref": "#/$defs/anio"
+            },
+            "population_total": {
+              "$ref": "#/$defs/entero_positivo"
+            },
+            "target_section_count": {
+              "$ref": "#/$defs/entero_positivo"
+            },
+            "package_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "compatibility_report_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "compatibility_identity_sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "expected_topology_bridges": {
+          "$ref": "#/$defs/entero_no_negativo"
+        },
+        "partition_populations": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/entero_positivo"
+          }
+        },
+        "partition_apportionment_audit": {
+          "type": "object"
+        },
+        "hard_partition_mode": {
+          "$ref": "#/$defs/texto"
+        },
+        "hard_partition_lookup": {
+          "$ref": "#/$defs/ruta"
+        },
+        "topology_accreditation": {
+          "type": "object"
+        }
+      }
+    },
+    "resolved_source_contract": {
+      "type": "object",
+      "description": "Contrato de fuentes resuelto por el materializador (se lee, no se edita a mano).",
+      "additionalProperties": false,
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/texto"
+        },
+        "territory": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "territory_id"
+          ],
+          "properties": {
+            "territory_id": {
+              "$ref": "#/$defs/texto"
+            },
+            "territory_name": {
+              "$ref": "#/$defs/texto"
+            },
+            "project_edition": {
+              "$ref": "#/$defs/texto"
+            }
+          }
+        },
+        "temporal": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "population_year": {
+              "$ref": "#/$defs/anio"
+            },
+            "section_year": {
+              "$ref": "#/$defs/anio"
+            }
+          }
+        },
+        "sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "population": {
+              "$ref": "#/$defs/ligadura_fuente"
+            },
+            "sectioning": {
+              "$ref": "#/$defs/ligadura_fuente"
+            }
+          }
+        },
+        "runtime": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "section_id_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "population_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "province_field": {
+              "$ref": "#/$defs/texto"
+            },
+            "municipality_field": {
+              "$ref": "#/$defs/texto"
+            }
+          }
+        },
+        "transformations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "kind"
+            ],
+            "properties": {
+              "kind": {
+                "$ref": "#/$defs/texto"
+              }
+            }
+          }
+        },
+        "contract_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "package_contract_sha256": {
+          "description": "SHA-256 del contrato resuelto tal como venía en el paquete, antes de pasar el id del territorio a canónico (T-311). Solo lo escribe el materializador cuando el id del paquete no era canónico; entonces contract_sha256 es el del contrato ya canónico.",
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "generation_state": {
+      "type": "object",
+      "description": "Estado de generación (lo escribe el materializador).",
+      "additionalProperties": false,
+      "properties": {
+        "source_prepared": {
+          "type": "boolean"
+        },
+        "generation_enabled": {
+          "type": "boolean"
+        },
+        "package_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "compatibility_identity_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "source_inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "path": {
+                "$ref": "#/$defs/ruta"
+              },
+              "sha256": {
+                "$ref": "#/$defs/sha256"
+              },
+              "role": {
+                "$ref": "#/$defs/texto"
+              },
+              "source_id": {
+                "$ref": "#/$defs/texto"
+              },
+              "consumer_contract": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "pre_m04_run_id": {
+          "$ref": "#/$defs/entero_positivo"
+        },
+        "pre_m04_source_commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "pre_m04_artifact_sha256": {
+          "$ref": "#/$defs/sha256"
+        }
+      }
+    },
+    "partitioning": {
+      "type": "object",
+      "description": "Unidades internas (opcional): la puerta exige strategy=connected_internal_units.",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "strategy": {
+          "$ref": "#/$defs/texto"
+        },
+        "input_geojson": {
+          "$ref": "#/$defs/ruta"
+        },
+        "graph": {
+          "$ref": "#/$defs/ruta"
+        },
+        "output_geojson": {
+          "$ref": "#/$defs/ruta"
+        },
+        "output_report": {
+          "$ref": "#/$defs/ruta"
+        },
+        "partition_unit_field": {
+          "$ref": "#/$defs/texto"
+        },
+        "municipality_field": {
+          "$ref": "#/$defs/texto"
+        },
+        "population_field": {
+          "$ref": "#/$defs/texto"
+        },
+        "atomicity_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "chunk_ratio": {
+          "$ref": "#/$defs/numero_positivo"
+        },
+        "id_field": {
+          "$ref": "#/$defs/texto"
+        },
+        "source": {
+          "$ref": "#/$defs/texto"
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "$comment": "working_crs es obligatorio salvo en los contratos heredados aut02 y aut07 (misma lista que ddd_core.territory_contract.CONTRACTS_WITHOUT_WORKING_CRS).",
+      "if": {
+        "required": [
+          "meta"
+        ],
+        "properties": {
+          "meta": {
+            "required": [
+              "territory_id"
+            ],
+            "properties": {
+              "territory_id": {
+                "enum": [
+                  "aut02",
+                  "aut07"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "modulos"
+        ],
+        "properties": {
+          "modulos": {
+            "required": [
+              "modulo_02_construir_adyacencias"
+            ],
+            "properties": {
+              "modulo_02_construir_adyacencias": {
+                "required": [
+                  "working_crs"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "$comment": "En modo tierra (topology_mode ausente o `land`) la frontera mínima de M02 debe ser > 0 (con 0 la adyacencia por vértice entra en el grafo).",
+      "if": {
+        "required": [
+          "territory_contract"
+        ],
+        "properties": {
+          "territory_contract": {
+            "required": [
+              "topology_mode"
+            ],
+            "properties": {
+              "topology_mode": {
+                "const": "archipelago"
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "modulos": {
+            "properties": {
+              "modulo_02_construir_adyacencias": {
+                "properties": {
+                  "min_shared_border_m": {
+                    "exclusiveMinimum": 0
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "texto": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ruta": {
+      "description": "Ruta relativa al proyecto; puede llevar plantillas {run_name} o {run_id} que resuelve ddd_core.config.load_params_yaml.",
+      "type": "string",
+      "minLength": 1
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "fecha": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "anio": {
+      "type": "integer",
+      "minimum": 1900,
+      "maximum": 2100
+    },
+    "entero_positivo": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "entero_no_negativo": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "numero_positivo": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "numero_no_negativo": {
+      "type": "number",
+      "minimum": 0
+    },
+    "lista_textos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/texto"
+      }
+    },
+    "epsg": {
+      "type": "string",
+      "pattern": "^EPSG:[0-9]{4,6}$"
+    },
+    "epsg_metrico": {
+      "description": "CRS métrico (unidades en metros) admitido para medir fronteras y áreas. Lista cerrada, la misma que ddd_core.territory_contract.METRIC_CRS (un test las compara): ETRS89-LAEA (3035), ETRS89/UTM 28N-31N y WGS 84/UTM 28N-31N. Para otro país se añade aquí su CRS proyectado y en la puerta de admisión.",
+      "type": "string",
+      "enum": [
+        "EPSG:3035",
+        "EPSG:25828",
+        "EPSG:25829",
+        "EPSG:25830",
+        "EPSG:25831",
+        "EPSG:32628",
+        "EPSG:32629",
+        "EPSG:32630",
+        "EPSG:32631"
+      ]
+    },
+    "reparto": {
+      "description": "Método de reparto de K entre unidades superiores.",
+      "type": "string",
+      "enum": [
+        "hamilton",
+        "hamilton_components"
+      ]
+    },
+    "ligadura_fuente": {
+      "description": "Fuente resuelta por el materializador (población o geometría). Solo se fija lo que consumen las puertas; el resto lo genera el materializador.",
+      "type": "object",
+      "required": [
+        "schema",
+        "source_id",
+        "role",
+        "path"
+      ],
+      "properties": {
+        "schema": {
+          "$ref": "#/$defs/texto"
+        },
+        "source_id": {
+          "$ref": "#/$defs/texto"
+        },
+        "role": {
+          "$ref": "#/$defs/texto"
+        },
+        "path": {
+          "$ref": "#/$defs/ruta"
+        },
+        "effective_year": {
+          "$ref": "#/$defs/anio"
+        },
+        "artifact": {
+          "type": "object",
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/ruta"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "bytes": {
+              "$ref": "#/$defs/entero_no_negativo"
+            }
+          }
+        }
+      }
+    }
+  }
+}

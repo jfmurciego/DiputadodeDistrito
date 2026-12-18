@@ -3,18 +3,21 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de M01 — ZIP determinista, comprobación de source_baseline y clave de sección estricta
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Auditoría P12 (M-A2-01, M-A2-03, M-A2-09, M-A2-11)
 FECHA: 2026-12-18
 ESTADO: candidato
-CAMBIOS: 1.0.0 — fichero nuevo.
-MOTIVO: la auditoría del 18-12 midió que (1) dos ejecuciones idénticas de M01 daban un ZIP distinto con el mismo GeoJSON
+CAMBIOS: 1.0.1 (auditoría P33; M-A2-08) — la versión de M01 que declara su informe pasa de 7.4.0 a 7.4.1 (el informe se escribe de forma
+  atómica; mismos bytes salvo `version`): dos literales de versión. El resto, idéntico.
+  1.0.0 — fichero nuevo.
+MOTIVO: 1.0.1 — con M01 7.4.1 el informe dice «7.4.1»; la comparación con la copia congelada de 7.3.1 sigue siendo la misma.
+  La auditoría del 18-12 midió que (1) dos ejecuciones idénticas de M01 daban un ZIP distinto con el mismo GeoJSON
   (la fecha del fichero temporal entraba en el contenedor), (2) M01 no comparaba el nº de secciones ni la población con
   `validation.source_baseline` (lo hacía el pre-M04) y (3) el normalizador de la clave recortaba o rellenaba claves de
   longitud ≠ 10 (`'04001010011'` → `'0400101001'`, `'040010100'` → `'0040010100'`). Los valores esperados son literales
   escritos a mano o la cadena de dígitos de la propia fila del fixture real (Toledo, pruebas/tests/fixtures/t714), nunca
   recalculados con el código de M01.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/tests/test_m01_determinista_baseline_clave_v1.0.0_20261218.py
 """
 from __future__ import annotations
 
@@ -260,7 +263,7 @@ class MetadatosDelInforme(unittest.TestCase):
             self.assertEqual(informe["geojson_sha256"], hashlib.sha256(interno).hexdigest())
             self.assertEqual(informe["population_field"], "POP_2023")
             self.assertEqual(informe["population_field_year"], 2025)
-            self.assertEqual(informe["version"], "7.4.0")
+            self.assertEqual(informe["version"], "7.4.1")
 
     def test_dos_ejecuciones_separadas_dan_el_mismo_zip_y_el_mismo_informe(self):
         with tempfile.TemporaryDirectory() as t1, tempfile.TemporaryDirectory() as t2:
@@ -273,7 +276,7 @@ class MetadatosDelInforme(unittest.TestCase):
 
 
 class EquivalenciaConM01_7_3_1(unittest.TestCase):
-    """M01 7.4.0 da el mismo GeoJSON interno y el mismo informe (salvo `version` y las claves nuevas) que M01 7.3.1."""
+    """M01 7.4.1 da el mismo GeoJSON interno y el mismo informe (salvo `version` y las claves nuevas) que M01 7.3.1."""
 
     def test_la_copia_congelada_es_el_7_3_1_de_main(self):
         datos = M01_V731.read_bytes()
@@ -297,7 +300,7 @@ class EquivalenciaConM01_7_3_1(unittest.TestCase):
                 informe = json.loads((Path(tmp) / "out" / "m01_informe.json").read_text(encoding="utf-8"))
                 resultados[nombre] = (interno, informe)
         self.assertEqual(resultados["viejo"][0], resultados["nuevo"][0])
-        self.assertEqual((resultados["viejo"][1]["version"], resultados["nuevo"][1]["version"]), ("7.3.1", "7.4.0"))
+        self.assertEqual((resultados["viejo"][1]["version"], resultados["nuevo"][1]["version"]), ("7.3.1", "7.4.1"))
         nuevas = {"version", "population_field_year", "geojson_member", "geojson_sha256", "source_baseline_check"}
         self.assertEqual({k: v for k, v in resultados["viejo"][1].items() if k != "version"},
                          {k: v for k, v in resultados["nuevo"][1].items() if k not in nuevas})

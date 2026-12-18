@@ -3,13 +3,16 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 01 — Preparar base territorial
-VERSIÓN: 7.4.0
-NOMBRE DE VERSIÓN: ZIP determinista, source_baseline comprobado y clave de sección estricta
+VERSIÓN: 7.4.1
+NOMBRE DE VERSIÓN: Informe escrito de forma atómica (sobre ZIP determinista, source_baseline y clave estricta)
 FECHA: 2026-12-18
 QUÉ HACE: integra cartografía y población oficial bloqueando ausencias, duplicados normalizados, valores inválidos y geometría/CRS no acreditados.
 POR QUÉ ES SEPARADO: es la base estable, costosa y cacheable de todos los módulos posteriores.
 ESTADO: candidato multi-territorio — frontera territorial estricta.
-CAMBIOS: 7.4.0 (auditoría P12; M-A2-01, -03, -09, -11) — (1) el ZIP del GeoJSON es determinista (miembro con fecha 1980-01-01,
+CAMBIOS: 7.4.1 (auditoría P33; M-A2-08) — el informe se escribe a `<salida>.tmp` y se mueve con `os.replace`
+  (`ddd_core.escritura_atomica`), como ya hacía `write_geojson` con el ZIP: una excepción a mitad de la escritura no deja un informe
+  parcial ni pisa el anterior. Mismos bytes que 7.4.0 salvo `version`.
+  7.4.0 (auditoría P12; M-A2-01, -03, -09, -11) — (1) el ZIP del GeoJSON es determinista (miembro con fecha 1980-01-01,
   DEFLATE nivel 6, atributos fijos, escritura a .tmp + os.replace) y el informe trae `geojson_sha256` y `geojson_member`; (2) tras unir
   la población se compara nº de secciones y población con `validation.source_baseline` y para con BASELINE_MISMATCH si difiere
   (sin baseline declarado: aviso y «baseline no declarado» en el informe, sin parar); (3) la clave de sección exige 10 dígitos
@@ -26,14 +29,15 @@ CAMBIOS: 7.4.0 (auditoría P12; M-A2-01, -03, -09, -11) — (1) el ZIP del GeoJS
   poblaciones en un destino, para con el código. El informe lista los renombrados. Sin secciones huérfanas (todos los
   contratos de hoy) la salida no cambia.
   7.2.0 — hace efectivo require_non_null_population, conserva cero explícito y elimina pérdidas silenciosas de población y geometría.
-MOTIVO: 7.4.0 — la auditoría del 18-12 midió que dos ejecuciones idénticas daban un ZIP distinto con el mismo GeoJSON (la fecha del
+MOTIVO: 7.4.1 — la auditoría del 18-12 (M-A2-08) pidió que ninguna salida de M01-M03 pueda quedar a medias; el ZIP ya lo cumplía.
+  7.4.0 — la auditoría del 18-12 midió que dos ejecuciones idénticas daban un ZIP distinto con el mismo GeoJSON (la fecha del
   fichero temporal entraba en el contenedor), que M01 no cerraba el lazo con `source_baseline` hasta el pre-M04 y que el normalizador
   recortaba (`'04001010011'`) o rellenaba (`'040010100'`) claves de otra sección.
   7.3.1 — Toledo (nac45) paraba en M01 (run 47096278205): «sección» partida en los bytes 4092-4096 del recorte.
   7.3.0 — D-266 punto 1 y D-275: cada defecto de entrada con un código y una sola regla declarada que lo repara
   o que para (T-666b dejó la función en Deslinde 1.5 sin conectar para invalidar la preparación una sola vez).
   7.2.0 — impedir que datos territoriales incompletos o inválidos avancen a grafo, consolidación o validación.
-ANTERIOR: archivo/legacy/modulo01/01_preparar_base_territorial_v7.3.1_20261218.py
+ANTERIOR: archivo/legacy/modulo01/01_preparar_base_territorial_v7.4.0_20261218.py
 """
 from __future__ import annotations
 
@@ -65,6 +69,7 @@ from deslinde import entradas as E  # noqa: E402  (ENTRADA_CODIGO_CAMBIADO, T-66
 from ddd_core.comarcas import attach_comarcas as attach_comarcas_by_municipality
 from ddd_core.lectura_texto import leer_muestra
 from ddd_core.config import load_params_yaml, module_cfg, require
+from ddd_core.escritura_atomica import escribir_texto_atomico
 from ddd_core.territorial_validation import (
     TerritorialDataError,
     normalized_unique_keys,
@@ -607,11 +612,12 @@ def main():
     geojson_sha256 = write_geojson(gdf, out_geo)
     out_report = s1.get("out_report", "")
     if out_report:
-        Path(out_report).write_text(
+        escribir_texto_atomico(
+            out_report,
             json.dumps(
                 {
                     "module": "01",
-                    "version": "7.4.0",
+                    "version": "7.4.1",
                     "rows_out": len(gdf),
                     "missing_population_rows": missing,
                     "require_non_null_population": require_non_null_population,
@@ -631,7 +637,6 @@ def main():
                 ensure_ascii=False,
                 indent=2,
             ),
-            encoding="utf-8",
         )
     print(f"[Módulo 1] OK rows={len(gdf)} missing_population={missing} out={out_geo}")
 

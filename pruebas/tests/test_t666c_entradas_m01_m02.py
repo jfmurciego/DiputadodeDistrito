@@ -3,11 +3,15 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de T-666c — ENTRADA_CODIGO_CAMBIADO en M01 y ENTRADA_HUECO (P31) en M02
-VERSIÓN: 1.1.1
-CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t666c_entradas_m01_m02_v1.1.0_20261207.py
+VERSIÓN: 1.1.2
+CAMBIOS: 1.1.2 (auditoría P33; M-A2-08) — `test_m02_solo_anade_huecos_vacios_con_p31_sin_activar` compara 7.4.0 con la copia congelada de 7.5.0
+  (pruebas/tests/fixtures/p33) y no con el M02 vivo, que pasa a 7.5.1 (JSONL escrito de forma atómica). Mismo diff y mismo sha256; el
+  resto del fichero, idéntico. Revisada la compatibilidad T666C_* del resolver: 7.5.1 da las mismas aristas y los mismos bytes del JSONL.
+  1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_t666c_entradas_m01_m02_v1.1.1_20261218.py
+ANTERIOR (1.1.1): archivo/legacy/tests/test_t666c_entradas_m01_m02_v1.1.0_20261207.py
 NOMBRE DE VERSIÓN: Entradas de Deslinde conectadas a M01 y M02
-FECHA: 2026-12-07
+FECHA: 2026-12-18
 ESTADO: candidato
 CAMBIOS: 1.1.0 (T-714) — la equivalencia de M01 compara 7.2.0 con la copia congelada de 7.3.0
   (pruebas/tests/fixtures/t714); de 7.3.0 a 7.3.1 la fija pruebas/tests/test_t714_muestra_poblacion.py.
@@ -165,7 +169,7 @@ class EquivalenciaM01M02(unittest.TestCase):
     def test_m02_solo_anade_huecos_vacios_con_p31_sin_activar(self):
         import hashlib
         from deslinde import entradas as E
-        cambios = _cambios(self.FIX / "02_construir_adyacencias_v7.4.0.py", ROOT / "motor/modulos/02_construir_adyacencias.py")
+        cambios = _cambios(self.FIX / "02_construir_adyacencias_v7.4.0.py", ROOT / "pruebas/tests/fixtures/p33/02_construir_adyacencias_v7.5.0.py")
         self.assertEqual([x for x in cambios if x.startswith("-")], [
             "-    n, ng, nb = write_edges_jsonl(geometric, bridges, out_edges, longitudes)",
             '-        f"[Módulo 2] OK v7.4.0 edges={n} geometric={ng} bridges={nb} "',
