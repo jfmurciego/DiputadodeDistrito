@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1144
+Versión: 1.0.1145
 Fecha: 2026-12-18
-Alcance: Auditoría — Verificador de terceros de lo publicado, fase 1 (M-A4CERT-09)
+Alcance: Auditoría — Cifras vivas del artículo y recálculo del contraste padrón/oficial (M-A9GOB-11, M-A2-10)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-verificar-publicado.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:9ad7f76147569b3509b89598f6f1937d95d588c7
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-cifras-vivas.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:19b9afa8a3bbc2fb5340dc9c8be1b5fecb812a6c
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:9ad7f76147569b3509b89598f6f1937d95d588c7
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1145 · [2026-12-18 — Auditoría — Cifras vivas del artículo y recálculo del contraste padrón/oficial (M-A9GOB-11, M-A2-10)](registro/2026-12-18_auditoria-cifras-vivas.md)
 - 1.0.1144 · [2026-12-18 — Auditoría — Verificador de terceros de lo publicado, fase 1 (M-A4CERT-09)](registro/2026-12-18_auditoria-verificar-publicado.md)
 - 1.0.1143 · [2026-12-18 — Auditoría — Reproducción por terceros: guía reparada, test de rutas vivas y subcomando `reproducir` (M-A9GOB-02, M-A9GOB-05)](registro/2026-12-18_auditoria-reproduccion-terceros.md)
 - 1.0.1142 · [2026-12-18 — Auditoría — El estado de publicabilidad se deriva de la evidencia y el visor no afirma más de lo que el código verifica (M-A4CERT-01)](registro/2026-12-18_auditoria-estado-publicabilidad.md)
