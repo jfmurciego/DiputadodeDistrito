@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1166
+Versión: 1.0.1168
 Fecha: 2026-12-18
-Alcance: Auditoría — Tableros vivos comprobables, runbook único de CI y una sola definición de «éxito a la primera» de P00 (M-A9GOB-10, M-A7-15, M-A7-14)
+Alcance: Auditoría — M01–M03 escriben de forma atómica y M03 valida antes de escribir; medidor de secciones multiparte; la clave de preparación cubre lo que importan M01–M03 (M-A2-08, M-A2-13, M-A2-20)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-tableros-runbook-metricas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:8fa686aa219766299ae58229cf77ba17f2250c0a
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-m01-m03-atomico-multiparte.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f6c978be47ccecf06fa64ec9078044a0956b334a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:8fa686aa219766299ae58229cf77ba17f2250c0a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1168 · [2026-12-18 — Auditoría — M01–M03 escriben de forma atómica y M03 valida antes de escribir; medidor de secciones multiparte; la clave de preparación cubre lo que importan M01–M03 (M-A2-08, M-A2-13, M-A2-20)](registro/2026-12-18_auditoria-m01-m03-atomico-multiparte.md)
+- 1.0.1167 · [2026-12-18 — Auditoría — Esquema JSON formal del contrato de territorio, validado en la CI y sin dependencias nuevas (M-A2-16)](registro/2026-12-18_auditoria-esquema-contrato.md)
 - 1.0.1166 · [2026-12-18 — Auditoría — Tableros vivos comprobables, runbook único de CI y una sola definición de «éxito a la primera» de P00 (M-A9GOB-10, M-A7-15, M-A7-14)](registro/2026-12-18_auditoria-tableros-runbook-metricas.md)
 - 1.0.1165 · [2026-12-18 — Auditoría — Documentación de módulos y publicación al día con guardián, y matriz de reconstrucción (M-A2-02, M-A6-05, M-A9GOB-13)](registro/2026-12-18_auditoria-docs-vivas-y-continuidad.md)
 - 1.0.1164 · [2026-12-18 — Auditoría — Mutación nocturna con suelo de tasa de detección y re-medición de los pesos de la CI (M-A8-02, M-A8-16)](registro/2026-12-18_auditoria-mutacion-y-pesos.md)
