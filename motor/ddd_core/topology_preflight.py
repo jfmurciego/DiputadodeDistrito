@@ -3,24 +3,38 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Preflight topológico territorial genérico
-VERSIÓN: 1.2.0
-FECHA: 2026-10-29
+VERSIÓN: 1.3.0
+FECHA: 2026-12-18
 ESTADO: candidato
 QUÉ HACE: separa grafo físico, componentes administrativas acreditadas, pasarelas declaradas y grafo operativo; emite READY, NEEDS_POLICY o BLOCKED sin ejecutar M01-M03.
-CAMBIOS: 1.2.0: una re-descarga INE de la misma edición y año de secciones con otra huella de paquete
+CAMBIOS: 1.3.0 (auditoría P40; M-A2-14): `validate_topology_bridges` comprueba el `source` de cada puente. Un `source` con forma de
+  referencia `<ruta>#<clave>` debe resolver a un fichero existente bajo `motor/` y a una clave que liste el par `u,v` (registro
+  `configuracion/particiones_insulares_2025.json#<territorio>` o un contrato gobernado con ruta punteada); si no, el puente se rechaza.
+  Política `source_policy`: «references» (por defecto; un `source` de texto libre se acepta como hasta 1.2.0), «strict» (todo `source` debe
+  resolver) y «off». Parámetro opcional `endpoint_distance_m` (par ordenado → metros): lo escribe en cada puente aceptado como dato
+  (`endpoint_distance_m`), sin umbral; sin él, la salida es la de 1.2.0. Función nueva `resolve_bridge_source`.
+  1.2.0: una re-descarga INE de la misma edición y año de secciones con otra huella de paquete
   conserva la acreditación (binding=SECTION_YEAR_REBOUND); la pertenencia exacta de cada componente
   declarada se sigue verificando en M03. Otra edición o año de secciones sigue siendo obsoleta.
-ANTERIOR: legacy/ddd_core/topology_preflight_v1.1.0.py
+MOTIVO: 1.3.0 — la auditoría del 18-12 (H-A2-12) añadió a un contrato de Baleares un puente Menorca–Formentera con un `source`
+  inexistente y otro Mallorca–Menorca ausente del registro: M02 aceptó ambos. Solo 3 contratos (nac07, nac35, nac38) declaran un
+  `source` resoluble; el resto usa texto libre (hallazgo para el propietario): por eso la política por defecto no lo rechaza.
+ANTERIOR: archivo/legacy/ddd_core/topology_preflight_v1.2.0_20261218.py
 """
 from __future__ import annotations
 
+import json
 from collections import defaultdict, deque
+from pathlib import Path
 from typing import Any, Iterable, Mapping
 
 DECISIONS = {"READY", "NEEDS_POLICY", "BLOCKED"}
 REQUIRED_BRIDGE_KEYS = ("u", "v", "admin_scope", "edge_type", "reason", "source")
 TOPOLOGY_ACCREDITATION_SCHEMA = "ddd.topology-accreditation.v1"
 REQUIRED_COMPONENT_KEYS = ("admin_scope", "components", "reason", "source", "evidence")
+BRIDGE_SOURCE_POLICIES = ("off", "references", "strict")
+DEFAULT_BRIDGE_SOURCE_POLICY = "references"
+MOTOR_ROOT = Path(__file__).resolve().parents[1]  # las rutas de `source` son relativas a motor/
 
 
 def _components(nodes: Iterable[str], edges: Iterable[tuple[str, str]]) -> list[list[str]]:
@@ -309,13 +323,110 @@ def validate_administrative_components(
     return accepted, rejected
 
 
+def _normalized_id(value: Any) -> str:
+    """Section ids compare as text; digit strings also ignore leading zeros that a YAML integer drops."""
+    text = str(value).strip()
+    return str(int(text)) if text.isdecimal() else text
+
+
+def _load_source_document(path: Path) -> Any:
+    suffix = path.suffix.lower()
+    text = path.read_text(encoding="utf-8")
+    if suffix == ".json":
+        return json.loads(text)
+    if suffix in (".yaml", ".yml"):
+        import yaml  # solo si hace falta: el módulo no depende de PyYAML para el resto de funciones
+
+        return yaml.safe_load(text)
+    raise ValueError(f"unsupported source file type: {suffix or '(none)'}")
+
+
+def _source_node(document: Any, key: str) -> tuple[bool, Any]:
+    """(exists, node): `key` is a dotted path from the document root or, in a registry, a name under `territories`."""
+    node = document
+    for part in key.split("."):
+        if isinstance(node, Mapping) and part in node:
+            node = node[part]
+        else:
+            node = None
+            break
+    else:
+        return True, node
+    territories = document.get("territories") if isinstance(document, Mapping) else None
+    if isinstance(territories, Mapping) and key in territories:
+        return True, territories[key]
+    return False, None
+
+
+def resolve_bridge_source(
+    source: Any,
+    u: Any,
+    v: Any,
+    *,
+    root: Path | str | None = None,
+    cache: dict[Path, Any] | None = None,
+) -> dict[str, Any]:
+    """Resolve a bridge `source` written as `<path>#<key>` against files under `root` (default: `motor/`).
+
+    `status` is `resolved` (the file exists, the key exists and lists the pair u,v), `free_text` (no `#`: nothing to
+    resolve) or `unresolved` (with `reason`). Paths that leave `root` never resolve.
+    """
+    text = str(source or "").strip()
+    if "#" not in text:
+        return {"status": "free_text", "reason": "source is free text, not '<path>#<key>'"}
+    path_text, _, key = (part.strip() for part in text.partition("#"))
+    if not path_text or not key:
+        return {"status": "unresolved", "reason": f"source must be '<path>#<key>': {text}"}
+    base = Path(root if root is not None else MOTOR_ROOT).resolve()
+    target = (base / path_text).resolve()
+    if target != base and base not in target.parents:
+        return {"status": "unresolved", "reason": f"source path leaves the root: {path_text}"}
+    if not target.is_file():
+        return {"status": "unresolved", "reason": f"source file does not exist: {path_text}"}
+    cache = cache if cache is not None else {}
+    if target not in cache:
+        try:
+            cache[target] = _load_source_document(target)
+        except Exception as exc:  # ValueError, OSError, JSON/YAML errors: all mean "cannot be read"
+            return {"status": "unresolved", "reason": f"source file unreadable: {path_text} ({type(exc).__name__})"}
+    exists, node = _source_node(cache[target], key)
+    if not exists:
+        return {"status": "unresolved", "reason": f"source key does not exist in {path_text}: {key}"}
+    if isinstance(node, Mapping):
+        node = node.get("bridges")
+    if not isinstance(node, list):
+        return {"status": "unresolved", "reason": f"source key does not list bridges: {key}"}
+    wanted = frozenset((_normalized_id(u), _normalized_id(v)))
+    for item in node:
+        if isinstance(item, Mapping):
+            pair = (item.get("u"), item.get("v"))
+        elif isinstance(item, (list, tuple)) and len(item) == 2:
+            pair = (item[0], item[1])
+        else:
+            continue
+        if pair[0] is not None and pair[1] is not None and frozenset(map(_normalized_id, pair)) == wanted:
+            return {"status": "resolved", "file": path_text, "key": key}
+    return {"status": "unresolved", "reason": f"bridge pair is not listed under source key {key} in {path_text}"}
+
+
 def validate_topology_bridges(
     *,
     units: Mapping[str, Mapping[str, Any]],
     bridges: Iterable[Mapping[str, Any]],
     base_edges: Iterable[tuple[str, str]],
+    source_policy: str = DEFAULT_BRIDGE_SOURCE_POLICY,
+    source_root: Path | str | None = None,
+    endpoint_distance_m: Mapping[tuple[str, str], float] | None = None,
 ) -> tuple[list[dict[str, Any]], list[dict[str, Any]], set[tuple[str, str]]]:
-    """Validate bridges once, against the induced graph of each declared scope."""
+    """Validate bridges once, against the induced graph of each declared scope.
+
+    `source_policy`: "references" rejects a `source` written as `<path>#<key>` that does not resolve (see
+    `resolve_bridge_source`) and accepts free text; "strict" also rejects free text; "off" skips the check.
+    `endpoint_distance_m` (ordered pair -> metres) is copied to each accepted bridge as data, with no threshold.
+    """
+    if source_policy not in BRIDGE_SOURCE_POLICIES:
+        raise ValueError(f"unknown bridge source_policy: {source_policy}")
+    source_cache: dict[Path, Any] = {}
     ids = {str(x) for x in units}
     operational_edges = {_edge(u, v) for u, v in base_edges if str(u) != str(v)}
     accepted: list[dict[str, Any]] = []
@@ -366,8 +477,17 @@ def validate_topology_bridges(
             rejected.append({**b, "rejection_reason": "bridge does not reduce components inside declared scope"})
             continue
 
+        if source_policy != "off":
+            resolution = resolve_bridge_source(b["source"], u, v, root=source_root, cache=source_cache)
+            if resolution["status"] == "unresolved" or (source_policy == "strict" and resolution["status"] != "resolved"):
+                rejected.append({**b, "rejection_reason": f"bridge source does not resolve: {resolution['reason']}"})
+                continue
+
         operational_edges.add(candidate)
-        accepted.append({**b, "u": candidate[0], "v": candidate[1]})
+        row = {**b, "u": candidate[0], "v": candidate[1]}
+        if endpoint_distance_m is not None and endpoint_distance_m.get(candidate) is not None:
+            row["endpoint_distance_m"] = round(float(endpoint_distance_m[candidate]), 3)
+        accepted.append(row)
 
     return accepted, rejected, operational_edges
 
