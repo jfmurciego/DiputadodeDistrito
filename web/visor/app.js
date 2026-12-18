@@ -1,10 +1,35 @@
 /* PROYECTO: Diputado de Distrito
- * VERSIÓN: 1.4.1 (T-135: el id numérico interno del M06/M08, 0..K-1, se muestra como 1..K)
+ * VERSIÓN: 1.5.0 (M-A4CERT-01, 2026-12-18: la frase de autorización solo sale con `policy_evaluation` COMPLETA; todas las frases viven en TEXTOS_PUBLICABILIDAD)
+ *   1.4.1 (T-135: el id numérico interno del M06/M08, 0..K-1, se muestra como 1..K)
  * NOMBRE: visor técnico con leyendas por tipo de resultado
  * QUÉ HACE: visualiza resultados certificados, con simbología M06/M08 y estado verificable.
- * ANTERIOR: legacy/visor/app_v1.4.0.js
+ * ANTERIOR: legacy/visor/app_v1.4.1_20261218.js
  */
 let RESULTS=[];
+/* TEXTOS_PUBLICABILIDAD:inicio · único sitio de las frases sobre publicabilidad (texto a revisar por el propietario).
+   `publication_status` es la promoción (certificación técnica); lo que la política P01–P09 respalda es `policy_evaluation`.
+   Un registro anterior sin el campo se trata como NO_EVALUADA. Lo prueba pruebas/tests/test_estado_publicabilidad.py. */
+const TEXTOS_PUBLICABILIDAD={
+  etiqueta:"Evaluación de publicabilidad P01–P09",
+  evaluacion:{NO_EVALUADA:"no consta",P01_P04_EVALUADOS:"parcial",COMPLETA:"completa"},
+  evaluacionPrefijo:"Evaluación de los criterios de publicabilidad P01–P09: ",
+  certificado:"Certificado técnicamente: reglas de población y conectividad cumplidas.",
+  certificadoConExcepciones:"Certificado técnicamente con excepciones gobernadas de población y conectividad.",
+  autorizado:"Resultado autorizado para publicación según la política vigente.",
+  noAutoriza:"Resultado técnicamente certificado; la certificación no implica autorización política o electoral de publicación.",
+  bloqueado:"Este resultado no supera las puertas de certificación técnica.",
+  sinCertificacion:"No consta una certificación técnica consolidada para este resultado."
+};
+const evaluacionPolitica=spec=>Object.keys(TEXTOS_PUBLICABILIDAD.evaluacion).includes(spec.policy_evaluation)?spec.policy_evaluation:"NO_EVALUADA";
+function textoUsoResultado({technicalBlocked,certified,certification,publication,evaluacion}){
+  const T=TEXTOS_PUBLICABILIDAD;
+  if(technicalBlocked)return T.bloqueado;
+  if(!certified)return T.sinCertificacion;
+  if(publication!=="PUBLICABLE")return T.noAutoriza;
+  if(evaluacion==="COMPLETA")return T.autorizado;
+  return `${certification==="CERTIFIED_WITH_GOVERNED_EXCEPTIONS"?T.certificadoConExcepciones:T.certificado} ${T.evaluacionPrefijo}${T.evaluacion[evaluacion]}.`;
+}
+/* TEXTOS_PUBLICABILIDAD:fin */
 const map=new maplibregl.Map({container:"map",style:{version:8,sources:{osm:{type:"raster",tiles:["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],tileSize:256,attribution:"© OpenStreetMap contributors"}},layers:[{id:"osm",type:"raster",source:"osm"}]},center:[-2.5,41.5],zoom:5.2});
 map.addControl(new maplibregl.NavigationControl(),"top-right");
 const territorySelect=document.querySelector("#territory-select"),resultSelect=document.querySelector("#result-select"),status=document.querySelector("#status"),summary=document.querySelector("#summary"),detail=document.querySelector("#detail"),legend=document.querySelector("#legend"),sourceLink=document.querySelector("#source-link"),useStatus=document.querySelector("#use-status");
@@ -84,10 +109,10 @@ async function loadResult(id){
     const data=normalize(await response.json());if(data.type!=="FeatureCollection")throw new Error("El recurso no es un FeatureCollection.");if(spec.expected_districts&&data.features.length!==Number(spec.expected_districts))throw new Error(`Esperados ${spec.expected_districts} distritos; recibidos ${data.features.length}.`);
     map.addSource("districts",{type:"geojson",data});map.addLayer({id:"district-fill",type:"fill",source:"districts",paint:{"fill-color":fillPaint(spec,data),"fill-opacity":.52}});map.addLayer({id:"district-line",type:"line",source:"districts",paint:{"line-color":"#ffffff","line-width":1.1}});map.addLayer({id:"district-hit",type:"fill",source:"districts",paint:{"fill-color":"#000000","fill-opacity":0}});
     renderLegend(spec,data);map.fitBounds(boundsFor(data),{padding:36,maxZoom:8,duration:400});
-    const geo=spec.geometric_status||"NOT_AUDITED",technical=spec.technical_status||"UNKNOWN",certification=spec.certification_status||"NOT_CERTIFIED",certified=["CERTIFIED","CERTIFIED_WITH_GOVERNED_EXCEPTIONS"].includes(certification),technicalBlocked=certification==="BLOCKED"||technical==="BLOCK"||geo==="BLOCK",publication=spec.publication_status||"BLOCKED",reasons=(spec.status_reasons||[]).join(", ")||"—";
-    summary.innerHTML=`<dl><dt>Territorio</dt><dd>${spec.territory_display_name||spec.territory_label}</dd><dt>Resultado</dt><dd>${spec.kind}</dd><dt>Distritos</dt><dd>${data.features.length}</dd><dt>Estado técnico</dt><dd class="${technicalBlocked?'bad':'good'}">${technical}</dd><dt>Certificación técnica</dt><dd class="${technicalBlocked?'bad':'good'}">${certification}</dd><dt>Motivos de estado</dt><dd>${reasons}</dd><dt>Auditoría geométrica</dt><dd class="${geo==='BLOCK'?'bad':'good'}">${geo}</dd><dt>Publicabilidad política</dt><dd>${publication}</dd>${spec.run_id?`<dt>Run</dt><dd>${spec.run_id}</dd>`:""}</dl>${spec.geometric_gate?`<p class="gate">${spec.geometric_gate}</p>`:""}`;summary.hidden=false;
+    const geo=spec.geometric_status||"NOT_AUDITED",technical=spec.technical_status||"UNKNOWN",certification=spec.certification_status||"NOT_CERTIFIED",certified=["CERTIFIED","CERTIFIED_WITH_GOVERNED_EXCEPTIONS"].includes(certification),technicalBlocked=certification==="BLOCKED"||technical==="BLOCK"||geo==="BLOCK",publication=spec.publication_status||"BLOCKED",evaluacion=evaluacionPolitica(spec),reasons=(spec.status_reasons||[]).join(", ")||"—";
+    summary.innerHTML=`<dl><dt>Territorio</dt><dd>${spec.territory_display_name||spec.territory_label}</dd><dt>Resultado</dt><dd>${spec.kind}</dd><dt>Distritos</dt><dd>${data.features.length}</dd><dt>Estado técnico</dt><dd class="${technicalBlocked?'bad':'good'}">${technical}</dd><dt>Certificación técnica</dt><dd class="${technicalBlocked?'bad':'good'}">${certification}</dd><dt>Motivos de estado</dt><dd>${reasons}</dd><dt>Auditoría geométrica</dt><dd class="${geo==='BLOCK'?'bad':'good'}">${geo}</dd><dt>${TEXTOS_PUBLICABILIDAD.etiqueta}</dt><dd>${TEXTOS_PUBLICABILIDAD.evaluacion[evaluacion]}</dd>${spec.run_id?`<dt>Run</dt><dd>${spec.run_id}</dd>`:""}</dl>${spec.geometric_gate?`<p class="gate">${spec.geometric_gate}</p>`:""}`;summary.hidden=false;
     status.textContent=technicalBlocked?`${spec.label}: resultado técnico bloqueado.`:certified?`${spec.label}: ${certification}.`:`${spec.label}: resultado visible sin certificación consolidada.`;
-    useStatus.textContent=technicalBlocked?"Este resultado no supera las puertas de certificación técnica.":!certified?"No consta una certificación técnica consolidada para este resultado.":publication==="PUBLICABLE"?"Resultado autorizado para publicación según la política vigente.":"Resultado técnicamente certificado; la certificación no implica autorización política o electoral de publicación.";
+    useStatus.textContent=textoUsoResultado({technicalBlocked,certified,certification,publication,evaluacion});
     if(spec.source_url){sourceLink.href=spec.source_url;sourceLink.hidden=false}else sourceLink.hidden=true;
   }catch(error){legend.hidden=true;status.textContent=`No se pudo cargar ${spec.label}: ${error.message}`;console.error(error)}
 }
