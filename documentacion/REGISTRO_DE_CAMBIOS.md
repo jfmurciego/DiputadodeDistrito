@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1178
+Versión: 1.0.1179
 Fecha: 2026-12-18
-Alcance: Auditoría — Verificador independiente desde `datos/abiertos`: ganador y doble vuelta reproducidos por un tercero, con lo que no se puede comprobar dicho (M-A5-11)
+Alcance: Motor de mapas — Control de aut14 de la medición de parches
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-verificar-desde-abiertos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c354fc22f84aecd4a6101b7d6e61b5c54c343cdc
+Cambios/motivo: entrada documentacion/registro/2026-12-18_claude-control-aut14.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:1878c04d72811aa9647b203c3549849ddda91c1f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c354fc22f84aecd4a6101b7d6e61b5c54c343cdc
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1179 · [2026-12-18 — Motor de mapas — Control de aut14 de la medición de parches](registro/2026-12-18_claude-control-aut14.md)
 - 1.0.1178 · [2026-12-18 — Auditoría — Verificador independiente desde `datos/abiertos`: ganador y doble vuelta reproducidos por un tercero, con lo que no se puede comprobar dicho (M-A5-11)](registro/2026-12-18_auditoria-verificar-desde-abiertos.md)
 - 1.0.1177 · [2026-12-18 — Auditoría — Medición del CRS de trabajo, `source` de los puentes comprobable y sin `shell=True` en `evaluar_oro` (M-A2-19, M-A2-14, M-A8-17)](registro/2026-12-18_auditoria-crs-puentes-evaluar-oro.md)
 - 1.0.1176 · [2026-12-18 — Auditoría — Registro de adaptadores, batería de mutación sobre los adaptadores registrados y guía «añadir una fuente o un país» (M-A1-17)](registro/2026-12-18_auditoria-registro-adaptadores-guia.md)
