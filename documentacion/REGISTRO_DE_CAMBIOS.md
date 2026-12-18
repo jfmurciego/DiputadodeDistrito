@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1141
+Versión: 1.0.1142
 Fecha: 2026-12-18
-Alcance: Auditoría — Puerta geométrica en la publicación de datos abiertos (M-A6-01)
+Alcance: Auditoría — El estado de publicabilidad se deriva de la evidencia y el visor no afirma más de lo que el código verifica (M-A4CERT-01)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-puerta-geometrica.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:b9feb1416c17c19808b1046637c98b27b41ed92f
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-estado-publicabilidad.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:bf1fa355759aa38771b2b36c92c3f1b1631fde50
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:b9feb1416c17c19808b1046637c98b27b41ed92f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1142 · [2026-12-18 — Auditoría — El estado de publicabilidad se deriva de la evidencia y el visor no afirma más de lo que el código verifica (M-A4CERT-01)](registro/2026-12-18_auditoria-estado-publicabilidad.md)
 - 1.0.1141 · [2026-12-18 — Auditoría — Puerta geométrica en la publicación de datos abiertos (M-A6-01)](registro/2026-12-18_auditoria-puerta-geometrica.md)
 - 1.0.1140 · [2026-12-18 — Auditoría — Admisión estricta de contratos y paquetes: digest real y contrato cerrado (M-A1-02, M-A2-05)](registro/2026-12-18_auditoria-admision-estricta.md)
 - 1.0.1139 · [2026-12-18 — Auditoría — M06 7.2.6: ZIP determinista, estado estructural honesto y aviso de tolerancia](registro/2026-12-18_auditoria-m06-zip-estado.md)
