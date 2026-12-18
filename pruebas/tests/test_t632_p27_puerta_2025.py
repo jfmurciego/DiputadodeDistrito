@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-632, P27 audita con el contrato alineado y la puerta de generación avisa de evidencia de otro año.
-VERSIÓN: 1.0.2
+VERSIÓN: 1.0.3
+CAMBIOS: 1.0.3 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t632_p27_puerta_2025_v1.0.1_20261207.py
-FECHA: 2026-12-07
+ANTERIOR: archivo/legacy/tests/test_t632_p27_puerta_2025_v1.0.2_20261218.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t632_p27_puerta_2025_v1.0.1_20261207.py
+FECHA: 2026-12-18
 ANTERIOR (1.0.1): archivo/legacy/tests/test_t632_p27_puerta_2025_v1.0.0_20261202.py
 CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado antes del cierre de Tarragona
   (pruebas/tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
@@ -64,6 +66,7 @@ class P27AuditaConContratoAlineado(unittest.TestCase):
         return subprocess.run(["bash", "-eo", "pipefail", "-c", _paso("auditoria", "Restaurar estado M06")["run"]],
                               cwd=root, env=env, capture_output=True, text=True)
 
+    # foto: 2026-12-18 contrato de nac43 copiado a tmp (temp_root): 2023 es la incoherencia que reproduce el caso y 2025 la edición a la que P27 lo alinea (D-236)
     def test_el_contrato_de_main_es_de_2023_y_p27_lo_alinea_a_2025(self):
         from ddd_core.territory_contract import validate_production_contract
 
@@ -102,6 +105,7 @@ class PuertaAvisaEvidenciaDeOtroAnio(unittest.TestCase):
             "id": "nac43", "edition": 2025, "population_year": decl[0], "section_year": decl[1]}}), encoding="utf-8")
         return td
 
+    # foto: 2026-12-18 raíces sintéticas en tmp con los pares de años (2023, 2025) que fija el propio caso; no lee estado vivo
     def test_evidencia_2023_con_producto_2025_se_detecta(self):
         from herramientas.anios_evidencia_generacion import desajuste, main
 

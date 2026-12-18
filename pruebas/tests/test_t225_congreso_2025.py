@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-02 · ANTERIOR: archivo/legacy/tests/test_t225_congreso_2025_v1.0.2_20261202.py
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.4 · FECHA: 2026-12-18 · ANTERIOR: archivo/legacy/tests/test_t225_congreso_2025_v1.0.3_20261218.py
+CAMBIOS 1.0.4 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS 1.0.3 (T-637): `test_legislatura_vigente_sigue_en_2023` daba por hecho que los contratos de la edición 2025 seguían en
   2023 (D-80 con la vigente de 2023). Con la vigente en 2026 (T-568) y la regeneración autorizada (D-236), cada campaña
   cerrada los lleva a 2025 (nac43, P00 46776024414). Pasa a `test_contratos_2025_coherentes_con_su_preparacion`: cada
@@ -31,6 +32,7 @@ def _c(t: str, edicion: str) -> dict:
 
 
 class Contratos2026(unittest.TestCase):
+    # foto: 2026-12-18 contratos nacNN_2026.yaml de T-225 (par INE 2025/2025, D-65/D-80): la ejecución no los lee; cambian solo por decisión del propietario
     def test_52_contratos_2026_con_par_2025(self):
         self.assertEqual(len(IDS), 52)
         for t in IDS:
@@ -52,6 +54,7 @@ class Contratos2026(unittest.TestCase):
                 r = validate_production_contract(ROOT / f"motor/territorios/{t}/config/{t}_2026.yaml", expected_territory=t)
                 self.assertEqual(r.get("status"), "ADMITTED", r.get("errors"))
 
+    # foto: 2026-12-18 ciclo D-236: cada contrato 2025 está en 2023 (pendiente de regenerar) o en 2025 (regenerado); son los dos años permitidos, no un cierre
     def test_contratos_2025_coherentes_con_su_preparacion(self):
         cat = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         prep = {r["territory_id"]: ((r.get("editions") or {}).get("2025") or {}).get("preparation_evidence") or {}

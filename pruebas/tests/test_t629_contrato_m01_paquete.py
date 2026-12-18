@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-629, P21 alinea el contrato del runner con el paquete de fuentes antes de M01.
-VERSIÓN: 1.0.2
+VERSIÓN: 1.0.3
+CAMBIOS: 1.0.3 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.1_20261207.py
-FECHA: 2026-12-07
+ANTERIOR: archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.2_20261218.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.1_20261207.py
+FECHA: 2026-12-18
 ANTERIOR (1.0.1): archivo/legacy/tests/test_t629_contrato_m01_paquete_v1.0.0_20261202.py
 CAMBIOS 1.0.1 (T-637): el contrato de nac43 de partida es el de 2023 congelado antes del cierre de Tarragona
   (pruebas/tests/fixtures/t568_2023_evidencia, 592d78b3^), no el vivo: el cierre de la campaña lo llevó a 2025 y el test dejaba
@@ -39,6 +41,7 @@ class ContratoM01DesdePaquete(unittest.TestCase):
         package = population_package(root, [("4300101001", 830_000)], population_year=2025, section_year=2025)
         return root, params, package
 
+    # foto: 2026-12-18 contrato de nac43 previo al cierre (fixture t568_2023_evidencia) copiado a tmp: 2025 es la edición a la que el arreglo lo alinea (D-236), no un cierre
     def test_contrato_actual_reproduce_el_fallo_y_el_arreglo_lo_resuelve(self):
         from herramientas.contrato_m01_desde_paquete import main, rutas_m01_faltantes
 

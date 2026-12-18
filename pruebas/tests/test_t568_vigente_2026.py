@@ -1,8 +1,10 @@
 """T-568 (D-225 opción A): la vigente del Congreso pasa a 2026-11-29 sin abortar ni dar SOURCE_GAP.
 
-VERSIÓN: 1.2.1 · FECHA: 2026-12-02
+VERSIÓN: 1.2.2 · FECHA: 2026-12-18
+CAMBIOS: 1.2.2 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.2.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t568_vigente_2026_v1.2.0_20261207.py
+ANTERIOR: archivo/legacy/tests/test_t568_vigente_2026_v1.2.1_20261218.py
+ANTERIOR (1.2.1): archivo/legacy/tests/test_t568_vigente_2026_v1.2.0_20261207.py
 CAMBIOS 1.2.0 (T-637): `raiz_2023` superpone en `motor/territorios/` las 222 evidencias de catálogo que cita el catálogo de 2023
   congelado y lo que el cierre de una campaña puede reescribir (RUTAS_ROBOT): los 52 `nacNN_2025.yaml` y sus
   `fuentes_oficiales.yaml` (pruebas/tests/fixtures/t568_2023_evidencia, copias de main antes del cierre de nac43, 592d78b3^). Antes enlazaba la
@@ -121,6 +123,7 @@ def valores(o, clave: str) -> list:
 class RaizCongelada(unittest.TestCase):
     """T-637: la raíz de 2023 no depende de lo que el cierre de una campaña escriba en `motor/territorios/`."""
 
+    # foto: 2026-12-18 raíz de 2023 congelada (raiz_2023, fixture FIX_2023_EVIDENCIA, T-637): 222 evidencias citadas por su catálogo congelado; un cierre no la toca
     def test_el_catalogo_de_2023_valida_con_su_evidencia_congelada(self):
         with tempfile.TemporaryDirectory() as td:
             r = raiz_2023(Path(td))

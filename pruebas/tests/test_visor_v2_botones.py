@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-119 PR-B: botones del visor v2 (rotación con datos reales; el resto «sin datos» con motivo) y generador de rotación.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.0 · FECHA: 2026-11-09 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v2_botones_v1.0.0_20261218.py
+CAMBIOS 1.0.1 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); el sha256 se comprueba por forma (64 hexadecimales) en vez de len == 64; sin cambio de lógica de las aserciones.
 Valores esperados: literales de datos/resultados/historico/rotacion/congreso_alava.csv (T-110), no recalculados.
 """
 import functools, http.server, json, os, shutil, sys, tempfile, threading, unittest
@@ -28,7 +29,7 @@ class Generador(unittest.TestCase):
             a = d["provincias"]["01"]
             self.assertEqual(a["territorio"], "congreso_alava")
             self.assertEqual(a["distritos"][2], {"d": 3, "g": ALAVA_D2, "c": 3})
-            self.assertEqual(len(a["sha256"]), 64)
+            self.assertRegex(a["sha256"], r"^[0-9a-f]{64}$")  # un sha256 hexadecimal
             self.assertEqual(d["elecciones"][-1], "202307")
 
     def test_sin_datos_no_escribe(self):

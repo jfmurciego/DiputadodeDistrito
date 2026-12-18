@@ -1,7 +1,9 @@
-"""Version 1.0.0; registro verificable de la campaña nacional; 2026-10-13.
+"""Version 1.0.1; registro verificable de la campaña nacional; 2026-12-18.
 Alcance: integridad estática del DAG A–J; estado: candidato.
 Cambio/motivo: evitar IDs duplicados, dependencias rotas y matrices incoherentes.
 Origen: nuevo; no sustituye a los gestores de ejecución territoriales.
+Cambio 1.0.1: M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); el conteo de filas de la matriz sale de las diez líneas A-J más el total; sin cambio de lógica de las aserciones.
+Anterior: archivo/legacy/tests/test_national_campaign_registry_v1.0.0_20261218.py
 """
 import csv
 import json
@@ -47,7 +49,7 @@ def test_completion_matrix_is_derived_from_task_registry():
     rows = list(csv.DictReader((CAMPAIGN / "MATRIZ_CIERRE_AJ.csv").open(newline="")))
     tasks = registry["tasks"]
     by_line = {line: [task for task in tasks if task["line"] == line] for line in "ABCDEFGHIJ"}
-    assert len(rows) == 11
+    assert len(rows) == len(by_line) + 1  # las diez líneas A-J y la fila de total
     for row in rows[:-1]:
         expected = by_line[row["line"]]
         assert int(row["total_tasks"]) == len(expected)
@@ -138,6 +140,7 @@ def test_checkpoint_queues_and_blockers_agree_with_task_states():
             assert by_id[task_id]["status"] in {"WAIT_OWNER", "BLOCKED_EVIDENCE", "BLOCKED_DEPENDENCY", "BLOCKED_ENVIRONMENT"}
 
 
+# foto: 2026-12-18 dossier archivado CAMPANA_NACIONAL_20261013 (archivo/docs/ESTUDIOS): las 82 tareas del DAG A-J de TASK_REGISTRY.json están congeladas
 def test_national_live_authorization_and_pr_reconciliation_is_explicit():
     registry = json.loads((CAMPAIGN / "TASK_REGISTRY.json").read_text())
     tasks = {row["id"]: row for row in registry["tasks"]}

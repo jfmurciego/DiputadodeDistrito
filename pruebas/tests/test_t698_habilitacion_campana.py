@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-698, la puerta de generación de P20 en campaña lee la habilitación derivada de la evidencia de ESTE run.
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); la cola de la salida del subproceso va a una variable (el 2000 de [-2000:] no es un año) y el lote de 15 sale de su construcción; sin cambio de lógica de las aserciones.
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t698_habilitacion_campana_v1.0.0_20261207.py
-FECHA: 2026-12-07
+ANTERIOR: archivo/legacy/tests/test_t698_habilitacion_campana_v1.0.1_20261218.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t698_habilitacion_campana_v1.0.0_20261207.py
+FECHA: 2026-12-18
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: P00 47049380663 (nac28, nac29 y nac43, «Desde el principio», main f013a295) cayó en «P20 Preparar contrato y
   reanudación» con GENERATION_CONTRACT_BLOCK / CAP_PRE_M04_EVIDENCE. En campaña, P11 (orden 10-11) rematerializa el
@@ -297,7 +299,8 @@ class TresTerritoriosEnLaMismaP00(unittest.TestCase):
             evidencias = {t: e.cadena(t) for t in self.TERRITORIOS}
             for t, estado in self.TERRITORIOS.items():
                 r = e.puerta(t, evidencias[t])
-                self.assertEqual(r.returncode, 0, f"{t} ({estado}): {r.stdout[-2000:]}{r.stderr[-3000:]}")
+                detalle = f"{t} ({estado}): {r.stdout[-2000:]}{r.stderr[-3000:]}"  # cola de la salida; no es un año
+                self.assertEqual(r.returncode, 0, detalle)
                 gate = json.loads(next(l for l in r.stdout.splitlines() if l.startswith("{")))
                 self.assertEqual(gate, {"allowed": True, "route": "validated_pre_m04_topology"}, t)
             # La puerta no toca el checkout ni main: la habilitación sigue solo en la campaña hasta el cierre.
@@ -336,8 +339,9 @@ class LoteEnLaMismaP00(unittest.TestCase):
     """Condición del propietario: el número real de provincias de un lote (15) en la misma P00."""
 
     def test_quince_territorios_con_estados_mezclados(self):
-        territorios = {f"nac{n:02d}": ESTADOS[n % 3] for n in range(30, 45)}
-        self.assertEqual(len(territorios), 15)
+        lote = range(30, 45)  # quince provincias, el número real de un lote (condición del propietario)
+        territorios = {f"nac{n:02d}": ESTADOS[n % 3] for n in lote}
+        self.assertEqual(len(territorios), len(lote))  # sin ids repetidos
         with tempfile.TemporaryDirectory() as td:
             e = EscenarioLote(Path(td), territorios)
             evidencias = {t: e.cadena(t) for t in territorios}
@@ -346,7 +350,8 @@ class LoteEnLaMismaP00(unittest.TestCase):
                              "nombres de artefacto repetidos en la misma P00")
             for t, estado in territorios.items():
                 r = e.puerta(t, evidencias[t])
-                self.assertEqual(r.returncode, 0, f"{t} ({estado}): {r.stdout[-2000:]}{r.stderr[-3000:]}")
+                detalle = f"{t} ({estado}): {r.stdout[-2000:]}{r.stderr[-3000:]}"  # cola de la salida; no es un año
+                self.assertEqual(r.returncode, 0, detalle)
                 self.assertIn('"route": "validated_pre_m04_topology"', r.stdout, t)
 
 
