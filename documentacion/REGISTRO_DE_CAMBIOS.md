@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1142
+Versión: 1.0.1143
 Fecha: 2026-12-18
-Alcance: Auditoría — El estado de publicabilidad se deriva de la evidencia y el visor no afirma más de lo que el código verifica (M-A4CERT-01)
+Alcance: Auditoría — Reproducción por terceros: guía reparada, test de rutas vivas y subcomando `reproducir` (M-A9GOB-02, M-A9GOB-05)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-estado-publicabilidad.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:bf1fa355759aa38771b2b36c92c3f1b1631fde50
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-reproduccion-terceros.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:312a3428cbd57674b72336b4653c10c44be29c73
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:bf1fa355759aa38771b2b36c92c3f1b1631fde50
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1143 · [2026-12-18 — Auditoría — Reproducción por terceros: guía reparada, test de rutas vivas y subcomando `reproducir` (M-A9GOB-02, M-A9GOB-05)](registro/2026-12-18_auditoria-reproduccion-terceros.md)
 - 1.0.1142 · [2026-12-18 — Auditoría — El estado de publicabilidad se deriva de la evidencia y el visor no afirma más de lo que el código verifica (M-A4CERT-01)](registro/2026-12-18_auditoria-estado-publicabilidad.md)
 - 1.0.1141 · [2026-12-18 — Auditoría — Puerta geométrica en la publicación de datos abiertos (M-A6-01)](registro/2026-12-18_auditoria-puerta-geometrica.md)
 - 1.0.1140 · [2026-12-18 — Auditoría — Admisión estricta de contratos y paquetes: digest real y contrato cerrado (M-A1-02, M-A2-05)](registro/2026-12-18_auditoria-admision-estricta.md)
