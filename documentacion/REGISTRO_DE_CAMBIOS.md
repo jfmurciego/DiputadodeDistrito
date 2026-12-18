@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1154
+Versión: 1.0.1156
 Fecha: 2026-12-18
-Alcance: P03 — Guion de generales históricas: ZIP bajados con el navegador
+Alcance: Auditoría — Pruebas que se saltan (no fallan) sin OR-Tools y sin depender del directorio; pyproject.toml en la raíz (M-A8-07, M-A8-10)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_claude-project-thread-2073sq.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:d43e4be692f30a7ddf222d7febd60cb0f43296d7
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-pruebas-pyproject-skips.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:2d66525814999f0b4f0170b52e1f94355fc148fd
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:d43e4be692f30a7ddf222d7febd60cb0f43296d7
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1156 · [2026-12-18 — Auditoría — Pruebas que se saltan (no fallan) sin OR-Tools y sin depender del directorio; pyproject.toml en la raíz (M-A8-07, M-A8-10)](registro/2026-12-18_auditoria-pruebas-pyproject-skips.md)
+- 1.0.1155 · [2026-12-18 — Auditoría — Locks con hashes en la imagen Docker y certifi corregido sin tocar huellas (P19: M-A8-03, M-A9GOB-15, M-A8-04)](registro/2026-12-18_auditoria-locks-hashes.md)
 - 1.0.1154 · [2026-12-18 — P03 — Guion de generales históricas: ZIP bajados con el navegador](registro/2026-12-18_claude-project-thread-2073sq.md)
 - 1.0.1153 · [2026-12-18 — Auditoría — Paquete de país: esquema, paquete `es` derivado del contrato actual y prueba de equivalencia, sin cambio de comportamiento (M-A9GOB-07)](registro/2026-12-18_auditoria-paquete-de-pais.md)
 - 1.0.1152 · [2026-12-18 — Auditoría — País sintético «Cuadrícula» de extremo a extremo: cada acoplamiento a España es una tarea (M-A9GOB-17)](registro/2026-12-18_auditoria-pais-sintetico.md)
