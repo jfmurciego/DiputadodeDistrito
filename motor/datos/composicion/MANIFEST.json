@@ -2729,6 +2729,13 @@
    "secciones": 1223,
    "sha256_csv": "8dad1d04c7e716166f831eb8aa4b4b4c16f1c1621364837b9f70145816cf38b8",
    "territorio": "aut14"
+  },
+  "aut14/50379554150": {
+   "run_id": "50379554150",
+   "ruta": "datos/composicion/runs/aut14_50379554150.csv",
+   "secciones": 1223,
+   "sha256_csv": "8dad1d04c7e716166f831eb8aa4b4b4c16f1c1621364837b9f70145816cf38b8",
+   "territorio": "aut14"
   }
  }
 }
