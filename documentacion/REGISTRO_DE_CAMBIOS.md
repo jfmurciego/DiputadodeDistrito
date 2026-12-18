@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1173
+Versión: 1.0.1174
 Fecha: 2026-12-18
-Alcance: Auditoría — Ensemble: sin límites por defecto en el contrato y diagnósticos de mezcla (M-A3-20, M-A3-08)
+Alcance: T-461b — Huella fijada del nomenclátor de partidos judiciales
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-ensemble-contract-diagnosticos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4e691eac952082bf4b8fcd4f1026006ae4948f6c
+Cambios/motivo: entrada documentacion/registro/2026-12-18_claude-nomenclator-url-directa.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ac4e71f0c60e40e9bb37e9f5835fffd7589a6525
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:4e691eac952082bf4b8fcd4f1026006ae4948f6c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1174 · [2026-12-18 — T-461b — Huella fijada del nomenclátor de partidos judiciales](registro/2026-12-18_claude-nomenclator-url-directa.md)
 - 1.0.1173 · [2026-12-18 — Auditoría — Ensemble: sin límites por defecto en el contrato y diagnósticos de mezcla (M-A3-20, M-A3-08)](registro/2026-12-18_auditoria-ensemble-contract-diagnosticos.md)
 - 1.0.1172 · [2026-12-18 — Auditoría — Certificado técnico endurecido y una sola compuerta; cada comprobación del validador tiene un test que falla al mutarla (M-A4CERT-10, M-A4CERT-17)](registro/2026-12-18_auditoria-certificado-endurecido.md)
 - 1.0.1171 · [2026-12-18 — T-461b — Nueva ruta del PDF del nomenclátor de partidos judiciales](registro/2026-12-18_claude-nomenclator-url-nueva.md)
