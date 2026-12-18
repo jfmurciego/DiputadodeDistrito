@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1148
+Versión: 1.0.1150
 Fecha: 2026-12-18
-Alcance: Auditoría — Verificador independiente generalizado y puerta P40 con el mapa obligatorio y el digest en transición (M-A4CERT-07, M-A4CERT-18)
+Alcance: Auditoría — Hamilton exacto en enteros, batería de la regla de adyacencia de M02 y auditoría de K recalculada (M-A2-04, M-A2-06, M-A2-12)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-verificador-independiente-puerta-p40.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:fae0471ed4d492cb2815d53ee228a489440e4c72
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-hamilton-adyacencia-k.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:9df9cd22fd84918a82944a38e8b6f852bd224ca8
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:fae0471ed4d492cb2815d53ee228a489440e4c72
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1150 · [2026-12-18 — Auditoría — Hamilton exacto en enteros, batería de la regla de adyacencia de M02 y auditoría de K recalculada (M-A2-04, M-A2-06, M-A2-12)](registro/2026-12-18_auditoria-hamilton-adyacencia-k.md)
+- 1.0.1149 · [2026-12-18 — Auditoría — Equivalencia entre los validadores de «plan válido» y tabla de discrepancias (M-A3-03)](registro/2026-12-18_auditoria-equivalencia-validadores.md)
 - 1.0.1148 · [2026-12-18 — Auditoría — Verificador independiente generalizado y puerta P40 con el mapa obligatorio y el digest en transición (M-A4CERT-07, M-A4CERT-18)](registro/2026-12-18_auditoria-verificador-independiente-puerta-p40.md)
 - 1.0.1147 · [2026-12-18 — Auditoría — Entradas desde fuente robustas, documentación del motor al día y descargas manuales vivas (M-A3-13, M-A3-19, M-A1-03)](registro/2026-12-18_auditoria-entradas-docs-descargas.md)
 - 1.0.1146 · [2026-12-18 — Auditoría — Integridad de R2 y de los blobs del registro, solo lectura (M-A9GOB-06, M-A6-10)](registro/2026-12-18_auditoria-integridad-r2-blobs.md)
