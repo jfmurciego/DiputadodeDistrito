@@ -1,6 +1,8 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de la portada (T-621): el texto del héroe no pisa el mapa de España a ningún ancho
- * VERSIÓN: 1.0.0 · FECHA: 2026-12-01 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
+ * VERSIÓN: 1.1.0 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t621_portada_solape_v1.0.0_20261218.js
+ * CAMBIOS 1.1.0 (M-A1-13, auditoría 18-12): la página filtra las peticiones a hosts que no sean 127.* (`route` las aborta); antes el navegador de la prueba intentaba
+ * conectar con contador.diputadodedistrito.es. Lo que se mide (solapes por ancho) no cambia.
  * Mide getBoundingClientRect de .hero-content, de cada hijo y de cada línea de texto contra .hero-map (solo cuentan si comparten franja vertical).
  * Salida: un JSON con los solapes por ancho. CAPTURAS_DIR (opcional) guarda una captura por ancho (deviceScaleFactor 2). */
 "use strict";
@@ -48,6 +50,7 @@ function medir() {
   const salida = [];
   for (const w of ANCHOS) {
     const pag = await b.newPage({ viewport: { width: w, height: 900 }, deviceScaleFactor: 2 });
+    await pag.route(u => !u.hostname.startsWith("127."), r => r.abort()); // M-A1-13: sin red externa (la prueba solo habla con el servidor local)
     await pag.goto(url, { waitUntil: "load" });
     await pag.evaluate(() => document.fonts.ready);
     const { mapa, cajas } = await pag.evaluate(medir);

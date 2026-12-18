@@ -1,0 +1,10 @@
+{
+ "_nota": "Subconjunto REAL de motor/orchestracion/publicaciones_visor.json (main sim e82e012b, 2026-12-18): los 2 primeros `static`, los 4 primeros `canonical_m06` y los 4 primeros `canonical_m08`, copiados sin tocar sus campos. La prueba de código de test_t527_espejo_registro lee esto en vez del registro vivo (M-A7-03).",
+ "ficheros": {
+  "publicaciones_visor.json": "cef990cd7c47df1f221d3c63c3f3147ae225df45096882d57dd7ddeedc05a4ed"
+ },
+ "origen": "motor/orchestracion/publicaciones_visor.json",
+ "origen_productos": 497,
+ "origen_sha256": "e90c1ea32fcb1d14115e4fa830901fc10296c3842eb3294f5077e2e31096314d",
+ "productos": 10
+}
