@@ -33,7 +33,8 @@ def synthetic(comarcas=("A", "A", "B", "B")):
 
 
 def contract(**changes):
-    values = dict(k=2, target_tolerance_ratio=0.01, population_floor_ratio=0.8, population_cap_ratio=1.75)
+    values = dict(k=2, target_tolerance_ratio=0.01, population_floor_ratio=0.8, population_cap_ratio=1.75,
+                  municipality_atomicity_limit_ratio=1.75)
     values.update(changes)
     return Contract(**values)
 
