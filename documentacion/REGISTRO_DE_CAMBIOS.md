@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1162
+Versión: 1.0.1164
 Fecha: 2026-12-18
-Alcance: Auditoría — Visor V4: etiquetas sin errores de consola, CSP y móvil (M-A6-03, M-A6-06, M-A6-09)
+Alcance: Auditoría — Mutación nocturna con suelo de tasa de detección y re-medición de los pesos de la CI (M-A8-02, M-A8-16)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-visor-v4-consola-csp-movil.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:f68819236897afc77847a14dbd7ad33fb8e0f4a4
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-mutacion-y-pesos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:38c210efc6733672ef1685e57bd1ee1ce4a1b026
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:f68819236897afc77847a14dbd7ad33fb8e0f4a4
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1164 · [2026-12-18 — Auditoría — Mutación nocturna con suelo de tasa de detección y re-medición de los pesos de la CI (M-A8-02, M-A8-16)](registro/2026-12-18_auditoria-mutacion-y-pesos.md)
+- 1.0.1163 · [2026-12-18 — Auditoría — Ejemplo ejecutable y verificable de Soria con datos versionados: M01-M03 reproducibles con solo el repositorio (M-A2-07)](registro/2026-12-18_auditoria-ejemplo-soria.md)
 - 1.0.1162 · [2026-12-18 — Auditoría — Visor V4: etiquetas sin errores de consola, CSP y móvil (M-A6-03, M-A6-06, M-A6-09)](registro/2026-12-18_auditoria-visor-v4-consola-csp-movil.md)
 - 1.0.1161 · [2026-12-18 — Auditoría — Tabla alternativa por distrito en el visor y procedencia registrada de los CSV de votos (M-A6-16, M-A6-18)](registro/2026-12-18_auditoria-visor-tabla-votos-procedencia.md)
 - 1.0.1160 · [2026-12-18 — Auditoría — Puerta de cuadre de M07 con etiqueta honesta, siglas sin casar que fallan cerrado y conservación de votos declarada en el producto abierto (M-A5-04, M-A5-05, M-A5-06)](registro/2026-12-18_auditoria-cuadre-m07-siglas.md)
