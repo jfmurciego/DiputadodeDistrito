@@ -1,8 +1,9 @@
-"""Version: 1.0.6; name: orphan M08 recovery tests; date: 2026-11-14.
+"""Version: 1.0.7; name: orphan M08 recovery tests; date: 2026-12-18.
+CAMBIOS 1.0.7: M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS 1.0.6: T-591a-3c: la 00 y la Legislatura se borran; sus aserciones se retiran con gemelo o motivo (ver documentacion/registro).
 Scope: fail-closed recovery and exact durable M06/M08 lineage.
 Status: candidate. Change/reason: T-322 the Castilla-La Mancha regression reads a frozen fixture of aut08 before campaign r3 (pruebas/tests/fixtures/previo_r3, sha256 in MANIFEST.json) instead of the live state, and asserts that a new P10 gives DURABLE_LINEAGE_INCOMPATIBLE.
-Previous: archivo/legacy/tests/test_reanudacion_m08_huerfano_v1.0.5_20261201.py.
+Previous: archivo/legacy/tests/test_reanudacion_m08_huerfano_v1.0.6_20261218.py.
 """
 from __future__ import annotations
 
@@ -699,6 +700,7 @@ class RealFreshIncorporationRegressionTests(unittest.TestCase):
         # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (función retirada con la 00; gemelo: tests.test_t613_funciones_p00.RecuperacionP00 (detector y P72 de la P00)).
 
 
+    # foto: 2026-12-18 raíz congelada de aut08 previa a r3 (raiz_previo_r3, T-322): 2025 es la edición de ese fixture; un P10 nuevo no la toca
     def test_castilla_la_mancha_m08_is_reused_only_with_its_exact_m06(self):
         # Regla, no instantánea: el M08 vigente sólo se reutiliza si su
         # manifiesto productor lo liga al M06 vigente; si procede de otro M06

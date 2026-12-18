@@ -236,6 +236,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         self.assertEqual(plan["definitive_gap"]["definitive_candidate_votes"], 524837)
         self.assertEqual(plan["definitive_gap"]["gap_candidate_votes"], 2419)
 
+    # foto: 2026-12-18 estado de catálogo simulado (mock de _catalog_state, aut01): 2025 (referencia territorial) y 2026 (sección requerida) son parámetros del caso
     def test_andalucia_uses_reconciled_siel_with_2025_territorial_reference(self):
         state = {
             "territorial_source_declaration": "territorios/aut01/config/fuentes_oficiales.yaml",
@@ -312,6 +313,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
                 self.assertEqual(prep[key], producer_receipt[key], f"linaje roto en {key}")
         self.assertNotIn("stage", prep)
 
+    # foto: 2026-12-18 fixture histórica deliberada (mock de _catalog_state, run 35610439734 de aut07): sha256 y año congelados; no se leen del catálogo vivo
     def test_castilla_y_leon_source_receipt_is_repaired_without_erasing_historical_product(self):
         # Fixture histórica deliberada: la reparación del receipt territorial debe
         # seguir evaluándose aunque el catálogo vivo incorpore después un receipt
@@ -376,6 +378,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
         )
         self.assertNotIn("stage", state["preparation_evidence"])
 
+    # foto: 2026-12-18 linajes históricos inmutables (aut02 run 36321736287, aut07 run 35889595424): el sha256 del paquete que observó el productor no cambia con un cierre
     def test_historical_product_source_lineage_preserves_direct_producer_observation(self):
         cases = {
             "aut02": (36321736287, 35728613828, "f13310ea23ab914d35ca2f08e05eb2d96820a702ca9d50e772a1e16ec99a7be2"),
@@ -691,6 +694,7 @@ class CurrentLegislaturePreparationTests(unittest.TestCase):
             self.assertEqual(product.read_bytes(), before_product)
             self.assertEqual(catalog_path.read_bytes(), before_catalog)
 
+    # foto: 2026-12-18 raíz y catálogo sintéticos «demo» en tmp: 2025 (población) y 2026 (seccionado) son parámetros del caso, no un cierre
     def test_synthetic_pair_contains_effective_receipts_and_separate_geometry_key(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

@@ -2,9 +2,11 @@
 """T-365 (D-125): contrato por elección del histórico por época, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.11 · FECHA: 2026-12-09 · ESTADO: candidato
+VERSIÓN: 1.4.12 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.4.12 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.4.11: T-783 (D-298), contrato 2011-11 en 1.8.0. 1.4.10: T-757, versiones de contrato 1.7.0 (2011-11) y 1.4.0 (resto) tras congelar las bases. 1.4.9 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t365_historico_epoca_v1.4.10_20261209.py
+ANTERIOR: archivo/legacy/tests/test_t365_historico_epoca_v1.4.11_20261218.py
+ANTERIOR (1.4.11): archivo/legacy/tests/test_t365_historico_epoca_v1.4.10_20261209.py
 ANTERIOR (1.4.10): archivo/legacy/tests/test_t365_historico_epoca_v1.4.9_20261208.py
 ANTERIOR (1.4.9): archivo/legacy/tests/test_t365_historico_epoca_v1.4.8_20261207.py
 ANTERIOR (1.4.8): archivo/legacy/tests/test_t365_historico_epoca_v1.4.7_20261123.py
@@ -130,6 +132,7 @@ class TablaPoblacion(unittest.TestCase):
 
 
 class ContratoProvincia(unittest.TestCase):
+    # foto: 2026-12-18 contrato sintético BASE (años 2023/2025 de partida) y época 2019-11 (2020 de población y sección): ningún año se lee de un cierre
     def test_cambia_fuentes_anios_y_k_y_nada_mas(self):
         c = _contrato_sintetico("a" * 64, "b" * 64, "c" * 64, "d" * 64)
         cfg = che.contrato_provincia(BASE, c, "22", "2019-11", "s.zip", "p.csv", {"seccionado": "c" * 64, "poblacion": "f" * 64},

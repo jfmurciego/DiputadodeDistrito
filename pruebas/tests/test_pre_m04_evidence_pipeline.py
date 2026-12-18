@@ -1,7 +1,8 @@
-"""Version: 1.0.3; name: pre-M04 evidence pipeline tests; date: 2026-11-14.
+"""Version: 1.0.4; name: pre-M04 evidence pipeline tests; date: 2026-12-18.
+CAMBIOS 1.0.4: M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 Scope: reaccredit only sources whose current evidence fails the topology gate.
 Status: candidate. Change/reason: T-322 the aut19 "pre-M04 missing" case runs on the frozen pre-r3 root (pruebas/tests/fixtures/previo_r3), not on live state that a new P10 rewrites. Before (1.0.2): the real-territory case runs on the frozen root aee8215e.
-Previous: archivo/legacy/tests/test_pre_m04_evidence_pipeline_v1.0.2_20261029.py.
+Previous: archivo/legacy/tests/test_pre_m04_evidence_pipeline_v1.0.3_20261218.py.
 """
 from __future__ import annotations
 
@@ -393,6 +394,7 @@ class DurablePreM04EvidenceTests(unittest.TestCase):
             self.assertEqual(gate["capability"], "CAP_PRE_M04_EVIDENCE")
             self.assertIn("particionado", gate["reason"])
 
+    # foto: 2026-12-18 contrato y evidencia sintéticos «demo» en tmp (self.build): 2025 es su edición y 64 la longitud de un sha256 hexadecimal; no lee estado vivo
     def test_generation_ready_contract_delegates_to_definitive_pre_m04_validation(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

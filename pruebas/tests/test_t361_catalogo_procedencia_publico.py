@@ -178,7 +178,8 @@ class CompatibilidadVisor(unittest.TestCase):
                 r = subprocess.run(["node", "--test", str(tmp)], cwd=ROOT, capture_output=True, text=True)
             finally:
                 tmp.unlink()
-            self.assertEqual(r.returncode, 0, r.stdout[-2000:] + r.stderr[-1000:])
+            detalle = r.stdout[-2000:] + r.stderr[-1000:]  # cola de la salida; no es un año ni un conteo
+            self.assertEqual(r.returncode, 0, detalle)
 
 
 if __name__ == "__main__":

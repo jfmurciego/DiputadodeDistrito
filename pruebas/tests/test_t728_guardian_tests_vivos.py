@@ -40,8 +40,11 @@ CONTEOS_ESTRUCTURALES = {52: "provincias", 19: "comunidades y ciudades autónoma
                          49: "provincias de la regla de 350 (D-76)"}
 MIN_CONTEO = 10  # por debajo, un len(...) == N es el tamaño de una muestra sintética, no una cifra de cierre
 PENDIENTES = TESTS / "foto_vivo_pendientes.json"  # casos preexistentes no triviales (T-728); solo puede bajar
-MAXIMO_PENDIENTES = 42  # tope fijo: al corregir casos se BAJA; subirlo exige decisión del planificador
+MAXIMO_PENDIENTES = 0  # tope fijo (T-730 / M-A8-05: lista vacía el 2026-12-18); subirlo exige decisión del planificador
 TAREA = r"^T-\d+(-[a-z]+)?$"
+# Ficheros que no pueden llevar la marca porque una huella fija su contenido byte a byte (T-754, D-295): entran en la huella N08,
+# `repartir_tests.EXCLUIDOS_DESCUBRIMIENTO` los excluye de la suite y los ejecuta `test_t754_caceres_montado` sin tocarlos.
+CONGELADOS_POR_HUELLA = {"test_preflight_caceres_n08.py": "huella N08 (T-754): idéntico a main; su 2025 es el de su expediente archivado"}
 
 
 def _cadenas(nodo: ast.AST) -> list[str]:
@@ -254,7 +257,7 @@ def analizar(texto: str) -> list[str]:
 def recorrer_literales(carpeta: Path = TESTS) -> dict[str, list[tuple[str, tuple[str, ...]]]]:
     res = {}
     for p in sorted(carpeta.glob("test_*.py")):
-        if p.name != PROPIO:
+        if p.name != PROPIO and p.name not in CONGELADOS_POR_HUELLA:
             malos = analizar_literales(p.read_text(encoding="utf-8"))
             if malos:
                 res[p.name] = malos
@@ -265,7 +268,7 @@ def recorrer(carpeta: Path = TESTS) -> dict[str, list[str]]:
     """{fichero: [«función: razón»]} de todos los tests (el guardián no se analiza a sí mismo)."""
     res = {}
     for p in sorted(carpeta.glob("test_*.py")):
-        if p.name == PROPIO:
+        if p.name == PROPIO or p.name in CONGELADOS_POR_HUELLA:
             continue
         try:
             malos = analizar(p.read_text(encoding="utf-8"))
@@ -292,6 +295,14 @@ class GuardianTestsVivos(unittest.TestCase):
         self.assertEqual(problemas_lista(ent, MAXIMO_PENDIENTES, date.today().isoformat()), [])
         for e in ent:
             self.assertTrue((TESTS / e["fichero"]).exists(), f"{e['fichero']} ya no existe: quita la entrada")
+
+    def test_los_congelados_por_huella_existen_y_siguen_fuera_del_descubrimiento(self):
+        """La exención no es una puerta trasera: solo la tiene un fichero que `repartir_tests` excluye del descubrimiento
+        (huella N08) y que sigue existiendo; si deja de estar excluido, vuelve a analizarse."""
+        from herramientas.repartir_tests import EXCLUIDOS_DESCUBRIMIENTO
+        for nombre in CONGELADOS_POR_HUELLA:
+            self.assertTrue((TESTS / nombre).exists(), f"{nombre} ya no existe: quita la exención")
+            self.assertIn(nombre, EXCLUIDOS_DESCUBRIMIENTO, f"{nombre} ya no está fuera del descubrimiento: quita la exención")
 
     def test_reproduccion_t726_v1_0_0_es_detectada_a_traves_de_helpers(self):
         """La versión de test_t726 anterior a T-727 lee el contrato vivo con `(ROOT / _contrato_rel(...)).read_text`
