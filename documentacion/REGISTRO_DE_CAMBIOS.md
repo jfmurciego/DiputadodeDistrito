@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1138
+Versión: 1.0.1139
 Fecha: 2026-12-18
-Alcance: Auditoría — Pruebas que caducaban el 15-01-2027: los 42 literales «foto» de estado vivo quedan declarados o derivados (M-A8-05)
+Alcance: Auditoría — M06 7.2.6: ZIP determinista, estado estructural honesto y aviso de tolerancia
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-literales-foto.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:7d39ba419b086698ab54683f5b9b9c527aa8f055
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-m06-zip-estado.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:fe326ce2340d48d4bcfb6294db14f902dc8b24c0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:7d39ba419b086698ab54683f5b9b9c527aa8f055
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1139 · [2026-12-18 — Auditoría — M06 7.2.6: ZIP determinista, estado estructural honesto y aviso de tolerancia](registro/2026-12-18_auditoria-m06-zip-estado.md)
 - 1.0.1138 · [2026-12-18 — Auditoría — Pruebas que caducaban el 15-01-2027: los 42 literales «foto» de estado vivo quedan declarados o derivados (M-A8-05)](registro/2026-12-18_auditoria-literales-foto.md)
 - 1.0.1137 · [2026-12-18 — Auditoría — Fronteras exactas del motor 2, «exacto = fuerza bruta» y mutantes supervivientes (M-A3-01, M-A3-02, M-A8-01)](registro/2026-12-18_auditoria-fronteras-mutantes.md)
 - 1.0.1136 · [2026-12-18 — Auditoría — Pruebas de neutralidad del dibujo, conservación de votos frente al BOE y oráculo de la doble vuelta (M-A5-01, M-A5-02, M-A5-03)](registro/2026-12-18_auditoria-neutralidad-conservacion.md)
