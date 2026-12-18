@@ -40,6 +40,12 @@ CUSEC de ambos extremos debe existir en M01; no se permiten auto-aristas; la par
 ## Escritura atómica (M02 7.5.1, auditoría P33)
 El JSONL se escribe a `<salida>.tmp` y se mueve con `os.replace` (`ddd_core.escritura_atomica`): una excepción a mitad de la escritura no deja un JSONL parcial ni pisa el anterior. Las aristas, su orden y los bytes son los de 7.5.0.
 
+## Lectura del GeoJSON (M02 7.5.3, auditoría M-A8-18)
+M02 lee el GeoJSON de M01 con `ddd_core.lector_geodatos.leer_geodatos`, la misma función que usan M03 y M06 (antes cada uno llevaba su copia de `_gpd_read_file`): pyogrio y, si falla, geopandas con su motor por defecto. Cada lectura deja una línea en el registro de la ejecución (la salida de errores), `[lector_geodatos] <fichero>: leído con pyogrio (filas=N)`, o, si pyogrio cae, el lector que abrió el fichero y por qué cayó pyogrio. Con `DDD_LECTOR_GEODATOS_CRUZADO=1` se leen los dos lectores y la ejecución para si difieren en columnas, tipos, CRS, filas, valores o geometrías; apagado por defecto (duplicaría el coste de la lectura). El GeoDataFrame leído, las aristas, su orden y los bytes del JSONL son los de 7.5.2.
+
+## Textos de las pasarelas (M02 7.5.2, auditoría)
+`ddd_core.config.load_params_yaml` resuelve como ruta contra la raíz del contrato cualquier cadena con «/» o con extensión conocida, también un texto libre como el `source` de una pasarela. M02 lo copiaba así al JSONL, con la ruta absoluta del checkout delante, y la huella del JSONL y la del grafo de M03 de 19 territorios dependían del directorio de ejecución. Desde 7.5.2 los textos de cada pasarela (`source`, `reason`…) se escriben tal como los declara el contrato: `texto_declarado` quita la raíz de delante y deja igual lo que no cuelga de ella. Las aristas, su orden y su número no cambian.
+
 ## Huecos cartográficos (M02 7.5.0, T-666c, P31)
 En los territorios continentales sin particiones físicas, M02 llama a `deslinde.entradas.normalizar_huecos` (`ENTRADA_HUECO`): une los componentes de cada provincia por los huecos más cortos ≤ `TOLERANCIA_HUECO_M` y los escribe como `cartographic_gap` (uno ya declarado en el contrato no se repite). La tolerancia es única y vive en Deslinde; hoy está sin activar (None, D-275) porque 15 comunidades no se han podido medir con la edición de su seccionado, así que la salida no cambia y los dos enlaces de Burgos siguen declarados en sus contratos.
 

@@ -3,7 +3,7 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de M01-M03 — escritura atómica y «validar antes de escribir» (M-A2-08)
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Sin grafo tras un fallo y sin ficheros a medias
 FECHA: 2026-12-18
 ESTADO: candidato
@@ -11,11 +11,13 @@ QUÉ HACE: (1) `ddd_core.escritura_atomica`: una excepción a mitad de la escrit
   (2) M02 `write_edges_jsonl` y M03 `main` con un fallo a mitad de la escritura; (3) M03 con una provincia desconectada y
   `require_one_graph_component_per_province: true` (y las demás paradas): NO queda grafo ni informe estándar, ni los de una ejecución
   anterior, y solo queda `<informe>_fallido.json`; (4) M01 con un fallo al mover el informe; (5) Soria real: se desconecta M02 cortando su JSONL.
-CAMBIOS: 1.0.0 — fichero nuevo.
+CAMBIOS: 1.0.1 (auditoría; M-A8-18) — la versión que declara el informe de M03 deja de ser un literal («7.7.0») y se lee de la cabecera de
+  `03_construir_grafo.py` (con el lector único de geodatos M03 pasa a 7.7.1): una línea. El resto, idéntico.
+  1.0.0 — fichero nuevo.
 MOTIVO: la auditoría del 18-12 (H-A2-05, M-A2-08) midió que M03 escribía el grafo antes de poder fallar y que ninguna salida de M01-M03 era
   atómica. Los valores esperados son literales deducidos a mano de la geometría (tres cajas de 1 m, dos aristas) o cifras de Soria (218 secciones,
   90.183 habitantes) del extracto versionado de `motor/ejemplos/soria_2025/datos/`; no se recalculan con el código de M01-M03.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/tests/test_m01_m03_escritura_atomica_v1.0.0_20261218.py
 """
 from __future__ import annotations
 
@@ -24,6 +26,7 @@ import importlib.util
 import io
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -205,7 +208,8 @@ class M03ValidarAntesDeEscribir(unittest.TestCase):
             datos = json.loads(grafo.read_text(encoding="utf-8"))
             self.assertEqual([n["pop"] for n in datos["nodes"]], [10, 20, 30])
             self.assertEqual(len(datos["edges"]), 2)
-            self.assertEqual(json.loads(informe.read_text(encoding="utf-8"))["version"], "7.7.0")
+            version_m03 = re.search(r"(?m)^VERSIÓN:\s*(\S+)\s*$", (ROOT / "motor" / "modulos" / "03_construir_grafo.py").read_text(encoding="utf-8"))
+            self.assertEqual(json.loads(informe.read_text(encoding="utf-8"))["version"], version_m03.group(1))
 
     def test_sin_require_la_provincia_desconectada_solo_se_audita(self):
         with tempfile.TemporaryDirectory() as td:

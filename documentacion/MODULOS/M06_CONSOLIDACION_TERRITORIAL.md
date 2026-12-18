@@ -1,6 +1,10 @@
 # M06 — Consolidar y describir distritos
 
 ## Versión vigente
+**7.2.7 — Lector de geodatos único con registro del lector usado**.
+
+**7.2.7 (auditoría 2026-12-18; M-A8-18).** M06 lee el GeoJSON de M05 con `ddd_core.lector_geodatos.leer_geodatos`, la misma función que usan M02 y M03 (antes cada uno llevaba su copia de `_gpd_read_file`): pyogrio y, si falla, geopandas con su motor por defecto. Cada lectura deja una línea en el registro de la ejecución (la salida de errores) con el lector que abrió el fichero y, si pyogrio cae, por qué; con `DDD_LECTOR_GEODATOS_CRUZADO=1` se leen los dos lectores y la ejecución para si difieren (apagado por defecto). Los productos son los mismos bytes que con 7.2.6 salvo `version` del diagnóstico.
+
 **7.2.6 — ZIP determinista · estado estructural honesto (`checks_run`) · aviso de tolerancia**.
 
 **7.2.6 (auditoría 2026-12-18; M-A4CERT-06, -16, -15).** (1) El ZIP de GeoJSON es determinista: fecha fija 1980-01-01, un miembro, atributos fijos y escritura atómica (`.tmp` + `os.replace`); con las mismas entradas salen los mismos bytes y el diagnóstico registra en `geojson_sha256` el sha256 del GeoJSON interno (`sections`, `districts`), que un tercero puede comprobar sin depender del contenedor. Los ZIP ya publicados no cambian. (2) `structural_status` deja de ser el literal «PASS» y pasa a «MATERIALIZED»: los productos se escribieron y pasaron las comprobaciones listadas en `checks_run` (ver «Qué comprueba M06»). `estado_produccion` acepta «PASS» (diagnósticos de M06 ≤ 7.2.5) y «MATERIALIZED» (que exige `checks_run` no vacía). (3) `tolerance_conformance` mide cuántos distritos quedan fuera de la tolerancia objetivo del contrato y cuáles (con su desviación relativa); no cambia ningún veredicto. (4) El `print` final toma la versión del diagnóstico.
