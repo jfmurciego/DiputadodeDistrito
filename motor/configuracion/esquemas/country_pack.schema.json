@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://diputadodedistrito.example/schemas/country-pack-1.0.json",
+  "$comment": "PROYECTO: Diputado de Distrito. VERSIÓN 1.0.0 (2026-12-18, fichero nuevo, ANTERIOR: ninguna). Esquema del paquete de país `ddd-country-pack/1.0` (M-A9GOB-07). Lo valida motor/ddd_core/country_pack.py con un validador mínimo propio (sin jsonschema): solo usa las palabras clave que ese validador conoce y falla cerrado ante cualquier otra. Las reglas entre campos (anchuras de la clave, prefijos de nivel, unicidad de nombres de campo) las valida el mismo módulo y no caben en JSON Schema. Descripción: documentacion/PAQUETE_DE_PAIS.md.",
+  "title": "Paquete de país DDD (ddd-country-pack/1.0)",
+  "description": "Describe un país para el motor: identidad, unidad territorial con la estructura de su clave, niveles administrativos con su rol, fuentes de población y geometría, CRS y reglas electorales declaradas (el motor aún no las consume). No fija ningún criterio del motor (suelo, techo, K, atomicidad): esos viven en el contrato y la política.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema", "country", "unit", "levels", "population", "sources", "crs", "electoral"],
+  "properties": {
+    "schema": {
+      "const": "ddd-country-pack/1.0"
+    },
+    "country": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["iso3166_1", "name", "languages", "toponym_language"],
+      "properties": {
+        "iso3166_1": {
+          "description": "Código ISO 3166-1 alfa-2 en mayúsculas; el pack vive en paises/<código en minúsculas>/pack.yaml.",
+          "type": "string",
+          "pattern": "^[A-Z]{2}$"
+        },
+        "name": {
+          "description": "Nombre del país en español (los topónimos del proyecto solo van en español).",
+          "type": "string",
+          "minLength": 1
+        },
+        "languages": {
+          "description": "Idiomas (ISO 639) en que vienen los nombres de las fuentes.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {"$ref": "#/$defs/idioma"}
+        },
+        "toponym_language": {
+          "description": "Idioma de los topónimos que muestra el proyecto; debe estar en `languages`.",
+          "$ref": "#/$defs/idioma"
+        }
+      }
+    },
+    "unit": {
+      "description": "Unidad territorial indivisible de entrada (sección censal, precinct, census tract...) y su clave estable.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "name", "id_field", "source_id_field", "key"],
+      "properties": {
+        "kind": {
+          "description": "Rol semántico de la unidad: es el valor de `territory_contract.unit_id_role` de los contratos.",
+          "$ref": "#/$defs/etiqueta"
+        },
+        "name": {"type": "string", "minLength": 1},
+        "id_field": {
+          "description": "Rol `unit_id`: columna con la clave normalizada que leen M02-M06.",
+          "$ref": "#/$defs/campo"
+        },
+        "source_id_field": {
+          "description": "Columna de la clave en la geometría de origen (la que normaliza M01).",
+          "$ref": "#/$defs/campo"
+        },
+        "key": {
+          "description": "SectionKeySpec (M-A2-18): anchura total de la clave y niveles con su anchura, de más general a más fino.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["charset", "width", "levels"],
+          "properties": {
+            "charset": {
+              "description": "Alfabeto de la clave. En 1.0 solo cifras: M01 normaliza con dígitos.",
+              "enum": ["digits"]
+            },
+            "width": {"type": "integer", "minimum": 2, "maximum": 32},
+            "levels": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 8,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["name", "width"],
+                "properties": {
+                  "name": {"$ref": "#/$defs/etiqueta"},
+                  "width": {"type": "integer", "minimum": 1, "maximum": 16}
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "levels": {
+      "description": "Niveles administrativos de arriba abajo: admin1 y admin2 obligatorios, admin3 opcional. Cada nivel es un prefijo de la clave de la unidad.",
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "kind", "name", "id_field", "key_levels", "uses"],
+        "properties": {
+          "role": {"enum": ["admin1", "admin2", "admin3"]},
+          "kind": {
+            "description": "Rol semántico del nivel: es el valor de `territory_contract.admin_level_N_role` de los contratos.",
+            "$ref": "#/$defs/etiqueta"
+          },
+          "name": {"type": "string", "minLength": 1},
+          "id_field": {
+            "description": "Rol `adminN_id`: columna con el código del nivel que leen M02-M06.",
+            "$ref": "#/$defs/campo"
+          },
+          "name_field": {
+            "description": "Rol `adminN_name`: columna con el nombre del nivel, si existe.",
+            "$ref": "#/$defs/campo"
+          },
+          "key_levels": {
+            "description": "Niveles de la clave (por nombre, de más general a más fino) cuya concatenación es el código de este nivel.",
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {"$ref": "#/$defs/etiqueta"}
+          },
+          "uses": {
+            "description": "Para qué sirve el nivel en el motor: `apportionment` (unidad de reparto de K), `hard_barrier` (un distrito no cruza el nivel), `municipal_discipline` (disciplina municipal). Es una declaración: los criterios y su valor siguen en el contrato y la política.",
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"enum": ["apportionment", "hard_barrier", "municipal_discipline"]}
+          }
+        }
+      }
+    },
+    "population": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["field_pattern"],
+      "properties": {
+        "field_pattern": {
+          "description": "Rol `population`: expresión regular que debe cumplir el nombre de la columna de población de los contratos (`runtime.population_field`). M01 la nombra POP_<año> por defecto.",
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["population", "geometry"],
+      "properties": {
+        "population": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "format", "edition", "columns", "integrity"],
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "dataset": {"description": "Identificador de la tabla en el proveedor.", "type": "string", "minLength": 1},
+            "format": {"enum": ["csv"]},
+            "delimiter": {"type": "string", "minLength": 1, "maxLength": 1},
+            "encoding": {"type": "string", "minLength": 1},
+            "edition": {"description": "Cadencia de la fuente.", "enum": ["annual"]},
+            "columns": {
+              "description": "Columnas de la tabla de población: `unit_id` y `population` obligatorias; `year`, `sex` y `age` si la tabla es larga y se filtra.",
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["unit_id", "population"],
+              "properties": {
+                "unit_id": {"type": "string", "minLength": 1},
+                "population": {"type": "string", "minLength": 1},
+                "year": {"type": "string", "minLength": 1},
+                "sex": {"type": "string", "minLength": 1},
+                "age": {"type": "string", "minLength": 1}
+              }
+            },
+            "integrity": {"$ref": "#/$defs/integridad"},
+            "catalog": {"$ref": "#/$defs/catalogo"}
+          }
+        },
+        "geometry": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["provider", "format", "edition", "crs", "columns", "integrity"],
+          "properties": {
+            "provider": {"type": "string", "minLength": 1},
+            "format": {"enum": ["geojson", "shapefile", "geopackage"]},
+            "edition": {"enum": ["annual"]},
+            "crs": {
+              "description": "CRS en que declara la geometría la fuente.",
+              "$ref": "#/$defs/crs"
+            },
+            "columns": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["unit_id", "admin1_id"],
+              "properties": {
+                "unit_id": {"type": "string", "minLength": 1},
+                "admin1_id": {"type": "string", "minLength": 1}
+              }
+            },
+            "integrity": {"$ref": "#/$defs/integridad"},
+            "catalog": {"$ref": "#/$defs/catalogo"}
+          }
+        }
+      }
+    },
+    "crs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["source", "metric"],
+      "properties": {
+        "source": {
+          "description": "CRS de la geometría tal como entra (coincide con `sources.geometry.crs`).",
+          "$ref": "#/$defs/crs"
+        },
+        "metric": {
+          "description": "CRS métrico por defecto de M02/M06 (`working_crs`/`metric_crs`). Un contrato puede fijar otro por territorio.",
+          "$ref": "#/$defs/crs"
+        }
+      }
+    },
+    "electoral": {
+      "description": "Reglas electorales del país declaradas como datos. El motor central no las consume en 1.0 (`consumed_by_engine` es siempre false): M07/M08 y las herramientas las llevan en código y contratos. Una regla sin implementar se marca `not_implemented`.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "consumed_by_engine", "rules"],
+      "properties": {
+        "status": {"enum": ["declared", "not_implemented"]},
+        "consumed_by_engine": {"const": false},
+        "chamber": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["name", "seats", "constituency_level"],
+          "properties": {
+            "name": {"type": "string", "minLength": 1},
+            "seats": {"type": "integer", "minimum": 1},
+            "constituency_level": {
+              "description": "Rol del nivel administrativo que es circunscripción.",
+              "enum": ["admin1", "admin2", "admin3"]
+            }
+          }
+        },
+        "rules": {
+          "description": "Una entrada por regla; `status: not_implemented` mientras ni el pack ni el motor la modelen.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["seat_allocation", "overseas_vote", "runoff"],
+          "properties": {
+            "seat_allocation": {"$ref": "#/$defs/regla"},
+            "overseas_vote": {"$ref": "#/$defs/regla"},
+            "runoff": {"$ref": "#/$defs/regla"}
+          }
+        }
+      },
+      "if": {
+        "properties": {"status": {"const": "declared"}},
+        "required": ["status"]
+      },
+      "then": {
+        "required": ["chamber"]
+      }
+    }
+  },
+  "$defs": {
+    "idioma": {"type": "string", "pattern": "^[a-z]{2,3}$"},
+    "etiqueta": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "campo": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+    "crs": {"type": "string", "pattern": "^EPSG:[0-9]+$"},
+    "integridad": {
+      "description": "Dónde se registra la huella de la fuente. `sha256_in_contract`: el contrato de cada territorio guarda el sha256 del artefacto (`resolved_source_contract.sources.*.artifact.sha256`); el pack no repite huellas de datos que cambian cada edición.",
+      "enum": ["sha256_in_contract"]
+    },
+    "catalogo": {
+      "description": "Entrada del catálogo de fuentes oficiales que describe esta fuente (`ddd-official-source-catalog`).",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "id"],
+      "properties": {
+        "file": {"type": "string", "minLength": 1},
+        "id": {"type": "string", "minLength": 1}
+      }
+    },
+    "regla": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status"],
+      "properties": {
+        "status": {"enum": ["declared", "not_implemented"]},
+        "value": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

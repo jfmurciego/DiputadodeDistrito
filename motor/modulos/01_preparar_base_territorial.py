@@ -3,13 +3,19 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 01 — Preparar base territorial
-VERSIÓN: 7.3.1
-NOMBRE DE VERSIÓN: Muestra de población sin cortar caracteres
-FECHA: 2026-12-03
+VERSIÓN: 7.4.0
+NOMBRE DE VERSIÓN: ZIP determinista, source_baseline comprobado y clave de sección estricta
+FECHA: 2026-12-18
 QUÉ HACE: integra cartografía y población oficial bloqueando ausencias, duplicados normalizados, valores inválidos y geometría/CRS no acreditados.
 POR QUÉ ES SEPARADO: es la base estable, costosa y cacheable de todos los módulos posteriores.
 ESTADO: candidato multi-territorio — frontera territorial estricta.
-CAMBIOS: 7.3.1 (T-714) — la muestra de 4096 bytes con la que se detecta el separador de la población se decodifica
+CAMBIOS: 7.4.0 (auditoría P12; M-A2-01, -03, -09, -11) — (1) el ZIP del GeoJSON es determinista (miembro con fecha 1980-01-01,
+  DEFLATE nivel 6, atributos fijos, escritura a .tmp + os.replace) y el informe trae `geojson_sha256` y `geojson_member`; (2) tras unir
+  la población se compara nº de secciones y población con `validation.source_baseline` y para con BASELINE_MISMATCH si difiere
+  (sin baseline declarado: aviso y «baseline no declarado» en el informe, sin parar); (3) la clave de sección exige 10 dígitos
+  (SECTION_ID_INVALID); el relleno de ceros solo vale en columnas numéricas del seccionado y `strict=False` devuelve el
+  comportamiento anterior; (4) el informe lleva `population_field_year`. El GeoJSON interno y los totales no cambian.
+  7.3.1 (T-714) — la muestra de 4096 bytes con la que se detecta el separador de la población se decodifica
   con `ddd_core.lectura_texto.leer_muestra` (incremental y estricta): un carácter multibyte partido por el byte 4096
   ya no da UnicodeDecodeError; un fichero en otra codificación sigue parando. Mismo texto de muestra en todo fichero
   que 7.3.0 aceptaba: la salida no cambia.
@@ -20,18 +26,23 @@ CAMBIOS: 7.3.1 (T-714) — la muestra de 4096 bytes con la que se detecta el sep
   poblaciones en un destino, para con el código. El informe lista los renombrados. Sin secciones huérfanas (todos los
   contratos de hoy) la salida no cambia.
   7.2.0 — hace efectivo require_non_null_population, conserva cero explícito y elimina pérdidas silenciosas de población y geometría.
-MOTIVO: 7.3.1 — Toledo (nac45) paraba en M01 (run 47096278205): «sección» partida en los bytes 4092-4096 del recorte.
+MOTIVO: 7.4.0 — la auditoría del 18-12 midió que dos ejecuciones idénticas daban un ZIP distinto con el mismo GeoJSON (la fecha del
+  fichero temporal entraba en el contenedor), que M01 no cerraba el lazo con `source_baseline` hasta el pre-M04 y que el normalizador
+  recortaba (`'04001010011'`) o rellenaba (`'040010100'`) claves de otra sección.
+  7.3.1 — Toledo (nac45) paraba en M01 (run 47096278205): «sección» partida en los bytes 4092-4096 del recorte.
   7.3.0 — D-266 punto 1 y D-275: cada defecto de entrada con un código y una sola regla declarada que lo repara
   o que para (T-666b dejó la función en Deslinde 1.5 sin conectar para invalidar la preparación una sola vez).
   7.2.0 — impedir que datos territoriales incompletos o inválidos avancen a grafo, consolidación o validación.
-ANTERIOR: legacy/modulo01/01_preparar_base_territorial_v7.3.0.py
+ANTERIOR: archivo/legacy/modulo01/01_preparar_base_territorial_v7.3.1_20261218.py
 """
 from __future__ import annotations
 
 import argparse
 import atexit
+import hashlib
 import io
 import json
+import os
 import re
 import shutil
 import sys
@@ -62,20 +73,42 @@ from ddd_core.territorial_validation import (
 )
 
 
-def normalize_section_key(x):
+SECTION_KEY_LEN = 10
+
+
+def normalize_section_key(x, *, strict=True, numeric=False):
+    """Clave de sección de 10 dígitos, o None si `x` no la contiene.
+
+    Extrae la secuencia de 10 dígitos de la cadena (también la del formato del padrón INE, «4200101001 Abejar sección
+    01001»). Estricto (por defecto): con otra longitud no hay clave (None; quien llama para con SECTION_ID_INVALID); no se
+    recorta ni se rellena. `numeric=True` es para una columna numérica del seccionado (el cero inicial se pierde al
+    guardarla como entero): solo ahí se rellena con ceros hasta 10 dígitos; nunca se recorta. `strict=False` restituye el
+    comportamiento anterior a 7.4.0 (recorta a 10 y rellena con ceros) para herramientas ajenas a producción."""
     if x is None or (isinstance(x, float) and pd.isna(x)):
         return None
+    if numeric:
+        if isinstance(x, (bool, str, bytes)):
+            return None
+        try:
+            valor = float(x)
+        except (TypeError, ValueError):
+            return None
+        if not valor.is_integer() or valor < 0:
+            return None
+        digits = str(int(x) if hasattr(x, "__index__") else int(valor))
+        return digits.zfill(SECTION_KEY_LEN) if len(digits) <= SECTION_KEY_LEN else None
     s = str(x).strip()
     exact = re.search(r"(?<!\d)(\d{10})(?!\d)", s)
     if exact:
         return exact.group(1)
     digits = re.sub(r"\D+", "", s)
-    if len(digits) == 10:
+    if len(digits) == SECTION_KEY_LEN:
         return digits
-    if len(digits) > 10:
-        return digits[:10]
-    if digits:
-        return digits.zfill(10)
+    if not strict:
+        if len(digits) > SECTION_KEY_LEN:
+            return digits[:SECTION_KEY_LEN]
+        if digits:
+            return digits.zfill(SECTION_KEY_LEN)
     return None
 
 
@@ -326,14 +359,83 @@ def reconciliar_codigos_m01(population_keys, geometry_keys, tabla_cfg, raiz: Pat
         raise SystemExit(f"[Módulo 1] {exc}") from exc
 
 
+ZIP_FECHA_FIJA = (1980, 1, 1, 0, 0, 0)  # primera fecha que admite el formato ZIP: el contenedor no depende de cuándo se escribe
+
+
 def write_geojson(gdf, out_path):
+    """Escribe `gdf` como GeoJSON dentro de un ZIP determinista y devuelve el sha256 del GeoJSON interno.
+
+    Mismo GeoJSON que antes (`to_file`); el contenedor lleva un solo miembro con fecha, sistema de origen, permisos y nivel
+    de compresión fijos (dos llamadas con el mismo `gdf` dan los mismos bytes, también separadas en el tiempo). Se escribe
+    a `<salida>.tmp` y se mueve con `os.replace`: un fallo a mitad no pisa el ZIP anterior ni deja ficheros parciales."""
     outp = Path(out_path)
     outp.parent.mkdir(parents=True, exist_ok=True)
-    tmp = outp.parent / (outp.stem.replace(".geojson", "") + ".geojson")
-    gdf.to_file(tmp, driver="GeoJSON")
-    with zipfile.ZipFile(outp, "w", compression=zipfile.ZIP_DEFLATED) as z:
-        z.write(tmp, arcname=tmp.name)
-    tmp.unlink(missing_ok=True)
+    nombre = outp.stem.replace(".geojson", "") + ".geojson"
+    tmp = outp.parent / nombre
+    parcial = outp.with_name(outp.name + ".tmp")
+    try:
+        gdf.to_file(tmp, driver="GeoJSON")
+        datos = tmp.read_bytes()
+        miembro = zipfile.ZipInfo(nombre, date_time=ZIP_FECHA_FIJA)
+        miembro.create_system = 3
+        miembro.external_attr = 0o100644 << 16
+        with zipfile.ZipFile(parcial, "w") as z:
+            z.writestr(miembro, datos, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)
+        os.replace(parcial, outp)
+    finally:
+        tmp.unlink(missing_ok=True)
+        parcial.unlink(missing_ok=True)
+    return hashlib.sha256(datos).hexdigest()
+
+
+BASELINE_MISMATCH = "BASELINE_MISMATCH"
+BASELINE_CLAVES = ("target_section_count", "population_total")
+
+
+def _baseline_entero(valor):
+    """Entero positivo declarado en el contrato (int, float entero o texto de dígitos); ValueError si no lo es."""
+    if isinstance(valor, bool):
+        raise ValueError(valor)
+    if isinstance(valor, str) and valor.strip().isascii() and valor.strip().isdigit():
+        valor = int(valor.strip())
+    elif isinstance(valor, float) and valor.is_integer():
+        valor = int(valor)
+    if not isinstance(valor, int) or valor <= 0:
+        raise ValueError(valor)
+    return valor
+
+
+def comprobar_source_baseline(secciones, poblacion, baseline, *, sin_poblacion=0):
+    """M-A2-03: compara el nº de secciones y la población de la salida con `validation.source_baseline` del contrato.
+
+    Devuelve el bloque que va al informe. Una clave no declarada no falla: se avisa y queda «baseline no declarado». Un valor
+    declarado que no coincide (o que no es un entero positivo, o una población incompleta: `poblacion=None`) o un
+    `source_baseline` que no es un objeto para con BASELINE_MISMATCH."""
+    if baseline is not None and not isinstance(baseline, dict):
+        raise SystemExit(f"[Módulo 1] {BASELINE_MISMATCH}: validation.source_baseline no es un objeto: {baseline!r}")
+    declarado = baseline or {}
+    observado = {"target_section_count": int(secciones), "population_total": None if poblacion is None else int(poblacion)}
+    bloque, fallos = {}, []
+    for clave in BASELINE_CLAVES:
+        bruto = declarado.get(clave)
+        if bruto is None or (isinstance(bruto, str) and not bruto.strip()):
+            print(f"[Módulo 1] AVISO baseline no declarado: validation.source_baseline.{clave}")
+            bloque[clave] = {"contrato": None, "observado": observado[clave], "coincide": None}
+            continue
+        try:
+            esperado = _baseline_entero(bruto)
+        except ValueError:
+            fallos.append(f"validation.source_baseline.{clave}={bruto!r} no es un entero positivo")
+            continue
+        coincide = observado[clave] == esperado
+        bloque[clave] = {"contrato": esperado, "observado": observado[clave], "coincide": coincide}
+        if not coincide:
+            nota = f" ({sin_poblacion} secciones sin población)" if observado[clave] is None else ""
+            fallos.append(f"{clave}: observado={observado[clave]}{nota}, contrato={esperado}")
+    if fallos:
+        raise SystemExit(f"[Módulo 1] {BASELINE_MISMATCH}: " + "; ".join(fallos))
+    comprobadas = [c for c in BASELINE_CLAVES if bloque[c]["contrato"] is not None]
+    return {"estado": "OK" if comprobadas else "baseline no declarado", **bloque}
 
 
 def normalize_archive_member(value: object, cfg: dict) -> str:
@@ -399,9 +501,11 @@ def main():
     section_source_col = secc.get("section_key_col", "CUSEC")
     if section_source_col not in gdf.columns:
         raise SystemExit(f"[Módulo 1] Seccionado sin campo {section_source_col!r}")
+    # El relleno de ceros de la clave solo vale en una columna numérica del seccionado (7.4.0); el padrón se lee como texto.
+    clave_numerica = pd.api.types.is_numeric_dtype(gdf[section_source_col]) and not pd.api.types.is_bool_dtype(gdf[section_source_col])
     gdf[internal_section_field] = normalized_unique_keys(
         gdf[section_source_col],
-        normalize=normalize_section_key,
+        normalize=(lambda v: normalize_section_key(v, numeric=True)) if clave_numerica else normalize_section_key,
         label="geometría M01",
     )
     gdf = gdf[gdf[internal_section_field].str[:2].isin(prov)].copy()
@@ -476,6 +580,14 @@ def main():
             require_non_null=True,
         ).astype("int64")
 
+    # M-A2-03 (7.4.0): el lazo con `validation.source_baseline` se cierra aquí, antes de escribir nada.
+    baseline_check = comprobar_source_baseline(
+        len(gdf),
+        None if missing else int(gdf[pop_field].sum()),
+        val.get("source_baseline"),
+        sin_poblacion=missing,
+    )
+
     # Compatibilidad interna: comarcas todavía consume CUSEC_KEY. Ese alias
     # no es contractual y se elimina si runtime declara otro nombre público.
     gdf["CUSEC_KEY"] = gdf[internal_section_field]
@@ -492,14 +604,14 @@ def main():
     validate_geodataframe(gdf, label="M01 salida territorial")
 
     out_geo = require(s1.get("out_geojson"), "Falta M01 salida")
-    write_geojson(gdf, out_geo)
+    geojson_sha256 = write_geojson(gdf, out_geo)
     out_report = s1.get("out_report", "")
     if out_report:
         Path(out_report).write_text(
             json.dumps(
                 {
                     "module": "01",
-                    "version": "7.3.1",
+                    "version": "7.4.0",
                     "rows_out": len(gdf),
                     "missing_population_rows": missing,
                     "require_non_null_population": require_non_null_population,
@@ -509,6 +621,10 @@ def main():
                     "section_year": section_year,
                     "section_id_field": runtime_section_field,
                     "population_field": pop_field,
+                    "population_field_year": population_year,
+                    "geojson_member": Path(out_geo).stem.replace(".geojson", "") + ".geojson",
+                    "geojson_sha256": geojson_sha256,
+                    "source_baseline_check": baseline_check,
                     "comarcas": comarcas_report,
                     **({"codigos_reconciliados": renombrados} if renombrados else {}),
                 },

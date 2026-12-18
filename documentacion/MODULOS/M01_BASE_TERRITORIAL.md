@@ -1,5 +1,7 @@
 # M01 — Preparar base territorial y población
 
+**Código activo:** M01 v7.4.0
+
 ## Propósito
 M01 convierte dos fuentes oficiales heterogéneas —cartografía censal y población— en la **unidad territorial canónica del procedimiento**. Su producto no es «1.463 secciones»: son las 1.463 entidades censales individualizadas, con identificador CUSEC normalizado, atributos administrativos, población y geometría.
 
@@ -23,6 +25,18 @@ Una sección de la población sin geometría no se descarta ni se rellena: pasa 
 
 ## Muestra de la población (M01 7.3.1, T-714)
 El separador de la población se detecta con una muestra de 4096 bytes decodificada con un decodificador incremental estricto (`ddd_core.lectura_texto.leer_muestra`): un carácter multibyte partido por el límite queda fuera de la muestra (Toledo, «sección» en los bytes 4092-4096); un byte ajeno a la codificación declarada sigue parando.
+
+## Contenedor determinista del GeoJSON (M01 7.4.0, auditoría P12)
+El ZIP del GeoJSON lleva un solo miembro con fecha 1980-01-01 00:00:00, sistema de origen Unix, permisos 0644 y DEFLATE de nivel 6: dos ejecuciones con las mismas entradas dan los mismos bytes, también separadas en el tiempo. Se escribe a `<salida>.tmp` y se mueve con `os.replace` (un fallo a mitad no pisa el ZIP anterior). El informe registra `geojson_member` y `geojson_sha256`: el sha256 del GeoJSON interno es la identidad del contenido (los bytes del ZIP dependen además de la versión de zlib).
+
+## Comprobación de `source_baseline` (M01 7.4.0)
+Tras unir la población, M01 compara el nº de secciones y la suma de población con `validation.source_baseline.target_section_count` y `validation.source_baseline.population_total`. Si difieren, o si el valor declarado no es un entero positivo, para con `BASELINE_MISMATCH` y no escribe salida. Si una clave no está declarada no falla: avisa y deja `baseline no declarado` en `source_baseline_check` del informe, que lleva siempre lo contratado y lo observado.
+
+## Clave de sección estricta (M01 7.4.0)
+La clave de sección son 10 dígitos (provincia 2, municipio 5, distrito 2, sección 3) tomados del texto, también del formato del padrón («4200101001 Abejar sección 01001»). Con otra longitud no hay clave y M01 para con `SECTION_ID_INVALID`: ya no se recorta (`'04001010011'`) ni se rellena con ceros (`'040010100'`). El relleno de ceros solo vale en una columna numérica del seccionado, donde el cero inicial se pierde al guardarla como entero. `normalize_section_key(x, strict=False)` devuelve el comportamiento anterior para herramientas ajenas a producción.
+
+## Año del campo de población
+`population_field` conserva su nombre. En 52 contratos del Congreso guarda la población de 2025 en `POP_2023`; el informe añade `population_field_year` (el año de `meta.source_population_year`) para que el nombre no se lea como el año del dato.
 
 ## Reutilización
 M01 pertenece a la preparación M01-M03. En ejecución iterativa no se recalcula si la clave de preparación coincide; la ejecución debe referenciar explícitamente la preparación reutilizada y hacer accesible su producto.

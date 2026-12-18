@@ -135,6 +135,10 @@
   "motivo": "sin M06 en caché local (python motor/herramientas/... --descargar)",
   "n": 1
  },
+ "test_pais_sintetico_m01_m06.py": {
+  "motivo": "fallos esperados que inventarían cada acoplamiento de M01-M06 a España (M-A9GOB-17); cada uno cita fichero, línea y la tarea que lo cierra, y pasa a éxito inesperado cuando se cierra",
+  "n": 11
+ },
  "test_pre_m04_persistencia_concurrente.py": {
   "motivo": "bash executable required; git executable required",
   "n": 2

@@ -3,12 +3,17 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de T-714 — la muestra de la población de M01 no corta caracteres
-VERSIÓN: 1.0.0
-NOMBRE DE VERSIÓN: Caso real de Toledo, control negativo y equivalencia con M01 7.3.0
-FECHA: 2026-12-03
+VERSIÓN: 1.1.0
+NOMBRE DE VERSIÓN: Caso real de Toledo, control negativo y equivalencia con M01 7.3.0 (frente a la copia congelada de 7.3.1)
+FECHA: 2026-12-18
 ESTADO: candidato
-CAMBIOS: 1.0.0 — fichero nuevo.
-MOTIVO: T-714. Toledo (nac45) paró en M01 en el lote 2 de la campaña (run 47096278205, job 144244860837):
+CAMBIOS: 1.1.0 (auditoría P12) — `EquivalenciaM01.test_m01_solo_cambia_la_muestra` compara 7.3.0 con la copia congelada de 7.3.1
+  (pruebas/tests/fixtures/p12) y no con el M01 vivo, que pasa a 7.4.0; de 7.3.1 a 7.4.0 lo fija test_m01_determinista_baseline_clave.
+  Mismos cambios esperados que antes; el resto del fichero, idéntico.
+  1.0.0 — fichero nuevo.
+MOTIVO: 1.1.0 — el test fijaba que el M01 VIVO solo difería de 7.3.0 en la muestra del separador; con M01 7.4.0 eso deja de ser cierto
+  por diseño y el mismo hecho (7.3.1 frente a 7.3.0) se sigue comprobando contra la copia congelada de 7.3.1.
+  T-714. Toledo (nac45) paró en M01 en el lote 2 de la campaña (run 47096278205, job 144244860837):
   `fh.read(4096).decode("utf-8-sig", errors="strict")` daba «can't decode byte 0xc3 in position 4092: unexpected end of
   data» (posición sin el BOM: byte 4095 del fichero, la «ó» de «sección» partida en 4095-4096).
   Fixture `pruebas/tests/fixtures/t714/toledo_65034_cabeza.csv`: los 6.075 primeros bytes (líneas completas) del recorte de Toledo
@@ -16,7 +21,7 @@ MOTIVO: T-714. Toledo (nac45) paró en M01 en el lote 2 de la campaña (run 4709
   fuentes_oficiales.yaml, edición 2025, provincia 45) sobre la tabla INE 65034 versionada (motor/inputs/partes,
   65034.csv.zip sha256 91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3). Recorte completo: 62.279 bytes,
   sha256 c8f734f14bebe2f8757b26d0239e63f76e738897ffc4138378d59489d084aad6; reproduce la posición 4092 del log.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/tests/test_t714_muestra_poblacion_v1.0.0_20261218.py
 """
 from __future__ import annotations
 
@@ -34,6 +39,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 FIX = ROOT / "pruebas/tests/fixtures/t714"
+M01_V731 = ROOT / "pruebas/tests/fixtures/p12/01_preparar_base_territorial_v7.3.1.py"  # copia congelada (el M01 vivo es 7.4.0)
 TOLEDO = FIX / "toledo_65034_cabeza.csv"
 TOLEDO_SHA256 = "4a18fa4a3dca119bb54298db28ae85bf8e1af91a098d438d0bdba89a1c4afb97"
 FILTROS = {"year_col": "Periodo", "sexo_col": "Sexo", "edad_col": "Edad",
@@ -139,13 +145,13 @@ def _codigo(p: Path) -> list[str]:
 
 
 class EquivalenciaM01(unittest.TestCase):
-    """M01 7.3.1 frente a 7.3.0: solo cambian la importación, las dos lecturas de la muestra y la versión del informe.
+    """M01 7.3.1 (copia congelada) frente a 7.3.0: solo cambian la importación, las dos lecturas de la muestra y la versión del informe.
     La muestra solo elige el separador (`_sniff_sep`, primera línea) y, donde 7.3.0 no fallaba, es el mismo texto: la
     salida es la misma byte a byte. El diff queda fijado por su sha256: otro cambio obliga a revisar T714_M01_V730."""
 
     def test_m01_solo_cambia_la_muestra(self):
         cambios = [x for x in difflib.unified_diff(_codigo(FIX / "01_preparar_base_territorial_v7.3.0.py"),
-                                                   _codigo(ROOT / "motor/modulos/01_preparar_base_territorial.py"),
+                                                   _codigo(M01_V731),
                                                    lineterm="", n=0)
                    if not x.startswith(("+++", "---", "@@")) and x[1:].strip()]
         self.assertEqual(cambios, [
