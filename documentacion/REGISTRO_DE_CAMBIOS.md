@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1145
+Versión: 1.0.1146
 Fecha: 2026-12-18
-Alcance: Auditoría — Cifras vivas del artículo y recálculo del contraste padrón/oficial (M-A9GOB-11, M-A2-10)
+Alcance: Auditoría — Integridad de R2 y de los blobs del registro, solo lectura (M-A9GOB-06, M-A6-10)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-cifras-vivas.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:19b9afa8a3bbc2fb5340dc9c8be1b5fecb812a6c
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-integridad-r2-blobs.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:99ef89a88d7e8193218a330558c4cdebe776e814
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:19b9afa8a3bbc2fb5340dc9c8be1b5fecb812a6c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1146 · [2026-12-18 — Auditoría — Integridad de R2 y de los blobs del registro, solo lectura (M-A9GOB-06, M-A6-10)](registro/2026-12-18_auditoria-integridad-r2-blobs.md)
 - 1.0.1145 · [2026-12-18 — Auditoría — Cifras vivas del artículo y recálculo del contraste padrón/oficial (M-A9GOB-11, M-A2-10)](registro/2026-12-18_auditoria-cifras-vivas.md)
 - 1.0.1144 · [2026-12-18 — Auditoría — Verificador de terceros de lo publicado, fase 1 (M-A4CERT-09)](registro/2026-12-18_auditoria-verificar-publicado.md)
 - 1.0.1143 · [2026-12-18 — Auditoría — Reproducción por terceros: guía reparada, test de rutas vivas y subcomando `reproducir` (M-A9GOB-02, M-A9GOB-05)](registro/2026-12-18_auditoria-reproduccion-terceros.md)
