@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1188
+Versión: 1.0.1192
 Fecha: 2026-12-19
-Alcance: Auditoría — Repetibilidad de P80: nueve fichas con ocho huellas medidas y una propuesta de lista ampliada, sin cambiar lo que P80 exige (M-A3-09)
+Alcance: Auditoría — Verificador independiente del resultado del exacto de Deslinde (M-A3-15, parte que no toca la huella)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-repetibilidad-p80.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:1381bfa15342a0a8025c17e71dd173ccf7c85520
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-verificar-exacto.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:ebbecf2df55ad415a5cc8b2807f13eab477669ea
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,10 @@ Anterior: git:1381bfa15342a0a8025c17e71dd173ccf7c85520
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1192 · [2026-12-18 — Auditoría — Verificador independiente del resultado del exacto de Deslinde (M-A3-15, parte que no toca la huella)](registro/2026-12-18_auditoria-verificar-exacto.md)
+- 1.0.1191 · [2026-12-18 — Auditoría — Mutación de la certificación: mutantes del verificador independiente, bordes y planes que faltaban (M-A4CERT-03)](registro/2026-12-18_auditoria-mutacion-certificacion.md)
+- 1.0.1190 · [2026-12-18 — Auditoría — Biblioteca común `ddd_comun.hashing`, guarda «no más copias» de sha256 y retirada de `_largest_remainder` (M-A8-11 fase 1, M-A5-16)](registro/2026-12-18_auditoria-guarda-copias-sha256.md)
+- 1.0.1189 · [2026-12-18 — Auditoría — Árbol: sin la copia de 130 MiB de las partes INE ni las reglas LFS muertas, con un único origen de huellas (M-A1-09)](registro/2026-12-18_auditoria-arbol-duplicados-lfs.md)
 - 1.0.1188 · [2026-12-18 — Auditoría — Repetibilidad de P80: nueve fichas con ocho huellas medidas y una propuesta de lista ampliada, sin cambiar lo que P80 exige (M-A3-09)](registro/2026-12-18_auditoria-repetibilidad-p80.md)
 - 1.0.1187 · [2026-12-18 — Auditoría — Reconstruir las entradas de M01 desde fuentes públicas y verificar su huella (M-A1-15)](registro/2026-12-18_auditoria-reconstruir-paquete-fuentes.md)
 - 1.0.1186 · [2026-12-18 — Auditoría — Totales oficiales independientes en 97 contratos Infoelectoral de las generales de 2023, con fuente y sha256 (M-A1-12)](registro/2026-12-18_auditoria-official-totals.md)
