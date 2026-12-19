@@ -2,11 +2,13 @@
 """Mudanza del repositorio (T-750, D-293): no queda ninguna ruta vieja y la herramienta es idempotente.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.5
+VERSIÓN: 1.0.6
 NOMBRE DE VERSIÓN: Prueba de la mudanza
-FECHA: 2026-12-08
+FECHA: 2026-12-18
 ESTADO: candidato
-CAMBIOS: 1.0.5 (T-762 4/4): la comprobación de que `procedimiento.sh` no es mecánico era de la base de T-754; con la base de cada
+CAMBIOS: 1.0.6 (auditoría M-A9GOB-01): la raíz admite `SECURITY.md` además de `CLAUDE.md` y `README.md` (GitHub solo reconoce la política de
+  seguridad en la raíz, `docs/` o `.github/`, y `.github/` es ruta protegida). Es la única aserción que cambia; el resto, idéntico.
+  1.0.5 (T-762 4/4): la comprobación de que `procedimiento.sh` no es mecánico era de la base de T-754; con la base de cada
   PR de T-762 (regenerada contra main) ese fichero puede ser pura reescritura: se retira.
   1.0.4 (T-762 2/4): visor/v2 vive en web/visor/v2: el filtro de productos públicos de P90 debe verlo ahí.
   1.0.3 (T-762, D-293 fase 3): la base de una mudanza posterior a T-754 fija las huellas con su ruta en motor/ (con
@@ -18,7 +20,8 @@ CAMBIOS: 1.0.5 (T-762 4/4): la comprobación de que `procedimiento.sh` no es mec
   un sha fijo pasa a `mudanza.py huellas --ref` (el test conserva su control negativo).
   1.0.0: fichero nuevo.
 MOTIVO: la mudanza de la raíz (herramientas/mudanza.py) debe fallar si algún fichero conserva una ruta vieja.
-ANTERIOR: archivo/legacy/tests/test_mudanza_v1.0.4_20261208.py
+ANTERIOR: archivo/legacy/tests/test_mudanza_v1.0.5_20261218.py
+ANTERIOR (1.0.5): archivo/legacy/tests/test_mudanza_v1.0.4_20261208.py
 ANTERIOR (1.0.4): archivo/legacy/tests/test_mudanza_v1.0.3_20261208.py
 ANTERIOR (1.0.3): archivo/legacy/tests/test_mudanza_v1.0.2_20261208.py
 ANTERIOR (1.0.2): archivo/legacy/tests/test_mudanza_v1.0.1_20261207.py
@@ -248,7 +251,7 @@ class Mudanza(unittest.TestCase):
         for carpeta in ("modulos", "ddd_core", "ddd_motor2", "paquetes", "configuracion", "territorios"):
             self.assertIn(carpeta, mapa["se_quedan"])
             self.assertTrue((RAIZ / "motor" / carpeta).is_dir(), carpeta)  # T-754 paso 2: se quedan dentro de motor/
-        self.assertEqual(sorted(p.name for p in RAIZ.glob("*.md")), ["CLAUDE.md", "README.md"])
+        self.assertEqual(sorted(p.name for p in RAIZ.glob("*.md")), ["CLAUDE.md", "README.md", "SECURITY.md"])  # 1.0.6: política de seguridad de GitHub
 
 
 if __name__ == "__main__":

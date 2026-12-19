@@ -832,6 +832,8 @@
   "test_mutacion_certificacion_verificador": 3.0,
   "test_verificar_exacto": 2.0,
   "test_ddd_comun_hashing": 0.5,
-  "test_no_mas_copias_sha256": 2.5
+  "test_no_mas_copias_sha256": 2.5,
+  "test_seguridad_politica": 0.1,
+  "test_acoplamiento_pais": 3.5
  }
 }
