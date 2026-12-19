@@ -15,9 +15,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 INDICE = ROOT / "motor/configuracion" / "retirados_del_arbol.tsv"
 MB = 1024 * 1024
-# Medido tras retirar datos/resultados/lotes_autonomos. Solo se bajan. Objetivo del informe T-509: 600 y 50.
-TOPE_ARBOL_MB = 820
-TOPE_COPIAS_EXACTAS_MB = 245
+# Medido tras retirar la copia de motor/territorios/aut02/inputs/partes (M-A1-09, 18-12-2026): 584 MB de árbol y 23 MB de copias exactas
+# (antes 714 y 152). Solo se bajan. Objetivo del informe T-509: 600 y 50, ya alcanzado: los topes son el objetivo.
+TOPE_ARBOL_MB = 600
+TOPE_COPIAS_EXACTAS_MB = 50
 OBJETIVO_ARBOL_MB = 600
 OBJETIVO_COPIAS_EXACTAS_MB = 50
 UMBRAL_COPIA = 100_000

@@ -1,5 +1,6 @@
-# PROYECTO: Diputado de Distrito · motor instalable en la raíz (M-A8-10, auditoría 18-12-2026). VERSIÓN: 1.0.0 · FECHA: 2026-12-18.
-# ANTERIOR: ninguna (fichero nuevo). Licencia: AGPL-3.0-only (D-301). No cambia ningún lock ni ningún criterio del motor.
+# PROYECTO: Diputado de Distrito · motor instalable en la raíz (M-A8-10, auditoría 18-12-2026). VERSIÓN: 1.0.1 · FECHA: 2026-12-18.
+# CAMBIOS 1.0.1 (M-A8-11): el paquete `ddd_comun` (biblioteca común, `motor/ddd_comun/`) entra en `packages`; nada más.
+# ANTERIOR: archivo/legacy/pyproject_v1.0.0_20261218.toml (1.0.0: ninguna, fichero nuevo). Licencia: AGPL-3.0-only (D-301). No cambia ningún lock ni ningún criterio del motor.
 # USO: python -m pip install -e .   (en un venv; Python 3.11 a 3.13). Equivale a PYTHONPATH=motor:pruebas, y trae el entorno
 #   de operacion/requirements.lock. Los extras salen de los demás locks de operacion/ (`pip install -e ".[exacto]"`); sus
 #   versiones las vigila pruebas/tests/test_pyproject_raiz.py. Para reproducir bit a bit (con hashes), instala el lock:
@@ -61,7 +62,7 @@ pruebas = [  # el pytest del lock con hashes de la imagen, operacion/requirement
 
 [tool.setuptools]
 package-dir = {"" = "motor", "tests" = "pruebas/tests"}
-packages = ["ddd_core", "ddd_ensemble", "ddd_motor2", "herramientas", "tests"]
+packages = ["ddd_comun", "ddd_core", "ddd_ensemble", "ddd_motor2", "herramientas", "tests"]
 
 [tool.pytest.ini_options]
 testpaths = ["pruebas/tests"]

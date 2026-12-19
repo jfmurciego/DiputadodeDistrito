@@ -1,15 +1,17 @@
 """
 PRUEBAS: Contrato electoral común R039
-VERSIÓN: 1.0.5
+VERSIÓN: 1.0.6
+CAMBIOS 1.0.6 (auditoría 18-12, M-A1-09): cuando falta `motor/inputs/rtve_aragon_2026_secciones.json` (imagen de CI), el sha256 del contrato se contrasta con el único
+  `motor/inputs/MANIFEST.sha256` (la copia de `motor/territorios/aut02/inputs/MANIFEST.sha256` es evidencia congelada del Run #9 y no se lee). Mismo valor esperado.
 CAMBIOS: 1.0.5 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Verificación coherente y normalización de district_id
-FECHA: 2026-12-07
+FECHA: 2026-12-18
 ESTADO: vigente — R039
 CAMBIOS: añade regresión para IDs de distrito leídos por pandas como float entero (1.0) frente a IDs geométricos textuales ("1").
 MOTIVO: impedir que una representación de tipo convierta una cobertura electoral completa en un falso faltante 67/67.
 CAMBIOS 1.0.3 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
 CAMBIOS 1.0.4 (T-730): marca «# foto» en el test que lee una fuente o contrato histórico; sin cambio de comportamiento.
-ANTERIOR: archivo/legacy/tests/test_r039_electoral_contract_v1.0.3_20261205.py
+ANTERIOR: archivo/legacy/tests/test_r039_electoral_contract_v1.0.5_20261218.py
 """
 from __future__ import annotations
 
@@ -75,7 +77,7 @@ class R039ElectoralContract(unittest.TestCase):
             self.assertEqual(len(observed), 15)
             self.assertIn("IU_MOVIMIENTO_SUMAR", observed)
         else:
-            manifest = (ROOT / "motor/territorios/aut02/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
+            manifest = (ROOT / "motor/inputs/MANIFEST.sha256").read_text(encoding="utf-8")
             self.assertIn(
                 f"{source_record['sha256']}  {source_record['path']}",
                 manifest,
