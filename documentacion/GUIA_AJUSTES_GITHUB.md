@@ -1,9 +1,11 @@
 # Guía de ajustes de GitHub (para el propietario)
 
-**Versión:** 2.0.0  
-**Fecha:** 2026-12-11  
+**Versión:** 2.1.0  
+**Fecha:** 2026-12-18  
 **Estado:** candidato  
-**Anterior:** archivo/legacy/docs/GUIA_AJUSTES_GITHUB_v1.3.0_20261205.md  
+**Anterior:** archivo/legacy/docs/GUIA_AJUSTES_GITHUB_v2.0.0_20261218.md  
+**Cambios 2.1.0:** auditoría M-A9GOB-01: apartado H nuevo (pasos 24 a 27) con los cuatro ajustes de seguridad que solo puede activar el propietario (Secret scanning, Push protection, Private vulnerability reporting, Dependabot security updates) y sus comprobaciones por API en «Cómo saber que quedó bien». Nada más cambia.  
+**Motivo 2.1.0:** el repositorio es público, guarda claves de R2 y tokens en Actions y los cuatro ajustes estaban desactivados (`security_and_analysis`: `disabled`; `private-vulnerability-reporting`: `enabled: false`); `SECURITY.md` nombra el aviso privado como canal de contacto y solo funciona si el propietario lo activa.  
 **Cambios 2.0.0:** T-551: reescrita como lista corta de pasos numerados con enlaces directos; el detalle de compatibilidad (antiguo apartado 8) se reduce a avisos junto a cada paso.  
 **Motivo:** que el propietario la siga solo, sin ayuda, en unos 30 minutos.
 
@@ -47,10 +49,20 @@ Repositorio: https://github.com/jfmurciego/DiputadodeDistrito
 22. Abre [Installed GitHub Apps](https://github.com/jfmurciego/DiputadodeDistrito/settings/installations) y revisa qué apps entran. No quites la app de registro.
 23. Activa la autenticación en dos pasos: [github.com/settings/security](https://github.com/settings/security).
 
+## H. Escaneo de secretos y avisos de seguridad
+Los cuatro pasos están en la misma página: [Settings → Security → Advanced Security](https://github.com/jfmurciego/DiputadodeDistrito/settings/security_analysis) (en versiones anteriores de la interfaz se llama «Code security and analysis»). En un repositorio público son gratuitos y ninguno toca código ni flujos.
+24. **Secret scanning** (Settings → Security → Advanced Security → «Secret scanning» → Enable). Por qué: el repositorio es público y guarda en Actions las claves de R2, el token de Zenodo y el de Claude; si una credencial se cuela en un commit, GitHub avisa en lugar de callar.
+25. **Push protection** (Settings → Security → Advanced Security → «Push protection» → Enable; actívalo después del paso 24). Por qué: rechaza el `git push` que lleva un secreto reconocible antes de que llegue al repositorio. Si bloquea un push legítimo, ofrece saltarlo indicando el motivo: hazlo solo si de verdad no es un secreto.
+26. **Private vulnerability reporting** (Settings → Security → Advanced Security → «Private vulnerability reporting» → Enable). Por qué: es el canal que nombra `SECURITY.md` («Report a vulnerability»); sin él, quien encuentra un fallo solo puede abrir una incidencia pública.
+27. **Dependabot security updates** (Settings → Security → Advanced Security → «Dependabot alerts» → Enable y después «Dependabot security updates» → Enable). Por qué: abre sola una PR de corrección cuando una dependencia tiene una vulnerabilidad publicada; los `operacion/*.lock` fijan las versiones con las que se generan los mapas y hoy no se abre ninguna PR de corrección sobre ellos.
+
 ## Cómo saber que quedó bien
 Pega esto en una sesión cloud (solo lectura) y compara:
 - `gh api repos/jfmurciego/DiputadodeDistrito/rulesets`: una sola regla activa sobre `~DEFAULT_BRANCH`.
 - `gh api repos/jfmurciego/DiputadodeDistrito --jq '{allow_squash_merge,allow_merge_commit,allow_rebase_merge,allow_auto_merge}'`: `true, false, false, true`.
 - `gh api repos/jfmurciego/DiputadodeDistrito/environments --jq '.environments[].name'`: debe incluir `irreversible`.
+- `gh api repos/jfmurciego/DiputadodeDistrito --jq '.security_and_analysis | [.secret_scanning.status, .secret_scanning_push_protection.status, .dependabot_security_updates.status]'`: tres veces `"enabled"` (pasos 24, 25 y 27).
+- `gh api repos/jfmurciego/DiputadodeDistrito/private-vulnerability-reporting --jq .enabled`: `true` (paso 26).
+- `gh api repos/jfmurciego/DiputadodeDistrito/community/profile --jq .files.security_policy`: distinto de `null` una vez fusionado `SECURITY.md`.
 
 Los secretos no se pueden listar desde la nube (403): se revisan en la web, en [Settings → Secrets and variables](https://github.com/jfmurciego/DiputadodeDistrito/settings/secrets/actions).
