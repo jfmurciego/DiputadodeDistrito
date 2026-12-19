@@ -1432,3 +1432,5 @@ jobs:
           set -euo pipefail
           [[ "${RC_REAGREGAR:-1}" == 0 ]] || { echo "::error::Algún par no se regeneró (código ${RC_REAGREGAR:-sin ejecutar}): lo que cuadró ya está registrado en main; revisa el log del paso anterior."; exit 1; }
           echo "Todos los pares regenerados y registrados."
+
+# prueba de permisos de escritura sobre .github/workflows (rama desechable; no se fusiona)
