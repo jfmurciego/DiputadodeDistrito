@@ -33,6 +33,9 @@ def deshacer(doc):
     if not isinstance(doc, dict) or not isinstance(doc.get("jobs"), dict):
         return doc
     d = copy.deepcopy(doc)
+    subir = d["jobs"].get("subir_r2")
+    if isinstance(subir, dict) and subir.get("timeout-minutes") == 120:
+        subir["timeout-minutes"] = 60  # 1.16.0 sube de 60 a 120 min el tope de la subida a R2 (una completa tardó 71 min el 30-11)
     for job in d["jobs"].values():
         if not isinstance(job, dict) or not isinstance(job.get("steps"), list):
             continue

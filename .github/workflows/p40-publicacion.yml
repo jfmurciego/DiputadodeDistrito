@@ -5,6 +5,7 @@
 #   M-A6-11 (H-A6-11): (1) `publicar` corre `p40_resolver.py consistencia` (paso «Consistencia entre sitio, registro y R2 (M-A6-11)») justo tras sincronizar el registro de `main` y antes de construir nada (dentro de la concurrencia `ddd-pages-prod`: nunca en la ventana entre el despliegue y el registro de otra P40): lo público (Pages y el índice de R2) no puede traer productos que el registro de `main` no tenga; si los trae, para con `P40_REGISTRO_RETRASADO` (salida 46) o, si lo público no se puede leer o el índice de R2 no corresponde a su fichero, `P40_PUBLICO_SIN_COMPROBAR` (47). No corre en «Volver a la anterior» (no toca el registro) ni desde una rama. (2) Si la persistencia del registro falla (salida 48), el paso `persistir` marca `registro_pendiente=true` (salida del paso), deja `P40_REGISTRO_PENDIENTE` y una línea en el resumen del run.
 #   M-A7-05: el `${{ inputs.include_congreso_analytical_preview }}` del `run:` del paso que valida el sitio candidato pasa a la variable `INCLUDE_CONGRESO_ANALYTICAL_PREVIEW` del `env:` del paso (inyección de expresiones: lo que marca `motor/herramientas/lint_workflows.py`). Mismo comportamiento.
 #   M-A1-09: la huella del ZIP del seccionado que contrasta la capa de secciones del v2 ya no va escrita en el workflow: se lee de `motor/inputs/MANIFEST.sha256` (único origen; si falta la línea o no casa, la capa se omite con el aviso de siempre). Mismas partes, misma huella.
+#   M-A7-04 (corrección tras la revisión independiente de esta PR): `timeout-minutes` de `subir_r2` de 60 a 120 min; una subida completa a R2 tardó 71,3 min el 30-11 y 54,3 min el 2-12, y un corte a medias dejaría R2 sin acorde con el registro (la guarda de este mismo workflow pararía la siguiente publicación). El resto de timeouts de la 1.15.3 se quedan como estaban.
 # MOTIVO 1.16.0: M-A6-11 (Pages, registro de `main` y R2 se escriben sin atomicidad: tras una salida 48 una reconstrucción desde el registro retiraría en silencio lo publicado), M-A7-05 y M-A1-09 (último literal duplicado de una huella). Sin cambios de criterio ni de umbrales. Los pasos están sin ejecutar en un run real (ver el registro de cambios del 19-12).
 # ANTERIOR (1.15.3): archivo/legacy/workflows/p40-publicacion_v1.15.3_20261219.yml
 # CAMBIOS: 1.15.3 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`resolver` 15, `preparar` 30, `publicar` 90, `subir_r2` 60 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo. Además, en el paso que construye el sitio candidato, antes de validar el paquete de datos abiertos: `pip install shapely==2.1.1` (el mismo pin de operacion/requirements.lock) y `export DDD_EXIGIR_GEOMETRIA=1`, para que la puerta geométrica de la auditoría (PR «puerta geométrica», M-A6-04) corra completa y falle sin shapely. Requiere esa PR fusionada antes; sin ella la variable no la lee nadie.
@@ -1179,7 +1180,7 @@ jobs:
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.publicar.outputs.registro_persistido == 'success' || (needs.resolver.outputs.modo == 'volver' && needs.publicar.outputs.desplegado == 'success')) }}  # T-535
     environment: publicacion
     runs-on: ubuntu-24.04
-    timeout-minutes: 60
+    timeout-minutes: 120
     permissions:
       contents: read
       actions: read

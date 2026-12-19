@@ -2,6 +2,8 @@
 # Activar en Settings → Branches → main → "Require review from Code Owners".
 # M-A9GOB-09 (auditoría 18-12): solo rutas que existen, con `.claude/`, `CLAUDE.md`, `LICENSE`, `operacion/` y todo lo que
 # `RUTAS_PROTEGIDAS` (motor/herramientas/decidir_auto_merge.py) ya impide fusionar solo. Lo vigila pruebas/tests/test_codeowners.py.
+# Aviso: hoy la regla «Require review from Code Owners» NO está activa (esto solo avisa). Si se activa, `CLAUDE.md`, `operacion/` y `.claude/`
+# pedirían la revisión del propietario también a las PR de robots y del Coordinador (choca con «el propietario no revisa PR»): excluirlos antes.
 
 /motor/ddd_core/                           @jfmurciego
 /motor/modulos/                            @jfmurciego
