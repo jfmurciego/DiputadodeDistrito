@@ -2,12 +2,14 @@
 """Correspondencia reproducible de los puentes de M02 con el seccionado de la edición 2025 (T-703).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.0.2 (M-A8-11, auditoría 18-12): el sha256 de un fichero sale de `ddd_comun.hashing.sha256_fichero` (por bloques) en lugar de una copia local que leía el fichero entero; mismo resultado. El resto, idéntico.
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS: 1.0.0: fichero nuevo (todos los contratos `_2025`: nac*, aut* y congreso350_*).
 MOTIVO: la 00 47056274691 (nac25) cayó en P22 con CODIGO_SECCION_CAMBIADO: el contrato conservaba un puente con una
   sección anterior a la edición 2025. Los códigos nuevos no se eligen a mano: salen de esta correspondencia.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/correspondencia_puentes_2025_v1.0.1_20261218.py
+ANTERIOR (1.0.1): ninguna (fichero nuevo)
 QUÉ HACE: para cada `topology_bridges` de los contratos `motor/territorios/*/config/*_2025.yaml` (nac*, aut* y congreso350_*):
   1. Inventario de la edición: las 52 piezas del espejo del INE (`motor/orchestracion/espejo_ine_ogc_secciones.json`,
      release fuente-ine-ogc-secciones-2025); cada pieza se comprueba contra su sha256 antes de leerla.
@@ -33,7 +35,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import sys
 from pathlib import Path
@@ -44,6 +45,7 @@ from herramientas.rutas_logicas import raiz_motor  # noqa: E402  (T-754: rutas d
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor") not in sys.path:
     sys.path.insert(0, str(ROOT / "motor"))
+from ddd_comun.hashing import sha256_fichero  # noqa: E402  (M-A8-11: sha256 común en lugar de una copia local)
 from herramientas.espejo_ine_ogc import ediciones  # noqa: E402  (lectura compartida del manifiesto del espejo)
 
 MANIFIESTO_ESPEJO = ROOT / "motor/orchestracion/espejo_ine_ogc_secciones.json"
@@ -62,10 +64,6 @@ CLASE_POR_TIPO = {
 for _t in ("administrative_bridge", "administrative_enclave", "administrative_exclave", "municipal_discontinuity",
            "municipal_exclave", "same_municipality_exclave"):
     CLASE_POR_TIPO[_t] = ("P30", "b", "hecho geográfico", "municipio o territorio con trozos físicamente separados")
-
-
-def sha256_fichero(ruta: Path) -> str:
-    return hashlib.sha256(ruta.read_bytes()).hexdigest()
 
 
 EDICION = 2025

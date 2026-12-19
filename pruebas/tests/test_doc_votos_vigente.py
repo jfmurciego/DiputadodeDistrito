@@ -3,8 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: documentos vivos de los votos al día con el código (M-A5-10, auditoría 18-12-2026)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-18 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS 1.0.1 (M-A5-16): la versión declarada de M07 pasa de 7.4.0 a 7.4.1 (se retira `_largest_remainder`, código muerto); el resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_doc_votos_vigente_v1.0.0_20261218.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 FUNCIÓN: prueba de cadenas sobre los documentos vivos: (1) ningún documento vivo dice «67 entidades» (cifra de un solo territorio);
   (2) M08 es genérico y declara la versión de código de `08_integrar_resultados.py`; (3) M07 declara el margen del 1,5 %, la excepción gobernada del 2 %
   y los cuatro estados de la puerta con los valores del código (literales independientes); (4) garantías, `datos/README.md` y el README de abiertos no
@@ -145,9 +147,9 @@ class M07ConElCodigo(unittest.TestCase):
             self.assertRegex(self.doc, rf"`{estado}`")
 
     def test_versiones_declaradas_son_las_del_codigo(self):
-        self.assertEqual(version_de_cabecera(ROOT / "motor/modulos/07_agregar_resultados_electorales.py"), "7.4.0")
+        self.assertEqual(version_de_cabecera(ROOT / "motor/modulos/07_agregar_resultados_electorales.py"), "7.4.1")
         self.assertEqual(version_de_cabecera(ROOT / "motor/ddd_core/electoral_reconciliation.py"), "2.2.0")
-        self.assertIn("código M07 7.4.0", self.doc)
+        self.assertIn("código M07 7.4.1", self.doc)
         self.assertIn("reconciliación 2.2.0", self.doc)
 
 

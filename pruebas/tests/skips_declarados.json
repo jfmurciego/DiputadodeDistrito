@@ -530,5 +530,17 @@
  "test_informe_sombra_reglas_vivo.py": {
   "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1 (el cableado en el workflow está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado); lee las composiciones de motor/datos/composicion/runs, que reescriben las campañas",
   "n": 1
+ },
+ "test_arbol_fuentes_unico_origen.py": {
+  "motivo": "sin motor/inputs/partes ni índice de git: la imagen de CI los excluye (corre en local y en el job con checkout); sin git",
+  "n": 3
+ },
+ "test_arbol_fuentes_unico_origen_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1 (el cableado en el workflow está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado); la comparación de bytes además exige motor/inputs/partes, que la imagen de CI excluye",
+  "n": 2
+ },
+ "test_verificar_exacto.py": {
+  "motivo": "sin OR-Tools",
+  "n": 1
  }
 }

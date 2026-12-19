@@ -3,18 +3,21 @@
 """Mapa «vivo / solo-test / muerto» del código del motor (M-A3-14).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Mapa de alcanzabilidad del motor y tabla de capas con versiones reales
 FECHA: 2026-12-18
 ESTADO: candidato
-CAMBIOS: fichero nuevo.
+CAMBIOS: 1.0.1 (M-A8-11, auditoría 18-12): la capa `ddd_comun` (`motor/ddd_comun/`, biblioteca común) entra en el mapa y en la resolución de `import x`; la base del
+  guardián de copias de sha256 (`motor/configuracion/copias_sha256_base.json`, que lista herramientas por su ruta) no cuenta como cita, como las demás bases; sin otro cambio.
+  1.0.0: fichero nuevo.
 MOTIVO: la auditoría A3 (H-A3-08, H-A3-14) encontró código sin importadores y capas de parche cuyas versiones de informe no coinciden
   con las de sus cabeceras. Sin un mapa repetible no se puede retirar código muerto con garantías ni
   mantener al día la tabla de capas de `motor/README.md`.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/mapa_vivo_muerto_v1.0.0_20261218.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 QUÉ HACE: solo biblioteca estándar. Desde los puntos de entrada reales calcula, por importación estática (`ast`: importaciones
   normales, perezosas dentro de funciones, relativas, `importlib.import_module`/`__import__` con cadena literal, cadenas literales que
-  son un nombre de módulo o una ruta `*.py`), qué ficheros de `motor/ddd_core`, `motor/ddd_motor2`, `motor/ddd_ensemble`,
+  son un nombre de módulo o una ruta `*.py`), qué ficheros de `motor/ddd_comun`, `motor/ddd_core`, `motor/ddd_motor2`, `motor/ddd_ensemble`,
   `motor/paquetes/deslinde/src/deslinde` y `motor/herramientas` son
     · vivo: alcanzable desde producción (los ocho `motor/modulos/0N_*.py`, los ficheros que nombran `.github/` y `operacion/`, y
       cualquier otro guion fuera de las capas y de las pruebas);
@@ -51,6 +54,7 @@ RAIZ = Path(__file__).resolve().parents[2]
 
 # Capas analizadas: nombre -> carpeta relativa a la raíz del repositorio (el paquete Deslinde vive en motor/paquetes).
 CAPAS = {
+    "ddd_comun": "motor/ddd_comun",
     "ddd_core": "motor/ddd_core",
     "ddd_motor2": "motor/ddd_motor2",
     "ddd_ensemble": "motor/ddd_ensemble",
@@ -65,12 +69,12 @@ CITADORES = ("motor/", "operacion/", ".github/", ".claude/", "documentacion/")
 SUFIJOS_CITA = (".py", ".json", ".yaml", ".yml", ".sh", ".toml", ".cfg", ".txt", ".md")
 # Instantáneas, bases, historia y tableros que listan ficheros por su ruta o por su nombre (no son un uso): no cuentan como cita. Este mismo fichero tampoco.
 NO_CITAN = ("motor/herramientas/mudanza_base.json", "motor/herramientas/mudanza_mapa.json", "motor/herramientas/mudanza_ficheros_reescritos.txt",
-            "motor/configuracion/lint_minimo_base.json", "motor/orchestracion/metricas_proceso.json", "motor/herramientas/mapa_vivo_muerto.py",
+            "motor/configuracion/lint_minimo_base.json", "motor/configuracion/copias_sha256_base.json", "motor/orchestracion/metricas_proceso.json", "motor/herramientas/mapa_vivo_muerto.py",
             "motor/configuracion/catalogo_preparacion.yaml",  # este último es estado vivo que regeneran las campañas: abrirlo entra en T-696
             "motor/README.md",  # su tabla de capas la escribe esta herramienta con todos los ficheros de M04, M05, GerryChain y Deslinde
             "documentacion/REGISTRO_DE_CAMBIOS.md", "documentacion/PLAN.md", "documentacion/ESTADO.md")
 NO_CITAN_PREFIJOS = ("documentacion/registro/",)  # una entrada de registro nombra lo que tocó, no lo que sigue en uso
-CAPAS_PLANAS = ("herramientas", "ddd_core", "ddd_motor2", "ddd_ensemble")  # un `import x` sin paquete puede resolverse a estas carpetas
+CAPAS_PLANAS = ("herramientas", "ddd_comun", "ddd_core", "ddd_motor2", "ddd_ensemble")  # un `import x` sin paquete puede resolverse a estas carpetas
 TOPE_BYTES = 2_000_000
 ENTRADAS_M0 = tuple(f"motor/modulos/0{n}_" for n in range(1, 9))
 
@@ -91,7 +95,7 @@ _RX_VERSION_VAR = re.compile(r"(?m)^__version__\s*=\s*[\"'](\d+(?:\.\d+)+)[\"']"
 _RX_VERSION_DOC = re.compile(r"(?i)\bVersi[óo]n\s+v?(\d+(?:\.\d+)+)")
 _RX_PY = re.compile(r"([\w./\\-]*[\w-]+\.py)\b")
 _RX_PUNTOS = re.compile(r"^[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+$")
-_RX_PUNTOS_TEXTO = re.compile(r"\b(?:herramientas|ddd_core|ddd_motor2|ddd_ensemble|deslinde|modulos|orchestracion|tests)(?:\.[A-Za-z_]\w*)+")
+_RX_PUNTOS_TEXTO = re.compile(r"\b(?:herramientas|ddd_comun|ddd_core|ddd_motor2|ddd_ensemble|deslinde|modulos|orchestracion|tests)(?:\.[A-Za-z_]\w*)+")
 _RX_MODULO_M = re.compile(r"(?:^|\s)-m\s+([A-Za-z_][\w.]*)")
 _CON_DOCSTRING = (ast.Module, ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)
 _DINAMICAS = ("import_module", "__import__", "find_spec", "spec_from_file_location", "run_path", "run_module", "load_module")

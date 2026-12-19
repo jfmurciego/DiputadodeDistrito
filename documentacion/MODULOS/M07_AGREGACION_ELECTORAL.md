@@ -1,8 +1,8 @@
 # M07 — Agregar resultados electorales
 
-**Versión:** 1.4.0 (código M07 7.4.0, T-291; reconciliación 2.2.0, M-A5-04)
+**Versión:** 1.4.1 (código M07 7.4.1, T-291; reconciliación 2.2.0, M-A5-04)
 **Estado:** vigente — R039
-**Anterior:** `archivo/legacy/docs/M07_AGREGACION_ELECTORAL_v1.3.0.md`
+**Anterior:** `archivo/legacy/docs/M07_AGREGACION_ELECTORAL_v1.4.0.md`
 
 ## Propósito
 M07 proyecta una elección sobre distritos ya calculados. La elección no participa en la creación de fronteras.
