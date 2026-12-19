@@ -1,0 +1,30 @@
+{
+ "_fuente": "Medido el 2026-12-18 con pruebas/tests/test_docs_rutas_vivas.py 1.0.0 (función `medir`) sobre documentacion/**/*.md, sin documentacion/registro/ ni documentacion/REGISTRO_DE_CAMBIOS.md, más README.md y motor/README.md: rutas entre comillas invertidas que empiezan por motor/, pruebas/, documentacion/, datos/, web/, operacion/, .github/ o .claude/ y que no existen en el árbol (motor/inputs/ no se comprueba: la imagen de CI no lo lleva). Son deuda conocida de documentos que describen cosas ya retiradas (workflows borrados, módulos movidos) o de instantáneas históricas; NUCLEO_REGLAS.md, DESLINDE_1_0.md y README.md, que citaba la auditoría, ya no figuran. Formato: una ruta por línea, con la marca `t220: no es id` (son rutas, no ids de territorio); se escribe con `base_a_texto` de ese módulo de pruebas.",
+ "_trinquete": "Solo puede bajar: la prueba falla si un documento cita una ruta muerta nueva (o un documento nuevo cita alguna) y también si una ruta de esta lista ya existe o ya no se cita sin quitarla de aquí. Al corregir un documento, quita de esta lista las rutas arregladas.",
+ "rutas": [
+  {"documento": "documentacion/ARQUITECTURA/ADR-001-enfoque.md", "ruta": ".github/workflows/ejecucion-completa-proyecto.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ARQUITECTURA/CORTE_5_0_0.md", "ruta": "motor/ddd_motor2/competicion.py", "nota": "t220: no es id"},
+  {"documento": "documentacion/ARQUITECTURA/CORTE_5_0_0.md", "ruta": "motor/ddd_motor2/reglas/", "nota": "t220: no es id"},
+  {"documento": "documentacion/ARQUITECTURA/EJECUTOR_UNICO.md", "ruta": "motor/orchestracion/etapas.yaml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md", "ruta": "motor/territorios/congreso_las_palmas/config/congreso_las_palmas_2025.yaml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md", "ruta": "motor/territorios/congreso_las_palmas/evidencia/ejecuciones_completas/41358199178.json", "nota": "t220: no es id"},
+  {"documento": "documentacion/CONTINUIDAD_CASTILLA_Y_LEON.md", "ruta": ".github/workflows/regresion-m06-aragon.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/CONTINUIDAD_CASTILLA_Y_LEON.md", "ruta": "motor/territorios/castilla_y_leon/config/castilla_y_leon_2025.yaml", "nota": "t220: no es id"},
+  {"documento": "documentacion/INVENTARIO_OPERATIVO.md", "ruta": ".github/workflows/_reutilizable-publicar-sitio.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/INVENTARIO_OPERATIVO.md", "ruta": ".github/workflows/desplegar-visor-publico.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/INVENTARIO_OPERATIVO.md", "ruta": ".github/workflows/ejecucion-generacion-distritos.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/INVENTARIO_OPERATIVO.md", "ruta": ".github/workflows/generar-alternativas-territoriales.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/INVENTARIO_OPERATIVO.md", "ruta": ".github/workflows/pruebas-ddd.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/INVENTARIO_OPERATIVO.md", "ruta": "motor/configuracion/ensemble/aragon.json", "nota": "t220: no es id"},
+  {"documento": "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md", "ruta": ".github/workflows/_reutilizable-publicar-sitio.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md", "ruta": ".github/workflows/desplegar-visor-publico.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md", "ruta": ".github/workflows/incorporacion-resultados-electorales.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md", "ruta": ".github/workflows/preparacion-fuentes.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md", "ruta": ".github/workflows/preparacion-resultados-electorales.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/ORQUESTACION/CRITICAL_PATH_EJECUTABLES.md", "ruta": ".github/workflows/produccion-distritos.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/autorizaciones/2026-12-12_borrado-ejecuciones-workflows-retirados.md", "ruta": ".github/workflows/espejo-guiones-so.yml", "nota": "t220: no es id"},
+  {"documento": "documentacion/diagnostico/RESULTADOS_MEDICION_PARCHES.md", "ruta": "motor/configuracion/medicion_apagar.json", "nota": "t220: no es id"},
+  {"documento": "documentacion/diagnostico/RESULTADOS_MEDICION_PARCHES.md", "ruta": "motor/ddd_core/medicion_parches.py", "nota": "t220: no es id"},
+  {"documento": "documentacion/documentacion_publica/README.md", "ruta": "documentacion/documentacion_publica/site/", "nota": "t220: no es id"}
+ ]
+}

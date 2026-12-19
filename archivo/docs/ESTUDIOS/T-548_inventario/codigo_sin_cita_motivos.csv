@@ -1,5 +1,4 @@
 fichero,categoria,decision,motivo
-motor/ddd_core/congreso_candidate_certifier.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · Versión 0.1.0; certificador independiente de candidatos Congreso; 2026-10-13.
 motor/ddd_core/congreso_cnig_receipt.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · Fail-closed byte receipt for independent CNIG/IGN administrative boundaries.
 motor/ddd_core/congreso_ign_api_snapshot.py,SOLO_TEST,manual,herramienta manual (`__main__`) cuya cita viva es su test · Audita páginas capturadas de la API IGN; no descarga ni acredita fuentes.
 motor/ddd_core/congreso_ign_historical_wms.py,SOLO_TEST,manual,"herramienta manual (`__main__`) cuya cita viva es su test · Read-only, bounded historical vector WMS probe at the official IGN endpoint."
@@ -123,3 +122,5 @@ motor/herramientas/vigilancia_fuentes.py,POSTERIOR_AL_INVENTARIO,manual,"herrami
 operacion/receta_cierre.py,SOLO_DOCUMENTO,manual,"herramienta manual documentada, sin workflow ni código que la llame · Version 1.0.3; 2026-10-10; C3 reproducción local; revisión pendiente; nuevo."
 motor/herramientas/reagregar_votos_aut.py,POSTERIOR_AL_INVENTARIO,manual,"herramienta manual (`__main__`) cuya cita viva es su test, creada tras el inventario del 30-11; la cita viva llegará con el job `reagregar_votos_aut` de p70-archivo.yml (T-747a 2/2) · Regenera los votos de las autonómicas sobre el run vigente con las fuentes del INE de R2."
 motor/herramientas/generar_auditoria_reparto_k.py,POSTERIOR_AL_INVENTARIO,manual,"herramienta manual (`__main__`) o módulo cuya cita viva es su test, creada tras el inventario del 30-11 · Genera y comprueba auditoria_reparto_k.json (auditoría de K) desde el catálogo y la tabla 65034."
+motor/herramientas/mapa_vivo_muerto.py,POSTERIOR_AL_INVENTARIO,manual,herramienta manual (`__main__`) o módulo cuya cita viva es su test, creada tras el inventario del 30-11 · Mapa vivo/solo-test/muerto del motor y tabla de capas de motor/README.md (M-A3-14).
+motor/herramientas/informe_sombra_reglas.py,POSTERIOR_AL_INVENTARIO,manual,"herramienta manual (`__main__`) cuya cita viva es su test, creada tras el inventario del 30-11 · Informe «sombra» de divergencias de reglas entre `validar_ejecucion` y `deslinde.reglas.evaluar` (M-A4CERT-11)."

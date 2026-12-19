@@ -18,7 +18,8 @@ paths:
 - Antes de gastar una 00, prueba el cambio en local (M04+M05 tardan ~15 s) con el contrato temporal. Los volcados
   `diagnostico/*` traen M01 y M03 grafo, pero no `*_m03_particiones*` (las islas no corren).
 - `ddd-audit-<run>` (KB) trae `block_causes.json`; el informe M05 está en `ddd-state-<run>-M05` (~80 MB).
-- Instala siempre con `operacion/requirements.lock`: pandas 3 / geopandas 1.2 rompen M05 con «unidad partida».
+- Instala siempre con `operacion/requirements.lock`: con pyogrio 0.13.0 (GDAL 3.12) M05 aborta con «unidad partida» en las provincias 01-23 con K>1
+  (`ddd_unit_id` «NN:…» se lee como hora); no es pandas 3. `python motor/herramientas/matriz_pilas.py comprobar` dice si tu pila está medida.
 - Pytest no viene instalado: `pip install -r operacion/requirements.lock pytest==8.4.2`. La suite entera pasa de 10 min
   (~15 min: en segundo plano); la CI usa `unittest` por módulos, y en local basta con los ficheros de materialización,
   política, gobernanza y contratos. `test_pipeline_adversarial_c07` y `test_pipeline_sintetico_m01_m06` fallan en

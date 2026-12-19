@@ -137,8 +137,15 @@ class BateriaMotor2EnActions(unittest.TestCase):
         txt = (ROOT / ".github/workflows/p80-verificacion-motor.yml").read_text(encoding="utf-8")
         self.assertNotIn("www.ine.es", txt)
         self.assertNotIn("bateria_motor.py nacionales", txt)
-        for t in ("nac42", "nac01", "aut19"):
-            self.assertIn(f"matrix.t == '{t}'", txt)
+        # M-A3-09: la huella real es la de HUELLA_REAL; el workflow la repite a mano en un `if` por territorio (forma vigente) o la lee de la matriz
+        # (`lista --con-huella` y `matrix.huella`: propuesta_p80_repetibilidad.diff). Las dos formas piden los mismos tres territorios.
+        if "matrix.huella" in txt:
+            self.assertIn('bateria_motor.py lista --con-huella "${ts[@]}"', txt)
+            self.assertNotIn("matrix.t == 'nac42'", txt)
+        else:
+            self.assertEqual(("nac42", "nac01", "aut19"), b.HUELLA_REAL)
+            for t in b.HUELLA_REAL:
+                self.assertIn(f"matrix.t == '{t}'", txt)
         self.assertIn('cp bateria/competicion/RESUMEN.json "bateria/competicion/$T/RESUMEN.json"', txt)
 
     def test_credenciales_r2_solo_en_el_paso_de_entradas(self):
