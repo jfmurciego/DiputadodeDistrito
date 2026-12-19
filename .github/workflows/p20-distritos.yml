@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
-# VERSIÓN: 1.1.1
+# VERSIÓN: 1.1.2
+# CAMBIOS: 1.1.2 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`interfaz` 10, `entrada` 10, `resolve` 30 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo.
+# ANTERIOR (1.1.1): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p20-distritos_v1.1.0_20261207.yml
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
@@ -226,6 +228,7 @@ jobs:
     # Ruta «generar»: la 00 trae `territory_id` (pasa tal cual) o el botón trae `territorio` (código → nombre del catálogo). «acreditar» lo salta.
     if: ${{ format('{0}', inputs.territory_id) != '' || format('{0}', inputs.territorio) != '' }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions:
       contents: read
     outputs:
@@ -828,6 +831,7 @@ jobs:
     # !cancelled(): en la ruta «acreditar» `resolver_interfaz` queda saltado y un job con `needs` saltado se salta salvo esta condición.
     if: ${{ !cancelled() && (needs.resolver_interfaz.result == 'success' || (needs.resolver_interfaz.result == 'skipped' && format('{0}', inputs.territory_id) == '' && format('{0}', inputs.params) != '')) }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     permissions: {}
     outputs:
       params: ${{ steps.entrada.outputs.params }}
@@ -961,6 +965,7 @@ jobs:
     needs: entrada
     if: ${{ !cancelled() && needs.entrada.result == 'success' }}  # T-684: sin función de estado heredaba el saltado de resolver_interfaz
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       mode: ${{ steps.range.outputs.mode }}
       params: ${{ steps.resolve.outputs.params }}

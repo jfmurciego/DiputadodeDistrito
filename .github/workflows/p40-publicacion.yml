@@ -1,6 +1,15 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.15.2
+# VERSIÓN: 1.16.0
+# CAMBIOS: 1.16.0 (19-12-2026; consolidación de tres propuestas de la auditoría 18-12 en una sola subida de versión):
+#   M-A6-11 (H-A6-11): (1) `publicar` corre `p40_resolver.py consistencia` (paso «Consistencia entre sitio, registro y R2 (M-A6-11)») justo tras sincronizar el registro de `main` y antes de construir nada (dentro de la concurrencia `ddd-pages-prod`: nunca en la ventana entre el despliegue y el registro de otra P40): lo público (Pages y el índice de R2) no puede traer productos que el registro de `main` no tenga; si los trae, para con `P40_REGISTRO_RETRASADO` (salida 46) o, si lo público no se puede leer o el índice de R2 no corresponde a su fichero, `P40_PUBLICO_SIN_COMPROBAR` (47). No corre en «Volver a la anterior» (no toca el registro) ni desde una rama. (2) Si la persistencia del registro falla (salida 48), el paso `persistir` marca `registro_pendiente=true` (salida del paso), deja `P40_REGISTRO_PENDIENTE` y una línea en el resumen del run.
+#   M-A7-05: el `${{ inputs.include_congreso_analytical_preview }}` del `run:` del paso que valida el sitio candidato pasa a la variable `INCLUDE_CONGRESO_ANALYTICAL_PREVIEW` del `env:` del paso (inyección de expresiones: lo que marca `motor/herramientas/lint_workflows.py`). Mismo comportamiento.
+#   M-A1-09: la huella del ZIP del seccionado que contrasta la capa de secciones del v2 ya no va escrita en el workflow: se lee de `motor/inputs/MANIFEST.sha256` (único origen; si falta la línea o no casa, la capa se omite con el aviso de siempre). Mismas partes, misma huella.
+#   M-A7-04 (corrección tras la revisión independiente de esta PR): `timeout-minutes` de `subir_r2` de 60 a 120 min; una subida completa a R2 tardó 71,3 min el 30-11 y 54,3 min el 2-12, y un corte a medias dejaría R2 sin acorde con el registro (la guarda de este mismo workflow pararía la siguiente publicación). El resto de timeouts de la 1.15.3 se quedan como estaban.
+# MOTIVO 1.16.0: M-A6-11 (Pages, registro de `main` y R2 se escriben sin atomicidad: tras una salida 48 una reconstrucción desde el registro retiraría en silencio lo publicado), M-A7-05 y M-A1-09 (último literal duplicado de una huella). Sin cambios de criterio ni de umbrales. Los pasos están sin ejecutar en un run real (ver el registro de cambios del 19-12).
+# ANTERIOR (1.15.3): archivo/legacy/workflows/p40-publicacion_v1.15.3_20261219.yml
+# CAMBIOS: 1.15.3 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`resolver` 15, `preparar` 30, `publicar` 90, `subir_r2` 60 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo. Además, en el paso que construye el sitio candidato, antes de validar el paquete de datos abiertos: `pip install shapely==2.1.1` (el mismo pin de operacion/requirements.lock) y `export DDD_EXIGIR_GEOMETRIA=1`, para que la puerta geométrica de la auditoría (PR «puerta geométrica», M-A6-04) corra completa y falle sin shapely. Requiere esa PR fusionada antes; sin ella la variable no la lee nadie.
+# ANTERIOR (1.15.2): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # CAMBIOS: 1.15.2: datos abiertos reutilizables en el sitio: tras materializar, `paquete_datos_abiertos.py empaquetar` (datapackage.json con licencia y sha256 por fichero, votos por partido, JSON-LD en index.html) y `validar` (falla el paso si no cuadra con INDEX.json).
 # CAMBIOS 1.15.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.15.0: T-746b: el resumen de la subida a R2 (`Resumen de la subida a R2 (T-510)`) sale con 1 cuando algún paso no terminó bien (antes solo avisaba con `::error::R2_SUBIDA_FALLIDA` y el job quedaba en `success`: run con TERRITORIOS_DESAPARECEN en `datos_web` dado por bueno). Pages ya está desplegada y no se ve afectada: solo cambia el color del job. Los pasos de la subida siguen con `continue-on-error` (el resumen necesita su resultado y `web_r2` depende de `datos_web`). El resto, idéntico.
@@ -168,6 +177,7 @@ jobs:
   resolver:
     name: Resolver qué se publica
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read
@@ -269,6 +279,7 @@ jobs:
       actions: read
     environment: ${{ (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' && github.actor != 'ddd-registro[bot]' && (github.workflow == 'P40 Publicación' || contains(github.workflow_ref, '/.github/workflows/p00-campana.yml@'))) && 'produccion' || 'registro' }}  # T-379 PR 2a (D-162): robots con `registro`; T-41: clic del propietario solo en disparo manual humano
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     concurrency:
       group: ddd-shared-operational-state
       cancel-in-progress: false
@@ -347,6 +358,7 @@ jobs:
       artefacto_pages: github-pages-${{ github.run_attempt }}
       desplegado: ${{ steps.deployment.outcome }}  # T-535: `subir_r2` en «Volver a la anterior»
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
       PRODUCTION_RUN_ID: ${{ needs.preparar.outputs.production_run_id || '' }}
@@ -389,6 +401,17 @@ jobs:
           set -euo pipefail
           git fetch origin main
           git reset --hard origin/main
+
+      - name: Consistencia entre sitio, registro y R2 (M-A6-11)
+        if: ${{ github.ref_name == 'main' && needs.resolver.outputs.modo != 'volver' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          # Solo lectura (stdlib). Lo público (Pages y el índice de R2) no puede traer productos que el registro de main (recién sincronizado) no tenga: si la persistencia
+          # (salida 48) de otra P40 falló, reconstruir desde ese registro los retiraría en silencio. Salidas: 46 P40_REGISTRO_RETRASADO, 47 P40_PUBLICO_SIN_COMPROBAR.
+          url="$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)"
+          python3 -m herramientas.p40_resolver consistencia --url "$url" --registro "$PUBLICATION_REGISTRY" | tee "$RUNNER_TEMP/consistencia.json"
+          { echo "### P40: consistencia sitio-registro-R2"; echo '```json'; cat "$RUNNER_TEMP/consistencia.json"; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Preparar dependencias y materializador verificable
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
@@ -769,6 +792,8 @@ jobs:
           python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --comprobar
           python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
           python motor/herramientas/paquete_datos_abiertos.py empaquetar /tmp/site-candidate/datos
+          python -m pip install --disable-pip-version-check shapely==2.1.1
+          export DDD_EXIGIR_GEOMETRIA=1
           python motor/herramientas/paquete_datos_abiertos.py validar /tmp/site-candidate/datos
           python motor/herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
           cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
@@ -782,7 +807,7 @@ jobs:
           python motor/herramientas/generar_territorial_visor.py --datos /tmp/site-candidate/datos --salida /tmp/site-candidate/v2/datos/territorial.json || echo "::warning::Sin vista territorial en el v2."
           python motor/herramientas/generar_rotacion_visor.py --salida /tmp/site-candidate/v2/datos/rotacion.json || echo "::warning::Sin capa de rotación en el v2."
           rm -rf /tmp/site-candidate/v2/datos/secciones
-          if (cd motor/inputs/partes && sha256sum -c --ignore-missing MANIFEST_PARTES.sha256 >/dev/null 2>&1) && cat motor/inputs/partes/seccionado_2025.zip.part00 motor/inputs/partes/seccionado_2025.zip.part01 motor/inputs/partes/seccionado_2025.zip.part02 > /tmp/seccionado_2025.zip && echo "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4  /tmp/seccionado_2025.zip" | sha256sum -c - >/dev/null && python -m pip install --disable-pip-version-check -q geopandas pyogrio && python motor/herramientas/generar_secciones_visor.py --seccionado /tmp/seccionado_2025.zip --salida /tmp/site-candidate/v2/datos/secciones; then echo "Capa de secciones del v2 generada."; else rm -rf /tmp/site-candidate/v2/datos/secciones; echo "::warning::Sin capa de secciones en el v2 (seccionado no disponible o generación fallida)."; fi
+          if (cd motor/inputs/partes && sha256sum -c --ignore-missing MANIFEST_PARTES.sha256 >/dev/null 2>&1) && cat motor/inputs/partes/seccionado_2025.zip.part00 motor/inputs/partes/seccionado_2025.zip.part01 motor/inputs/partes/seccionado_2025.zip.part02 > /tmp/seccionado_2025.zip && grep -E '^[0-9a-f]{64}  inputs/seccionado_2025\.zip$' motor/inputs/MANIFEST.sha256 | sed 's#  inputs/seccionado_2025.zip$#  /tmp/seccionado_2025.zip#' | sha256sum -c - >/dev/null && python -m pip install --disable-pip-version-check -q geopandas pyogrio && python motor/herramientas/generar_secciones_visor.py --seccionado /tmp/seccionado_2025.zip --salida /tmp/site-candidate/v2/datos/secciones; then echo "Capa de secciones del v2 generada."; else rm -rf /tmp/site-candidate/v2/datos/secciones; echo "::warning::Sin capa de secciones en el v2 (seccionado no disponible o generación fallida)."; fi # mudanza:vieja (clave del manifiesto, relativa a motor/)
           python -m pip install --disable-pip-version-check -r documentacion/documentacion_publica/requirements.lock
           zensical build --strict --clean -f documentacion/documentacion_publica/zensical.toml
           cp -R documentacion/documentacion_publica/site/. /tmp/site-candidate/docs/
@@ -871,6 +896,8 @@ jobs:
       - name: Validar sitio candidato completo
         if: ${{ needs.resolver.outputs.modo != 'volver' }}  # T-535: en «Volver a la anterior» no se construye nada
         shell: bash
+        env:
+          INCLUDE_CONGRESO_ANALYTICAL_PREVIEW: ${{ inputs.include_congreso_analytical_preview }}
         run: |
           set -euo pipefail
           test -s /tmp/site-candidate/data/viewer-results.json
@@ -899,7 +926,7 @@ jobs:
           test -s /tmp/site-candidate/v2/datos/provincias.json
           grep -q 'data-textos="textos.md"' /tmp/site-candidate/v2/index.html
           node --check /tmp/site-candidate/v2/v2.js
-          if [[ "${{ inputs.include_congreso_analytical_preview }}" == "true" ]]; then
+          if [[ "$INCLUDE_CONGRESO_ANALYTICAL_PREVIEW" == "true" ]]; then
             test -s /tmp/site-candidate/congreso/data/24.geojson
             test -s /tmp/site-candidate/congreso/data/10.geojson
             test -s /tmp/site-candidate/congreso/data/10-municipios-divididos.geojson
@@ -1060,7 +1087,10 @@ jobs:
             fi
             git rebase --abort >/dev/null 2>&1 || true
             [[ "$attempt" == 3 ]] && {
-              echo "::error::No se pudo persistir el registro de publicaciones."; exit 48;
+              echo "::error::P40_REGISTRO_PENDIENTE: no se pudo persistir el registro de publicaciones; Pages ya sirve esta publicación y main no la tiene. La próxima P40 «Solo el sitio» o «Territorios» parará con P40_REGISTRO_RETRASADO (46)."
+              echo "registro_pendiente=true" >> "$GITHUB_OUTPUT"
+              echo "- REGISTRO PENDIENTE: Pages desplegó el run $GITHUB_RUN_ID y el registro de main no lo tiene (salida 48); R2 no se actualiza (\`subir_r2\` no corre)." >> "$GITHUB_STEP_SUMMARY"
+              exit 48;
             }
             sleep $((attempt * 2))
           done
@@ -1150,6 +1180,7 @@ jobs:
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.publicar.outputs.registro_persistido == 'success' || (needs.resolver.outputs.modo == 'volver' && needs.publicar.outputs.desplegado == 'success')) }}  # T-535
     environment: publicacion
     runs-on: ubuntu-24.04
+    timeout-minutes: 120
     permissions:
       contents: read
       actions: read

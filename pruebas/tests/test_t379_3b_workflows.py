@@ -60,7 +60,11 @@ class Equivalencia(unittest.TestCase):
         for n in HUELLAS:
             with self.subTest(workflow=n):
                 antes = cargar((FIX / f"{n}_{VERSION_CONGELADA[n]}.yml").read_text(encoding="utf-8"))
-                self.assertEqual(deshacer(n, leer(n)), antes)
+                actual = deshacer(n, leer(n))
+                for job, cuerpo in actual["jobs"].items():  # M-A7-04 (auditoría 18-12): el timeout es nuevo; solo se ignora si la copia no lo tenía
+                    if "timeout-minutes" not in antes["jobs"].get(job, {"timeout-minutes": 0}):
+                        cuerpo.pop("timeout-minutes", None)
+                self.assertEqual(actual, antes)
 
     def test_control_negativo(self):
         d = leer("p10-fuentes")

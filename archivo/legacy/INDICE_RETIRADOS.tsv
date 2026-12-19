@@ -1907,3 +1907,10 @@ c2fd99347e873dc5376ca0ba66063faafe49cfb8e1d404d9952d49389289b196	5112	archivo/le
 027fe2d4441fe866bb051e003bed54c506960184670ebc49595dedbca7b94bf1	3781	archivo/legacy/workflows/metricas-proceso_v1.0.1_20261110.yml
 # 2026-12-13: copia no citada, retirada para dejar sitio a la de p70-archivo 1.7.0 (límite de test_t585). Recuperar: git show 812de98997e7691a6eec6a13c71c97b7065c227e:<ruta>.
 c503d22d6effae9066d74fe74c8841937edf4a7cf588b1db1f928b3723c58511	4198	archivo/legacy/workflows/numerar-registro_v1.0.1_20261110.yml
+# 2026-12-19: copia no citada (la única de un workflow retirado), retirada para dejar sitio a la de p90-automatico 1.13.1 (límite de test_t585). Recuperar: git show 9fb2ffbf112f76086edea050a748d51136da9d2e:<ruta>.
+8e068a80e3ec4a83b3a66b52ae08e3b28e4d7d5df3ebb2c78fc88f77f125cab9	6300	archivo/legacy/workflows/orquestacion-control_v1.2.1_20261110.yml
+# 2026-12-19: dos copias de archivo/legacy/workflows/ no citadas por ningún fichero vivo (solo por cabeceras de otras copias de legacy) y que no son la última de su workflow, retiradas para dejar sitio a las copias de p10-fuentes 1.3.1 y p40-publicacion 1.15.3 (límite de test_t585). Recuperar: git show 9fb2ffbf112f76086edea050a748d51136da9d2e:<ruta>.
+e932948748c53d7a5cd78ab6193dcd7523227ffbc49b2a16c9264b9a7d9b87cf	88237	archivo/legacy/workflows/p40-publicacion_v1.14.0_20261206.yml
+d0a2e9dab349a23e5762ab495b12506dd7983fa7bdbacb32796757012ec155fb	4206	archivo/legacy/workflows/prueba-fuentes-oficiales_v1.0.0_20261030.yml
+# 2026-12-19: copia no citada (la única de un workflow retirado), retirada para dejar sitio a las de las consolidaciones de P90, P10, P40 y P80 en una sola PR protegida (límite de test_t585). Recuperar: git show 84c7503983ed9fd6643dd990d39e26911faf4ab9:<ruta>.
+a3874d59b0ca2ef168b731e3676969bc23181495d883188fe16089d75b2766c8	5060	archivo/legacy/workflows/f10-electoral-receipts-asturias-galicia_v1.0.0.yml

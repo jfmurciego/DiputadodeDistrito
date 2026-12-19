@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba del paso P80 «comparativa GerryChain y redist» (T-777)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-11 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1 · FECHA: 2026-12-19 · ESTADO: candidato
+CAMBIOS 1.0.1 (M-A3-06, auditoría 18-12): P80 1.7.0 añade «matriz de pilas» como última opción del botón; la comprobación pasa de buscar el literal `comparativa GerryChain y redist]` (el final de la lista) a leer la lista de opciones del YAML. Misma aserción: la opción sigue en el botón.
+ANTERIOR: archivo/legacy/tests/test_p80_comparativa_v1.0.0_20261219.py
 FUNCIÓN: `p80_comparativa.sh` falla cerrado: sin pares, con un par mal formado, con un run sin evidencia y con una bajada de R2
   que falla (orden de bajada falsa); cada caso sale con 2 y no sigue con los demás pares como éxito. El alcance está en el botón de P80.
 """
@@ -14,6 +15,8 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+
+import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = ROOT / "motor/herramientas/p80_comparativa.sh"
@@ -58,7 +61,8 @@ class Paso(unittest.TestCase):
 class Boton(unittest.TestCase):
     def test_alcance_en_el_boton_y_en_el_job_de_solo_lectura(self):
         t = P80.read_text(encoding="utf-8")
-        self.assertIn("comparativa GerryChain y redist]", t)
+        opciones = yaml.safe_load(t)[True]["workflow_dispatch"]["inputs"]["alcance"]["options"]
+        self.assertIn("comparativa GerryChain y redist", opciones)
         job = t[t.index("  comparar_p30:"):]
         self.assertIn("permissions: {contents: read}", job[:200])
         self.assertIn("p80_comparativa.sh", job)

@@ -3,12 +3,14 @@
 """T-733: la P40 de una campaña restaura de R2 el mínimo M06 (`ddd-minimo-<run>-M06-<espacio>`) cuando el artefacto caducó en Actions.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2
-CAMBIOS: 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.1_20261207.py
+VERSIÓN: 1.0.3
+CAMBIOS: 1.0.3 (M-A7-04 y M-A6-04, auditoría 18-12): el control «antes» deshace primero (`tests._a704`) los `timeout-minutes` y las dos líneas de la puerta geométrica (`pip install shapely==2.1.1` y `export DDD_EXIGIR_GEOMETRIA=1`) que la P40 1.15.3 añade; sin ello la comparación con la copia 1.12.1 fallaba por esas claves y no por T-733. El resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.2_20261218.py
 NOMBRE DE VERSIÓN: Mínimo M06 de R2 en la P40 de campaña
-FECHA: 2026-12-07
+FECHA: 2026-12-18
 ESTADO: candidato
+CAMBIOS 1.0.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.1_20261207.py
 ANTERIOR (1.0.1): archivo/legacy/tests/test_t733_p40_minimo_m06_r2_v1.0.0_20261204.py
 CAMBIOS 1.0.1: T-598b (P40 1.14.0): la descarga de campaña mira antes los productos de R2 (`producto_r2.py`, ruta absoluta en el
   ensayo); la `aws` de prueba contesta «no existe» a sus consultas (una campaña anterior a T-598b no tiene nada en
@@ -285,7 +287,8 @@ class Cabeceras(unittest.TestCase):
         self.assertNotEqual(cur["jobs"], old["jobs"])
         from tests import _t746b  # T-746b (P40 1.15.0): sin el `exit 1` del resumen de la subida a R2
         from tests import _t531
-        cur = _t531.deshacer_p40(cur)  # T-531 (P40 1.15.2): sin empaquetar ni validar los datos abiertos
+        from tests import _a704  # M-A7-04 y fragmentos (P40 1.15.3): lo más nuevo se deshace primero
+        cur = _t531.deshacer_p40(_a704.deshacer_nombre("p40-publicacion", cur))  # T-531 (P40 1.15.2): sin empaquetar ni validar los datos abiertos
         cur = _deshacer_pythonpath_t754(cur)  # T-754: la copia legacy ya lleva las rutas de motor/, no el PYTHONPATH nuevo
         from tests import _t754
         cur = _t754.deshacer(cur)  # T-754: sin las adaptaciones posteriores a la mudanza (motor/datos/composicion)

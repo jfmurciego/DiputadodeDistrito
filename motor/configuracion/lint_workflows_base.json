@@ -1,14 +1,7 @@
 {
  "_fuente": "Medido el 2026-12-18 con motor/herramientas/lint_workflows.py 1.0.0 sobre .github/workflows/*.yml (no existe .github/actions). Cuentas de `workflows`: por fichero, solo las distintas de 0 (un fichero ausente vale 0). `actionlint`: avisos por fichero de actionlint 1.7.12 (pip actionlint-py, venv fuera del repositorio) sin shellcheck: 36 syntax-check (`queue: max` en `concurrency`, desconocido para el esquema público) + 2 expression (p20-distritos.yml:194 y :197). `actionlint.shellcheck`: avisos de shellcheck 0.12.0 (pip shellcheck-py) vistos por actionlint: 57. Total 95, la cifra de la auditoría a7 (M-A7-05). La comparación con actionlint solo se hace si las versiones coinciden.",
  "_trinquete": "Solo puede bajar: la prueba falla si una cuenta sube, si aparece un fichero nuevo con cuenta mayor que 0 y también si una cuenta baja sin actualizar esta base (python motor/herramientas/lint_workflows.py --escribir-base; la herramienta no la sube).",
- "workflows": {
-  ".github/workflows/p10-fuentes.yml": {
-   "inyeccion_run": 2
-  },
-  ".github/workflows/p40-publicacion.yml": {
-   "inyeccion_run": 1
-  }
- },
+ "workflows": {},
  "actionlint": {
   "version": "1.7.12",
   "avisos": {

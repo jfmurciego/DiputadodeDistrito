@@ -1,17 +1,29 @@
 # Cualquier cambio en estas rutas exige revisión explícita del propietario.
 # Activar en Settings → Branches → main → "Require review from Code Owners".
+# M-A9GOB-09 (auditoría 18-12): solo rutas que existen, con `.claude/`, `CLAUDE.md`, `LICENSE`, `operacion/` y todo lo que
+# `RUTAS_PROTEGIDAS` (motor/herramientas/decidir_auto_merge.py) ya impide fusionar solo. Lo vigila pruebas/tests/test_codeowners.py.
+# Aviso: hoy la regla «Require review from Code Owners» NO está activa (esto solo avisa). Si se activa, `CLAUDE.md`, `operacion/` y `.claude/`
+# pedirían la revisión del propietario también a las PR de robots y del Coordinador (choca con «el propietario no revisa PR»): excluirlos antes.
 
-/ddd_core/                                 @jfmurciego
-/modulos/                                  @jfmurciego
-/configuracion/controles_obligatorios.yaml @jfmurciego
-/territorios/*/config/                     @jfmurciego
 /motor/ddd_core/                           @jfmurciego
 /motor/modulos/                            @jfmurciego
 /motor/configuracion/controles_obligatorios.yaml @jfmurciego
 /motor/territorios/*/config/               @jfmurciego
+/motor/herramientas/decidir_auto_merge.py  @jfmurciego
+/motor/herramientas/exigir_revision.py     @jfmurciego
+/.github/                                  @jfmurciego
 /.github/workflows/                        @jfmurciego
-/tests/test_controles_obligatorios.py      @jfmurciego
+/.github/CODEOWNERS                        @jfmurciego
+/.github/dependabot.yml                    @jfmurciego
+/.claude/                                  @jfmurciego
+/CLAUDE.md                                 @jfmurciego
+/LICENSE                                   @jfmurciego
+/documentacion/AVISOS_LICENCIA.md          @jfmurciego
+/operacion/                                @jfmurciego
 /pruebas/tests/test_controles_obligatorios.py @jfmurciego
+/pruebas/tests/test_auto_merge.py          @jfmurciego
+/pruebas/tests/test_t550_exigir_revision.py @jfmurciego
+/pruebas/tests/test_t550_enganche_revisor.py @jfmurciego
+/pruebas/tests/test_t596_paut.py           @jfmurciego
 /CITATION.cff                              @jfmurciego
-/.zenodo.json                              @jfmurciego
 /archivo/docs/ESTUDIOS/T145_PODA_R2/SHA256_APROBADO.txt @jfmurciego
