@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1192
+Versión: 1.0.1193
 Fecha: 2026-12-19
-Alcance: Auditoría — Verificador independiente del resultado del exacto de Deslinde (M-A3-15, parte que no toca la huella)
+Alcance: Auditoría — SECURITY.md y trinquete de acoplamiento a España (M-A9GOB-01 y M-A9GOB-03)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-verificar-exacto.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:ebbecf2df55ad415a5cc8b2807f13eab477669ea
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-seguridad-acoplamiento.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:48c8ee2781acb00e889ade857b5bdff3b86ce1c0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:ebbecf2df55ad415a5cc8b2807f13eab477669ea
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1193 · [2026-12-18 — Auditoría — SECURITY.md y trinquete de acoplamiento a España (M-A9GOB-01 y M-A9GOB-03)](registro/2026-12-18_auditoria-seguridad-acoplamiento.md)
 - 1.0.1192 · [2026-12-18 — Auditoría — Verificador independiente del resultado del exacto de Deslinde (M-A3-15, parte que no toca la huella)](registro/2026-12-18_auditoria-verificar-exacto.md)
 - 1.0.1191 · [2026-12-18 — Auditoría — Mutación de la certificación: mutantes del verificador independiente, bordes y planes que faltaban (M-A4CERT-03)](registro/2026-12-18_auditoria-mutacion-certificacion.md)
 - 1.0.1190 · [2026-12-18 — Auditoría — Biblioteca común `ddd_comun.hashing`, guarda «no más copias» de sha256 y retirada de `_largest_remainder` (M-A8-11 fase 1, M-A5-16)](registro/2026-12-18_auditoria-guarda-copias-sha256.md)
