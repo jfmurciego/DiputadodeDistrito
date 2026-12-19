@@ -1,9 +1,10 @@
-"""Version 1.0.1; registro verificable de la campaña nacional; 2026-12-18.
+"""Version 1.0.2; registro verificable de la campaña nacional; 2026-12-19.
 Alcance: integridad estática del DAG A–J; estado: candidato.
 Cambio/motivo: evitar IDs duplicados, dependencias rotas y matrices incoherentes.
 Origen: nuevo; no sustituye a los gestores de ejecución territoriales.
 Cambio 1.0.1: M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); el conteo de filas de la matriz sale de las diez líneas A-J más el total; sin cambio de lógica de las aserciones.
-Anterior: archivo/legacy/tests/test_national_campaign_registry_v1.0.0_20261218.py
+Cambio 1.0.2: M-A3-14 (auditoría 19-12-2026): el certificador de candidatos del Congreso (NAT-I-001) y su prueba salieron del motor a archivo/legacy con los mismos bytes (lo comprueba test_mapa_vivo_muerto, que también exige que ya no estén en el motor); el dossier congelado los sigue listando como «implementados», así que esta prueba exige que existan solo los ficheros de NAT-B-002; sin cambio en el resto de aserciones.
+Anterior: archivo/legacy/tests/test_national_campaign_registry_v1.0.1_20261219.py
 """
 import csv
 import json
@@ -162,8 +163,9 @@ def test_active_implementation_paths_are_real_and_match_task_scope():
     by_id = {task["id"]: task for task in registry["tasks"]}
     for task_id in ("NAT-B-002", "NAT-I-001"):
         assert by_id[task_id]["files_affected"]
-        # Nombres lógicos (relativos a motor/; pruebas/tests/ fuera): se resuelven con el mapa de rutas lógicas (T-754).
-        assert all(ruta(raiz_motor(ROOT), rel).is_file() for rel in by_id[task_id]["files_affected"])
+    # Nombres lógicos (relativos a motor/; pruebas/tests/ fuera): se resuelven con el mapa de rutas lógicas (T-754). NAT-I-001 salió del motor (M-A3-14,
+    # retirado a archivo/legacy; ver la cabecera): el dossier congelado lo sigue listando y ya no hay implementación activa que exigir.
+    assert all(ruta(raiz_motor(ROOT), rel).is_file() for rel in by_id["NAT-B-002"]["files_affected"])
 
 
 # Bridge function-style regressions into the repository's unittest CI.
