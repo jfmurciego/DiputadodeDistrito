@@ -87,6 +87,10 @@
   "motivo": "hook o git no disponibles en este entorno",
   "n": 1
  },
+ "test_lint_workflows.py": {
+  "motivo": "sin actionlint (o con otra versión de actionlint distinta de la de la línea base)",
+  "n": 2
+ },
  "test_m05_gerrychain_engine.py": {
   "motivo": "GerryChain no instalado",
   "n": 1
@@ -517,6 +521,14 @@
  },
  "test_p40_consistencia_vivo.py": {
   "motivo": "estado vivo solo en el job de estado vivo y la nocturna (DDD_ESTADO_VIVO=1)",
+  "n": 1
+ },
+ "test_mapa_vivo_muerto.py": {
+  "motivo": "archivo/legacy no va en la imagen de la CI (.dockerignore): la comprobación de que la copia del certificador retirado conserva los mismos bytes solo corre con el árbol completo; el resto de comprobaciones del retirado corre siempre",
+  "n": 1
+ },
+ "test_informe_sombra_reglas_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1 (el cableado en el workflow está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado); lee las composiciones de motor/datos/composicion/runs, que reescriben las campañas",
   "n": 1
  }
 }

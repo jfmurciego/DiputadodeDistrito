@@ -1,0 +1,14 @@
+# PROYECTO: Diputado de Distrito · puerta de lint mínima orientada a fallos reales, no a estilo (M-A8-09, auditoría 18-12-2026).
+# VERSIÓN: 1.0.0 · FECHA: 2026-12-18 · ANTERIOR: ninguna (fichero nuevo).
+# Para quien tenga ruff instalado: `ruff check motor`. La CI NO instala ruff (cambiaría los workflows, ruta protegida): la puerta de la CI es
+# `pruebas/tests/test_lint_minimo.py`, que cuenta lo mismo con `ast` (motor/herramientas/lint_minimo.py) frente a una línea base que solo baja
+# (motor/configuracion/lint_minimo_base.json). Esa herramienta cuenta además S110 (`except Exception: pass`), que aquí no se activa.
+# Hoy `ruff check motor` da hallazgos (la base): no es una puerta de exit 0 hasta que se corrijan los ficheros versionados, uno a uno.
+target-version = "py311"
+extend-exclude = ["archivo", "pruebas"]  # copias legacy y pruebas: fuera del alcance (como en lint_minimo.py)
+
+[lint]
+select = ["F401", "F841", "B006", "B904", "S602", "S324"]
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]  # reexportaciones

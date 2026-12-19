@@ -1,0 +1,180 @@
+{
+  "esquema": "ddd.pilas-admitidas/1.0",
+  "descripcion": "Pilas de librerías medidas para M01→M05 con motor/herramientas/matriz_pilas.py. Cada pila es la tupla EXACTA de versiones (no se interpola): «admitida» = salidas idénticas a la pila de referencia (operacion/requirements.lock) en los territorios medidos; «rechazada» = falla o difiere (causa abajo); cualquier otra pila es «no probada». La producción usa operacion/requirements.lock; una pila admitida distinta de la referencia no la sustituye sin una medición mayor. Se actualiza a mano con el resultado de la matriz.",
+  "referencia": "lock",
+  "medido": "2026-12-18",
+  "territorios_medidos": {
+    "nac42": "Soria, K=1, 218 secciones (extracto versionado de motor/ejemplos/soria_2025/datos)",
+    "nac01": "Álava, K=3, 240 secciones (extracto literal de las fuentes oficiales de motor/inputs)",
+    "nac22": "Huesca, K=2, 287 secciones (extracto literal de las fuentes oficiales de motor/inputs)"
+  },
+  "como_se_mide": "python motor/herramientas/matriz_pilas.py matriz --pila lock=<python del lock> --pila <id>=<python de la pila> --territorio nac42 --territorio nac01 --territorio nac22 --contra-registro",
+  "pilas": [
+    {
+      "id": "lock",
+      "estado": "admitida",
+      "origen": "operacion/requirements.lock",
+      "alcance": "referencia de la matriz: la pila que instala operacion/requirements.lock",
+      "versiones": {
+        "PyYAML": "6.0.2",
+        "gdal": "3.10.3",
+        "geopandas": "1.1.1",
+        "geos": "3.13.1",
+        "numpy": "2.4.6",
+        "pandas": "2.3.2",
+        "pyogrio": "0.11.1",
+        "pyproj": "3.7.2",
+        "python": "3.11",
+        "shapely": "2.1.1"
+      },
+      "resultado": {
+        "nac01": {
+          "M01": "REF",
+          "M02": "REF",
+          "M03": "REF",
+          "M04": "REF",
+          "M05": "REF"
+        },
+        "nac22": {
+          "M01": "REF",
+          "M02": "REF",
+          "M03": "REF",
+          "M04": "REF",
+          "M05": "REF"
+        },
+        "nac42": {
+          "M01": "REF",
+          "M02": "REF",
+          "M03": "REF",
+          "M04": "REF",
+          "M05": "REF"
+        }
+      }
+    },
+    {
+      "id": "pyogrio0.12-gdal3.11",
+      "estado": "admitida",
+      "origen": "lock con pyogrio 0.12.1 (GDAL 3.11.4)",
+      "alcance": "igual que el lock en nac42, nac01 y nac22; solo esos tres territorios",
+      "versiones": {
+        "PyYAML": "6.0.2",
+        "gdal": "3.11.4",
+        "geopandas": "1.1.1",
+        "geos": "3.13.1",
+        "numpy": "2.4.6",
+        "pandas": "2.3.2",
+        "pyogrio": "0.12.1",
+        "pyproj": "3.7.2",
+        "python": "3.11",
+        "shapely": "2.1.1"
+      },
+      "resultado": {
+        "nac01": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "IGUAL"
+        },
+        "nac22": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "IGUAL"
+        },
+        "nac42": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "IGUAL"
+        }
+      }
+    },
+    {
+      "id": "geopandas1.2-gdal3.12",
+      "estado": "rechazada",
+      "origen": "lock con geopandas 1.2.1 y pyogrio 0.13.0 (GDAL 3.12.4); pandas sigue en 2.3.2",
+      "causa": "M05 aborta con «una unidad territorial llega partida entre distritos» en Álava (nac01, K=3) y Huesca (nac22, K=2); Soria (nac42, K=1) pasa. Causa diagnosticada: con pyogrio 0.13.0 (rueda con GDAL 3.12.4) geopandas lee la columna `ddd_unit_id` del GeoJSON de M04 (cadenas como «01:01001:M») como HORA y la devuelve como datetime.time; tras astype(str) los 53 ids de Álava quedan en 1 y M05 ve una unidad partida entre distritos. Con pyogrio 0.11.1 y 0.12.1 (GDAL 3.10.3 y 3.11.4) GDAL ya tipa el campo como hora, pero pyogrio lo omite («Skipping field ddd_unit_id: unsupported OGR type: 10») y M05 toma los ids del JSON. La frontera es la versión de pyogrio (0.13.0 empieza a leer los campos de hora), no GDAL por sí solo ni pandas. El valor solo se lee como hora si el prefijo de provincia es 01-23 («01:…», «22:…» y «23:…» dan datetime.time; «24:…», «28:…», «42:…» y «52:…» quedan como texto, medido con un GeoJSON mínimo en las dos pilas con pyogrio 0.13.0) y la unidad solo puede partirse entre distritos con K>1: Soria pasa por su código (42) y por K=1. No se midió un territorio real con código ≥24 y K>1 ni uno con código ≤23 y K=1. M01-M04 salen idénticos a la pila del lock. Con pandas 2.3.2 falla igual: no es pandas 3.",
+      "arreglo": "sin aplicar: M05 (`_ogr_can_read_unit` de motor/modulos/05_optimizar_distritos.py y `load_geo` de motor/ddd_core/m05_opt_engine_v741.py) debe leer `ddd_unit_id` del JSON como hace `load_geo` de motor/ddd_core/m04_seed_engine_v7411.py; cambia la huella de M05",
+      "versiones": {
+        "PyYAML": "6.0.2",
+        "gdal": "3.12.4",
+        "geopandas": "1.2.1",
+        "geos": "3.13.1",
+        "numpy": "2.4.6",
+        "pandas": "2.3.2",
+        "pyogrio": "0.13.0",
+        "pyproj": "3.7.2",
+        "python": "3.11",
+        "shapely": "2.1.1"
+      },
+      "resultado": {
+        "nac01": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "FALLA"
+        },
+        "nac22": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "FALLA"
+        },
+        "nac42": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "IGUAL"
+        }
+      }
+    },
+    {
+      "id": "pandas3-gdal3.12",
+      "estado": "rechazada",
+      "origen": "pandas 3.0.5, geopandas 1.1.4, shapely 2.1.2 y pyogrio 0.13.0 (GDAL 3.12.4)",
+      "causa": "M05 aborta con «una unidad territorial llega partida entre distritos» en Álava (nac01, K=3) y Huesca (nac22, K=2); Soria (nac42, K=1) pasa. Causa diagnosticada: con pyogrio 0.13.0 (rueda con GDAL 3.12.4) geopandas lee la columna `ddd_unit_id` del GeoJSON de M04 (cadenas como «01:01001:M») como HORA y la devuelve como datetime.time; tras astype(str) los 53 ids de Álava quedan en 1 y M05 ve una unidad partida entre distritos. Con pyogrio 0.11.1 y 0.12.1 (GDAL 3.10.3 y 3.11.4) GDAL ya tipa el campo como hora, pero pyogrio lo omite («Skipping field ddd_unit_id: unsupported OGR type: 10») y M05 toma los ids del JSON. La frontera es la versión de pyogrio (0.13.0 empieza a leer los campos de hora), no GDAL por sí solo ni pandas. El valor solo se lee como hora si el prefijo de provincia es 01-23 («01:…», «22:…» y «23:…» dan datetime.time; «24:…», «28:…», «42:…» y «52:…» quedan como texto, medido con un GeoJSON mínimo en las dos pilas con pyogrio 0.13.0) y la unidad solo puede partirse entre distritos con K>1: Soria pasa por su código (42) y por K=1. No se midió un territorio real con código ≥24 y K>1 ni uno con código ≤23 y K=1. M01-M04 salen idénticos a la pila del lock. Con pandas 3.0.5 la causa es la misma que con pandas 2.3.2 (pyogrio 0.13.0): no es pandas 3.",
+      "arreglo": "sin aplicar: M05 (`_ogr_can_read_unit` de motor/modulos/05_optimizar_distritos.py y `load_geo` de motor/ddd_core/m05_opt_engine_v741.py) debe leer `ddd_unit_id` del JSON como hace `load_geo` de motor/ddd_core/m04_seed_engine_v7411.py; cambia la huella de M05",
+      "versiones": {
+        "PyYAML": "6.0.2",
+        "gdal": "3.12.4",
+        "geopandas": "1.1.4",
+        "geos": "3.13.1",
+        "numpy": "2.4.6",
+        "pandas": "3.0.5",
+        "pyogrio": "0.13.0",
+        "pyproj": "3.7.2",
+        "python": "3.11",
+        "shapely": "2.1.2"
+      },
+      "resultado": {
+        "nac01": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "FALLA"
+        },
+        "nac22": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "FALLA"
+        },
+        "nac42": {
+          "M01": "IGUAL",
+          "M02": "IGUAL",
+          "M03": "IGUAL",
+          "M04": "IGUAL",
+          "M05": "IGUAL"
+        }
+      }
+    }
+  ]
+}

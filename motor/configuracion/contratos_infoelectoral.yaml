@@ -1,9 +1,9 @@
 # PROYECTO: Diputado de Distrito
 # COMPONENTE: contratos de fuentes oficiales Infoelectoral (Ministerio del Interior) por mesa
-# VERSIÓN: 1.2.5 · FECHA: 2026-12-05 · ESTADO: candidato
+# VERSIÓN: 1.2.6 · FECHA: 2026-12-18 · ESTADO: candidato
 # FUNCIÓN: fija URL, huella, ficheros, provincia y totales de control de cada elección adquirida del
-#   ZIP oficial por mesa. Los totales sin CERA se verificaron sobre el ZIP real el 30-10-2026 y cuadran
-#   con la Resolución de la JEC de 30-08-2023 (BOE) menos el CERA publicado por la JEC.
+#   ZIP oficial por mesa. Los totales sin CERA se verificaron sobre el ZIP real el 30-10-2026. En las generales del 23-07-2023 cuadran con
+#   la Resolución de la JEC de 30-08-2023 (BOE) menos el CERA de la provincia en 50 de las 52 provincias (todas menos Cantabria y Toledo, ver CAMBIOS 1.2.6).
 # CAMBIOS 1.1.0: espejo en release del repositorio (mismo ZIP, misma huella); Interior rechaza a los runners.
 # CAMBIOS 1.2.0: alta de 48 provincias del Congreso con herramientas/generar_provincias_congreso.py (K del reparto N06).
 # CAMBIOS 1.2.1: provincia de Santa Cruz de Tenerife con partición por islas (Tenerife y grupo occidental).
@@ -20,7 +20,17 @@
 #   las condiciones de D-274 (herramientas/fuente_infoelectoral_mesas.py 1.3.0). `source_url` sigue el patrón de las generales
 #   (`{tipo}{AAAA}{MM}_MESA.zip`, el nombre original del ZIP del release); no se pudo comprobar desde la nube (403 del proxy). P12 baja de R2, luego de la URL y
 #   luego del espejo (release del repositorio, comprobado con la API: 8 503 878 bytes) y verifica el sha256 en los tres casos.
-# ANTERIOR: legacy/configuracion/contratos_infoelectoral_v1.2.4_20261205.yaml
+# CAMBIOS 1.2.6 (M-A1-12, auditoría 18-12-2026): `official_totals` en los 97 contratos de las generales del 23-07-2023 (52 `congreso_<provincia>` y sus gemelos `congreso350_`) cuyo total oficial cuadra
+#   con la suma de mesas del ZIP: censo, votantes, votos a candidaturas, en blanco y nulos del Cuadro I del BOE-A-2023-18907 (Resolución de la JEC de 30-08-2023, PDF sha256 f2146cfb…; recorte de su
+#   página 2 en datos/fuentes/congreso_2023_totales_oficiales/) y el CERA de la provincia, que NO lo da el BOE: sale del registro de CERA de la provincia en el fichero 09 del ZIP de Interior (mismo
+#   directorio). Cada bloque lleva su `fuente` (fichero y sha256); `fuente_infoelectoral_mesas.resolve` ya exige total oficial − CERA = `expected` (sin cambios de código). Huesca (2 contratos) solo gana `fuente`.
+#   SIN `official_totals` quedan Cantabria (39) y Toledo (45) y sus gemelos (4 contratos): en ellas la suma de mesas del ZIP no cuadra con el total provincial oficial (BOE y fichero 07 de Interior
+#   coinciden entre sí); `resolve` pararía la P12. Ver la prueba pruebas/tests/test_official_totals_congreso_2023.py y el registro 2026-12-18_auditoria-official-totals.
+#   NO se añade `official_totals.publisher` a los 95 contratos nuevos (Huesca ya lo tenía): P10 lo copia a la referencia definitiva del paquete (`--definitive-reference-publisher`,
+#   hoy «null» en esos 95); ponerlo cambiaría el contenido de 95 paquetes y es decisión del propietario (una línea por contrato; la prueba acepta ausente o el texto de la JEC).
+# MOTIVO 1.2.6: H-A1-06: de 5 contratos con total oficial independiente a 100 de 104 (los 97 de las generales 2023 y Ceuta, Melilla y La Rioja); antes, en el resto, el único control era el sha del ZIP
+#   y la coherencia interna de `expected`.
+# ANTERIOR: archivo/legacy/configuracion/contratos_infoelectoral_v1.2.5_20261205.yaml
 schema: ddd-infoelectoral-contracts/1.0
 contracts:
   congreso_huesca_2023-07-23:
@@ -50,12 +60,13 @@ contracts:
       cera_records: 1
     official_totals:
       publisher: Junta Electoral Central — Resolución de 30-08-2023 (BOE), resultados definitivos
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
       census_total: 173391
       voters_total: 121148
       candidate_votes_total: 118678
       blank_votes_total: 1217
       null_votes_total: 1253
-      cera: {census: 8142, voters: 958, candidate_votes: 943, blank_votes: 4, null_votes: 11}
+      cera: {census: 8142, voters: 958, candidate_votes: 943, blank_votes: 4, null_votes: 11, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_alava_2023-07-23:
     territory_id: nac01
     election_date: '2023-07-23'
@@ -81,6 +92,14 @@ contracts:
       null_votes: 1422
       voters: 169441
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 260214
+      voters_total: 170538
+      candidate_votes_total: 168385
+      blank_votes_total: 722
+      null_votes_total: 1431
+      cera: {census: 8156, voters: 1097, candidate_votes: 1081, blank_votes: 7, null_votes: 9, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_albacete_2023-07-23:
     territory_id: nac02
     election_date: '2023-07-23'
@@ -106,6 +125,14 @@ contracts:
       null_votes: 2724
       voters: 223057
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 307988
+      voters_total: 223917
+      candidate_votes_total: 219357
+      blank_votes_total: 1834
+      null_votes_total: 2726
+      cera: {census: 8064, voters: 860, candidate_votes: 854, blank_votes: 4, null_votes: 2, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_alicante_2023-07-23:
     territory_id: nac03
     election_date: '2023-07-23'
@@ -131,6 +158,14 @@ contracts:
       null_votes: 9192
       voters: 904381
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1306311
+      voters_total: 908842
+      candidate_votes_total: 892617
+      blank_votes_total: 6575
+      null_votes_total: 9650
+      cera: {census: 45301, voters: 4461, candidate_votes: 3986, blank_votes: 17, null_votes: 458, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_almeria_2023-07-23:
     territory_id: nac04
     election_date: '2023-07-23'
@@ -156,6 +191,14 @@ contracts:
       null_votes: 2978
       voters: 321424
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 516114
+      voters_total: 324405
+      candidate_votes_total: 318778
+      blank_votes_total: 2464
+      null_votes_total: 3163
+      cera: {census: 44687, voters: 2981, candidate_votes: 2772, blank_votes: 24, null_votes: 185, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_avila_2023-07-23:
     territory_id: nac05
     election_date: '2023-07-23'
@@ -181,6 +224,14 @@ contracts:
       null_votes: 1147
       voters: 98237
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 136669
+      voters_total: 99120
+      candidate_votes_total: 97324
+      blank_votes_total: 632
+      null_votes_total: 1164
+      cera: {census: 8369, voters: 883, candidate_votes: 854, blank_votes: 12, null_votes: 17, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_badajoz_2023-07-23:
     territory_id: nac06
     election_date: '2023-07-23'
@@ -206,6 +257,14 @@ contracts:
       null_votes: 6662
       voters: 396721
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 550702
+      voters_total: 398233
+      candidate_votes_total: 388236
+      blank_votes_total: 3225
+      null_votes_total: 6772
+      cera: {census: 12128, voters: 1512, candidate_votes: 1394, blank_votes: 8, null_votes: 110, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_barcelona_2023-07-23:
     territory_id: nac08
     election_date: '2023-07-23'
@@ -231,6 +290,14 @@ contracts:
       null_votes: 20984
       voters: 2667286
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 4243500
+      voters_total: 2688720
+      candidate_votes_total: 2646419
+      blank_votes_total: 21059
+      null_votes_total: 21242
+      cera: {census: 217682, voters: 21434, candidate_votes: 20982, blank_votes: 194, null_votes: 258, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_burgos_2023-07-23:
     territory_id: nac09
     election_date: '2023-07-23'
@@ -256,6 +323,14 @@ contracts:
       null_votes: 2289
       voters: 202740
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 296401
+      voters_total: 204886
+      candidate_votes_total: 200718
+      blank_votes_total: 1851
+      null_votes_total: 2317
+      cera: {census: 18864, voters: 2146, candidate_votes: 2102, blank_votes: 16, null_votes: 28, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_caceres_2023-07-23:
     territory_id: nac10
     election_date: '2023-07-23'
@@ -281,6 +356,14 @@ contracts:
       null_votes: 3882
       voters: 238211
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 339491
+      voters_total: 239747
+      candidate_votes_total: 234130
+      blank_votes_total: 1721
+      null_votes_total: 3896
+      cera: {census: 16726, voters: 1536, candidate_votes: 1510, blank_votes: 12, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_cadiz_2023-07-23:
     territory_id: nac11
     election_date: '2023-07-23'
@@ -306,6 +389,14 @@ contracts:
       null_votes: 7679
       voters: 641933
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1017958
+      voters_total: 644801
+      candidate_votes_total: 629995
+      blank_votes_total: 7103
+      null_votes_total: 7703
+      cera: {census: 31101, voters: 2868, candidate_votes: 2828, blank_votes: 16, null_votes: 24, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_castellon_2023-07-23:
     territory_id: nac12
     election_date: '2023-07-23'
@@ -331,6 +422,14 @@ contracts:
       null_votes: 3619
       voters: 310134
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 430830
+      voters_total: 311581
+      candidate_votes_total: 305275
+      blank_votes_total: 2655
+      null_votes_total: 3651
+      cera: {census: 10927, voters: 1447, candidate_votes: 1405, blank_votes: 10, null_votes: 32, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_ciudad_real_2023-07-23:
     territory_id: nac13
     election_date: '2023-07-23'
@@ -356,6 +455,14 @@ contracts:
       null_votes: 3911
       voters: 285943
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 391495
+      voters_total: 286895
+      candidate_votes_total: 280626
+      blank_votes_total: 2353
+      null_votes_total: 3916
+      cera: {census: 7016, voters: 952, candidate_votes: 942, blank_votes: 5, null_votes: 5, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_cordoba_2023-07-23:
     territory_id: nac14
     election_date: '2023-07-23'
@@ -381,6 +488,14 @@ contracts:
       null_votes: 6944
       voters: 453432
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 645288
+      voters_total: 455564
+      candidate_votes_total: 444254
+      blank_votes_total: 4348
+      null_votes_total: 6962
+      cera: {census: 19165, voters: 2132, candidate_votes: 2103, blank_votes: 11, null_votes: 18, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_la_coruna_2023-07-23:
     territory_id: nac15
     election_date: '2023-07-23'
@@ -406,6 +521,14 @@ contracts:
       null_votes: 5326
       voters: 672785
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1085673
+      voters_total: 683187
+      candidate_votes_total: 672505
+      blank_votes_total: 5197
+      null_votes_total: 5485
+      cera: {census: 163367, voters: 10402, candidate_votes: 10046, blank_votes: 197, null_votes: 159, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_cuenca_2023-07-23:
     territory_id: nac16
     election_date: '2023-07-23'
@@ -431,6 +554,14 @@ contracts:
       null_votes: 1471
       voters: 114910
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 152694
+      voters_total: 115280
+      candidate_votes_total: 112839
+      blank_votes_total: 969
+      null_votes_total: 1472
+      cera: {census: 3256, voters: 370, candidate_votes: 367, blank_votes: 2, null_votes: 1, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_gerona_2023-07-23:
     territory_id: nac17
     election_date: '2023-07-23'
@@ -456,6 +587,14 @@ contracts:
       null_votes: 4119
       voters: 324824
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 546370
+      voters_total: 327159
+      candidate_votes_total: 320007
+      blank_votes_total: 2981
+      null_votes_total: 4171
+      cera: {census: 24016, voters: 2335, candidate_votes: 2267, blank_votes: 16, null_votes: 52, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_granada_2023-07-23:
     territory_id: nac18
     election_date: '2023-07-23'
@@ -481,6 +620,14 @@ contracts:
       null_votes: 6593
       voters: 504830
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 765478
+      voters_total: 509486
+      candidate_votes_total: 498788
+      blank_votes_total: 4057
+      null_votes_total: 6641
+      cera: {census: 53300, voters: 4656, candidate_votes: 4585, blank_votes: 23, null_votes: 48, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_guadalajara_2023-07-23:
     territory_id: nac19
     election_date: '2023-07-23'
@@ -506,6 +653,14 @@ contracts:
       null_votes: 1817
       voters: 141987
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 196983
+      voters_total: 142744
+      candidate_votes_total: 139770
+      blank_votes_total: 1143
+      null_votes_total: 1831
+      cera: {census: 5187, voters: 757, candidate_votes: 739, blank_votes: 4, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_guipuzcoa_2023-07-23:
     territory_id: nac20
     election_date: '2023-07-23'
@@ -531,6 +686,14 @@ contracts:
       null_votes: 2319
       voters: 374628
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 585873
+      voters_total: 378965
+      candidate_votes_total: 374616
+      blank_votes_total: 2005
+      null_votes_total: 2344
+      cera: {census: 29798, voters: 4337, candidate_votes: 4296, blank_votes: 16, null_votes: 25, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_huelva_2023-07-23:
     territory_id: nac21
     election_date: '2023-07-23'
@@ -556,6 +719,14 @@ contracts:
       null_votes: 4054
       voters: 260172
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 402504
+      voters_total: 260861
+      candidate_votes_total: 254394
+      blank_votes_total: 2410
+      null_votes_total: 4057
+      cera: {census: 8194, voters: 689, candidate_votes: 681, blank_votes: 5, null_votes: 3, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_jaen_2023-07-23:
     territory_id: nac23
     election_date: '2023-07-23'
@@ -581,6 +752,14 @@ contracts:
       null_votes: 4901
       voters: 372097
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 518371
+      voters_total: 373657
+      candidate_votes_total: 366234
+      blank_votes_total: 2497
+      null_votes_total: 4926
+      cera: {census: 13546, voters: 1560, candidate_votes: 1528, blank_votes: 7, null_votes: 25, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_leon_2023-07-23:
     territory_id: nac24
     election_date: '2023-07-23'
@@ -606,6 +785,14 @@ contracts:
       null_votes: 2440
       voters: 273742
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 422917
+      voters_total: 277726
+      candidate_votes_total: 273663
+      blank_votes_total: 1577
+      null_votes_total: 2486
+      cera: {census: 48645, voters: 3984, candidate_votes: 3904, blank_votes: 34, null_votes: 46, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_lerida_2023-07-23:
     territory_id: nac25
     election_date: '2023-07-23'
@@ -631,6 +818,14 @@ contracts:
       null_votes: 2357
       voters: 185171
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 317225
+      voters_total: 186929
+      candidate_votes_total: 182480
+      blank_votes_total: 2059
+      null_votes_total: 2390
+      cera: {census: 18277, voters: 1758, candidate_votes: 1710, blank_votes: 15, null_votes: 33, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_la_rioja_2023-07-23:
     territory_id: nac26
     election_date: '2023-07-23'
@@ -656,6 +851,14 @@ contracts:
       null_votes: 2273
       voters: 175458
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 252091
+      voters_total: 176945
+      candidate_votes_total: 173055
+      blank_votes_total: 1608
+      null_votes_total: 2282
+      cera: {census: 17708, voters: 1487, candidate_votes: 1466, blank_votes: 12, null_votes: 9, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_lugo_2023-07-23:
     territory_id: nac27
     election_date: '2023-07-23'
@@ -681,6 +884,14 @@ contracts:
       null_votes: 2049
       voters: 196972
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 337755
+      voters_total: 200709
+      candidate_votes_total: 197315
+      blank_votes_total: 1251
+      null_votes_total: 2143
+      cera: {census: 69098, voters: 3737, candidate_votes: 3616, blank_votes: 27, null_votes: 94, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_madrid_2023-07-23:
     territory_id: nac28
     election_date: '2023-07-23'
@@ -706,6 +917,14 @@ contracts:
       null_votes: 30244
       voters: 3594693
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 5224561
+      voters_total: 3639500
+      candidate_votes_total: 3579713
+      blank_votes_total: 28960
+      null_votes_total: 30827
+      cera: {census: 376504, voters: 44807, candidate_votes: 43964, blank_votes: 260, null_votes: 583, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_malaga_2023-07-23:
     territory_id: nac29
     election_date: '2023-07-23'
@@ -731,6 +950,14 @@ contracts:
       null_votes: 10191
       voters: 792942
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1239846
+      voters_total: 798557
+      candidate_votes_total: 780829
+      blank_votes_total: 7509
+      null_votes_total: 10219
+      cera: {census: 60853, voters: 5615, candidate_votes: 5574, blank_votes: 13, null_votes: 28, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_murcia_2023-07-23:
     territory_id: nac30
     election_date: '2023-07-23'
@@ -756,6 +983,14 @@ contracts:
       null_votes: 7383
       voters: 751711
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1099703
+      voters_total: 755255
+      candidate_votes_total: 742763
+      blank_votes_total: 5034
+      null_votes_total: 7458
+      cera: {census: 37760, voters: 3544, candidate_votes: 3442, blank_votes: 27, null_votes: 75, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_navarra_2023-07-23:
     territory_id: nac31
     election_date: '2023-07-23'
@@ -781,6 +1016,14 @@ contracts:
       null_votes: 3229
       voters: 342284
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 519918
+      voters_total: 345095
+      candidate_votes_total: 338954
+      blank_votes_total: 2890
+      null_votes_total: 3251
+      cera: {census: 29940, voters: 2811, candidate_votes: 2738, blank_votes: 51, null_votes: 22, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_orense_2023-07-23:
     territory_id: nac32
     election_date: '2023-07-23'
@@ -806,6 +1049,14 @@ contracts:
       null_votes: 1676
       voters: 182216
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 355765
+      voters_total: 188065
+      candidate_votes_total: 185162
+      blank_votes_total: 1109
+      null_votes_total: 1794
+      cera: {census: 102938, voters: 5849, candidate_votes: 5702, blank_votes: 29, null_votes: 118, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_asturias_2023-07-23:
     territory_id: nac33
     election_date: '2023-07-23'
@@ -831,6 +1082,14 @@ contracts:
       null_votes: 6058
       voters: 594417
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 959023
+      voters_total: 603183
+      candidate_votes_total: 590953
+      blank_votes_total: 6079
+      null_votes_total: 6151
+      cera: {census: 123430, voters: 8766, candidate_votes: 8568, blank_votes: 105, null_votes: 93, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_palencia_2023-07-23:
     territory_id: nac34
     election_date: '2023-07-23'
@@ -856,6 +1115,14 @@ contracts:
       null_votes: 1105
       voters: 97309
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 137642
+      voters_total: 98079
+      candidate_votes_total: 96129
+      blank_votes_total: 833
+      null_votes_total: 1117
+      cera: {census: 7513, voters: 770, candidate_votes: 752, blank_votes: 6, null_votes: 12, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_pontevedra_2023-07-23:
     territory_id: nac36
     election_date: '2023-07-23'
@@ -881,6 +1148,14 @@ contracts:
       null_votes: 5853
       voters: 569295
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 909434
+      voters_total: 579125
+      candidate_votes_total: 569259
+      blank_votes_total: 3865
+      null_votes_total: 6001
+      cera: {census: 136739, voters: 9830, candidate_votes: 9583, blank_votes: 99, null_votes: 148, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_salamanca_2023-07-23:
     territory_id: nac37
     election_date: '2023-07-23'
@@ -906,6 +1181,14 @@ contracts:
       null_votes: 2272
       voters: 198897
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 300506
+      voters_total: 201419
+      candidate_votes_total: 197461
+      blank_votes_total: 1649
+      null_votes_total: 2309
+      cera: {census: 31638, voters: 2522, candidate_votes: 2472, blank_votes: 13, null_votes: 37, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_cantabria_2023-07-23:
     territory_id: nac39
     election_date: '2023-07-23'
@@ -956,6 +1239,14 @@ contracts:
       null_votes: 1314
       voters: 89381
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 119454
+      voters_total: 89945
+      candidate_votes_total: 87738
+      blank_votes_total: 875
+      null_votes_total: 1332
+      cera: {census: 3645, voters: 564, candidate_votes: 544, blank_votes: 2, null_votes: 18, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_sevilla_2023-07-23:
     territory_id: nac41
     election_date: '2023-07-23'
@@ -981,6 +1272,14 @@ contracts:
       null_votes: 15721
       voters: 1070436
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1564082
+      voters_total: 1075133
+      candidate_votes_total: 1048407
+      blank_votes_total: 10951
+      null_votes_total: 15775
+      cera: {census: 38534, voters: 4697, candidate_votes: 4575, blank_votes: 68, null_votes: 54, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_soria_2023-07-23:
     territory_id: nac42
     election_date: '2023-07-23'
@@ -1006,6 +1305,14 @@ contracts:
       null_votes: 374
       voters: 50479
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 75768
+      voters_total: 51157
+      candidate_votes_total: 50484
+      blank_votes_total: 285
+      null_votes_total: 388
+      cera: {census: 7305, voters: 678, candidate_votes: 661, blank_votes: 3, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_tarragona_2023-07-23:
     territory_id: nac43
     election_date: '2023-07-23'
@@ -1031,6 +1338,14 @@ contracts:
       null_votes: 4381
       voters: 370434
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 596689
+      voters_total: 372426
+      candidate_votes_total: 364856
+      blank_votes_total: 3168
+      null_votes_total: 4402
+      cera: {census: 21576, voters: 1992, candidate_votes: 1965, blank_votes: 6, null_votes: 21, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_teruel_2023-07-23:
     territory_id: nac44
     election_date: '2023-07-23'
@@ -1056,6 +1371,14 @@ contracts:
       null_votes: 637
       voters: 76118
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 106352
+      voters_total: 76561
+      candidate_votes_total: 75503
+      blank_votes_total: 410
+      null_votes_total: 648
+      cera: {census: 5103, voters: 443, candidate_votes: 429, blank_votes: 3, null_votes: 11, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_toledo_2023-07-23:
     territory_id: nac45
     election_date: '2023-07-23'
@@ -1106,6 +1429,14 @@ contracts:
       null_votes: 13884
       voters: 1443668
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1999340
+      voters_total: 1451187
+      candidate_votes_total: 1426351
+      blank_votes_total: 10810
+      null_votes_total: 14026
+      cera: {census: 70391, voters: 7519, candidate_votes: 7334, blank_votes: 43, null_votes: 142, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_valladolid_2023-07-23:
     territory_id: nac47
     election_date: '2023-07-23'
@@ -1131,6 +1462,14 @@ contracts:
       null_votes: 2997
       voters: 317147
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 431381
+      voters_total: 319312
+      candidate_votes_total: 313890
+      blank_votes_total: 2419
+      null_votes_total: 3003
+      cera: {census: 14735, voters: 2165, candidate_votes: 2150, blank_votes: 9, null_votes: 6, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_vizcaya_2023-07-23:
     territory_id: nac48
     election_date: '2023-07-23'
@@ -1156,6 +1495,14 @@ contracts:
       null_votes: 5171
       voters: 611348
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 942983
+      voters_total: 614944
+      candidate_votes_total: 606302
+      blank_votes_total: 3391
+      null_votes_total: 5251
+      cera: {census: 42420, voters: 3596, candidate_votes: 3496, blank_votes: 20, null_votes: 80, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_zamora_2023-07-23:
     territory_id: nac49
     election_date: '2023-07-23'
@@ -1181,6 +1528,14 @@ contracts:
       null_votes: 1247
       voters: 102925
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 162998
+      voters_total: 104671
+      candidate_votes_total: 102488
+      blank_votes_total: 922
+      null_votes_total: 1261
+      cera: {census: 20839, voters: 1746, candidate_votes: 1722, blank_votes: 10, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_zaragoza_2023-07-23:
     territory_id: nac50
     election_date: '2023-07-23'
@@ -1206,6 +1561,14 @@ contracts:
       null_votes: 4666
       voters: 519339
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 740060
+      voters_total: 523410
+      candidate_votes_total: 514012
+      blank_votes_total: 4693
+      null_votes_total: 4705
+      cera: {census: 26555, voters: 4071, candidate_votes: 4003, blank_votes: 29, null_votes: 39, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_ceuta_2023-07-23:
     territory_id: nac51
     election_date: '2023-07-23'
@@ -1231,6 +1594,14 @@ contracts:
       null_votes: 352
       voters: 33585
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 63310
+      voters_total: 33674
+      candidate_votes_total: 32993
+      blank_votes_total: 328
+      null_votes_total: 353
+      cera: {census: 2975, voters: 89, candidate_votes: 88, blank_votes: 0, null_votes: 1, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_melilla_2023-07-23:
     territory_id: nac52
     election_date: '2023-07-23'
@@ -1256,6 +1627,14 @@ contracts:
       null_votes: 294
       voters: 27472
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 61118
+      voters_total: 27649
+      candidate_votes_total: 27096
+      blank_votes_total: 253
+      null_votes_total: 300
+      cera: {census: 5968, voters: 177, candidate_votes: 171, blank_votes: 0, null_votes: 6, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_santa_cruz_de_tenerife_2023-07-23:
     territory_id: nac38
     election_date: '2023-07-23'
@@ -1281,6 +1660,14 @@ contracts:
       null_votes: 6224
       voters: 496119
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 881217
+      voters_total: 500777
+      candidate_votes_total: 489285
+      blank_votes_total: 5088
+      null_votes_total: 6404
+      cera: {census: 107213, voters: 4658, candidate_votes: 4450, blank_votes: 28, null_votes: 180, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_baleares_2023-07-23:
     territory_id: nac07
     election_date: '2023-07-23'
@@ -1306,6 +1693,14 @@ contracts:
       null_votes: 4917
       voters: 505851
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 828755
+      voters_total: 508233
+      candidate_votes_total: 498576
+      blank_votes_total: 4704
+      null_votes_total: 4953
+      cera: {census: 32840, voters: 2382, candidate_votes: 2331, blank_votes: 15, null_votes: 36, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso_las_palmas_2023-07-23:
     territory_id: nac35
     election_date: '2023-07-23'
@@ -1331,6 +1726,14 @@ contracts:
       null_votes: 5481
       voters: 532285
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 898882
+      voters_total: 534912
+      candidate_votes_total: 526275
+      blank_votes_total: 3062
+      null_votes_total: 5575
+      cera: {census: 55641, voters: 2627, candidate_votes: 2522, blank_votes: 11, null_votes: 94, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_alava_2023-07-23:
     territory_id: congreso350_alava
     election_date: '2023-07-23'
@@ -1356,6 +1759,14 @@ contracts:
       null_votes: 1422
       voters: 169441
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 260214
+      voters_total: 170538
+      candidate_votes_total: 168385
+      blank_votes_total: 722
+      null_votes_total: 1431
+      cera: {census: 8156, voters: 1097, candidate_votes: 1081, blank_votes: 7, null_votes: 9, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_albacete_2023-07-23:
     territory_id: congreso350_albacete
     election_date: '2023-07-23'
@@ -1381,6 +1792,14 @@ contracts:
       null_votes: 2724
       voters: 223057
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 307988
+      voters_total: 223917
+      candidate_votes_total: 219357
+      blank_votes_total: 1834
+      null_votes_total: 2726
+      cera: {census: 8064, voters: 860, candidate_votes: 854, blank_votes: 4, null_votes: 2, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_alicante_2023-07-23:
     territory_id: congreso350_alicante
     election_date: '2023-07-23'
@@ -1406,6 +1825,14 @@ contracts:
       null_votes: 9192
       voters: 904381
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1306311
+      voters_total: 908842
+      candidate_votes_total: 892617
+      blank_votes_total: 6575
+      null_votes_total: 9650
+      cera: {census: 45301, voters: 4461, candidate_votes: 3986, blank_votes: 17, null_votes: 458, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_almeria_2023-07-23:
     territory_id: congreso350_almeria
     election_date: '2023-07-23'
@@ -1431,6 +1858,14 @@ contracts:
       null_votes: 2978
       voters: 321424
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 516114
+      voters_total: 324405
+      candidate_votes_total: 318778
+      blank_votes_total: 2464
+      null_votes_total: 3163
+      cera: {census: 44687, voters: 2981, candidate_votes: 2772, blank_votes: 24, null_votes: 185, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_avila_2023-07-23:
     territory_id: congreso350_avila
     election_date: '2023-07-23'
@@ -1456,6 +1891,14 @@ contracts:
       null_votes: 1147
       voters: 98237
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 136669
+      voters_total: 99120
+      candidate_votes_total: 97324
+      blank_votes_total: 632
+      null_votes_total: 1164
+      cera: {census: 8369, voters: 883, candidate_votes: 854, blank_votes: 12, null_votes: 17, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_badajoz_2023-07-23:
     territory_id: congreso350_badajoz
     election_date: '2023-07-23'
@@ -1481,6 +1924,14 @@ contracts:
       null_votes: 6662
       voters: 396721
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 550702
+      voters_total: 398233
+      candidate_votes_total: 388236
+      blank_votes_total: 3225
+      null_votes_total: 6772
+      cera: {census: 12128, voters: 1512, candidate_votes: 1394, blank_votes: 8, null_votes: 110, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_barcelona_2023-07-23:
     territory_id: congreso350_barcelona
     election_date: '2023-07-23'
@@ -1506,6 +1957,14 @@ contracts:
       null_votes: 20984
       voters: 2667286
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 4243500
+      voters_total: 2688720
+      candidate_votes_total: 2646419
+      blank_votes_total: 21059
+      null_votes_total: 21242
+      cera: {census: 217682, voters: 21434, candidate_votes: 20982, blank_votes: 194, null_votes: 258, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_burgos_2023-07-23:
     territory_id: congreso350_burgos
     election_date: '2023-07-23'
@@ -1531,6 +1990,14 @@ contracts:
       null_votes: 2289
       voters: 202740
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 296401
+      voters_total: 204886
+      candidate_votes_total: 200718
+      blank_votes_total: 1851
+      null_votes_total: 2317
+      cera: {census: 18864, voters: 2146, candidate_votes: 2102, blank_votes: 16, null_votes: 28, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_caceres_2023-07-23:
     territory_id: congreso350_caceres
     election_date: '2023-07-23'
@@ -1556,6 +2023,14 @@ contracts:
       null_votes: 3882
       voters: 238211
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 339491
+      voters_total: 239747
+      candidate_votes_total: 234130
+      blank_votes_total: 1721
+      null_votes_total: 3896
+      cera: {census: 16726, voters: 1536, candidate_votes: 1510, blank_votes: 12, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_cadiz_2023-07-23:
     territory_id: congreso350_cadiz
     election_date: '2023-07-23'
@@ -1581,6 +2056,14 @@ contracts:
       null_votes: 7679
       voters: 641933
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1017958
+      voters_total: 644801
+      candidate_votes_total: 629995
+      blank_votes_total: 7103
+      null_votes_total: 7703
+      cera: {census: 31101, voters: 2868, candidate_votes: 2828, blank_votes: 16, null_votes: 24, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_castellon_2023-07-23:
     territory_id: congreso350_castellon
     election_date: '2023-07-23'
@@ -1606,6 +2089,14 @@ contracts:
       null_votes: 3619
       voters: 310134
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 430830
+      voters_total: 311581
+      candidate_votes_total: 305275
+      blank_votes_total: 2655
+      null_votes_total: 3651
+      cera: {census: 10927, voters: 1447, candidate_votes: 1405, blank_votes: 10, null_votes: 32, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_ciudad_real_2023-07-23:
     territory_id: congreso350_ciudad_real
     election_date: '2023-07-23'
@@ -1631,6 +2122,14 @@ contracts:
       null_votes: 3911
       voters: 285943
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 391495
+      voters_total: 286895
+      candidate_votes_total: 280626
+      blank_votes_total: 2353
+      null_votes_total: 3916
+      cera: {census: 7016, voters: 952, candidate_votes: 942, blank_votes: 5, null_votes: 5, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_cordoba_2023-07-23:
     territory_id: congreso350_cordoba
     election_date: '2023-07-23'
@@ -1656,6 +2155,14 @@ contracts:
       null_votes: 6944
       voters: 453432
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 645288
+      voters_total: 455564
+      candidate_votes_total: 444254
+      blank_votes_total: 4348
+      null_votes_total: 6962
+      cera: {census: 19165, voters: 2132, candidate_votes: 2103, blank_votes: 11, null_votes: 18, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_la_coruna_2023-07-23:
     territory_id: congreso350_la_coruna
     election_date: '2023-07-23'
@@ -1681,6 +2188,14 @@ contracts:
       null_votes: 5326
       voters: 672785
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1085673
+      voters_total: 683187
+      candidate_votes_total: 672505
+      blank_votes_total: 5197
+      null_votes_total: 5485
+      cera: {census: 163367, voters: 10402, candidate_votes: 10046, blank_votes: 197, null_votes: 159, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_cuenca_2023-07-23:
     territory_id: congreso350_cuenca
     election_date: '2023-07-23'
@@ -1706,6 +2221,14 @@ contracts:
       null_votes: 1471
       voters: 114910
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 152694
+      voters_total: 115280
+      candidate_votes_total: 112839
+      blank_votes_total: 969
+      null_votes_total: 1472
+      cera: {census: 3256, voters: 370, candidate_votes: 367, blank_votes: 2, null_votes: 1, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_gerona_2023-07-23:
     territory_id: congreso350_gerona
     election_date: '2023-07-23'
@@ -1731,6 +2254,14 @@ contracts:
       null_votes: 4119
       voters: 324824
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 546370
+      voters_total: 327159
+      candidate_votes_total: 320007
+      blank_votes_total: 2981
+      null_votes_total: 4171
+      cera: {census: 24016, voters: 2335, candidate_votes: 2267, blank_votes: 16, null_votes: 52, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_granada_2023-07-23:
     territory_id: congreso350_granada
     election_date: '2023-07-23'
@@ -1756,6 +2287,14 @@ contracts:
       null_votes: 6593
       voters: 504830
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 765478
+      voters_total: 509486
+      candidate_votes_total: 498788
+      blank_votes_total: 4057
+      null_votes_total: 6641
+      cera: {census: 53300, voters: 4656, candidate_votes: 4585, blank_votes: 23, null_votes: 48, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_guadalajara_2023-07-23:
     territory_id: congreso350_guadalajara
     election_date: '2023-07-23'
@@ -1781,6 +2320,14 @@ contracts:
       null_votes: 1817
       voters: 141987
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 196983
+      voters_total: 142744
+      candidate_votes_total: 139770
+      blank_votes_total: 1143
+      null_votes_total: 1831
+      cera: {census: 5187, voters: 757, candidate_votes: 739, blank_votes: 4, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_guipuzcoa_2023-07-23:
     territory_id: congreso350_guipuzcoa
     election_date: '2023-07-23'
@@ -1806,6 +2353,14 @@ contracts:
       null_votes: 2319
       voters: 374628
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 585873
+      voters_total: 378965
+      candidate_votes_total: 374616
+      blank_votes_total: 2005
+      null_votes_total: 2344
+      cera: {census: 29798, voters: 4337, candidate_votes: 4296, blank_votes: 16, null_votes: 25, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_huelva_2023-07-23:
     territory_id: congreso350_huelva
     election_date: '2023-07-23'
@@ -1831,6 +2386,14 @@ contracts:
       null_votes: 4054
       voters: 260172
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 402504
+      voters_total: 260861
+      candidate_votes_total: 254394
+      blank_votes_total: 2410
+      null_votes_total: 4057
+      cera: {census: 8194, voters: 689, candidate_votes: 681, blank_votes: 5, null_votes: 3, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_huesca_2023-07-23:
     territory_id: congreso350_huesca
     election_date: '2023-07-23'
@@ -1858,12 +2421,13 @@ contracts:
       cera_records: 1
     official_totals:
       publisher: Junta Electoral Central — Resolución de 30-08-2023 (BOE), resultados definitivos
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
       census_total: 173391
       voters_total: 121148
       candidate_votes_total: 118678
       blank_votes_total: 1217
       null_votes_total: 1253
-      cera: {census: 8142, voters: 958, candidate_votes: 943, blank_votes: 4, null_votes: 11}
+      cera: {census: 8142, voters: 958, candidate_votes: 943, blank_votes: 4, null_votes: 11, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_jaen_2023-07-23:
     territory_id: congreso350_jaen
     election_date: '2023-07-23'
@@ -1889,6 +2453,14 @@ contracts:
       null_votes: 4901
       voters: 372097
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 518371
+      voters_total: 373657
+      candidate_votes_total: 366234
+      blank_votes_total: 2497
+      null_votes_total: 4926
+      cera: {census: 13546, voters: 1560, candidate_votes: 1528, blank_votes: 7, null_votes: 25, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_leon_2023-07-23:
     territory_id: congreso350_leon
     election_date: '2023-07-23'
@@ -1914,6 +2486,14 @@ contracts:
       null_votes: 2440
       voters: 273742
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 422917
+      voters_total: 277726
+      candidate_votes_total: 273663
+      blank_votes_total: 1577
+      null_votes_total: 2486
+      cera: {census: 48645, voters: 3984, candidate_votes: 3904, blank_votes: 34, null_votes: 46, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_lerida_2023-07-23:
     territory_id: congreso350_lerida
     election_date: '2023-07-23'
@@ -1939,6 +2519,14 @@ contracts:
       null_votes: 2357
       voters: 185171
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 317225
+      voters_total: 186929
+      candidate_votes_total: 182480
+      blank_votes_total: 2059
+      null_votes_total: 2390
+      cera: {census: 18277, voters: 1758, candidate_votes: 1710, blank_votes: 15, null_votes: 33, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_la_rioja_2023-07-23:
     territory_id: congreso350_la_rioja
     election_date: '2023-07-23'
@@ -1964,6 +2552,14 @@ contracts:
       null_votes: 2273
       voters: 175458
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 252091
+      voters_total: 176945
+      candidate_votes_total: 173055
+      blank_votes_total: 1608
+      null_votes_total: 2282
+      cera: {census: 17708, voters: 1487, candidate_votes: 1466, blank_votes: 12, null_votes: 9, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_lugo_2023-07-23:
     territory_id: congreso350_lugo
     election_date: '2023-07-23'
@@ -1989,6 +2585,14 @@ contracts:
       null_votes: 2049
       voters: 196972
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 337755
+      voters_total: 200709
+      candidate_votes_total: 197315
+      blank_votes_total: 1251
+      null_votes_total: 2143
+      cera: {census: 69098, voters: 3737, candidate_votes: 3616, blank_votes: 27, null_votes: 94, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_madrid_2023-07-23:
     territory_id: congreso350_madrid
     election_date: '2023-07-23'
@@ -2014,6 +2618,14 @@ contracts:
       null_votes: 30244
       voters: 3594693
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 5224561
+      voters_total: 3639500
+      candidate_votes_total: 3579713
+      blank_votes_total: 28960
+      null_votes_total: 30827
+      cera: {census: 376504, voters: 44807, candidate_votes: 43964, blank_votes: 260, null_votes: 583, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_malaga_2023-07-23:
     territory_id: congreso350_malaga
     election_date: '2023-07-23'
@@ -2039,6 +2651,14 @@ contracts:
       null_votes: 10191
       voters: 792942
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1239846
+      voters_total: 798557
+      candidate_votes_total: 780829
+      blank_votes_total: 7509
+      null_votes_total: 10219
+      cera: {census: 60853, voters: 5615, candidate_votes: 5574, blank_votes: 13, null_votes: 28, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_murcia_2023-07-23:
     territory_id: congreso350_murcia
     election_date: '2023-07-23'
@@ -2064,6 +2684,14 @@ contracts:
       null_votes: 7383
       voters: 751711
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1099703
+      voters_total: 755255
+      candidate_votes_total: 742763
+      blank_votes_total: 5034
+      null_votes_total: 7458
+      cera: {census: 37760, voters: 3544, candidate_votes: 3442, blank_votes: 27, null_votes: 75, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_navarra_2023-07-23:
     territory_id: congreso350_navarra
     election_date: '2023-07-23'
@@ -2089,6 +2717,14 @@ contracts:
       null_votes: 3229
       voters: 342284
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 519918
+      voters_total: 345095
+      candidate_votes_total: 338954
+      blank_votes_total: 2890
+      null_votes_total: 3251
+      cera: {census: 29940, voters: 2811, candidate_votes: 2738, blank_votes: 51, null_votes: 22, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_orense_2023-07-23:
     territory_id: congreso350_orense
     election_date: '2023-07-23'
@@ -2114,6 +2750,14 @@ contracts:
       null_votes: 1676
       voters: 182216
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 355765
+      voters_total: 188065
+      candidate_votes_total: 185162
+      blank_votes_total: 1109
+      null_votes_total: 1794
+      cera: {census: 102938, voters: 5849, candidate_votes: 5702, blank_votes: 29, null_votes: 118, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_asturias_2023-07-23:
     territory_id: congreso350_asturias
     election_date: '2023-07-23'
@@ -2139,6 +2783,14 @@ contracts:
       null_votes: 6058
       voters: 594417
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 959023
+      voters_total: 603183
+      candidate_votes_total: 590953
+      blank_votes_total: 6079
+      null_votes_total: 6151
+      cera: {census: 123430, voters: 8766, candidate_votes: 8568, blank_votes: 105, null_votes: 93, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_palencia_2023-07-23:
     territory_id: congreso350_palencia
     election_date: '2023-07-23'
@@ -2164,6 +2816,14 @@ contracts:
       null_votes: 1105
       voters: 97309
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 137642
+      voters_total: 98079
+      candidate_votes_total: 96129
+      blank_votes_total: 833
+      null_votes_total: 1117
+      cera: {census: 7513, voters: 770, candidate_votes: 752, blank_votes: 6, null_votes: 12, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_pontevedra_2023-07-23:
     territory_id: congreso350_pontevedra
     election_date: '2023-07-23'
@@ -2189,6 +2849,14 @@ contracts:
       null_votes: 5853
       voters: 569295
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 909434
+      voters_total: 579125
+      candidate_votes_total: 569259
+      blank_votes_total: 3865
+      null_votes_total: 6001
+      cera: {census: 136739, voters: 9830, candidate_votes: 9583, blank_votes: 99, null_votes: 148, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_salamanca_2023-07-23:
     territory_id: congreso350_salamanca
     election_date: '2023-07-23'
@@ -2214,6 +2882,14 @@ contracts:
       null_votes: 2272
       voters: 198897
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 300506
+      voters_total: 201419
+      candidate_votes_total: 197461
+      blank_votes_total: 1649
+      null_votes_total: 2309
+      cera: {census: 31638, voters: 2522, candidate_votes: 2472, blank_votes: 13, null_votes: 37, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_cantabria_2023-07-23:
     territory_id: congreso350_cantabria
     election_date: '2023-07-23'
@@ -2264,6 +2940,14 @@ contracts:
       null_votes: 1314
       voters: 89381
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 119454
+      voters_total: 89945
+      candidate_votes_total: 87738
+      blank_votes_total: 875
+      null_votes_total: 1332
+      cera: {census: 3645, voters: 564, candidate_votes: 544, blank_votes: 2, null_votes: 18, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_sevilla_2023-07-23:
     territory_id: congreso350_sevilla
     election_date: '2023-07-23'
@@ -2289,6 +2973,14 @@ contracts:
       null_votes: 15721
       voters: 1070436
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1564082
+      voters_total: 1075133
+      candidate_votes_total: 1048407
+      blank_votes_total: 10951
+      null_votes_total: 15775
+      cera: {census: 38534, voters: 4697, candidate_votes: 4575, blank_votes: 68, null_votes: 54, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_soria_2023-07-23:
     territory_id: congreso350_soria
     election_date: '2023-07-23'
@@ -2314,6 +3006,14 @@ contracts:
       null_votes: 374
       voters: 50479
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 75768
+      voters_total: 51157
+      candidate_votes_total: 50484
+      blank_votes_total: 285
+      null_votes_total: 388
+      cera: {census: 7305, voters: 678, candidate_votes: 661, blank_votes: 3, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_tarragona_2023-07-23:
     territory_id: congreso350_tarragona
     election_date: '2023-07-23'
@@ -2339,6 +3039,14 @@ contracts:
       null_votes: 4381
       voters: 370434
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 596689
+      voters_total: 372426
+      candidate_votes_total: 364856
+      blank_votes_total: 3168
+      null_votes_total: 4402
+      cera: {census: 21576, voters: 1992, candidate_votes: 1965, blank_votes: 6, null_votes: 21, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_teruel_2023-07-23:
     territory_id: congreso350_teruel
     election_date: '2023-07-23'
@@ -2364,6 +3072,14 @@ contracts:
       null_votes: 637
       voters: 76118
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 106352
+      voters_total: 76561
+      candidate_votes_total: 75503
+      blank_votes_total: 410
+      null_votes_total: 648
+      cera: {census: 5103, voters: 443, candidate_votes: 429, blank_votes: 3, null_votes: 11, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_toledo_2023-07-23:
     territory_id: congreso350_toledo
     election_date: '2023-07-23'
@@ -2414,6 +3130,14 @@ contracts:
       null_votes: 13884
       voters: 1443668
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 1999340
+      voters_total: 1451187
+      candidate_votes_total: 1426351
+      blank_votes_total: 10810
+      null_votes_total: 14026
+      cera: {census: 70391, voters: 7519, candidate_votes: 7334, blank_votes: 43, null_votes: 142, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_valladolid_2023-07-23:
     territory_id: congreso350_valladolid
     election_date: '2023-07-23'
@@ -2439,6 +3163,14 @@ contracts:
       null_votes: 2997
       voters: 317147
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 431381
+      voters_total: 319312
+      candidate_votes_total: 313890
+      blank_votes_total: 2419
+      null_votes_total: 3003
+      cera: {census: 14735, voters: 2165, candidate_votes: 2150, blank_votes: 9, null_votes: 6, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_vizcaya_2023-07-23:
     territory_id: congreso350_vizcaya
     election_date: '2023-07-23'
@@ -2464,6 +3196,14 @@ contracts:
       null_votes: 5171
       voters: 611348
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 942983
+      voters_total: 614944
+      candidate_votes_total: 606302
+      blank_votes_total: 3391
+      null_votes_total: 5251
+      cera: {census: 42420, voters: 3596, candidate_votes: 3496, blank_votes: 20, null_votes: 80, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_zamora_2023-07-23:
     territory_id: congreso350_zamora
     election_date: '2023-07-23'
@@ -2489,6 +3229,14 @@ contracts:
       null_votes: 1247
       voters: 102925
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 162998
+      voters_total: 104671
+      candidate_votes_total: 102488
+      blank_votes_total: 922
+      null_votes_total: 1261
+      cera: {census: 20839, voters: 1746, candidate_votes: 1722, blank_votes: 10, null_votes: 14, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_zaragoza_2023-07-23:
     territory_id: congreso350_zaragoza
     election_date: '2023-07-23'
@@ -2514,6 +3262,14 @@ contracts:
       null_votes: 4666
       voters: 519339
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 740060
+      voters_total: 523410
+      candidate_votes_total: 514012
+      blank_votes_total: 4693
+      null_votes_total: 4705
+      cera: {census: 26555, voters: 4071, candidate_votes: 4003, blank_votes: 29, null_votes: 39, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_ceuta_2023-07-23:
     territory_id: congreso350_ceuta
     election_date: '2023-07-23'
@@ -2539,6 +3295,14 @@ contracts:
       null_votes: 352
       voters: 33585
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 63310
+      voters_total: 33674
+      candidate_votes_total: 32993
+      blank_votes_total: 328
+      null_votes_total: 353
+      cera: {census: 2975, voters: 89, candidate_votes: 88, blank_votes: 0, null_votes: 1, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   congreso350_melilla_2023-07-23:
     territory_id: congreso350_melilla
     election_date: '2023-07-23'
@@ -2564,6 +3328,14 @@ contracts:
       null_votes: 294
       voters: 27472
       cera_records: 1
+    official_totals:
+      fuente: {documento: BOE-A-2023-18907, cuadro: I, fichero: datos/fuentes/congreso_2023_totales_oficiales/BOE-A-2023-18907_cuadro_I.txt, sha256: 3a3f3c028aa084e697abdfb7d9fbe196815f289089f832dd67ebd110f8da5680}
+      census_total: 61118
+      voters_total: 27649
+      candidate_votes_total: 27096
+      blank_votes_total: 253
+      null_votes_total: 300
+      cera: {census: 5968, voters: 177, candidate_votes: 171, blank_votes: 0, null_votes: 6, fuente: {fichero: datos/fuentes/congreso_2023_totales_oficiales/09022307_cera.DAT, sha256: 9b2b97eed6a6d8dfbb63635ce019a31635e39621cb78ef42b81f15d5da5b3dfb}}
   ceuta_asamblea_local_2023:
     territory_id: aut18
     election_date: '2023-05-28'

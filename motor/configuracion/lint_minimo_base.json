@@ -1,0 +1,276 @@
+{
+ "_fuente": "Medido el 2026-12-18 con motor/herramientas/lint_minimo.py 1.0.0 sobre motor/**/*.py (469 ficheros; no archivo/ ni pruebas/). Cuentas por fichero y regla (solo n > 0; un fichero ausente vale 0): F401 51, F841 38, B006 1, B904 27, S602 1, S324 2, S110 11 = 131. Contraste con ruff 0.16.9 (`ruff check --isolated --select F401,F841,B006,B904,S602,S324,S110 motor`, instalado fuera del repositorio): 131 hallazgos y las mismas líneas por fichero y regla. La auditoría a8 contó 132 (F401 52) con otra versión de ruff. S110 cuenta solo `except` desnudo, `Exception` o `BaseException` con cuerpo `pass` (el valor por defecto de ruff).",
+ "_trinquete": "Solo puede bajar: la prueba falla si una cuenta por fichero sube, si aparece un fichero nuevo con cuenta mayor que 0 y también si una cuenta baja sin actualizar esta base (python motor/herramientas/lint_minimo.py --escribir-base; la herramienta no la sube). Corregir un fichero versionado exige subir su VERSIÓN y dejar copia legacy: por eso esta base no se pone a 0 de golpe.",
+ "reglas": {
+  "F401": "import sin usar",
+  "F841": "variable local asignada y nunca usada",
+  "B006": "argumento por defecto mutable",
+  "B904": "raise dentro de except sin from",
+  "S602": "subprocess con shell=True",
+  "S324": "hashlib.md5/sha1 sin usedforsecurity=False",
+  "S110": "except Exception/BaseException/bare: pass"
+ },
+ "ficheros": {
+  "motor/ddd_core/congreso_ign_historical_wms.py": {
+   "F401": 1
+  },
+  "motor/ddd_core/congreso_pilot_adapter.py": {
+   "F401": 1
+  },
+  "motor/ddd_core/m04_seed_engine_v7411.py": {
+   "F401": 1
+  },
+  "motor/ddd_core/m05_opt_engine_v741.py": {
+   "F841": 1
+  },
+  "motor/ddd_core/m05_population_repair.py": {
+   "F841": 1
+  },
+  "motor/ddd_core/m05_swap_polish.py": {
+   "F841": 1
+  },
+  "motor/ddd_core/official_geometry.py": {
+   "S110": 2
+  },
+  "motor/ddd_core/territorial_validation.py": {
+   "F401": 1
+  },
+  "motor/ddd_motor2/generadores.py": {
+   "F401": 4
+  },
+  "motor/ddd_motor2/naturalidad_mapas.py": {
+   "F401": 1
+  },
+  "motor/docs/ESTUDIOS/T64_comarcas_partidos/encaje.py": {
+   "F401": 1
+  },
+  "motor/herramientas/_resolver_ejecucion_completa_core.py": {
+   "B904": 1,
+   "F401": 1,
+   "S324": 1
+  },
+  "motor/herramientas/adaptador_infoelectoral_asambleas_2023.py": {
+   "F401": 1,
+   "F841": 1
+  },
+  "motor/herramientas/adquirir_fuentes_oficiales.py": {
+   "B904": 2,
+   "F841": 1,
+   "S110": 2
+  },
+  "motor/herramientas/auditar_52_entradas_congreso_n08.py": {
+   "F401": 1
+  },
+  "motor/herramientas/auditar_articulaciones_m05.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_bloqueos_m05.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_conectividad_m04.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_contiguedad_piloto_congreso.py": {
+   "F401": 1
+  },
+  "motor/herramientas/auditar_filas_vacias_ine_65034.py": {
+   "F401": 1
+  },
+  "motor/herramientas/auditar_fragilidad_topologica.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_inyecciones_outliers_m05.py": {
+   "F841": 2
+  },
+  "motor/herramientas/auditar_movimientos_topologicos_m04.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_relevo_d25_2x2.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_relevos_bundles_outliers_m05.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_relevos_outliers_m05.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_swaps_1x2_m05.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_swaps_2x2_m05.py": {
+   "F841": 1
+  },
+  "motor/herramientas/auditar_swaps_m05.py": {
+   "F841": 2
+  },
+  "motor/herramientas/auditar_topologia_geometrica.py": {
+   "F401": 1
+  },
+  "motor/herramientas/bateria_motor.py": {
+   "F401": 1
+  },
+  "motor/herramientas/catalogo_procedencia_publico.py": {
+   "B904": 2
+  },
+  "motor/herramientas/comparar_particion_p30.py": {
+   "B006": 1
+  },
+  "motor/herramientas/comparativa_smc_gerrychain.py": {
+   "B904": 1
+  },
+  "motor/herramientas/contrato_historico_epoca.py": {
+   "F401": 1
+  },
+  "motor/herramientas/cuantificar_riesgo_interanual_siel_andalucia.py": {
+   "F401": 1
+  },
+  "motor/herramientas/derivar_checkpoint_acumulado.py": {
+   "F841": 3
+  },
+  "motor/herramientas/diagnosticar_desconexiones_congreso_n08.py": {
+   "F401": 2
+  },
+  "motor/herramientas/espejo_ine_ogc.py": {
+   "B904": 1
+  },
+  "motor/herramientas/estado_derivado_f10.py": {
+   "F401": 1,
+   "F841": 1
+  },
+  "motor/herramientas/evaluar_preparacion_territorial.py": {
+   "B904": 1
+  },
+  "motor/herramientas/fuente_infoelectoral_mesas.py": {
+   "B904": 3
+  },
+  "motor/herramientas/fuente_r2.py": {
+   "F401": 1
+  },
+  "motor/herramientas/generar_estado_operativo.py": {
+   "F401": 1
+  },
+  "motor/herramientas/generar_outputs_auditables.py": {
+   "F841": 1
+  },
+  "motor/herramientas/generar_piloto_congreso_leon.py": {
+   "F401": 1
+  },
+  "motor/herramientas/gestor_campana_nacional.py": {
+   "S110": 1
+  },
+  "motor/herramientas/guarda_territorio_350.py": {
+   "F401": 1
+  },
+  "motor/herramientas/historico_autonomico.py": {
+   "B904": 2
+  },
+  "motor/herramientas/historico_campana.py": {
+   "B904": 3
+  },
+  "motor/herramientas/historico_epoca_r2.py": {
+   "F401": 1
+  },
+  "motor/herramientas/imagenes_distritos.py": {
+   "F841": 1
+  },
+  "motor/herramientas/inventariar_cartografia_historica.py": {
+   "F841": 1
+  },
+  "motor/herramientas/materializar_contrato_generacion.py": {
+   "F401": 1
+  },
+  "motor/herramientas/materializar_evidencia_pre_m04.py": {
+   "F841": 1
+  },
+  "motor/herramientas/preflight_caceres_n08.py": {
+   "F401": 6
+  },
+  "motor/herramientas/preparar_fuente_electoral.py": {
+   "B904": 1,
+   "S110": 2
+  },
+  "motor/herramientas/preparar_particiones_fisicas_m04.py": {
+   "B904": 1
+  },
+  "motor/herramientas/preparar_unidades_internas.py": {
+   "B904": 1
+  },
+  "motor/herramientas/preparar_visor_ejecucion.py": {
+   "F401": 1
+  },
+  "motor/herramientas/procesar_f10_resultados_aragon_cyl.py": {
+   "F841": 1
+  },
+  "motor/herramientas/pulir_topologia_m04.py": {
+   "F841": 2
+  },
+  "motor/herramientas/reagregacion_autonomicas.py": {
+   "B904": 1
+  },
+  "motor/herramientas/registro_publicaciones_visor.py": {
+   "B904": 2
+  },
+  "motor/herramientas/resolver_adquisicion_electoral_especial.py": {
+   "F401": 1
+  },
+  "motor/herramientas/resolver_contrato_minsait_provisional.py": {
+   "B904": 1
+  },
+  "motor/herramientas/resolver_ejecucion_completa.py": {
+   "F401": 2,
+   "F841": 1
+  },
+  "motor/herramientas/resolver_preparacion_legislatura.py": {
+   "F401": 1
+  },
+  "motor/herramientas/resolver_release_asset.py": {
+   "B904": 1
+  },
+  "motor/herramientas/resultados_partidos.py": {
+   "S110": 1
+  },
+  "motor/herramientas/seleccionar_paquete_fuentes.py": {
+   "F841": 1
+  },
+  "motor/herramientas/siel_a_secciones.py": {
+   "F841": 1
+  },
+  "motor/herramientas/validar_ejecucion.py": {
+   "F841": 1
+  },
+  "motor/herramientas/validar_elegibilidad_incorporacion_electoral.py": {
+   "F401": 3
+  },
+  "motor/herramientas/validar_paquete_electoral.py": {
+   "B904": 1,
+   "F401": 1
+  },
+  "motor/herramientas/validar_puerta_ejecucion.py": {
+   "F401": 1
+  },
+  "motor/herramientas/zenodo_deposito.py": {
+   "S324": 1
+  },
+  "motor/modulos/01_preparar_base_territorial.py": {
+   "F401": 1
+  },
+  "motor/modulos/03_construir_grafo.py": {
+   "F401": 2
+  },
+  "motor/modulos/04_generar_semillas.py": {
+   "F401": 1,
+   "F841": 1
+  },
+  "motor/modulos/05_optimizar_distritos.py": {
+   "B904": 2,
+   "F401": 2,
+   "F841": 1
+  },
+  "motor/paquetes/deslinde/src/deslinde/formacion.py": {
+   "F841": 1
+  },
+  "motor/paquetes/deslinde/src/deslinde/naturalidad_clave.py": {
+   "F401": 1
+  }
+ }
+}

@@ -1,13 +1,15 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: las guías de reproducción e instalación citan solo rutas, órdenes y URLs que existen hoy.
-VERSIÓN: 1.0.0
-FECHA: 2026-12-18
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.0.1
+FECHA: 2026-12-19
+CAMBIOS: 1.0.1 (M-A1-15, auditoría 19-12-2026): la guía cita `motor/inputs/partes` (el padrón versionado en partes) y la imagen de CI excluye `motor/inputs/*` salvo dos
+  ficheros (`.dockerignore`): igual que `archivo/legacy/`, esa carpeta no se puede comprobar en la imagen y se salta; sin otro cambio.
+ANTERIOR: archivo/legacy/tests/test_reproduccion_rutas_vivas_v1.0.0_20261219.py
 MOTIVO: auditoría M-A9GOB-02 (con M-A1-03 y H-A2-01). La guía 1.0.0 mandaba colocar las entradas en una carpeta que el contrato no lee, el
   ejemplo de INSTALACION_LOCAL (`aragon`) no tiene contrato desde la renumeración y nada lo vigilaba: un tercero no podía seguirlas. (t220: no es id)
 QUÉ COMPRUEBA, sin red (contra el árbol versionado: en CI no hay `.git`, se mira el disco):
   (a) toda ruta de fichero o carpeta del repositorio citada en las guías existe (`<t>`/`<territorio>` se sustituyen por `nac22`; se saltan las
-      salidas de una ejecución, `.cache/` y `resultados/ejecuciones/`, y `archivo/legacy/`, que la imagen de CI excluye); (mudanza:vieja)
+      salidas de una ejecución, `.cache/` y `resultados/ejecuciones/`, `archivo/legacy/` y `motor/inputs/partes`, que la imagen de CI excluye); (mudanza:vieja)
   (b) todo script `motor/herramientas/<x>.py` citado existe;
   (c) `--help` de los scripts de verificación citados (y de cada subcomando citado) sale con código 0, con el Python de la prueba;
   (d) toda URL `raw.githubusercontent.com/<repo>/<rama>/<ruta>` apunta a una ruta que existe en `main` (aquí, en el árbol local);
@@ -72,7 +74,7 @@ def rutas_citadas(texto: str) -> list[str]:
 
 
 def generada_o_excluida(ruta: str) -> bool:
-    return "/.cache/" in ruta or "/resultados/ejecuciones/" in ruta or ruta.startswith("archivo/legacy/")
+    return "/.cache/" in ruta or "/resultados/ejecuciones/" in ruta or ruta.startswith(("archivo/legacy/", "motor/inputs/partes"))
 
 
 def rutas_muertas(texto: str, raiz: Path = ROOT) -> list[str]:
