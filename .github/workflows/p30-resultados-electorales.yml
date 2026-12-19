@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz operativa principal
-# VERSIÓN: 1.1.1
+# VERSIÓN: 1.1.2
+# CAMBIOS: 1.1.2 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`resolver` 15 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo.
+# ANTERIOR (1.1.1): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p30-resultados-electorales_v1.1.0_20261207.yml
 # CAMBIOS 1.1.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
@@ -105,6 +107,7 @@ jobs:
   resolver:
     name: Resolver el territorio
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:

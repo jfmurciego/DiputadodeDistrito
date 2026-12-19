@@ -1,7 +1,8 @@
 # -*- coding: utf-8 -*-
 """T-375 (D-136 y D-151, paso 6): P10 Fuentes sustituye a `preparacion-fuentes.yml` y `preparacion-resultados-electorales.yml`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.4 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t375_p10_equivalencia_v2.0.3_20261204.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 2.0.5 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t375_p10_equivalencia_v2.0.4_20261218.py
+CAMBIOS 2.0.5 (M-A7-04, auditoría 18-12): P10 1.3.1 añade `timeout-minutes` a siete jobs; la copia congelada no lo lleva. `diferencias` lo ignora SOLO si el job viejo no lo tenía (cualquier otra diferencia sigue fallando).
 CAMBIOS 2.0.4 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 2.0.3: T-598b: P10 1.1.0 se deshace con `tests._t598b` antes que T-612 (los pasos de R2 vuelven a ser los de Actions).
 CAMBIOS 2.0.2: T-712: tercera diferencia permitida de P12: el paso «Identificar adaptador» ya no manda a /dev/null la salida de sus resolvers y escribe su causa (`neutralizar_p12` la deshace).
@@ -104,13 +105,21 @@ def neutralizar_p12(w):
     return w
 
 
+def sin_timeout_nuevo(viejo, nuevo):
+    """M-A7-04 (auditoría 18-12): `timeout-minutes` es lo único que P10 1.3.1 añade a jobs de la copia congelada; se ignora solo
+    si el job viejo no lo tenía (si lo tenía, tiene que coincidir)."""
+    if isinstance(nuevo, dict) and "timeout-minutes" not in viejo:
+        return {k: v for k, v in nuevo.items() if k != "timeout-minutes"}
+    return nuevo
+
+
 def diferencias(a, b):
     """Diferencias NO permitidas entre los jobs de la vista `b` y el workflow viejo `a` (vacía = equivalente)."""
     d = []
     if set(a["jobs"]) != set(b["jobs"]):
         d.append("conjunto de jobs")
     for k, j in a["jobs"].items():
-        if b["jobs"].get(k) != j:
+        if sin_timeout_nuevo(j, b["jobs"].get(k)) != j:
             d.append(f"job {k}")
     if a["permissions"] != b["permissions"]:
         d.append("permisos")

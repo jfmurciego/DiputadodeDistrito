@@ -181,7 +181,11 @@ NOMBRES = {"P40 Publicación": "p40-publicacion", "P50 Publicación académica":
 
 def deshacer_auto(doc):
     """Como `deshacer`, reconociendo el workflow por su `name:` (para los cargadores comunes de los tests de equivalencia)."""
-    from tests import _t777  # T-777 (P80 1.6.0), la más nueva: «comparativa GerryChain y redist»
+    from tests import _a306  # M-A3-06 y M-A3-09 (auditoría 18-12, P80 1.7.0), la más nueva: matriz de pilas y matriz `huella`
+    doc = _a306.deshacer(doc)
+    from tests import _a704  # M-A7-04 (auditoría 18-12), posterior: los `timeout-minutes` añadidos a 24 jobs
+    doc = _a704.deshacer_auto(doc)
+    from tests import _t777  # T-777 (P80 1.6.0), posterior: «comparativa GerryChain y redist»
     doc = _t777.deshacer(doc)
     from tests import _t754  # T-754: adaptaciones posteriores a la mudanza del motor a motor/ (la primera capa)
     doc = _t754.deshacer(doc)

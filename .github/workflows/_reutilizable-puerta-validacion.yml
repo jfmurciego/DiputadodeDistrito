@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: reutilizable interno — puerta de validación
-# VERSIÓN: 1.6.1
+# VERSIÓN: 1.6.2
+# CAMBIOS: 1.6.2 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`validar` 30 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo.
+# ANTERIOR (1.6.1): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.6.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
@@ -83,6 +85,7 @@ jobs:
   validar:
     name: Puerta de validación
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       decision: ${{ steps.gate.outputs.decision }}
       artifact_digest: ${{ steps.gate.outputs.artifact_digest }}

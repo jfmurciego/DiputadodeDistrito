@@ -2,7 +2,8 @@
 """T-377 (D-138, D-139, paso 8): P20 Distritos sustituye a `produccion-distritos.yml` y `_reutilizable-generacion-territorial.yml`;
 `generar-alternativas-territoriales.yml` (P28) se retira sin sustituto, con su rama en P40, el ensemble del Gestor y `motor/configuracion/ensemble/`.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-07 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t377_p20_equivalencia_v1.0.1_20261201.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t377_p20_equivalencia_v1.0.2_20261218.py
+CAMBIOS 1.0.3 (M-A7-04 y M-A6-04, auditoría 18-12): `timeout-minutes` en los jobs de P20 y en el job `publicar` de P40 (1.15.3): se ignora SOLO si la copia congelada no lo tenía (cualquier otra clave sigue comparándose). Las dos líneas nuevas de P40 (`pip install shapely==2.1.1` y `export DDD_EXIGIR_GEOMETRIA=1`, antes de `paquete_datos_abiertos.py validar`) entran en el conjunto `v4` de líneas añadidas, como las de T-531.
 CAMBIOS 1.0.2 (T-750, D-293): rutas de la mudanza de la raíz (cambio mecánico y de pruebas; sin cambio de comportamiento).
 CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
 La equivalencia se calcula contra COPIAS CONGELADAS (`pruebas/tests/fixtures/t377_workflows/`, con sha256; en CI no hay `archivo/legacy/`). Si falta una o cambia su
@@ -80,6 +81,8 @@ def diferencias_motor(viejo: dict, nuevo: dict) -> list[str]:
         if k not in SIN_GRUPO:
             esperado["concurrency"] = MITIGACION
         for clave in sorted(set(esperado) | set(b)):
+            if clave == "timeout-minutes" and clave not in esperado:
+                continue  # M-A7-04: el timeout es nuevo respecto del reutilizable 1.6.0 congelado
             if esperado.get(clave) != b.get(clave):
                 d.append(f"{k}.{clave}")
     return d
@@ -490,7 +493,10 @@ class Retirada(Congelado):
               'while IFS= read -r f; do [[ -z "$f" || "$f" == \\#* || "$f" == /* || "$f" == *..* ]] || rm -rf "/tmp/site-candidate/v4/$f"; done < web/visor/v4/NO_PUBLICAR.txt  # lo ficticio o interno no se publica',
               # T-531 (P40 1.15.2): empaquetar y validar el paquete de datos abiertos tras materializarlo
               'python motor/herramientas/paquete_datos_abiertos.py empaquetar /tmp/site-candidate/datos',
-              'python motor/herramientas/paquete_datos_abiertos.py validar /tmp/site-candidate/datos'}
+              'python motor/herramientas/paquete_datos_abiertos.py validar /tmp/site-candidate/datos',
+              # M-A6-04 (P40 1.15.3, auditoría 18-12): la puerta geométrica completa necesita shapely y la variable que la exige
+              'python -m pip install --disable-pip-version-check shapely==2.1.1',
+              'export DDD_EXIGIR_GEOMETRIA=1'}
         b["steps"] = [{**s, "run": "\n".join(l for l in s["run"].split("\n") if l.strip() not in v4)} if "run" in s else s
                       for s in b["steps"] if s.get("name") != "Doble vuelta de los territorios del Congreso para la V4 (D-172)"]
         a["steps"] = [s for s in a["steps"] if s.get("name") != "Resolver ensemble persistente solicitado"]
@@ -502,6 +508,8 @@ class Retirada(Congelado):
         txt = txt.replace(' ${SCENARIO_ID:+--scenario-id \\"$SCENARIO_ID\\" --strategy \\"$SCENARIO_STRATEGY\\"}', "")
         a["steps"] = json.loads(txt)
         nb = {k: v for k, v in b.items() if k != "if"}
+        if "timeout-minutes" not in a:
+            nb.pop("timeout-minutes", None)  # M-A7-04: P40 1.15.3 acota `publicar`; la copia congelada no lo tenía
         self.assertEqual(a, nb)
 
     def test_gestor_no_lanza_ensembles(self):

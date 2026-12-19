@@ -52,4 +52,4 @@ paths:
   (un producto más antiguo solo sale si se repite; sin versión guardada falla con `SIN_VERSION_ANTERIOR`) y no deja el producto en el registro.
 - Con el paso de consistencia aplicado, el 46 también bloquea «Territorios» y la guardia no tiene anulación: antes hay que dejar lo público sin ese producto con «Volver a la anterior» (las veces que haga
   falta) y luego repetir «Territorios». Para retirar un producto a propósito: «Volver a la anterior» y después revertir su commit de registro en `main` (al revés, «Solo el sitio» queda bloqueada).
-- El paso del workflow (`PROPUESTA_p40-publicacion.diff`, ruta protegida) no está aplicado: hasta entonces se ejecuta `consistencia` a mano antes de publicar. No hay reintento del registro sin redeploy.
+- El paso «Consistencia entre sitio, registro y R2 (M-A6-11)» de `p40-publicacion.yml` 1.16.0 ejecuta `consistencia` antes de construir (solo en `main`, no en «Volver a la anterior» ni con `simular`). Si ese cambio del workflow no está fusionado, `consistencia` se ejecuta a mano antes de publicar. No hay reintento del registro sin redeploy.

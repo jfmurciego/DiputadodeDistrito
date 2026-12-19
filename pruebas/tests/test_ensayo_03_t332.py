@@ -255,11 +255,16 @@ class TerminalDelEnsayo(unittest.TestCase):
     def _run(self, *, ensayo: str, eligible: str, status: str, validation: str = "READY_PACKAGE", decision: str = "ACQUIRE",
              allow_gap: str = "false", source_class: str = "rehearsal") -> tuple[int, dict, str]:
         wf = yaml.safe_load(WORKFLOW.read_text(encoding="utf-8"))
-        script = next(s for s in wf["jobs"]["electorales"]["steps"] if s.get("id") == "outcome")["run"]
+        paso = next(s for s in wf["jobs"]["electorales"]["steps"] if s.get("id") == "outcome")
+        script = paso["run"]
+        # M-A7-05 (19-12-2026, P10 1.4.0): `inputs.allow_source_gap_success` pasa del `run:` al `env:` del paso; el test da al script lo que daría Actions.
+        entorno = {k: str(v) for k, v in (paso.get("env") or {}).items()}
         for expr, value in (("steps.policy.outputs.production_eligible", eligible), ("steps.policy.outputs.source_status", status),
                             ("inputs.allow_source_gap_success", allow_gap)):
             script = script.replace("${{ %s }}" % expr, value)
+            entorno = {k: v.replace("${{ %s }}" % expr, value) for k, v in entorno.items()}
         self.assertNotIn("${{", script)
+        self.assertNotIn("${{", "".join(entorno.values()))
         with tempfile.TemporaryDirectory() as tmp:
             pkg = Path(tmp) / ".ddd-electoral-package"
             (pkg / "evidence").mkdir(parents=True)
@@ -268,7 +273,7 @@ class TerminalDelEnsayo(unittest.TestCase):
             out = Path(tmp) / "out"
             out.touch()
             proc = subprocess.run(["bash", "-eo", "pipefail", "-c", script], cwd=tmp, capture_output=True, text=True,
-                                  env={**os.environ, "ENSAYO": ensayo, "GITHUB_OUTPUT": str(out)})
+                                  env={**os.environ, **entorno, "ENSAYO": ensayo, "GITHUB_OUTPUT": str(out)})
             text = out.read_text(encoding="utf-8")
             return proc.returncode, dict(l.split("=", 1) for l in text.splitlines() if "=" in l and "<<" not in l), proc.stdout
 
@@ -344,6 +349,8 @@ class EquivalenciaConMain(unittest.TestCase):
             for k in set(job) | set(nuevo):
                 if k in ("steps", "outputs", "env"):
                     continue
+                if k == "timeout-minutes" and k not in job:
+                    continue  # M-A7-04 (auditoría 18-12): el timeout es nuevo respecto de la copia de main congelada
                 self.assertEqual(job.get(k), nuevo.get(k), f"{name}.{k}")
             if name == "electorales":  # env: solo se añade ENSAYO
                 self.assertEqual(job["env"], {k: v for k, v in nuevo["env"].items() if k != "ENSAYO"})

@@ -1,6 +1,26 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
-# VERSIÓN: 1.13.0
+# VERSIÓN: 1.14.0
+# FECHA: 2026-12-19
+# CAMBIOS: 1.14.0 (auditoría 18-12; una sola subida con cinco propuestas archivadas en auditoria/propuestas_workflows/, ninguna ejecutada aún en un run real):
+#   (1) M-A8-02 y M-A8-16: jobs nuevos `mutacion` y `pesos`, SOLO en la nocturna de main (`23 2 * * *`), tras `suite` en verde y con `continue-on-error` (informan; no entran en `pruebas`
+#       ni en ningún check obligatorio). `mutacion` ejecuta `motor/herramientas/mutacion_nocturna.py` dentro de la imagen de la suite con el árbol montado solo lectura (rojo si la tasa baja del
+#       suelo de `pruebas/mutacion/umbral.json`); `pesos` re-mide `pruebas/tests/tiempos_ci.json` con el log de esta batería (`tiempos_ci.py --actualizar`) y deja el informe en el resumen del job,
+#       sin escribir en main.
+#   (2) M-A9GOB-10: job semanal `tableros_cola` (el mismo cron del lunes que `metricas`, `17 5 * * 1`), solo lectura: avisa de las PR de la «Cola real» del plan que ya no están abiertas (y también
+#       si no encuentra ninguna: título o ruta del plan cambiados) y ejecuta `tests.test_tableros_vivos` con `DDD_TABLEROS_VIVOS=1` (Mapa de CLAUDE.md, temas «Estado por recoger» y fecha de ESTADO.md;
+#       la excepción de los temas 3 y 14 caduca el 2026-12-25). Ese paso, y solo él (nunca el job), lleva `continue-on-error`: el rojo de un tablero es documental y no debe dejar el run del lunes en
+#       failure, que `hechos_campana` leería como CI no verde (CI_NO_VERDE); queda como paso fallido, `::warning::` y resumen.
+#   (3) M-A2-16: el filtro `contratos` de `cambios` admite también el esquema formal del contrato (`motor/configuracion/esquemas/contrato_territorio.schema.json`), su validador y su test, y el job
+#       `contratos` valida todos los contratos contra él (`validar_esquema_json.py --todos`).
+#   (4) M-A7-03: `DDD_ESTADO_VIVO=1` solo donde el estado vivo es lo que se vigila: en la nocturna (el `docker run` de `suite` lo recibe únicamente con `schedule`; en PR y en push queda vacío y los seis
+#       módulos `*_vivo` se saltan, como hasta ahora) y en el job `estado_vivo` (push de robot a main, `continue-on-error`), que añade esos seis módulos a `MODULOS`.
+#   (5) M-A1-09: el paso del guardián que verifica la geometría original INE 2025 en checkout ejecuta también `tests.test_arbol_fuentes_unico_origen` (manifiesto único de las fuentes).
+#   Los demás jobs, idénticos. Cada job nuevo declara permisos mínimos y `timeout-minutes` (convención de M-A7-04).
+# MOTIVO 1.14.0: sin esta subida las pruebas de mutación y de estado vivo, la vigilancia de los tableros y la validación de contratos contra el esquema no corren en ningún job (ruta protegida: PR en borrador, `no-automerge`).
+# ANTERIOR (1.13.1): archivo/legacy/workflows/p90-automatico_v1.13.1_20261219.yml
+# CAMBIOS: 1.13.1 M-A8-03 (auditoría 18-12, PR de locks con hashes): el pin de PyYAML del job de la web se lee del lock con `grep -oE '^PyYAML==[^ ]+'` (da lo mismo con el lock actual y con uno con hashes, que añade ` \` al final de la línea); el resto, idéntico.
+# ANTERIOR (1.13.0): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # CAMBIOS: 1.13.0 (T-770): el job `documentacion` pasa de 2 a 3 grupos (`doc_grupo_3`, matriz [1, 2, 3]): con los pesos reales de los lectores el grupo 2 superaba los 15 min (run 48133564251). Nada más cambia.
 # ANTERIOR: archivo/legacy/workflows/p90-automatico_v1.12.0_20261208.yml
 # CAMBIOS: 1.12.0 (T-766): en el job `cambios`, el cálculo de los grupos de `documentacion` pasa a `repartir_tests.grupos_documentacion`, que descarta los módulos de EXCLUIDOS_DESCUBRIMIENTO (`test_preflight_caceres_n08`, que lee la disposición plana y fallaba en toda PR de solo documentación). Nada más cambia.
@@ -246,7 +266,7 @@ jobs:
         run: |
           set -uo pipefail
           propio='^\.github/workflows/p90-automatico\.yml$'
-          contratos='^(motor/ddd_core/config\.py|motor/ddd_core/territory_contract\.py|motor/herramientas/validar_contrato_territorial\.py|datos/esquemas/territory-production-contract\.schema\.json|motor/configuracion/catalogo_territorios_espana_2025\.yaml|motor/inputs/MANIFEST\.sha256|pruebas/tests/test_territory_contract_admission\.py)$|^motor/territorios/[^/]+/config/[^/]*\.yaml$'
+          contratos='^(motor/ddd_core/config\.py|motor/ddd_core/territory_contract\.py|motor/herramientas/validar_contrato_territorial\.py|datos/esquemas/territory-production-contract\.schema\.json|motor/configuracion/esquemas/contrato_territorio\.schema\.json|motor/herramientas/validar_esquema_json\.py|pruebas/tests/test_esquema_contrato_territorio\.py|motor/configuracion/catalogo_territorios_espana_2025\.yaml|motor/inputs/MANIFEST\.sha256|pruebas/tests/test_territory_contract_admission\.py)$|^motor/territorios/[^/]+/config/[^/]*\.yaml$'
           docs='^documentacion/documentacion_publica/'
           productos='^(web/visor/|web/visor/v2/|datos/resultados/finales/|motor/orchestracion/productos_publicos\.json$|motor/herramientas/g10_public_product_manifest\.py$)'
           if [[ -z "$BASE" || "$BASE" =~ ^0+$ ]] || ! files="$(git diff --name-only --no-renames "$BASE" "$GITHUB_SHA" 2>/dev/null)"; then
@@ -444,8 +464,8 @@ jobs:
         run: python -m unittest tests.test_recuperacion_producto_electoral -v
       - name: Probar reanudación automática de M08 huérfano
         run: python -m unittest tests.test_reanudacion_m08_huerfano -v
-      - name: Verificar geometría original INE 2025 en checkout
-        run: python -m unittest tests.test_national_ine_original_parts -v
+      - name: Verificar geometría original INE 2025 y un único origen de las fuentes en checkout (M-A1-09)
+        run: python -m unittest tests.test_national_ine_original_parts tests.test_arbol_fuentes_unico_origen -v
       - name: Probar legacy completo (T-707; la imagen de pruebas no lo trae)
         run: |
           python -m pip install --disable-pip-version-check PyYAML==6.0.2
@@ -506,7 +526,7 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=${{ github.event_name == 'pull_request' && '1' || '' }} --entrypoint python \
+          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e DDD_EN_PR=${{ github.event_name == 'pull_request' && '1' || '' }} -e DDD_ESTADO_VIVO=${{ github.event_name == 'schedule' && '1' || '' }} --entrypoint python \
             ddd-tests:${GITHUB_SHA} motor/herramientas/repartir_tests.py --grupos "$GRUPOS" --grupo ${{ matrix.grupo }} \
             2>&1 | tee ci-unittest.log
       - name: Probar runtime GerryChain aislado
@@ -535,6 +555,8 @@ jobs:
         run: python -m pip install --disable-pip-version-check PyYAML==6.0.2
       - name: Probar admisión y rechazos
         run: python -m unittest tests.test_territory_contract_admission -v
+      - name: Validar los contratos contra el esquema formal (M-A2-16)
+        run: python motor/herramientas/validar_esquema_json.py --todos
       - name: Emitir validaciones contractuales sin cálculo territorial
         run: |
           python - <<'PY'
@@ -705,7 +727,7 @@ jobs:
           DDD_EXIGE_PLAYWRIGHT: '1'  # T-623: sin Playwright los tests de navegador fallan, no se omiten
         run: |
           set -euo pipefail
-          python -m pip install --disable-pip-version-check -q "$(grep -E '^PyYAML==' operacion/requirements.lock)"
+          python -m pip install --disable-pip-version-check -q "$(grep -oE '^PyYAML==[^ ]+' operacion/requirements.lock)"
           # Todos los test_visor_v4* (un test nuevo de la web entra solo) y los demás tests de la batería que leen web/visor/v4/ o recorren web/visor/
           # (grep de «web/visor/v4» y «web/visor/» en pruebas/tests/, 23-11; lista en el registro). Más tests que lean la web: añadirlos aquí.
           python -m unittest discover -s pruebas/tests -t pruebas -p 'test_visor_v4*.py'
@@ -969,6 +991,8 @@ jobs:
         tests.test_publicacion_multiterritorio tests.test_t201_vigente_por_eleccion tests.test_t199_eleccion_registro_fecha
         tests.test_t126_registro_sin_mapa_350 tests.test_registro_escenarios tests.test_design_a_catalogo
         tests.test_promocion_automatica_catalogo
+        tests.test_t427_p75_aut_vivo tests.test_contrato_epoca_autonomica_vivo tests.test_t527_espejo_registro_vivo
+        tests.test_p40_consistencia_vivo tests.test_arbol_fuentes_unico_origen_vivo tests.test_informe_sombra_reglas_vivo
     steps:
       - name: Obtener código
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -986,6 +1010,7 @@ jobs:
         shell: bash
         env:
           DDD_SKIP_LEGACY_CHECK: '1'
+          DDD_ESTADO_VIVO: '1'  # M-A7-03: activa los módulos *_vivo (la mitad de estado vivo de las pruebas partidas)
         run: |
           set -o pipefail
           inicio=$(date +%s)
@@ -1032,6 +1057,66 @@ jobs:
           abierto="$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$titulo\" in:title" --json number --jq '.[0].number // empty')"
           cuerpo="La batería completa nocturna sobre main (${GITHUB_SHA}) no terminó en verde: ${RUN_URL}. «main en verde» no se cumple hasta que una batería completa sobre main termine en success."
           if [[ -n "$abierto" ]]; then gh issue comment "$abierto" --repo "$GITHUB_REPOSITORY" --body "$cuerpo"; else gh issue create --repo "$GITHUB_REPOSITORY" --title "$titulo" --body "$cuerpo"; fi
+
+  mutacion:
+    # M-A8-02: la mutación nocturna vigila la tasa con la que la suite caza fallos de frontera (suelo en pruebas/mutacion/umbral.json). Solo informa:
+    # `continue-on-error`, fuera de `pruebas` y de todo check obligatorio.
+    permissions: {contents: read}
+    needs: suite
+    if: ${{ github.event_name == 'schedule' && github.event.schedule == '23 2 * * *' && needs.suite.result == 'success' }}
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Construir entorno reproducible
+        run: docker build -f operacion/Dockerfile --pull -t "ddd-tests:${GITHUB_SHA}" .
+      - name: Mutación con suelo (el árbol va montado solo lectura; se muta una copia temporal)
+        shell: bash
+        run: |
+          set -o pipefail
+          : > "${RUNNER_TEMP}/resumen.md"
+          rc=0
+          docker run --rm -e DDD_SKIP_LEGACY_CHECK=1 -e GITHUB_STEP_SUMMARY=/resumen.md \
+            -v "${GITHUB_WORKSPACE}:/work:ro" -v "${RUNNER_TEMP}/resumen.md:/resumen.md" \
+            --entrypoint python "ddd-tests:${GITHUB_SHA}" \
+            /work/motor/herramientas/mutacion_nocturna.py --raiz /work --trabajadores 2 \
+            2>&1 | tee ci-mutacion.log || rc=$?
+          cat "${RUNNER_TEMP}/resumen.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
+
+  pesos:
+    # M-A8-16: re-mide los pesos del reparto con el log de ESTA batería. Solo informa: la PR con el JSON nuevo la abre una persona.
+    permissions:
+      actions: read
+      contents: read
+    needs: suite
+    if: ${{ github.event_name == 'schedule' && github.event.schedule == '23 2 * * *' && needs.suite.result == 'success' }}
+    continue-on-error: true
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Obtener código
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Re-medir pesos desde los logs de suite (1 a 6) y dejar el informe en el resumen
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          cp pruebas/tests/tiempos_ci.json "${RUNNER_TEMP}/tiempos_ci.json"
+          python3 motor/herramientas/tiempos_ci.py --actualizar --run "${GITHUB_RUN_ID}" --repo "${GITHUB_REPOSITORY}" \
+            --salida "${RUNNER_TEMP}/tiempos_ci.json" --tests pruebas/tests | tee "${RUNNER_TEMP}/pesos.txt"
+          {
+            echo "## Pesos de la CI re-medidos con el log de este run"
+            echo '```'; cat "${RUNNER_TEMP}/pesos.txt"; echo '```'
+            echo "Para aplicarlos en una PR propia: \`python motor/herramientas/tiempos_ci.py --actualizar --run ${GITHUB_RUN_ID}\`."
+          } >> "$GITHUB_STEP_SUMMARY"
 
   cierre_comprobar:
     # T-379 PR 4 (D-143/D-147, diseño P00 §7): la IA de cierre solo se abre si el job `resultado` de «P00 Campaña» falló (apartados o
@@ -1220,6 +1305,68 @@ jobs:
             git pull --rebase origin main
           done
           exit 1
+
+  tableros_cola:
+    # M-A9GOB-10: cada lunes, solo lectura. (1) Las PR que cita la «Cola real» del plan siguen abiertas: solo avisa, porque el plan lo edita únicamente el planificador.
+    # (2) Los tableros (Mapa de CLAUDE.md, temas «Estado por recoger» y fecha de ESTADO.md) no mienten: `test_tableros_vivos` con DDD_TABLEROS_VIVOS=1 (en las PR y en la
+    # nocturna esa clase se salta). Sin `continue-on-error` a nivel de job (un fallo del checkout o de la cola sí se ve en rojo); solo lo lleva el paso (2), por lo que explica su comentario.
+    # Nada de esto entra en `pruebas` ni en ningún check obligatorio.
+    if: ${{ github.event_name == 'schedule' && github.event.schedule == '17 5 * * 1' }}
+    permissions:
+      contents: read
+      pull-requests: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: PR de la cola del plan que ya no están abiertas
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          # Solo la sección «Cola real»; las filas que dicen «hecho(s)» citan PR ya fusionadas a propósito.
+          prs="$(sed -n '/^## Cola real/,/^## Propuestas/p' documentacion/PLAN.md | grep '^|' | grep -vi 'hecho' | grep -oE '#[0-9]{3,5}' | tr -d '#' | sort -un || true)"
+          if [[ -z "$prs" ]]; then
+            echo "::warning::No encuentro ninguna PR en la «Cola real» de documentacion/PLAN.md (¿cambió el título «## Cola real» o «## Propuestas», o la ruta del plan?): este paso no vigila nada hasta que se corrija"
+          fi
+          cerradas=""
+          for n in $prs; do
+            estado="$(gh api "repos/$GITHUB_REPOSITORY/pulls/$n" --jq '.state' 2>/dev/null || echo desconocido)"
+            [[ "$estado" == open ]] || cerradas="$cerradas #$n($estado)"
+          done
+          {
+            echo "### Cola real del plan"
+            echo "PR citadas: $(tr '\n' ' ' <<<"$prs")"
+            echo "No abiertas:${cerradas:- ninguna}"
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ -n "$cerradas" ]]; then
+            echo "::warning::La cola del plan cita PR que ya no están abiertas:$cerradas (avisa al planificador: solo él edita el plan)"
+          fi
+      - name: Tableros vivos (Mapa de CLAUDE.md, ESTADO.md; M-A9GOB-10)
+        # `continue-on-error` SOLO en este paso (nunca en el job): el rojo de un tablero (p. ej. ESTADO.md desfasado) es solo documental y no debe bloquear campañas. El run del lunes lleva el
+        # head_sha de main y `hechos_campana` (motor/herramientas/campana_estado.py; la lee el paso «Hechos de campaña» de p00-campana.yml con `actions/workflows/p90-automatico.yml/runs?head_sha=`)
+        # pone `ci_verde=False` ante cualquier run completado en failure de ese SHA (CI_NO_VERDE). El rojo no se pierde: queda visible como paso fallido, como `::warning::` y en el resumen del job.
+        continue-on-error: true
+        shell: bash
+        env:
+          DDD_TABLEROS_VIVOS: '1'
+        run: |
+          set -euo pipefail
+          rc=0
+          python -m unittest tests.test_tableros_vivos -v 2>&1 | tee "${RUNNER_TEMP}/tableros_vivos.log" || rc=$?
+          if [[ "$rc" -ne 0 ]]; then
+            fallan="$(grep -E '^(FAIL|ERROR): ' "${RUNNER_TEMP}/tableros_vivos.log" | sed -E 's/^(FAIL|ERROR): ([^ ]+).*/\2/' | tr '\n' ' ' || true)"
+            fallan="${fallan% }"
+            echo "::warning::Tableros vivos en rojo (rc=$rc; falla: ${fallan:-sin detalle, mira el log del paso}): corrige el Mapa de CLAUDE.md o los temas «Estado por recoger» y la fecha de documentacion/ESTADO.md (los edita el Coordinador). Solo avisa: no bloquea campañas ni el resto de la CI"
+            {
+              echo "### Tableros vivos en rojo"
+              echo "tests.test_tableros_vivos falló (rc=$rc; falla: ${fallan:-sin detalle}). El paso queda fallido pero no bloquea campañas ni el resto de la CI: lo corrige el Coordinador en documentacion/ESTADO.md o en el Mapa de CLAUDE.md."
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "$rc"
 
   medir_web:
     # T-440: a petición (repository_dispatch «medir-web»); solo lectura, sin escribir en el repositorio; único secreto, MEDICION_CDN (T-450).

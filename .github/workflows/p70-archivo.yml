@@ -1,6 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # FICHERO: p70-archivo.yml
-# VERSIÓN: 1.8.0
+# VERSIÓN: 1.8.1
+# CAMBIOS: 1.8.1 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`resolver_producto` 15, `acreditar` 30, `registrar` 30, `acreditar_registro` 30 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo.
+# ANTERIOR (1.8.0): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # CAMBIOS 1.8.0: acción nueva «P79 Publicar paquetes de fuentes de referencia» (job `publicar_paquete_referencia`): `motor/herramientas/publicar_paquete_referencia.py` baja de R2 los paquetes P10 de nac22 y nac51 (lista cerrada), comprueba que su bundle tiene el `package_sha256` del contrato y, con `simular` desmarcado, crea el release público `fuente-paquete-referencia-2025` (`contents: write` solo en ese job; no escribe en R2 ni en main). Ficha: documentacion/autorizaciones/2026-12-12_paquetes-fuentes-reproduccion.md. Las demás acciones, idénticas.
 # ANTERIOR (1.8.0): archivo/legacy/workflows/p70-archivo_v1.7.1_20261213.yml
 # VERSIÓN: 1.7.1
@@ -282,6 +284,7 @@ jobs:
     name: Resolver el producto electoral huérfano de un territorio
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read
@@ -488,6 +491,7 @@ jobs:
     if: ${{ !cancelled() && (inputs.confirm_recovery || needs.resolver_producto.outputs.recover == 'true') }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     permissions:
       contents: read
       actions: read
@@ -729,6 +733,7 @@ jobs:
     if: ${{ !cancelled() && needs.acreditar.result == 'success' && needs.validar_m08.result == 'success' && needs.validar_m08.outputs.decision == 'VALIDADO' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       registration_status: ${{ steps.persist.outputs.registration_status }}
       written_head: ${{ steps.persist.outputs.written_head }}
@@ -805,6 +810,7 @@ jobs:
     if: ${{ !cancelled() && needs.validar_m08.result == 'success' && needs.registrar.result == 'success' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       source_run_id: ${{ steps.verify.outputs.source_run_id }}
       artifact_name: ${{ steps.verify.outputs.artifact_name }}
