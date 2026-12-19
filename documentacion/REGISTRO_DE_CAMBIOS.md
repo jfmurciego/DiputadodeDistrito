@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1181
-Fecha: 2026-12-18
-Alcance: Auditoría — M02 escribe el texto de las pasarelas tal como se declara, sin la ruta del checkout (hallazgo H1 de la comprobación de equivalencia)
+Versión: 1.0.1188
+Fecha: 2026-12-19
+Alcance: Auditoría — Repetibilidad de P80: nueve fichas con ocho huellas medidas y una propuesta de lista ampliada, sin cambiar lo que P80 exige (M-A3-09)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-m02-texto-pasarela-declarado.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:8cb5a81f90b0b9bb198b80cd9db800fffc126dff
+Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-repetibilidad-p80.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:1381bfa15342a0a8025c17e71dd173ccf7c85520
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,13 @@ Anterior: git:8cb5a81f90b0b9bb198b80cd9db800fffc126dff
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1188 · [2026-12-18 — Auditoría — Repetibilidad de P80: nueve fichas con ocho huellas medidas y una propuesta de lista ampliada, sin cambiar lo que P80 exige (M-A3-09)](registro/2026-12-18_auditoria-repetibilidad-p80.md)
+- 1.0.1187 · [2026-12-18 — Auditoría — Reconstruir las entradas de M01 desde fuentes públicas y verificar su huella (M-A1-15)](registro/2026-12-18_auditoria-reconstruir-paquete-fuentes.md)
+- 1.0.1186 · [2026-12-18 — Auditoría — Totales oficiales independientes en 97 contratos Infoelectoral de las generales de 2023, con fuente y sha256 (M-A1-12)](registro/2026-12-18_auditoria-official-totals.md)
+- 1.0.1185 · [2026-12-18 — Auditoría — Matriz de pilas para M01-M05 y comprobación de la pila instalada (M-A3-06)](registro/2026-12-18_auditoria-matriz-pilas-m04-m05.md)
+- 1.0.1184 · [2026-12-18 — Auditoría — Mapa vivo/solo-test/muerto del motor, certificador retirado a legacy y tabla de capas con las versiones de las cabeceras (M-A3-14)](registro/2026-12-18_auditoria-mapa-vivo-muerto.md)
+- 1.0.1183 · [2026-12-18 — Auditoría — Informe «sombra» de divergencias de reglas: Deslinde `evaluar` frente a `validar_ejecucion` (M-A4CERT-11)](registro/2026-12-18_auditoria-informe-sombra-reglas.md)
+- 1.0.1182 · [2026-12-18 — Auditoría — Tres guardianes de calidad con trinquete: lint de workflows, lint mínimo de Python y rutas vivas en la documentación (M-A7-05, M-A8-09, M-A3-19)](registro/2026-12-18_auditoria-guardianes-lint-rutas.md)
 - 1.0.1181 · [2026-12-18 — Auditoría — M02 escribe el texto de las pasarelas tal como se declara, sin la ruta del checkout (hallazgo H1 de la comprobación de equivalencia)](registro/2026-12-18_auditoria-m02-texto-pasarela-declarado.md)
 - 1.0.1180 · [2026-12-18 — Auditoría — Un solo lector de geodatos en M02, M03 y M06, con registro del lector usado (M-A8-18)](registro/2026-12-18_auditoria-lector-geodatos-unico.md)
 - 1.0.1179 · [2026-12-18 — Motor de mapas — Control de aut14 de la medición de parches](registro/2026-12-18_claude-control-aut14.md)
