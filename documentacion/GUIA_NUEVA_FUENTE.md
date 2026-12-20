@@ -1,12 +1,12 @@
 <!--
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Guía para añadir una fuente electoral o un país de prueba
-FECHA: 2026-12-18
+FECHA: 2026-12-20
 ESTADO: candidato
-CAMBIOS: fichero nuevo.
+CAMBIOS: 1.1.0 — M-A1-06: la licencia de una fuente nueva incluye clasificar su proveedor en `PROVEEDORES` de `licencias_fuentes.py` y, si el paquete de datos abiertos parte de ella, nombrarla en `_licencias_fuentes` de `paquete_datos_abiertos.py`. 1.0.0 — fichero nuevo.
 MOTIVO: M-A1-17 (auditoría del 18-12-2026, C10 generalidad y C4 pruebas): cada fuente nueva copiaba la plantilla de otra sin saber qué ficheros tocar ni qué se le exige; esta guía lo deja escrito y medido.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/docs/GUIA_NUEVA_FUENTE_v1.0.0_20261220.md
 -->
 # Añadir una fuente electoral o un país de prueba
 
@@ -54,7 +54,7 @@ Se suma un 7.º fichero solo si el test usa `skip*` o `expectedFailure` (`prueba
 - lo que un adaptador acepta hoy y no debería (hallazgos de la auditoría) se fija con `acepta="…"`: si alguien lo cierra, la prueba avisa para pasarlo a exigir el fallo.
 
 **Lo que esos 6 ficheros no hacen.** Conectar la fuente a la producción necesita, además: su contrato de elección (`motor/configuracion/contratos_infoelectoral.yaml` u otro),
-la huella del origen (`SHA256SUMS` junto a `datos/fuentes/…`), el catálogo de procedencia (`motor/orchestracion/catalogo_procedencia.json`), la entrada y la licencia de la fuente (`motor/orchestracion/fuentes_r2.json`, `motor/herramientas/licencias_fuentes.py`) y el
+la huella del origen (`SHA256SUMS` junto a `datos/fuentes/…`), el catálogo de procedencia (`motor/orchestracion/catalogo_procedencia.json`), la entrada y la licencia de la fuente (`motor/orchestracion/fuentes_r2.json`, `motor/herramientas/licencias_fuentes.py`; su proveedor y su clase, oficial o secundaria, van en `PROVEEDORES` de ese fichero: `test_licencias_informe` falla hasta que se clasifica y `python motor/herramientas/licencias_fuentes.py informe` dice de qué productos depende, con su licencia; si el paquete de datos abiertos parte de ella, `_licencias_fuentes` de `motor/herramientas/paquete_datos_abiertos.py` debe nombrarla en el `sources` de `datapackage.json`: la misma prueba compara ese `sources` con el informe) y el
 selector de adaptador de `.github/workflows/p10-fuentes.yml` (bash en línea, ruta protegida; H-A1-12 y M-A1-19). Eso es producción, no una fuente de prueba, y cambiar qué fuente vale para
 un territorio es decisión del propietario. Tampoco sustituye los totales oficiales independientes (H-A1-06): la batería solo prueba que el adaptador no acepta lo grosero.
 
