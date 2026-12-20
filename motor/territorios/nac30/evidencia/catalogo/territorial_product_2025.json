@@ -4,11 +4,11 @@
   "territory_id": "nac30",
   "territory_name": "Congreso Murcia",
   "edition": "2025",
-  "run_id": 47056274691,
-  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac30",
-  "artifact_sha256": "8581efd2a89ad39b937135ae277d70c60740d95a661685d25ae8eb5592056f41",
-  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
+  "run_id": 50632348872,
+  "artifact_name": "ddd-state-50632348872-M06-campaign-50632348872-1--01--nac30",
+  "artifact_sha256": "0bb78b1d9e50209cd5c60eb2542ceeaa3ff58b1618dcfcc533d8d067ebe9caf6",
+  "source_commit": "b10142c0e5747846c7c2b1b5d7c9ed87cda6c303",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac30/evidencia/generaciones_m06/47056274691.json"
+  "producer_manifest_path": "territorios/nac30/evidencia/generaciones_m06/50632348872.json"
 }
