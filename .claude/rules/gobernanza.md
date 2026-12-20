@@ -14,7 +14,9 @@ paths:
 # Gobernanza de ficheros versionados
 
 - Cada cambio de un fichero versionado sube su cabecera VERSIÓN (con FECHA, CAMBIOS, MOTIVO) y deja la copia
-  anterior en `archivo/legacy/` con ANTERIOR apuntando a ella. Lo comprueba `tests.test_r015_invariantes.GovernanceHeaders`.
+  anterior en `archivo/legacy/` con ANTERIOR apuntando a ella. Lo comprueba `tests.test_r015_invariantes.GovernanceHeaders` (17 ficheros fijos) y, en cada PR,
+  el guardián `motor/herramientas/comprobar_version_cambiada.py` (todo `.py` de `motor/` y `pruebas/` con cabecera; falla si cambia sin cambiar su VERSIÓN). Excepción
+  escrita en la entrada de registro de la propia PR: `Sin subir VERSIÓN: <ruta> — <motivo de al menos 10 caracteres>` (mudanzas de rutas, cambios mecánicos).
 - Los documentos `documentacion/MODULOS/*.md` declaran la versión activa del código (test de gobernanza R015).
 - T-545 (02-12): el registro ya no se copia a `archivo/legacy/docs`; su `Anterior:` es `git:<sha>` del último commit (el guardián comprueba que el commit existe). Solo rige para el registro: `GovernanceHeaders` y el resto de ficheros versionados siguen con copia en `archivo/legacy/`. Lo retirado de legacy (nadie lo citaba) está en `archivo/legacy/INDICE_RETIRADOS.tsv` con sha256 y se recupera con `git show <commit>:<ruta>`; `pruebas/tests/test_t545_legacy.py` vigila que no se cite un retirado.
 - El registro de cambios no se edita a mano: la entrada de cada PR va en `documentacion/registro/` y la numera un job de `main`

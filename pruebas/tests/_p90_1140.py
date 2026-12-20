@@ -1,8 +1,8 @@
-"""P90 1.14.0 (auditoría 19-12; M-A8-02, M-A8-16, M-A9GOB-10, M-A2-16, M-A7-03, M-A1-09): se deshace en memoria SOLO lo que añadió esa subida, para comparar
+"""P90 1.14.0 (auditoría 19-12; M-A8-02, M-A8-16, M-A9GOB-10, M-A2-16, M-A7-03, M-A1-09; y el 20-12 la guardia de VERSIÓN): se deshace en memoria SOLO lo que añadió esa subida, para comparar
 con las copias congeladas anteriores (`test_t366_p90_equivalencia`, `test_t379_2a_entorno_registro`, `test_t556_p90_entorno_publicacion`...).
 
 Lo que se deshace (tabla literal, cada pieza exactamente una vez): los jobs `mutacion`, `pesos` y `tableros_cola`; en `cambios`, las tres rutas del esquema del contrato
-en el filtro `contratos`; en `contratos`, el paso del esquema formal; en `guardian`, el módulo `test_arbol_fuentes_unico_origen` del paso de la geometría INE (y su nombre);
+en el filtro `contratos`; en `contratos`, el paso del esquema formal; en `guardian`, el módulo `test_arbol_fuentes_unico_origen` del paso de la geometría INE (y su nombre) y el paso de la guardia de VERSIÓN;
 en `suite`, el `-e DDD_ESTADO_VIVO` del `docker run`; en `estado_vivo`, los seis módulos `*_vivo` de `MODULOS` y la variable `DDD_ESTADO_VIVO`.
 
 Se aplica antes que los demás deshacer (lo engancha `_a704.deshacer_nombre`, el primero de la cadena). Idempotente: un documento sin el job `tableros_cola` (las copias
@@ -17,6 +17,7 @@ PASO_ESQUEMA = "Validar los contratos contra el esquema formal (M-A2-16)"
 PASO_GEOMETRIA_NUEVO = ("Verificar geometría original INE 2025 y un único origen de las fuentes en checkout (M-A1-09)",
                         "python -m unittest tests.test_national_ine_original_parts tests.test_arbol_fuentes_unico_origen -v")
 PASO_GEOMETRIA_VIEJO = ("Verificar geometría original INE 2025 en checkout", "python -m unittest tests.test_national_ine_original_parts -v")
+PASO_VERSION = "Guardián de la PR — un fichero versionado que cambia sube su VERSIÓN (auditoría 20-12)"
 DOCKER_ESTADO_VIVO = " -e DDD_ESTADO_VIVO=${{ github.event_name == 'schedule' && '1' || '' }}"
 MODULOS_VIVOS = (" tests.test_t427_p75_aut_vivo tests.test_contrato_epoca_autonomica_vivo tests.test_t527_espejo_registro_vivo"
                  " tests.test_p40_consistencia_vivo tests.test_arbol_fuentes_unico_origen_vivo tests.test_informe_sombra_reglas_vivo")
@@ -48,6 +49,8 @@ def deshacer(doc):
     g = _paso(p["jobs"]["guardian"], PASO_GEOMETRIA_NUEVO[0])
     assert g["run"] == PASO_GEOMETRIA_NUEVO[1], "el paso de geometría no es el de P90 1.14.0"
     g["name"], g["run"] = PASO_GEOMETRIA_VIEJO
+    guardian = p["jobs"]["guardian"]
+    guardian["steps"].remove(_paso(guardian, PASO_VERSION))
     s = next(x for x in p["jobs"]["suite"]["steps"] if "repartir_tests.py" in x.get("run", "") and "--grupo " in x.get("run", ""))
     s["run"] = _uno(s["run"], DOCKER_ESTADO_VIVO, "", "el -e DDD_ESTADO_VIVO del docker run de la suite")
     e = p["jobs"]["estado_vivo"]

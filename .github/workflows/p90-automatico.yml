@@ -1,8 +1,8 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: activo
 # VERSIÓN: 1.14.0
-# FECHA: 2026-12-19
-# CAMBIOS: 1.14.0 (auditoría 18-12; una sola subida con cinco propuestas archivadas en auditoria/propuestas_workflows/, ninguna ejecutada aún en un run real):
+# FECHA: 2026-12-20
+# CAMBIOS: 1.14.0 (auditoría 18-12; una sola subida con seis propuestas archivadas en auditoria/propuestas_workflows/, ninguna ejecutada aún en un run real):
 #   (1) M-A8-02 y M-A8-16: jobs nuevos `mutacion` y `pesos`, SOLO en la nocturna de main (`23 2 * * *`), tras `suite` en verde y con `continue-on-error` (informan; no entran en `pruebas`
 #       ni en ningún check obligatorio). `mutacion` ejecuta `motor/herramientas/mutacion_nocturna.py` dentro de la imagen de la suite con el árbol montado solo lectura (rojo si la tasa baja del
 #       suelo de `pruebas/mutacion/umbral.json`); `pesos` re-mide `pruebas/tests/tiempos_ci.json` con el log de esta batería (`tiempos_ci.py --actualizar`) y deja el informe en el resumen del job,
@@ -16,8 +16,12 @@
 #   (4) M-A7-03: `DDD_ESTADO_VIVO=1` solo donde el estado vivo es lo que se vigila: en la nocturna (el `docker run` de `suite` lo recibe únicamente con `schedule`; en PR y en push queda vacío y los seis
 #       módulos `*_vivo` se saltan, como hasta ahora) y en el job `estado_vivo` (push de robot a main, `continue-on-error`), que añade esos seis módulos a `MODULOS`.
 #   (5) M-A1-09: el paso del guardián que verifica la geometría original INE 2025 en checkout ejecuta también `tests.test_arbol_fuentes_unico_origen` (manifiesto único de las fuentes).
+#   (6) Hallazgo del 20-12 (la regla «cada cambio de un fichero versionado sube su VERSIÓN» solo la vigilaba `GovernanceHeaders`, y para 17 ficheros fijos): paso nuevo del guardián, solo en `pull_request`,
+#       tras el de la mudanza: `comprobar_version_cambiada.py --base "$BASE_SHA" --head "$HEAD_SHA" --modo exigir` (código de `main`, ya fusionado en #1690; solo `git` y la biblioteca estándar). Falla si un `.py` de
+#       `motor/` o `pruebas/` con cabecera cambia sin cambiar su VERSIÓN; la excepción es una línea `Sin subir VERSIÓN: <ruta> — <motivo>` en la entrada de registro de la propia PR. Falla en seguro si no hay base común
+#       en los 1000 commits traídos. En los últimos 150 commits de `main`, 47 de 48 cambios de código pasan; el que falla (#1679) no subió la VERSIÓN de un test. Se desactiva quitando el paso o con `--modo aviso`.
 #   Los demás jobs, idénticos. Cada job nuevo declara permisos mínimos y `timeout-minutes` (convención de M-A7-04).
-# MOTIVO 1.14.0: sin esta subida las pruebas de mutación y de estado vivo, la vigilancia de los tableros y la validación de contratos contra el esquema no corren en ningún job (ruta protegida: PR en borrador, `no-automerge`).
+# MOTIVO 1.14.0: sin esta subida las pruebas de mutación y de estado vivo, la vigilancia de los tableros, la validación de contratos contra el esquema y la guardia de VERSIÓN no corren en ningún job (ruta protegida: PR en borrador, `no-automerge`).
 # ANTERIOR (1.13.1): archivo/legacy/workflows/p90-automatico_v1.13.1_20261219.yml
 # CAMBIOS: 1.13.1 M-A8-03 (auditoría 18-12, PR de locks con hashes): el pin de PyYAML del job de la web se lee del lock con `grep -oE '^PyYAML==[^ ]+'` (da lo mismo con el lock actual y con uno con hashes, que añade ` \` al final de la línea); el resto, idéntico.
 # ANTERIOR (1.13.0): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
@@ -452,6 +456,16 @@ jobs:
           else
             echo "La PR no mueve ficheros a motor/ ni toca el mapa: sin comprobación de mudanza."
           fi
+      - name: Guardián de la PR — un fichero versionado que cambia sube su VERSIÓN (auditoría 20-12)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          # Sin base común dentro de los 1000 commits traídos, o sin poder leer un fichero cambiado, falla en seguro (como los coautores).
+          # Excepción: una línea `Sin subir VERSIÓN: <ruta> — <motivo de al menos 10 caracteres>` en la entrada de registro de la propia PR.
+          git fetch --no-tags --depth=1000 origin "$BASE_SHA" "$HEAD_SHA"
+          python motor/herramientas/comprobar_version_cambiada.py --base "$BASE_SHA" --head "$HEAD_SHA" --modo exigir
       - name: Auditar cabeceras y legacy en checkout
         run: python -m unittest tests.test_r015_invariantes.GovernanceHeaders -v
       - name: Probar SHA inmutable frente a avance de main

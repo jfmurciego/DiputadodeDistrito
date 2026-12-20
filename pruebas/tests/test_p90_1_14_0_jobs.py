@@ -15,6 +15,9 @@ MOTIVO: la 1.14.0 reúne cinco propuestas de workflow (M-A8-02, M-A8-16, M-A9GOB
   nadie lo ejecuta); que `DDD_TABLEROS_VIVOS` solo lo exporte el job semanal; y los bloques de shell nuevos, ejecutados de verdad bajo `bash -eo pipefail` con `docker`, `gh` y
   `tiempos_ci.py` simulados (lección 11-12: un bloque de shell nuevo sin su ejecución bajo pipefail muere en silencio). No cambia ningún criterio del motor.
   El workflow real se lee SIN deshacer nada; la capa `pruebas/tests/_p90_1140.py` (que deshace la 1.14.0 para las comparaciones con copias congeladas) se prueba al final.
+  La sexta pieza (20-12) es el paso «un fichero versionado que cambia sube su VERSIÓN» del guardián: se vigila que solo corra en `pull_request`, que reciba los SHA por `env` y no por
+  interpolación en el shell, que falle de verdad (sin `continue-on-error`, y dentro del `guardian` que alimenta a `pruebas`), y su bloque `run:` REAL se ejecuta bajo `bash -eo pipefail` contra un
+  origen de Git sintético (sin subir la VERSIÓN falla; subiéndola, con una exención escrita en el registro o sin tocar ficheros versionados pasa; sin base alcanzable no pasa en verde).
   Tras la revisión independiente: (1) el paso «Tableros vivos» de `tableros_cola` lleva `continue-on-error` (y solo él, nunca el job): el rojo de un tablero no debe dejar el run del lunes
   en failure, que `campana_estado.hechos_campana` (módulo real) leería como CI no verde y bloquearía campañas; el paso avisa con `::warning::` y en el resumen; (2) la cola vacía avisa;
   (3) los pasos que usan `gh` reciben `GH_TOKEN` y el `docker run` de `mutacion` pasa el resumen al contenedor (`-e GITHUB_STEP_SUMMARY`): los bloques se ejecutan con el entorno REAL del
@@ -40,6 +43,8 @@ import repartir_tests as rt  # noqa: E402
 WF = ROOT / ".github" / "workflows" / "p90-automatico.yml"
 TESTS = ROOT / "pruebas" / "tests"
 BASH = shutil.which("bash")
+GIT = shutil.which("git")
+GUARDIA_VERSION = ROOT / "motor" / "herramientas" / "comprobar_version_cambiada.py"
 GREP = shutil.which("grep")
 NOCTURNA = "github.event_name == 'schedule' && github.event.schedule == '23 2 * * *'"
 SEMANAL = "github.event_name == 'schedule' && github.event.schedule == '17 5 * * 1'"
@@ -324,6 +329,141 @@ class ContratosYGuardian(unittest.TestCase):
         self.assertTrue((TESTS / "test_arbol_fuentes_unico_origen.py").is_file())
 
 
+class GuardiaDeVersion(unittest.TestCase):
+    """Hallazgo del 20-12: la regla «cada cambio de un fichero versionado sube su VERSIÓN» solo la vigilaba `GovernanceHeaders`, y para 17 ficheros fijos."""
+
+    NOMBRE = "un fichero versionado que cambia sube su VERSIÓN"
+    FETCH = 'git fetch --no-tags --depth=1000 origin "$BASE_SHA" "$HEAD_SHA"'
+    ORDEN = 'python motor/herramientas/comprobar_version_cambiada.py --base "$BASE_SHA" --head "$HEAD_SHA" --modo exigir'
+
+    @classmethod
+    def setUpClass(cls):
+        cls.doc = cargar()
+        cls.job = cls.doc["jobs"]["guardian"]
+        cls.paso = paso(cls.job, cls.NOMBRE)
+
+    def test_solo_en_pull_request_y_con_los_sha_del_evento_por_env(self):
+        self.assertEqual(self.paso["if"], "${{ github.event_name == 'pull_request' }}")
+        self.assertEqual(self.paso["env"], {"BASE_SHA": "${{ github.event.pull_request.base.sha }}", "HEAD_SHA": "${{ github.event.pull_request.head.sha }}"})
+        self.assertNotIn("${{", self.paso["run"], "nada del evento se interpola en el shell: solo llega por `env`")
+
+    def test_trae_los_sha_y_exige_sin_dejar_pasar_un_fallo(self):
+        ordenes = [linea.strip() for linea in self.paso["run"].splitlines() if linea.strip() and not linea.strip().startswith("#")]
+        self.assertEqual(ordenes, [self.FETCH, self.ORDEN])
+        self.assertNotIn("continue-on-error", self.paso)
+        self.assertNotIn("continue-on-error", self.job)
+        self.assertNotIn("shell", self.paso, "sin `shell:` propio se ejecuta con `bash -e` del runner; no se cambia")
+
+    def test_va_despues_de_los_coautores_y_de_la_mudanza_y_su_fallo_tumba_pruebas(self):
+        nombres = [x["name"] for x in self.job["steps"]]
+        i = next(k for k, n in enumerate(nombres) if self.NOMBRE in n)
+        self.assertGreater(i, next(k for k, n in enumerate(nombres) if "Co-authored-by" in n))
+        self.assertGreater(i, next(k for k, n in enumerate(nombres) if "mudanza del motor" in n))
+        self.assertEqual(sum(self.NOMBRE in n for n in nombres), 1)
+        self.assertIn("guardian", self.doc["jobs"]["pruebas"]["needs"])
+        self.assertEqual(self.job["permissions"], {"contents": "read"})
+
+    def test_el_script_existe_y_acepta_las_opciones_que_el_paso_le_pasa(self):
+        self.assertTrue(GUARDIA_VERSION.is_file())
+        r = subprocess.run([sys.executable, str(GUARDIA_VERSION), "--help"], capture_output=True, text=True, encoding="utf-8")
+        self.assertEqual(r.returncode, 0, r.stderr)
+        for opcion in ("--base", "--head", "--modo", "exigir"):
+            self.assertIn(opcion, r.stdout)
+
+    def test_el_bloque_pasa_bash_n(self):
+        r = subprocess.run([BASH, "-n", "-c", self.paso["run"]], capture_output=True, text=True)
+        self.assertEqual(r.returncode, 0, r.stderr)
+
+
+def _git(cwd, *args):
+    r = subprocess.run([GIT, "-c", "user.name=prueba", "-c", "user.email=prueba@example.invalid", "-c", "commit.gpgsign=false", *args],
+                       cwd=cwd, text=True, encoding="utf-8", capture_output=True)
+    assert r.returncode == 0, f"git {' '.join(args)}: {r.stderr}"
+    return r.stdout.strip()
+
+
+class GuardiaDeVersionEjecutada(unittest.TestCase):
+    """El bloque `run:` REAL del paso, bajo `bash -eo pipefail`, con un clon de profundidad 1 (como `actions/checkout`) de un origen de Git sintético."""
+
+    CABECERA = '"""Fichero versionado de prueba.\n\nVERSIÓN: {v}\n"""\n'
+
+    @classmethod
+    def setUpClass(cls):
+        assert BASH and GIT, "bash y git son necesarios (T-707: sin saltos silenciosos)"
+        cls.paso = paso(cargar()["jobs"]["guardian"], GuardiaDeVersion.NOMBRE)
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.origen = Path(cls.tmp.name) / "origen"
+        cls.origen.mkdir()
+        herramientas = cls.origen / "motor" / "herramientas"
+        herramientas.mkdir(parents=True)
+        shutil.copy(GUARDIA_VERSION, herramientas / "comprobar_version_cambiada.py")
+        (herramientas / "x.py").write_text(cls.CABECERA.format(v="1.0.0") + "A = 1\n", encoding="utf-8")
+        (cls.origen / "datos").mkdir()
+        (cls.origen / "datos" / "d.json").write_text("{}\n", encoding="utf-8")
+        _git(cls.origen, "init", "-q", "-b", "main")
+        _git(cls.origen, "add", "-A")
+        _git(cls.origen, "commit", "-q", "-m", "base")
+        cls.base = _git(cls.origen, "rev-parse", "HEAD")
+        cls.ramas = {}
+        exencion = "## 2026-12-20 — Auditoría — prueba\n\n- Sin subir VERSIÓN: motor/herramientas/x.py — cambio de un comentario sin efecto en el código\n"
+        casos = {
+            "sin_subir": {"motor/herramientas/x.py": cls.CABECERA.format(v="1.0.0") + "A = 2\n"},
+            "sube": {"motor/herramientas/x.py": cls.CABECERA.format(v="1.1.0") + "A = 2\n"},
+            "exenta": {"motor/herramientas/x.py": cls.CABECERA.format(v="1.0.0") + "A = 2\n", "documentacion/registro/2026-12-20_prueba.md": exencion},
+            "solo_datos": {"datos/d.json": '{"a": 1}\n'},
+        }
+        for nombre, ficheros in casos.items():
+            _git(cls.origen, "checkout", "-q", "-b", nombre, cls.base)
+            for ruta, texto in ficheros.items():
+                (cls.origen / ruta).parent.mkdir(parents=True, exist_ok=True)
+                (cls.origen / ruta).write_text(texto, encoding="utf-8")
+            _git(cls.origen, "add", "-A")
+            _git(cls.origen, "commit", "-q", "-m", nombre)
+            cls.ramas[nombre] = _git(cls.origen, "rev-parse", "HEAD")
+        _git(cls.origen, "checkout", "-q", "main")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def correr(self, rama, base=None):
+        """Ejecuta el `run:` del paso con BASE_SHA y HEAD_SHA como los da GitHub; devuelve el proceso."""
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp = Path(tmp)
+            (tmp / "bin").mkdir()
+            (tmp / "bin" / "python").symlink_to(sys.executable)  # el runner tiene `python`; la imagen de la suite puede no tenerlo
+            _git(tmp, "clone", "-q", "--depth=1", f"file://{self.origen}", "checkout")
+            entorno = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+            entorno.update({"PATH": f"{tmp / 'bin'}:{os.environ['PATH']}", "PYTHONIOENCODING": "utf-8",
+                            "BASE_SHA": base or self.base, "HEAD_SHA": self.ramas[rama]})
+            self.assertEqual(set(self.paso["env"]), {"BASE_SHA", "HEAD_SHA"})
+            return subprocess.run([BASH, "-eo", "pipefail", "-c", self.paso["run"]], cwd=tmp / "checkout", env=entorno,
+                                  text=True, encoding="utf-8", capture_output=True)
+
+    def test_sin_subir_la_version_falla_y_nombra_el_fichero(self):
+        r = self.correr("sin_subir")
+        self.assertEqual(r.returncode, 1, r.stdout + r.stderr)
+        self.assertIn("::error file=motor/herramientas/x.py::", r.stdout)
+
+    def test_subiendola_pasa(self):
+        r = self.correr("sube")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("::error", r.stdout)
+
+    def test_con_la_exencion_escrita_en_el_registro_de_la_pr_pasa(self):
+        r = self.correr("exenta")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+        self.assertNotIn("::error", r.stdout)
+
+    def test_una_pr_que_no_toca_ficheros_versionados_pasa(self):
+        r = self.correr("solo_datos")
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+
+    def test_sin_base_alcanzable_no_pasa_en_verde(self):
+        r = self.correr("sube", base="0" * 40)
+        self.assertNotEqual(r.returncode, 0, "una base que no se puede traer no puede dar el paso por bueno")
+
+
 class TablerosVivos(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -561,6 +701,7 @@ class CapaDeshacer(unittest.TestCase):
         self.assertNotIn("esquema_contrato_territorio", yaml.safe_dump(sin))
         self.assertNotIn("M-A2-16", yaml.safe_dump(sin))
         self.assertNotIn("test_arbol_fuentes_unico_origen", yaml.safe_dump(sin["jobs"]["guardian"]))
+        self.assertNotIn("comprobar_version_cambiada", yaml.safe_dump(sin["jobs"]["guardian"]))
 
     def test_un_documento_sin_el_job_marcador_pasa_sin_cambios(self):
         sin = self.capa.deshacer(self.doc)
@@ -574,6 +715,11 @@ class CapaDeshacer(unittest.TestCase):
             pasos[:] = [p for p in pasos if p.get("name") != nombre]
             with self.subTest(sin=quitar[1]), self.assertRaises(AssertionError):
                 self.capa.deshacer(mezclado)
+        mezclado = copy.deepcopy(self.doc)
+        guardian = mezclado["jobs"]["guardian"]["steps"]
+        guardian[:] = [p for p in guardian if GuardiaDeVersion.NOMBRE not in p.get("name", "")]
+        with self.subTest(sin="el paso de la guardia de VERSIÓN"), self.assertRaises(AssertionError):
+            self.capa.deshacer(mezclado)
         mezclado = copy.deepcopy(self.doc)
         mezclado["jobs"]["estado_vivo"]["env"]["MODULOS"] = "tests.test_x"
         with self.assertRaises(AssertionError):
