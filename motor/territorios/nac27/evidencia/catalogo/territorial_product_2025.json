@@ -4,11 +4,11 @@
   "territory_id": "nac27",
   "territory_name": "Congreso Lugo",
   "edition": "2025",
-  "run_id": 47056274691,
-  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac27",
-  "artifact_sha256": "0ec2ace7e2ad8a8119b0495b2423b25e2d948999a89a79d3331c6fcfc66987b3",
-  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
+  "run_id": 50648908675,
+  "artifact_name": "ddd-state-50648908675-M06-campaign-50648908675-1--01--nac27",
+  "artifact_sha256": "c8e083a6f8d3531971041810fe99d058d3f1625b87effc26ea69a313de2e04b9",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac27/evidencia/generaciones_m06/47056274691.json"
+  "producer_manifest_path": "territorios/nac27/evidencia/generaciones_m06/50648908675.json"
 }

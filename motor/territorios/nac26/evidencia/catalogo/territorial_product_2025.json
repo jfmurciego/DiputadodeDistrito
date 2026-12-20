@@ -4,11 +4,11 @@
   "territory_id": "nac26",
   "territory_name": "Congreso La Rioja",
   "edition": "2025",
-  "run_id": 47144745368,
-  "artifact_name": "ddd-state-47144745368-M06-campaign-47144745368-1--01--nac26",
-  "artifact_sha256": "d355876e4d2c09df30e9c291ecd7f38478937afa8b9e805afb7d19e66ac72eba",
-  "source_commit": "e0c609600d3c000813bf23ae02abac3353280231",
+  "run_id": 50648908675,
+  "artifact_name": "ddd-state-50648908675-M06-campaign-50648908675-1--01--nac26",
+  "artifact_sha256": "b5b3256f6dd5f3503185430c75f6feeca3c3e33ae76d2e4d568e5d1b9b5d2a97",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac26/evidencia/generaciones_m06/47144745368.json"
+  "producer_manifest_path": "territorios/nac26/evidencia/generaciones_m06/50648908675.json"
 }
