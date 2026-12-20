@@ -132,6 +132,9 @@ def _connected_frontier_block(donor_nodes, bridge_nodes, receivers, dnodes, dpop
 
 
 def expose_flexible_residual_units(params_path):
+    from ddd_core.medicion_parches import apagado  # medición P36
+    if apagado("P36"):
+        return
     cfg = load_params_yaml(params_path)
     s4 = module_cfg(cfg, "modulo_04_generar_semillas", "step4_seed_districts")
     s2 = module_cfg(cfg, "modulo_02_construir_adyacencias", "step2_export_edges")
