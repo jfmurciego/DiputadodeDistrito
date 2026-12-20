@@ -512,6 +512,9 @@ def _normalize_unit_property_for_ogr(path):
 
 def _relieve_overcap_residuals(cfg, step, protected_nodes):
     """Cede secciones de R a núcleos U del mismo municipio si su distrito supera el techo."""
+    from ddd_core.medicion_parches import apagado  # medición P33/P34
+    if apagado("P33") or apagado("P34"):
+        return []
     output = require(step.get("out_geojson"), "Falta salida M04")
     graph_path = require(step.get("in_graph_json"), "Falta M04 grafo")
     id_field = require(step.get("id_field"), "Falta id")
@@ -591,6 +594,9 @@ def _dependent_enclave_population(nodes, adjacency, weights, municipality_index)
 def _with_dependent_enclaves(result, nodes, target, floor, cap, adjacency, weights, protected,
                              municipality_index):
     """Si residual + enclaves dependientes supera el techo, reintenta con un núcleo más."""
+    from ddd_core.medicion_parches import apagado  # medición P35
+    if apagado("P35"):
+        return result
     closed, residual, mode, gateways = result
     dependent = _dependent_enclave_population(nodes, adjacency, weights, municipality_index)
     if not dependent or sum(weights[n] for n in residual) + dependent <= cap:
