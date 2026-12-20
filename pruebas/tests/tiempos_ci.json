@@ -847,6 +847,7 @@
   "test_excepciones_datos_abiertos": 5.0,
   "test_excepciones_texto_publico": 0.5,
   "test_visor_v4_excepciones": 20.0,
-  "test_enlaces_comunidad": 0.3
+  "test_enlaces_comunidad": 0.3,
+  "test_p40_pip_fijado": 0.3
  }
 }
