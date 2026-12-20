@@ -1,0 +1,6 @@
+## 2026-12-20 — Motor de mapas — Retirar los parches de contrato que la medición dio como neutros (borrador)
+
+- **Causa.** La medición con control (runs 49354867587, 50067952404, 50615502611) dio la misma huella de mapa con y sin estos parches: P23 Fuengirola (nac29), P24 Águilas (nac30), P25 Cornellà (nac08), P26 San Fernando (nac11), P27 Cangas (nac36), P28 Mogán (nac35) y P60 (recargo de comarca de Aragón, aut02).
+- **Cambio.** Se quitan `population_floor_exempt_municipalities` y `population_floor_exempt_decisions` de los seis contratos `nacNN_2026.yaml` y `comarca_surcharge` pasa de 0,3 a 0,0 en `aut02_2025.yaml`, exactamente como en las variantes medidas. No se tocan P21 (aut01) ni P22 (aut14), que la medición dio como regla real, ni los gemelos `congreso350_*` (P29, no medibles con este método), ni los `*_2025.yaml` de las bases congeladas.
+- **Pruebas.** Las de contratos y exenciones en CI. La huella del mapa no cambia según la medición; el sha256 de cada contrato sí, así que hay que regenerar esos territorios (`DURABLE_LINEAGE_INCOMPATIBLE`).
+- **Riesgos.** Se retiran decisiones del propietario (D-6, 01-11 y 02-11): el mapa es el mismo sin ellas, pero dejan de estar declaradas. Los gemelos de congreso350 siguen con su exención hasta medirlos.
