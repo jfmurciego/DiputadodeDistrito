@@ -536,7 +536,45 @@
      "secciones": 34,
      "ganador": "PP"
     }
-   ]
+   ],
+   "excepciones": {
+    "circunscripcion": "Baleares",
+    "suelo_poblacion": 102842.01,
+    "contrato": "motor/territorios/nac07/config/nac07_2025.yaml",
+    "exenciones": [
+     {
+      "tipo": "particion",
+      "codigo": "07-C02",
+      "decidida_el": "2026-10-31",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 8,
+        "poblacion": 99005,
+        "ratio_media": 0.8183
+       }
+      ]
+     },
+     {
+      "tipo": "particion",
+      "codigo": "07-G01",
+      "decidida_el": "2026-10-31",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 9,
+        "poblacion": 93601,
+        "ratio_media": 0.7736
+       },
+       {
+        "distrito": 10,
+        "poblacion": 76968,
+        "ratio_media": 0.6361
+       }
+      ]
+     }
+    ]
+   }
   },
   "nac08": {
    "provincia": "Barcelona",
@@ -959,7 +997,28 @@
      "secciones": 59,
      "ganador": "PSC"
     }
-   ]
+   ],
+   "excepciones": {
+    "circunscripcion": "Barcelona",
+    "suelo_poblacion": 98555.052,
+    "contrato": "motor/territorios/nac08/config/nac08_2025.yaml",
+    "exenciones": [
+     {
+      "tipo": "municipio",
+      "codigo": "08073",
+      "nombre": "Cornellá de Llobregat",
+      "decidida_el": "2026-11-01",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 41,
+        "poblacion": 90076,
+        "ratio_media": 0.7769
+       }
+      ]
+     }
+    ]
+   }
   },
   "nac09": {
    "provincia": "Burgos",
@@ -1164,7 +1223,28 @@
      "secciones": 83,
      "ganador": "PP"
     }
-   ]
+   ],
+   "excepciones": {
+    "circunscripcion": "Cádiz",
+    "suelo_poblacion": 96966.91818181818,
+    "contrato": "motor/territorios/nac11/config/nac11_2025.yaml",
+    "exenciones": [
+     {
+      "tipo": "municipio",
+      "codigo": "11031",
+      "nombre": "San Fernando",
+      "decidida_el": "2026-11-01",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 8,
+        "poblacion": 94072,
+        "ratio_media": 0.8246
+       }
+      ]
+     }
+    ]
+   }
   },
   "nac12": {
    "provincia": "Castellón",
@@ -2762,7 +2842,28 @@
      "secciones": 83,
      "ganador": "PP"
     }
-   ]
+   ],
+   "excepciones": {
+    "circunscripcion": "Málaga",
+    "suelo_poblacion": 99321.25333333334,
+    "contrato": "motor/territorios/nac29/config/nac29_2025.yaml",
+    "exenciones": [
+     {
+      "tipo": "municipio",
+      "codigo": "29054",
+      "nombre": "Fuengirola",
+      "decidida_el": "2026-11-07",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 11,
+        "poblacion": 85136,
+        "ratio_media": 0.7286
+       }
+      ]
+     }
+    ]
+   }
   },
   "nac30": {
    "provincia": "Murcia",
@@ -2889,7 +2990,28 @@
      "secciones": 98,
      "ganador": "PP"
     }
-   ]
+   ],
+   "excepciones": {
+    "circunscripcion": "Murcia",
+    "suelo_poblacion": 101456.78461538462,
+    "contrato": "motor/territorios/nac30/config/nac30_2025.yaml",
+    "exenciones": [
+     {
+      "tipo": "municipio",
+      "codigo": "30003",
+      "nombre": "Águilas",
+      "decidida_el": "2026-11-02",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 7,
+        "poblacion": 36684,
+        "ratio_media": 0.3073
+       }
+      ]
+     }
+    ]
+   }
   },
   "nac31": {
    "provincia": "Navarra",
@@ -3228,7 +3350,35 @@
      "secciones": 75,
      "ganador": "PSOE"
     }
-   ]
+   ],
+   "excepciones": {
+    "circunscripcion": "Las Palmas",
+    "suelo_poblacion": 97396.655,
+    "contrato": "motor/territorios/nac35/config/nac35_2025.yaml",
+    "exenciones": [
+     {
+      "tipo": "municipio",
+      "codigo": "35012",
+      "nombre": "Mogán",
+      "decidida_el": "2026-11-01",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 8,
+        "poblacion": 61664,
+        "ratio_media": 0.5382
+       }
+      ]
+     },
+     {
+      "tipo": "particion",
+      "codigo": "35-G01",
+      "decidida_el": "2026-12-02",
+      "decidida_por": "propietario",
+      "distritos": []
+     }
+    ]
+   }
   },
   "nac36": {
    "provincia": "Pontevedra",
@@ -3315,7 +3465,28 @@
      "secciones": 62,
      "ganador": "PP"
     }
-   ]
+   ],
+   "excepciones": {
+    "circunscripcion": "Pontevedra",
+    "suelo_poblacion": 100587.9375,
+    "contrato": "motor/territorios/nac36/config/nac36_2025.yaml",
+    "exenciones": [
+     {
+      "tipo": "municipio",
+      "codigo": "36008",
+      "nombre": "Cangas",
+      "decidida_el": "2026-11-01",
+      "decidida_por": "propietario",
+      "distritos": [
+       {
+        "distrito": 8,
+        "poblacion": 88197,
+        "ratio_media": 0.7453
+       }
+      ]
+     }
+    ]
+   }
   },
   "nac37": {
    "provincia": "Salamanca",
