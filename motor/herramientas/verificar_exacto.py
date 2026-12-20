@@ -7,7 +7,7 @@ VERSIÓN: 1.1.0
 NOMBRE DE VERSIÓN: Verificador del exacto · SIN_CIERRE no es SIN_SOLUCION
 FECHA: 2026-12-20
 ESTADO: candidato
-CAMBIOS: 1.1.0 — (M-A3-04) reconoce el estado SIN_CIERRE del exacto 1.3.0 (el solver terminó una etapa sin plan y sin prueba de imposibilidad): nunca da 0
+CAMBIOS: 1.1.0 — (M-A3-04) reconoce el estado SIN_CIERRE del exacto 1.3.0 (sin plan y sin prueba de imposibilidad: la etapa terminó UNKNOWN, o el plan del modelo no lo acepta el núcleo): nunca da 0
   (no afirma nada que reproducir) y, con ≤ MAX_ATOMOS átomos, deja en el veredicto la evidencia que el solver no dio (hay reparto(s) válido(s), o
   no hay ninguno); un SIN_CIERRE cuya última etapa figura INFEASIBLE es incoherente (DIFIERE). SIN_SOLUCION, OPTIMO y MEJOR_VALIDO: sin cambios.
   1.0.0 — fichero nuevo.
@@ -27,7 +27,7 @@ QUÉ HACE: solo biblioteca estándar (no importa OR-Tools ni Deslinde al cargars
       presupuesto, solo se acepta si cada etapa iguala una cota inferior demostrable aquí (0 en los recuentos, 2·objetivo en el exceso,
       el resto de la división en el desvío) y, si no, se declara indecidible;
     · `SIN_SOLUCION`: ningún reparto cumple las reglas (enumeración); si el solver la dio como UNKNOWN y la enumeración la confirma, lo dice;
-    · `SIN_CIERRE` (exacto ≥ 1.3.0): el solver terminó sin plan y sin prueba; no hay nada que reproducir, así que siempre sale 2, con la evidencia de
+    · `SIN_CIERRE` (exacto ≥ 1.3.0): sin plan y sin prueba (etapa UNKNOWN, o plan del modelo rechazado por el núcleo); no hay nada que reproducir, así que siempre sale 2, con la evidencia de
       la enumeración cuando cabe (reparto(s) válido(s) hallados: el exacto no cerró un caso con solución; ninguno: la imposibilidad es cierta y la
       prueba es de la enumeración, no del solver); si la última etapa declarada es INFEASIBLE, el estado es incoherente y sale 1;
     · `MEJOR_VALIDO`: el plan es válido, sus valores cuadran y las etapas que el solver dio por cerradas son de verdad el óptimo del prefijo;
@@ -487,6 +487,9 @@ def _sin_cierre(inst, etapas, v, max_atomos, max_nodos):
     if max_atomos < inst.n:
         return _fin(v, INDECISO, None, f"SIN_CIERRE: el solver no cerró la etapa y {inst.n} átomos > {max_atomos}: sin enumeración que aporte evidencia "
                                        "(hace falta re-resolver con más tiempo o con otro solver)")
+    declarado = str(v.get("motivo_declarado") or "")
+    if declarado.startswith(RECHAZADO_POR_EL_NUCLEO):
+        v["notas"].append("el solver halló un plan y el núcleo lo rechazó: el modelo y el núcleo discrepan; este verificador usa las reglas del modelo y no puede juzgar cuál acierta")
     en = enumerar(inst, max_nodos)
     v["enumeracion"] = {k: en[k] for k in ("completo", "factibles", "mejor", "iguales", "nodos")}
     hallados = en["factibles"]

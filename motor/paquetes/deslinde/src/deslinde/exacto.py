@@ -8,10 +8,11 @@ NOMBRE DE VERSIÓN: Exacto D8 · sin plan no es sin solución
 FECHA: 2026-12-20
 ESTADO: candidato (Deslinde 1.2)
 CAMBIOS: 1.3.0 — (M-A3-04) sin plan, `estado` ya no dice siempre SIN_SOLUCION: SIN_SOLUCION solo si CP-SAT PROBÓ la imposibilidad (la etapa dio INFEASIBLE);
-  si la etapa terminó sin plan y sin prueba (UNKNOWN en su tope determinista) el estado es el nuevo SIN_CIERRE, con `motivo`. `info` gana `modelo_sha256`
+  si no hay plan y tampoco prueba (la etapa terminó UNKNOWN en su tope determinista, o el plan que dio el modelo no lo acepta el núcleo) el estado es el nuevo
+  SIN_CIERRE, con `motivo`. `info` gana `modelo_sha256`
   (sha256 de la serialización determinista del `CpModelProto` base, antes de la primera etapa: identidad del modelo, no entra en la huella). MODELO NO sube (1.1.0): el modelo
   y el plan de toda instancia con plan no cambian, y subirlo cambiaría la huella también donde nada cambió; la huella solo cambia donde el exacto daba SIN_SOLUCION
-  con la etapa en UNKNOWN (ahora SIN_CIERRE). INFEASIBLE, OPTIMO y MEJOR_VALIDO: idénticos.
+  sin prueba (etapa en UNKNOWN, o plan del modelo rechazado por el núcleo: ahora SIN_CIERRE). INFEASIBLE, OPTIMO y MEJOR_VALIDO: idénticos.
   1.2.0 — (T-561, D-223) HILOS = 4 → 1 y MODELO 1.0.0 → 1.1.0 (entra en la huella; HILOS no). TIEMPO_DETERMINISTA
   sigue en 60. Con 4 hilos el exacto no se repetía cuando una etapa no cerraba (T-558: Tarragona, Castellón, Badajoz,
   Cantabria); con 1 hilo, 50 de 50 ejecuciones iguales en los 20 territorios medidos.
@@ -48,8 +49,9 @@ QUÉ HACE:
   lo juzga además con la clave oficial, como a cualquier candidato.
   info: aplicable, motivo, estado (OPTIMO | MEJOR_VALIDO | SIN_SOLUCION | SIN_CIERRE | NO_APLICA), etapas [(nombre, estado, valor,
   cota)], átomos, modelo_sha256, versión de ortools; todo lo que cambia el plan entra en la huella de la competición.
-  SIN_SOLUCION = no hay plan porque CP-SAT probó la imposibilidad (etapa INFEASIBLE) o porque el plan del modelo no cumple el núcleo (con `motivo`);
-  SIN_CIERRE = no hay plan y tampoco prueba: la etapa terminó UNKNOWN en su tope determinista (no es un certificado de imposibilidad).
+  SIN_SOLUCION = no hay plan porque CP-SAT probó la imposibilidad (la etapa que falló terminó INFEASIBLE);
+  SIN_CIERRE = no hay plan y tampoco prueba (con `motivo`): la etapa terminó UNKNOWN en su tope determinista, o el plan que dio el modelo no lo acepta el
+  núcleo (el modelo y el núcleo discrepan). No es un certificado de imposibilidad.
 Necesita ortools (requirements-exacto.lock, con hashes): si aplica y no está, RuntimeError EXACTO_SIN_ORTOOLS (la
 competición falla; nunca se salta en silencio).
 """
@@ -418,7 +420,7 @@ def resolver(problema: Problema, reglas: Reglas, natural, pista: Mapping[str, st
             info["motivo"] = motivo
         return None, info
     if not valido(problema, reglas, plan):
-        info["estado"] = "SIN_SOLUCION"
+        info["estado"] = "SIN_CIERRE"  # el modelo y el núcleo discrepan: el solver halló plan y el núcleo lo rechaza, nada prueba que no exista otro
         info["motivo"] = "el plan del modelo no cumple el núcleo"
         return None, info
     info["estado"] = "OPTIMO" if len(etapas) == len(ETAPAS) and all(

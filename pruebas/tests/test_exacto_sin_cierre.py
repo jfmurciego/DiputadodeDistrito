@@ -10,7 +10,7 @@ CAMBIOS: fichero nuevo.
 MOTIVO: H-A3-04: con 196 átomos, K=7 y un tope determinista pequeño, `exacto.resolver` devolvía SIN_SOLUCION en una instancia que SÍ tiene solución
   (la cadena de 196 unidades de 100 habitantes parte en 7 distritos de 28): el estado decía «no hay plan» cuando solo era «no lo encontré», y quien leía
   el informe no podía distinguirlo de una imposibilidad probada. Ahora SIN_SOLUCION exige que CP-SAT haya probado la imposibilidad (etapa INFEASIBLE);
-  sin plan y sin prueba es SIN_CIERRE, con su motivo. Estas pruebas fijan eso, que la huella no cambia donde nada cambió y que el verificador
+  sin plan y sin prueba (etapa UNKNOWN, o plan del modelo que el núcleo rechaza) es SIN_CIERRE, con su motivo. Estas pruebas fijan eso, que la huella no cambia donde nada cambió y que el verificador
   independiente (`verificar_exacto`) no confunde los dos estados.
 """
 from __future__ import annotations
@@ -171,10 +171,11 @@ class ResolverDelSolverAlEstado(unittest.TestCase):
         self.assertEqual(info["estado"], "SIN_SOLUCION")
         self.assertNotIn("motivo", info)
 
-    def test_plan_que_el_nucleo_rechaza_sigue_siendo_sin_solucion_con_su_motivo(self):
+    def test_plan_que_el_nucleo_rechaza_es_sin_cierre_con_su_motivo(self):
+        # el solver halló plan y el núcleo no lo acepta: el modelo y el núcleo discrepan, y nada prueba que no exista otro plan
         plan, info = self.resolver({f"u{i}": "X0" for i in range(4)}, self.CERRADAS)  # un solo distrito con K=2
         self.assertIsNone(plan)
-        self.assertEqual((info["estado"], info["motivo"]), ("SIN_SOLUCION", "el plan del modelo no cumple el núcleo"))
+        self.assertEqual((info["estado"], info["motivo"]), ("SIN_CIERRE", "el plan del modelo no cumple el núcleo"))
 
     def test_con_plan_nada_cambia(self):
         plan, info = self.resolver(self.PLAN_VALIDO, self.CERRADAS)
@@ -371,6 +372,14 @@ class VerificadorDelSinCierre(unittest.TestCase):
         self.assertEqual(v["enumeracion"]["factibles"], 0)
         self.assertIsNone(v["testigo"])
         self.assertIn("la prueba es de la enumeración, no del solver", v["notas"][0])
+
+    def test_un_plan_del_modelo_rechazado_por_el_nucleo_lo_dice_en_las_notas(self):
+        declarado = {**bloque("SIN_CIERRE", ResolverDelSolverAlEstado.CERRADAS), "motivo": "el plan del modelo no cumple el núcleo"}
+        v = ve.verificar(ve.Instancia(rejilla()), declarado, None)
+        self.assertEqual((v["codigo"], v["estado_verificado"]), (ve.INDECISO, None))
+        self.assertIn("el modelo y el núcleo discrepan", v["notas"][0])
+        sin_motivo = ve.verificar(ve.Instancia(rejilla()), bloque("SIN_CIERRE", ResolverDelSolverAlEstado.CERRADAS), None)
+        self.assertNotIn("discrepan", " ".join(sin_motivo["notas"]))
 
     def test_nunca_sale_con_0(self):
         for nombre, datos, opciones in (("con reparto", rejilla(), {}), ("sin reparto", self.ESTRELLA, {}),
