@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1200
+Versión: 1.0.1201
 Fecha: 2026-12-20
-Alcance: Auditoría — La matriz de publicabilidad P01–P09 se calcula por máquina y nunca da PASS sin pruebas (M-A4CERT-08)
+Alcance: Motor de mapas — Resultado de P41 y P33/P34 en la medición de parches
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-evaluar-publicabilidad.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:f27abbbb2302ee8bbdc190efd309c62c646df97c
+Cambios/motivo: entrada documentacion/registro/2026-12-20_claude-p33-p41-resultado.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:4e3e0e080573de6dfd1ba9f062826d27aa77254a
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:f27abbbb2302ee8bbdc190efd309c62c646df97c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1201 · [2026-12-20 — Motor de mapas — Resultado de P41 y P33/P34 en la medición de parches](registro/2026-12-20_claude-p33-p41-resultado.md)
 - 1.0.1200 · [2026-12-20 — Auditoría — La matriz de publicabilidad P01–P09 se calcula por máquina y nunca da PASS sin pruebas (M-A4CERT-08)](registro/2026-12-20_auditoria-evaluar-publicabilidad.md)
 - 1.0.1199 · [2026-12-20 — Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)](registro/2026-12-20_auditoria-oro-casos-retenidos.md)
 - 1.0.1198 · [2026-12-20 — Motor de mapas — Controles de la medición de parches](registro/2026-12-20_claude-controles-medicion.md)
