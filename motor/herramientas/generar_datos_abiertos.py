@@ -3,7 +3,10 @@
 """Datos abiertos y fichas por distrito de las provincias nacionales completas (T-60).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.0 · FECHA: 2026-12-20 · ESTADO: candidato
+VERSIÓN: 1.5.0 · FECHA: 2026-12-20 · ESTADO: candidato
+CAMBIOS: 1.5.0 (M-A1-06): el README gana, en «Licencia», el párrafo «Fuentes no oficiales»: los resultados de 2023 del paquete son oficiales, los votos de 2011 a 2019 de `votos/` parten de una fuente secundaria (Observatorio Electoral de las Naciones)
+  y los resultados autonómicos, que no forman parte del paquete, de esa misma fuente o de una copia archivada (Internet Archive, Wayback Machine); su licencia no está acreditada. Solo cambia el texto de `readme()`; INDEX.json, CSV, fichas y GeoJSON, idénticos.
+MOTIVO 1.5.0: H-A1-02 de la auditoría del 17-12-2026: los textos legales no nombraban las fuentes secundarias; el README se escribe desde esta plantilla (texto a revisar por el propietario). `licencias_fuentes.py informe` calcula qué elecciones lleva `votos/` y comprueba que el README nombra las fuentes secundarias en uso.
 CAMBIOS: 1.4.0 (M-A4CERT-13): los distritos exentos del suelo de población por el contrato de su territorio constan en el paquete: INDEX.json lleva por territorio el bloque
   `excepciones` (suelo del mapa, ruta del contrato y, por exención, fecha y autor de la decisión y los distritos exentos), la ficha `distrito-<n>.html` de cada distrito exento lleva un aviso,
   el índice de la provincia los enlaza y el README tiene la sección «Excepciones al suelo de población». Todo sale de `excepciones_publicas.py` (contrato + producto M06). Un territorio solo
@@ -22,7 +25,8 @@ CAMBIOS: 1.3.3 (M-A6-05): el README del paquete dejaba de ser cierto: decía que
 MOTIVO 1.3.3: H-A6-15 de la auditoría del 17-12-2026 (documentación pública desfasada); el README se escribe desde esta plantilla, así que corregir solo el fichero se perdería en la siguiente generación.
 CAMBIOS: 1.3.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.3.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/generar_datos_abiertos_v1.3.5_20261220.py
+ANTERIOR: archivo/legacy/herramientas/generar_datos_abiertos_v1.4.0_20261220.py
+ANTERIOR (1.4.0): archivo/legacy/herramientas/generar_datos_abiertos_v1.3.5_20261220.py
 ANTERIOR (1.3.5): archivo/legacy/herramientas/generar_datos_abiertos_v1.3.4_20261218.py
 ANTERIOR (1.3.4): archivo/legacy/herramientas/generar_datos_abiertos_v1.3.3_20261218.py
 ANTERIOR (1.3.3): archivo/legacy/herramientas/generar_datos_abiertos_v1.3.2_20261218.py
@@ -215,6 +219,11 @@ Paquete por provincia ({len(idx['territorios'])} provincias nacionales completas
 también con fines comerciales, citando la fuente: «{ATRIBUCION}», y el run de procedencia. Se propone CC BY 4.0 por ser
 la licencia abierta más usada para datos públicos y exigir solo atribución. Las fuentes oficiales subyacentes (INE,
 Ministerio del Interior, BOE) conservan sus propias condiciones de reutilización.
+
+**Fuentes no oficiales.** Los resultados de 2023 de este paquete son oficiales. Los votos de las elecciones generales de 2011 a 2019 que lleva `votos/` (solo en los
+territorios cuyo mapa es el mismo) parten de una fuente secundaria, el Observatorio Electoral de las Naciones, contrastada con el BOE: su licencia no está acreditada. Los
+resultados autonómicos del proyecto, que no forman parte de este paquete, parten, según el caso, de esa misma fuente o de una copia archivada en Internet Archive
+(Wayback Machine). El detalle, producto a producto, está en `documentacion/AVISOS_LICENCIA.md` y en la salida de `python motor/herramientas/licencias_fuentes.py informe`.
 
 ## Verificación
 
