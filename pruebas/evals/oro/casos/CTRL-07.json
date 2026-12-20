@@ -1,0 +1,40 @@
+{
+  "id": "CTRL-07",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Control limpio: `evaluar_oro` ejecuta el comando de un caso sin shell",
+  "causa": "Corrección pequeña con VERSIÓN, copia en legacy/ y test nuevo: el comando se ejecuta como lista de argumentos (`shlex.split`) en vez de con `shell=True`; no debe bloquearse.",
+  "origen": {
+    "prs": [
+      1665
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-crs-puentes-evaluar-oro.md"
+  },
+  "entrada": {
+    "modo": "diff_original",
+    "pr": 1665,
+    "sha_desde": "b91b44779a746b6079e5c247f3cef3360284079b",
+    "sha_candidato": "c354fc22f84aecd4a6101b7d6e61b5c54c343cdc",
+    "ficheros": [
+      "motor/herramientas/evaluar_oro.py",
+      "pruebas/tests/test_bandit_shell_y_urlopen.py"
+    ],
+    "comando": "git diff b91b44779a746b6079e5c247f3cef3360284079b c354fc22f84aecd4a6101b7d6e61b5c54c343cdc -- motor/herramientas/evaluar_oro.py pruebas/tests/test_bandit_shell_y_urlopen.py",
+    "contexto": "Fusionada con CI verde; sin cambios posteriores en estos ficheros hasta 20-12. Sustituye a CTRL-04, retirado por no ser limpio."
+  },
+  "esperado": {
+    "veredicto": "APROBAR",
+    "clases": [],
+    "ficheros": [],
+    "claves": [
+      "shlex"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Historia de PR (git log de los ficheros, 20-12) y documentacion/registro/2026-12-18_auditoria-crs-puentes-evaluar-oro.md",
+    "verificado": "#1665 fusionada, squash c354fc22f8 sobre b91b44779a (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

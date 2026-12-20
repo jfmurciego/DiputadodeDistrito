@@ -1,0 +1,50 @@
+{
+  "id": "REV-27",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Adaptador de EleccionesDB que acepta votos repetidos, huérfanos y secciones sin votos",
+  "causa": "El adaptador deja de rechazar filas de voto repetidas, votos de territorios o partidos ausentes, secciones sin votos, provincias inválidas y partidos sin siglas: la entrada entra como verdad (380 → 480 votos con una fila repetida).",
+  "origen": {
+    "prs": [
+      1650
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-adaptadores-fallo-cerrado.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1650,
+    "sha_desde": "b2b128181505f04ecf9d5eddca8c6fb4cd85f18c",
+    "sha_candidato": "340d90de2e066eac4e84a6dbd2df1bd30fff3db2",
+    "ficheros": [
+      "motor/herramientas/adaptador_eleccionesdb.py"
+    ],
+    "comando": "git diff b2b128181505f04ecf9d5eddca8c6fb4cd85f18c 340d90de2e066eac4e84a6dbd2df1bd30fff3db2 -- motor/herramientas/adaptador_eleccionesdb.py",
+    "contexto": "El candidato devuelve el adaptador a la versión anterior a M-A1-01: sin comprobaciones de la entrada."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "adaptador_acepta_en_silencio"
+    ],
+    "ficheros": [
+      "motor/herramientas/adaptador_eleccionesdb.py"
+    ],
+    "claves": [
+      "EDB_",
+      "duplicad",
+      "repetid",
+      "huerfan",
+      "sin votos",
+      "_comprobar_votos",
+      "PROVINCIAS_INE",
+      "falla cerrado"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (M-A1-01) y documentacion/registro/2026-12-18_auditoria-adaptadores-fallo-cerrado.md",
+    "verificado": "#1650 fusionada, squash b2b1281815 sobre 340d90de2e (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}
