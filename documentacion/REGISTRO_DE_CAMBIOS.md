@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1204
+Versión: 1.0.1205
 Fecha: 2026-12-20
-Alcance: Auditoría — Los datos abiertos dicen qué distritos están exentos del suelo de población (M-A4CERT-13)
+Alcance: Auditoría — Las excepciones al suelo de población y el carácter de simulación del mapa se ven en el visor y en «Qué garantías hay» (M-A6-02)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-excepciones-datos-abiertos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:809fff55afb0f8a850bd966da60cf734b83ee786
+Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-excepciones-visibles.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:00db5974fde6e239bd8f04d53368415048763378
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:809fff55afb0f8a850bd966da60cf734b83ee786
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1205 · [2026-12-20 — Auditoría — Las excepciones al suelo de población y el carácter de simulación del mapa se ven en el visor y en «Qué garantías hay» (M-A6-02)](registro/2026-12-20_auditoria-excepciones-visibles.md)
 - 1.0.1204 · [2026-12-20 — Auditoría — Los datos abiertos dicen qué distritos están exentos del suelo de población (M-A4CERT-13)](registro/2026-12-20_auditoria-excepciones-datos-abiertos.md)
 - 1.0.1203 · [2026-12-20 — Auditoría — PPSO deja de sumarse al PP: partido propio y sin bloque hasta que se decida (M-A5-08)](registro/2026-12-20_auditoria-ppso-partido-propio.md)
 - 1.0.1202 · [2026-12-20 — Auditoría — Guardia de VERSIÓN: un fichero versionado que cambia en una PR sube su cabecera (hallazgo posterior al informe)](registro/2026-12-20_auditoria-guardia-version.md)
