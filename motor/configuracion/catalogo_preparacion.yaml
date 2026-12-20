@@ -63,21 +63,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 47557396352
-        stage: M08
+        run_id: 50615502611
+        stage: M06
       preparation_evidence:
-        run_id: 47557396352
-        artifact_name: ddd-source-package-aut02-2025-47557396352
+        run_id: 50615502611
+        artifact_name: ddd-source-package-aut02-2025-50615502611
         artifact_sha256: e02112f9c9dc0526ca35b8f2ef6e2c748a9715b064b9fa69a8e7aa5db6a03f6c
         package_sha256: 5ccab3dbdc8fd629312e8c91dca8ae4ebf02c1d9ba32c52324d1c3573c7b2c00
-        receipt_path: territorios/aut02/evidencia/fuentes_territoriales/2025/2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375/47557396352/receipt.json
+        receipt_path: territorios/aut02/evidencia/fuentes_territoriales/2025/2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375/50615502611/receipt.json
         territorial_identity_sha256: 2fdc39e5b356c1b3464934a47c793b6c00779c068121c791f6e18fde6c433375
         compatibility_report_sha256: ee4d1b29aec0c213318da413f225e68b9f9b5544648fb7b88b0861688f53f2da
         compatibility_identity_sha256: f00b80419465e89743733da53f35ef3afa02d7a9c6d54161563276834de3070c
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       generation_enabled: true
 - territory_id: aut03
   name: Principado de Asturias
@@ -603,21 +603,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43752121775
-        stage: M08
+        run_id: 50615502611
+        stage: M06
       preparation_evidence:
-        run_id: 43747089801
-        artifact_name: ddd-source-package-aut16-2025-43747089801
-        artifact_sha256: 2a82c96399054be8fb2553e0ab19d5bfad24855904eb23c2ea2cd0945860f49b
+        run_id: 50615502611
+        artifact_name: ddd-source-package-aut16-2025-50615502611
+        artifact_sha256: d9338753da2c0df7003fc5f56c055298086b7705e9164f63d6b7a5adb7b7938e
         package_sha256: 8d487ba8cc73c393a03638b3bb908772d1d427692eb674d82e5480642fe8b228
-        receipt_path: territorios/aut16/evidencia/fuentes_territoriales/2025/02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922/43747089801/receipt.json
+        receipt_path: territorios/aut16/evidencia/fuentes_territoriales/2025/02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922/50615502611/receipt.json
         territorial_identity_sha256: 02bb7e6fcc210b403cd60eed8eb73dbbcf90e14c051b796bd99fc7872e5aa922
         compatibility_report_sha256: 52a66295b4b22a6217b78b06dee8096b6d67384b06a0b8eaa10ed626ea5920d3
         compatibility_identity_sha256: 66bfd2ad3354a1ae6ddbb6a9da37335a38e680538a1173007c657d2d6315613d
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2024
         section_year: 2024
-        source_commit: 23aeea46e7844e71f429dd94ba5ab21c2b3a828b
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       evidence:
         electoral_source: territorios/aut16/evidencia/fuentes_electorales/2025/832897e0caeadcac133c221a4b07b2d41c90b75f9f72ef151f2f39b0c9c9aae5/43751710017/receipt.json
         prepared_source_pair: territorios/aut16/evidencia/pares_fuentes/2025/b07dcb41b181aa826b6ef9224e3c9fa6d7e58f4500c2eec0e2e371b440037164.json
@@ -831,21 +831,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 46998529785
+        run_id: 50615502611
         stage: M06
       preparation_evidence:
-        run_id: 46998529785
-        artifact_name: ddd-source-package-nac03-2025-46998529785
-        artifact_sha256: 38e6fff5cd6a9dfa95834dc955b8a2bef2cadd7f3e396cbed06c9b101a4ad4de
+        run_id: 50615502611
+        artifact_name: ddd-source-package-nac03-2025-50615502611
+        artifact_sha256: faff6f3fef3979e89201997a6d4e47c40fc7633716fd209fcc0e81d1dce2a84a
         package_sha256: 7e856a4e3f527fd15d48991a37ca0ffd5c56fd90963cf9f29a3076b877c05d63
-        receipt_path: territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/46998529785/receipt.json
+        receipt_path: territorios/nac03/evidencia/fuentes_territoriales/2025/0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e/50615502611/receipt.json
         territorial_identity_sha256: 0ec436f67b4d6a4092f65024baddf8b138262ceef128a81388dc18c16d6e433e
         compatibility_report_sha256: a7717cd6efd46339dcd0cc121f98fe3f480a21b368d3cea505240a1705ab5d17
         compatibility_identity_sha256: 4e22a2cb7cddbd06b4f63cb10ff252d0820b3adba4e2f04f87feab1212812add
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       evidence:
         territorial_product: territorios/nac03/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac03/evidencia/catalogo/generation_preflight_2025.json
@@ -975,21 +975,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 46998529785
+        run_id: 50615502611
         stage: M06
       preparation_evidence:
-        run_id: 46998529785
-        artifact_name: ddd-source-package-nac07-2025-46998529785
-        artifact_sha256: 3c30237fc16c128426a37d1ae93780d300a16598e122a3c5a9af2c7ce002b5e9
+        run_id: 50615502611
+        artifact_name: ddd-source-package-nac07-2025-50615502611
+        artifact_sha256: 910d31ac07f139cc6e36c6d1ba624806266091ba9165c6a15b02715a47acae38
         package_sha256: 325ea9318eafd942458c649af2b46cd4aae9cb9a87a51e6408f7991f2f879c40
-        receipt_path: territorios/nac07/evidencia/fuentes_territoriales/2025/aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299/46998529785/receipt.json
+        receipt_path: territorios/nac07/evidencia/fuentes_territoriales/2025/aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299/50615502611/receipt.json
         territorial_identity_sha256: aeb1e448c0a7f4d7982169dfdaeacc83f2d83302942629fe63eceef26a186299
         compatibility_report_sha256: 76bc06b920b6f75fdadadc049159d3f268b36e1b3a20531943c6ae6ca28e5ceb
         compatibility_identity_sha256: 7cc396aaea12e8cf612e284c53c227c70791db5764624e5a02770f75f3d23cf4
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       evidence:
         territorial_product: territorios/nac07/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac07/evidencia/catalogo/generation_preflight_2025.json
@@ -1119,21 +1119,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 46998529785
+        run_id: 50615502611
         stage: M06
       preparation_evidence:
-        run_id: 46998529785
-        artifact_name: ddd-source-package-nac11-2025-46998529785
-        artifact_sha256: e91cc970526360c0086cfc69ee702a4a718460dc03564d1421b03a70b29ca5fc
+        run_id: 50615502611
+        artifact_name: ddd-source-package-nac11-2025-50615502611
+        artifact_sha256: 080ac6f478642a9b0d1aef8796a8edb64d3b259301b6f1250e64c75dca7497f6
         package_sha256: 17d632dffca2adbadb41591a76f97ec5fc883f6d8bab80d72cea7c10068e6bc3
-        receipt_path: territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/46998529785/receipt.json
+        receipt_path: territorios/nac11/evidencia/fuentes_territoriales/2025/6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756/50615502611/receipt.json
         territorial_identity_sha256: 6ac7c1c03acd5260e4fd0b235577304867c8a1a124c66f8c3a9cacf0693ed756
         compatibility_report_sha256: 953aea91d70faea2cab976b533b06cb75c2e588c04b263fc9ff4a8ab3febec60
         compatibility_identity_sha256: 647f4e9517871fea0f018dc167f388a5a567677e9ad0b9a72052e73d28965f71
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 5064d50801c41fb814ab1f5f004fa05e0326366b
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       evidence:
         territorial_product: territorios/nac11/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac11/evidencia/catalogo/generation_preflight_2025.json
@@ -1767,21 +1767,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 47186701552
+        run_id: 50615502611
         stage: M06
       preparation_evidence:
-        run_id: 47186701552
-        artifact_name: ddd-source-package-nac29-2025-47186701552
-        artifact_sha256: 62bd166fad1b894aa0df1c8d051786d1a5afeac85d3f0ba0c77f041cb5afda28
+        run_id: 50615502611
+        artifact_name: ddd-source-package-nac29-2025-50615502611
+        artifact_sha256: e9757b1dce5d766eb4e553f0e9875374922950a3cae9a3fb2f0c0fef2a05beac
         package_sha256: eeaab02da5571fef1f45d03b986d2e36f538d6011c793e794929dde4adc56ad8
-        receipt_path: territorios/nac29/evidencia/fuentes_territoriales/2025/6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e/47186701552/receipt.json
+        receipt_path: territorios/nac29/evidencia/fuentes_territoriales/2025/6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e/50615502611/receipt.json
         territorial_identity_sha256: 6bdb67b38d24ef41773509922fa244dc54092f9dfd93deda09ef0c966e72482e
         compatibility_report_sha256: c22f96a561d3348923b9696ff2c490dc374ccbb8cad4b5eeba48371b827fe4ed
         compatibility_identity_sha256: 4d1e0b6eae031ddc4a2f01ec88b6792144204b4b7d358234c60a560424b3e655
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 9a0407e5dd3a621e208dd7d8841d1e6f08c354b0
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       evidence:
         territorial_product: territorios/nac29/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac29/evidencia/catalogo/generation_preflight_2025.json
@@ -1803,21 +1803,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 47056274691
+        run_id: 50615502611
         stage: M06
       preparation_evidence:
-        run_id: 47056274691
-        artifact_name: ddd-source-package-nac30-2025-47056274691
-        artifact_sha256: e5db36976174c2086b754134706f658cb14d232a5c21708425535aee868b93a0
+        run_id: 50615502611
+        artifact_name: ddd-source-package-nac30-2025-50615502611
+        artifact_sha256: 7b3ddc272baea8ef81fc0ea20734fecb30e83724f0468085497d973e9a0169d3
         package_sha256: 007f3d30f2835b68d1c438027c5ceb140cc078832ba5e7f59d7babc18cd59564
-        receipt_path: territorios/nac30/evidencia/fuentes_territoriales/2025/174fb077a275bb4e86eeae4cc93dc444b80dad88bb0c73812811304429059483/47056274691/receipt.json
+        receipt_path: territorios/nac30/evidencia/fuentes_territoriales/2025/174fb077a275bb4e86eeae4cc93dc444b80dad88bb0c73812811304429059483/50615502611/receipt.json
         territorial_identity_sha256: 174fb077a275bb4e86eeae4cc93dc444b80dad88bb0c73812811304429059483
         compatibility_report_sha256: 1852f84769a6e8e625391d4fae76dc41ef4cb9e2ffb95daa5f4918b0f1ac56da
         compatibility_identity_sha256: 5f892e3b89152a043d7fdc985c6bfb62f11b2a37df741841daba04cd6c447ddf
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 0f1fd5a55097dd660fb0935dd8dff3c311e2597f
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       evidence:
         territorial_product: territorios/nac30/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac30/evidencia/catalogo/generation_preflight_2025.json
@@ -1983,21 +1983,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 47272988089
+        run_id: 50615502611
         stage: M06
       preparation_evidence:
-        run_id: 47272988089
-        artifact_name: ddd-source-package-nac35-2025-47272988089
-        artifact_sha256: c543597de99c756ef5305479f360d5a00d0fa11176b9508653859a26d7a6da0e
+        run_id: 50615502611
+        artifact_name: ddd-source-package-nac35-2025-50615502611
+        artifact_sha256: 10f1ad2da972b58ebc58c51ddd34bcd8bd68962e7373102e21e955316742c7a1
         package_sha256: 4774fa9b5f6efde218be9931ba2f71939b5dd97f8a6a68499441c6a9ee068856
-        receipt_path: territorios/nac35/evidencia/fuentes_territoriales/2025/45e856874aabc77b5a57b62e9a0c8807cee423fab9603ce214430fa72ba122d2/47272988089/receipt.json
+        receipt_path: territorios/nac35/evidencia/fuentes_territoriales/2025/45e856874aabc77b5a57b62e9a0c8807cee423fab9603ce214430fa72ba122d2/50615502611/receipt.json
         territorial_identity_sha256: 45e856874aabc77b5a57b62e9a0c8807cee423fab9603ce214430fa72ba122d2
         compatibility_report_sha256: a65569447db9747cd88ec11d53e589e9df9a99a2dfaf6e35bb0d44eaebc5af8b
         compatibility_identity_sha256: 9768895145a3e2529ed54484299f1bf56d24dc8ae4f6e6a71ddfb5f3cc820037
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 8ebbd649f88c0583a655f6687cea1620694bf379
+        source_commit: b91b44779a746b6079e5c247f3cef3360284079b
       evidence:
         territorial_product: territorios/nac35/evidencia/catalogo/territorial_product_2025.json
         generation_preflight: territorios/nac35/evidencia/catalogo/generation_preflight_2025.json
