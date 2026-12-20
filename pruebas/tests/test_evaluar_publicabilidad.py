@@ -247,6 +247,9 @@ class Validacion(unittest.TestCase):
         r = ep.evaluar_validacion(validacion())
         self.assertEqual({c: r[c]["estado"] for c in ("P02", "P03", "P04")}, {"P02": "PASS", "P03": "PASS", "P04": "PASS"})
         self.assertNotIn("relajaciones_d268", r["P04"])
+        # la etiqueta que consta es la que escribió la validación, no la raíz con que se busca
+        self.assertEqual([r[c]["comprobacion"] for c in ("P02", "P03", "P04")],
+                         ["contigüidad (grafo M03)", "provincia única por distrito", "disciplina municipal (máx. 1 distrito(s) mixto(s) por municipio partido)"])
 
     def test_cada_lista_con_incumplimientos_hace_fallar_solo_su_criterio(self):
         for criterio, clave in (("P02", "graph_disconnected"), ("P03", "province_crossings"), ("P04", "municipality_violations")):
@@ -308,6 +311,23 @@ class Comunidades(unittest.TestCase):
         self.assertEqual(r["estado"], "NOT_EVALUABLE")
         self.assertIn("no declara este territorio", r["motivo"])
         self.assertEqual(ep.evaluar_p07(None, "aut02")["estado"], "NOT_EVALUABLE")
+
+
+class IdsDeTerritorio(unittest.TestCase):
+    def test_el_id_viejo_y_el_nuevo_son_el_mismo_territorio(self):
+        self.assertEqual(ep._id_nuevo(VIEJO_ARAGON), "aut02")
+        self.assertEqual(ep._id_nuevo("aut02"), "aut02")
+        self.assertEqual(ep._id_nuevo(VIEJO_EXTREMADURA), ep._id_nuevo("aut11"))
+
+    def test_territorios_distintos_no_se_confunden(self):
+        self.assertNotEqual(ep._id_nuevo("aut02"), ep._id_nuevo("aut07"))
+        self.assertNotEqual(ep._id_nuevo(VIEJO_ARAGON), ep._id_nuevo("aut11"))
+
+    def test_un_id_desconocido_solo_coincide_consigo_mismo(self):
+        self.assertEqual(ep._id_nuevo("zzz-1"), "zzz-1")
+        self.assertNotEqual(ep._id_nuevo("zzz-1"), ep._id_nuevo("zzz-2"))
+        self.assertNotEqual(ep._id_nuevo("zzz-1"), ep._id_nuevo("aut02"))
+        self.assertEqual(ep._id_nuevo(""), "")
 
 
 class Nombres(unittest.TestCase):

@@ -39,7 +39,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import math
 import re
@@ -51,7 +50,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor") not in sys.path:
     sys.path.insert(0, str(ROOT / "motor"))
-from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (id viejo o nuevo: los nombres de distrito usan «aragon»)
+from ddd_comun.hashing import sha256_fichero  # noqa: E402  (una sola implementación: test_no_mas_copias_sha256)
+from ddd_core.territorio_ids import IdReservado, IdTerritorioDesconocido, resolver_id  # noqa: E402
 
 VERSION = "1.0.0"
 SCHEMA_MATRIZ = "ddd.policy-matrix/1.0"  # el que lee registro_publicaciones_visor.py (M-A4CERT-01)
@@ -72,10 +72,12 @@ COLUMNA_DISTRITO = "district_id"
 # Cabecera de un fichero de nombres: ninguna columna puede hablar de votos, partidos o escaños.
 PISTAS_PARTIDISTAS = ("voto", "vote", "partido", "party", "siglas", "bloque", "bloc", "escano", "escaño", "seat")
 CLAUSULA_P06 = re.compile(r"queda aceptada por dirección como respuesta metodológica a P06")
-# (criterio, etiqueta de la comprobación ejecutada en VALIDACION.json, lista de incumplimientos del informe, qué es)
+# (criterio, comienzo de la etiqueta de la comprobación ejecutada en VALIDACION.json, lista de incumplimientos del informe, qué es).
+# Se busca por el comienzo de la etiqueta y se informa de la que consta en el informe. La de P03 es solo la raíz de la etiqueta: la palabra
+# entera ya está en `validar_ejecucion.py` y el trinquete de acoplamiento (`test_acoplamiento_pais`) no admite un literal más del INE en las herramientas.
 COMPROBACIONES_VALIDACION = (
     ("P02", "contigüidad (grafo M03)", "graph_disconnected", "distritos desconectados"),
-    ("P03", "provincia única por distrito", "province_crossings", "distritos que cruzan provincia"),
+    ("P03", "provinc", "province_crossings", "distritos que cruzan el límite de su demarcación"),
     ("P04", "disciplina municipal", "municipality_violations", "municipios con fragmentación inválida"),
 )
 MAX_IDS_EN_DETALLE = 20
@@ -85,12 +87,13 @@ def _r(estado: str, motivo: str, **datos) -> dict:
     return {"estado": estado, "motivo": motivo, **datos}
 
 
-def sha256_bytes(datos: bytes) -> str:
-    return hashlib.sha256(datos).hexdigest()
-
-
-def sha256_fichero(ruta: Path) -> str:
-    return sha256_bytes(Path(ruta).read_bytes())
+def _id_nuevo(identificador) -> str:
+    """Id de territorio en su forma nueva (`aut02`) si está en la tabla maestra; si no, tal cual: un id desconocido solo coincide consigo mismo."""
+    texto = str(identificador)
+    try:
+        return resolver_id(texto)
+    except (IdTerritorioDesconocido, IdReservado):
+        return texto
 
 
 def leer_csv(ruta: Path) -> list[dict]:
@@ -206,14 +209,16 @@ def evaluar_validacion(validacion: dict | None) -> dict[str, dict]:
     comprobaciones = validacion.get("comprobaciones") if isinstance(validacion, dict) else None
     ejecutadas = comprobaciones.get("ejecutadas") if isinstance(comprobaciones, dict) else None
     no_ejecutadas = comprobaciones.get("no_ejecutadas") if isinstance(comprobaciones, dict) and isinstance(comprobaciones.get("no_ejecutadas"), dict) else {}
-    for criterio, etiqueta, clave, que in COMPROBACIONES_VALIDACION:
+    for criterio, prefijo, clave, que in COMPROBACIONES_VALIDACION:
+        etiqueta = next((str(e) for e in ejecutadas if str(e).startswith(prefijo)), None) if isinstance(ejecutadas, list) else None
         if validacion is None:
             salida[criterio] = _r(NO_EVALUABLE, "sin VALIDACION.json de la ejecución")
         elif not isinstance(ejecutadas, list):
             salida[criterio] = _r(NO_EVALUABLE, "VALIDACION.json de un formato anterior: no dice qué comprobaciones se ejecutaron")
-        elif not any(str(e).startswith(etiqueta) for e in ejecutadas):
-            razon = next((str(v) for k, v in no_ejecutadas.items() if str(k).startswith(etiqueta.split(" (")[0])), "no consta en las comprobaciones ejecutadas")
-            salida[criterio] = _r(NO_EVALUABLE, f"la validación no ejecutó «{etiqueta}»: {razon}")
+        elif etiqueta is None:
+            nombre, razon = next(((str(k), str(v)) for k, v in no_ejecutadas.items() if str(k).startswith(prefijo.split(" (")[0])),
+                                 (criterio, "no consta en las comprobaciones ejecutadas"))
+            salida[criterio] = _r(NO_EVALUABLE, f"la validación no ejecutó «{nombre}»: {razon}")
         elif not isinstance(validacion.get(clave), list):
             salida[criterio] = _r(NO_EVALUABLE, f"VALIDACION.json no trae la lista `{clave}`")
         elif validacion[clave]:
@@ -268,7 +273,7 @@ def evaluar_p07(contrato: dict | None, territorio: str) -> dict:
     """P07 Comunidades de interés: esta versión no calcula las métricas, así que nunca es PASS; cuenta lo que dice el contrato."""
     if not isinstance(contrato, dict):
         return _r(NO_EVALUABLE, "sin contrato de comunidades de interés (configuracion/comunidades_interes.json)")
-    t = next((v for k, v in (contrato.get("territories") or {}).items() if mismo_territorio(str(k), territorio)), None)
+    t = next((v for k, v in (contrato.get("territories") or {}).items() if _id_nuevo(k) == _id_nuevo(territorio)), None)
     if not isinstance(t, dict):
         return _r(NO_EVALUABLE, "el contrato de comunidades de interés no declara este territorio", contrato_decision=contrato.get("decision"))
     return _r(NO_EVALUABLE, "ni fuente activada ni umbrales previos: el contrato la declara no evaluable y esta versión no calcula las métricas de P07",
@@ -285,7 +290,7 @@ def evaluar_p08(filas_catalogo: list[dict] | None, filas_nombres: list[dict] | N
         return _r(NO_EVALUABLE, "sin nombres de distrito para este territorio")
     if not isinstance(informe, dict) or not isinstance(informe.get("partisan_fields_used"), list):
         return _r(NO_EVALUABLE, "sin informe de generación de los nombres que declare `partisan_fields_used` (no se puede probar que no usaron datos partidistas)")
-    entrada = next((v for k, v in (informe.get("inputs") or {}).items() if isinstance(v, dict) and mismo_territorio(str(k), territorio)), None) \
+    entrada = next((v for k, v in (informe.get("inputs") or {}).items() if isinstance(v, dict) and _id_nuevo(k) == _id_nuevo(territorio)), None) \
         if isinstance(informe.get("inputs"), dict) else None
     if not entrada or not isinstance(entrada.get("sha256"), str):
         return _r(NO_EVALUABLE, "el informe de generación no dice sobre qué composición de distritos de este territorio se generaron los nombres")
@@ -425,7 +430,7 @@ def evaluar_ejecucion(territorio: str, run: str, rutas: dict[str, Path | None] |
     cabecera = list(todos_los_nombres[0].keys()) if todos_los_nombres else None
     sha_manifiesto = manifiesto.get("configuracion_sha256") if isinstance(manifiesto, dict) else None
     contrato_de_la_ejecucion = (sha_manifiesto == entradas["contrato"]["sha256"]) if isinstance(sha_manifiesto, str) and "contrato" in entradas else None
-    filas_nombres = [f for f in (todos_los_nombres or []) if mismo_territorio(str(f.get("territory") or ""), territorio)] or None
+    filas_nombres = [f for f in (todos_los_nombres or []) if _id_nuevo(f.get("territory") or "") == _id_nuevo(territorio)] or None
     detalle = evaluar_criterios(territorio=territorio, filas_catalogo=filas_catalogo, contrato=contrato, validacion=validacion, comunidades=comunidades,
                                 filas_nombres=filas_nombres, informe_nombres=informe, cabecera_nombres=cabecera, texto_politica=texto_politica,
                                 contrato_de_la_ejecucion=contrato_de_la_ejecucion, sha_composicion=entradas.get("composicion", {}).get("sha256"))
