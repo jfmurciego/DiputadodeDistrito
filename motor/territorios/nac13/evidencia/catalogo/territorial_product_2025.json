@@ -4,11 +4,11 @@
   "territory_id": "nac13",
   "territory_name": "Congreso Ciudad Real",
   "edition": "2025",
-  "run_id": 46998529785,
-  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac13",
-  "artifact_sha256": "98f248406a8e77faa813da1dcb71b5226abf9414335a5618ddc75f5b82494f2e",
-  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "run_id": 50637180726,
+  "artifact_name": "ddd-state-50637180726-M06-campaign-50637180726-1--01--nac13",
+  "artifact_sha256": "c39ee463d10cf7317ce32a8858c05cfc0fabd03098ae5f651d1a7b01ab3d814e",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac13/evidencia/generaciones_m06/46998529785.json"
+  "producer_manifest_path": "territorios/nac13/evidencia/generaciones_m06/50637180726.json"
 }

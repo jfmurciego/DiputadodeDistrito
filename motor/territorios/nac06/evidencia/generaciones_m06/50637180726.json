@@ -1,0 +1,130 @@
+{
+  "artifacts": {
+    "audit": {
+      "artifact_id": 802750268475342,
+      "artifact_name": "ddd-audit-50637180726-campaign-50637180726-1--01--nac06",
+      "artifact_sha256": "2da18dc9887cec749cd427491c9ddb4a5edd778021e84497e1f2690de0ab3616",
+      "run_id": 50637180726,
+      "size_in_bytes": 2471
+    },
+    "m04": {
+      "artifact_id": 1053594280149056,
+      "artifact_name": "ddd-state-50637180726-M04-campaign-50637180726-1--01--nac06",
+      "artifact_sha256": "3be3d08ce4040527765a5da0d3a17d7f4214d0a9c961f60147dbcbf2ae993173",
+      "run_id": 50637180726,
+      "size_in_bytes": 92560458
+    },
+    "m05": {
+      "artifact_id": 2349944880252400,
+      "artifact_name": "ddd-state-50637180726-M05-campaign-50637180726-1--01--nac06",
+      "artifact_sha256": "859432dd445f025411d95dd60d4d11654e2fb2c9409f53ba914cd96896ba3637",
+      "run_id": 50637180726,
+      "size_in_bytes": 93580212
+    },
+    "m06": {
+      "artifact_id": 1512064397740173,
+      "artifact_name": "ddd-state-50637180726-M06-campaign-50637180726-1--01--nac06",
+      "artifact_sha256": "55f36ed4e088d1abd7b0dee77f0191c4610ab7f345f8aad90e8b007f3ed4106c",
+      "run_id": 50637180726,
+      "size_in_bytes": 95939872
+    }
+  },
+  "certification": {
+    "audit_files": {
+      "block_causes.json": {
+        "sha256": "67771c798ab4c7fd51025aad59b41b5af41db9af48b746ec16d1831ed9e5beb6",
+        "size_in_bytes": 369
+      },
+      "nac06_2025_m06_contiguedad_geometrica.json": {
+        "sha256": "048d2bc8fd7af88c6e540206673d90400fb87b113fded5bee3a32b48b05e9103",
+        "size_in_bytes": 5664
+      },
+      "optimization_execution.json": {
+        "sha256": "61602fc54eff71d7051f13e0bc124c921bda121a7b441aa93d57482af3e9d2cc",
+        "size_in_bytes": 648
+      },
+      "production_status.json": {
+        "sha256": "81d75fc6208372be0763eacd2b217ff5c7769a6526112a7234267acf5f018fe6",
+        "size_in_bytes": 1405
+      }
+    },
+    "decision": "PASS",
+    "production_status_sha256": "81d75fc6208372be0763eacd2b217ff5c7769a6526112a7234267acf5f018fe6",
+    "stage": "M06_INDEPENDENT_GEOMETRIC_AUDIT"
+  },
+  "contract": {
+    "path": "territorios/nac06/config/nac06_2025.yaml",
+    "sha256": "085b983c4bdc14989fbd51655030286f12ccbfebbbee5f2f6db270e814ac18b8"
+  },
+  "execution": {
+    "candidate_count": 0,
+    "checkpoint_run_id": null,
+    "fallback": false,
+    "fallback_reason": null,
+    "from_stage": "M01",
+    "gerrychain_entrypoint": null,
+    "mode": "execute",
+    "optimization_algorithm_effective": "Canónico",
+    "optimization_algorithm_requested": "Canónico",
+    "optimization_evidence_sha256": "24f6f3640e0350c77fe2e862587a7ad7b89bc336189513be57a919f64a872367",
+    "p30": {
+      "cadenas": 10,
+      "estado": "P30_GANA_OTRO_PLAN",
+      "funcion": "D8",
+      "ganador": "pulido",
+      "generador": "pulido",
+      "huella_resultado": "f05dc0a593a69ca9d4ddef8901c88b96924cc78060c06e52acbaacfe9a7ed8ae",
+      "metricas": {
+        "canonico": {
+          "desvio_max": 0.015603881801986004,
+          "fuera_tolerancia": 0,
+          "violaciones_duras": 0
+        },
+        "ganador": {
+          "desvio_max": 0.07477204561342844,
+          "fuera_tolerancia": 0,
+          "violaciones_duras": 0
+        }
+      },
+      "motor": "motor2",
+      "motor2_fingerprint": "43fd141012ff73cb91e3c92e1ae764b8e360bb2047fe91fe26afc504c7352528",
+      "p30_sha256": "71a927a4b288b27bb0572a2b2ad6ca39f247591f6f8cf44a089cba0a55fd186f",
+      "rehacer_m06": true
+    },
+    "portfolio_proof": null,
+    "require_unique_hashes": false,
+    "to_stage": "M06"
+  },
+  "identity": {
+    "checkout_sha": "b91b44779a746b6079e5c247f3cef3360284079b",
+    "edition": "2025",
+    "territory_id": "nac06",
+    "territory_name": "Congreso Badajoz",
+    "workflow_name": "P00 Campaña",
+    "workflow_run_attempt": 1,
+    "workflow_run_id": 50637180726,
+    "workflow_sha": "b91b44779a746b6079e5c247f3cef3360284079b"
+  },
+  "inputs": {
+    "checkpoint_artifact": null,
+    "checkpoint_run_id": null,
+    "m04_artifact": {
+      "artifact_id": 1053594280149056,
+      "artifact_name": "ddd-state-50637180726-M04-campaign-50637180726-1--01--nac06",
+      "artifact_sha256": "3be3d08ce4040527765a5da0d3a17d7f4214d0a9c961f60147dbcbf2ae993173",
+      "run_id": 50637180726,
+      "size_in_bytes": 92560458
+    },
+    "source_manifest_sha256": "473775dcbd5df9f8bc8d109a013c8b3ecc3078bf381a1a130cd45b8af250a4c8",
+    "source_package_artifact": {
+      "artifact_id": 1806921537943558,
+      "artifact_name": "ddd-source-package-nac06-2025-50637180726",
+      "artifact_sha256": "66b62b467f806bbf8ae0e38c6277c16dd1e5cfb9ff68e0ccf5e3119b622d13b6",
+      "run_id": 50637180726,
+      "size_in_bytes": 90488417
+    }
+  },
+  "manifest_sha256": "2c2386e63abd2794cab6b7d1c5580b66d322f0553ac4251f1529537a3f3a71ff",
+  "record_type": "run_time",
+  "schema": "ddd.territorial-generation-manifest/1.0"
+}
