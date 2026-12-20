@@ -2729,6 +2729,62 @@
    "secciones": 1223,
    "sha256_csv": "8dad1d04c7e716166f831eb8aa4b4b4c16f1c1621364837b9f70145816cf38b8",
    "territorio": "aut14"
+  },
+  "aut02/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/aut02_50615502611.csv",
+   "secciones": 1463,
+   "sha256_csv": "2b07bc5cc1e92f45aa4d3ad3cb87c0b730a45a9d71f064bc232933bb8a8f5611",
+   "territorio": "aut02"
+  },
+  "aut16/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/aut16_50615502611.csv",
+   "secciones": 1713,
+   "sha256_csv": "63c90d7ce5664357e4885e50a10908937df91bbf742d57d1787aa194f84a33d5",
+   "territorio": "aut16"
+  },
+  "nac03/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/nac03_50615502611.csv",
+   "secciones": 1238,
+   "sha256_csv": "b3cea1164d44c1b445eca60a8c22cd31adbd2527f948d3bb6c2eb7e9c53ba99d",
+   "territorio": "nac03"
+  },
+  "nac07/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/nac07_50615502611.csv",
+   "secciones": 674,
+   "sha256_csv": "0de05cbc2792967bd8c0ed31bb841bc9f757186771f8cc3dbd013099d1b9d0d6",
+   "territorio": "nac07"
+  },
+  "nac11/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/nac11_50615502611.csv",
+   "secciones": 923,
+   "sha256_csv": "03708c255251998dc5352bdbc428581a09d8543a72a74ed0d36f49f1dac013a6",
+   "territorio": "nac11"
+  },
+  "nac29/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/nac29_50615502611.csv",
+   "secciones": 1092,
+   "sha256_csv": "153185d832e7cc015bda185a3e9f0eea7b46553ed78f9c6fcb467206eae86d86",
+   "territorio": "nac29"
+  },
+  "nac30/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/nac30_50615502611.csv",
+   "secciones": 1224,
+   "sha256_csv": "6d37ddd1a93f13dd92253d473ee29c8aa768c7a4aee866016553fb8124c273c5",
+   "territorio": "nac30"
+  },
+  "nac35/50615502611": {
+   "run_id": "50615502611",
+   "ruta": "datos/composicion/runs/nac35_50615502611.csv",
+   "secciones": 723,
+   "sha256_csv": "1258377660c7573e9ca76bb73e76a5571c52f8e02e5c79382c89083b968ed043",
+   "territorio": "nac35"
   }
  }
 }
