@@ -116,6 +116,9 @@ def bounds_move_ok(old, new, floor, cap):
     """7.4.4: un distrito dentro de [suelo, techo] no puede salir; uno que ya está fuera solo admite
     movimientos que reduzcan estrictamente su violación (en 7.4.3 un distrito sobre el techo no podía ceder)."""
     viol_new = max(0.0, floor - new, new - cap)
+    from ddd_core.medicion_parches import apagado  # medición P38: sin él, como en 7.4.3 (solo se acepta quedar dentro)
+    if apagado("P38"):
+        return viol_new == 0
     return viol_new == 0 or viol_new < max(0.0, floor - old, old - cap)
 
 
@@ -241,7 +244,8 @@ def main():
         relaj = escalera_d268.cargar(cfg)
     except escalera_d268.EscaleraError as exc:
         raise SystemExit(f"M05: escalera D-268: {exc}") from exc
-    mun_field = municipality_discipline_field(cfg, s5, g.columns, idf)
+    from ddd_core.medicion_parches import apagado  # medición P39
+    mun_field = None if apagado("P39") else municipality_discipline_field(cfg, s5, g.columns, idf)
     discipline = None
     if mun_field is not None:
         mun_values = g[mun_field].astype(str) if mun_field != idf else g[idf].astype(str).str[:5]
