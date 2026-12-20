@@ -4,11 +4,11 @@
   "territory_id": "nac46",
   "territory_name": "Congreso Valencia",
   "edition": "2025",
-  "run_id": 47144745368,
-  "artifact_name": "ddd-state-47144745368-M06-campaign-47144745368-1--01--nac46",
-  "artifact_sha256": "991b1efc1918c5ef3295cae75345c91f3798255aa5f5f1ffa857a5ca228500e5",
-  "source_commit": "e0c609600d3c000813bf23ae02abac3353280231",
+  "run_id": 50658680229,
+  "artifact_name": "ddd-state-50658680229-M06-campaign-50658680229-1--01--nac46",
+  "artifact_sha256": "6c478177988b60b9b69cab3df1c06aaf392905b0849a9eda330aec0ae4a1bc40",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac46/evidencia/generaciones_m06/47144745368.json"
+  "producer_manifest_path": "territorios/nac46/evidencia/generaciones_m06/50658680229.json"
 }

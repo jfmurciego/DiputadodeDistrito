@@ -4,11 +4,11 @@
   "territory_id": "nac48",
   "territory_name": "Congreso Vizcaya",
   "edition": "2025",
-  "run_id": 47144745368,
-  "artifact_name": "ddd-state-47144745368-M06-campaign-47144745368-1--01--nac48",
-  "artifact_sha256": "86d1c2e94b7aac1a9120fbbac99238b3bd591fdd9137ba3049697a0f52d2e5b0",
-  "source_commit": "e0c609600d3c000813bf23ae02abac3353280231",
+  "run_id": 50658680229,
+  "artifact_name": "ddd-state-50658680229-M06-campaign-50658680229-1--01--nac48",
+  "artifact_sha256": "bc14d0c37d630beefcb5d75bf25de43cbb254ca79fd47080e034e1d2607ec071",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac48/evidencia/generaciones_m06/47144745368.json"
+  "producer_manifest_path": "territorios/nac48/evidencia/generaciones_m06/50658680229.json"
 }

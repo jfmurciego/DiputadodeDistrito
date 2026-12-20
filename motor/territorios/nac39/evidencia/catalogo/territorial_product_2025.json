@@ -4,11 +4,11 @@
   "territory_id": "nac39",
   "territory_name": "Congreso Cantabria",
   "edition": "2025",
-  "run_id": 47096278205,
-  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac39",
-  "artifact_sha256": "a26269b247874775335133cb196e6dad62f2f20a6252dee4a24f3e5689dd3d92",
-  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "run_id": 50658680229,
+  "artifact_name": "ddd-state-50658680229-M06-campaign-50658680229-1--01--nac39",
+  "artifact_sha256": "c1086d4c7345e6bcd5e74cc9fe6bbf7a959ee3d2872e92a688301cd8dc431172",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac39/evidencia/generaciones_m06/47096278205.json"
+  "producer_manifest_path": "territorios/nac39/evidencia/generaciones_m06/50658680229.json"
 }

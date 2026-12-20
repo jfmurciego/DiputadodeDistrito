@@ -4,11 +4,11 @@
   "territory_id": "nac37",
   "territory_name": "Congreso Salamanca",
   "edition": "2025",
-  "run_id": 47096278205,
-  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac37",
-  "artifact_sha256": "d75dc18164fae89e6512cba2749183eaae21de32d39767e02c2b31475255cb8f",
-  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "run_id": 50658680229,
+  "artifact_name": "ddd-state-50658680229-M06-campaign-50658680229-1--01--nac37",
+  "artifact_sha256": "14f8a05edb6f1cbdeed64e9d399ba38a9dad367b9dc407cd723f360a0adc1474",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac37/evidencia/generaciones_m06/47096278205.json"
+  "producer_manifest_path": "territorios/nac37/evidencia/generaciones_m06/50658680229.json"
 }

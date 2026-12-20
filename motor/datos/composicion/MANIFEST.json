@@ -2729,6 +2729,118 @@
    "secciones": 1223,
    "sha256_csv": "8dad1d04c7e716166f831eb8aa4b4b4c16f1c1621364837b9f70145816cf38b8",
    "territorio": "aut14"
+  },
+  "nac37/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac37_50658680229.csv",
+   "secciones": 530,
+   "sha256_csv": "d2703b0557a5700236203b8e8a896cbee20bdba31fa8eef1c3f6ece2252600ea",
+   "territorio": "nac37"
+  },
+  "nac38/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac38_50658680229.csv",
+   "secciones": 684,
+   "sha256_csv": "88372bbfb1a6d81eab554db6b83ad6475a33464d7509d978ae035aed1c63a51e",
+   "territorio": "nac38"
+  },
+  "nac39/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac39_50658680229.csv",
+   "secciones": 458,
+   "sha256_csv": "9124d5c4300af6ef47132a64bd742c8f945f345e8b489c0c057957f3ae011021",
+   "territorio": "nac39"
+  },
+  "nac40/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac40_50658680229.csv",
+   "secciones": 276,
+   "sha256_csv": "c9ec75ccafac64e6513bd8e5f14dc28a9019e669cd85204ebd901898fd61657c",
+   "territorio": "nac40"
+  },
+  "nac41/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac41_50658680229.csv",
+   "secciones": 1377,
+   "sha256_csv": "b74fbb8d1e24016c3611993673f742c0adda14ac17065950c757aafb73481f2a",
+   "territorio": "nac41"
+  },
+  "nac42/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac42_50658680229.csv",
+   "secciones": 218,
+   "sha256_csv": "fee74523af1da1efccd6d861239c790cbd627982287cbba508d350ebf2ee7bf4",
+   "territorio": "nac42"
+  },
+  "nac43/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac43_50658680229.csv",
+   "secciones": 568,
+   "sha256_csv": "e67023fa9949b79b39763ad1476d7c70c1614e2976d0092869d21dbabd011d4a",
+   "territorio": "nac43"
+  },
+  "nac44/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac44_50658680229.csv",
+   "secciones": 284,
+   "sha256_csv": "eb35db8ad9d4c1e53910cdd14b5c21f2748a6331c499c299f2041260ab77102d",
+   "territorio": "nac44"
+  },
+  "nac45/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac45_50658680229.csv",
+   "secciones": 531,
+   "sha256_csv": "ad6a7029a6159515999f8bfd39dce3326e475bcc3323fb184e918f741078291b",
+   "territorio": "nac45"
+  },
+  "nac46/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac46_50658680229.csv",
+   "secciones": 1830,
+   "sha256_csv": "5e79c2bea30bb423380c64eb2ece74702bf48b9b0c2cdb6c9569987a180c678e",
+   "territorio": "nac46"
+  },
+  "nac47/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac47_50658680229.csv",
+   "secciones": 565,
+   "sha256_csv": "6ed249af563cac94d7c50ac9eb57414d96dc4b1af4d780c8f62cd89d35186869",
+   "territorio": "nac47"
+  },
+  "nac48/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac48_50658680229.csv",
+   "secciones": 923,
+   "sha256_csv": "bd9c8c08ee1f65cf9f3622cd3bea79dc54f066ee932e0327056026c2571a2eda",
+   "territorio": "nac48"
+  },
+  "nac49/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac49_50658680229.csv",
+   "secciones": 315,
+   "sha256_csv": "4a73d211c8f4cc8299ec87a518dc0601295e9424823f80da12ec12fd2ab300ab",
+   "territorio": "nac49"
+  },
+  "nac50/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac50_50658680229.csv",
+   "secciones": 892,
+   "sha256_csv": "3804fdd357fff13f38a314766f052c81e76cd830649cd31b26def70cbbd9caa5",
+   "territorio": "nac50"
+  },
+  "nac51/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac51_50658680229.csv",
+   "secciones": 56,
+   "sha256_csv": "6b17372ce83a4748377bbb704292d7e51f3d3c60084c47fd06b2694f337b777b",
+   "territorio": "nac51"
+  },
+  "nac52/50658680229": {
+   "run_id": "50658680229",
+   "ruta": "datos/composicion/runs/nac52_50658680229.csv",
+   "secciones": 44,
+   "sha256_csv": "16bfe955da847741edeb197ecc52f2248f1abbb2e7d8ef895819cc778c78da8b",
+   "territorio": "nac52"
   }
  }
 }

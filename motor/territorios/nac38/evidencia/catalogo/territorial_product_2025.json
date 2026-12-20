@@ -4,11 +4,11 @@
   "territory_id": "nac38",
   "territory_name": "Congreso Santa Cruz de Tenerife",
   "edition": "2025",
-  "run_id": 47096278205,
-  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac38",
-  "artifact_sha256": "dc87eeb7878e117da4392a1c2767a34b4d1122cb830feb69020d4fa80167d757",
-  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "run_id": 50658680229,
+  "artifact_name": "ddd-state-50658680229-M06-campaign-50658680229-1--01--nac38",
+  "artifact_sha256": "6b049a006dbd674186d911c25b607f231d53aa20f9713687bc5b9337e6b11a49",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac38/evidencia/generaciones_m06/47096278205.json"
+  "producer_manifest_path": "territorios/nac38/evidencia/generaciones_m06/50658680229.json"
 }
