@@ -6,7 +6,7 @@ ESTADO: PREPARADA (sin frase del propietario; no se ha lanzado nada)
 MOTIVO: D-52 y D-286 (modelo autónomo por semana); campaña larga que sustituye a las semanales (2026-12-12_semana-autonoma-2 caducó el 19-12; 2026-12-19_semana-autonoma-3 queda sin usar si se autoriza esta). Una sola frase cubre seis semanas.
 
 - Decisión: D-52 con el modelo autónomo de D-286. Chat del Operador: el de este hilo.
-- Frase literal del propietario: PENDIENTE. Debe ser: «Autorizo la campaña "semana autónoma 3" hasta el 26-12 a las 14:00 según su ficha 2026-12-20_autonoma-enero.»
+- Frase literal del propietario: PENDIENTE. Debe ser: «Autorizo la campaña "autónoma enero" hasta el 31-01-2027 a las 14:00 según su ficha 2026-12-20_autonoma-enero.»
 - Caducidad: 2027-01-31 14:00 (Europe/Madrid) como máximo; el propietario puede acortarla con otra frase.
 - Gasto semanal al autorizar: sin cifra fiable desde la nube; el propietario puede aportarla de la página de facturación de GitHub.
 
