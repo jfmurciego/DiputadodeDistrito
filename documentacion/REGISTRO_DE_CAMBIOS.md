@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1193
-Fecha: 2026-12-19
-Alcance: Auditoría — SECURITY.md y trinquete de acoplamiento a España (M-A9GOB-01 y M-A9GOB-03)
+Versión: 1.0.1195
+Fecha: 2026-12-20
+Alcance: Auditoría — La doble vuelta se simplifica por arcos compartidos y deja de crear polígonos inválidos (M-A6-08)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-18_auditoria-seguridad-acoplamiento.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:48c8ee2781acb00e889ade857b5bdff3b86ce1c0
+Cambios/motivo: entrada documentacion/registro/2026-12-19_auditoria-simplificacion-topologia.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:e07b1029b4b017d0fbe0bec27ee9717be802572f
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:48c8ee2781acb00e889ade857b5bdff3b86ce1c0
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1195 · [2026-12-19 — Auditoría — La doble vuelta se simplifica por arcos compartidos y deja de crear polígonos inválidos (M-A6-08)](registro/2026-12-19_auditoria-simplificacion-topologia.md)
+- 1.0.1194 · [2026-12-19 — T-OPERADOR — Ficha «semana autónoma 3» preparada](registro/2026-12-19_ficha-semana-autonoma-3.md)
 - 1.0.1193 · [2026-12-18 — Auditoría — SECURITY.md y trinquete de acoplamiento a España (M-A9GOB-01 y M-A9GOB-03)](registro/2026-12-18_auditoria-seguridad-acoplamiento.md)
 - 1.0.1192 · [2026-12-18 — Auditoría — Verificador independiente del resultado del exacto de Deslinde (M-A3-15, parte que no toca la huella)](registro/2026-12-18_auditoria-verificar-exacto.md)
 - 1.0.1191 · [2026-12-18 — Auditoría — Mutación de la certificación: mutantes del verificador independiente, bordes y planes que faltaban (M-A4CERT-03)](registro/2026-12-18_auditoria-mutacion-certificacion.md)

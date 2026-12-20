@@ -3,13 +3,20 @@
 """Publicador de la doble vuelta de los territorios del Congreso para la V4: baja de R2 el resultado de P75, lo verifica y lo deja en el sitio (T-409/T-418).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.11.0 · FECHA: 2026-12-18 · ESTADO: candidato
+VERSIÓN: 1.12.0 · FECHA: 2026-12-19 · ESTADO: candidato
+CAMBIOS: 1.12.0 (M-A6-08): la geometría de cada territorio se simplifica con `simplificar_topologia.simplificar_cobertura`: Douglas-Peucker por ARCO COMPARTIDO (la frontera entre dos
+  distritos vecinos se recorta una sola vez y la usan los dos), con los mismos 0,0005° (≈ 55 m), ningún atajo que cruce, toque o se trague otro anillo, y coordenadas a 8 decimales (`DECIMALES`,
+  antes 5): redondear a ≈ 1 m dejaba inválidos 13 distritos de Barcelona y 15 de Madrid aunque no se simplificara nada (cuellos de menos de 1 m que se tocan). Medido con los 52 territorios
+  reales (407 distritos): antes 84 polígonos inválidos, 674 pares solapados (14,5 km²) y 3.526 huecos; ahora 0 inválidos, 72 pares (29,9 m²; el original tiene 79 y 29,8 m²) y 814 huecos (817 en
+  el original), con 4,5 MB en vez de 3,5 MB (el original pesa 42,9 MB). `INDEX.json` cambia en `simplificacion` (`algoritmo`, `decimales`) y, con ello, en el sha256 de cada `distritos.geojson`.
+  Se quitan `douglas_peucker`, `_dist_punto_segmento`, `_anillo` y `_geometria`, que ya nadie usa. La puerta geométrica sigue siendo solo aviso.
+ANTERIOR: archivo/legacy/herramientas/publicar_doble_vuelta_v1.11.0_20261219.py
 CAMBIOS: 1.11.0 (M-A6-01): cada `distritos.geojson` simplificado pasa por la puerta geométrica `validar_geojson_publico` SOLO COMO AVISO: `publicar` imprime por la
   salida de error líneas `::warning::` con lo que encuentra (polígonos inválidos, solape por encima de la línea base medida) y una línea de resumen, y no cambia
   nada más: ni lo que se escribe, ni el INDEX.json, ni la salida estándar, ni se bloquea la publicación. Cualquier fallo de la puerta (shapely ausente, excepción) es otro aviso.
   Hoy la versión simplificada tiene 84 de 407 polígonos inválidos y 674 pares solapados (14,5 km², H-A6-04): endurecer el aviso a fallo exige antes la simplificación que
-  conserva la topología (M-A6-08) y la decisión de quien manda sobre la publicación existente.
-ANTERIOR: archivo/legacy/herramientas/publicar_doble_vuelta_v1.10.0_20261218.py
+  conserva la topología (M-A6-08, hecha en la 1.12.0) y la decisión de quien manda sobre la publicación existente.
+ANTERIOR (1.11.0): archivo/legacy/herramientas/publicar_doble_vuelta_v1.10.0_20261218.py
 CAMBIOS: 1.10.0 (T-785, decisión del propietario 11-12, opción A): la entrada AUT lleva `excepcion` {tipo: `sin_cuadre_oficial`, referencia: motivo} cuando el MANIFEST de la elección declara `cuadre.sin_cuadre_oficial` {motivo}; se publica marcada con su hueco, sin relajar D-17. FALLA CERRADO (`EXCEPCION_INVALIDA`) si el motivo falta o no es texto. Si hay también `excepcion_cera`, gana `sin_cuadre_oficial`.
 CAMBIOS: 1.9.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR (1.10.0): archivo/legacy/herramientas/publicar_doble_vuelta_v1.9.2_20261212.py
@@ -53,8 +60,9 @@ QUÉ HACE: lee `motor/configuracion/doble_vuelta_publicada.json` (el run de P75 
   `INDEX.json` (cabecera: elección, run de P75, sha256 del informe, bloques y alias, y por territorio id, nombre, etiqueta, distritos y sha256 de cada fichero) y, por territorio
   `nacNN`, `resultados_doble_vuelta.csv` (14 columnas), `detalle.csv` (7) y `distritos.geojson`, UTF-8, coma, punto decimal. Todo se valida en memoria antes de escribir nada: o 52/52 o nada.
   GEOMETRÍA (opción A): reutiliza el GeoJSON de distritos que P40 ya materializa en `<sitio>/datos/<nacNN>/distritos.geojson` (derivado del M06 con sha256, EPSG:4326, propiedad `distrito`
-  1..K) y comprueba su sha256 contra `<sitio>/datos/INDEX.json`; lo SIMPLIFICA con Douglas-Peucker por anillo (tolerancia fija `TOLERANCIA_GRADOS` = 0,0005° ≈ 55 m, coordenadas a
-  5 decimales; sin topología compartida: entre distritos vecinos puede quedar un hueco o solape de hasta la tolerancia, invisible a la escala del mapa), deja solo `district_id` (entero
+  1..K) y comprueba su sha256 contra `<sitio>/datos/INDEX.json`; lo SIMPLIFICA todo el territorio a la vez con `simplificar_topologia.simplificar_cobertura` (Douglas-Peucker por arco compartido, tolerancia fija
+  `TOLERANCIA_GRADOS` = 0,0005° ≈ 55 m, coordenadas a 8 decimales como el origen: la frontera de dos vecinos se recorta una vez y ningún atajo cruza ni se traga otro anillo, así que no nacen
+  solapes, huecos ni polígonos inválidos que el original no tuviera), deja solo `district_id` (entero
   público 1..K) y exige que los distritos de la geometría sean EXACTAMENTE los del CSV (ni uno sin geometría ni uno sin dato). En INDEX.json: `geometria` (ruta, sha256, sha256_origen).
   PUERTA GEOMÉTRICA (M-A6-01, solo aviso): sobre cada geometría simplificada corre `validar_geojson_publico.validar_geojson` (propiedad `district_id`, K = distritos del CSV) y avisa; no bloquea.
 USO: python motor/herramientas/publicar_doble_vuelta.py promover [--fijado F]   (P40, después del despliegue)
@@ -85,6 +93,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import fuente_r2  # noqa: E402
 import rutas_r2  # noqa: E402
 from numeracion_publica import numero_publico  # noqa: E402
+import simplificar_topologia  # noqa: E402  (M-A6-08)
 
 ROOT = Path(__file__).resolve().parents[2]
 FIJADO = Path("motor/configuracion/doble_vuelta_publicada.json")
@@ -101,8 +110,8 @@ TERRITORIO_AUT = re.compile(r"^aut\d{2}$")
 ESTADOS_APARTADA = ("CUADRE_NO_OK", "DATOS_ILEGIBLES", "SIN_ELECCION_VIGENTE", "COBERTURA_BAJA", "DISTRITOS_NO_CASAN", "SIN_CSV_M07", "VARIOS_CSV_M07",
                     "VOTOS_DE_OTRO_MAPA", "SIN_BLOQUES")  # T-682: apartadas por la P75 (p75_doble_vuelta_r2.APARTADAS menos SIN_VOTOS_AUTONOMICOS, que ya era declarada)
 ESTADOS_SIN_DV = ("NO_APLICA", "SIN_VOTOS_AUTONOMICOS", *ESTADOS_APARTADA)  # declarados con motivo: se publican como «sin doble vuelta», nunca en silencio
-TOLERANCIA_GRADOS = 0.0005  # Douglas-Peucker; ≈ 55 m en latitudes españolas
-DECIMALES = 5  # ≈ 1 m
+TOLERANCIA_GRADOS = 0.0005  # Douglas-Peucker por arco compartido; ≈ 55 m en latitudes españolas
+DECIMALES = 8  # como el origen (≈ 1 mm); a 5 (≈ 1 m) el solo redondeo ya dejaba inválidos distritos que no lo eran (M-A6-08)
 PREFIJO_ETIQUETA = "Congreso "
 
 
@@ -266,67 +275,19 @@ def procesar_territorio(fila_informe: dict, zip_bytes: bytes) -> tuple[bytes, by
     return _csv(_publico(todas), COLUMNAS), _csv(_publico(todo_det), COLUMNAS_DETALLE), k
 
 
-def _dist_punto_segmento(p, a, b) -> float:
-    (px, py), (ax, ay), (bx, by) = p, a, b
-    dx, dy = bx - ax, by - ay
-    if dx == 0 and dy == 0:
-        return ((px - ax) ** 2 + (py - ay) ** 2) ** 0.5
-    u = max(0.0, min(1.0, ((px - ax) * dx + (py - ay) * dy) / (dx * dx + dy * dy)))
-    return ((px - (ax + u * dx)) ** 2 + (py - (ay + u * dy)) ** 2) ** 0.5
-
-
-def douglas_peucker(puntos: list, tol: float) -> list:
-    """Douglas-Peucker iterativo (sin recursión: los anillos tienen decenas de miles de puntos); conserva siempre el primero y el último."""
-    n = len(puntos)
-    if n < 3:
-        return list(puntos)
-    mantener = [False] * n
-    mantener[0] = mantener[-1] = True
-    pila = [(0, n - 1)]
-    while pila:
-        i, j = pila.pop()
-        maxd, k = 0.0, -1
-        for m in range(i + 1, j):
-            d = _dist_punto_segmento(puntos[m], puntos[i], puntos[j])
-            if d > maxd:
-                maxd, k = d, m
-        if k != -1 and maxd > tol:
-            mantener[k] = True
-            pila.append((i, k))
-            pila.append((k, j))
-    return [p for p, m in zip(puntos, mantener) if m]
-
-
-def _anillo(anillo: list) -> list:
-    pts = []
-    for x, y, *_ in anillo:
-        q = [round(x, DECIMALES), round(y, DECIMALES)]
-        if not pts or pts[-1] != q:
-            pts.append(q)
-    s = douglas_peucker(pts, TOLERANCIA_GRADOS)
-    if len(s) >= 4 and s[0] == s[-1]:
-        return s
-    return pts if len(pts) >= 4 and pts[0] == pts[-1] else anillo  # anillo minúsculo: se conserva tal cual (nunca se pierde un distrito)
-
-
-def _geometria(g: dict) -> dict:
-    if g.get("type") == "Polygon":
-        return {"type": "Polygon", "coordinates": [_anillo(a) for a in g["coordinates"]]}
-    if g.get("type") == "MultiPolygon":
-        return {"type": "MultiPolygon", "coordinates": [[_anillo(a) for a in poli] for poli in g["coordinates"]]}
-    raise DobleVueltaError(f"GEOMETRIA_NO_SOPORTADA: {g.get('type')}")
-
-
 def procesar_geometria(t: str, geojson: bytes, ids_datos: set[int]) -> bytes:
     """GeoJSON público del territorio (`distrito` 1..K) → simplificado con solo `district_id`; sus distritos deben ser exactamente los del CSV."""
     gj = json.loads(geojson.decode("utf-8"))
-    feats, vistos = [], []
+    geoms: dict[int, dict] = {}
+    vistos = []
     for f in gj["features"]:
         n = int(f["properties"]["distrito"])
         if not f.get("geometry") or not f["geometry"].get("coordinates"):
             raise DobleVueltaError(f"DATO_SIN_GEOMETRIA: {t} distrito {n} sin geometría")
+        if f["geometry"].get("type") not in ("Polygon", "MultiPolygon"):
+            raise DobleVueltaError(f"GEOMETRIA_NO_SOPORTADA: {f['geometry'].get('type')}")
         vistos.append(n)
-        feats.append({"type": "Feature", "properties": {"district_id": n}, "geometry": _geometria(f["geometry"])})
+        geoms[n] = f["geometry"]
     if len(set(vistos)) != len(vistos):
         raise DobleVueltaError(f"GEOMETRIA_DUPLICADA: {t} repite distritos")
     sin_geom, sin_dato = sorted(ids_datos - set(vistos)), sorted(set(vistos) - ids_datos)
@@ -334,7 +295,8 @@ def procesar_geometria(t: str, geojson: bytes, ids_datos: set[int]) -> bytes:
         raise DobleVueltaError(f"DATO_SIN_GEOMETRIA: {t} distritos con dato y sin geometría: {sin_geom[:8]}")
     if sin_dato:
         raise DobleVueltaError(f"GEOMETRIA_SIN_DATO: {t} distritos con geometría y sin dato: {sin_dato[:8]}")
-    feats.sort(key=lambda f: f["properties"]["district_id"])
+    simples = simplificar_topologia.simplificar_cobertura(geoms, TOLERANCIA_GRADOS, DECIMALES)  # M-A6-08: todo el territorio a la vez, fronteras compartidas una sola vez
+    feats = [{"type": "Feature", "properties": {"district_id": n}, "geometry": simples[n]} for n in sorted(simples)]
     return (json.dumps({"type": "FeatureCollection", "features": feats}, ensure_ascii=False, separators=(",", ":")) + "\n").encode("utf-8")
 
 
@@ -594,7 +556,7 @@ def publicar(root: Path, destino: Path, cp=fuente_r2._cp, bucket: str = "", fech
     indice = {"schema": "ddd.v4-doble-vuelta/1.1", "eleccion": pin["eleccion"], "aviso": AVISO, "p75_run": pin["run_p75"],
               "informe_sha256": pin["informe_sha256"], "bloques_sha256": bloques_sha, "alias_sha256": alias_sha,
               "generado": fecha or datetime.now(timezone.utc).strftime("%Y-%m-%d"),
-              "simplificacion": {"algoritmo": "Douglas-Peucker por anillo", "tolerancia_grados": TOLERANCIA_GRADOS, "decimales": DECIMALES, "crs": "EPSG:4326"},
+              "simplificacion": {"algoritmo": "Douglas-Peucker por arco compartido (fronteras entre distritos simplificadas una vez; M-A6-08)", "tolerancia_grados": TOLERANCIA_GRADOS, "decimales": DECIMALES, "crs": "EPSG:4326"},
               "territorios": entradas,
               **({"autonomicas": cab_aut, "sin_doble_vuelta": sin_dv} if cab_aut else {})}
     # todo validado: ahora se escribe (o 52/52 o nada)

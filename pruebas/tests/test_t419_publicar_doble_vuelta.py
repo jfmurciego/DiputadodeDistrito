@@ -3,11 +3,14 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: publicador de la doble vuelta (R2 → sitio, V4) con R2 simulado y un repositorio sintético
-VERSIÓN: 1.0.2 · FECHA: 2026-12-18 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-19 · ESTADO: candidato
+CAMBIOS: 1.1.0 (M-A6-08): `publicar_doble_vuelta` 1.12.0 simplifica con `simplificar_topologia` (arcos compartidos, 8 decimales): se quita `test_douglas_peucker` (la función ya no existe aquí;
+  su sustituto, `douglas_peucker_entero`, se prueba en `test_simplificar_topologia`) y el comentario del anillo esperado ya no habla de redondear a 5 decimales. El resto, idéntico.
+ANTERIOR: archivo/legacy/tests/test_t419_publicar_doble_vuelta_v1.0.2_20261219.py
 CAMBIOS: 1.0.2 (auditoría 18-12): `zip_de` escribe los miembros con fecha fija. Con la hora de ahora el ZIP (y su sha256, que el INDEX copia) cambiaba cada
   2 s y `test_salida_determinista` fallaba al caer las dos ejecuciones en tramos distintos (visto en la CI de #1638). El resto, idéntico.
   1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t419_publicar_doble_vuelta_v1.0.1_20261218.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t419_publicar_doble_vuelta_v1.0.1_20261218.py
 ANTERIOR (1.0.1): ninguna (fichero nuevo; la 1.0.0 no tiene copia)
 FUNCIÓN: valores esperados a mano (un distrito de 100 votos: PP 30, Sumar 28, PSOE 22, VOX 15, XX 5); controles negativos: sha256 del informe distinto,
   clave ausente, sha256 del ZIP distinto, id de distrito fuera de rango, informe incompleto, primero incoherente, escenario desconocido; sin fijado = no-op.
@@ -161,19 +164,11 @@ class Publicar(unittest.TestCase):
         gj = json.loads(s["nac01/distritos.geojson"])
         self.assertEqual([f["properties"] for f in gj["features"]], [{"district_id": 1}, {"district_id": 2}])  # solo district_id, entero público
         anillo = gj["features"][0]["geometry"]["coordinates"][0]
-        self.assertEqual(anillo, [[0.0, 40.0], [0.01, 40.0], [0.01, 40.01], [0.0, 40.01], [0.0, 40.0]])  # 7 decimales → 5; punto colineal fuera; esquinas dentro
+        self.assertEqual(anillo, [[0.0, 40.0], [0.01, 40.0], [0.01, 40.01], [0.0, 40.01], [0.0, 40.0]])  # el punto colineal (desvío de 1e-7°) sale; las cuatro esquinas se quedan tal cual (8 decimales: ya no se redondea a 5)
         g = ind["territorios"][0]["geometria"]
         self.assertEqual(g["sha256"], sha(s["nac01/distritos.geojson"]))
         self.assertEqual(g["sha256_origen"], sha(geojson_sitio()))
         self.assertEqual(ind["simplificacion"]["tolerancia_grados"], pdv.TOLERANCIA_GRADOS)
-
-    def test_douglas_peucker(self):
-        tol = 0.001
-        self.assertEqual(pdv.douglas_peucker([[0, 0], [1, 0.0005], [2, 0]], tol), [[0, 0], [2, 0]])  # desvío 0,0005 < tol: se quita
-        self.assertEqual(pdv.douglas_peucker([[0, 0], [1, 0.002], [2, 0]], tol), [[0, 0], [1, 0.002], [2, 0]])  # 0,002 > tol: se conserva
-        n = 30000  # sin recursión: un anillo grande no desborda la pila
-        zig = [[i * 1e-6, (i % 2) * 1e-7] for i in range(n)]
-        self.assertEqual(len(pdv.douglas_peucker(zig, tol)), 2)
 
     def test_distrito_sin_geometria_falla(self):  # control negativo obligatorio
         _, err, s = self.correr(geo=lambda t: geojson_sitio(sin=(2,)))
