@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1199
+Versión: 1.0.1200
 Fecha: 2026-12-20
-Alcance: Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)
+Alcance: Auditoría — La matriz de publicabilidad P01–P09 se calcula por máquina y nunca da PASS sin pruebas (M-A4CERT-08)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-oro-casos-retenidos.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:3a241a150bfa405f5ea7f74edb7f96d925b7920c
+Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-evaluar-publicabilidad.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:f27abbbb2302ee8bbdc190efd309c62c646df97c
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:3a241a150bfa405f5ea7f74edb7f96d925b7920c
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1200 · [2026-12-20 — Auditoría — La matriz de publicabilidad P01–P09 se calcula por máquina y nunca da PASS sin pruebas (M-A4CERT-08)](registro/2026-12-20_auditoria-evaluar-publicabilidad.md)
 - 1.0.1199 · [2026-12-20 — Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)](registro/2026-12-20_auditoria-oro-casos-retenidos.md)
 - 1.0.1198 · [2026-12-20 — Motor de mapas — Controles de la medición de parches](registro/2026-12-20_claude-controles-medicion.md)
 - 1.0.1197 · [2026-12-20 — T-784 — Alicante 2011-11: puente de la sección suelta 0301404041 en vez de acreditación](registro/2026-12-20_claude-nac03-puente-0301404041.md)
