@@ -298,7 +298,9 @@ def _apply_population_repair(cfg,s5,out_path,report_path):
         # T-24: el id de unidad solo lleva el municipio en algunos contratos (Cádiz usa números sueltos);
         # el campo de municipio de las secciones es la fuente fiable de la exención.
         if units_touch_exempt([u],exempt_muns_anchor) or (munf in x.columns and municipalities_touch_exempt(x[munf].astype(str),exempt_muns_anchor)):
-            units[u]["floor_exempt_anchor"]=True
+            from ddd_core.medicion_parches import apagado  # medición P41
+            if not apagado("P41"):
+                units[u]["floor_exempt_anchor"]=True
         assignments[u]=next(iter(ds))
     adj={u:set() for u in units}
     for e in graph["edges"]:
