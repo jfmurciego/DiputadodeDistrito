@@ -4,11 +4,11 @@
   "territory_id": "nac31",
   "territory_name": "Congreso Navarra",
   "edition": "2025",
-  "run_id": 47056274691,
-  "artifact_name": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac31",
-  "artifact_sha256": "5ceb69bef24a566e3d43041686040584ff2c2dc0283286dd6965acb2934d6921",
-  "source_commit": "0f1fd5a55097dd660fb0935dd8dff3c311e2597f",
+  "run_id": 50648908675,
+  "artifact_name": "ddd-state-50648908675-M06-campaign-50648908675-1--01--nac31",
+  "artifact_sha256": "b4fe1bc1f3751c7de61f2969cb0624301250b0a18c8b481f24c349b0a2ef845e",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac31/evidencia/generaciones_m06/47056274691.json"
+  "producer_manifest_path": "territorios/nac31/evidencia/generaciones_m06/50648908675.json"
 }

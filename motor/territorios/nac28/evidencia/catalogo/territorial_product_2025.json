@@ -4,11 +4,11 @@
   "territory_id": "nac28",
   "territory_name": "Congreso Madrid",
   "edition": "2025",
-  "run_id": 47186701552,
-  "artifact_name": "ddd-state-47186701552-M06-campaign-47186701552-1--01--nac28",
-  "artifact_sha256": "6fccc53a7ce0a8287c0078f543b7b840a36cee6a13faac5c5ad679375379d15c",
-  "source_commit": "9a0407e5dd3a621e208dd7d8841d1e6f08c354b0",
+  "run_id": 50648908675,
+  "artifact_name": "ddd-state-50648908675-M06-campaign-50648908675-1--01--nac28",
+  "artifact_sha256": "981a851e1b5db7dace3c2d71af73fb3e40982d6fb99eed30566ef2e5cf82c984",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac28/evidencia/generaciones_m06/47186701552.json"
+  "producer_manifest_path": "territorios/nac28/evidencia/generaciones_m06/50648908675.json"
 }

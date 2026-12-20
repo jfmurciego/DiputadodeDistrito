@@ -4,11 +4,11 @@
   "territory_id": "nac34",
   "territory_name": "Congreso Palencia",
   "edition": "2025",
-  "run_id": 47096278205,
-  "artifact_name": "ddd-state-47096278205-M06-campaign-47096278205-1--01--nac34",
-  "artifact_sha256": "11a1bfd62f50283543cccea4c282feb28d14fdfc2cb09dc0d1287966844012c2",
-  "source_commit": "906811119c73db32f52df6e09a8e17e48dadc762",
+  "run_id": 50648908675,
+  "artifact_name": "ddd-state-50648908675-M06-campaign-50648908675-1--01--nac34",
+  "artifact_sha256": "b2642c3087122f8998c9815767452d2b718ab7996121d59a942d28679a563933",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac34/evidencia/generaciones_m06/47096278205.json"
+  "producer_manifest_path": "territorios/nac34/evidencia/generaciones_m06/50648908675.json"
 }
