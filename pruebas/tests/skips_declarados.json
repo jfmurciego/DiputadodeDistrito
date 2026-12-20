@@ -79,6 +79,10 @@
   "motivo": "shapely no instalado",
   "n": 1
  },
+ "test_exacto_sin_cierre.py": {
+  "motivo": "sin ortools (entorno mínimo) o sin archivo/legacy (imagen de CI)",
+  "n": 2
+ },
  "test_generar_hemiciclo.py": {
   "motivo": "DDD_MESA_ZIP no definido",
   "n": 1
