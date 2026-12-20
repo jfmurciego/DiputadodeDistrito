@@ -97,3 +97,9 @@ Run 50615502611 (rama `claude/medicion-aut14-control`, igual que `main`), P00 «
 | P33-P36, P39 y P41 apagados a la vez | nac03 (`b105657f`), nac11 (`216da0fd`), nac29 (`9b3b392b`), nac30 (`d8949d72`) | distintas | **B real**: el control de cada uno reproduce lo publicado; el cambio viene de alguno de esos seis parches |
 
 Lectura. Retirables sin tocar ningún mapa (A): P23, P24, P25, P26, P27, P28, P38, P39, P40, P60, y P36 en aut14. Cambian el mapa (B real, decide el propietario): P07 y algún parche del conjunto P33-P36/P39/P41 en nac03, nac11, nac29 y nac30. Dónde la diferencia con lo publicado era deriva (aut02, nac35, aut14, aut16), el veredicto cambia a A. Pendiente: atribuir ese conjunto (P33/P34 en nac29 y nac30, P41 en aut14 sobre `main`; P35, P36 y P39 por separado en nac03 y nac11) y el control de nac01 y nac36.
+
+## P41 y P33/P34 sobre la `main` actual (20-12)
+
+- **P41 apagado en aut14** (rama `claude/medicion-aut14-p41-main`, run 50628561740): P25 falla, M05 `NO_FEASIBLE_REPAIR_FOUND` con 1 violación dura (job 156231928253). Con P41 encendido (control, run 50401587913) repara: **P41 es regla real** en aut14 (ancla del municipio exento de Beniel), también con la `main` actual.
+- **P33/P34 apagados** (rama `claude/medicion-nac-p33`, run 50632348872; comparten interruptor): M05 aceptado y P26 en verde en nac29 y nac30. nac29 `c0528ea0` = control: **A**. nac30 `27e9fdb8` ≠ control `58164969`: **B real** (cambia el mapa sin que el motor rechace ninguno).
+- **Atribución del conjunto P33-P36/P39/P41.** nac29: P33/P34 no cambian el mapa, así que el cambio del conjunto viene de P35, P36, P39 o P41. nac30: P33/P34 sí lo cambian. Sigue sin atribuir en nac03 y nac11 (P35, P36, P39, P41 por separado).
