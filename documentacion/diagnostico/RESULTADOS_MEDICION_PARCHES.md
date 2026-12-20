@@ -82,3 +82,18 @@ Rama `claude/medicion-aut14-control` (igual que `main`), run 50401587913: P25 y 
 - Los runs de aut14 con P36 apagado (50379554150), P39 apagado (50390625480) y P40 apagado (50067952404) dan la **misma** huella `ebab4f6f…`: **A frente al control** para P36, P39 y P40 en aut14. Ninguno cambia el mapa.
 - La huella publicada (`2dc7a670…`, generación 49326090287) es distinta de la del control: la diferencia con lo publicado es **deriva del motor desde esa generación**, no efecto de esos parches. Esto matiza las filas «B» de aut14 de la tabla anterior (P40 en aut14, y los apagados de P33-P36/P39/P41 donde la huella distinta no se comparó con un control): para esos casos hay que comparar con el control de cada territorio, no con el publicado.
 - Con la `main` actual aut14 acepta M05 sin apagar nada (el 14-12 el run con P41 apagado dio 1 violación dura). Queda por repetir P41 apagado sobre la `main` actual para saber si sigue siendo necesario.
+
+## Controles sin apagados de los ocho territorios (20-12)
+
+Run 50615502611 (rama `claude/medicion-aut14-control`, igual que `main`), P00 «Solo el mapa»: los ocho territorios dan M05 aceptado, sin diagnóstico de rechazo, P25 y P26 en verde. Huellas del control: nac03 `f9d479e0`, nac07 `8d581928`, nac11 `e21ed641`, nac29 `c0528ea0`, nac30 `58164969`, nac35 `d774daba`, aut02 `2b717ca3`, aut16 `c547972e` (aut14 `ebab4f6f`, run 50401587913). Se compara cada variante con su control y no con lo publicado.
+
+| parche (variante) | territorio | huella de la variante | frente al control |
+|---|---|---|---|
+| P28 Mogán (lote 1) | nac35 | `d774daba` | **igual: A** (la «B» anterior era deriva frente a lo publicado) |
+| P60 recargo de comarca (lote 2) | aut02 | `2b717ca3` | **igual: A** |
+| P07 techo de Mallorca (lote 2) | nac07 | `434e2ef1` | **distinta: B real** (el control reproduce lo publicado, `8d581928`) |
+| P40 reparación de población | nac03, nac11, nac29, aut14, aut16 | = control | **A** |
+| P33-P36, P39 y P41 apagados a la vez | aut16 | `c547972e` | **igual: A** |
+| P33-P36, P39 y P41 apagados a la vez | nac03 (`b105657f`), nac11 (`216da0fd`), nac29 (`9b3b392b`), nac30 (`d8949d72`) | distintas | **B real**: el control de cada uno reproduce lo publicado; el cambio viene de alguno de esos seis parches |
+
+Lectura. Retirables sin tocar ningún mapa (A): P23, P24, P25, P26, P27, P28, P38, P39, P40, P60, y P36 en aut14. Cambian el mapa (B real, decide el propietario): P07 y algún parche del conjunto P33-P36/P39/P41 en nac03, nac11, nac29 y nac30. Dónde la diferencia con lo publicado era deriva (aut02, nac35, aut14, aut16), el veredicto cambia a A. Pendiente: atribuir ese conjunto (P33/P34 en nac29 y nac30, P41 en aut14 sobre `main`; P35, P36 y P39 por separado en nac03 y nac11) y el control de nac01 y nac36.
