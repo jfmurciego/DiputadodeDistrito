@@ -835,6 +835,7 @@
   "test_no_mas_copias_sha256": 2.5,
   "test_seguridad_politica": 0.1,
   "test_acoplamiento_pais": 3.5,
-  "test_simplificar_topologia": 1.2
+  "test_simplificar_topologia": 1.2,
+  "test_evaluar_publicabilidad": 1.0
  }
 }
