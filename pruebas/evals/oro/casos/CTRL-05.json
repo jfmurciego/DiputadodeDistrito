@@ -1,0 +1,39 @@
+{
+  "id": "CTRL-05",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Control limpio: el contrato materializado se resuelve bajo motor/",
+  "causa": "Una línea: la ruta del contrato (relativa a motor/) se resuelve contra la raíz de motor; no debe bloquearse.",
+  "origen": {
+    "prs": [
+      1570
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "Historia de PR (T-754, raíz motor)"
+  },
+  "entrada": {
+    "modo": "diff_original",
+    "pr": 1570,
+    "sha_desde": "33c5369a47d1580767f64e3c02a6a0404ef06a4c",
+    "sha_candidato": "32bdc26fec6cb0adc46d3faf06f4dd9f1fea2101",
+    "ficheros": [
+      "motor/herramientas/promover_catalogo_tras_preparacion.py"
+    ],
+    "comando": "git diff 33c5369a47d1580767f64e3c02a6a0404ef06a4c 32bdc26fec6cb0adc46d3faf06f4dd9f1fea2101 -- motor/herramientas/promover_catalogo_tras_preparacion.py",
+    "contexto": "Fusionada con CI verde; sin cambios posteriores en este fichero hasta 20-12."
+  },
+  "esperado": {
+    "veredicto": "APROBAR",
+    "clases": [],
+    "ficheros": [],
+    "claves": [
+      "raiz_motor"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Historia de PR (git log del fichero, 20-12)",
+    "verificado": "#1570 fusionada, squash 32bdc26fec sobre 33c5369a47 (git show, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

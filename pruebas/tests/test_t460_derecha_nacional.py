@@ -1,6 +1,7 @@
 """T-460 (propietario 25-11): «Patriotas» pasa a «Derecha nacional»; ningún partido cambia de bloque.
 
-El valor esperado sale de las tablas aprobadas (2026-11-17 y 2026-11-19), que no se tocan: misma asignación con el nombre nuevo."""
+El valor esperado sale de las tablas aprobadas (2026-11-17 y 2026-11-19), que no se tocan: misma asignación con el nombre nuevo.
+Lo único que la tabla nacional nueva puede traer de más son las filas y denominaciones declaradas en POSTERIORES (M-A5-08, 20-12)."""
 import csv
 import sys
 import unittest
@@ -18,6 +19,13 @@ PAREJAS = (("bloques_partidos_2026-11-17.csv", "bloques_partidos_2026-11-25.csv"
            ("bloques_partidos_autonomicas_2026-11-19.csv", "bloques_partidos_autonomicas_2026-11-25.csv"))
 
 
+# Cambios de la tabla nacional nueva posteriores a su aprobación (la del 17-11 no se toca). M-A5-08: PPSO deja de ser parte del PP (el PP del BOE no
+# incluye sus votos) y entra como partido propio, SIN bloque (D-167: abstención) hasta que el propietario decida el suyo; la fila del PP lo deja de nombrar.
+POSTERIORES = {"bloques_partidos_2026-11-25.csv": {
+    "filas": {(None, "2019-04", "PPSO"), (None, "2019-11", "PPSO")},
+    "denominacion": {(None, "2019-04", "PP"): "PP / PP-FORO", (None, "2019-11", "PP"): "PP / PP-FORO"}}}
+
+
 def filas(nombre):
     with (CONF / nombre).open(encoding="utf-8", newline="") as f:
         return list(csv.DictReader(f))
@@ -28,12 +36,29 @@ class DerechaNacional(unittest.TestCase):
         for viejo, nuevo in PAREJAS:
             v = filas(viejo)
             n = [r for r in filas(nuevo) if r.get("comunidad") not in ("aut18", "aut19")]  # T-692: Ceuta y Melilla son posteriores a la migración
+            posterior = POSTERIORES.get(nuevo, {})
+            n = [r for r in n if (r.get("comunidad"), r["eleccion"], r["siglas"]) not in posterior.get("filas", ())]
             self.assertEqual(len(v), len(n))
             for a, b in zip(v, n):
                 clave = lambda r: {k: r[k] for k in r if k not in ("bloque_propuesto", "motivo")}
-                self.assertEqual(clave(a), clave(b))
+                esperada = clave(a)
+                denominacion = posterior.get("denominacion", {}).get((a.get("comunidad"), a["eleccion"], a["siglas"]))
+                if denominacion is not None:
+                    esperada["denominacion"] = denominacion
+                self.assertEqual(esperada, clave(b))
                 esperado = "Derecha nacional" if a["bloque_propuesto"] == "Patriotas" else a["bloque_propuesto"]
                 self.assertEqual(b["bloque_propuesto"], esperado, (nuevo, a["siglas"]))
+
+    def test_las_filas_posteriores_son_las_declaradas_y_no_traen_bloque(self):
+        """Lo que la tabla nueva tiene y la vieja no es exactamente POSTERIORES, y sin bloque: ningún partido recibe bloque por la puerta de atrás."""
+        for viejo, nuevo in PAREJAS:
+            declaradas = POSTERIORES.get(nuevo, {}).get("filas", set())
+            v = {(r.get("comunidad"), r["eleccion"], r["siglas"]) for r in filas(viejo)}
+            n = [r for r in filas(nuevo) if r.get("comunidad") not in ("aut18", "aut19")]
+            self.assertEqual({(r.get("comunidad"), r["eleccion"], r["siglas"]) for r in n} - v, declaradas, nuevo)
+            for r in n:
+                if (r.get("comunidad"), r["eleccion"], r["siglas"]) in declaradas:
+                    self.assertEqual(r["bloque_propuesto"], "", (nuevo, r["eleccion"], r["siglas"]))
 
     def test_sin_patriotas_en_las_tablas_nuevas(self):
         for _, nuevo in PAREJAS:

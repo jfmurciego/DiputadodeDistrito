@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1195
+Versión: 1.0.1204
 Fecha: 2026-12-20
-Alcance: Auditoría — La doble vuelta se simplifica por arcos compartidos y deja de crear polígonos inválidos (M-A6-08)
+Alcance: Auditoría — Los datos abiertos dicen qué distritos están exentos del suelo de población (M-A4CERT-13)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-19_auditoria-simplificacion-topologia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:e07b1029b4b017d0fbe0bec27ee9717be802572f
+Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-excepciones-datos-abiertos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:809fff55afb0f8a850bd966da60cf734b83ee786
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,15 @@ Anterior: git:e07b1029b4b017d0fbe0bec27ee9717be802572f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1204 · [2026-12-20 — Auditoría — Los datos abiertos dicen qué distritos están exentos del suelo de población (M-A4CERT-13)](registro/2026-12-20_auditoria-excepciones-datos-abiertos.md)
+- 1.0.1203 · [2026-12-20 — Auditoría — PPSO deja de sumarse al PP: partido propio y sin bloque hasta que se decida (M-A5-08)](registro/2026-12-20_auditoria-ppso-partido-propio.md)
+- 1.0.1202 · [2026-12-20 — Auditoría — Guardia de VERSIÓN: un fichero versionado que cambia en una PR sube su cabecera (hallazgo posterior al informe)](registro/2026-12-20_auditoria-guardia-version.md)
+- 1.0.1201 · [2026-12-20 — Motor de mapas — Resultado de P41 y P33/P34 en la medición de parches](registro/2026-12-20_claude-p33-p41-resultado.md)
+- 1.0.1200 · [2026-12-20 — Auditoría — La matriz de publicabilidad P01–P09 se calcula por máquina y nunca da PASS sin pruebas (M-A4CERT-08)](registro/2026-12-20_auditoria-evaluar-publicabilidad.md)
+- 1.0.1199 · [2026-12-20 — Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)](registro/2026-12-20_auditoria-oro-casos-retenidos.md)
+- 1.0.1198 · [2026-12-20 — Motor de mapas — Controles de la medición de parches](registro/2026-12-20_claude-controles-medicion.md)
+- 1.0.1197 · [2026-12-20 — T-784 — Alicante 2011-11: puente de la sección suelta 0301404041 en vez de acreditación](registro/2026-12-20_claude-nac03-puente-0301404041.md)
+- 1.0.1196 · [2026-12-20 — T-OPERADOR — Ficha «autónoma enero» (campaña marco de seis semanas) preparada](registro/2026-12-20_ficha-autonoma-enero.md)
 - 1.0.1195 · [2026-12-19 — Auditoría — La doble vuelta se simplifica por arcos compartidos y deja de crear polígonos inválidos (M-A6-08)](registro/2026-12-19_auditoria-simplificacion-topologia.md)
 - 1.0.1194 · [2026-12-19 — T-OPERADOR — Ficha «semana autónoma 3» preparada](registro/2026-12-19_ficha-semana-autonoma-3.md)
 - 1.0.1193 · [2026-12-18 — Auditoría — SECURITY.md y trinquete de acoplamiento a España (M-A9GOB-01 y M-A9GOB-03)](registro/2026-12-18_auditoria-seguridad-acoplamiento.md)

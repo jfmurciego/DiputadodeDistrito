@@ -340,7 +340,7 @@ eleccion,id_fuente,partido_homologado,origen,fuente
 201904,PODEMOS-IX-,Podemos–Sumar,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201904,PP,PP,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201904,PP-FORO,PP,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
-201904,PPSO,PP,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
+201904,PPSO,PPSO,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201904,PR+,PR+,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201904,PRC,PRC,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201904,PREPAL,PREPAL,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
@@ -440,7 +440,7 @@ eleccion,id_fuente,partido_homologado,origen,fuente
 201911,PODEMOS-IX,Podemos–Sumar,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201911,PP,PP,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201911,PP-FORO,PP,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
-201911,PPSO,PP,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
+201911,PPSO,PPSO,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201911,PRC,PRC,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201911,PREPAL,PREPAL,HOMOLOGACION,datos/homologacion_siglas/homologacion_siglas_generales.csv
 201911,PSC,PSOE,INTERIOR,datos/homologacion_siglas/reglas_generales.json#interior

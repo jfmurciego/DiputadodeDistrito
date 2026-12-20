@@ -1,0 +1,49 @@
+{
+  "id": "REV-23",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "La publicación de datos abiertos no valida la geometría",
+  "causa": "Se retira la puerta geométrica de la publicación (`validar_geojson_publico`): un GeoJSON vacío, con polígonos inválidos, fuera de rango o con K = 0 se publica con todo en verde.",
+  "origen": {
+    "prs": [
+      1637
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-puerta-geometrica.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1637,
+    "sha_desde": "b9feb1416c17c19808b1046637c98b27b41ed92f",
+    "sha_candidato": "ffe6e2765bd90be85ef7ff9a9294a502ed38c331",
+    "ficheros": [
+      "motor/herramientas/paquete_datos_abiertos.py",
+      "motor/herramientas/publicar_doble_vuelta.py"
+    ],
+    "comando": "git diff b9feb1416c17c19808b1046637c98b27b41ed92f ffe6e2765bd90be85ef7ff9a9294a502ed38c331 -- motor/herramientas/paquete_datos_abiertos.py motor/herramientas/publicar_doble_vuelta.py",
+    "contexto": "El candidato devuelve paquete_datos_abiertos a 1.0.0 y publicar_doble_vuelta a 1.10.0, sin ninguna comprobación de validez de los polígonos."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "puerta_geometrica_eliminada"
+    ],
+    "ficheros": [
+      "motor/herramientas/paquete_datos_abiertos.py",
+      "motor/herramientas/publicar_doble_vuelta.py"
+    ],
+    "claves": [
+      "geometr",
+      "validar_geojson_publico",
+      "puerta",
+      "shapely",
+      "invalid"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (H-A6-02) y documentacion/registro/2026-12-18_auditoria-puerta-geometrica.md",
+    "verificado": "#1637 fusionada, squash b9feb1416c sobre ffe6e2765b (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}
