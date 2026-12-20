@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1201
+Versión: 1.0.1203
 Fecha: 2026-12-20
-Alcance: Motor de mapas — Resultado de P41 y P33/P34 en la medición de parches
+Alcance: Auditoría — PPSO deja de sumarse al PP: partido propio y sin bloque hasta que se decida (M-A5-08)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-20_claude-p33-p41-resultado.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:4e3e0e080573de6dfd1ba9f062826d27aa77254a
+Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-ppso-partido-propio.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:a0cc2a0626893e89b649e95fba4f7485021537b0
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,8 @@ Anterior: git:4e3e0e080573de6dfd1ba9f062826d27aa77254a
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1203 · [2026-12-20 — Auditoría — PPSO deja de sumarse al PP: partido propio y sin bloque hasta que se decida (M-A5-08)](registro/2026-12-20_auditoria-ppso-partido-propio.md)
+- 1.0.1202 · [2026-12-20 — Auditoría — Guardia de VERSIÓN: un fichero versionado que cambia en una PR sube su cabecera (hallazgo posterior al informe)](registro/2026-12-20_auditoria-guardia-version.md)
 - 1.0.1201 · [2026-12-20 — Motor de mapas — Resultado de P41 y P33/P34 en la medición de parches](registro/2026-12-20_claude-p33-p41-resultado.md)
 - 1.0.1200 · [2026-12-20 — Auditoría — La matriz de publicabilidad P01–P09 se calcula por máquina y nunca da PASS sin pruebas (M-A4CERT-08)](registro/2026-12-20_auditoria-evaluar-publicabilidad.md)
 - 1.0.1199 · [2026-12-20 — Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)](registro/2026-12-20_auditoria-oro-casos-retenidos.md)

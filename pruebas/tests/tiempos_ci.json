@@ -837,6 +837,7 @@
   "test_acoplamiento_pais": 3.5,
   "test_simplificar_topologia": 1.2,
   "test_evaluar_publicabilidad": 1.0,
+  "test_comprobar_version_cambiada": 12.0,
   "test_excepciones_datos_abiertos": 5.0
  }
 }
