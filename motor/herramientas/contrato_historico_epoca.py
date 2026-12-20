@@ -3,10 +3,12 @@
 """Histórico de las generales por época (T-365, D-125): contrato por elección, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.6 · FECHA: 2026-12-18 · ESTADO: candidato
+VERSIÓN: 1.6.7 · FECHA: 2026-12-20 · ESTADO: candidato
+CAMBIOS: 1.6.7 (T-784): `puentes_epoca.json` admite `anadidos` (enlaces intramunicipales de la época entre secciones existentes del mismo municipio, atados al sha256 del seccionado); Alicante 2011-11 deja de acreditarse como no conexo (M04 lo trata como atómico y Alicante supera el límite) y se une con un puente 0301404041-0301404016.
 CAMBIOS: 1.6.6 (M-A5-04): la PUERTA acepta también PASS_WITH_UNDECLARED_LOSS de M07 con el mismo tope de votos sin asignar que PASS_WITH_DECLARED_EXCEPTIONS (≤ 0,1 %; D-70); el criterio de validez no cambia, solo la etiqueta de M07.
 CAMBIOS: 1.6.5 (T-783, D-298): `apartadas_por_votos` ya no aparta 24, 27, 32 y 33 en 2011-11 (`LISTAS_POR_D298`: sustituye D-158 para ellas; reparto T-780 + Censo 2011 T-781: 0 votos perdidos); solo la 03 sigue APARTADA_VOTOS. M04, M05, huellas y bases congeladas, sin cambios.
-ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.5_20261218.py
+ANTERIOR: archivo/legacy/herramientas/contrato_historico_epoca_v1.6.6_20261218.py
+ANTERIOR (1.6.6): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.5_20261218.py
 ANTERIOR (1.6.5): archivo/legacy/herramientas/contrato_historico_epoca_v1.6.4_20261209.py
 CAMBIOS (1.6.4): 1.6.4 (T-782, D-158 con datos): `cadena`/`materializar`/`electoral` aceptan `en_seco` (`--en-seco`, solo el «Ensayo en seco de la época» de P00; por defecto False): una provincia
   APARTADA_VOTOS pasa `_exigir_lista` y la cadena corre, SIN cambiar su estado ni escribir el contrato, el catálogo ni R2. Con él `electoral` escribe SIEMPRE (también si M07 o la PUERTA fallan)
@@ -972,6 +974,13 @@ def _puentes_de_epoca(root: Path, c: dict, eleccion: str, cpro: str, base: dict,
             quitar = True  # la sección de la época ya contiene el extremo: M02 rechaza un puente sin desconexión que resolver
         if not quitar:
             salida.append(pu)
+    for a in (e.get("anadidos") or {}).get(cpro, []):  # 1.6.7: enlaces intramunicipales que la época necesita y el contrato base no trae
+        if e.get("seccionado_sha256") != c["seccionado"]["sha256"]:
+            raise ErrorContrato(f"PUENTES_DE_OTRO_SECCIONADO {eleccion}/{cpro}: re-acreditar para {c['seccionado']['sha256'][:12]}")
+        u, v = str(a["u"]).zfill(10), str(a["v"]).zfill(10)
+        if u not in geo or v not in geo or u[:5] != v[:5] or a["admin_scope"] != f"municipality:{u[:5]}":
+            raise ErrorContrato(f"PUENTE_ANADIDO_FUERA_DEL_SECCIONADO {cpro} {a['u']}-{a['v']}")
+        salida.append({k: x for k, x in a.items()})
     return salida
 
 
