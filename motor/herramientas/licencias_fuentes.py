@@ -23,10 +23,13 @@ QUÉ HACE: asigna a cada entrada de `fuentes` el campo `licencia` = {estado, tex
   - Xunta de Galicia (abertos.xunta.gal): fila «Comunidades autónomas» de esa misma tabla.
   - Todo lo demás (625 piezas del Observatorio, tablas estadísticas del INE): sin acreditar.
   No consulta la red: acredita lo que consta en el repositorio, no lo que diga hoy el proveedor (eso lo cubre el inventario).
-INFORME (1.2.0): no escribe nada y no consulta la red. Para cada producto (los mapas de los territorios nacionales y cada manifiesto de `datos/resultados/doble_vuelta_autonomicas/`) lista las fuentes
+INFORME (1.2.0): no escribe nada y no consulta la red. Para cada producto (los mapas de los territorios nacionales, el paquete de datos abiertos de esos territorios y cada manifiesto de
+  `datos/resultados/doble_vuelta_autonomicas/`) lista las fuentes
   de las que depende, su proveedor y clase (oficial, secundaria, archivo, espejo) y el estado de su licencia: «acreditada» (una regla de este fichero lo prueba), «secundaria» (fuente no oficial o copia
   archivada, sin licencia acreditada) o «sin acreditar» (fuente oficial cuya licencia el repositorio no acredita). El estado del producto es el peor de sus fuentes; el contraste de totales y una copia idéntica
-  a la oficial no cuentan. Acreditar una licencia sigue siendo decisión del propietario: ninguna regla se añade sin citar el fichero del repositorio donde consta.
+  a la oficial no cuentan. El paquete de datos abiertos lleva, además de los resultados de 2023, los votos de las elecciones anteriores cuyo mapa es el mismo (los calcula
+  `datos_abiertos_votos.paquete_votos()`, que es lo que se empaqueta): parten del Observatorio y el paquete sale «secundario»; con otra `--raiz` el informe no lo evalúa y lo avisa.
+  Acreditar una licencia sigue siendo decisión del propietario: ninguna regla se añade sin citar el fichero del repositorio donde consta.
 USO: python motor/herramientas/licencias_fuentes.py [--comprobar] [--indice RUTA] [--raiz DIR]
   sin opciones: escribe `licencia` en el índice; --comprobar: sale con 1 si el índice no coincide o una frase de acreditación ya no consta.
   python motor/herramientas/licencias_fuentes.py informe [--formato md|json] [--estricto] [--raiz DIR]
@@ -208,6 +211,20 @@ def _resultados_nacionales(cat: dict, ids: list[str]) -> list[dict]:
     return [_fila("resultados", (oficiales.get(e) or {}).get("url"), nota=f"elección {e}") for e in elecciones]
 
 
+def _historicas_del_paquete(raiz: Path) -> list[str] | None:
+    """Elecciones anteriores a la vigente cuyos votos lleva `votos/` del paquete de datos abiertos: las que calcula `datos_abiertos_votos.paquete_votos()`,
+    que es lo que empaqueta. Solo se evalúa en el repositorio real: con otra raíz, None (no evaluable)."""
+    if raiz.resolve() != ROOT.resolve():
+        return None
+    import datos_abiertos_votos as dav  # noqa: PLC0415  (carga perezosa: lee los CSV históricos)
+    filas = csv.DictReader(io.StringIO(dav.paquete_votos()[dav.F_VOTOS]["datos"].decode("utf-8")))
+    return sorted({f["eleccion"] for f in filas} - {dav.VIGENTE})
+
+
+def _fecha(eleccion: str) -> str:
+    return f"{eleccion[:4]}-{eleccion[4:]}" if re.fullmatch(r"\d{6}", eleccion) else eleccion
+
+
 def _resultados_autonomica(m: dict, cat: dict) -> list[dict]:
     f = m.get("fuentes") or {}
     sec = (cat.get("fuentes_secundarias") or {}).get("nazioenbehatokia") or {}
@@ -248,21 +265,27 @@ def _producto(pid: str, titulo: str, publicable: bool, filas: list[dict]) -> dic
     return {"id": pid, "titulo": titulo, "publicable": publicable, "estado": estado, "fuentes": filas}
 
 
-def productos_de(raiz: Path, cat: dict) -> list[dict]:
+def productos_de(raiz: Path, cat: dict, historicas: list[str] | tuple = ()) -> list[dict]:
+    """`historicas`: elecciones anteriores a la vigente cuyos votos lleva el paquete de datos abiertos; esos votos parten de la fuente secundaria del catálogo."""
     nombres = _nombres(raiz)
     nac = sorted(t for t in cat["territorios"] if re.fullmatch(r"nac\d\d", t))
     productos = []
     if nac:
+        base = _territoriales(cat, nac) + _resultados_nacionales(cat, nac)
+        rango = f"{len(nac)} circunscripciones ({nac[0]} a {nac[-1]})"
+        sec = (cat.get("fuentes_secundarias") or {}).get("nazioenbehatokia") or {}
+        fechas = ", ".join(_fecha(e) for e in historicas)
+        productos.append(_producto("mapas_nacionales", f"Mapas de distritos (M06, M08) de {rango}", _publicable(cat, nac), base))
         productos.append(_producto(
-            "mapas_nacionales", f"Mapas de distritos (M06, M08) y paquete de datos abiertos de {len(nac)} circunscripciones ({nac[0]} a {nac[-1]})",
-            _publicable(cat, nac), _territoriales(cat, nac) + _resultados_nacionales(cat, nac)))
+            "datos_abiertos_nacionales", f"Paquete de datos abiertos de {rango}: resultados de 2023" + (f" y votos por partido de {fechas}" if historicas else ""),
+            _publicable(cat, nac),
+            base + ([_fila("resultados", sec.get("url"), organismo=sec.get("proveedor"), nota=f"votos de {fechas}")] if historicas else [])))
     for ruta in sorted((raiz / AUTONOMICAS).glob("*/*/MANIFEST.json")):
         m = json.loads(ruta.read_text(encoding="utf-8"))
         t = m.get("territorio") or ruta.parts[-3]
         eleccion = str(m.get("eleccion", ruta.parts[-2]))
-        fecha = f"{eleccion[:4]}-{eleccion[4:]}" if re.fullmatch(r"\d{6}", eleccion) else eleccion
         productos.append(_producto(
-            f"autonomicas_{t}_{eleccion}", f"Resultados autonómicos: {nombres.get(t, t)} ({t}), elecciones {fecha}",
+            f"autonomicas_{t}_{eleccion}", f"Resultados autonómicos: {nombres.get(t, t)} ({t}), elecciones {_fecha(eleccion)}",
             _publicable(cat, [t]), _territoriales(cat, [t], [m.get("seccionado_historico")]) + _resultados_autonomica(m, cat)))
     return productos
 
@@ -298,10 +321,17 @@ def bloqueos_de(productos: list[dict]) -> list[dict]:
     return sorted(por.values(), key=lambda d: (-d["productos"], d["proveedor"], d["rol"]))
 
 
-def construir_informe(raiz: Path = ROOT, indice: str = INDICE) -> dict:
+def construir_informe(raiz: Path = ROOT, indice: str = INDICE, historicas: list[str] | tuple | None = None) -> dict:
+    """`historicas`: elecciones anteriores cuyos votos lleva el paquete de datos abiertos; sin darlas se calculan (solo en el repositorio real)."""
     cat = json.loads((raiz / CATALOGO).read_text(encoding="utf-8"))
     datos = json.loads((raiz / indice).read_text(encoding="utf-8"))
-    productos = productos_de(raiz, cat)
+    avisos = []
+    if historicas is None:
+        historicas = _historicas_del_paquete(raiz)
+        if historicas is None:
+            historicas = ()
+            avisos.append("los votos del paquete de datos abiertos solo se evalúan en el repositorio real: con otra raíz no se sabe qué elecciones anteriores lleva")
+    productos = productos_de(raiz, cat, historicas)
     prov = proveedores_del_indice(datos)
     sin_clasificar = sorted({f["proveedor"] for p in productos for f in p["fuentes"] if f["clase"] == SIN_CLASIFICAR}
                             | {d["proveedor"] for d in prov if d["clase"] == SIN_CLASIFICAR})
@@ -309,7 +339,7 @@ def construir_informe(raiz: Path = ROOT, indice: str = INDICE) -> dict:
     return {"resumen": {**r, "productos": len(productos), "publicables": sum(p["publicable"] for p in productos),
                         "acreditados": sum(p["estado"] == ACREDITADA for p in productos)},
             "productos": productos, "bloqueos": bloqueos_de(productos), "proveedores": prov, "textos": textos_de(raiz, productos),
-            "sin_clasificar": sin_clasificar}
+            "sin_clasificar": sin_clasificar, "avisos": avisos}
 
 
 def problemas_estrictos(inf: dict) -> list[str]:
@@ -348,6 +378,8 @@ def a_markdown(inf: dict) -> str:
     out += ["", "## Textos públicos", "", "| Fuente secundaria o archivada en uso | " + " | ".join(f"`{t}`" for t in TEXTOS) + " |",
           "|---|" + "---|" * len(TEXTOS)]
     out += [f"| {t['proveedor']} | " + " | ".join("nombrada" if x in t["nombrado_en"] else "**FALTA**" for x in TEXTOS) + " |" for t in inf["textos"]]
+    if inf["avisos"]:
+        out += ["", "## Avisos", ""] + [f"- {a}." for a in inf["avisos"]]
     if inf["sin_clasificar"]:
         out += ["", "## Proveedores sin clasificar", ""] + [f"- {n}: añádelo a `PROVEEDORES` con su clase." for n in inf["sin_clasificar"]]
     out += ["", "Acreditar una licencia es decisión del propietario: ninguna regla se añade sin citar el fichero del repositorio donde consta.", ""]
@@ -365,7 +397,7 @@ def main_informe(argv: list[str]) -> int:
     a = ap.parse_args(argv)
     try:
         inf = construir_informe(a.raiz, a.indice)
-    except (OSError, ValueError, KeyError, TypeError) as e:
+    except (OSError, ValueError, KeyError, TypeError, ImportError, RuntimeError) as e:
         print(f"::error::informe de licencias: no se pudo construir ({type(e).__name__}: {e})", file=sys.stderr)
         return 2
     print(json.dumps(inf, ensure_ascii=False, indent=2) if a.formato == "json" else a_markdown(inf))

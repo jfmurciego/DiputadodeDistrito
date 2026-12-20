@@ -12,12 +12,15 @@ QUÉ COMPRUEBA: (1) con árboles sintéticos: un producto cuyas fuentes acredita
   dudosas, 1 si un producto publicable depende de una sin licencia acreditada (con una línea `::error::` por producto), 1 si un texto público no nombra una secundaria o archivada en uso o si un
   proveedor no está clasificado; un producto no publicable no lo hace fallar; sin `--estricto` el informe sale siempre con 0. (3) formato md y json, error 2 si falta el catálogo, la línea de órdenes
   antigua sigue funcionando. (4) en el repositorio: todo proveedor está clasificado (si se añade una fuente nueva hay que clasificarla), cada manifiesto autonómico tiene su producto, el estado de
-  cada fuente sigue a las reglas de `licencias_fuentes.REGLAS`, los textos públicos nombran las fuentes secundarias y archivadas en uso y el README de los datos abiertos dice la verdad al afirmar
-  que su paquete parte solo de fuentes oficiales. Ninguna prueba fija cifras del repositorio: lo que cambia con los datos se compara entre sí.
+  cada fuente sigue a las reglas de `licencias_fuentes.REGLAS`, los textos públicos nombran las fuentes secundarias y archivadas en uso y el README de los datos abiertos dice de qué fuente secundaria
+  salen los votos anteriores a 2023 que lleva su paquete (qué elecciones son se cuenta aparte con `datos_abiertos_votos.paquete_votos()`, no con el informe). El paquete de datos abiertos
+  sale «secundario» solo si lleva votos de elecciones anteriores; con una raíz que no es el repositorio real el informe avisa de que no lo evalúa. Ninguna prueba fija cifras del
+  repositorio: lo que cambia con los datos se compara entre sí.
 MOTIVO: sin el informe no había forma de saber qué producto depende de qué fuente sin licencia acreditada; y sin esta prueba los avisos legales podían volver a callar las fuentes secundarias (H-A1-02,
   auditoría del 17-12-2026).
 """
 import contextlib
+import csv
 import io
 import json
 import sys
@@ -150,6 +153,69 @@ class Estados(ConArbol):
         fuentes = {f"sec{n}.{e}": {"url": CREM.format(f"sec{n}.{e}")} for n in (54, 55) for e in ("csv", "xls")}
         (f,) = filas(producto(self.informe(manifiestos={"aut01": ("202305", fuentes, {})}), "autonomicas_aut01_202305"), "resultados")
         self.assertEqual((f["ficheros"], f["clase"]), (4, lf.OFICIAL))
+
+
+class PaqueteAbierto(ConArbol):
+    """El paquete de datos abiertos lleva los resultados de 2023 y, en los territorios cuyo mapa es el mismo, votos de elecciones anteriores: esos parten del Observatorio."""
+    OBSERVATORIO_NOMBRE = "Observatorio Electoral de las Naciones"
+
+    def test_sin_votos_anteriores_el_paquete_sale_como_los_mapas(self):
+        arbol(self.raiz)
+        inf = lf.construir_informe(self.raiz, historicas=())
+        paquete, mapas = producto(inf, "datos_abiertos_nacionales"), producto(inf, "mapas_nacionales")
+        self.assertEqual((paquete["estado"], mapas["estado"]), (lf.ACREDITADA, lf.ACREDITADA))
+        self.assertEqual(paquete["fuentes"], mapas["fuentes"])
+        self.assertEqual(inf["avisos"], [])
+
+    def test_con_votos_anteriores_el_paquete_es_secundario_y_los_mapas_no(self):
+        arbol(self.raiz)
+        inf = lf.construir_informe(self.raiz, historicas=["201904", "201911"])
+        paquete = producto(inf, "datos_abiertos_nacionales")
+        self.assertEqual((paquete["estado"], producto(inf, "mapas_nacionales")["estado"]), (lf.SECUNDARIA, lf.ACREDITADA))
+        (obs,) = [f for f in paquete["fuentes"] if f["proveedor"] == self.OBSERVATORIO_NOMBRE]
+        self.assertEqual((obs["rol"], obs["clase"], obs["depende"], obs["nota"]), ("resultados", lf.SECUNDARIA, True, "votos de 2019-04, 2019-11"))
+        self.assertIn("votos por partido de 2019-04, 2019-11", paquete["titulo"])
+
+    def test_el_paquete_con_votos_del_observatorio_obliga_a_nombrarlo_en_los_textos(self):
+        arbol(self.raiz, textos=())
+        sin = lf.construir_informe(self.raiz, historicas=())
+        con = lf.construir_informe(self.raiz, historicas=["201911"])
+        self.assertEqual(sin["textos"], [])
+        self.assertEqual([(t["proveedor"], t["falta_en"]) for t in con["textos"]], [(self.OBSERVATORIO_NOMBRE, list(lf.TEXTOS))])
+
+    def test_estricto_cita_el_paquete_y_el_observatorio(self):
+        arbol(self.raiz)
+        malos = lf.problemas_estrictos(lf.construir_informe(self.raiz, historicas=["201911"]))
+        (linea,) = malos
+        self.assertIn("Paquete de datos abiertos", linea)
+        self.assertIn(self.OBSERVATORIO_NOMBRE, linea)
+        self.assertEqual(lf.problemas_estrictos(lf.construir_informe(self.raiz, historicas=())), [])
+
+    def test_el_observatorio_frena_al_paquete_y_no_a_los_mapas(self):
+        arbol(self.raiz)
+        bloqueo = next(b for b in lf.construir_informe(self.raiz, historicas=["201911"])["bloqueos"] if b["proveedor"] == self.OBSERVATORIO_NOMBRE)
+        self.assertEqual((bloqueo["productos"], bloqueo["estado"]), (1, lf.SECUNDARIA))
+
+    def test_sin_la_fuente_secundaria_en_el_catalogo_el_paquete_no_se_calla(self):
+        arbol(self.raiz)
+        ruta = self.raiz / lf.CATALOGO
+        cat = json.loads(ruta.read_text(encoding="utf-8"))
+        del cat["fuentes_secundarias"]
+        _escribir(self.raiz, lf.CATALOGO, cat)
+        inf = lf.construir_informe(self.raiz, historicas=["201911"])
+        self.assertTrue(inf["sin_clasificar"])
+        self.assertNotEqual(lf.problemas_estrictos(inf), [])
+
+    def test_con_otra_raiz_el_informe_avisa_de_que_no_evalua_el_paquete(self):
+        arbol(self.raiz)
+        inf = lf.construir_informe(self.raiz)
+        (aviso,) = inf["avisos"]
+        self.assertIn("solo se evalúan en el repositorio real", aviso)
+        self.assertIn("## Avisos", lf.a_markdown(inf))
+        self.assertNotIn("## Avisos", lf.a_markdown(lf.construir_informe(self.raiz, historicas=())))
+        rc, salida, _ = informe(self.raiz)
+        self.assertEqual(rc, 0)
+        self.assertIn("solo se evalúan en el repositorio real", salida)
 
 
 class NoCuentan(ConArbol):
@@ -354,9 +420,29 @@ class EnElRepositorio(unittest.TestCase):
             self.assertEqual(t["falta_en"], [], f"{t['proveedor']}: nómbralo en esos textos (la orden `licencias_fuentes.py informe` lo lista)")
 
     def test_el_readme_de_abiertos_dice_la_verdad_sobre_sus_fuentes(self):
+        """Las elecciones que lleva `votos/` se cuentan aparte (con el propio generador del paquete, no con el informe) y el README tiene que decir de dónde parten."""
+        import datos_abiertos_votos as dav
+        filas = csv.DictReader(io.StringIO(dav.paquete_votos()[dav.F_VOTOS]["datos"].decode("utf-8")))
+        anteriores = sorted({f["eleccion"] for f in filas} - {dav.VIGENTE})
+        paquete = producto(self.inf, "datos_abiertos_nacionales")
+        no_oficiales = [f for f in paquete["fuentes"] if f["depende"] and f["clase"] != lf.OFICIAL]
+        self.assertEqual(bool(no_oficiales), bool(anteriores), "el informe y el paquete discrepan en si hay votos de elecciones anteriores")
         readme = (ROOT / "datos/abiertos/README.md").read_text(encoding="utf-8")
-        self.assertIn("Este paquete parte solo de fuentes oficiales", readme)
-        self.assertEqual({f["clase"] for f in self.inf["productos"][0]["fuentes"] if f["depende"]}, {lf.OFICIAL})
+        if anteriores:
+            (fila,) = no_oficiales
+            self.assertEqual(fila["nota"], "votos de " + ", ".join(f"{e[:4]}-{e[4:]}" for e in anteriores), "el informe lista las elecciones anteriores que lleva el paquete")
+            anios = [e[:4] for e in anteriores]
+            self.assertIn(f"{min(anios)} a {max(anios)}", readme, "el README dice qué años de votos lleva el paquete")
+            self.assertIn("Observatorio Electoral de las Naciones", readme)
+            self.assertNotIn("parte solo de fuentes oficiales", readme)
+        # los mapas y los resultados de 2023 del paquete salen solo de fuentes oficiales
+        self.assertEqual({f["clase"] for f in producto(self.inf, "mapas_nacionales")["fuentes"] if f["depende"]}, {lf.OFICIAL})
+        self.assertEqual({f["proveedor"] for f in no_oficiales}, {"Observatorio Electoral de las Naciones"} if anteriores else set())
+
+    def test_en_el_repositorio_real_el_paquete_se_evalua(self):
+        self.assertEqual(self.inf["avisos"], [])
+        self.assertEqual(self.inf["productos"][0]["id"], "mapas_nacionales")
+        self.assertEqual(self.inf["productos"][1]["id"], "datos_abiertos_nacionales")
 
     def test_las_marcas_de_los_proveedores_secundarios_estan_en_el_aviso_legal(self):
         aviso = (ROOT / lf.TEXTOS[0]).read_text(encoding="utf-8").lower()

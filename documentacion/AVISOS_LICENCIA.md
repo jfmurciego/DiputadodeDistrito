@@ -32,11 +32,12 @@ diputadodedistrito.w3oan@passmail.com. Los mapas siguen siendo de investigación
   Se rigen por su propia licencia Creative Commons (CC BY, CC BY-SA o CC0), indicada para cada una en
   `web/visor/v2/galeria/NOTICE.md`, y no por esta licencia.
 - Las fuentes oficiales (INE, Ministerio del Interior, BOE) conservan sus propias condiciones de reutilización.
-- Fuentes secundarias y copias archivadas. Algunos productos no parten solo de fuentes oficiales: los resultados autonómicos de varias
-  comunidades parten de datos del Observatorio Electoral de las Naciones (<https://nazioenbehatokia.eus/>), que no es un organismo oficial,
-  y alguno parte de una copia de datos oficiales archivada en Internet Archive (Wayback Machine). El manifiesto de cada producto lo declara
-  en su campo `procedencia` y esos datos no tienen valor oficial. Conservan las condiciones de reutilización de quien los publicó, que este
-  repositorio no acredita; la licencia de arriba cubre solo el trabajo propio del proyecto sobre ellos.
+- Fuentes secundarias y copias archivadas. Algunos productos no parten solo de fuentes oficiales: los votos de las elecciones generales de
+  2011 a 2019 (también los que lleva el paquete de datos abiertos) y los resultados autonómicos de varias comunidades parten de datos del
+  Observatorio Electoral de las Naciones (<https://nazioenbehatokia.eus/>), que no es un organismo oficial, y alguno parte de una copia de
+  datos oficiales archivada en Internet Archive (Wayback Machine). Los de las comunidades lo declaran en el campo `procedencia` de su
+  manifiesto. Esos datos no tienen valor oficial y conservan las condiciones de reutilización de quien los publicó, que este repositorio no
+  acredita; la licencia de arriba cubre solo el trabajo propio del proyecto sobre ellos.
   `python motor/herramientas/licencias_fuentes.py informe` lista, producto a producto, de qué fuentes parte y si su licencia consta.
 
 ## Versiones anteriores

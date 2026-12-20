@@ -39,9 +39,10 @@ también con fines comerciales, citando la fuente: «Diputado de Distrito (https
 la licencia abierta más usada para datos públicos y exigir solo atribución. Las fuentes oficiales subyacentes (INE,
 Ministerio del Interior, BOE) conservan sus propias condiciones de reutilización.
 
-**Fuentes no oficiales.** Este paquete parte solo de fuentes oficiales. Otros productos del proyecto (resultados autonómicos) parten, según el caso,
-de datos del Observatorio Electoral de las Naciones (fuente secundaria, no oficial) o de una copia archivada en Internet Archive (Wayback Machine): no forman parte de
-este paquete y su licencia no está acreditada (`documentacion/AVISOS_LICENCIA.md`; `python motor/herramientas/licencias_fuentes.py informe` los lista producto a producto).
+**Fuentes no oficiales.** Los resultados de 2023 de este paquete son oficiales. Los votos de las elecciones generales de 2011 a 2019 que lleva `votos/` (solo en los
+territorios cuyo mapa es el mismo) parten de una fuente secundaria, el Observatorio Electoral de las Naciones, contrastada con el BOE: su licencia no está acreditada. Los
+resultados autonómicos del proyecto, que no forman parte de este paquete, parten, según el caso, de esa misma fuente o de una copia archivada en Internet Archive
+(Wayback Machine). El detalle, producto a producto, está en `documentacion/AVISOS_LICENCIA.md` y en la salida de `python motor/herramientas/licencias_fuentes.py informe`.
 
 ## Verificación
 

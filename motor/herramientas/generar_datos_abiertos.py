@@ -4,9 +4,9 @@
 
 PROYECTO: Diputado de Distrito
 VERSIÓN: 1.5.0 · FECHA: 2026-12-20 · ESTADO: candidato
-CAMBIOS: 1.5.0 (M-A1-06): el README gana, en «Licencia», el párrafo «Fuentes no oficiales»: este paquete parte solo de fuentes oficiales y los productos que parten de una secundaria (Observatorio Electoral de las Naciones) o de una copia archivada
-  (Internet Archive, Wayback Machine) no forman parte de él y tienen la licencia sin acreditar. Solo cambia el texto de `readme()`; INDEX.json, CSV, fichas y GeoJSON, idénticos.
-MOTIVO 1.5.0: H-A1-02 de la auditoría del 17-12-2026: los textos legales no nombraban las fuentes secundarias; el README se escribe desde esta plantilla (texto a revisar por el propietario). `licencias_fuentes.py informe` comprueba que se nombran y que la afirmación «solo fuentes oficiales» se cumple.
+CAMBIOS: 1.5.0 (M-A1-06): el README gana, en «Licencia», el párrafo «Fuentes no oficiales»: los resultados de 2023 del paquete son oficiales, los votos de 2011 a 2019 de `votos/` parten de una fuente secundaria (Observatorio Electoral de las Naciones)
+  y los resultados autonómicos, que no forman parte del paquete, de esa misma fuente o de una copia archivada (Internet Archive, Wayback Machine); su licencia no está acreditada. Solo cambia el texto de `readme()`; INDEX.json, CSV, fichas y GeoJSON, idénticos.
+MOTIVO 1.5.0: H-A1-02 de la auditoría del 17-12-2026: los textos legales no nombraban las fuentes secundarias; el README se escribe desde esta plantilla (texto a revisar por el propietario). `licencias_fuentes.py informe` calcula qué elecciones lleva `votos/` y comprueba que el README nombra las fuentes secundarias en uso.
 CAMBIOS: 1.4.0 (M-A4CERT-13): los distritos exentos del suelo de población por el contrato de su territorio constan en el paquete: INDEX.json lleva por territorio el bloque
   `excepciones` (suelo del mapa, ruta del contrato y, por exención, fecha y autor de la decisión y los distritos exentos), la ficha `distrito-<n>.html` de cada distrito exento lleva un aviso,
   el índice de la provincia los enlaza y el README tiene la sección «Excepciones al suelo de población». Todo sale de `excepciones_publicas.py` (contrato + producto M06). Un territorio solo
@@ -220,9 +220,10 @@ también con fines comerciales, citando la fuente: «{ATRIBUCION}», y el run de
 la licencia abierta más usada para datos públicos y exigir solo atribución. Las fuentes oficiales subyacentes (INE,
 Ministerio del Interior, BOE) conservan sus propias condiciones de reutilización.
 
-**Fuentes no oficiales.** Este paquete parte solo de fuentes oficiales. Otros productos del proyecto (resultados autonómicos) parten, según el caso,
-de datos del Observatorio Electoral de las Naciones (fuente secundaria, no oficial) o de una copia archivada en Internet Archive (Wayback Machine): no forman parte de
-este paquete y su licencia no está acreditada (`documentacion/AVISOS_LICENCIA.md`; `python motor/herramientas/licencias_fuentes.py informe` los lista producto a producto).
+**Fuentes no oficiales.** Los resultados de 2023 de este paquete son oficiales. Los votos de las elecciones generales de 2011 a 2019 que lleva `votos/` (solo en los
+territorios cuyo mapa es el mismo) parten de una fuente secundaria, el Observatorio Electoral de las Naciones, contrastada con el BOE: su licencia no está acreditada. Los
+resultados autonómicos del proyecto, que no forman parte de este paquete, parten, según el caso, de esa misma fuente o de una copia archivada en Internet Archive
+(Wayback Machine). El detalle, producto a producto, está en `documentacion/AVISOS_LICENCIA.md` y en la salida de `python motor/herramientas/licencias_fuentes.py informe`.
 
 ## Verificación
 
