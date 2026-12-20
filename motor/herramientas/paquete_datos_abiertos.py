@@ -3,7 +3,13 @@
 """Paquete de datos abiertos reutilizable (T-531, E-4): descriptor de máquina, JSON-LD, validador y guion de ejemplo.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0 · FECHA: 2026-12-18 · ESTADO: candidato
+VERSIÓN: 1.3.0 · FECHA: 2026-12-20 · ESTADO: candidato
+CAMBIOS: 1.3.0 (M-A1-06): `datapackage.json` lista en `sources` TODAS las fuentes de las que parte el paquete, no solo dos: además de los resultados de 2023 (Ministerio del Interior) y la cartografía de
+  secciones (INE), la población por sección del INE y, si `votos/` lleva elecciones anteriores a la vigente, esos votos del Observatorio Electoral de las Naciones (fuente secundaria, no oficial). Cada
+  fuente lleva su `rol` (resultados, secciones, población); las que ninguna regla de `licencias_fuentes.REGLAS` acredita dicen «sin acreditar» en vez de callar su licencia. Una prueba
+  (`test_licencias_informe`) comprueba que `sources` coincide con las filas que `licencias_fuentes.py informe` da al paquete. Recursos, esquemas, JSON-LD y `validar`, idénticos.
+MOTIVO 1.3.0: H-A1-02 de la auditoría del 17-12-2026: el descriptor decía que el paquete parte de dos fuentes oficiales, pero `votos/` lleva votos de 2011 a 2019 que parten del Observatorio y la población sale de una tabla del INE sin licencia acreditada.
+ANTERIOR: archivo/legacy/herramientas/paquete_datos_abiertos_v1.2.0_20261220.py
 CAMBIOS: 1.2.0 (M-A6-18): `empaquetar` genera `votos/*.csv` con `datos_abiertos_votos.paquete_votos()` (desde las entradas versionadas con sha256) en vez de copiarlos de archivo/docs/ESTUDIOS/T476/votos
   (`--votos` desaparece), escribe `votos/FUENTES.json` (por CSV, la lista ruta → sha256 de lo que lo determina) y REGISTRA los CSV en el INDEX.json del paquete (bloque `votos`: ruta, sha256, bytes,
   filas y `fuente_sha256` de cada uno, y la huella de FUENTES.json). `validar` falla si el INDEX.json no lista algún CSV de votos, si falta en el paquete o en el descriptor, si su sha256 no es el
@@ -14,7 +20,7 @@ CAMBIOS: 1.1.0 (M-A6-01): `validar` pasa cada GeoJSON del paquete por la puerta 
   `--exigir-geometria`, o DDD_EXIGIR_GEOMETRIA=1) que shapely no esté instalado es un error; sin él es un aviso y se hacen las comprobaciones que no lo
   necesitan. Lo demás, idéntico: el valor de retorno sigue siendo la lista de errores y la salida «paquete válido» / «N errores».
   1.0.0: fichero nuevo.
-ANTERIOR: archivo/legacy/herramientas/paquete_datos_abiertos_v1.1.0_20261218.py
+ANTERIOR (1.2.0): archivo/legacy/herramientas/paquete_datos_abiertos_v1.1.0_20261218.py
 ANTERIOR (1.1.0): archivo/legacy/herramientas/paquete_datos_abiertos_v1.0.0_20261218.py
 MOTIVO 1.2.0: H-A6-12 de la auditoría del 17-12-2026: los votos publicados se copiaban de archivo/docs/ESTUDIOS/T476/votos y INDEX.json no los mencionaba ni registraba su procedencia (CLAUDE.md: datos oficiales de un fichero con fuente y sha256).
 MOTIVO 1.1.0: H-A6-02 de la auditoría del 17-12-2026: la P40 ejecuta `validar` sobre el paquete candidato, pero este solo comprobaba que los ids fueran 1..K
@@ -25,7 +31,8 @@ MOTIVO: T-531. Un tercero con solo el paquete (y su DOI, cuando exista) debe pod
 QUÉ HACE: sobre un paquete ya materializado (`generar_datos_abiertos.py --materializar DIR`; trae los GeoJSON):
   `empaquetar DIR` genera los votos por partido y la composición de T-476 en DIR/votos/ (con su procedencia en DIR/votos/FUENTES.json y registrados en DIR/INDEX.json), copia el guion de 10 líneas
   `pintar_provincia.py` (SVG, sin dependencias), escribe DIR/datapackage.json
-  (Frictionless Data Package: licencia CC BY 4.0, fuentes oficiales con la licencia acreditada por `licencias_fuentes.py`,
+  (Frictionless Data Package: licencia CC BY 4.0, las fuentes de las que parte el paquete con la licencia que acredita `licencias_fuentes.py` o «sin acreditar»
+  (resultados de 2023 y secciones, oficiales; población del INE; votos de 2011 a 2019 del Observatorio, secundaria),
   un recurso por GeoJSON y CSV con bytes y sha256 y esquema de tabla) e inserta en DIR/index.html un bloque
   application/ld+json (schema.org Dataset). `validar DIR` (biblioteca estándar, y shapely para la puerta geométrica si está instalado; sale con 1 si hay errores) comprueba
   que los sha256 y bytes del descriptor y del JSON-LD sean los de INDEX.json y los del disco, que los CSV tengan las
@@ -58,6 +65,11 @@ CSV_VOTOS = (dav.F_VOTOS, dav.F_COMP)  # votos_partido_distrito.csv, composicion
 F_FUENTES = "FUENTES.json"
 ESQUEMA_VOTOS = "ddd.datos-abiertos-votos/1.0"
 RE_SHA = re.compile(r"[0-9a-f]{64}")
+# Fuentes del paquete que ninguna regla de `lf.REGLAS` acredita (M-A1-06): (rol, título, URL). Las URL son las del catálogo de procedencia.
+POBLACION_INE = ("población", "Población por sección censal (INE)", "https://www.ine.es/jaxiT3/files/t/csv_bdsc/65034.csv")
+VOTOS_OBSERVATORIO = ("resultados", f"Votos por partido de elecciones generales anteriores a {dav.VIGENTE[:4]} (Observatorio Electoral de las Naciones, fuente secundaria no oficial)",
+                      "https://nazioenbehatokia.eus/")
+SIN_ACREDITAR = "sin acreditar: el repositorio no guarda la licencia de esta fuente"
 NOMBRE = "diputado-de-distrito-congreso-2023"
 TITULO = "Diputado de Distrito: distritos y resultados por provincia (Congreso, 2023)"
 DESCRIPCION = ("Distritos uninominales propuestos para las 52 provincias del Congreso, con población, ganador y votos por "
@@ -92,14 +104,36 @@ def _recurso(nombre: str, ruta: str, formato: str, media: str, datos: bytes | No
     return r
 
 
-def _licencias_fuentes() -> list[dict]:
-    """Las fuentes oficiales del paquete (resultados: Interior; secciones: INE) con la licencia que acredita el repositorio."""
+def _elecciones_anteriores(raiz: Path) -> list[str]:
+    """Elecciones anteriores a la vigente cuyos votos lleva el `votos/` del paquete en `raiz` (vacío si el paquete no lleva el CSV de votos)."""
+    f = raiz / "votos" / dav.F_VOTOS
+    if not f.exists():
+        return []
+    with f.open(encoding="utf-8", newline="") as h:
+        return sorted({fila["eleccion"] for fila in csv.DictReader(h)} - {dav.VIGENTE})
+
+
+def _licencias_fuentes(anteriores=()) -> list[dict]:
+    """Las fuentes de las que parte el paquete (M-A1-06), una por rol y proveedor, con la licencia que acredita el repositorio o «sin acreditar».
+    Oficiales y acreditadas: resultados (Interior) y secciones (INE). Sin acreditar: la población (INE) y, si `votos/` lleva elecciones anteriores
+    a la vigente (`anteriores`, de `_elecciones_anteriores`), esos votos del Observatorio, fuente secundaria. `test_licencias_informe` comprueba
+    que coinciden con las filas que `licencias_fuentes.py informe` da al paquete."""
     fuentes = []
-    for (patron, texto, fichero, _), titulo, url in zip(
-            lf.REGLAS[:2], ("Resultados electorales (Ministerio del Interior, Infoelectoral)",
-                            "Cartografía digitalizada de secciones censales (INE)"),
+    for (patron, texto, fichero, _), rol, titulo, url in zip(
+            lf.REGLAS[:2], ("resultados", "secciones"),
+            ("Resultados electorales (Ministerio del Interior, Infoelectoral)", "Cartografía digitalizada de secciones censales (INE)"),
             ("https://infoelectoral.interior.gob.es/", "https://www.ine.es/prodyser/cartografia/")):
-        fuentes.append({"title": titulo, "path": url, "license": texto, "acreditada_en": fichero})
+        fuentes.append({"title": titulo, "path": url, "rol": rol, "license": texto, "acreditada_en": fichero})
+    sin_regla = [POBLACION_INE + ("",)]
+    if anteriores:
+        sin_regla.append(VOTOS_OBSERVATORIO + ("votos de " + ", ".join(f"{e[:4]}-{e[4:]}" for e in anteriores),))
+    for rol, titulo, url, nota in sin_regla:
+        lic = lf.licencia_de(url)
+        ficha = {"title": titulo, "path": url, "rol": rol}
+        ficha.update({"license": lic["texto"], "acreditada_en": lic["fuente"]} if lic["estado"] == lf.ACREDITADA else {"license": SIN_ACREDITAR})
+        if nota:
+            ficha["nota"] = nota
+        fuentes.append(ficha)
     return fuentes
 
 
@@ -122,7 +156,7 @@ def construir_descriptor(raiz: Path, idx: dict, url_base: str = "") -> dict:
     version = idx["schema"].rsplit("/", 1)[-1] + ".0"
     return {"name": NOMBRE, "title": TITULO, "description": DESCRIPCION, "version": version,
             "licenses": [{"name": lic["id"], "path": lic["url"], "title": lic["nombre"]}],
-            "sources": _licencias_fuentes(), "contributors": [{"title": idx["atribucion"], "role": "author"}],
+            "sources": _licencias_fuentes(_elecciones_anteriores(raiz)), "contributors": [{"title": idx["atribucion"], "role": "author"}],
             "resources": recursos}
 
 

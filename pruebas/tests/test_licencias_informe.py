@@ -13,7 +13,8 @@ QUÉ COMPRUEBA: (1) con árboles sintéticos: un producto cuyas fuentes acredita
   proveedor no está clasificado; un producto no publicable no lo hace fallar; sin `--estricto` el informe sale siempre con 0. (3) formato md y json, error 2 si falta el catálogo, la línea de órdenes
   antigua sigue funcionando. (4) en el repositorio: todo proveedor está clasificado (si se añade una fuente nueva hay que clasificarla), cada manifiesto autonómico tiene su producto, el estado de
   cada fuente sigue a las reglas de `licencias_fuentes.REGLAS`, los textos públicos nombran las fuentes secundarias y archivadas en uso y el README de los datos abiertos dice de qué fuente secundaria
-  salen los votos anteriores a 2023 que lleva su paquete (qué elecciones son se cuenta aparte con `datos_abiertos_votos.paquete_votos()`, no con el informe). El paquete de datos abiertos
+  salen los votos anteriores a 2023 que lleva su paquete (qué elecciones son se cuenta aparte con `datos_abiertos_votos.paquete_votos()`, no con el informe). El `sources` de `datapackage.json` (`paquete_datos_abiertos`) nombra las mismas fuentes, por rol y proveedor, que las filas que el informe da al paquete.
+  El paquete de datos abiertos
   sale «secundario» solo si lleva votos de elecciones anteriores; con una raíz que no es el repositorio real el informe avisa de que no lo evalúa. Ninguna prueba fija cifras del
   repositorio: lo que cambia con los datos se compara entre sí.
 MOTIVO: sin el informe no había forma de saber qué producto depende de qué fuente sin licencia acreditada; y sin esta prueba los avisos legales podían volver a callar las fuentes secundarias (H-A1-02,
@@ -27,6 +28,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "motor/herramientas"))
@@ -438,6 +440,27 @@ class EnElRepositorio(unittest.TestCase):
         # los mapas y los resultados de 2023 del paquete salen solo de fuentes oficiales
         self.assertEqual({f["clase"] for f in producto(self.inf, "mapas_nacionales")["fuentes"] if f["depende"]}, {lf.OFICIAL})
         self.assertEqual({f["proveedor"] for f in no_oficiales}, {"Observatorio Electoral de las Naciones"} if anteriores else set())
+
+    def test_el_descriptor_del_paquete_nombra_las_mismas_fuentes_que_el_informe(self):
+        """`sources` de `datapackage.json` y el informe dicen lo mismo del paquete: las mismas fuentes por rol y proveedor, la misma licencia acreditada o no y, en las secundarias, la misma nota."""
+        import datos_abiertos_votos as dav
+        import paquete_datos_abiertos as pq
+        with tempfile.TemporaryDirectory() as t:
+            (Path(t) / "votos").mkdir()
+            (Path(t) / "votos" / dav.F_VOTOS).write_bytes(dav.paquete_votos()[dav.F_VOTOS]["datos"])
+            fuentes = pq._licencias_fuentes(pq._elecciones_anteriores(Path(t)))
+        filas = [f for f in producto(self.inf, "datos_abiertos_nacionales")["fuentes"] if f["depende"]]
+
+        def clave(rol, url):
+            return rol, urlsplit(url).netloc.removeprefix("www.")
+
+        self.assertEqual(sorted(clave(f["rol"], f["url"]) for f in filas), sorted(clave(s["rol"], s["path"]) for s in fuentes),
+                         "fuente nueva en el paquete: añádela a paquete_datos_abiertos._licencias_fuentes (y al revés)")
+        for f in filas:
+            (s,) = [s for s in fuentes if clave(s["rol"], s["path"]) == clave(f["rol"], f["url"])]
+            self.assertEqual("acreditada_en" in s, f["estado"] == lf.ACREDITADA, f"{f['rol']} · {f['proveedor']}: el descriptor y el informe no coinciden en si la licencia consta")
+            if f["clase"] != lf.OFICIAL:
+                self.assertEqual(s["nota"], f["nota"], f["proveedor"])
 
     def test_en_el_repositorio_real_el_paquete_se_evalua(self):
         self.assertEqual(self.inf["avisos"], [])
