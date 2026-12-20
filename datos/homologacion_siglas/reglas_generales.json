@@ -1,6 +1,6 @@
 {
  "schema": "ddd.homologacion-siglas-reglas/1.0",
- "version": "1.1.0",
+ "version": "1.2.0",
  "estado": "APLICADA_D20",
  "niveles": {
   "ALTA": "mismo partido: sigla idéntica, variante gráfica o federada ya homologada en el repositorio (HOMOLOGACION_2019 / hemiciclo)",
@@ -291,14 +291,24 @@
    "siglas": [
     "PP-EU",
     "PP-PAR",
-    "PP-FORO",
-    "PPSO"
+    "PP-FORO"
    ],
    "elecciones": "*",
    "provincias": "*",
    "homologado": "PP",
    "certeza": "MEDIA",
-   "nota": "Coaliciones provinciales con el PP como cabeza (hallazgo de T-83A: PP-EU→PP no es rotación)."
+   "nota": "Coaliciones provinciales con el PP como cabeza (hallazgo de T-83A: PP-EU→PP no es rotación). PPSO sale de esta regla en 1.2.0 (M-A5-08): véase la regla PPSO."
+  },
+  {
+   "id": "PPSO",
+   "siglas": [
+    "PPSO"
+   ],
+   "elecciones": "*",
+   "provincias": "*",
+   "homologado": "PPSO",
+   "certeza": "ALTA",
+   "nota": "M-A5-08 (auditoría 20-12-2026): partido propio, no parte del PP. El PP del BOE no incluye sus votos: Soria 2019-04, BOE 13.887 frente a 13.833 del espejo sin PPSO (16.492 con él); 2019-11, 15.247 frente a 15.172 (16.623). La familia a5 de la fuente lo agrupa con el PP; el criterio de esta tabla es el total oficial. Hasta 1.1.0 se sumaba al PP (regla PP-COALICIONES, MEDIA) y el PP reagregado superaba al BOE en 2.605 y 1.376 votos. Su bloque no se decide aquí: véase bloques_partidos_2026-11-25.csv."
   },
   {
    "id": "PSOE-NCA",

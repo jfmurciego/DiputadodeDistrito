@@ -1,8 +1,8 @@
 {
   "schema": "ddd.alias-partidos-generales/1.0",
   "fuentes": {
-    "datos/homologacion_siglas/homologacion_siglas_generales.csv": "58a179fa41655572fa92b88eb9985963a0685ecc97839a6f520f613fdb5b43a3",
-    "datos/homologacion_siglas/reglas_generales.json": "fe8a3487c2ca5f5b5f2ab24fc0c3d598b43f01cdac1630bf0733242b1fe59617",
+    "datos/homologacion_siglas/homologacion_siglas_generales.csv": "5bb86459a1bff533a0b78e54c2478d799b00411f2ab5e3eeeb5676d9582f5224",
+    "datos/homologacion_siglas/reglas_generales.json": "80069e3fc29749386e80596b8d5bb8369e6b31055ab15ddaeba50b947527fc94",
     "configuracion/alias_siglas_boe_espejo.csv": "3e9e71e6e9b36306a9165dfa4c2dcd85dd307c598c42edac5152ff8a547d13b4"
   },
   "filas": 555,
