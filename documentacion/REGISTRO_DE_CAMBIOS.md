@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1198
+Versión: 1.0.1199
 Fecha: 2026-12-20
-Alcance: Motor de mapas — Controles de la medición de parches
+Alcance: Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-20_claude-controles-medicion.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:fbb8aa06e1c0f12c6384f40c765a22ccf7257b02
+Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-oro-casos-retenidos.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:3a241a150bfa405f5ea7f74edb7f96d925b7920c
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:fbb8aa06e1c0f12c6384f40c765a22ccf7257b02
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1199 · [2026-12-20 — Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)](registro/2026-12-20_auditoria-oro-casos-retenidos.md)
 - 1.0.1198 · [2026-12-20 — Motor de mapas — Controles de la medición de parches](registro/2026-12-20_claude-controles-medicion.md)
 - 1.0.1197 · [2026-12-20 — T-784 — Alicante 2011-11: puente de la sección suelta 0301404041 en vez de acreditación](registro/2026-12-20_claude-nac03-puente-0301404041.md)
 - 1.0.1196 · [2026-12-20 — T-OPERADOR — Ficha «autónoma enero» (campaña marco de seis semanas) preparada](registro/2026-12-20_ficha-autonoma-enero.md)
