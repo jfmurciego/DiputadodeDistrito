@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1196
+Versión: 1.0.1197
 Fecha: 2026-12-20
-Alcance: T-OPERADOR — Ficha «autónoma enero» (campaña marco de seis semanas) preparada
+Alcance: T-784 — Alicante 2011-11: puente de la sección suelta 0301404041 en vez de acreditación
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-20_ficha-autonoma-enero.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:69952c196aa3955cd82b66dd82c3e688eb10b467
+Cambios/motivo: entrada documentacion/registro/2026-12-20_claude-nac03-puente-0301404041.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:d34d66bdee1dcc242df61003dd9418e41e12d347
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:69952c196aa3955cd82b66dd82c3e688eb10b467
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1197 · [2026-12-20 — T-784 — Alicante 2011-11: puente de la sección suelta 0301404041 en vez de acreditación](registro/2026-12-20_claude-nac03-puente-0301404041.md)
 - 1.0.1196 · [2026-12-20 — T-OPERADOR — Ficha «autónoma enero» (campaña marco de seis semanas) preparada](registro/2026-12-20_ficha-autonoma-enero.md)
 - 1.0.1195 · [2026-12-19 — Auditoría — La doble vuelta se simplifica por arcos compartidos y deja de crear polígonos inválidos (M-A6-08)](registro/2026-12-19_auditoria-simplificacion-topologia.md)
 - 1.0.1194 · [2026-12-19 — T-OPERADOR — Ficha «semana autónoma 3» preparada](registro/2026-12-19_ficha-semana-autonoma-3.md)
