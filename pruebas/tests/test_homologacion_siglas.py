@@ -3,8 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la homologación de siglas de las generales (T-97)
-VERSIÓN: 1.1.0 · FECHA: 2026-11-08 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo en #524; 1.1.0 aplica D-20)
+VERSIÓN: 1.2.0 · FECHA: 2026-12-20 · ESTADO: candidato
+CAMBIOS: 1.2.0 (M-A5-08): la tabla versionada trae PPSO como partido propio (regla PPSO, reglas_generales.json 1.2.0) y las demás coaliciones
+  provinciales del PP siguen en el PP; nueva prueba `test_ppso_es_partido_propio`.
+ANTERIOR: archivo/legacy/tests/test_homologacion_siglas_v1.1.0_20261220.py
+ANTERIOR (1.1.0): ninguna (fichero nuevo en #524; 1.1.0 aplica D-20)
 FUNCIÓN: provincia sintética en el formato compacto (valores escritos a mano): precedencia sigla > familia > identidad,
   votos nulos fuera, sha256 contra el manifiesto, cobertura de Interior; y la tabla versionada pasa `comprobar`
   con los casos acordados (PP-EU → PP; PSC y PSdeG → PSOE; UPN-PP y NA+ en Navarra → UPN, certeza BAJA).
@@ -121,6 +124,19 @@ class TablaVersionada(unittest.TestCase):
         self.assertEqual(h("201111", "PSM-IV-EXM-EQUO"), "MÉS")
         self.assertEqual(h("201904", "EN MAREA"), "EN MAREA")
         self.assertEqual(h("201111", "Caballas"), "Caballas")
+
+    def test_ppso_es_partido_propio(self):
+        """M-A5-08: el PP del BOE no incluye los votos de PPSO (Soria 2019-04: 13.887 frente a 13.833 del espejo y 16.492 con PPSO), no se suma al PP."""
+        soria = {(f["eleccion"], f["sigla_fuente"]): f for f in self.filas if f["provincia"] == "42"}
+        for e in ("201904", "201911"):
+            f = soria[(e, "PPSO")]
+            self.assertEqual((f["partido_homologado"], f["nivel_certeza"], f["regla"]), ("PPSO", "ALTA", "SIGLA:PPSO"), e)
+            self.assertEqual(soria[(e, "PP")]["partido_homologado"], "PP", e)
+        self.assertEqual({f["sigla_fuente"] for f in self.filas if f["partido_homologado"] == "PPSO"}, {"PPSO"})
+        # las demás coaliciones provinciales con el PP de cabeza siguen en el PP
+        for e, p, s in (("201111", "06", "PP-EU"), ("201512", "33", "PP-FORO")):
+            x = [f for f in self.filas if (f["eleccion"], f["provincia"], f["sigla_fuente"]) == (e, p, s)]
+            self.assertEqual([(f["partido_homologado"], f["regla"]) for f in x], [("PP", "SIGLA:PP-COALICIONES")], (e, p, s))
 
     def test_ninguna_fila_baja(self):
         self.assertEqual([f for f in self.filas if f["nivel_certeza"] == "BAJA"], [])
