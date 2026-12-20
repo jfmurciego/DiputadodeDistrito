@@ -4,11 +4,11 @@
   "territory_id": "nac06",
   "territory_name": "Congreso Badajoz",
   "edition": "2025",
-  "run_id": 46998529785,
-  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac06",
-  "artifact_sha256": "933385f83aef27a6fab8913833141dd6ab847e018733c13ccbf1f9aa6e0eb819",
-  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "run_id": 50637180726,
+  "artifact_name": "ddd-state-50637180726-M06-campaign-50637180726-1--01--nac06",
+  "artifact_sha256": "55f36ed4e088d1abd7b0dee77f0191c4610ab7f345f8aad90e8b007f3ed4106c",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac06/evidencia/generaciones_m06/46998529785.json"
+  "producer_manifest_path": "territorios/nac06/evidencia/generaciones_m06/50637180726.json"
 }

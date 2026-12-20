@@ -4,11 +4,11 @@
   "territory_id": "nac01",
   "territory_name": "Congreso Álava",
   "edition": "2025",
-  "run_id": 46998529785,
-  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac01",
-  "artifact_sha256": "2dae27f1aaaca8de52b6a679c3b84908c835b925c08cd88b25a25c98b4ba1a05",
-  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "run_id": 50637180726,
+  "artifact_name": "ddd-state-50637180726-M06-campaign-50637180726-1--01--nac01",
+  "artifact_sha256": "7d4020dbe3a9afc33c39e2b604d729b5c541d9a880446c31662930abf62a0b90",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac01/evidencia/generaciones_m06/46998529785.json"
+  "producer_manifest_path": "territorios/nac01/evidencia/generaciones_m06/50637180726.json"
 }

@@ -4,11 +4,11 @@
   "territory_id": "nac09",
   "territory_name": "Congreso Burgos",
   "edition": "2025",
-  "run_id": 46998529785,
-  "artifact_name": "ddd-state-46998529785-M06-campaign-46998529785-1--01--nac09",
-  "artifact_sha256": "08025aa0cd81520df92209022ac406163beb814e05aa34224419f143bc4cd718",
-  "source_commit": "5064d50801c41fb814ab1f5f004fa05e0326366b",
+  "run_id": 50637180726,
+  "artifact_name": "ddd-state-50637180726-M06-campaign-50637180726-1--01--nac09",
+  "artifact_sha256": "a57cbc602c4b6fd4fc22c04354b36b8993d3a22c771e6da3bcb2d817140abe5a",
+  "source_commit": "b91b44779a746b6079e5c247f3cef3360284079b",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/nac09/evidencia/generaciones_m06/46998529785.json"
+  "producer_manifest_path": "territorios/nac09/evidencia/generaciones_m06/50637180726.json"
 }
