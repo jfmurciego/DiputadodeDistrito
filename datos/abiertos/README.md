@@ -39,6 +39,10 @@ también con fines comerciales, citando la fuente: «Diputado de Distrito (https
 la licencia abierta más usada para datos públicos y exigir solo atribución. Las fuentes oficiales subyacentes (INE,
 Ministerio del Interior, BOE) conservan sus propias condiciones de reutilización.
 
+**Fuentes no oficiales.** Este paquete parte solo de fuentes oficiales. Otros productos del proyecto (resultados autonómicos) parten, según el caso,
+de datos del Observatorio Electoral de las Naciones (fuente secundaria, no oficial) o de una copia archivada en Internet Archive (Wayback Machine): no forman parte de
+este paquete y su licencia no está acreditada (`documentacion/AVISOS_LICENCIA.md`; `python motor/herramientas/licencias_fuentes.py informe` los lista producto a producto).
+
 ## Verificación
 
 `sha256sum` de cada fichero debe coincidir con `INDEX.json`. El GeoJSON procede del blob `blob_sha` del repositorio
