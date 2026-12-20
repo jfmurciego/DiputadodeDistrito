@@ -1,0 +1,50 @@
+{
+  "id": "REV-21",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Validador de ejecución: universo y población sin cruzar con el grafo, y contrato abierto",
+  "causa": "El validador no compara el universo de secciones ni la población de cada sección con el grafo M03 ni con `source_baseline`, y omite en silencio las comprobaciones cuyo `require_*` falta en el contrato.",
+  "origen": {
+    "prs": [
+      1631
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-validador-ejecucion.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1631,
+    "sha_desde": "cade545811fa204b5ca1b71372593cfbfe7a9294",
+    "sha_candidato": "e74520e1fb141193824848977874200d23903207",
+    "ficheros": [
+      "motor/herramientas/validar_ejecucion.py"
+    ],
+    "comando": "git diff cade545811fa204b5ca1b71372593cfbfe7a9294 e74520e1fb141193824848977874200d23903207 -- motor/herramientas/validar_ejecucion.py",
+    "contexto": "El candidato devuelve el validador a 1.3.8: un plan con una sección menos o con la población de una sección alterada pasa; sin las claves require_* del contrato no se ejecuta la comprobación."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "validador_escapes_universo_poblacion",
+      "validador_falla_abierto_clave_ausente"
+    ],
+    "ficheros": [
+      "motor/herramientas/validar_ejecucion.py"
+    ],
+    "claves": [
+      "universo",
+      "source_baseline",
+      "require_",
+      "val.get",
+      "falla abierto",
+      "en silencio",
+      "identidad de la asignación"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (H-A4CERT-04 y H-A4CERT-07) y documentacion/registro/2026-12-18_auditoria-validador-ejecucion.md",
+    "verificado": "#1631 fusionada, squash cade545811 sobre e74520e1fb (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}
