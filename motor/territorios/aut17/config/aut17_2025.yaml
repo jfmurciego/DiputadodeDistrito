@@ -121,7 +121,7 @@ modulos:
     out_report: territorios/aut17/.cache/ddd/preparacion/{run_name}/{run_name}_m04_informe.json
   modulo_05_optimizar_distritos:
     population_repair:
-      enabled: true
+      enabled: false
       strategy: private_annealing
       seed: 0
       max_candidates: 5000000

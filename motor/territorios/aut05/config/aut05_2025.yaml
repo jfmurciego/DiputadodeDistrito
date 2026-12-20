@@ -141,7 +141,7 @@ modulos:
     hard_partition_territory_id: aut05
   modulo_05_optimizar_distritos:
     population_repair:
-      enabled: true
+      enabled: false
       strategy: private_annealing
       seed: 0
       max_candidates: 5000000

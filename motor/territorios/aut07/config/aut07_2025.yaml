@@ -226,7 +226,7 @@ modulos:
     anneal_temp_start: 0.02
     anneal_temp_end: 0.0005
     population_repair:
-      enabled: true
+      enabled: false
       max_depth: 4
       max_transfer_set: 2
       max_candidates: 20000
