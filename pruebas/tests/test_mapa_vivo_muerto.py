@@ -218,7 +218,7 @@ class ReadmeSintetico(unittest.TestCase):
         "motor/README.md": "# Motor\n\nTexto a mano.\n",
         "motor/modulos/04_generar_semillas.py": "VERSIÓN: 7.8.0\n",
         "motor/modulos/05_optimizar_distritos.py": "VERSIÓN: 7.8.9\n",
-        "motor/ddd_core/m05_opt_engine_v741.py": "VERSIÓN: 7.4.7\n",
+        "motor/ddd_core/m05_opt_engine_v741.py": "VERSIÓN: 7.4.8\n",
         "motor/ddd_core/m05_gerrychain_strategy.py": "VERSIÓN PROPUESTA: 2.2.0\n",
         "motor/paquetes/deslinde/pyproject.toml": '[project]\nname = "deslinde"\nversion = "1.7.0"\n',
         "motor/paquetes/deslinde/src/deslinde/__init__.py": '__version__ = "1.7.0"\n',
@@ -251,7 +251,7 @@ class ReadmeSintetico(unittest.TestCase):
             _escribir(raiz, self.ARBOL)
             mv.escribir_readme(raiz)
             f = raiz / "motor/README.md"
-            f.write_text(f.read_text(encoding="utf-8").replace("| 7.4.7 |", "| 7.4.6 |"), encoding="utf-8")
+            f.write_text(f.read_text(encoding="utf-8").replace("| 7.4.8 |", "| 7.4.6 |"), encoding="utf-8")
             self.assertTrue(mv.comprobar_readme(raiz))
 
 

@@ -27,7 +27,7 @@ Qué ficheros de las capas son alcanzables desde producción, solo desde pruebas
 | M04 | `motor/ddd_core/m04_seed_engine_v7412.py` | 7.4.13 |
 | M05 | `motor/modulos/05_optimizar_distritos.py` | 7.8.9 |
 | M05 | `motor/ddd_core/m05_atomic_output.py` | sin cabecera de versión |
-| M05 | `motor/ddd_core/m05_opt_engine_v741.py` | 7.4.7 |
+| M05 | `motor/ddd_core/m05_opt_engine_v741.py` | 7.4.8 |
 | M05 | `motor/ddd_core/m05_population_repair.py` | 1.8.1 |
 | M05 | `motor/ddd_core/m05_private_annealing.py` | 1.1.0 |
 | M05 | `motor/ddd_core/m05_swap_polish.py` | 1.0.2 |
