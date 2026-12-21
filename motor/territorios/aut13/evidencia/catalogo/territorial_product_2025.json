@@ -4,11 +4,11 @@
   "territory_id": "aut13",
   "territory_name": "Comunidad de Madrid",
   "edition": "2025",
-  "run_id": 43743669986,
-  "artifact_name": "ddd-state-43743669986-M06",
-  "artifact_sha256": "4c059d21452b98bca7aef04339b8df137b851a49df7e53395b3a366383cd9d6c",
-  "source_commit": "7b90812fa08e2d3fec23e5e5ba16871d985d5891",
+  "run_id": 50839929593,
+  "artifact_name": "ddd-state-50839929593-M06-campaign-50839929593-1--01--aut13",
+  "artifact_sha256": "cfc12b1fa015badb753ee5e28af1a54e355b8c9c97c8e5164fdf51b8a613bf24",
+  "source_commit": "e767246c2f725549dbbb05d91eab0382339d8f5e",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut13/evidencia/generaciones_m06/43743669986.json"
+  "producer_manifest_path": "territorios/aut13/evidencia/generaciones_m06/50839929593.json"
 }

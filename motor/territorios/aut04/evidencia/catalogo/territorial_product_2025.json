@@ -4,11 +4,11 @@
   "territory_id": "aut04",
   "territory_name": "Islas Baleares",
   "edition": "2025",
-  "run_id": 43728716862,
-  "artifact_name": "ddd-state-43728716862-M06",
-  "artifact_sha256": "f69d1db178f829c3fded22414673d26502157d3fa7711f4644a6860f641d58dd",
-  "source_commit": "6b6616a2dfc00bac5b1a9a4e2e2005873ad3a866",
+  "run_id": 50839929593,
+  "artifact_name": "ddd-state-50839929593-M06-campaign-50839929593-1--01--aut04",
+  "artifact_sha256": "804f36198148032e4b9407ff15008395a173153968966ff76dc46d78948d9352",
+  "source_commit": "e767246c2f725549dbbb05d91eab0382339d8f5e",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut04/evidencia/generaciones_m06/43728716862.json"
+  "producer_manifest_path": "territorios/aut04/evidencia/generaciones_m06/50839929593.json"
 }

@@ -4,11 +4,11 @@
   "territory_id": "aut08",
   "territory_name": "Castilla-La Mancha",
   "edition": "2025",
-  "run_id": 49326090287,
-  "artifact_name": "ddd-state-49326090287-M06-campaign-49326090287-1--01--aut08",
-  "artifact_sha256": "c502a49c88ad802e543ebc63d05ad85cb99f8e452740f1565524b25935c58924",
-  "source_commit": "4acb299b9dbc6e6f98a5324f7e19a37a2a4e7633",
+  "run_id": 50839929593,
+  "artifact_name": "ddd-state-50839929593-M06-campaign-50839929593-1--01--aut08",
+  "artifact_sha256": "dfd687b29c5b2e1cef8460dbbc1002a6d9158f1a4581de9d3182c6aca613b082",
+  "source_commit": "e767246c2f725549dbbb05d91eab0382339d8f5e",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut08/evidencia/generaciones_m06/49326090287.json"
+  "producer_manifest_path": "territorios/aut08/evidencia/generaciones_m06/50839929593.json"
 }
