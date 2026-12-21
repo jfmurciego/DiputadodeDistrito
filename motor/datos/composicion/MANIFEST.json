@@ -2729,6 +2729,13 @@
    "secciones": 1223,
    "sha256_csv": "8dad1d04c7e716166f831eb8aa4b4b4c16f1c1621364837b9f70145816cf38b8",
    "territorio": "aut14"
+  },
+  "nac33/50821466446": {
+   "run_id": "50821466446",
+   "ruta": "datos/composicion/runs/nac33_50821466446.csv",
+   "secciones": 826,
+   "sha256_csv": "6118e56d4fb4daf6185b9877215d53659b613cdbfd46968c46589d76865268d4",
+   "territorio": "nac33"
   }
  }
 }

@@ -1,5 +1,5 @@
 {
-  "actualizado_en": "2026-12-17T11:47:01Z",
+  "actualizado_en": "2026-12-21T15:01:42Z",
   "artefactos": {
     "andalucia/42409764232/ddd-audit-42409764232.zip": {
       "archivado_en": "2026-11-08T12:20:29Z",
@@ -11226,16 +11226,16 @@
       "url": "r2://ddd-research-archive/interno/estados/nacionales/asturias/ultimo/audit.zip"
     },
     "interno/estados/nacionales/asturias/ultimo/minimo-m06.zip": {
-      "archivado_en": "2026-12-03T08:01:33Z",
-      "artefacto": "ddd-minimo-47056274691-M06-campaign-47056274691-1--01--nac33",
-      "artefacto_origen": "ddd-state-47056274691-M06-campaign-47056274691-1--01--nac33",
-      "artifact_id": 15696913859,
-      "caducidad_original": "2026-12-17T07:57:10Z",
-      "run_id": "47056274691",
-      "sha256": "7faf593bc49687c97e7a6f55f97f8291d045c88d0a061708ae57171a8b88ce97",
-      "sha256_estado_original": "5577300e5223a5c13fa0e5112a540d7e633d743384491ccd818524bac96163a2",
-      "tamano_bytes": 392794,
-      "tamano_estado_original": 98779236,
+      "archivado_en": "2026-12-21T15:01:38Z",
+      "artefacto": "ddd-minimo-50821466446-M06-campaign-50821466446-1--01--nac33",
+      "artefacto_origen": "ddd-state-50821466446-M06-campaign-50821466446-1--01--nac33",
+      "artifact_id": 1736317098202109,
+      "caducidad_original": null,
+      "run_id": "50821466446",
+      "sha256": "faeb408c7890a1e334b4720000e436865a6b411bef61d7f0c189a5cc8858e298",
+      "sha256_estado_original": "56a7a7b881e53aec09610669d9482874f65bcf0197c7423d0a96bdd8def1136f",
+      "tamano_bytes": 393288,
+      "tamano_estado_original": 97618554,
       "territorio": "nac33",
       "url": "r2://ddd-research-archive/interno/estados/nacionales/asturias/ultimo/minimo-m06.zip"
     },
