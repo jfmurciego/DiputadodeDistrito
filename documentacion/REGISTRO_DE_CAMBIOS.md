@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1206
-Fecha: 2026-12-20
-Alcance: Auditoría — El informe de licencias dice, producto a producto, de qué fuentes parte cada uno y si su licencia consta, y los avisos nombran las fuentes secundarias (M-A1-06)
+Versión: 1.0.1207
+Fecha: 2026-12-21
+Alcance: T-MEDICION — Barrido de medición de P36, P38 y P39 en los 52 nac
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-20_auditoria-informe-licencias.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:c33de93553e91f047c54de0614866068b69d7182
+Cambios/motivo: entrada documentacion/registro/2026-12-21_claude-medicion-resultados-52.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:5305d946de53d05f4511299e9568d803b709dd46
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:c33de93553e91f047c54de0614866068b69d7182
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1207 · [2026-12-21 — T-MEDICION — Barrido de medición de P36, P38 y P39 en los 52 nac](registro/2026-12-21_claude-medicion-resultados-52.md)
 - 1.0.1206 · [2026-12-20 — Auditoría — El informe de licencias dice, producto a producto, de qué fuentes parte cada uno y si su licencia consta, y los avisos nombran las fuentes secundarias (M-A1-06)](registro/2026-12-20_auditoria-informe-licencias.md)
 - 1.0.1205 · [2026-12-20 — Auditoría — Las excepciones al suelo de población y el carácter de simulación del mapa se ven en el visor y en «Qué garantías hay» (M-A6-02)](registro/2026-12-20_auditoria-excepciones-visibles.md)
 - 1.0.1204 · [2026-12-20 — Auditoría — Los datos abiertos dicen qué distritos están exentos del suelo de población (M-A4CERT-13)](registro/2026-12-20_auditoria-excepciones-datos-abiertos.md)
