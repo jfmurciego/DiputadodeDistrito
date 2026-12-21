@@ -1,4 +1,4 @@
-"""VERSIÓN: 1.1.0 · FECHA: 2026-12-21 · ANTERIOR: legacy/pruebas/test_m05_salida_sobre_techo_v1.0.0.py
+"""VERSIÓN: 1.1.0 · FECHA: 2026-12-21 · ANTERIOR: archivo/legacy/tests/test_m05_salida_sobre_techo_v1.0.0_20261108.py
 T-115: el M05 canónico deja ceder unidades a un distrito que ya está sobre el techo (o bajo el suelo)."""
 import unittest
 
