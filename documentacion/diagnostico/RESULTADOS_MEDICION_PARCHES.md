@@ -103,3 +103,18 @@ Lectura. Retirables sin tocar ningún mapa (A): P23, P24, P25, P26, P27, P28, P3
 - **P41 apagado en aut14** (rama `claude/medicion-aut14-p41-main`, run 50628561740): P25 falla, M05 `NO_FEASIBLE_REPAIR_FOUND` con 1 violación dura (job 156231928253). Con P41 encendido (control, run 50401587913) repara: **P41 es regla real** en aut14 (ancla del municipio exento de Beniel), también con la `main` actual.
 - **P33/P34 apagados** (rama `claude/medicion-nac-p33`, run 50632348872; comparten interruptor): M05 aceptado y P26 en verde en nac29 y nac30. nac29 `c0528ea0` = control: **A**. nac30 `27e9fdb8` ≠ control `58164969`: **B real** (cambia el mapa sin que el motor rechace ninguno).
 - **Atribución del conjunto P33-P36/P39/P41.** nac29: P33/P34 no cambian el mapa, así que el cambio del conjunto viene de P35, P36, P39 o P41. nac30: P33/P34 sí lo cambian. Sigue sin atribuir en nac03 y nac11 (P35, P36, P39, P41 por separado).
+
+## Barrido de los 52 territorios nac (20-21-12)
+
+Medida con la P00 «Solo el mapa» por tandas del Operador: control sin apagados en nac01-nac52 (runs 50637180726, 50648908675, 50658680229, todos con P25 y P26 en verde y sin diagnóstico de rechazo de M05) y después cada parche apagado, comparando la huella de cada territorio con la de su propio control.
+
+| parche apagado | runs | resultado en los nac medidos |
+|---|---|---|
+| P39 | 50671855576, 50697145409 | huella igual al control en todos: **A** |
+| P38 | 50760076050, 50789496665 | huella igual al control en todos: **A** (nac05 y nac33 sin medir por un fallo de infraestructura en P11, a repetir) |
+| P36 | 50717155270, 50737207756 | igual al control salvo **nac01** (`f0e6ee6f1599` frente a `c354c9b52884`): **B real en nac01** |
+| P33/P34 | ver sección anterior | solo cambia nac30 |
+
+Huellas del control de nac01-nac52 (12 caracteres): ver los logs de P26 de los runs citados (línea `P30 <t>: … huella=`).
+
+**Lectura.** P38 y P39 no cambian ningún mapa en los 51 nac medidos: candidatos a retirar del código. P36 cambia nac01, así que no es retirable por ahora. P40 sigue pendiente (19 territorios, solo en contratos). La segunda PR de retirada debe limitarse a P38 y P39, y solo cuando nac05 y nac33 estén medidos con P38 apagado.
