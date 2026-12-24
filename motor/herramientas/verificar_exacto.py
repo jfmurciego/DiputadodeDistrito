@@ -3,15 +3,20 @@
 """Verificador independiente del resultado del «exacto» de Deslinde (M-A3-15).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
-NOMBRE DE VERSIÓN: Verificador del exacto por enumeración y cotas comprobables
-FECHA: 2026-12-18
+VERSIÓN: 1.1.0
+NOMBRE DE VERSIÓN: Verificador del exacto · SIN_CIERRE no es SIN_SOLUCION
+FECHA: 2026-12-20
 ESTADO: candidato
-CAMBIOS: fichero nuevo.
-MOTIVO: la auditoría A3 (H-A3-05, M-A3-15) vio que el estado `OPTIMO` o `SIN_SOLUCION` del exacto solo se puede «verificar» volviendo a
+CAMBIOS: 1.1.0 — (M-A3-04) reconoce el estado SIN_CIERRE del exacto 1.3.0 (sin plan y sin prueba de imposibilidad: la etapa terminó UNKNOWN, o el plan del modelo no lo acepta el núcleo): nunca da 0
+  (no afirma nada que reproducir) y, con ≤ MAX_ATOMOS átomos, deja en el veredicto la evidencia que el solver no dio (hay reparto(s) válido(s), o
+  no hay ninguno); un SIN_CIERRE cuya última etapa figura INFEASIBLE es incoherente (DIFIERE). SIN_SOLUCION, OPTIMO y MEJOR_VALIDO: sin cambios.
+  1.0.0 — fichero nuevo.
+MOTIVO: 1.1.0 — H-A3-04 de la auditoría del 17-12-2026: el exacto devolvía SIN_SOLUCION también cuando solo «no había encontrado» plan; el verificador
+  tenía que tratar ese estado como una imposibilidad por declarar y no tenía dónde decir «no cerró».
+  1.0.0 — la auditoría A3 (H-A3-05, M-A3-15) vio que el estado `OPTIMO` o `SIN_SOLUCION` del exacto solo se puede «verificar» volviendo a
   ejecutar CP-SAT (el mismo solver y el mismo modelo), que `SIN_SOLUCION` también significa «no encontrado» y que ni el modelo ni las cotas por
   etapa salen de la máquina que resolvió. Un tercero necesita comprobar el resultado sin confiar en el solver ni en el repositorio.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/verificar_exacto_v1.0.0_20261220.py
 QUÉ HACE: solo biblioteca estándar (no importa OR-Tools ni Deslinde al cargarse). Dado el bloque del exacto y la instancia a nivel de átomo,
   comprueba por su cuenta (predicados y clave D8 propios, sin CP-SAT):
     · el plan declarado: cumple suelo, techo, tolerancia dura (si el criterio la pide), agrupación de átomos, núcleos cerrados,
@@ -22,6 +27,9 @@ QUÉ HACE: solo biblioteca estándar (no importa OR-Tools ni Deslinde al cargars
       presupuesto, solo se acepta si cada etapa iguala una cota inferior demostrable aquí (0 en los recuentos, 2·objetivo en el exceso,
       el resto de la división en el desvío) y, si no, se declara indecidible;
     · `SIN_SOLUCION`: ningún reparto cumple las reglas (enumeración); si el solver la dio como UNKNOWN y la enumeración la confirma, lo dice;
+    · `SIN_CIERRE` (exacto ≥ 1.3.0): sin plan y sin prueba (etapa UNKNOWN, o plan del modelo rechazado por el núcleo); no hay nada que reproducir, así que siempre sale 2, con la evidencia de
+      la enumeración cuando cabe (reparto(s) válido(s) hallados: el exacto no cerró un caso con solución; ninguno: la imposibilidad es cierta y la
+      prueba es de la enumeración, no del solver); si la última etapa declarada es INFEASIBLE, el estado es incoherente y sale 1;
     · `MEJOR_VALIDO`: el plan es válido, sus valores cuadran y las etapas que el solver dio por cerradas son de verdad el óptimo del prefijo;
     · las cotas (`cota` de cada etapa) no superan el óptimo real de la etapa (una cota falsa deja de pasar), también cuando no hay
       enumeración (entonces se comparan con el valor demostrado de la etapa cerrada o, en la abierta, con el del plan).
@@ -63,7 +71,7 @@ import zlib
 from fractions import Fraction
 from pathlib import Path
 
-VERSION = "1.0.0"
+VERSION = "1.1.0"
 ESQUEMA = "ddd.exacto.instancia/1"
 ETAPAS = ("fuera", "exceso_8", "partidas", "frontera_mm", "desvio")  # el orden de deslinde/exacto.py (ETAPAS)
 TOPE_D8 = Fraction(2, 25)  # 8 %, como deslinde/exacto.py (TOPE_D8)
@@ -470,17 +478,45 @@ def _sin_solucion(inst, etapas, v, max_atomos, max_nodos):
     return _fin(v, OK, "SIN_SOLUCION", "imposibilidad reproducida: ningún reparto cumple las reglas")
 
 
+def _sin_cierre(inst, etapas, v, max_atomos, max_nodos):
+    """SIN_CIERRE (M-A3-04): el solver no halló plan ni probó la imposibilidad. No afirma nada que reproducir: nunca 0. Con ≤ max_atomos
+    átomos, la enumeración aporta lo que el solver no dio (hay reparto válido, o no hay ninguno) sin cambiar el código de salida."""
+    if etapas and etapas[-1][1] == "INFEASIBLE":
+        v["discrepancias"].append(f"declara SIN_CIERRE y la etapa {etapas[-1][0]} figura INFEASIBLE: eso es una imposibilidad probada (SIN_SOLUCION)")
+        return _fin(v, DIFIERE, "INCOHERENTE", v["discrepancias"][0])
+    if max_atomos < inst.n:
+        return _fin(v, INDECISO, None, f"SIN_CIERRE: el solver no cerró la etapa y {inst.n} átomos > {max_atomos}: sin enumeración que aporte evidencia "
+                                       "(hace falta re-resolver con más tiempo o con otro solver)")
+    declarado = str(v.get("motivo_declarado") or "")
+    if declarado.startswith(RECHAZADO_POR_EL_NUCLEO):
+        v["notas"].append("el solver halló un plan y el núcleo lo rechazó: el modelo y el núcleo discrepan; este verificador usa las reglas del modelo y no puede juzgar cuál acierta")
+    en = enumerar(inst, max_nodos)
+    v["enumeracion"] = {k: en[k] for k in ("completo", "factibles", "mejor", "iguales", "nodos")}
+    hallados = en["factibles"]
+    if hallados:
+        v["testigo"] = inst.plan_de_etiquetas(en["testigo"])
+        v["notas"].append(f"hay {hallados} reparto(s) válido(s) (mejor clave D8 {en['mejor']}): la instancia tiene solución y el exacto no la cerró")
+        return _fin(v, INDECISO, None, "SIN_CIERRE: el solver no halló plan ni probó imposibilidad, y la enumeración sí halla reparto(s) válido(s); "
+                                       "no hay un estado del exacto que reproducir")
+    if en["completo"] is False:
+        return _fin(v, INDECISO, None, f"SIN_CIERRE: presupuesto de {max_nodos} nodos agotado sin hallar plan: ni hay prueba de imposibilidad ni plan")
+    v["notas"].append("la enumeración exhaustiva no halla ningún reparto válido: la imposibilidad es cierta, pero la prueba es de la enumeración, no del solver")
+    return _fin(v, INDECISO, None, "SIN_CIERRE: el solver no probó la imposibilidad; la enumeración sí la confirma (sería SIN_SOLUCION si el solver la hubiera probado)")
+
+
 def verificar(inst: Instancia, declarado: dict, plan=None, *, max_atomos: int = MAX_ATOMOS, max_nodos: int = MAX_NODOS) -> dict:
     """Veredicto: codigo 0 (se reproduce), 1 (difiere) o 2 (no puede decidir), con el motivo y las discrepancias."""
     v = _veredicto(declarado)
     estado = declarado.get("estado")
     if estado == "NO_APLICA":
         return _fin(v, INDECISO, None, "NO_APLICA: el exacto no resolvió nada, no hay resultado que verificar")
-    if estado not in ("OPTIMO", "MEJOR_VALIDO", "SIN_SOLUCION"):
+    if estado not in ("OPTIMO", "MEJOR_VALIDO", "SIN_SOLUCION", "SIN_CIERRE"):
         return _fin(v, INDECISO, None, f"estado {estado!r} no reconocido")
     etapas = leer_etapas(declarado)
     if estado == "SIN_SOLUCION":
         return _sin_solucion(inst, etapas, v, max_atomos, max_nodos)
+    if estado == "SIN_CIERRE":
+        return _sin_cierre(inst, etapas, v, max_atomos, max_nodos)
 
     # OPTIMO y MEJOR_VALIDO: hay un plan declarado que comprobar
     cerradas = 0

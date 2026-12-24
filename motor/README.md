@@ -53,7 +53,7 @@ Qué ficheros de las capas son alcanzables desde producción, solo desde pruebas
 | Deslinde | `motor/paquetes/deslinde/src/deslinde/componentes.py` | 1.0.0 |
 | Deslinde | `motor/paquetes/deslinde/src/deslinde/contrato.py` | 1.0.0 |
 | Deslinde | `motor/paquetes/deslinde/src/deslinde/entradas.py` | 1.0.0 |
-| Deslinde | `motor/paquetes/deslinde/src/deslinde/exacto.py` | 1.2.0 |
+| Deslinde | `motor/paquetes/deslinde/src/deslinde/exacto.py` | 1.3.0 |
 | Deslinde | `motor/paquetes/deslinde/src/deslinde/exenciones.py` | 1.0.0 |
 | Deslinde | `motor/paquetes/deslinde/src/deslinde/exhaustivo.py` | 1.1.1 |
 | Deslinde | `motor/paquetes/deslinde/src/deslinde/formacion.py` | 1.2.0 |

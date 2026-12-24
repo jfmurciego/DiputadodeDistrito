@@ -4,10 +4,12 @@
 PROYECTO: Diputado de Distrito
 COMPONENTE: tests de T-503 (Deslinde 1.2): el exacto se aplica por tamaño (átomos × K ≤ 2.000) y huella_resultado
   no lleva las cotas de las etapas de CP-SAT que no cierran
-VERSIÓN: 1.2.0
-FECHA: 2026-11-29
-ANTERIOR: archivo/legacy/tests/test_t503_exacto_tamano_v1.1.0_20261126.py
-CAMBIOS: 1.2.0 — (T-561) MODELO del exacto 1.0.0 → 1.1.0 (HILOS = 1): `version` se espera 1.1.0 y la comparación con la
+VERSIÓN: 1.3.0
+FECHA: 2026-12-20
+ANTERIOR: archivo/legacy/tests/test_t503_exacto_tamano_v1.2.0_20261220.py
+CAMBIOS: 1.3.0 — (M-A3-04) `modelo_sha256` (identidad del modelo CP-SAT, exacto 1.3.0) es una clave nueva de `info`: entra en NUEVAS, así que la
+  comparación con la 1.0.0 archivada no la exige. Nada más cambia.
+  1.2.0 — (T-561) MODELO del exacto 1.0.0 → 1.1.0 (HILOS = 1): `version` se espera 1.1.0 y la comparación con la
   1.0.0 archivada ya no incluye `version`.
   1.1.0 — (T-507, revisión de #1035) con TAMANO_MAX = 0, `aplicable` e `info` iguales a los de la 1.0.0 archivada
   (archivo/legacy/ddd_motor2/exacto_v1.0.0_20261114.py) en varios casos; se salta si la copia no está (la imagen de CI excluye archivo/legacy/).
@@ -87,7 +89,7 @@ def _exacto_100():
 @unittest.skipUnless(LEGACY_100.is_file(), "sin archivo/legacy/ (imagen de CI)")
 class TopeCeroEsLa100(unittest.TestCase):
     """Con TAMANO_MAX = 0 la 1.1.0 decide y devuelve lo mismo que la 1.0.0 (salvo las claves nuevas de info)."""
-    NUEVAS = {"version_fichero", "tamano_max", "tamano", "k_max", "version"}  # version: MODELO 1.1.0 desde T-561
+    NUEVAS = {"version_fichero", "tamano_max", "tamano", "k_max", "version", "modelo_sha256"}  # version: MODELO 1.1.0 desde T-561; modelo_sha256: M-A3-04
 
     def casos(self):
         p = linea(12)

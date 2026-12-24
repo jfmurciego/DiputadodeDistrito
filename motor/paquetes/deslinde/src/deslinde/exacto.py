@@ -3,11 +3,17 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Deslinde — candidato «exacto»: óptimo D8 con un resolutor exacto abierto (OR-Tools CP-SAT)
-VERSIÓN: 1.2.0
-NOMBRE DE VERSIÓN: Exacto D8 · un hilo
-FECHA: 2026-11-29
+VERSIÓN: 1.3.0
+NOMBRE DE VERSIÓN: Exacto D8 · sin plan no es sin solución
+FECHA: 2026-12-20
 ESTADO: candidato (Deslinde 1.2)
-CAMBIOS: 1.2.0 — (T-561, D-223) HILOS = 4 → 1 y MODELO 1.0.0 → 1.1.0 (entra en la huella; HILOS no). TIEMPO_DETERMINISTA
+CAMBIOS: 1.3.0 — (M-A3-04) sin plan, `estado` ya no dice siempre SIN_SOLUCION: SIN_SOLUCION solo si CP-SAT PROBÓ la imposibilidad (la etapa dio INFEASIBLE);
+  si no hay plan y tampoco prueba (la etapa terminó UNKNOWN en su tope determinista, o el plan que dio el modelo no lo acepta el núcleo) el estado es el nuevo
+  SIN_CIERRE, con `motivo`. `info` gana `modelo_sha256`
+  (sha256 de la serialización determinista del `CpModelProto` base, antes de la primera etapa: identidad del modelo, no entra en la huella). MODELO NO sube (1.1.0): el modelo
+  y el plan de toda instancia con plan no cambian, y subirlo cambiaría la huella también donde nada cambió; la huella solo cambia donde el exacto daba SIN_SOLUCION
+  sin prueba (etapa en UNKNOWN, o plan del modelo rechazado por el núcleo: ahora SIN_CIERRE). INFEASIBLE, OPTIMO y MEJOR_VALIDO: idénticos.
+  1.2.0 — (T-561, D-223) HILOS = 4 → 1 y MODELO 1.0.0 → 1.1.0 (entra en la huella; HILOS no). TIEMPO_DETERMINISTA
   sigue en 60. Con 4 hilos el exacto no se repetía cuando una etapa no cerraba (T-558: Tarragona, Castellón, Badajoz,
   Cantabria); con 1 hilo, 50 de 50 ejecuciones iguales en los 20 territorios medidos.
   1.1.0 — (T-503) amplía la aplicabilidad por tamaño: aplica si 2 ≤ K ≤ K_MAX (4), como antes, O si K ≥ 2 y
@@ -16,12 +22,16 @@ CAMBIOS: 1.2.0 — (T-561, D-223) HILOS = 4 → 1 y MODELO 1.0.0 → 1.1.0 (entr
   TAMANO_MAX = 0, exactamente la 1.0.0. info lleva "tamano" (si aplica) y "tamano_max"; "version" es la del MODELO CP-SAT (1.0.0, sin cambios: misma
   instancia aplicable, mismo plan y mismas etapas), y "version_fichero" la de este fichero (no entra en la huella).
   1.0.0 — fichero nuevo.
-MOTIVO: 1.2.0 — T-561 (diseño docs/ESTUDIOS/T561_DISENO_HILOS1/DISENO.md; estudio T-558): un motor repetible.
+MOTIVO: 1.3.0 — H-A3-04 de la auditoría del 17-12-2026: con 196 átomos y K=7 y un tope determinista pequeño el exacto devolvía SIN_SOLUCION en una instancia que
+  tiene solución (la cadena de 196 unidades de 100 habitantes parte en 7 distritos de 28): decía «no hay plan» cuando solo era «no lo encontré», y quien leía el
+  informe (o el verificador) no podía distinguirlo de una imposibilidad probada.
+  1.2.0 — T-561 (diseño docs/ESTUDIOS/T561_DISENO_HILOS1/DISENO.md; estudio T-558): un motor repetible.
   1.1.0 — T-502 (#1029): en Sevilla (K=16, 111 átomos, tamaño 1.776) el exacto no se aplicaba y Deslinde
   quedaba en 8 demarcaciones partidas frente al óptimo demostrado de 6.
   1.0.0 — T-297 (H1, D-73): el estudio T-296 demostró el óptimo D8 en 8 provincias con K ≤ 4 en segundos y halló planes
   mejores que el ganador en Burgos y Valladolid. El resolutor entra como un competidor más; la aceptación no cambia.
-ANTERIOR: legacy/ddd_motor2/exacto_v1.1.0_20261126.py
+ANTERIOR: legacy/ddd_motor2/exacto_v1.2.0_20261220.py
+ANTERIOR (1.2.0): legacy/ddd_motor2/exacto_v1.1.0_20261126.py
 QUÉ HACE:
   resolver(problema, reglas, natural, pista) -> (plan | None, info). Se aplica solo con D8, 2 ≤ K ≤ K_MAX (4) o K ≥ 2 y átomos × K ≤ TAMANO_MAX (2.000), una
   circunscripción y sin exenciones de suelo ni techo (si no, info["aplicable"] = False con el motivo y no hay plan).
@@ -37,13 +47,17 @@ QUÉ HACE:
   una etapa no cerraba). Cambiar HILOS o TIEMPO_DETERMINISTA exige subir MODELO (tests/test_t561_exacto_modelo.py).
   El plan devuelto se vuelve a comprobar con el núcleo (reglas.evaluar.valido); si no es válido, no hay plan. Quien llama
   lo juzga además con la clave oficial, como a cualquier candidato.
-  info: aplicable, motivo, estado (OPTIMO | MEJOR_VALIDO | SIN_SOLUCION | NO_APLICA), etapas [(nombre, estado, valor,
-  cota)], átomos, versión de ortools; todo lo que cambia el plan entra en la huella de la competición.
+  info: aplicable, motivo, estado (OPTIMO | MEJOR_VALIDO | SIN_SOLUCION | SIN_CIERRE | NO_APLICA), etapas [(nombre, estado, valor,
+  cota)], átomos, modelo_sha256, versión de ortools; todo lo que cambia el plan entra en la huella de la competición.
+  SIN_SOLUCION = no hay plan porque CP-SAT probó la imposibilidad (la etapa que falló terminó INFEASIBLE);
+  SIN_CIERRE = no hay plan y tampoco prueba (con `motivo`): la etapa terminó UNKNOWN en su tope determinista, o el plan que dio el modelo no lo acepta el
+  núcleo (el modelo y el núcleo discrepan). No es un certificado de imposibilidad.
 Necesita ortools (requirements-exacto.lock, con hashes): si aplica y no está, RuntimeError EXACTO_SIN_ORTOOLS (la
 competición falla; nunca se salta en silencio).
 """
 from __future__ import annotations
 
+import hashlib
 import math
 from collections import defaultdict
 from fractions import Fraction
@@ -52,7 +66,7 @@ from typing import Mapping
 from .reglas import Problema, Reglas
 from .reglas.evaluar import valido
 
-VERSION = "1.2.0"
+VERSION = "1.3.0"
 K_MAX = 4  # siempre aplica con 2 ≤ K ≤ K_MAX (1.0.0); por encima, solo por tamaño
 MODELO = "1.1.0"  # versión del modelo CP-SAT (entra en la huella); sube solo si cambia el plan de una instancia aplicable
 TAMANO_MAX = 2000  # átomos × K (T-503; T-502: Sevilla 1.776, Burgos 1.116, Valladolid 904). Se recalibra con T-468
@@ -364,6 +378,22 @@ class _Modelo:
         return mejor, etapas
 
 
+def modelo_sha256(m) -> str:
+    """Identidad del modelo CP-SAT (M-A3-04): sha256 de la serialización determinista de su CpModelProto, tal como queda tras construirlo
+    y antes de añadir el objetivo de la primera etapa. Dos máquinas con el mismo modelo dan el mismo hash; no entra en la huella."""
+    proto = m.proto if hasattr(m, "proto") else m.Proto()
+    return hashlib.sha256(proto.SerializeToString(deterministic=True)).hexdigest()
+
+
+def estado_sin_plan(etapas: list, tiempo_det: float) -> tuple[str, str | None]:
+    """Sin plan: SIN_SOLUCION solo si CP-SAT PROBÓ la imposibilidad (la etapa que falló dio INFEASIBLE); si terminó sin plan y sin
+    prueba (UNKNOWN en su tope determinista), SIN_CIERRE con su motivo: no encontrar un plan no es demostrar que no lo hay (M-A3-04)."""
+    if etapas and etapas[-1][1] == "INFEASIBLE":
+        return "SIN_SOLUCION", None
+    cuando = f"la etapa {etapas[-1][0]} terminó {etapas[-1][1]}" if etapas else "ninguna etapa llegó a resolverse"
+    return "SIN_CIERRE", f"{cuando} sin plan ni prueba de imposibilidad (tope determinista de {tiempo_det:g})"
+
+
 def resolver(problema: Problema, reglas: Reglas, natural, pista: Mapping[str, str] | None = None, *,
              funcion: str = "D8", tiempo_det: float = TIEMPO_DETERMINISTA) -> tuple[dict | None, dict]:
     info: dict = {"version": MODELO, "version_fichero": VERSION, "tamano_max": TAMANO_MAX,
@@ -381,13 +411,16 @@ def resolver(problema: Problema, reglas: Reglas, natural, pista: Mapping[str, st
     mod = _Modelo(problema, reglas, natural)
     info["atomos"] = mod.n
     info["tamano"] = mod.n * mod.K
+    info["modelo_sha256"] = modelo_sha256(mod.m)  # M-A3-04: el modelo base, antes de la primera etapa; fuera de la huella
     plan, etapas = mod.resolver(pista, tiempo_det)
     info["etapas"] = etapas
     if plan is None:
-        info["estado"] = "SIN_SOLUCION"
+        info["estado"], motivo = estado_sin_plan(etapas, tiempo_det)
+        if motivo:
+            info["motivo"] = motivo
         return None, info
     if not valido(problema, reglas, plan):
-        info["estado"] = "SIN_SOLUCION"
+        info["estado"] = "SIN_CIERRE"  # el modelo y el núcleo discrepan: el solver halló plan y el núcleo lo rechaza, nada prueba que no exista otro
         info["motivo"] = "el plan del modelo no cumple el núcleo"
         return None, info
     info["estado"] = "OPTIMO" if len(etapas) == len(ETAPAS) and all(
