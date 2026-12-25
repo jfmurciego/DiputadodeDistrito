@@ -1153,10 +1153,11 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         prep_jobs = preparation["jobs"]
 
         self.assertNotIn("pre_m04", prep_jobs)
-        self.assertIn("generation_pending", prep_jobs)
-        self.assertIn("generation_pending", prep_jobs["resultado"]["needs"])
+        # T-673: la evaluación PENDING va en el mismo commit que el registro (job `registrar`); no hay job aparte.
+        self.assertNotIn("generation_pending", prep_jobs)
+        self.assertIn("registrar", prep_jobs["resultado"]["needs"])
         terminal = prep_jobs["resultado"]["steps"][-1]
-        self.assertIn("GENERATION_PENDING_RESULT", terminal["env"])
+        self.assertIn("REGISTRATION_RESULT", terminal["env"])
         self.assertNotIn("PRE_M04_RESULT", terminal["env"])
 
 
@@ -1175,7 +1176,7 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         prep_outputs = ((preparation.get("on") or preparation.get(True) or {}).get("workflow_call") or {}).get("outputs") or {}
         self.assertEqual(
             prep_outputs["prepared_source_ref"]["value"],
-            "${{ jobs.generation_pending.outputs.prepared_source_ref }}",
+            "${{ jobs.registrar.outputs.prepared_source_ref }}",
         )
         self.assertNotIn("enabled_source_ref", prep_outputs)
 
@@ -1242,10 +1243,12 @@ class RealTerritoryPreM04ContractTests(unittest.TestCase):
         reusable = yaml.safe_load((ROOT / ".github/workflows/p20-distritos.yml").read_text(encoding="utf-8"))
         jobs = preparation["jobs"]
         self.assertNotIn("pre_m04", jobs)
-        self.assertEqual(jobs["generation_pending"]["needs"], ["resolver", "registrar"])
-        self.assertIn("generation_pending", jobs["resultado"]["needs"])
-        self.assertIn("GENERATION_PENDING_RESULT", jobs["resultado"]["steps"][-1]["env"])
-        self.assertNotIn("continue-on-error", jobs["generation_pending"])
+        self.assertNotIn("generation_pending", jobs)  # T-673: un solo commit con la preparación
+        self.assertIn("registrar", jobs["resultado"]["needs"])
+        self.assertNotIn("continue-on-error", jobs["registrar"])
+        paso = next(s for s in jobs["registrar"]["steps"] if s.get("name") == "Registrar preparación territorial")
+        self.assertIn("registrar_preparacion_atomica", paso["run"])  # persiste la evaluación PENDING, sin generar nada
+        self.assertNotIn("generation_preflight", paso["run"])
         self.assertIn("!(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["m04"]["if"])  # T-377: job `entrada`
         self.assertIn("(needs.entrada.outputs.preflight_only == 'true')", reusable["jobs"]["pre_m04_evidence"]["if"])
 

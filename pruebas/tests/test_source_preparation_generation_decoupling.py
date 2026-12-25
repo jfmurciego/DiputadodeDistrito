@@ -250,8 +250,9 @@ class WorkflowDecouplingTests(unittest.TestCase):
         # T-591a-3c: se retiran las aserciones sobre la 00/Legislatura (gemelo: P00NuevaTests.test_orchestrator_calls_business_phases_in_order (acreditar antes de p20)).
         jobs = preparation["jobs"]
         self.assertNotIn("pre_m04", jobs)
-        self.assertIn("generation_pending", jobs)
-        self.assertIn("generation_pending", jobs["resultado"]["needs"])
+        # T-673: la evaluación PENDING se registra en el mismo commit que la preparación (job `registrar`); ya no hay job aparte.
+        self.assertNotIn("generation_pending", jobs)
+        self.assertIn("registrar", jobs["resultado"]["needs"])
 
 
     # T-591a-3c: retirado `WorkflowDecouplingTests.test_activation_can_register_pair_without_generation_becoming_ready` (gemelo: tests.test_t613_funciones_p00.ParLegislaturaP00.test_par_tras_las_dos_fuentes_y_antes_de_p20).
@@ -277,12 +278,14 @@ class WorkflowDecouplingTests(unittest.TestCase):
             for step in electoral["jobs"]["registrar"]["steps"]
             if step.get("name") == "Registrar preparación electoral"
         )
+        self.assertIn("registrar_preparacion_atomica", territorial_run)  # T-673: persiste él mismo (mecanismo común)
+        self.assertIn("--persist", electoral_run)
         for body in (territorial_run, electoral_run):
-            self.assertIn("--persist", body)
             self.assertNotIn("git pull --rebase", body)
 
         for module in (
             ROOT / "motor/herramientas/promover_catalogo_tras_preparacion.py",
+            ROOT / "motor/herramientas/registrar_preparacion_atomica.py",
             ROOT / "motor/herramientas/promover_catalogo_operacional.py",
             ROOT / "motor/herramientas/registrar_par_fuentes_legislatura.py",
         ):

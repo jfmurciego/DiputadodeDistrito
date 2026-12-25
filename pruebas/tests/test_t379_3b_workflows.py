@@ -64,7 +64,7 @@ class Equivalencia(unittest.TestCase):
 
     def test_control_negativo(self):
         d = leer("p10-fuentes")
-        pasos(d, "p11_registrar")[0]["with"]["ref"] = "main"
+        pasos(d, "p12_registrar")[0]["with"]["ref"] = "otra"
         self.assertNotEqual(deshacer("p10-fuentes", d), cargar((FIX / "p10-fuentes_1.0.8.yml").read_text(encoding="utf-8")))
 
 
@@ -76,6 +76,8 @@ class ConCampana(unittest.TestCase):
     def test_cada_registro_en_ensayo_antes_de_registrar(self):
         for n, jobs in JOBS.items():
             for j in jobs:
+                if j not in self.docs[n]["jobs"]:  # T-673: p11_generation_pending se fundió en p11_registrar
+                    continue
                 with self.subTest(job=(n, j)):
                     job = self.docs[n]["jobs"][j]
                     self.assertNotIn("!inputs.campana", job["if"])
@@ -92,15 +94,35 @@ class ConCampana(unittest.TestCase):
                     self.assertEqual(job["steps"][-1]["if"], "${{ success() && inputs.campana }}")
                     self.assertEqual(orden_de(job["steps"][cred + 1]["run"]), orden_de(job["steps"][-1]["run"]))
 
+    def test_control_negativo_p11_registrar(self):
+        """T-673: `deshacer` sustituye p11 por un volcado; la mutación va sobre el job real `p11_registrar` (registro atómico)."""
+        def malos(d):
+            job = d["jobs"]["p11_registrar"]
+            nombres = [s.get("name") for s in job["steps"]]
+            cred = nombres.index("Credencial de registro")
+            atom = next(i for i, s in enumerate(job["steps"]) if "registrar_preparacion_atomica" in str(s.get("run", "")))
+            return [job["steps"][cred].get("if") != SOLO_SIN_CAMPANA, nombres[cred + 1] != ENSAYO, atom < nombres.index(ENSAYO),
+                    nombres[-1] != CAPTURA, "!inputs.campana" in job["if"]]
+        self.assertEqual(malos(self.docs["p10-fuentes"]), [False] * 5)
+        for muta in (lambda j: j["steps"][[s.get("name") for s in j["steps"]].index("Credencial de registro")].pop("if"),
+                     lambda j: j["steps"].insert(0, j["steps"].pop(next(i for i, s in enumerate(j["steps"]) if "registrar_preparacion_atomica" in str(s.get("run", ""))))),
+                     lambda j: j["steps"].pop(),
+                     lambda j: j.__setitem__("if", j["if"][:-3] + " && !inputs.campana }}")):
+            d = copy.deepcopy(self.docs["p10-fuentes"])
+            muta(d["jobs"]["p11_registrar"])
+            self.assertTrue(any(malos(d)))
+
     def test_el_orden_crece_en_la_cadena(self):
         ordenes = [orden_de(next(s for s in pasos(self.docs[n], j) if s.get("name") == ENSAYO)["run"])
-                   for n, jobs in JOBS.items() for j in jobs]
+                   for n, jobs in JOBS.items() for j in jobs if j in self.docs[n]["jobs"]]  # T-673: sin p11_generation_pending
         self.assertEqual(ordenes, sorted(set(ordenes)))
-        self.assertEqual(ordenes, [10, 11, 12, 20, 21, 22])
+        self.assertEqual(ordenes, [10, 12, 20, 21, 22])
 
     def test_sin_grupos_globales_con_campana(self):
         for n, jobs in JOBS.items():
             for j in jobs:
+                if j not in self.docs[n]["jobs"]:  # T-673
+                    continue
                 g = (self.docs[n]["jobs"][j].get("concurrency") or {}).get("group", "")
                 if g:
                     self.assertTrue(g.startswith("${{ inputs.campana && format('ddd-campana-"), (n, j, g))
@@ -110,9 +132,11 @@ class ConCampana(unittest.TestCase):
                 for s in pasos(self.docs["p10-fuentes"], j) if "PERSIST_INPUT" in (s.get("env") or {})]
         self.assertEqual(envs, ["${{ toJSON(inputs.persist_state) }}"] * 2)
 
-    def test_checkout_del_pending_con_campana(self):
-        ref = pasos(self.docs["p10-fuentes"], "p11_generation_pending")[0]["with"]["ref"]
-        self.assertEqual(ref, "${{ inputs.campana && github.sha || needs.p11_registrar.outputs.promotion_sha }}")
+    def test_el_pending_va_en_el_registro_atomico(self):
+        """T-673: sin job aparte; el checkout del registro es el de la rama y el registro es una sola captura (orden 10)."""
+        jobs = self.docs["p10-fuentes"]["jobs"]
+        self.assertNotIn("p11_generation_pending", jobs)
+        self.assertEqual(pasos(self.docs["p10-fuentes"], "p11_registrar")[0]["with"]["ref"], "${{ github.ref_name }}")
 
     def test_solo_lectura(self):
         for n, d in self.docs.items():

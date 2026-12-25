@@ -30,7 +30,7 @@ HUELLAS = {
     "p20-distritos": "2815bf929b5abc4329ed5c6561536c405d3645d5ebc218e0c8f66ce3be59d323",
     "p30-resultados-electorales": "ce55c165137d6103b8ceeec53d3007b9911d4ce4044fa4601aaeffb0c9b7a17c",
 }
-REGISTRO = re.compile(r"promover_catalogo_tras_preparacion|promover_catalogo_operacional|registrar_par_fuentes_legislatura|"
+REGISTRO = re.compile(r"promover_catalogo_tras_preparacion|registrar_preparacion_atomica|promover_catalogo_operacional|registrar_par_fuentes_legislatura|"
                       r"persistir_estado_operativo_compartido|persistir_producto_electoral_operacional|persistir_evidencia_pre_m04_operacional|"
                       r"git push|registrar_en_main|archivo_origen|DDD_REGISTRO_APP")
 # Lista cerrada: (fichero, job) que registran en main; en P30, (fichero, job, paso).
@@ -130,7 +130,7 @@ class Equivalencia(Base):
 
     def test_control_negativo_equivalencia(self):
         casos = {
-            "p10-fuentes": lambda d: d["jobs"]["p11_registrar"].__setitem__("if", "${{ !inputs.campana }}"),
+            "p10-fuentes": lambda d: d["jobs"]["p12_registrar"].__setitem__("if", "${{ !inputs.campana }}"),
             "p20-distritos": lambda d: d["jobs"]["m04"].__setitem__("needs", ["entrada"]),
             "p30-resultados-electorales": lambda d: next(s for s in d["jobs"]["incorporar"]["steps"]  # por nombre: el último es la captura de la 3b
                                                          if s.get("name") == "Registrar disponibilidad del producto electoral").__setitem__("if", "${{ always() }}"),
@@ -231,6 +231,38 @@ class Registro(Base):
         m05 = docs["p20-distritos"]["jobs"]["m05"]
         m05["steps"] = m05["steps"] + [{"name": "intruso", "run": "git push origin HEAD:main"}]  # lista nueva: P20 comparte pasos por anclas YAML
         self.assertEqual(registro_sin_condicion(docs), [("p20-distritos", "m05", "intruso"), ("p20-distritos", "registrar")])
+
+
+class RegistroAtomicoP11(unittest.TestCase):
+    """T-673: `_t673.deshacer` sustituye p11 por un volcado fijo, así que las equivalencias no ven `p11_registrar`; estas reglas
+    miran el fichero real: el paso que invoca `registrar_preparacion_atomica` pasa `--campana` (ensayo) y va tras el ensayo."""
+
+    @staticmethod
+    def problemas(d):
+        pasos = d["jobs"]["p11_registrar"]["steps"]
+        i = [k for k, s in enumerate(pasos) if "herramientas.registrar_preparacion_atomica" in str(s.get("run", ""))]
+        if len(i) != 1:
+            return ["no hay exactamente un paso atómico"]
+        out = []
+        run = pasos[i[0]]["run"]
+        if '"${campana_args[@]}"' not in run or "campana_args=(--campana)" not in run or "CAMPANA" not in (pasos[i[0]].get("env") or {}):
+            out.append("el paso atómico no recibe la campaña")
+        if not any(s.get("name") == "Registro en ensayo (campaña)" for s in pasos[:i[0]]):
+            out.append("el paso atómico no va tras el ensayo")
+        return out
+
+    def test_real_sin_problemas(self):
+        self.assertEqual(self.problemas(leer("p10-fuentes")), [])
+
+    def test_control_negativo_atomico(self):
+        d = leer("p10-fuentes")
+        paso = next(s for s in d["jobs"]["p11_registrar"]["steps"] if "registrar_preparacion_atomica" in str(s.get("run", "")))
+        paso["run"] = paso["run"].replace('"${campana_args[@]}" ', "")  # mutación: el registro atómico ignora la campaña
+        self.assertEqual(self.problemas(d), ["el paso atómico no recibe la campaña"])
+        d = leer("p10-fuentes")
+        pasos = d["jobs"]["p11_registrar"]["steps"]
+        pasos[:] = [s for s in pasos if s.get("name") != "Registro en ensayo (campaña)"]  # mutación: sin ensayo
+        self.assertEqual(self.problemas(d), ["el paso atómico no va tras el ensayo"])
 
 
 class RutaDeCampana(Base):

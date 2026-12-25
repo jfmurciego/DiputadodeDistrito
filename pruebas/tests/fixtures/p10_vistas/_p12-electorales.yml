@@ -1,8 +1,10 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P12); no editar: python pruebas/tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.3.0
-# CAMBIOS: 1.3.0 (histórico de autonómicas, opción A del propietario 12-12): un tipo nuevo de SOLO LECTURA, «Escaños de autonómicas (solo lectura)» (`territorio` = autonomicas-escanos): `motor/herramientas/escanos_autonomicas.py ejecutar` baja los ficheros fijados del Observatorio (del sitio, con la huella de los MANIFEST), suma los escaños de cada elección de las épocas y los deja en el resumen del job. No escribe en R2, en main ni en artefactos; sin secretos de escritura.
+# VERSIÓN: 1.4.0
+# CAMBIOS: 1.4.0 (T-673): la preparación territorial y su evaluación PENDING de generación se registran en UN solo commit atómico (`motor/herramientas/registrar_preparacion_atomica.py`, en `p11_registrar`): desaparece el job `p11_generation_pending` y con él el `main` intermedio (fuente registrada sin evaluación). `prepared_source_ref` es ahora la salida del propio `p11_registrar`; la captura de campaña es una sola (orden 10). La identidad de la evaluación es el commit del código (GITHUB_SHA), no el del registro. Resto idéntico.
+# ANTERIOR (1.3.0): git:11141eed1 (sin copia legacy: el límite de la poda T-585 está al tope; recuperable con git show)
+# CAMBIOS 1.3.0 (histórico de autonómicas, opción A del propietario 12-12): un tipo nuevo de SOLO LECTURA, «Escaños de autonómicas (solo lectura)» (`territorio` = autonomicas-escanos): `motor/herramientas/escanos_autonomicas.py ejecutar` baja los ficheros fijados del Observatorio (del sitio, con la huella de los MANIFEST), suma los escaños de cada elección de las épocas y los deja en el resumen del job. No escribe en R2, en main ni en artefactos; sin secretos de escritura.
 # ANTERIOR (1.2.1): git:277217fadc (sin copia legacy: el límite de la poda T-585 está al tope; recuperable con git show)
 # CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # CAMBIOS 1.2.0: T-737: un tipo de botón nuevo, «Snapshot de EleccionesDB y subir a R2» (`territorio` = eleccionesdb), y el job aislado
