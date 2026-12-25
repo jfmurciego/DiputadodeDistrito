@@ -66,7 +66,7 @@ Tres cosas conviene tener presentes al mirar:
 4. **Se comprueba cada distrito** uno por uno. Si un mapa incumple las reglas, no se publica.
 5. **Se suman los votos reales** de cada mesa electoral al distrito al que pertenece.
 
-El dibujo no usa una semilla elegida a mano: se deriva de los propios datos, de modo que quien repita el proceso con las mismas entradas obtiene el mismo resultado. El ganador es el mejor de un conjunto finito de candidatos, no un óptimo demostrado.
+Las versiones que se dibujan al azar (las cadenas) usan semillas derivadas de los propios datos y del código oficial del territorio; la versión de partida (el canónico) usa una semilla fija, la 12345, escrita en el fichero de configuración de cada territorio. Las dos son deterministas: quien repita el proceso con las mismas entradas obtiene el mismo resultado. El ganador es el mejor de un conjunto finito de candidatos, no un óptimo demostrado.
 
 La explicación completa, con el ejemplo de Huesca, está en la página «Cómo se hace este mapa» de la documentación (`documentacion/documentacion_publica/`).
 
@@ -75,7 +75,7 @@ La explicación completa, con el ejemplo de Huesca, está en la página «Cómo 
 Solo se usan datos oficiales y públicos. Ninguna cifra oficial se escribe de memoria: cada una sale de un fichero con su fuente y su huella digital (sha256).
 
 - **Instituto Nacional de Estadística (INE)**: secciones censales, seccionado y padrón.
-- **Ministerio del Interior (Infoelectoral)**: resultados electorales, mesa a mesa.
+- **Ministerio del Interior (Infoelectoral)**: resultados electorales de 2023, mesa a mesa. Los de 2011 a 2019 vienen de una fuente de terceros (Observatorio Electoral de las Naciones) y se contrastan con el BOE, no con Interior.
 - **Boletín Oficial del Estado (BOE)**: escaños y normativa electoral.
 
 El catálogo de fuentes está en `datos/fuentes/` y cada territorio guarda la huella de las entradas que usó. Las fuentes oficiales conservan sus propias condiciones de reutilización.
@@ -97,7 +97,7 @@ Proyecto: Jesus Murciego (Independent researcher). *Diputado de Distrito: motor 
 Mapas: los mapas se publican como una serie de versiones en Zenodo. El DOI de la serie es [10.5281/zenodo.24093967](https://doi.org/10.5281/zenodo.24093967) y lleva siempre a la última versión; no es la cita del proyecto entero. Para citar un mapa concreto usa el DOI de su versión: la última, la 1.1.0, es [10.5281/zenodo.24983393](https://doi.org/10.5281/zenodo.24983393); la primera, el mapa de Huesca, es [10.5281/zenodo.24093968](https://doi.org/10.5281/zenodo.24093968).
 
 <!--
-README rev. 5.0.0-r7 (D-301: la licencia del código es AGPL-3.0-only más licencia comercial bajo consulta; r6: T-767 DOI de la serie corregido y DOI de la versión 1.1.0, T-765 guía de carpetas en lenguaje claro)
-**README rev. 5.0.0-r7**
-Anterior: archivo/legacy/docs/README_v5.0.0-r6.md
+README rev. 5.0.0-r9 (M-A5-10, revisión R4: «Fuentes» ya no atribuye a Interior los votos de 2011 a 2019, de una fuente de terceros contrastada con el BOE; r8: M-A3-19, auditoría del 18-12: la frase de la semilla distingue las cadenas, con semilla derivada, del canónico, con semilla fija 12345; r7: D-301: la licencia del código es AGPL-3.0-only más licencia comercial bajo consulta; r6: T-767 DOI de la serie corregido y DOI de la versión 1.1.0, T-765 guía de carpetas en lenguaje claro)
+**README rev. 5.0.0-r9**
+Anterior: archivo/legacy/docs/README_v5.0.0-r8.md
 -->

@@ -3,10 +3,28 @@
 """Batería del motor (T-132): entradas reproducibles desde fuente, M04-M06 en local y matriz territorio × regla.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.1
-CAMBIOS: 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+VERSIÓN: 1.6.3
+CAMBIOS: 1.6.3 (M-A3-09, auditoría del 18-12): la huella real deja de ser una tupla suelta de tres territorios SIN cambiar lo que P80 exige: HUELLA_REAL
+  sigue siendo (nac42, nac01, aut19), las tres que ejecuta el workflow vigente. HUELLA_REAL_FICHAS lista nueve (ocho con huella medida; K de 1 a 25;
+  Cádiz y Murcia con exención de suelo del contrato) con motivo, huellas de referencia de M04, M05 y M06 medidas con esta herramienta (pila del lock),
+  coste medido y comando de reproducción; HUELLA_REAL_PROPUESTA son las fichas que caben en PRESUPUESTO_HUELLA_REAL (cinco: Soria, Álava, Burgos, Cádiz
+  y Melilla; el resto consta con su `corte`) y es una PROPUESTA: el presupuesto de CI y el corte los decide el propietario, y los costes son cotas
+  superiores medidas en una máquina con carga. PILAS declara la pila siguiente (pandas 3: M04 igual en las ocho; M05 y M06 iguales donde M05 corre
+  y M05 falla cerrado en cuatro). `validar_huella_real` (sin motor ni red) hace fallar la lista sin huella, con huella repetida, sin exento, sin K
+  variado o fuera de presupuesto. Subcomandos nuevos: `huella-referencia <t>` (compara las huellas de contenido que dejó `motor <t>` con las de su
+  ficha) y `lista --con-huella` (marca los territorios de HUELLA_REAL para la matriz de P80: hoy los mismos tres). `aceptacion` rechaza además dos
+  territorios con la misma huella_1. Para adoptar la propuesta: decisión del propietario, `HUELLA_REAL = HUELLA_REAL_PROPUESTA`, el workflow que lea
+  la matriz (propuesta_p80_repetibilidad.diff) y ACEPTACION_MOTOR2.md y DESLINDE_1_0.md. `motor`, `entradas` y el resto, idénticos; no toca M04/M05
+  ni sus huellas de código.
+MOTIVO 1.6.3: H-A3-09 de la auditoría del motor: la repetibilidad de P80 se probaba solo en tres territorios pequeños y sin otra pila.
+CAMBIOS 1.6.2 (M-A3-13, auditoría del 18-12): `entradas --desde-fuente` pide solo las copias nacionales de las ediciones que declara el
+  contrato de cada territorio (antes, siempre seccionado_2023/2024/2025: sin R2, un contrato de 2025 abortaba en seccionado_2023 con
+  FuenteNacionalError) y los subprocesos de `entradas_uno` (adquisición y M01-M03) llevan motor/ en PYTHONPATH (lanzados con cwd=raíz,
+  `-m herramientas.ejecutar_fuentes_workflow` daba ModuleNotFoundError). `_run`, `motor_uno` y M04-M06 no cambian.
+MOTIVO 1.6.2: H-A3-09 de la auditoría del motor: la herramienta de diagnóstico local no llegaba a M03 con un contrato de 2025 sin R2.
+CAMBIOS 1.6.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 NOMBRE DE VERSIÓN: Batería del motor
-FECHA: 2026-12-07
+FECHA: 2026-12-18
 ESTADO: candidato
 CAMBIOS 1.6.0 (T-609, D-236): antes de bajar el paquete P10 registrado, `entradas` pregunta al comprobador de T-600
   (`campana_estado.causa_paquete_territorial`, el mismo preflight que P10/P00) si es de la referencia temporal del territorio.
@@ -91,7 +109,9 @@ MOTIVO: responder en minutos y sin lanzar nada si el motor vigente produce distr
   (52 circunscripciones del Congreso + 19 comunidades) y qué cambia entre versiones del motor (decisión del
   propietario: opción B, batería primero).
 CAMBIOS 1.2.6 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/bateria_motor_v1.5.1_20261201.py
+ANTERIOR: archivo/legacy/herramientas/bateria_motor_v1.6.2_20261218.py
+ANTERIOR (1.6.2): archivo/legacy/herramientas/bateria_motor_v1.6.1_20261218.py
+ANTERIOR (1.6.1): archivo/legacy/herramientas/bateria_motor_v1.5.1_20261201.py
 QUÉ HACE: subcomandos
   nacionales  copias nacionales oficiales con sha256 en motor/inputs/_nacional/: seccionado INE 2023/2024/2025 (shapefile
               nacional; el 2025 sale de motor/inputs/partes) y la tabla INE 65034 (de motor/inputs/partes, convertida a «;» como
@@ -111,10 +131,12 @@ QUÉ HACE: subcomandos
   lista       JSON {"include":[{"t":...}]} con los territorios pedidos (o los 71) para la matriz de Actions.
   huella      huella real (criterio a de T-194): repite la competición del motor 2 en <out>/_huella2 y compara la
               huella_resultado con la de <out>/competicion/<t>/RESUMEN.json; escribe HUELLA_REAL.json junto a ella.
+  huella-referencia <t> [--pila lock|siguiente]  (M-A3-09) compara las huellas de contenido de M04, M05 y M06 que dejó `motor <t>`
+              con las de su ficha en HUELLA_REAL_FICHAS (con --pila siguiente, M04 y, si existen, M05 y M06); sale 1 si difieren.
   indicadores indicadores de naturalidad del vigente, el canónico y el ganador de un territorio (ver CAMBIOS 1.2.0).
   aceptacion  une <out>/**/competicion/<t>/RESUMEN.json y aplica el criterio de aceptación del motor 2 (docs/ARQUITECTURA/
-              ACEPTACION_MOTOR2.md): todos válidos, ninguno peor que el canónico ni que el vigente y huella real igual en Soria, Álava
-              y Melilla; escribe ACEPTACION.json/md y RESUMEN.{json,md}; sale 1 si no se cumple.
+              ACEPTACION_MOTOR2.md): todos válidos, ninguno peor que el canónico ni que el vigente y huella real igual en todos los territorios
+              de HUELLA_REAL (tres; desde M-A3-09 dos territorios no pueden dar la misma huella); escribe ACEPTACION.json/md y RESUMEN.{json,md}; sale 1 si no se cumple.
 USO: python motor/herramientas/bateria_motor.py nacionales
      python motor/herramientas/bateria_motor.py entradas --todos
      python motor/herramientas/bateria_motor.py motor --todos [--m05 7.4.2]
@@ -338,6 +360,15 @@ def _huellas_contrato(cfg: dict) -> dict:
     return out
 
 
+def _pythonpath_motor() -> str:
+    """PYTHONPATH de los subprocesos de `entradas_uno` (M-A3-13): `herramientas` y `ddd_core` viven bajo motor/ (D-295) y los subprocesos
+    se lanzan con cwd = raíz del repositorio; sin motor/ en la ruta, `-m herramientas.ejecutar_fuentes_workflow` da ModuleNotFoundError.
+    Si motor/ no estaba, va el primero; el PYTHONPATH previo se conserva tal cual."""
+    motor = str(raiz_motor(ROOT))
+    previo = [p for p in os.environ.get("PYTHONPATH", "").split(os.pathsep) if p]
+    return os.pathsep.join(previo if motor in previo else [motor, *previo])
+
+
 def _run(cmd: list[str], log: Path, env: dict) -> tuple[int, float]:
     t0 = time.time()
     with open(log, "a", encoding="utf-8") as fh:
@@ -386,7 +417,7 @@ def entradas_uno(t: str, out: Path, nac: dict, seccionado: str = "shapefile", pa
     shutil.rmtree(dest, ignore_errors=True)
     dest.mkdir(parents=True)
     log = dest / "log.txt"
-    env = dict(os.environ, DDD_RUN_ID=f"bateria-{t}", PYTHONHASHSEED="0")
+    env = dict(os.environ, DDD_RUN_ID=f"bateria-{t}", PYTHONHASHSEED="0", PYTHONPATH=_pythonpath_motor())
     res: dict = {"territorio": t, "tiempos": {}}
     decl = _declaracion_temporal(t, nac, "ogc" if paquete is not None else seccionado)
     res["seccionado"] = "paquete_p10" if paquete is not None else seccionado
@@ -607,6 +638,7 @@ def entradas(args) -> int:
     ``--desde-fuente`` (solo diagnóstico local) reconstruye desde las fuentes nacionales verificadas. T-609: antes de bajar nada, el
     comprobador de T-600 decide si el paquete registrado es de la referencia; si no, se preparan las fuentes de la referencia."""
     nac = None
+    cubiertas: set[int] = set()  # ediciones del INE cuyas copias nacionales ya están preparadas (solo --desde-fuente)
     out = Path(args.out)
     fallos = 0
     for t in (territorios() if args.todos else args.territorios):
@@ -656,11 +688,10 @@ def entradas(args) -> int:
             if args.seccionado == "ogc" and not args.permitir_red_ine:
                 print("::error::BATERIA_RED_INE_PROHIBIDA: --seccionado ogc exige --permitir-red-ine (OGC e INE solo existen dentro de P10)")
                 return 2
-            if nac is None:
-                for nombre in ["65034.csv.zip", *(f"seccionado_{ed}.zip" for ed in EDICIONES)]:
-                    obtener_fuente_nacional(nombre, NACIONAL)
-                nacionales(args)
-                nac = json.loads((NACIONAL / "NACIONALES.json").read_text(encoding="utf-8"))["ficheros"]
+            if nac is None or not set(ediciones_referencia(t)) <= cubiertas:
+                # M-A3-13: solo las ediciones que declara el contrato de ``t`` (un 2025 sale de motor/inputs/partes, sin R2)
+                nac = fuentes_de_referencia(t)
+                cubiertas.update(ediciones_referencia(t))
         r = entradas_uno(t, out, nac_t if nac_t is not None else (nac or {}), secc, paquete=paquete)
         iguales = {k: v["igual_contrato"] for k, v in (r.get("fuentes") or {}).items()}
         print(f"{t}: {r['estado']} {r['tiempos']} huella=contrato {iguales}", flush=True)
@@ -964,7 +995,220 @@ def matriz(args) -> int:
 
 
 # --------------------------------------------------------------------------- motor 2 en Actions (T-208)
-HUELLA_REAL = ("nac42", "nac01", "aut19")  # criterio a de T-194 (nombres de territorio de la batería)
+# --------------------------------------------------------------------------- huella real ampliada (M-A3-09, auditoría del 18-12)
+# P80 exige repetibilidad (la competición del motor 2 dos veces, misma huella_resultado: criterio a de T-194) en los territorios de
+# HUELLA_REAL: tres pequeños (Soria K=1, Álava K=3, Melilla K=25 en autonómicas), los que ejecuta el workflow vigente. H-A3-09 pidió K variado,
+# un territorio con exención de suelo y una segunda pila: las fichas lo miden y HUELLA_REAL_PROPUESTA es la lista que P80 exigiría si el
+# propietario adopta el presupuesto de abajo (ver «PARA ADOPTARLA»). Cada ficha lleva: K (el del contrato), si el contrato declara exención de suelo, el motivo de
+# estar en la lista, las huellas de referencia (sha256 del CONTENIDO de M04, M05 y M06, no del zip, que lleva fecha) medidas con
+# esta herramienta en la pila `lock`, lo que costó medirlas y el comando que las reproduce. Valen solo con las fuentes locales de
+# `entradas --desde-fuente` (no con el paquete P10 de producción) y se regeneran, con una medición y nunca a mano, cuando cambia
+# M04, M05, M06, la política de fuentes o el lock. `sin_referencia` declara, con motivo, el territorio que no se puede medir en local.
+# EL CORTE: HUELLA_REAL_PROPUESTA son las fichas con `p80` (por defecto sí); una ficha con `p80: False` y su `corte` sigue siendo
+# reproducible en local con `huella-referencia`, pero repetir su competición en P80 no cabe en PRESUPUESTO_HUELLA_REAL (se entra por coste
+# creciente mientras la suma quepa). Para entrar en la propuesta, mide su competición, comprueba que cabe y quita `p80: False`.
+# PARA ADOPTARLA (decisión del propietario: presupuesto y corte; ninguna de las dos está tomada): (1) `HUELLA_REAL = HUELLA_REAL_PROPUESTA`;
+# (2) el workflow de P80 lee `lista --con-huella` (propuesta_p80_repetibilidad.diff; con HUELLA_REAL = los tres actuales, el cambio de workflow
+# no altera nada); (3) ACEPTACION_MOTOR2.md y DESLINDE_1_0.md dicen «cinco» en vez de «tres». Antes de (2), `aceptacion` con cinco pediría
+# huellas que el workflow vigente no ejecuta (nac09 y nac11) y daría NO.
+HUELLA_REAL_FICHAS = (
+    {"t": "nac42", "provincia": "Soria", "k": 1, "exencion": False,
+     "motivo": "K=1 (un solo distrito, 218 secciones): caso mínimo, ya en la lista de T-194.",
+     "m04": "55c20bf6fac65f1b60e00e09352fa5c4517fde7c5fe9e8a8e8a514855de6533f",
+     "m05": "796efa92244a3c41ca9b13332f8d699fcc35105578764e9dec5cbe2bcb272b74",
+     "m06": "2a502ed8263e6ce62ec1b3d42cf6f723db340b84f20a347e765d8d3a0f2743a1",
+     "coste_s": {"motor": 5.1, "competicion": 8},
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac42 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac42 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac42"},
+    {"t": "nac01", "provincia": "Álava", "k": 3, "exencion": False,
+     "motivo": "K=3 con 240 secciones, ya en la lista de T-194; la prueba con el exhaustivo y el exacto cerrados.",
+     "m04": "afef44563fd0958c4ac4db664e4872787785b198c8dd9ed6c9277161fae69141",
+     "m05": "6c41f69a72578c6db339c218eaba50d0cca9ea405684593576ee045fd66f1850",
+     "m06": "7462a4a8df2d730590bb2317e64ff5bd74fa3af04869ea4dbe1739730b202ec3",
+     "coste_s": {"motor": 25.4, "competicion": 40},
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac01 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac01 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac01"},
+    {"t": "nac09", "provincia": "Burgos", "k": 3, "exencion": False,
+     "motivo": "K=3 con 577 secciones: mismo K que Álava con más del doble de secciones (propuesta de M-A3-09).",
+     "m04": "28a174bfa3e0833c76130869d4337825d3a55a93de4c07139cc42df2c8ff127a",
+     "m05": "9e6dc6a2a67959380a178cdae7b3e40b3d93b1d4b8881bedae72c97d9ed615b1",
+     "m06": "b08f14495cd87b536b541f6ff87030b5e6c702028f46b5f43b0fafcb81b198dd",
+     "coste_s": {"motor": 10.1, "competicion": 118},
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac09 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac09 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac09"},
+    {"t": "nac47", "provincia": "Valladolid", "k": 4, "exencion": False,
+     "motivo": "K=4, el mayor K con el que aplica el candidato exacto de Deslinde sin condición de tamaño (propuesta de M-A3-09).",
+     "m04": "c59d4712b3a3b6a8ed355377fc2d9b14ec66fe1a423f4b0cb5b9d91a94757c31",
+     "m05": "aa14e7bf48f645114ae322544294def89de63df677f36733e0dfd13d1e29a468",
+     "m06": "d13279096ccc2d340304b7789b45d8a6a0e893ce03919dc59e696c4ea9e75263",
+     "coste_s": {"motor": 7.4, "competicion": None},
+     "p80": False, "corte": "la competición no había terminado a los ≈570 s de medirla (se cortó a mano): pasa de los 300 s por territorio y con K=4 aplica el candidato exacto con OR-Tools",
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac47 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac47 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac47"},
+    {"t": "nac11", "provincia": "Cádiz", "k": 11, "exencion": True,
+     "motivo": "K=11 con exención de suelo municipal (San Fernando, 11031): el exacto no aplica con exenciones y M05 cierra con un exento.",
+     "m04": "4896eb3c8e56c2cc43f82ec9b48fb48ebeab4ba5884a50e55891d3f27044f234",
+     "m05": "48de21a629f26be9c9993a4d6c9fc615a5e232b3799d3cdf5687ccb606d5c8e0",
+     "m06": "f81abb2e75bb334a91a2c38b1a8095a861a3a0641ef348b59e0b91a55aed0104",
+     "coste_s": {"motor": 15.1, "competicion": 148},
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac11 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac11 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac11"},
+    {"t": "nac30", "provincia": "Murcia", "k": 13, "exencion": True,
+     "motivo": "K=13 con exención de suelo municipal (Águilas, 30003) y la formación de M04 más lenta de la lista: es el caso caro.",
+     "m04": "e5887baf5d1b6fdabf7bdf9fa946d7e994f25678579a46eed24a072b2508a39e",
+     "m05": "3f09f8e6c2b562bc237c2a9e59d0ca97ba13ac8aeb135ee28a60fc5bb03eee75",
+     "m06": "b68dad0e9a1dcf38e082df3a5c7e874cecbd6d7b68e34ee00c41e3962fb56a5c",
+     "coste_s": {"motor": 129.8, "competicion": None},
+     "p80": False, "corte": "la competición no había terminado a los 346 s de medirla (se cortó): pasa de los 300 s por territorio",
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac30 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac30 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac30"},
+    {"t": "nac41", "provincia": "Sevilla", "k": 16, "exencion": False,
+     "motivo": "K=16 con 1.377 secciones, sin exenciones: cadenas largas (propuesta de M-A3-09).",
+     "m04": "a15499c412c52f7e52af7dcd30c01bf4c5a03540c095ae50b1dc2455e36c105b",
+     "m05": "d1fca2c5e9448ad3672f47cbd132831587bc9a716378e721b6ad04c6f6876e0f",
+     "m06": "c89ce89cea460ab6d1b77ca0e2d6dd9d97cd128c4e367729c768c4dc1fb17455",
+     "coste_s": {"motor": 18.9, "competicion": None},
+     "p80": False, "corte": "la competición no había terminado a los 619 s de medirla (se cortó): pasa de los 300 s por territorio",
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac41 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac41 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac41"},
+    {"t": "nac03", "provincia": "Alicante", "k": 17, "exencion": False,
+     "motivo": "K=17 con 1.238 secciones, sin exenciones: el K más alto medido en local junto a Sevilla.",
+     "m04": "0b877ef9c634908ec7a692de1fefc65c98be6ad1bbd95ac44028e55881f96b2f",
+     "m05": "7a89edbe51aa3ac26e45f69ce038ccc260fc65f56c39a3c7761a37af4da76b6c",
+     "m06": "e3e944579802d368a4e4c854a724f49f61682d2c62346271ad05be7d8c25b53d",
+     "coste_s": {"motor": 15.8, "competicion": None},
+     "p80": False, "corte": "la competición no se llegó a medir (M04 a M06 solos cuestan 15.8 s): no se pide en P80 hasta medirla",
+     "comando": "PYTHONPATH=motor python motor/herramientas/bateria_motor.py entradas --desde-fuente nac03 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py motor nac03 && PYTHONPATH=motor python motor/herramientas/bateria_motor.py huella-referencia nac03"},
+    {"t": "aut19", "provincia": "Melilla (autonómicas)", "k": 25, "exencion": False,
+     "motivo": "K=25 en las elecciones autonómicas, ya en la lista de T-194.", "sin_referencia": "usa seccionado 2023/2024, que no está en motor/inputs: no se mide en local; su repetibilidad solo se comprueba en P80 con el paquete P10 de R2",
+     "comando": "python motor/herramientas/bateria_motor.py huella aut19 --out bateria (P80, con el paquete P10 de R2)"},
+)
+HUELLA_REAL = ("nac42", "nac01", "aut19")  # criterio a de T-194: lo que P80 exige hoy (nombres de territorio de la batería); M-A3-09 no lo cambia
+HUELLA_REAL_PROPUESTA = tuple(f["t"] for f in HUELLA_REAL_FICHAS if f.get("p80", True))  # M-A3-09: la lista ampliada que cabe en el presupuesto propuesto
+
+# Pilas en las que se declara la repetibilidad. `siguiente` es la que sustituirá al lock (pandas 3). Medido con esta herramienta: M04 sale
+# idéntico en todos los territorios medidos (`m04_igual_medido_en`: es la fase obligatoria de esa pila); M05 y M06 salen idénticos donde M05
+# corre (`m05_m06_iguales_medidos_en`) y M05 falla cerrado en otros (`m05_falla_cerrado_en`: «una unidad territorial llega partida entre
+# distritos»; M-A3-06 lo arregla o lo declara). Por eso `huella-referencia --pila siguiente` exige M04 y, si M05 o M06 existen, que coincidan.
+PILAS = {
+    "lock": {"descripcion": "operacion/requirements.lock: CPython 3.11, pandas 2.3.2, geopandas 1.1.1, shapely 2.1.1, pyogrio 0.11.1",
+             "fases": ("m04", "m05", "m06"), "si_corre": ()},
+    "siguiente": {"descripcion": "como el lock con pandas 3.0.5, geopandas 1.1.4, shapely 2.1.2 y pyogrio 0.13.0",
+                  "fases": ("m04",), "si_corre": ("m05", "m06"), "m04_igual_medido_en": ('nac42', 'nac01', 'nac09', 'nac47', 'nac11', 'nac30', 'nac41', 'nac03'), "m05_m06_iguales_medidos_en": ('nac42', 'nac47', 'nac30', 'nac41'), "m05_falla_cerrado_en": ('nac01', 'nac09', 'nac11', 'nac03')},
+}
+
+# Presupuesto de CI PROPUESTO para HUELLA_REAL_PROPUESTA (pendiente de decisión del propietario): segundo `competir` de cada territorio de la
+# lista (D8, 10 cadenas), en segundos de reloj de un runner de 4 núcleos, y suma de todos. La medición de cada ficha (`coste_s`) es la
+# competición de la herramienta en local, con la máquina cargada: cota superior de un runner dedicado, no una medición en CI.
+PRESUPUESTO_HUELLA_REAL = {
+    "por_territorio_s": 300,
+    "total_s": 600,
+    "medido_en": "máquina de 4 núcleos con carga 5-6 (segundos de reloj: cota superior de un runner dedicado)"
+}
+
+HUELLA_REAL_MIN_TERRITORIOS = 8   # M-A3-09: de 3 a ≥ 8 territorios con huella medida
+HUELLA_REAL_MIN_P80 = 5           # tras el corte por presupuesto quedan en la propuesta al menos cinco
+HUELLA_REAL_K_DISTINTOS = 5       # K variado: al menos cinco valores distintos…
+HUELLA_REAL_K_MAXIMO = 10         # …y alguno con K ≥ 10 (cadenas largas), además de K=1
+_FASES_HUELLA = ("m04", "m05", "m06")
+
+
+def _sha256_hex(x) -> bool:
+    return isinstance(x, str) and len(x) == 64 and all(c in "0123456789abcdef" for c in x)
+
+
+def validar_huella_real(fichas=None, presupuesto=None) -> list[str]:
+    """Problemas de la lista de huella real; vacía si cumple (M-A3-09). Sin motor ni red. Exige: ≥ 8 territorios con huella medida; K
+    variado (incluido K=1); al menos uno con exención de suelo; motivo y comando de reproducción en cada ficha; ningún territorio sin
+    huella de M04, M05 y M06 (salvo `sin_referencia` con motivo) ni huella repetida; que el coste medido de la propuesta quepa en el presupuesto
+    propuesto; y que HUELLA_REAL (lo que P80 exige hoy) esté en las fichas y dentro de la propuesta."""
+    fichas = HUELLA_REAL_FICHAS if fichas is None else fichas
+    presupuesto = PRESUPUESTO_HUELLA_REAL if presupuesto is None else presupuesto
+    mal: list[str] = []
+    ids = [f.get("t") for f in fichas]
+    mal += [f"territorio repetido en la lista: {t}" for t in sorted({t for t in ids if ids.count(t) > 1})]
+    medidas = [f for f in fichas if not f.get("sin_referencia")]
+    en_p80 = [f for f in medidas if f.get("p80", True)]
+    mal += [f"{f.get('t')}: fuera de P80 sin `corte` que lo explique" for f in medidas
+            if not f.get("p80", True) and len(str(f.get("corte") or "").split()) < 3]
+    if len(medidas) < HUELLA_REAL_MIN_TERRITORIOS:
+        mal.append(f"solo {len(medidas)} territorios con huella medida (mínimo {HUELLA_REAL_MIN_TERRITORIOS})")
+    ks = sorted({f.get("k") for f in fichas if isinstance(f.get("k"), int)})
+    if len(ks) < HUELLA_REAL_K_DISTINTOS or ks[:1] != [1] or ks[-1] < HUELLA_REAL_K_MAXIMO:
+        mal.append(f"K poco variado {ks}: se piden ≥ {HUELLA_REAL_K_DISTINTOS} valores, K=1 y alguno ≥ {HUELLA_REAL_K_MAXIMO}")
+    if not any(f.get("exencion") for f in fichas):
+        mal.append("ningún territorio con exención de suelo")
+    p80 = [f for f in fichas if f.get("p80", True)]  # la propuesta: también K variado, un exento y K ≥ 10
+    if len(p80) < HUELLA_REAL_MIN_P80 or not any(f.get("exencion") for f in p80) or max([f.get("k") or 0 for f in p80] or [0]) < HUELLA_REAL_K_MAXIMO:
+        mal.append(f"el corte deja {len(p80)} territorios en la propuesta: se piden ≥ {HUELLA_REAL_MIN_P80}, uno con exención de suelo y uno con K ≥ {HUELLA_REAL_K_MAXIMO}")
+    mal += [f"HUELLA_REAL: {t} no está en las fichas de la propuesta" for t in HUELLA_REAL if t not in {f.get("t") for f in p80}]
+    vistas: dict[str, list[str]] = {}
+    for f in fichas:
+        t = f.get("t")
+        if len(str(f.get("motivo") or "").split()) < 3:
+            mal.append(f"{t}: sin motivo")
+        cmd = str(f.get("comando") or "")
+        if "bateria_motor.py" not in cmd or str(t) not in cmd:
+            mal.append(f"{t}: sin comando de reproducción que nombre la herramienta y el territorio")
+        if f.get("sin_referencia"):
+            if len(str(f["sin_referencia"]).split()) < 3:
+                mal.append(f"{t}: `sin_referencia` sin motivo")
+            continue
+        for fase in _FASES_HUELLA:
+            h = f.get(fase)
+            if not _sha256_hex(h):
+                mal.append(f"{t}: sin huella {fase}")
+            else:
+                vistas.setdefault(h, []).append(f"{t}.{fase}")
+    mal += [f"huella duplicada {h[:12]}…: {', '.join(d)}" for h, d in sorted(vistas.items()) if len(d) > 1]
+    costes = [(f.get("t"), (f.get("coste_s") or {}).get("competicion")) for f in en_p80]
+    mal += [f"{t}: sin coste medido de la competición" for t, c in costes if not isinstance(c, (int, float))]
+    por, total = presupuesto["por_territorio_s"], presupuesto["total_s"]
+    mal += [f"{t}: la competición cuesta {c:g} s y el tope por territorio es {por:g} s" for t, c in costes
+            if isinstance(c, (int, float)) and c > por]
+    suma = sum(c for _, c in costes if isinstance(c, (int, float)))
+    if suma > total:
+        mal.append(f"la suma de costes medidos ({suma:g} s) supera el presupuesto total ({total:g} s)")
+    p = PILAS["siguiente"]
+    for clave in ("m04_igual_medido_en", "m05_m06_iguales_medidos_en", "m05_falla_cerrado_en"):
+        mal += [f"pila siguiente, {clave}: {t} no está en la lista" for t in p[clave] if t not in ids]
+    mal += [f"pila siguiente: {t} figura a la vez con M05 igual y con M05 que falla" for t in p["m05_m06_iguales_medidos_en"]
+            if t in p["m05_falla_cerrado_en"]]
+    return mal
+
+
+def ficha_huella_real(t: str) -> dict | None:
+    return next((f for f in HUELLA_REAL_FICHAS if f["t"] == t), None)
+
+
+def huellas_de_contenido(t: str) -> dict:
+    """sha256 del contenido de M04 (semillas), M05 (distritos) y M06 (composición CSV) de la caché de ``t`` (la que deja `motor`); un
+    zip se compara por su primer miembro, no por sus bytes (llevan fecha). Falta un fichero: esa fase no consta."""
+    cache = _cache(t)
+    res: dict = {}
+    for fase, patron in (("m04", "*_m04_semillas.geojson.zip"), ("m05", "*_m05_distritos_optimizados.geojson.zip"),
+                         ("m06", "*_m06_composicion_distritos.csv")):
+        f = next(iter(sorted(cache.glob(patron))), None)
+        if f is None:
+            continue
+        h = hashlib.sha256()
+        if f.suffix == ".zip":
+            with zipfile.ZipFile(f) as z, z.open(next(n for n in z.namelist() if not n.endswith("/"))) as fh:
+                for bloque in iter(lambda: fh.read(1 << 20), b""):
+                    h.update(bloque)
+        else:
+            h.update(f.read_bytes())
+        res[fase] = h.hexdigest()
+    return res
+
+
+def huella_referencia(args) -> int:
+    """M-A3-09: compara las huellas de contenido que dejó `motor <t>` con las de su ficha de HUELLA_REAL_FICHAS (pila `lock`; con
+    `--pila siguiente`, M04 y, si existen, M05 y M06). Sale 1 si alguna difiere o falta."""
+    ficha = ficha_huella_real(args.territorio)
+    if ficha is None or ficha.get("sin_referencia"):
+        print(f"::error::BATERIA_SIN_HUELLA_DE_REFERENCIA {args.territorio}: no está en HUELLA_REAL_FICHAS con huella medida")
+        return 2
+    pila = PILAS[args.pila]
+    obtenidas = huellas_de_contenido(args.territorio)
+    # fases obligatorias (siempre) y las de «si corre» (solo si existen: en la pila siguiente M05 puede fallar cerrado, pero nunca salir distinto)
+    fases = [*pila["fases"], *[f for f in pila["si_corre"] if f in obtenidas]]
+    res = {f: {"esperada": ficha[f], "obtenida": obtenidas.get(f), "igual": obtenidas.get(f) == ficha[f]} for f in fases}
+    print(json.dumps({"territorio": args.territorio, "pila": args.pila, "fases": res}, ensure_ascii=False))
+    return 0 if all(v["igual"] for v in res.values()) else 1
 
 
 def lista(args) -> int:
@@ -974,7 +1218,8 @@ def lista(args) -> int:
     if desconocidos:
         print(f"::error::BATERIA_TERRITORIO_DESCONOCIDO {' '.join(desconocidos)}")
         return 2
-    print(json.dumps({"include": [{"t": t} for t in pedidos]}))
+    con = getattr(args, "con_huella", False)  # M-A3-09: la matriz de P80 marca los territorios de la huella real (sin la bandera, igual que antes)
+    print(json.dumps({"include": [{"t": t, "huella": t in HUELLA_REAL} if con else {"t": t} for t in pedidos]}))
     return 0
 
 
@@ -1295,6 +1540,11 @@ def criterio_aceptacion(filas: list[dict], huellas: dict, esperados: list[str], 
     incompletos = sorted(t for t in esperados if t in cadenas and cadenas[t] and mal(cadenas[t]) and t not in sin_cadenas + fallo_gen)
     h_pedidas = [t for t in HUELLA_REAL if t in esperados]
     h_mal = sorted(t for t in h_pedidas if not (huellas.get(t) or {}).get("igual"))
+    por_huella: dict[str, list[str]] = {}  # M-A3-09: dos territorios distintos nunca dan la misma huella; si coincide (vacía, constante) no prueba nada
+    for t in h_pedidas:
+        if h := (huellas.get(t) or {}).get("huella_1"):
+            por_huella.setdefault(h, []).append(t)
+    h_dup = sorted(t for ts in por_huella.values() if len(ts) > 1 for t in ts)
     return {"esperados": len(esperados), "faltan": faltan, "no_validos": no_validos, "empeoran": peores,
             "sin_cadenas": sin_cadenas, "fallo_generador": fallo_gen, "candidatos_incompletos": incompletos,
             "vigente_excluido": {t: c["vigente_excluido"] for t in esperados if (c := cadenas.get(t)) and c.get("vigente_excluido")},
@@ -1302,8 +1552,9 @@ def criterio_aceptacion(filas: list[dict], huellas: dict, esperados: list[str], 
             "vigente_no_comparable": {t: (vigentes.get(t) or {}).get("motivo") or "" for t in vig_no_comp},
             "vigente_motivos": {t: (vigentes.get(t) or {}).get("motivo") or "sin INDICADORES.json" for t in vig_peor + vig_sin},
             "huella_real": {t: (huellas.get(t) or {}).get("huella_1") for t in h_pedidas}, "huella_real_mal": h_mal,
+            "huella_real_duplicada": h_dup,
             "parcial": len(h_pedidas) < len(HUELLA_REAL),
-            "aceptacion": bool(esperados) and not (faltan or no_validos or peores or h_mal or sin_cadenas or fallo_gen or incompletos or vig_peor or vig_sin) and len(h_pedidas) == len(HUELLA_REAL)}
+            "aceptacion": bool(esperados) and not (faltan or no_validos or peores or h_mal or h_dup or sin_cadenas or fallo_gen or incompletos or vig_peor or vig_sin) and len(h_pedidas) == len(HUELLA_REAL)}
 
 
 def aceptacion(args) -> int:
@@ -1328,10 +1579,10 @@ def aceptacion(args) -> int:
     res = criterio_aceptacion(filas, huellas, esperados, cadenas, args.cadenas, vigentes)
     res["totales"] = tot
     (out / "ACEPTACION.json").write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    fallos = bool(res["faltan"] or res["no_validos"] or res["empeoran"] or res["huella_real_mal"] or res["sin_cadenas"]
+    fallos = bool(res["faltan"] or res["no_validos"] or res["empeoran"] or res["huella_real_mal"] or res["huella_real_duplicada"] or res["sin_cadenas"]
               or res["fallo_generador"] or res["candidatos_incompletos"] or res["vigente_peor"] or res["vigente_sin"]
               or not esperados)
-    veredicto = "NO" if fallos else ("PARCIAL (sin las tres huellas reales: no es aceptación)" if res["parcial"] else "SÍ")
+    veredicto = "NO" if fallos else (f"PARCIAL (sin las {len(HUELLA_REAL)} huellas reales: no es aceptación)" if res["parcial"] else "SÍ")
     md = [f"# Aceptación del motor 2 · {veredicto}", "",
           f"- Territorios esperados: {res['esperados']}; faltan: {res['faltan'] or 'ninguno'}.",
           f"- No válidos: {res['no_validos'] or 'ninguno'}; peores que el canónico: {res['empeoran'] or 'ninguno'}.",
@@ -1346,8 +1597,9 @@ def aceptacion(args) -> int:
           *[f"  - {t}: {m}" for t, m in res["vigente_no_comparable"].items()],
           f"- Aviso (no bloquea) · desvío máximo mayor que el del vigente: {res['vigente_aviso_desvio'] or 'ninguno'}.",
           *[f"  - {t}: {m}" for t, m in res["vigente_motivos"].items()],
-          f"- Huella real (Soria, Álava, Melilla; dos ejecuciones iguales): "
-          f"{'fallan ' + ', '.join(res['huella_real_mal']) if res['huella_real_mal'] else 'correcta'} {res['huella_real']}."]
+          f"- Huella real ({', '.join(HUELLA_REAL)}; dos ejecuciones iguales y distinta en cada territorio): "
+          f"{'fallan ' + ', '.join(res['huella_real_mal']) if res['huella_real_mal'] else 'correcta'}; "
+          f"huella repetida entre territorios: {res['huella_real_duplicada'] or 'ninguna'}; {res['huella_real']}."]
     if vigentes:
         md += ["", "## Frente al vigente (fuera de tolerancia · desvío máx. %)", "",
                "| Territorio | Estado | Vigente | Canónico | Ganador |", "|---|---|---|---|---|"]
@@ -1387,18 +1639,23 @@ def main(argv=None) -> int:
     p.add_argument("--paquete", required=True)
     p.add_argument("--run", default="")
     p.add_argument("--out", default=str(OUT))
-    sub.add_parser("lista").add_argument("territorios", nargs="*")
+    p = sub.add_parser("lista")
+    p.add_argument("territorios", nargs="*")
+    p.add_argument("--con-huella", action="store_true", help="marca en cada fila si el territorio es de la huella real (M-A3-09)")
     p = sub.add_parser("huella")
     p.add_argument("territorio")
     p.add_argument("--out", default=str(OUT))
     p.add_argument("--funcion", default="D8")
     p.add_argument("--cadenas", type=int, default=10)
+    p = sub.add_parser("huella-referencia")
+    p.add_argument("territorio")
+    p.add_argument("--pila", choices=sorted(PILAS), default="lock")
     p = sub.add_parser("aceptacion")
     p.add_argument("--cadenas", type=int, default=10)
     p.add_argument("territorios", nargs="*")
     p.add_argument("--out", default=str(OUT))
     a = ap.parse_args(argv)
-    return {"lista": lista, "huella": huella, "indicadores": indicadores, "aceptacion": aceptacion, "nacionales": nacionales, "archivar-p10": archivar_p10, "entradas": entradas, "motor": motor, "matriz": matriz}[a.cmd](a)
+    return {"lista": lista, "huella": huella, "huella-referencia": huella_referencia, "indicadores": indicadores, "aceptacion": aceptacion, "nacionales": nacionales, "archivar-p10": archivar_p10, "entradas": entradas, "motor": motor, "matriz": matriz}[a.cmd](a)
 
 
 if __name__ == "__main__":

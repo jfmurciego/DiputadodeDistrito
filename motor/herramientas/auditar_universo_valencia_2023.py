@@ -18,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor") not in sys.path:
     sys.path.insert(0, str(ROOT / "motor"))
 
+from ddd_comun.hashing import sha256_fichero as sha256  # noqa: E402  (M-A8-11: sha256 común en lugar de una copia local)
 from ddd_core.territorial_validation import parse_population_value
 
 EXPECTED_SHA256 = {
@@ -26,14 +27,6 @@ EXPECTED_SHA256 = {
     "geometry_12": "886bb1ad78ad7f96d36e6c883eed3a38d43c858b4217c728ad851739a2cd2ff3",
     "geometry_46": "4e0597c12ea2be75cf5e630578388c0825fdde97818abe142d155d7d378da58e",
 }
-
-
-def sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def main() -> int:

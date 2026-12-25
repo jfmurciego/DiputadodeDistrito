@@ -3,11 +3,13 @@
 """Recupera la composición sección→distrito de un M06 publicado por geometría (T-71).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.1 · FECHA: 2026-12-03 · ESTADO: candidato
+VERSIÓN: 1.1.2 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.1.2 (M-A8-11, auditoría 18-12): el sha256 de unos bytes sale de `ddd_comun.hashing.sha256_bytes` en lugar de una copia local; mismo resultado. El resto, idéntico.
 CAMBIOS: 1.1.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.1.0 (T-689b): la respuesta OGC de secciones de una provincia (descargada o de la caché) se compara con su huella normalizada en el espejo (`adquirir_fuentes_oficiales.verificar_conjunto_con_espejo`); distinta o sin espejo (edición distinta de las del índice) = ValueError con el motivo: ninguna página del INE entra sin huella.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/recuperar_composicion_ine_v1.0.1_20261203.py
+ANTERIOR: archivo/legacy/herramientas/recuperar_composicion_ine_v1.1.1_20261218.py
+ANTERIOR (1.1.1): archivo/legacy/herramientas/recuperar_composicion_ine_v1.0.1_20261203.py
 QUÉ HACE: cuando el CSV ``*_m06_composicion_distritos.csv`` del run ya caducó (T-67), reconstruye la asignación con la
   fuente de M01: un punto interior de cada sección del seccionado INE (colección Secciones_<año>, OGC) se asigna al
   polígono de distrito del M06 publicado (blob de git, sha256 del registro del visor) y la población por sección sale
@@ -22,7 +24,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import re
@@ -39,6 +40,7 @@ import sys as _sys_t220  # noqa: E402
 from pathlib import Path as _Path_t220  # noqa: E402
 if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
     _sys_t220.path.insert(0, str(_Path_t220(__file__).resolve().parents[1]))
+from ddd_comun.hashing import sha256_bytes as sha256  # noqa: E402  (M-A8-11: sha256 común en lugar de una copia local)
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 
 URL_SECCIONES = ("https://www.ine.es/geoserver/ogc/features/v1/collections/"
@@ -46,10 +48,6 @@ URL_SECCIONES = ("https://www.ine.es/geoserver/ogc/features/v1/collections/"
 CONTRATOS = ROOT / "motor/configuracion/contratos_infoelectoral.yaml"
 # Territorios que no son circunscripción NAC y no están en el contrato Infoelectoral.
 PROVINCIAS_EXTRA = {"aut18": "51", "aut14": "30", "aut19": "52"}
-
-
-def sha256(b: bytes) -> str:
-    return hashlib.sha256(b).hexdigest()
 
 
 def provincia_de(territorio: str) -> str:

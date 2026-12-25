@@ -3,15 +3,18 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 08 — Integrar resultados en el mapa final
-VERSIÓN: 7.3.0
-NOMBRE DE VERSIÓN: Unión electoral exhaustiva con identificador canónico
-FECHA: 2026-09-15
+VERSIÓN: 7.3.1
+NOMBRE DE VERSIÓN: Acepta la reconciliación M07 con pérdida sin declarar
+FECHA: 2026-12-18
 QUÉ HACE: une resultados agregados con la geometría; por defecto exige cobertura exacta y sólo permite distritos sin resultados cuando todas sus secciones están declaradas como map_only en la reconciliación M07.
 POR QUÉ ES SEPARADO: es la unión final de dos productos ya generados y permite cambiar datos electorales sin redistritar.
 ESTADO: vigente — R039
-CAMBIOS: endurece la excepción map_only: requiere umbral poblacional explícito y falla si la población declarada en secciones map_only lo supera.
+CAMBIOS: 7.3.1 (M-A5-04): la puerta de entrada acepta también el estado PASS_WITH_UNDECLARED_LOSS de M07 (mismo criterio que PASS_WITH_DECLARED_EXCEPTIONS; solo cambia
+  la etiqueta de M07, no qué reconciliación se aprueba).
+  7.3.0: endurece la excepción map_only: requiere umbral poblacional explícito y falla si la población declarada en secciones map_only lo supera.
 MOTIVO: pandas puede inferir district_id electoral como float al leer CSV; la representación no puede convertir una cobertura 67/67 en un falso faltante total.
-ANTERIOR: legacy/modulo08/08_integrar_resultados_v7.1.0.py
+ANTERIOR: archivo/legacy/modulo08/08_integrar_resultados_v7.3.0_20261218.py
+ANTERIOR (7.3.0): legacy/modulo08/08_integrar_resultados_v7.1.0.py
 """
 from __future__ import annotations
 
@@ -171,7 +174,7 @@ def main():
     reconciliation_path=require(m07.get("out_reconciliation_report"), "Falta informe de reconciliación M07")
     import json
     reconciliation=json.loads(Path(reconciliation_path).read_text(encoding="utf-8"))
-    if reconciliation.get("status") not in {"PASS","PASS_WITH_DECLARED_EXCEPTIONS"}:
+    if reconciliation.get("status") not in {"PASS","PASS_WITH_DECLARED_EXCEPTIONS","PASS_WITH_UNDECLARED_LOSS"}:
         raise ValueError("M08 no puede consumir una reconciliación M07 no aprobada")
     section_geo=require(m06.get("out_geojson"), "Falta M06 secciones para auditar cobertura M08")
     allowed_missing=derive_source_missing_districts(

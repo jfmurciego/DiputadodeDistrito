@@ -132,12 +132,18 @@ class M03AdministrativeComponents(unittest.TestCase):
                 audit["details"]["01/01001"]["component_samples"],
             )
 
+    def failed_report(self, report_path: Path) -> dict:
+        # M03 7.7.0 (M-A2-08): un M03 que para no escribe el grafo ni el informe estándar; el informe va a `<informe>_fallido.json`.
+        self.assertFalse(report_path.exists())
+        return json.loads(report_path.with_name(report_path.stem + "_fallido.json").read_text(encoding="utf-8"))
+
     def test_unknown_discontinuity_still_blocks(self):
         with tempfile.TemporaryDirectory() as td:
-            params, _, report_path = self.fixture(Path(td), accredited=False)
+            params, graph_path, report_path = self.fixture(Path(td), accredited=False)
             with self.assertRaisesRegex(SystemExit, "sin acreditación vigente"):
                 self.invoke(params)
-            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertFalse(graph_path.exists())
+            report = self.failed_report(report_path)
             self.assertEqual(1, report["municipality_component_audit"]["unresolved"])
 
     def test_same_year_redownload_rebinds_when_membership_matches(self):
@@ -153,10 +159,11 @@ class M03AdministrativeComponents(unittest.TestCase):
 
     def test_stale_source_binding_blocks_even_when_membership_matches(self):
         with tempfile.TemporaryDirectory() as td:
-            params, _, report_path = self.fixture(Path(td), stale=True)
+            params, graph_path, report_path = self.fixture(Path(td), stale=True)
             with self.assertRaisesRegex(SystemExit, "acreditación topológica obsoleta"):
                 self.invoke(params)
-            report = json.loads(report_path.read_text(encoding="utf-8"))
+            self.assertFalse(graph_path.exists())
+            report = self.failed_report(report_path)
             self.assertFalse(report["topology_accreditation"]["valid"])
 
 

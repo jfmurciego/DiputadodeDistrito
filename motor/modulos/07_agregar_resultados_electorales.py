@@ -3,20 +3,23 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 07 — Agregar resultados electorales
-VERSIÓN: 7.4.0
+VERSIÓN: 7.4.1
 NOMBRE DE VERSIÓN: Equivalencia de seccionados gobernada
-FECHA: 2026-11-14
+FECHA: 2026-12-18
 QUÉ HACE: verifica convocatoria, fuentes y partidos antes de agregar votos a distritos.
 POR QUÉ ES SEPARADO: la elección nunca condiciona fronteras; M07 solo proyecta sobre M06.
 ESTADO: candidato — T-291
-CAMBIOS: consume la tabla de equivalencia de seccionados declarada en
+CAMBIOS: 7.4.1 (M-A5-16, auditoría 18-12): se retira `_largest_remainder`, código muerto (ninguna llamada en el repositorio): repartía votos por mayor resto,
+  lo contrario de D-13 (una sección partida va entera al distrito de mayor peso). Sin cambio de comportamiento.
+  7.4.0: consume la tabla de equivalencia de seccionados declarada en
   section_reconciliation.equivalence_table (ruta y sha256) sin repartir votos: 1:1 y contenida pasan a su sección
   del mapa; una partida va entera al distrito con la mayor parte de su población (peso de la tabla, D-13);
   sin_vigente queda como está (ddd_unassigned_votes). Informa por clase y las asignaciones por mayoría entre
   distritos. Los splits del contrato siguen sin aplicarse.
 MOTIVO: D-65 (propietario): la noche del 29-11-2026 lleva los resultados por sección 2026 a los mapas vigentes
   (seccionado 2023) por equivalencia de secciones; sin consumirla, contenidas y partidas caían a votos sin asignar.
-ANTERIOR: legacy/modulo07/07_agregar_resultados_electorales_v7.3.2.py
+ANTERIOR: legacy/modulo07/07_agregar_resultados_electorales_v7.4.0_20261218.py
+ANTERIOR (7.4.0): legacy/modulo07/07_agregar_resultados_electorales_v7.3.2.py
 CAMBIOS 7.3.2: aplica la excepción de pérdida DDD declarada por elección en
   configuracion/excepciones_reconciliacion_electoral_2025.yaml, fuera del contrato electoral sellado.
 """
@@ -1253,23 +1256,6 @@ def read_results(path, adapter, section_field, parties: PartyDictionary):
     section_ids = set(result[section_field])
     return _accepted(result), section_ids
 
-
-
-def _largest_remainder(total: int, weighted_targets: list[tuple[str, float]]) -> dict[str, int]:
-    if total < 0:
-        raise ValueError("No se pueden reconciliar votos negativos")
-    denominator = sum(max(0.0, float(weight)) for _, weight in weighted_targets)
-    if denominator <= 0:
-        raise ValueError("Split electoral sin peso positivo")
-    exact = [(target, total * max(0.0, float(weight)) / denominator) for target, weight in weighted_targets]
-    base = {target: int(value // 1) for target, value in exact}
-    remaining = total - sum(base.values())
-    order = sorted(exact, key=lambda item: (-(item[1] - int(item[1] // 1)), item[0]))
-    for target, _ in order[:remaining]:
-        base[target] += 1
-    if sum(base.values()) != total:
-        raise AssertionError("El reparto electoral no conserva votos")
-    return base
 
 
 EQUIVALENCE_CLASSES = ("1:1", "contenida", "partida", "sin_vigente")

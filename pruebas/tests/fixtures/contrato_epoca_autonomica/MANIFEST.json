@@ -1,0 +1,17 @@
+{
+ "_nota": "Copias byte a byte de los ficheros de entrada de motor/herramientas/contrato_epoca_autonomica.py tal como estaban en main (sim e82e012b, 2026-12-18). Las pruebas de código de test_contrato_epoca_autonomica leen esto en vez del estado vivo (M-A7-03). El sha256 se verifica al primer uso.",
+ "ficheros": {
+  "contrato_2019_11.json": {
+   "origen": "motor/configuracion/historico_epoca/contrato_2019_11.json",
+   "sha256": "b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58"
+  },
+  "epocas_autonomicas.csv": {
+   "origen": "motor/configuracion/historico_epoca/epocas_autonomicas.csv",
+   "sha256": "205b7b05597296e5bdb6ca34589b585b09a2a66a9784ba9e9c023997e8605303"
+  },
+  "escanos_autonomicas.csv": {
+   "origen": "motor/configuracion/historico_epoca/escanos_autonomicas.csv",
+   "sha256": "af2b96534d03cf2be55e339a9a17781ed67d163865c701958d92466a7bc0b584"
+  }
+ }
+}

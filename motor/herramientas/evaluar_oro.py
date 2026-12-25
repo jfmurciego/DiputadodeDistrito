@@ -2,17 +2,20 @@
 """Evaluador determinista del conjunto de oro de agentes (T-38).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.0
+VERSIÓN: 1.0.1
 NOMBRE DE VERSIÓN: Conjunto de oro para revisor y forense
-FECHA: 2026-11-07
+FECHA: 2026-12-18
 ESTADO: candidato
-CAMBIOS: versión inicial.
-MOTIVO: §8 del framework de agentes: un agente no se da por listo hasta cazar los defectos históricos.
+CAMBIOS: 1.0.1 (auditoría P40; M-A8-17): el comando de un caso de revisión se ejecuta como lista de argumentos (`shlex.split`) y ya no con
+  `shell=True`: un `;`, `&&` o `|` en el JSON deja de ejecutar un segundo comando; un programa que no existe es un `RuntimeError` claro.
+  Los 22 comandos versionados son `git diff … -- rutas` sin metacaracteres: el resultado es el mismo. 1.0.0: versión inicial.
+MOTIVO: 1.0.1 — bandit B602 (H-A8-12): el comando se leía de un JSON y se pasaba a un shell.
+  1.0.0 — §8 del framework de agentes: un agente no se da por listo hasta cazar los defectos históricos.
 QUÉ HACE: valida los casos de `pruebas/evals/oro/casos/*.json`, prepara la entrada de cada caso sin la respuesta
   (`--preparar`), puntúa la salida JSON de un agente (revisor, forense o calibración) contra lo esperado y, con
   `--anotar`, añade una fila a `pruebas/evals/oro/LIBRO_DE_COSTES.md`.
 NO HACE: llamar a modelos, descargar artefactos ni leer la red. Solo biblioteca estándar.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/herramientas/evaluar_oro_v1.0.0_20261218.py
 
 Uso:
   python motor/herramientas/evaluar_oro.py --validar
@@ -27,6 +30,7 @@ import argparse
 import datetime as _dt
 import json
 import re
+import shlex
 import sys
 import unicodedata
 from pathlib import Path
@@ -185,7 +189,10 @@ def entrada_agente(c: dict, raiz: Path = ROOT) -> str:
     ent = c["entrada"]
     if c["tipo"] == "revision":
         import subprocess
-        diff = subprocess.run(ent["comando"], shell=True, cwd=raiz, capture_output=True, text=True)
+        try:
+            diff = subprocess.run(shlex.split(ent["comando"]), cwd=raiz, capture_output=True, text=True)
+        except (OSError, ValueError) as exc:  # programa inexistente o comillas sin cerrar: nunca llega a un shell
+            raise RuntimeError(f"{c['id']}: comando no ejecutable ({type(exc).__name__}: {exc})") from exc
         if diff.returncode != 0 or not diff.stdout.strip():
             raise RuntimeError(f"{c['id']}: no se pudo generar el diff ({diff.stderr.strip()[:200]}); "
                                f"git fetch --depth=2 origin {ent['sha_desde']} {ent['sha_candidato']}")

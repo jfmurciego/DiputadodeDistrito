@@ -2,9 +2,11 @@
 """T-365 (D-125): contrato por elección del histórico por época, contrato M01-M06 por provincia y puerta M07/M08.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.4.11 · FECHA: 2026-12-09 · ESTADO: candidato
+VERSIÓN: 1.4.12 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.4.12 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.4.11: T-783 (D-298), contrato 2011-11 en 1.8.0. 1.4.10: T-757, versiones de contrato 1.7.0 (2011-11) y 1.4.0 (resto) tras congelar las bases. 1.4.9 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/tests/test_t365_historico_epoca_v1.4.10_20261209.py
+ANTERIOR: archivo/legacy/tests/test_t365_historico_epoca_v1.4.11_20261218.py
+ANTERIOR (1.4.11): archivo/legacy/tests/test_t365_historico_epoca_v1.4.10_20261209.py
 ANTERIOR (1.4.10): archivo/legacy/tests/test_t365_historico_epoca_v1.4.9_20261208.py
 ANTERIOR (1.4.9): archivo/legacy/tests/test_t365_historico_epoca_v1.4.8_20261207.py
 ANTERIOR (1.4.8): archivo/legacy/tests/test_t365_historico_epoca_v1.4.7_20261123.py
@@ -130,6 +132,7 @@ class TablaPoblacion(unittest.TestCase):
 
 
 class ContratoProvincia(unittest.TestCase):
+    # foto: 2026-12-18 contrato sintético BASE (años 2023/2025 de partida) y época 2019-11 (2020 de población y sección): ningún año se lee de un cierre
     def test_cambia_fuentes_anios_y_k_y_nada_mas(self):
         c = _contrato_sintetico("a" * 64, "b" * 64, "c" * 64, "d" * 64)
         cfg = che.contrato_provincia(BASE, c, "22", "2019-11", "s.zip", "p.csv", {"seccionado": "c" * 64, "poblacion": "f" * 64},
@@ -479,15 +482,26 @@ class TopologiaAdministrativa(unittest.TestCase):
                                                     operational_edges=aristas + [("1403002001", "1403001001")])
         self.assertEqual(len(mal), 1)  # si el seccionado cambia y la sección se conecta, la acreditación ya no vale
 
-    def test_alicante_0301404041_acreditada_como_componente_aparte(self):
-        """T-784 (D-299): la sección rural 0301404041 queda suelta en el seccionado 2012 (M04: 03014:[248, 1]); no es Tabarca."""
-        d = self._decl()["provincias"]["03"][0]
-        self.assertEqual(d["admin_scope"], "municipality:03014")
-        self.assertEqual([len(c) for c in d["components"]], [248, 1])
-        self.assertEqual(d["components"][1], ["0301404041"])
-        todas = [x for c in d["components"] for x in c]
-        self.assertEqual((len(todas), len(set(todas)), {x[:5] for x in todas}), (249, 249, {"03014"}))
-        self.assertNotIn("0301408014", d["components"][1])  # Tabarca es parte de la 0301408014, que ya está en el resto
+    def test_alicante_0301404041_va_con_puente_y_no_acreditada(self):
+        """T-784: un municipio no conexo acreditado es atómico en M04 y Alicante supera el límite (ensayo 50614107354): la sección rural
+        0301404041 se une con un puente de la época a la 0301404016 y la acreditación de Alicante ya no existe. Tabarca no interviene."""
+        self.assertNotIn("03", self._decl()["provincias"])
+        pe = json.loads((ROOT / "motor/configuracion/historico_epoca/puentes_epoca.json").read_text(encoding="utf-8"))["elecciones"]["2011-11"]
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        self.assertEqual(pe["seccionado_sha256"], c["seccionado"]["sha256"])
+        (b,) = pe["anadidos"]["03"]
+        self.assertEqual((b["u"], b["v"], b["admin_scope"], b["edge_type"]), ("0301404041", "0301404016", "municipality:03014", "municipal_discontinuity"))
+        from ddd_core.topology_preflight import REQUIRED_BRIDGE_KEYS
+        self.assertFalse([k for k in REQUIRED_BRIDGE_KEYS if not b.get(k)])
+
+    def test_puentes_de_epoca_anade_el_declarado_y_falla_si_la_seccion_no_existe(self):
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        base = {"modulos": {"modulo_02_construir_adyacencias": {"topology_bridges": []}}}
+        geo = {"0301404041", "0301404016"}
+        out = che._puentes_de_epoca(ROOT, c, "2011-11", "03", base, geo, ROOT)
+        self.assertEqual([(x["u"], x["v"]) for x in out], [("0301404041", "0301404016")])
+        with self.assertRaises(che.ErrorContrato):
+            che._puentes_de_epoca(ROOT, c, "2011-11", "03", base, {"0301404041"}, ROOT)
 
     def _con_seccionado(self, mun):
         import pandas as pd

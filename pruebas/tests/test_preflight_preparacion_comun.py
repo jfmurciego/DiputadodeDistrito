@@ -234,6 +234,7 @@ class CommonPreparationPreflightTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "registro electoral inexistente"):
                 preflight(root, "electoral", "Demo", "2025")
 
+    # foto: 2026-12-18 catálogo sintético «Demo» en tmp (write_catalog): 2025 es la edición del caso, no un cierre
     def test_unprepared_source_has_no_fabricated_registered_artifact(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

@@ -1,11 +1,11 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: visor V4 · Explorar (V3 completa + doble vuelta)
- * VERSIÓN: 1.20.0
- * FECHA: 2026-12-12
+ * VERSIÓN: 1.23.0
+ * FECHA: 2026-12-20
  * ESTADO: candidato
- * ANTERIOR: legacy/visor/v4/mapa/explorar_v1.19.0_20261212.js (historial 1.0.0-1.19.0 en esa copia y en las anteriores de legacy)
- * CAMBIOS: 1.20.0 (tema 4): comparador entre legislaturas en el panel «Evolución».
- * CAMBIOS: 1.19.0 (T-785): aviso «Sin cuadre oficial: <motivo>» cuando el INDEX trae `excepcion.tipo = sin_cuadre_oficial` (Murcia y Castilla-La Mancha); se suma al aviso de fuente (archivo) con « · ».
+ * ANTERIOR: archivo/legacy/visor/v4/mapa/explorar_v1.22.0_20261220.js (historial 1.0.0-1.22.0 en esa copia y en las anteriores de legacy)
+ * CAMBIOS: 1.23.0 (M-A6-02): los distritos exentos del suelo de población salen en la fila «Suelo de población» del distrito y en el panel «De dónde sale este mapa» (bloque `excepciones` de INDEX.json); el código está en excepciones.js, que se pide al abrir el mapa.
+ * Historial 1.19.0-1.22.0 (T-785, tema 4, M-A6-03, M-A6-09, M-A6-16): en la cabecera de esa copia anterior.
  * MOTIVO: T-423, la V4 es la portada de la autora + la V3 completa enriquecida con la doble vuelta (decisión del propietario, 19-11). */
 "use strict";
 (function () {
@@ -269,7 +269,7 @@
     return {votos:det.reduce((t,q)=>t+(+q.votos_1v||0),0),bloque:fila.bloque_ganador,cuota,ajustada:dvAjustada(fila)};
   }
   function distritoCifras(p){
-    const c=dvCifras(p),r=[["Población",fmt(p.population)]];
+    const c=dvCifras(p),r=[["Población",fmt(p.population)]],ex=S.scope==="nacional"&&window.DDDExcepciones?.corta(D.index,getProvinceEntry(provinceByCode(p.province))?.key,p.distrito);if(ex)r.push(["Suelo de población",ex]);
     if(c){r.push(["Votos",fmt(c.votos)],["Bloque ganador",DV.nombreBloque(c.bloque)+" · "+pc1(c.cuota)]);if(c.ajustada)r.push(["Ventaja","Ajustada (menos de 5 puntos)"]);}
     else r.push([histActiva()?"Ganador · "+etiquetaEleccion(S.election):"Partido ganador del distrito",S.scope==="nacional"&&(validElection()||histActiva())&&S.view==="electoral"?(p.ganador||"Sin datos electorales"):"No disponible para la elección/vista"]);
     return r;
@@ -359,13 +359,13 @@
     selectDistrict(g,{lng:(b[0][0]+b[1][0])/2,lat:(b[0][1]+b[1][1])/2});renderDetail();
   }
   // Clic en un distrito (T-459): resalta y abre la ventana; el mapa no se acerca ni cambia de nivel.
-  function selectDistrict(f,lngLat){
+  function selectDistrict(f,lngLat,sinFoco){
     const p=f.properties;
     if(map.getLayer("dist-sel"))map.setFilter("dist-sel",["all",["==",["get","distrito"],p.distrito],["==",["coalesce",["get","identity"],""],p.identity??""]]);
     if(popup){popup.remove();popup=null;}
     fijarEnlace(p);
     if(typeof maplibregl.Popup!=="function"||!lngLat)return;
-    popup=new maplibregl.Popup({closeButton:true,maxWidth:"280px"}).setLngLat(lngLat).setHTML(distritoPopup(p)).addTo(map);
+    popup=new maplibregl.Popup({closeButton:true,maxWidth:"280px",focusAfterOpen:!sinFoco}).setLngLat(lngLat).setHTML(distritoPopup(p)).addTo(map);
     popup.on?.("close",()=>{popup=null;clearSel();}); // cierre con la X: también quita el resaltado
   }
   // Vuelve a la vista de España con el mismo giro (o a la de la sola península); sin tamaño de mapa, al encuadre de respaldo.
@@ -534,9 +534,6 @@
     map.addLayer({id:"ccaa-line",type:"line",source:"ccaa",paint:{"line-color":"#687b8a","line-width":1.3}});
     map.addLayer({id:"prov-fill",type:"fill",source:"prov",paint:{"fill-color":paletteExpression(),"fill-opacity":.84}});
     map.addLayer({id:"prov-line",type:"line",source:"prov",paint:{"line-color":"#fff","line-width":1}});
-    map.addLayer({id:"prov-label",type:"symbol",source:"prov",
-      layout:{"text-field":["get","nombre"],"text-size":11,"visibility":"none","text-allow-overlap":false},
-      paint:{"text-color":"#283746","text-halo-color":"#ffffff","text-halo-width":1.6}});
     map.addLayer({id:"dist-fill",type:"fill",source:"distritos",paint:{"fill-color":paletteExpression(),"fill-opacity":.88}});
     map.addLayer({id:"dist-line",type:"line",source:"distritos",paint:{"line-color":"#fff","line-width":.8}});
     map.addLayer({id:"dist-sel",type:"line",source:"distritos",filter:["==",["get","distrito"],-1],paint:{"line-color":"#111","line-width":3.2}});
@@ -809,7 +806,6 @@
         installSource("secciones",newFc);}
     }
     ["prov-line","dist-line","sec-line"].forEach(id=>map.setPaintProperty(id,"line-opacity",$("boundaries").checked?1:0));
-    showLayer("prov-label",$("labels").checked&&S.scope==="nacional"&&!showS);
     map.setPaintProperty("prov-fill","fill-opacity",S.view==="electoral"?.88:.68);
     map.setPaintProperty("dist-fill","fill-opacity",.82);map.setPaintProperty("sec-fill","fill-opacity",.86);
     // Resalta mediante trazo de selección en la ficha contextual, sin crear resultados de ejemplo.
@@ -892,6 +888,11 @@
       "<tr class='total'><td>Total</td><td>"+fmt(actual)+"</td><td>"+fmt(ddd)+"</td></tr></tbody></table>"+
       "<p class='small-note'>DDD: un escaño para el partido más votado en cada distrito (resultados P32). No es el reparto proporcional oficial.</p>";
   }
+  function excepcionesHtml(kind,obj){
+    const E=window.DDDExcepciones,k=kind==="pais"?"":kind==="provincia"?getProvinceEntry(selectedProvince()||provinceByCode(obj.cod))?.key:kind==="distrito"?getProvinceEntry(provinceByCode(obj.province))?.key:null;
+    return E&&S.scope==="nacional"&&k!=null?E.html(D.index,k,kind==="distrito"?obj.distrito:null,esc):"";
+  }
+  function cargaExcepciones(){const s=document.createElement("script");s.src="excepciones.js";s.onload=()=>{if(bootstrap)renderDetail();};document.head?.appendChild(s);}
   function provenanceHtml(kind,obj){
     const aviso=t=>"<p class='small-note'>"+esc(t)+"</p>";
     const cat=D.provenance;
@@ -965,7 +966,7 @@
     if(S.panel==="evolucion")content=cmpHtml()+"<p class='small-note'>La comparación temporal de una sección exige acreditar la identidad y geometría equivalentes; no se dibujan series ficticias.</p>";
     const headings={territorio:"Perfil territorial",resultados:"Resultados electorales",comparar:"Comparar sistemas",evolucion:"Cambios entre legislaturas"};
     $("detail-heading").textContent=headings[S.panel];$("detail-content").innerHTML=content;if(S.panel==="evolucion")cmpEnlazar();
-    $("prov-content").innerHTML=provenanceHtml(kind,obj);
+    $("prov-content").innerHTML=provenanceHtml(kind,obj)+excepcionesHtml(kind,obj);
     const aut=S.scope==="autonomico";
     const dvBox=$("dv-mode"),dvDist=aut?(kind==="distrito"?obj.dvDistrito:null):kind==="distrito"?obj.distrito:kind==="seccion"?(obj.parentDistrict??obj.d):null;
     const dvKey=aut?S.region:kind==="distrito"?(obj.identity||provinceKey(obj.province)):kind==="seccion"?provinceKey(obj.province):"";
@@ -983,21 +984,19 @@
     announce($("selection-type").textContent+": "+name+". "+$("selection-path").textContent+". "+
       records.map(([a,b])=>a+": "+b).join(". "));
   }
+  // M-A6-16: distritos de la provincia abierta (nacional) o de la comunidad elegida (autonómico), los que muestra el mapa; la tabla está en tabla.js.
+  function distritosTabla(){return S.scope==="autonomico"?(S.region&&S.system==="mayoritario"?shownDistricts.features:[]):S.province?shownDistricts.features.filter(f=>f.properties.province===S.province):[];}
+  function abrirDistritoTabla(n){  // como un clic en el mapa, sin acercarlo y sin quitar el foco del botón
+    const g=distritosTabla().find(f=>String(f.properties.distrito)===String(n));if(!g||!map)return;
+    const p=g.properties,b=bbox(g.geometry);if(p.province)S.province=p.province;
+    S.unit={kind:"distrito",properties:p};S.selected=p.distrito;S.level="distrito";$("level").value="distrito";
+    selectDistrict(g,{lng:(b[0][0]+b[1][0])/2,lat:(b[0][1]+b[1][1])/2},true);renderDetail();
+  }
   function renderTable(){
-    const box=$("results-table");if(!box)return;
-    const prov=provinceFeatures();
-    if(S.scope!=="nacional"||!prov.length){box.dataset.key="";box.innerHTML="<p class='small-note'>La tabla de provincias está disponible en el ámbito nacional.</p>";return;}
-    const ok=validElection()&&S.view==="electoral";
-    const key=S.scope+"|"+ok;if(box.dataset.key===key&&box.innerHTML)return; // no recrear la tabla al seleccionar: conserva el foco
-    box.dataset.key=key;
-    const head=ok?"<tr><th scope='col'>Provincia</th><th scope='col'>Partido más votado</th><th scope='col'>% del ganador</th><th scope='col'>Escaños</th></tr>":
-      "<tr><th scope='col'>Provincia</th><th scope='col'>Escaños</th><th scope='col'>Distritos DDD</th></tr>";
-    const body=prov.map(f=>{const p=f.properties;
-      const btn="<button type='button' data-prov='"+esc(p.cod)+"'>"+esc(p.nombre)+"</button>";
-      return ok?"<tr><th scope='row'>"+btn+"</th><td><i style='background:"+color(p.ganador)+"'></i>"+esc(p.ganador||"—")+"</td><td>"+esc(pct(p.pct))+"</td><td>"+esc(fmt(p.escanos))+"</td></tr>":
-        "<tr><th scope='row'>"+btn+"</th><td>"+esc(fmt(p.escanos))+"</td><td>"+esc(fmt(p.k407))+"</td></tr>";}).join("");
-    box.innerHTML="<table><caption>"+(ok?"Resultados generales 2023 por provincia":"Provincias (sin capa electoral certificada para esta vista)")+"</caption><thead>"+head+"</thead><tbody>"+body+"</tbody></table>";
-    if(box.querySelectorAll)box.querySelectorAll("button[data-prov]").forEach(b=>{b.onclick=()=>openProvince(b.dataset.prov,true);});
+    const box=$("results-table");if(!box||!window.DDDTabla)return;
+    window.DDDTabla.pintar(box,{S,esc,fmt,pct,color,openProvince,provincias:provinceFeatures,distritos:distritosTabla,abrir:abrirDistritoTabla,ok:validElection()&&S.view==="electoral",
+      nombre:()=>S.scope==="autonomico"?regionName(S.region):selectedProvince()?.properties.nombre||S.province,
+      ganador:p=>{const c=dvCifras(p);return c?DV.nombreBloque(c.bloque)+" · "+pc1(c.cuota):S.scope==="nacional"&&(validElection()||histActiva())&&S.view==="electoral"?(p.ganador||"Sin datos electorales"):"No disponible para la elección/vista";}});
   }
   function syncLevels(){
     const auto=S.scope==="autonomico";
@@ -1042,6 +1041,11 @@
     note("No se encontró ese territorio en los productos disponibles.");
   }
   function controls(){
+    // M-A6-09: en pantallas estrechas las herramientas van plegadas bajo el mapa (el botón solo se ve por CSS hasta 720 px).
+    const hb=$("tools-toggle"),hp=$("tools");
+    if(hb&&hp){hb.hidden=false;hp.dataset.plegado="1";
+      hb.onclick=()=>{const a=hp.dataset.plegado==="1";if(a)delete hp.dataset.plegado;else hp.dataset.plegado="1";
+        hb.setAttribute("aria-expanded",String(a));hb.textContent=a?"Ocultar herramientas":"Mostrar herramientas";};}
     ["scope","system","view"].forEach(id=>document.querySelectorAll("#"+id+" button").forEach(b=>b.onclick=()=>{
       S[id==="scope"?"scope":id==="system"?"system":"view"]=b.dataset.value;
       updateSegments(id,b.dataset.value);
@@ -1080,7 +1084,10 @@
           nombre:k=>getProvinceEntry(provinceFeatures().find(x=>getProvinceEntry(x)?.key===k))?.data.provincia||k,
           abrir:(k,n)=>{try{history.replaceState(null,"","?t="+k+"&d="+n+"&regla="+S.regla);}catch(e){}abrirEnlace();}});
         document.head.appendChild(sc);});}catch(e){} // un fallo del buscador no debe romper el mapa
-    ["boundaries","labels"].forEach(id=>$(id).onchange=()=>paint());
+    ["boundaries"].forEach(id=>$(id).onchange=()=>paint());
+    const td=$("results-details");  // M-A6-16: la tabla alternativa se pide al abrirla (como «Busca tu distrito»): no entra en la carga inicial
+    if(td)td.addEventListener("toggle",()=>{if(!td.open||td.dataset.listo)return;td.dataset.listo="1";const sc=document.createElement("script");sc.src="tabla.js";
+      sc.onload=renderTable;sc.onerror=()=>{td.dataset.listo="";$("results-table").textContent="No se pudo cargar la tabla.";};document.head.appendChild(sc);});
     document.querySelectorAll("[data-panel]").forEach(b=>b.onclick=()=>{
       S.panel=b.dataset.panel;document.querySelectorAll("[data-panel]").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));renderDetail();
     });
@@ -1107,7 +1114,7 @@
       const [pr,cc,idx,sec,terr,products,calendar,prov,puntos,rot]=todo;
       if(window.DV)await loadDVIndex();else DVD.error="No se pudo cargar el lector de la doble vuelta.";
       updateSegments("regla",S.regla);$("regla-ayuda").textContent=regla()?.ayuda||"";
-      D.prov=window.PUNTOS?window.PUNTOS.recolocarCanarias(pr,GIRO_NAC):pr;D.communities=window.PUNTOS?window.PUNTOS.recolocarCanarias(cc,GIRO_NAC,null,f=>f.properties.nombre==="Canarias",pr):cc;D.index=idx;D.sectionsIndex=sec;D.territorial=terr;D.products=products;
+      D.prov=window.PUNTOS?window.PUNTOS.recolocarCanarias(pr,GIRO_NAC):pr;D.communities=window.PUNTOS?window.PUNTOS.recolocarCanarias(cc,GIRO_NAC,null,f=>f.properties.nombre==="Canarias",pr):cc;D.index=idx;cargaExcepciones();D.sectionsIndex=sec;D.territorial=terr;D.products=products;
       D.calendar=calendar;D.provenance=prov;D.rot=rot&&rot.provincias&&Array.isArray(rot.elecciones)?rot:null;
       D.puntos=puntos&&puntos.provincias&&Object.keys(puntos.provincias).length===52?puntos:null;
       if(!(PT&&D.puntos)){ // sin los datos de la situación actual: la capa de siempre, y se dice

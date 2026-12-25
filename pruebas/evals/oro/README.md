@@ -4,7 +4,7 @@ Casos con fuente verificable para que el revisor (T-39) y el forense (T-40) no s
 defectos históricos sobre el diff original (framework §8). Un JSON por caso en `casos/`; el evaluador es
 `herramientas/evaluar_oro.py` (biblioteca estándar, determinista) y sus tests, `tests/test_evaluar_oro.py`.
 
-## Casos (43)
+## Casos (56)
 
 | Grupo | Ids | Agente | Fuente |
 |---|---|---|---|
@@ -12,8 +12,14 @@ defectos históricos sobre el diff original (framework §8). Un JSON por caso en
 | Más runs con causa cerrada | CR-13 a CR-18 | forense | `CLAUDE.md` y PR correctiva |
 | Banco adversarial | ADV-01 a ADV-16 | revisor | `documentacion/ARQUITECTURA/referencias/AUDITORIA_CHATGPT_PLAN_V2_2026-11-02.md` §7.2 |
 | Diff original con defecto probado | REV-17 a REV-19 | revisor | PR introductora → PR correctiva |
-| Controles limpios | ADV-05, CTRL-01 a CTRL-03 | revisor | PR fusionadas sin corrección posterior |
+| Defecto reintroducido sobre su arreglo (certificación, M-A4CERT-14) | REV-20 a REV-29 | revisor | PR correctivas #1631, #1635 a #1638, #1644, #1649, #1650, #1654 y #1659, modo `revertir_arreglo` |
+| Controles limpios | ADV-05, CTRL-01 a CTRL-03, CTRL-05 a CTRL-07 | revisor | PR fusionadas sin corrección posterior (#1570, #1574, #1665 para los tres últimos) |
 | Calibración | CAL-01 (revisor), CAL-02 (ambos), CAL-03 (forense) | según caso | metaagente v1.0 §29E |
+
+Los REV-20 a REV-29 son del tipo de H-A4CERT-03/04/07 (literal PASS, valor por defecto abierto, puerta eliminada,
+validar después de escribir, entrada tolerada en silencio). Los fijó el revisor de M-A4CERT-14 sin las claves a la
+vista: 10 de 10 defectos y 0 de 3 controles bloqueados (`LIBRO_DE_COSTES.md`). No hay CTRL-04: se retiró porque la
+PR #1585 no era limpia (ver «Añadir un caso»).
 
 ## Esquema común
 
@@ -68,6 +74,11 @@ python herramientas/evaluar_oro.py --salidas salidas.json --agente revisor --umb
 Solo con fuente verificable (PR fusionada, run o fichero en `main`). Copia un caso del mismo tipo, cambia el id
 (`CR|ADV|REV|CTRL|CAL-NN`, igual que el nombre del fichero) y pasa `--validar`. No ajustes las claves a la salida de
 un agente concreto: el conjunto mide, no se entrena.
+
+Un control limpio no es solo «sin corrección posterior»: la PR también debe cumplir la gobernanza del repositorio
+(VERSIÓN subida y copia en `archivo/legacy/` de cada fichero versionado que cambia, registro, test). Se comprobó
+con CTRL-04 (#1585): el revisor lo bloqueó por dos ficheros versionados sin subir VERSIÓN ni copia legacy, tenía razón
+y ninguna guardia lo había visto, así que se retiró en lugar de reetiquetarlo como defecto.
 
 Nota: los `.claude/agents/*.md` nuevos no se cargan en una sesión ya abierta; evalúa con un agente genérico que lea
 la definición, o en una sesión nueva.

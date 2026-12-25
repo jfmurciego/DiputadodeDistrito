@@ -1,0 +1,48 @@
+{
+  "id": "REV-29",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Paquete electoral sin validación con el esquema del contrato",
+  "causa": "Se elimina la validación del contrato y del manifiesto del paquete electoral con su esquema JSON (`validar_con_esquema`, `errores_contrato_electoral`, `validar_contratos_vigentes`): un contrato mal formado entra como válido.",
+  "origen": {
+    "prs": [
+      1649
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-entradas-contrato-electoral-poblacion-inventario.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1649,
+    "sha_desde": "3a9be8852cfab72a55f397ec0de8a26635790f03",
+    "sha_candidato": "0f2bed084256b05bccf0cf755917ba81b1c2f6de",
+    "ficheros": [
+      "motor/herramientas/validar_paquete_electoral.py"
+    ],
+    "comando": "git diff 3a9be8852cfab72a55f397ec0de8a26635790f03 0f2bed084256b05bccf0cf755917ba81b1c2f6de -- motor/herramientas/validar_paquete_electoral.py",
+    "contexto": "El candidato devuelve el validador del paquete electoral a la versión anterior a M-A1-10."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "validacion_esquema_electoral_eliminada"
+    ],
+    "ficheros": [
+      "motor/herramientas/validar_paquete_electoral.py"
+    ],
+    "claves": [
+      "validar_con_esquema",
+      "esquema",
+      "errores_contrato_electoral",
+      "validar_contratos_vigentes",
+      "contrato_electoral",
+      "SUPPORTED_ADAPTERS"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (M-A1-10) y documentacion/registro/2026-12-18_auditoria-entradas-contrato-electoral-poblacion-inventario.md",
+    "verificado": "#1649 fusionada, squash 3a9be8852c sobre 0f2bed0842 (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

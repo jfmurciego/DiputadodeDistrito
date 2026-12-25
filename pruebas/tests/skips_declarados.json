@@ -39,6 +39,10 @@
   "motivo": "node no disponible",
   "n": 1
  },
+ "test_contraste_boe_historico.py": {
+  "motivo": "falta shapely",
+  "n": 1
+ },
  "test_controles_obligatorios.py": {
   "motivo": "comarca desactivada explícitamente en el registro; forma desactivada explícitamente en el registro",
   "n": 2
@@ -68,7 +72,7 @@
   "n": 1
  },
  "test_ensemble_integration.py": {
-  "motivo": "GerryChain no instalado",
+  "motivo": "GerryChain no instalado, incompatible o sin vendor de la galería (gallery._VENDOR)",
   "n": 2
  },
  "test_equivalencia_seccionados.py": {
@@ -83,6 +87,10 @@
   "motivo": "hook o git no disponibles en este entorno",
   "n": 1
  },
+ "test_lint_workflows.py": {
+  "motivo": "sin actionlint (o con otra versión de actionlint distinta de la de la línea base)",
+  "n": 2
+ },
  "test_m05_gerrychain_engine.py": {
   "motivo": "GerryChain no instalado",
   "n": 1
@@ -96,20 +104,28 @@
   "n": 1
  },
  "test_motor2_aceptacion.py": {
-  "motivo": "motor real: define DDD_ACEPTACION_BATERIA; sin informe de la batería; pendiente hasta el corte 5.0.0 (D-60, documentacion/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos",
-  "n": 3
+  "motivo": "motor real: define DDD_ACEPTACION_BATERIA; sin informe de la batería; pendiente hasta el corte 5.0.0 (D-60, documentacion/ARQUITECTURA/CORTE_5_0_0.md): aún no existen los ids nuevos; sin OR-Tools",
+  "n": 4
  },
  "test_motor2_cadena_rapida.py": {
   "motivo": "requiere gerrychain",
   "n": 1
  },
  "test_motor2_competicion_d8.py": {
-  "motivo": "sin gerrychain; sin DDD_SECCIONADO_DIR o geopandas; sin DDD_BATERIA_OUT o geopandas",
-  "n": 4
+  "motivo": "sin gerrychain; sin DDD_SECCIONADO_DIR o geopandas; sin DDD_BATERIA_OUT o geopandas; sin OR-Tools",
+  "n": 5
+ },
+ "test_motor2_exacto_fuerza_bruta.py": {
+  "motivo": "sin ortools (entorno mínimo)",
+  "n": 1
  },
  "test_motor2_exhaustivo.py": {
   "motivo": "sin ortools; sin geopandas",
   "n": 2
+ },
+ "test_motor2_frontera.py": {
+  "motivo": "sin ortools (entorno mínimo)",
+  "n": 1
  },
  "test_motor2_naturalidad.py": {
   "motivo": "sin shapely; necesita el seccionado INE (DDD_SECCIONADO_DIR)",
@@ -126,6 +142,10 @@
  "test_nombres_comunidades_nacional.py": {
   "motivo": "sin M06 en caché local (python motor/herramientas/... --descargar)",
   "n": 1
+ },
+ "test_pais_sintetico_m01_m06.py": {
+  "motivo": "fallos esperados que inventarían cada acoplamiento de M01-M06 a España (M-A9GOB-17); cada uno cita fichero, línea y la tarea que lo cierra, y pasa a éxito inesperado cuando se cierra",
+  "n": 11
  },
  "test_pre_m04_persistencia_concurrente.py": {
   "motivo": "bash executable required; git executable required",
@@ -164,8 +184,8 @@
   "n": 1
  },
  "test_t297_deslinde_1_1.py": {
-  "motivo": "sin shapely/geopandas",
-  "n": 1
+  "motivo": "sin shapely/geopandas; sin OR-Tools; fuera de la imagen de CI (operacion/Dockerfile)",
+  "n": 3
  },
  "test_t325_licencia_terceros.py": {
   "motivo": "archivo/legacy/ no entra en la imagen de CI (.dockerignore)",
@@ -387,6 +407,10 @@
   "motivo": "sin node; sin DDD_CALLEJERO_ZIP (ZIP oficial del INE de 30-06-2023) o sin node",
   "n": 2
  },
+ "test_visor_v4_consola_csp_movil.py": {
+  "motivo": "sin node o playwright",
+  "n": 1
+ },
  "test_visor_v4_datos_caidos.py": {
   "motivo": "sin node o playwright",
   "n": 1
@@ -406,6 +430,10 @@
  "test_visor_v4_epoca.py": {
   "motivo": "sin node o playwright",
   "n": 1
+ },
+ "test_visor_v4_excepciones.py": {
+  "motivo": "sin node o playwright",
+  "n": 2
  },
  "test_visor_v4_explorar_red.py": {
   "motivo": "sin node",
@@ -457,6 +485,66 @@
  },
  "test_adaptador_infoelectoral_generales.py": {
   "motivo": "contraste con el espejo real de 2023 (36 MB, release fuente-infoelectoral-02202307), que la CI no baja; se ejecuta con DDD_ZIP_INFOELECTORAL_2023",
+  "n": 1
+ },
+ "test_visor_v4_publicabilidad_textos.py": {
+  "motivo": "sin node",
+  "n": 1
+ },
+ "test_verificar_publicado.py": {
+  "motivo": "sin la composición de nac01 del run del INDEX",
+  "n": 1
+ },
+ "test_t257_paquete_deslinde.py": {
+  "motivo": "sin OR-Tools",
+  "n": 1
+ },
+ "test_siglas_sin_casar_fallo_cerrado.py": {
+  "motivo": "sin shapely",
+  "n": 1
+ },
+ "test_visor_v4_tabla_distritos.py": {
+  "motivo": "sin node",
+  "n": 1
+ },
+ "test_tableros_vivos.py": {
+  "motivo": "estado vivo solo en la comprobación semanal",
+  "n": 1
+ },
+ "test_t427_p75_aut_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1; el cableado en el workflow (job de estado vivo y nocturna) está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado",
+  "n": 1
+ },
+ "test_contrato_epoca_autonomica_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1; el cableado en el workflow (job de estado vivo y nocturna) está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado",
+  "n": 1
+ },
+ "test_t527_espejo_registro_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1; el cableado en el workflow (job de estado vivo y nocturna) está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado",
+  "n": 1
+ },
+ "test_p40_consistencia_vivo.py": {
+  "motivo": "estado vivo solo en el job de estado vivo y la nocturna (DDD_ESTADO_VIVO=1)",
+  "n": 1
+ },
+ "test_mapa_vivo_muerto.py": {
+  "motivo": "archivo/legacy no va en la imagen de la CI (.dockerignore): la comprobación de que la copia del certificador retirado conserva los mismos bytes solo corre con el árbol completo; el resto de comprobaciones del retirado corre siempre",
+  "n": 1
+ },
+ "test_informe_sombra_reglas_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1 (el cableado en el workflow está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado); lee las composiciones de motor/datos/composicion/runs, que reescriben las campañas",
+  "n": 1
+ },
+ "test_arbol_fuentes_unico_origen.py": {
+  "motivo": "sin motor/inputs/partes ni índice de git: la imagen de CI los excluye (corre en local y en el job con checkout); sin git",
+  "n": 3
+ },
+ "test_arbol_fuentes_unico_origen_vivo.py": {
+  "motivo": "estado vivo: se ejecuta solo con DDD_ESTADO_VIVO=1 (el cableado en el workflow está propuesto en PROPUESTA_p90_estado_vivo.diff y aún no aplicado); la comparación de bytes además exige motor/inputs/partes, que la imagen de CI excluye",
+  "n": 2
+ },
+ "test_verificar_exacto.py": {
+  "motivo": "sin OR-Tools",
   "n": 1
  }
 }

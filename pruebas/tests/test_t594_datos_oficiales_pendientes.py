@@ -1,10 +1,12 @@
 """T-594 — elección de 2026 registrada con «datos oficiales pendientes»: tres cerrojos, plan en seco y tolerancia.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.2 · FECHA: 2026-12-01 · ESTADO: candidato
+VERSIÓN: 1.0.3 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.0.3 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.0.2 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.0.1: T-591a-3c: se retira `lanzar` de legislatura_vigente (solo lo usaba el Gestor, T-591a-2); sus aserciones, con su gemelo en la P00.
-ANTERIOR: archivo/legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.0_20261130.py
+ANTERIOR: archivo/legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.2_20261218.py
+ANTERIOR (1.0.2): archivo/legacy/tests/test_t594_datos_oficiales_pendientes_v1.0.0_20261130.py
 QUÉ PRUEBA (D-237, diseño de T-593): el Gestor solo ofrece rehacer los mapas, sin publicar; la carga de resultados se
   para sin leer contratos, descargar ni escribir; la publicación rechaza el producto; el plan en seco de «solo los mapas»
   en Soria, Cádiz y Madrid (2025/2025, sin parte electoral); la tolerancia aprobada del contraste de población (D-236 B).
@@ -126,6 +128,7 @@ class CerrojoPublicacion(unittest.TestCase):
 
 
 class PlanEnSecoSoloLosMapas(unittest.TestCase):
+    # foto: 2026-12-18 edición del proyecto 2025 (decisión del propietario D-231/D-236): el plan de Soria, Cádiz y Madrid usa población y sección 2025; cambia solo por decisión
     def test_soria_cadiz_y_madrid(self):
         filas = lv.build_plan(lv.load_config(ROOT), "provincias", list(SORIA_CADIZ_MADRID.values()), False, {}, root=ROOT,
                               today=HOY)["territorios"]

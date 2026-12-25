@@ -1,7 +1,8 @@
-"""Version: 1.0.1; name: prepared source generation decoupling tests; date: 2026-10-26.
+"""Version: 1.0.2; name: prepared source generation decoupling tests; date: 2026-12-18.
+CAMBIOS 1.0.2: M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 Scope: source preparation and generation enablement remain independently evidenced.
 Status: candidate. Change/reason: reflect Cataluña's current validated generation preflight.
-Previous: archivo/legacy/tests/test_source_preparation_generation_decoupling_v1.0.0_20261012.py.
+Previous: archivo/legacy/tests/test_source_preparation_generation_decoupling_v1.0.1_20261218.py.
 """
 from __future__ import annotations
 
@@ -294,6 +295,7 @@ class WorkflowDecouplingTests(unittest.TestCase):
                 module.name,
             )
 
+    # foto: 2026-12-18 raíz congelada aee8215e (frozen_root()): 2025 es la edición de los pares preparados de esa foto
     def test_current_prepared_sources_keep_generation_enablement_independent(self):
         ROOT = frozen_root()  # caso real congelado en aee8215e
         catalog = yaml.safe_load(

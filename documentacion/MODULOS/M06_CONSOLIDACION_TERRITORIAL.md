@@ -1,7 +1,13 @@
 # M06 — Consolidar y describir distritos
 
 ## Versión vigente
-**7.2.5 — Catálogo con comunidades de interés opcionales · escalera D-268 con certificado**.
+**7.2.7 — Lector de geodatos único con registro del lector usado**.
+
+**7.2.7 (auditoría 2026-12-18; M-A8-18).** M06 lee el GeoJSON de M05 con `ddd_core.lector_geodatos.leer_geodatos`, la misma función que usan M02 y M03 (antes cada uno llevaba su copia de `_gpd_read_file`): pyogrio y, si falla, geopandas con su motor por defecto. Cada lectura deja una línea en el registro de la ejecución (la salida de errores) con el lector que abrió el fichero y, si pyogrio cae, por qué; con `DDD_LECTOR_GEODATOS_CRUZADO=1` se leen los dos lectores y la ejecución para si difieren (apagado por defecto). Los productos son los mismos bytes que con 7.2.6 salvo `version` del diagnóstico.
+
+**7.2.6 — ZIP determinista · estado estructural honesto (`checks_run`) · aviso de tolerancia**.
+
+**7.2.6 (auditoría 2026-12-18; M-A4CERT-06, -16, -15).** (1) El ZIP de GeoJSON es determinista: fecha fija 1980-01-01, un miembro, atributos fijos y escritura atómica (`.tmp` + `os.replace`); con las mismas entradas salen los mismos bytes y el diagnóstico registra en `geojson_sha256` el sha256 del GeoJSON interno (`sections`, `districts`), que un tercero puede comprobar sin depender del contenedor. Los ZIP ya publicados no cambian. (2) `structural_status` deja de ser el literal «PASS» y pasa a «MATERIALIZED»: los productos se escribieron y pasaron las comprobaciones listadas en `checks_run` (ver «Qué comprueba M06»). `estado_produccion` acepta «PASS» (diagnósticos de M06 ≤ 7.2.5) y «MATERIALIZED» (que exige `checks_run` no vacía). (3) `tolerance_conformance` mide cuántos distritos quedan fuera de la tolerancia objetivo del contrato y cuáles (con su desviación relativa); no cambia ningún veredicto. (4) El `print` final toma la versión del diagnóstico.
 
 **7.2.5 (T-687, D-268).** Con el certificado de la escalera que M04 deja junto a su salida (`motor/ddd_core/escalera_d268.py`), el distrito que contiene el municipio del peldaño ② queda sin techo (`population_cap_exempt=True`); el diagnóstico lleva `escalera_d268`. Sin certificado nada cambia; uno mal formado o ligado a otro plan para M06.
 
@@ -58,6 +64,12 @@ M06 debe abortar si incumple cualquiera de estas condiciones configuradas:
 - composición con una fila por sección.
 
 La puerta territorial CYL-05 añade además una comparación externa M05↔M06: el mapa `CUSEC_KEY → district_id` debe ser idéntico antes y después de consolidar.
+
+## Qué comprueba M06
+El diagnóstico (`ddd.m06-population-diagnostic/1.0`) lista en `checks_run`, en orden, lo que ESA ejecución comprobó y dio por bueno; una comprobación que el contrato no activa no consta:
+`input_geometries_valid` (CRS definido; geometrías no nulas, no vacías y válidas), `required_columns_present`, `section_population_valid` (enteros no negativos), `section_ids_unique`, `expected_districts` (solo con `expected_districts` y `strict_expected_k`), `single_province_per_district` (solo con `require_single_province_per_district` y columna de provincia), `composition_conserves_rows_and_population` y `catalog_conserves_population_and_k`.
+
+M06 **no** comprueba contigüidad, disciplina municipal ni que el universo y la población de las secciones coincidan con el grafo M03: eso lo hacen `validar_ejecucion` y el verificador independiente. Por eso `structural_status` es «MATERIALIZED» y no «PASS». Los límites de población (suelo y techo) y la tolerancia objetivo se miden y se registran (`population_conformance`, `tolerance_conformance`); no abortan M06.
 
 ## Por qué estas métricas
 Población mide equilibrio; composición proporciona trazabilidad; municipio y provincia describen coherencia administrativa; área, perímetro y compacidad ayudan a detectar formas territorialmente aberrantes; centroide y bounding box facilitan inspección GIS y automatización posterior.

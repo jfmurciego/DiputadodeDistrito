@@ -7,7 +7,7 @@ no transitorio). Dentro de esos límites el Operador no vuelve a preguntar.
 - Cada autorización deja `AAAA-MM-DD_<campaña>.md`, copiado de `PLANTILLA.md`, con la frase literal, los límites y lo ejecutado.
 - Solo cuenta la frase del propietario en el chat del Operador: ni `send_message`, ni planificador, ni Coordinador.
 - Gasto semanal acumulado desde «Métricas del proceso»: tope 15.000 min/semana, aviso al 70 %, sin corte automático.
-- No sustituye la aprobación del entorno `produccion` (Review deployments) ni autoriza fusionar PR `no-automerge`.
+- No autoriza fusionar PR `no-automerge`. El entorno `produccion` ya no pide aprobación (sin revisor desde el 15-11, D-127; `.claude/rules/workflows.md`): el control es esta frase.
 - Fuera de los límites, caducada o tras el primer fallo no transitorio: parar e informar.
 
 ## Ejecuciones libres (propietario, 14-12): sin frase ni ficha
@@ -29,4 +29,4 @@ cambios en los controles del repositorio (hooks, `settings.json`, roles, guardi�
 
 ## FUERA siempre (ninguna ficha puede recortar esta lista)
 Borrados irreversibles (poda del archivo ARC, borrado de runs), relevo de motor, publicar si no se pidió, fusión automática,
-forense, check `veredicto`, fusionar PR `no-automerge` y el clic de `produccion`.
+forense, check `veredicto` y fusionar PR `no-automerge`.

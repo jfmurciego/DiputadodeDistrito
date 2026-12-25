@@ -3,8 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: tabla de alias id de fuente → partido homologado (generales 2011-2023) y su uso en la doble vuelta (T-409)
-VERSIÓN: 1.0.0 · FECHA: 2026-11-19 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-18 · ESTADO: candidato
+ANTERIOR: archivo/legacy/tests/test_t409_alias_partidos_v1.0.0_20261218.py
+CAMBIOS: 1.1.0 (M-A5-06): `test_sin_alias_los_ids_no_casan` (100 % sin casar) pasa `max_sin_casar_pct=100`: con el tope por defecto (0,5 %) `generar` ya falla (lo prueba test_siglas_sin_casar_fallo_cerrado); aquí solo se comprueba que sin alias los ids no casan y se avisa.
 FUNCIÓN: la tabla versionada es la que se deriva hoy de las fuentes; cobertura del 100 % salvo el resto declarado; cada partido de la tabla
   existe en la tabla de bloques; valores esperados de ficheros de origen (reglas_generales.json `interior`, homologación), no del código.
 """
@@ -116,7 +117,7 @@ class AliasEnDobleVuelta(unittest.TestCase):
             (d / "b.csv").write_text("eleccion,siglas,denominacion,bloque_propuesto,motivo\n2023-07,PP,PP,Derecha nacional,x\n", encoding="utf-8")
             err = io.StringIO()
             with contextlib.redirect_stderr(err):
-                dv.generar(d / "v.csv", d / "b.csv", "2023-07", d / "s.csv")
+                dv.generar(d / "v.csv", d / "b.csv", "2023-07", d / "s.csv", max_sin_casar_pct=100)
             self.assertIn("DOBLE_VUELTA_SIN_CASAR", err.getvalue())
 
 

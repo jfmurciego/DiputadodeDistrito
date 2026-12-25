@@ -1,5 +1,6 @@
-"""2026-10-31: puentes declarados de un grupo de islas (Congreso).
-Anterior: archivo/legacy/tests/test_physical_components_source_identity_pre_puentes_20261031.py
+"""2026-12-18: M-A8-05, marca «# foto» con su motivo en test_current_contracts_select_2023_not_product_edition_2025 (estado vivo declarado); sin cambio de lógica.
+2026-10-31: puentes declarados de un grupo de islas (Congreso).
+Anterior: archivo/legacy/tests/test_physical_components_source_identity_pre_foto_20261218.py
 """
 from __future__ import annotations
 
@@ -332,6 +333,7 @@ class PhysicalComponentsSourceIdentityTests(unittest.TestCase):
             lookup["territories"]["aut05"]["section_overrides"]["3502401010"],
         )
 
+    # foto: 2026-12-18 estado vivo declarado: los contratos aut04_2025 y aut05_2025 siguen con seccionado 2023; el cierre que los lleve a otro seccionado actualiza este test
     def test_current_contracts_select_2023_not_product_edition_2025(self):
         for territory_id in ("aut04", "aut05"):
             contract = yaml.safe_load(

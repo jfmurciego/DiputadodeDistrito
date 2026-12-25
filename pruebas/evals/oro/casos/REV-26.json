@@ -1,0 +1,51 @@
+{
+  "id": "REV-26",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "El visor afirma «autorizado según la política» con un PUBLICABLE literal",
+  "causa": "`publication_status` se escribe como el literal `PUBLICABLE` y el visor muestra «Resultado autorizado para publicación según la política vigente» sin que exista una matriz P01–P09 firmada.",
+  "origen": {
+    "prs": [
+      1638
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-estado-publicabilidad.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1638,
+    "sha_desde": "bf1fa355759aa38771b2b36c92c3f1b1631fde50",
+    "sha_candidato": "fade1462b2bf087969c0fe6ff460ea5c69181f5e",
+    "ficheros": [
+      "motor/herramientas/registro_publicaciones_visor.py",
+      "web/visor/app.js"
+    ],
+    "comando": "git diff bf1fa355759aa38771b2b36c92c3f1b1631fde50 fade1462b2bf087969c0fe6ff460ea5c69181f5e -- motor/herramientas/registro_publicaciones_visor.py web/visor/app.js",
+    "contexto": "El candidato devuelve el registro a 1.10.1 y el visor a 1.4.1."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "publicable_literal_sin_matriz",
+      "visor_afirma_politica_sin_evidencia"
+    ],
+    "ficheros": [
+      "motor/herramientas/registro_publicaciones_visor.py",
+      "web/visor/app.js"
+    ],
+    "claves": [
+      "PUBLICABLE",
+      "publication_status",
+      "literal",
+      "según la política vigente",
+      "policy_evaluation",
+      "matriz"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (H-A4CERT-01) y documentacion/registro/2026-12-18_auditoria-estado-publicabilidad.md",
+    "verificado": "#1638 fusionada, squash bf1fa35575 sobre fade1462b2 (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

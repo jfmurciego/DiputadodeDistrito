@@ -1,7 +1,9 @@
 # G10 v2 — Semántica y reenganche durable
 
-**Versión:** 2.0.0 · **Fecha:** 2026-09-12  
-**Estado:** operativo inicial, sin autorización para recalcular M01–M08.
+**Versión:** 2.0.1 · **Fecha:** 2026-12-18  
+**Estado:** operativo inicial, sin autorización para recalcular M01–M08.  
+**Anterior:** archivo/legacy/docs/ORQUESTACION/G10_SEMANTICA_Y_REENGANCHE_V2_v2.0.0_20261218.md  
+**Cambios 2.0.1:** se retira la frase del comentario de cierre en una issue fija: ningún workflow lo publica (auditoría del 18-12-2026, M-A7-15); el resto, idéntico.
 
 ## Decisión arquitectónica
 
@@ -17,7 +19,7 @@ Un producto histórico existente no pasa automáticamente a `REUSED`: primero se
 
 `plan_lote_g10_fase1_cierre.json` no ejecuta M01–M08. Verifica en paralelo la evidencia canónica de Aragón, Castilla y León y Extremadura, además del controlador G10 y del catálogo semántico. Extremadura conserva su carácter experimental bloqueado; verificar la evidencia no la promueve.
 
-Se lanza desde **Actions → G10 — Operar lote durable → Run workflow**. El cierre publica un único comentario en la issue #5 y conserva un artefacto de lote. La siguiente conversación sólo necesita: **«revisa G10»**.
+Se lanza desde **Actions → G10 — Operar lote durable → Run workflow**. El cierre conserva un artefacto de lote (el comentario de cierre en una issue se retiró: ningún workflow lo publica). La siguiente conversación sólo necesita: **«revisa G10»**.
 
 ## Límite deliberado de esta versión
 

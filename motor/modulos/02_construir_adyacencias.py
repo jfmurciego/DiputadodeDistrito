@@ -3,13 +3,25 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 02 — Construir adyacencias
-VERSIÓN: 7.5.0
-NOMBRE DE VERSIÓN: Huecos cartográficos normalizados con la tolerancia única de Deslinde (P31)
-FECHA: 2026-12-03
+VERSIÓN: 7.5.3
+NOMBRE DE VERSIÓN: Lector de geodatos único con registro del lector usado
+FECHA: 2026-12-18
 ESTADO: candidato
 QUÉ HACE: calcula adyacencias geométricas con umbral métrico explícito y aplica, opcionalmente, pasarelas topológicas declarativas auditables.
 POR QUÉ ES SEPARADO: M02 define la relación territorial elemental; M03 solo audita el grafo resultante y los módulos posteriores no deben compensar una adyacencia mal construida.
-CAMBIOS: 7.5.0 (T-666c) — M02 llama a `deslinde.entradas.normalizar_huecos` (ENTRADA_HUECO, P31) en los territorios
+CAMBIOS: 7.5.3 (auditoría; M-A8-18) — la lectura del GeoJSON de M01 pasa de la copia local `_gpd_read_file` (pyogrio → geopandas con
+  pyogrio → geopandas, con `except Exception: pass`) a `ddd_core.lector_geodatos.leer_geodatos`: mismo lector (pyogrio) y mismos argumentos,
+  pero cada lectura deja una línea en el registro con el lector usado y, si pyogrio cayó, el motivo. El GeoDataFrame leído, las aristas, su
+  orden y los bytes del JSONL son los de 7.5.2; solo cambia la versión de la línea de log.
+  7.5.2 (auditoría, comprobación de equivalencia del 18-12) — los textos de cada pasarela (`source`, `reason`…) se escriben
+  en el JSONL tal como los declara el contrato: `load_params_yaml` resuelve como ruta cualquier cadena con «/» y M02 la copiaba con la ruta
+  absoluta del checkout delante (19 contratos: la huella del JSONL y la del grafo de M03 dependían del directorio de ejecución). Las
+  aristas, su orden y su número no cambian; solo cambia el texto de `source` (y de cualquier otro campo de texto de una pasarela que
+  llevara «/»). Sin pasarelas, o con textos sin «/», los bytes del JSONL son los de 7.5.1.
+  7.5.1 (auditoría P33; M-A2-08) — el JSONL de aristas se escribe a `<salida>.tmp` y se mueve con `os.replace`
+  (`ddd_core.escritura_atomica`): una excepción a mitad de la escritura ya no deja un fichero parcial ni pisa el anterior. Las aristas, su
+  orden y los bytes del JSONL son los de 7.5.0; solo cambia la versión de la línea de log.
+  7.5.0 (T-666c) — M02 llama a `deslinde.entradas.normalizar_huecos` (ENTRADA_HUECO, P31) en los territorios
   continentales sin particiones físicas: une los componentes de cada provincia por los huecos más cortos ≤
   `TOLERANCIA_HUECO_M` (única, en Deslinde) y los escribe como `cartographic_gap`; uno ya declarado en el contrato no
   se duplica. Con la tolerancia sin activar (None, D-275: hasta medirla en los 71 territorios con su edición real)
@@ -18,18 +30,24 @@ CAMBIOS: 7.5.0 (T-666c) — M02 llama a `deslinde.entradas.normalizar_huecos` (E
   la intersección de los contornos en el CRS métrico de trabajo, la misma que ya decidía la adyacencia
   (`min_shared_border_m`); las pasarelas no la llevan. Qué aristas salen no cambia. Antes la clave D8 leía 0 en todas.
   7.3.3 — conserva todos los hits del índice espacial y los recorre en orden estable; max_candidates ya no elimina candidatos geométricos válidos.
-MOTIVO: 7.5.0 — D-266 punto 1 y D-275: un hueco del seccionado se repara con una sola regla declarada (P31), no con un
+MOTIVO: 7.5.3 — la auditoría del 18-12 (H-A8-11) halló la misma función de lectura copiada en M02, M03 y M06 con un `except Exception: pass`
+  que dejaba caer el lector sin rastro: una divergencia de lector (tipo de columna, CRS) no constaba en ningún sitio.
+  7.5.2 — un tercero que reproduce el motor en otra ruta debe obtener los mismos bytes en M02 y M03 (la comprobación de
+  equivalencia del 18-12 encontró la ruta del checkout dentro de los datos de 19 territorios).
+  7.5.1 — la auditoría del 18-12 (M-A2-08) pidió que ninguna salida de M01-M03 pueda quedar a medias.
+  7.5.0 — D-266 punto 1 y D-275: un hueco del seccionado se repara con una sola regla declarada (P31), no con un
   enlace escrito en cada contrato; T-666b dejó la función sin conectar para invalidar la preparación una sola vez.
   7.4.0 — la frontera cortada de D8 (DESLINDE_1_0.md) y el recargo de frontera corta del ponderado necesitan la
   longitud por arista; M02 la calculaba y la descartaba (T-296).
   7.3.3 — el truncamiento por distancia entre centroides omitía fronteras reales fuera de los N candidatos más cercanos.
-ANTERIOR: legacy/modulo02/02_construir_adyacencias_v7.4.0.py
+ANTERIOR: archivo/legacy/modulo02/02_construir_adyacencias_v7.5.2_20261218.py
 """
 from __future__ import annotations
 
 import argparse
 import io
 import json
+import os
 import sys
 import zipfile
 from pathlib import Path
@@ -39,7 +57,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-import geopandas as gpd
+import geopandas as gpd  # noqa: F401  (M02.gpd lo usan las pruebas; la lectura vive en ddd_core.lector_geodatos)
 
 _DESLINDE = PROJECT_ROOT / "paquetes" / "deslinde" / "src"
 if str(_DESLINDE) not in sys.path:
@@ -47,19 +65,9 @@ if str(_DESLINDE) not in sys.path:
 
 from deslinde import entradas as E  # noqa: E402  (ENTRADA_HUECO, P31; T-666c)
 from ddd_core.config import load_params_yaml, module_cfg, require
+from ddd_core.escritura_atomica import abrir_atomico
+from ddd_core.lector_geodatos import leer_geodatos
 from ddd_core.topology_preflight import validate_topology_accreditation_binding, validate_topology_bridges
-
-
-def _gpd_read_file(path_or_buf, layer=None):
-    try:
-        import pyogrio
-        return pyogrio.read_dataframe(path_or_buf, layer=layer)
-    except Exception:
-        pass
-    try:
-        return gpd.read_file(path_or_buf, layer=layer, engine="pyogrio")
-    except Exception:
-        return gpd.read_file(path_or_buf, layer=layer)
 
 
 def load_geojson_any(path_str):
@@ -71,8 +79,8 @@ def load_geojson_any(path_str):
             members = [n for n in z.namelist() if n.lower().endswith((".geojson", ".json")) and not n.endswith("/")]
             if not members:
                 raise ValueError(f"ZIP GeoJSON sin .geojson/.json: {p}")
-            return _gpd_read_file(io.BytesIO(z.read(members[0])))
-    return _gpd_read_file(str(p))
+            return leer_geodatos(io.BytesIO(z.read(members[0])), etiqueta=f"{p.name}!{members[0]}")
+    return leer_geodatos(str(p))
 
 
 def _shared_if_ok(gi, gj, predicate, min_shared_border_m, max_precision_overlap_area_m2):
@@ -171,12 +179,31 @@ def iter_edges(
             yield key
 
 
+def texto_declarado(valor, raiz: str):
+    """Devuelve `valor` tal como lo declara el contrato. `ddd_core.config.load_params_yaml` resuelve como ruta contra la raíz del
+    contrato cualquier cadena con «/» o con extensión conocida (también un texto libre como un `source`); aquí se quita la raíz
+    de delante, de modo que lo escrito no dependa del directorio desde el que se ejecuta. Lo que no empieza por la raíz (una ruta
+    absoluta declarada a propósito, un texto sin «/», un número) queda igual."""
+    if not isinstance(valor, str) or not raiz:
+        return valor
+    prefijo = raiz.rstrip(os.sep) + os.sep
+    if not valor.startswith(prefijo):
+        return valor
+    resto = valor[len(prefijo):]
+    return resto.replace(os.sep, "/") if os.sep != "/" else resto
+
+
+def pasarelas_declaradas(bridges, raiz: str) -> list[dict]:
+    """Copia de las pasarelas aceptadas con todos sus textos tal como los declara el contrato (`texto_declarado`)."""
+    return [{k: texto_declarado(v, raiz) for k, v in dict(b).items()} for b in bridges]
+
+
 def write_edges_jsonl(geometric_edges, bridges, out_path, longitudes: dict | None = None):
     outp = Path(out_path)
     outp.parent.mkdir(parents=True, exist_ok=True)
     geom = {tuple(sorted((str(u), str(v)))) for u, v in geometric_edges if str(u) != str(v)}
     bridge_map = {(b["u"], b["v"]): b for b in bridges if (b["u"], b["v"]) not in geom}
-    with outp.open("w", encoding="utf-8") as f:
+    with abrir_atomico(outp, "w", encoding="utf-8") as f:
         for u, v in sorted(geom):
             edge = {"u": u, "v": v, "edge_type": "geometric"}
             if longitudes is not None:
@@ -275,6 +302,7 @@ def main():
     if rejected:
         first = rejected[0]
         raise SystemExit(f"M02 pasarela inválida: {first.get('rejection_reason', 'error de política')}")
+    bridges = pasarelas_declaradas(bridges, str((cfg.get("_internal") or {}).get("root") or ""))
 
     fisicas = str(validation.get("hard_partition_mode") or "") == "physical_components" or bool(
         s4.get("hard_partition_lookup"))
@@ -284,7 +312,7 @@ def main():
     )
     n, ng, nb = write_edges_jsonl(geometric, list(bridges) + huecos, out_edges, longitudes)
     print(
-        f"[Módulo 2] OK v7.5.0 edges={n} geometric={ng} bridges={nb} gaps_p31={len(huecos)} "
+        f"[Módulo 2] OK v7.5.3 edges={n} geometric={ng} bridges={nb} gaps_p31={len(huecos)} "
         f"predicate={predicate} min_shared_border_m={min_shared} crs={working_crs} out={out_edges}"
     )
 

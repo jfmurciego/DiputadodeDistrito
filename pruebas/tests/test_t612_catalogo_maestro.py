@@ -1,9 +1,11 @@
 """PROYECTO: Diputado de Distrito
 PRUEBA: T-612, la preparación no escribe el catálogo territorial maestro y el 56 no tapa un fallo de registro.
-VERSIÓN: 1.0.1
+VERSIÓN: 1.0.2
+CAMBIOS: 1.0.2 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-FECHA: 2026-12-07
-ANTERIOR: ninguna (fichero nuevo)
+FECHA: 2026-12-18
+ANTERIOR: archivo/legacy/tests/test_t612_catalogo_maestro_v1.0.1_20261218.py
+ANTERIOR (1.0.1): ninguna (fichero nuevo)
 MOTIVO: run 46637207433 (nac43, campaña): CAPTURA_RUTA_NO_ROBOT sobre motor/configuracion/catalogo_territorios_espana_2025.yaml
   (la preparación cambiaba su `status`) y, en cascada, código 56 en «Verificar resultado durable de preparación».
 Todo en directorios temporales: no escribe en motor/territorios/ ni en motor/configuracion/ reales.
@@ -30,6 +32,7 @@ MASTER_TXT = (
 
 
 class MaestroSoloLectura(unittest.TestCase):
+    # foto: 2026-12-18 catálogo y raíz sintéticos «demo» en tmp: 2025 es la edición del caso, no un cierre
     def test_registrar_evaluacion_no_toca_el_maestro(self):
         from herramientas.materializar_evidencia_pre_m04 import build_generation_evaluation, register_evidence_path
         from tests.test_source_preparation_generation_decoupling import _write_minimal_prepared_source

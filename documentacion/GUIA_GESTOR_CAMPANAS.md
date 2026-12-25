@@ -20,7 +20,7 @@ Lo demás (`max_paralelo`, `modo`, `campana`, `estrategia`, `publication_mode`) 
 
 ## Qué ocurre al lanzar
 
-1. Aprobación del entorno `produccion` (un clic por campaña).
+1. (Ya no hay aprobación: el entorno `produccion` no tiene revisor desde D-127; el Gestor está retirado.)
 2. Un territorio de prueba; si falla, se para la campaña. Después, el resto de `max_paralelo` en `max_paralelo`.
 3. Por territorio: **00** (encadena sola el par y la 00 electoral) → **05** si publica → **06** si ensemble.
 4. Cerca del límite de 6 h el Gestor se releva solo («continuar», sin otro clic); lo empezado no se rehace.

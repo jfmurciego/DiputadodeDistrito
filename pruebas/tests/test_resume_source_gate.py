@@ -35,6 +35,7 @@ class ResumeSourceGateTests(unittest.TestCase):
         (package / "manifest.json").write_text(json.dumps(manifest), encoding="utf-8")
         return params, package
 
+    # foto: 2026-12-18 raíz sintética en tmp (self.prepare): 2025 es la edición del caso, no un cierre
     def test_valid_checkpoint_is_reuse_and_writes_evidence(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)

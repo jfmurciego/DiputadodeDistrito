@@ -1,0 +1,50 @@
+{
+  "id": "REV-24",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Ensemble: límites poblacionales del contrato con valores por defecto",
+  "causa": "`Contract` recupera por defecto suelo 0,80, techo 1,75 y atomicidad 1,75 y el runner deja de exigirlos: un contrato sin límites hereda en silencio los de otro territorio.",
+  "origen": {
+    "prs": [
+      1659
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-ensemble-contract-diagnosticos.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1659,
+    "sha_desde": "4e691eac952082bf4b8fcd4f1026006ae4948f6c",
+    "sha_candidato": "6a350155a9290543bf33f35ab34f9dbf1cdf8013",
+    "ficheros": [
+      "motor/ddd_core/m05_gerrychain_engine.py",
+      "motor/ddd_ensemble/runner.py"
+    ],
+    "comando": "git diff 4e691eac952082bf4b8fcd4f1026006ae4948f6c 6a350155a9290543bf33f35ab34f9dbf1cdf8013 -- motor/ddd_core/m05_gerrychain_engine.py motor/ddd_ensemble/runner.py",
+    "contexto": "El candidato devuelve el motor del ensemble a su versión anterior a M-A3-20: los límites del contrato pasan a tener valor por defecto y la comparación con la tolerancia usa holgura de 1e-9."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "limites_contrato_por_defecto"
+    ],
+    "ficheros": [
+      "motor/ddd_core/m05_gerrychain_engine.py",
+      "motor/ddd_ensemble/runner.py"
+    ],
+    "claves": [
+      "require_contract_limits",
+      "population_floor_ratio",
+      "population_cap_ratio",
+      "por defecto",
+      "default",
+      "heren"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (M-A3-20) y documentacion/registro/2026-12-18_auditoria-ensemble-contract-diagnosticos.md",
+    "verificado": "#1659 fusionada, squash 4e691eac95 sobre 6a350155a9 (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

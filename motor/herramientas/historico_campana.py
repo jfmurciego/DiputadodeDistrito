@@ -3,7 +3,8 @@
 """Histórico de generales en el Gestor 2.0: plan y ejecución del paso A por provincia y elección (T-113).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.7.0 · FECHA: 2026-12-08 · ESTADO: candidato
+VERSIÓN: 1.7.1 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS 1.7.1 (M-A5-04): la puerta del paso A acepta también PASS_WITH_UNDECLARED_LOSS de M07 con el mismo tope (0,1 %; D-70) que PASS_WITH_DECLARED_EXCEPTIONS; solo cambia la etiqueta de M07.
 CAMBIOS 1.7.0 (T-772, run 48144711177: nac01 cayó con CERTIFICATE_VERIFY_FAILED al bajar seccionado_2023.zip de www.ine.es): todas las descargas del Paso A con clave y sha256 en
   fuentes_r2.json (seccionado_2023 y los seccionados 2012-2024 del mapa 2025) usan R2 antes que el sitio (`_bajar_seccionado`, núcleo común `_bajar_r2_primero`, del que
   `_bajar_espejo` es ahora un caso). Mismo contrato que T-769: el sitio solo vale con el sha256 fijado y nunca se desactiva TLS; sin copia válida, ESPEJO_SIN_COPIA_VALIDA con fuente, URL y clave de R2. Ningún sha fijado cambia.
@@ -39,7 +40,8 @@ MOTIVO: D-10, D-12 y D-22 del propietario: la opción «histórico» del «0 Ges
   (reagregacion_historico.py --paquete + historico_m07m08.py) en las 52 provincias, una elección por campaña,
   empezando por 2019-11. Motor repetible: cada ejecución regenera desde fuentes con huella, nada se reutiliza.
 CAMBIOS 1.1.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/herramientas/historico_campana_v1.6.0_20261208.py
+ANTERIOR: archivo/legacy/herramientas/historico_campana_v1.7.0_20261218.py
+ANTERIOR (1.7.0): archivo/legacy/herramientas/historico_campana_v1.6.0_20261208.py
 QUÉ HACE: `plan(ids, eleccion)` comprueba por territorio lo que el paso A necesita (elección soportada, M06 publicado en
   datos/abiertos/INDEX.json, composición en motor/datos/composicion/, fichero del espejo T-89 en su manifiesto) y devuelve la
   matriz; lo pedido y no soportado falla con NoDisponible; con «todos» se omite y se informa.
@@ -227,7 +229,7 @@ def puerta_json(territorio: str, clave: str, mapa: str, ra: int, rb: int | None,
         d70 = provincia in D70.get(clave, {})
         tope = D70[clave][provincia] if d70 else MAX_PERDIDOS  # votos (D-70) o fracción (0,1 %)
         # sin pct (falta source_votes) la puerta FALLA, también con M07 PASS
-        m07_ok = rec.get("status") in ("PASS", "PASS_WITH_DECLARED_EXCEPTIONS") and pct is not None and (perdidos <= tope if d70 else pct <= tope)
+        m07_ok = rec.get("status") in ("PASS", "PASS_WITH_DECLARED_EXCEPTIONS", "PASS_WITH_UNDECLARED_LOSS") and pct is not None and (perdidos <= tope if d70 else pct <= tope)
         c = contraste_boe(clave, provincia, espejo, root)
         out.update({"aviso": AVISO_COALICIONES, "contraste_boe": c, "excepcion_d70": d70, "tope_perdidos": tope, "informativo_ganador": None})
         ok = ok and m07_ok and c["ok"]

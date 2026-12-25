@@ -1,5 +1,7 @@
 <#
-PROYECTO: Diputado de Distrito - T-356 - VERSION 1.2.0 - 2026-12-02 - ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1
+PROYECTO: Diputado de Distrito - T-356 - VERSION 1.2.1 - 2026-12-18 - ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.2.0_20261218.ps1
+CAMBIOS 1.2.1 (M-A1-03, auditoria del 18-12): las URL raw de la herramienta y del indice usan la ruta actual (motor/herramientas/..., motor/orchestracion/fuentes_r2.json): las de antes de D-295 daban 404. Se quita la nota de la PR #829 y de su rama (la PR esta fusionada y la raw de la rama da 404). Sin cambio de logica.
+MOTIVO 1.2.1: las tres URL raw del propietario estaban muertas (comprobado el 18-12-2026: las viejas 404, las nuevas 200).
 CAMBIOS 1.2.0 (T-664): grupo padron de 2 a 3 piezas (todo 645): se anade la cartografia del Censo 2011 (cartografia_censo2011_nacional.zip, INE), que exige contrato_2011_11.json; clave fuentes/ine/2011/ y sha256 del indice verificado al bajar.
 CAMBIOS 1.1.0 (T-443, D-188): una pieza SIN clave en el indice se sube al arbol nuevo de R2, sin sha12 en el nombre:
 fuentes/ine/<ano>/<nombre> (ano del nombre o del campo anio de la ficha; sin ano, falla la pieza) y fuentes/gobierno-vasco/<ruta>.
@@ -9,10 +11,8 @@ Baja los 17 seccionados del INE (2010-2026), la tabla INE 30832 y el Censo 2011 
 indice motor/orchestracion/fuentes_r2.json (donde exista; donde no, lo mide y lo registra), las sube a R2 (ARC-E) en
 arc-e/fuentes/ine/seccionado_<ano>_<sha12>.zip y arc-e/fuentes/nazioenbehatokia/<ruta>_<sha12>.json y escribe el JSON de resultado
 (clave, sha256, bytes, origen_url, descargado_en, subido). Se ejecuta en el Windows del propietario (PowerShell 5.1+); no necesita checkout:
-  irm https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/main/herramientas/espejo_ine_observatorio_r2.ps1 -OutFile espejo.ps1
+  irm https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/main/motor/herramientas/espejo_ine_observatorio_r2.ps1 -OutFile espejo.ps1
 Sin checkout, el indice se baja de raw de main; con checkout (desde su raiz) se usa motor/orchestracion/fuentes_r2.json local.
-MIENTRAS LA PR #829 NO ESTE FUSIONADA hay que pasar -Indice con la raw de la rama, p. ej.
-  -Indice https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/t356-espejo-ine-observatorio-r2/orchestracion/fuentes_r2.json
 Credenciales (solo para subir; nunca se imprimen ni se guardan): $env:AWS_ACCESS_KEY_ID, $env:AWS_SECRET_ACCESS_KEY, $env:R2_ACCOUNT_ID,
 $env:R2_BUCKET, y AWS CLI (`aws`). AWS_DEFAULT_REGION=auto se pone aqui.
 Uso:
@@ -40,7 +40,7 @@ param(
 $ErrorActionPreference = 'Stop'
 $ProgressPreference = 'SilentlyContinue'   # sin barra: acelera mucho Invoke-WebRequest en PS 5.1
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
-$RAW = 'https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/main/orchestracion/fuentes_r2.json'
+$RAW = 'https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/main/motor/orchestracion/fuentes_r2.json'
 $ua = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36'
 
 if (-not $SoloBajar) {

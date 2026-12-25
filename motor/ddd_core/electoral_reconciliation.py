@@ -1,16 +1,22 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: Reconciliación electoral M07
-VERSIÓN: 2.1.0
-NOMBRE DE VERSIÓN: Pérdida atribuible a DDD con excepción gobernada
-FECHA: 2026-10-28
+VERSIÓN: 2.2.0
+NOMBRE DE VERSIÓN: Estado honesto de la puerta: pérdida sin declarar
+FECHA: 2026-12-18
 QUÉ HACE: separa población, votos presentes en la fuente aceptada y votos incorporados por DDD.
 ESTADO: vigente
-MOTIVO: la población no es denominador electoral; el hueco de la fuente frente al definitivo
-no se imputa a DDD y la pérdida adicional de transformación queda limitada al 1,5 %.
-CAMBIOS: 2.1.0: una elección puede declarar loss_exception (ratio, rationale, evidence, decided_at)
+MOTIVO: M-A5-04 (auditoría 18-12-2026, H-A5-01): cualquier voto perdido pasaba como PASS_WITH_DECLARED_EXCEPTIONS aunque
+  nada lo declarase (una sección sin declarar con el 0,4 % de los votos salía «declarada», sin errores ni avisos).
+CAMBIOS: 2.2.0: estado nuevo PASS_WITH_UNDECLARED_LOSS cuando hay votos sin asignar que ni una sección declarada en
+  `allowed_result_only_sections` ni una `loss_exception` completa cubren; el informe lista esas secciones en
+  `undeclared_loss_sections` (y `undeclared_loss_votes`) y avisa. NO cambia qué pasa y qué falla: margen del 1,5 %, excepción
+  gobernada hasta el 2 % y errores, idénticos; los consumidores de `status` aceptan el estado nuevo donde aceptan
+  PASS_WITH_DECLARED_EXCEPTIONS.
+CAMBIOS 2.1.0: una elección puede declarar loss_exception (ratio, rationale, evidence, decided_at)
   hasta un tope duro del 2 %; sin excepción completa el máximo sigue siendo el 1,5 %.
-ANTERIOR: legacy/ddd_core/electoral_reconciliation_v2.0.0.py
+ANTERIOR: archivo/legacy/ddd_core/electoral_reconciliation_v2.1.0_20261218.py
+ANTERIOR (2.1.0): legacy/ddd_core/electoral_reconciliation_v2.0.0.py
 """
 from __future__ import annotations
 
@@ -22,6 +28,11 @@ import pandas as pd
 MAX_PROVISIONAL_DDD_LOSS_RATIO = Fraction(3, 200)
 MAX_GOVERNED_EXCEPTION_DDD_LOSS_RATIO = Fraction(1, 50)
 EXCEPTION_FIELDS = ("ratio", "rationale", "evidence", "decided_at")
+# Estados que aprueban (M-A5-04): el último no cambia qué pasa, solo dice que hay votos perdidos sin declarar.
+STATUS_PASS = "PASS"
+STATUS_PASS_DECLARED = "PASS_WITH_DECLARED_EXCEPTIONS"
+STATUS_PASS_UNDECLARED_LOSS = "PASS_WITH_UNDECLARED_LOSS"
+PASSING_STATUSES = frozenset({STATUS_PASS, STATUS_PASS_DECLARED, STATUS_PASS_UNDECLARED_LOSS})
 
 
 def _declared(items: Any) -> dict[str, Mapping[str, Any]]:
@@ -202,8 +213,10 @@ def reconcile_sections(
     ddd_unassigned_votes = source_votes - incorporated_votes
     if sum(item["votes"] for item in unassigned_sections) != ddd_unassigned_votes:
         errors.append("desglose territorial de votos no asignados no reconcilia con el total")
+    governed_exception = False
     try:
         max_loss_fraction = _loss_limit(policy)
+        governed_exception = policy.get("loss_exception") is not None  # completa y en rango: `_loss_limit` la validó
     except ValueError as exc:
         max_loss_fraction = MAX_PROVISIONAL_DDD_LOSS_RATIO
         errors.append(str(exc))
@@ -236,13 +249,36 @@ def reconcile_sections(
         if definitive > 0:
             source_gap_ratio = source_gap_votes / definitive
 
+    # Votos perdidos sin declarar (M-A5-04): una sección solo-resultados listada en `allowed_result_only_sections` o una
+    # `loss_exception` completa de la elección los declaran; el resto (sección sin declarar o dentro del mapa sin distrito) no.
+    # Esto solo rotula: ni suelo, ni margen, ni errores cambian.
+    result_only_set = set(result_only_ids)
+    undeclared_loss_sections: list[dict[str, Any]] = []
+    if not governed_exception:
+        for item in unassigned_sections:
+            if item["votes"] <= 0:
+                continue
+            if item["section_id"] in result_only_set:
+                if item["section_id"] not in declared_result:
+                    undeclared_loss_sections.append({**item, "cause": "RESULT_ONLY"})
+            else:
+                undeclared_loss_sections.append({**item, "cause": "UNASSIGNED_IN_MAP"})
+    undeclared_loss_votes = sum(item["votes"] for item in undeclared_loss_sections)
+    if undeclared_loss_sections:
+        warnings.append(
+            f"pérdida sin declarar: {undeclared_loss_votes} votos en {len(undeclared_loss_sections)} secciones "
+            "que ni allowed_result_only_sections ni una excepción gobernada cubren"
+        )
+
     has_exceptions = bool(result_only_ids or map_only_ids or ddd_unassigned_votes)
     status = (
         "FAIL"
         if errors
-        else "PASS_WITH_DECLARED_EXCEPTIONS"
+        else STATUS_PASS_UNDECLARED_LOSS
+        if undeclared_loss_sections
+        else STATUS_PASS_DECLARED
         if has_exceptions
-        else "PASS"
+        else STATUS_PASS
     )
     report = {
         "schema_version": "2.0.0",
@@ -266,6 +302,8 @@ def reconcile_sections(
         "result_only_sections": result_only,
         "map_only_sections": map_only,
         "unassigned_votes_breakdown": _territorial_breakdown(unassigned_sections),
+        "undeclared_loss_sections": undeclared_loss_sections,
+        "undeclared_loss_votes": undeclared_loss_votes,
         "errors": errors,
         "warnings": warnings,
     }

@@ -77,6 +77,7 @@ class SourceTestPackageTests(unittest.TestCase):
         self.assertEqual(result["sample_records"], 10)
         self.assertLess(result["sample_bytes"], len(payload))
 
+    # foto: 2026-12-18 ediciones de seccionado INE acreditadas por la política (catalogo_oficial.yaml): 2024-2026 sí y 2027 no; el reloj va inyectado, así que solo cambia al acreditar otra edición
     def test_current_ine_sectioning_uses_accredited_identity_not_runner_clock(self):
         source = yaml.safe_load(
             (ROOT / "datos/fuentes/catalogo_oficial.yaml").read_text(encoding="utf-8")

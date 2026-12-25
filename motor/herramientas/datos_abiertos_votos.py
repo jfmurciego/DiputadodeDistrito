@@ -3,9 +3,20 @@
 """Datos abiertos 2 (T-476): votos por partido y distrito, doble vuelta y composición, desde lo que hay en git.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-28 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.2.0 (M-A6-18, auditoría 18-12-2026, H-A6-12): `paquete_votos()` devuelve, sin escribir nada, los bytes de `votos_partido_distrito.csv` y `composicion_distrito.csv` con su procedencia (`fuente_sha256`:
+  sha256 de la lista `sha256␣␣ruta` ordenada de las entradas versionadas que los determinan, y esa lista); `csv_bytes` es la única escritura de CSV (los mismos bytes que antes en disco). `paquete_datos_abiertos.py
+  empaquetar` los genera con esta función y los registra en el INDEX.json del paquete, en vez de copiarlos de archivo/docs/ESTUDIOS/T476/votos. `generar`, `comprobar` y el MANIFEST de T-476, idénticos.
+  Revisión R4: (1) las rutas de esa lista son las del fichero en el repositorio desde su raíz (`ruta_en_repo`: `motor/datos/composicion/…`, no `datos/composicion/…`, que solo existe bajo motor/), de modo que `sha256sum -c`
+  las verifica todas; (2) `vigentes` falla con `VOTOS_RUN_SIN_PARTIDOS` / `VOTOS_RUN_SIN_COMPOSICION` (qué run falta, en qué manifiesto y cómo se añade) en vez de un `KeyError` si el run del INDEX no está en `partidos_runs` ni en MANIFEST_RUNS.
+CAMBIOS: 1.1.0 (M-A5-05, auditoría 18-12-2026, H-A5-02): `conservacion` / `indice_con_conservacion` y la orden `conservacion [--salida F]`: por provincia del INDEX de datos/abiertos, `votos_fuente`
+  (votos a candidaturas de la reagregación versionada de 2023-07, datos/resultados/historico/202307/<id>.csv), `votos_incorporados` (Σ `votos_totales` de datos/abiertos/<nac>/resultados.csv),
+  `votos_no_asignados` (la diferencia) y `ratio` (no asignados / fuente). Solo lee: no escribe en datos/abiertos/ (con `--salida`, el INDEX enriquecido va a ese fichero); falla cerrado si falta un
+  fichero o los incorporados superan a la fuente. Hoy 16 provincias pierden votos (34 510, 0,142 %): el producto abierto aún no declara esa pérdida (pendiente de regenerar con el INDEX enriquecido).
 CAMBIOS: 1.0.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: archivo/legacy/herramientas/datos_abiertos_votos_v1.0.0_20261207.py
+ANTERIOR: archivo/legacy/herramientas/datos_abiertos_votos_v1.1.0_20261218.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/datos_abiertos_votos_v1.0.1_20261218.py
+ANTERIOR (1.0.1): archivo/legacy/herramientas/datos_abiertos_votos_v1.0.0_20261207.py
 ANTERIOR (1.0.0): ninguna (fichero nuevo)
 MOTIVO: T-476. Las fichas de datos abiertos solo traen el ganador por distrito; este paquete añade los votos por partido,
   la doble vuelta (dv_base, dv_A, dv_B) y la composición por distrito, con sha256 de entradas y salidas y cuadre con el BOE.
@@ -19,12 +30,14 @@ QUÉ HACE: `generar` lee (sin red) los votos por partido y distrito del run M08 
   Numeración de distritos: 1..K, como la ficha pública (el run interno va 0..K-1).
 SALIDA: archivo/docs/ESTUDIOS/T476/votos/ (fuera de datos/abiertos/: la P40 actual no la borra ni la publica).
 USO: python motor/herramientas/datos_abiertos_votos.py generar | python motor/herramientas/datos_abiertos_votos.py --comprobar
+     python motor/herramientas/datos_abiertos_votos.py conservacion [--salida INDEX_conservacion.json]   (solo lectura de datos/abiertos/)
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import hashlib
+import io
 import json
 import sys
 from collections import defaultdict
@@ -81,12 +94,18 @@ def leer(p) -> list[dict]:
         return list(csv.DictReader(f))
 
 
+def csv_bytes(cols: list[str], filas: list[dict]) -> bytes:
+    """Los bytes de un CSV de salida (UTF-8, fin de línea «\\n»): los que `escribir` deja en disco y los que `paquete_votos` entrega."""
+    s = io.StringIO()
+    w = csv.DictWriter(s, fieldnames=cols, lineterminator="\n")
+    w.writeheader()
+    w.writerows(filas)
+    return s.getvalue().encode("utf-8")
+
+
 def escribir(p: Path, cols: list[str], filas: list[dict]) -> None:
     p.parent.mkdir(parents=True, exist_ok=True)
-    with open(p, "w", encoding="utf-8", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=cols, lineterminator="\n")
-        w.writeheader()
-        w.writerows(filas)
+    p.write_bytes(csv_bytes(cols, filas))
 
 
 def num(d) -> int:
@@ -104,9 +123,18 @@ def vigentes() -> dict[str, dict]:
     runs = json.loads((ROOT / "datos/resultados/MANIFEST.json").read_text(encoding="utf-8"))["partidos_runs"]
     comp = json.loads((ROOT / "motor/datos/composicion/MANIFEST_RUNS.json").read_text(encoding="utf-8"))["ficheros"]
     out = {}
-    for nac in sorted(k for k in idx if tid.es_nacional(k)):
+    nacs = sorted(k for k in idx if tid.es_nacional(k))
+    sin_votos = [f"{k}/{idx[k]['run_id']}" for k in nacs if f"{k}/{idx[k]['run_id']}" not in runs]
+    if sin_votos:  # un run nuevo del INDEX sin sus votos por partido registrados: error nombrado y accionable, no un KeyError (revisión R4 de M-A6-18)
+        raise ValueError(f"VOTOS_RUN_SIN_PARTIDOS {', '.join(sin_votos)}: el INDEX de datos/abiertos publica ese run, pero `partidos_runs` de datos/resultados/MANIFEST.json no lo registra "
+                         f"y sin sus votos por partido no se generan los CSV de votos. Se registra con `python motor/herramientas/archivo_origen.py partidos --estado DIR --territorio NAC "
+                         f"--run-id RUN --run-territorial RUN_TERRITORIAL` (lo hace la P30 tras el M08), o se apunta el INDEX a un run que figure en `partidos_runs`.")
+    for nac in nacs:
         e = runs[f"{nac}/{idx[nac]['run_id']}"]
         c = f"runs/{nac}_{e['run_id']}.csv"  # MANIFEST_RUNS va por el run M08 (mismo sha256 que el del run territorial)
+        if c not in comp:
+            raise ValueError(f"VOTOS_RUN_SIN_COMPOSICION {nac}/{e['run_id']}: `ficheros` de motor/datos/composicion/MANIFEST_RUNS.json no registra `{c}`, la composición de ese run. "
+                             f"Se vuelca con `python motor/herramientas/composicion_m06.py --descriptores DESCRIPTORES.json --origen DIR` (P50), o se apunta el INDEX a un run que figure.")
         out[nac] = {"run_id": e["run_id"], "run_territorial": e["run_territorial"], "votos": e["ruta"],
                     "sha256_votos": e["sha256_csv"], "composicion": "datos/composicion/" + c,
                     "sha256_composicion": comp[c]["sha256_csv"]}
@@ -206,6 +234,103 @@ def generar(salida: Path = SALIDA) -> dict:
     return man
 
 
+# --- votos del paquete abierto (M-A6-18) -----------------------------------------------------------------------------
+def digest_fuentes(entradas: dict[str, str]) -> str:
+    """sha256 de la lista `sha256␣␣ruta` (orden alfabético de ruta, como `sha256sum`) de las entradas: una sola huella de todo lo que determina un CSV."""
+    return hashlib.sha256("".join(f"{h}  {p}\n" for p, h in sorted(entradas.items())).encode("utf-8")).hexdigest()
+
+
+def ruta_en_repo(p: str) -> str:
+    """La ruta de una entrada tal como existe en el repositorio, desde su raíz (la que `sha256sum -c` encuentra): lo del motor, que `construir` guarda relativo a motor/
+    (`datos/composicion/…`, igual que lo resuelve `comprobar`), vuelve a `motor/datos/composicion/…`; el resto ya es relativo a la raíz. Sin fichero, falla cerrado."""
+    q = (raiz_motor(ROOT) if p.startswith(("configuracion/", "datos/composicion/", "orchestracion/")) else ROOT) / p
+    if not q.is_file():
+        raise FileNotFoundError(f"PAQUETE_VOTOS_FUENTE_SIN_FICHERO {p}")
+    return q.relative_to(ROOT).as_posix()
+
+
+def paquete_votos() -> dict[str, dict]:
+    """Los CSV de votos del paquete abierto, generados desde las entradas versionadas (sin escribir): nombre → {datos (bytes), filas, fuentes {ruta: sha256}, fuente_sha256}.
+    `fuentes` de los votos: los CSV de partidos de cada run (2023) y los históricos reagregados, más los mapas históricos que deciden qué elecciones entran; las de la composición: sus runs.
+    Cada ruta de `fuentes` es la del fichero en el repositorio desde su raíz (`motor/datos/composicion/…`), con su sha256: `sha256sum -c` sobre la lista las verifica todas."""
+    r = construir()
+    entradas = dict(r["entradas"])
+    for nac in vigentes():  # `mismo_mapa` decide si una provincia lleva histórico: ese mapa también es entrada de los votos
+        hist = ROOT / "motor" / "datos" / "composicion" / f"{tid.id_legacy(nac)}.csv"
+        if hist.exists():
+            entradas["datos/composicion/" + hist.name] = sha(hist)
+    comp = {p: h for p, h in entradas.items() if p.startswith("datos/composicion/runs/")}
+    votos = {p: h for p, h in entradas.items() if p not in comp}
+    out = {}
+    for nombre, cols, filas, fuentes in ((F_VOTOS, COL_VOTOS, r["votos"], votos), (F_COMP, COL_COMP, r["comp"], comp)):
+        fuentes = {ruta_en_repo(p): h for p, h in fuentes.items()}  # M-A6-18 (revisión R4): rutas desde la raíz del repositorio, no relativas a motor/
+        out[nombre] = {"datos": csv_bytes(cols, filas), "filas": len(filas), "fuentes": dict(sorted(fuentes.items())), "fuente_sha256": digest_fuentes(fuentes)}
+    return out
+
+
+# --- conservación de votos (M-A5-05) ---------------------------------------------------------------------------------
+CAMPOS_CONSERVACION = ("votos_fuente", "votos_incorporados", "votos_no_asignados", "ratio")
+
+
+def _suma(ruta: Path, columna: str) -> int:
+    if not ruta.is_file():
+        raise FileNotFoundError(f"CONSERVACION_SIN_FICHERO {ruta}")
+    with open(ruta, encoding="utf-8", newline="") as f:
+        return sum(int(r[columna]) for r in csv.DictReader(f))
+
+
+def conservacion(raiz: Path = ROOT) -> dict[str, dict]:
+    """nacNN → {provincia, votos_fuente, votos_incorporados, votos_no_asignados, ratio} de cada provincia del INDEX de `datos/abiertos`.
+    `votos_fuente`: Σ `votos_candidaturas` de la reagregación versionada (`datos/resultados/historico/202307/<id>.csv`); `votos_incorporados`:
+    Σ `votos_totales` de `datos/abiertos/<nac>/resultados.csv`; `votos_no_asignados` = fuente − incorporados; `ratio` = no asignados / fuente.
+    Solo lee. Falla cerrado (sin fichero, fuente sin votos o más votos incorporados que en la fuente)."""
+    idx = json.loads((raiz / "datos/abiertos" / "INDEX.json").read_text(encoding="utf-8"))["territorios"]
+    out: dict[str, dict] = {}
+    for nac in sorted(k for k in idx if tid.es_nacional(k)):
+        fuente = _suma(raiz / "datos/resultados/historico" / VIGENTE / f"{tid.id_legacy(nac)}.csv", "votos_candidaturas")
+        incorporados = _suma(raiz / "datos/abiertos" / idx[nac]["resultados"]["ruta"], "votos_totales")
+        if fuente <= 0:
+            raise ValueError(f"CONSERVACION_FUENTE_SIN_VOTOS {nac}")
+        if incorporados > fuente:
+            raise ValueError(f"CONSERVACION_EXCESO {nac}: incorporados {incorporados} > fuente {fuente}")
+        perdidos = fuente - incorporados
+        out[nac] = {"provincia": idx[nac].get("provincia"), "votos_fuente": fuente, "votos_incorporados": incorporados,
+                    "votos_no_asignados": perdidos, "ratio": round(perdidos / fuente, 8)}
+    return out
+
+
+def verificar_conservacion(indice: dict, raiz: Path = ROOT) -> list[tuple[str, str]]:
+    """[(nacNN, problema)] de un INDEX de datos/abiertos: falta `conservacion` o alguno de sus campos, la resta fuente − incorporados no da los no
+    asignados, el `ratio` no es no asignados / fuente, o `votos_incorporados` no es Σ `votos_totales` de su `resultados.csv`. Vacío = declara y cuadra."""
+    problemas: list[tuple[str, str]] = []
+    for nac in sorted(k for k in indice["territorios"] if tid.es_nacional(k)):
+        e = indice["territorios"][nac]
+        c = e.get("conservacion")
+        if not isinstance(c, dict):
+            problemas.append((nac, "falta `conservacion`"))
+            continue
+        faltan = [k for k in CAMPOS_CONSERVACION if c.get(k) is None]
+        if faltan:
+            problemas.append((nac, f"falta {', '.join(faltan)}"))
+            continue
+        if c["votos_fuente"] - c["votos_incorporados"] != c["votos_no_asignados"]:
+            problemas.append((nac, "fuente − incorporados ≠ no asignados"))
+        if c["votos_fuente"] > 0 and abs(c["votos_no_asignados"] / c["votos_fuente"] - c["ratio"]) > 1e-7:
+            problemas.append((nac, "ratio ≠ no asignados / fuente"))
+        suma = _suma(raiz / "datos/abiertos" / e["resultados"]["ruta"], "votos_totales")
+        if suma != c["votos_incorporados"]:
+            problemas.append((nac, f"Σ votos_totales {suma} ≠ votos_incorporados {c['votos_incorporados']}"))
+    return problemas
+
+
+def indice_con_conservacion(raiz: Path = ROOT) -> dict:
+    """El INDEX de `datos/abiertos` (en memoria) con `conservacion` {votos_fuente, votos_incorporados, votos_no_asignados, ratio} en cada provincia."""
+    indice = json.loads((raiz / "datos/abiertos" / "INDEX.json").read_text(encoding="utf-8"))
+    for nac, c in conservacion(raiz).items():
+        indice["territorios"][nac]["conservacion"] = {k: c[k] for k in CAMPOS_CONSERVACION}
+    return indice
+
+
 # --- comprobar -----------------------------------------------------------------------------------------------------
 def boe(eleccion: str) -> dict[str, dict[str, int]]:
     out: dict[str, dict[str, int]] = defaultdict(dict)
@@ -287,12 +412,23 @@ def comprobar(salida: Path = SALIDA) -> list[str]:
 
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("orden", nargs="?", choices=["generar"])
+    ap.add_argument("orden", nargs="?", choices=["generar", "conservacion"])
     ap.add_argument("--comprobar", action="store_true")
-    ap.add_argument("--salida", type=Path, default=SALIDA)
+    ap.add_argument("--salida", type=Path, default=None, help="generar: carpeta de salida (por defecto la de T-476); conservacion: fichero del INDEX enriquecido")
     a = ap.parse_args(argv)
+    if a.orden == "conservacion":  # solo lectura de datos/abiertos/: sin --salida no escribe nada
+        c = conservacion()
+        for nac, x in c.items():
+            if x["votos_no_asignados"]:
+                print(f"{nac} {x['provincia']}: fuente {x['votos_fuente']} incorporados {x['votos_incorporados']} no asignados {x['votos_no_asignados']} ({100 * x['ratio']:.3f} %)")
+        print(f"[datos_abiertos_votos] conservación: {sum(1 for x in c.values() if x['votos_no_asignados'])} de {len(c)} provincias pierden votos; "
+              f"fuente {sum(x['votos_fuente'] for x in c.values())}, no asignados {sum(x['votos_no_asignados'] for x in c.values())}")
+        if a.salida:
+            a.salida.parent.mkdir(parents=True, exist_ok=True)
+            a.salida.write_text(json.dumps(indice_con_conservacion(), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        return 0
     if a.comprobar:
-        err = comprobar(a.salida)
+        err = comprobar(a.salida or SALIDA)
         for e in err:
             print(f"ERROR {e}", file=sys.stderr)
         for e in comprobar.avisos:  # type: ignore[attr-defined]
@@ -301,7 +437,7 @@ def main(argv=None) -> int:
               f"{ {k: round(v, 4) for k, v in sorted(comprobar.defecto_max.items())} }; "
               f"votos del ganador vs tabla: dif. máx. {comprobar.dif_ganador:.2%}")  # type: ignore[attr-defined]
         return 1 if err else 0
-    m = generar(a.salida)
+    m = generar(a.salida or SALIDA)
     print(f"[datos_abiertos_votos] OK {m['resumen']['filas_votos']} filas de votos; nac con histórico: "
           f"{len(m['resumen']['nac_con_historico'])}; no construibles: {m['resumen']['filas_no_construible']}")
     return 0

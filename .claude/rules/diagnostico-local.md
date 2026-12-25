@@ -18,7 +18,8 @@ paths:
 - Antes de gastar una 00, prueba el cambio en local (M04+M05 tardan ~15 s) con el contrato temporal. Los volcados
   `diagnostico/*` traen M01 y M03 grafo, pero no `*_m03_particiones*` (las islas no corren).
 - `ddd-audit-<run>` (KB) trae `block_causes.json`; el informe M05 está en `ddd-state-<run>-M05` (~80 MB).
-- Instala siempre con `operacion/requirements.lock`: pandas 3 / geopandas 1.2 rompen M05 con «unidad partida».
+- Instala siempre con `operacion/requirements.lock`: con pyogrio 0.13.0 (GDAL 3.12) M05 aborta con «unidad partida» en las provincias 01-23 con K>1
+  (`ddd_unit_id` «NN:…» se lee como hora); no es pandas 3. `python motor/herramientas/matriz_pilas.py comprobar` dice si tu pila está medida.
 - Pytest no viene instalado: `pip install -r operacion/requirements.lock pytest==8.4.2`. La suite entera pasa de 10 min
   (~15 min: en segundo plano); la CI usa `unittest` por módulos, y en local basta con los ficheros de materialización,
   política, gobernanza y contratos. `test_pipeline_adversarial_c07` y `test_pipeline_sintetico_m01_m06` fallan en
@@ -32,6 +33,8 @@ paths:
   las columnas `ddd_*` y `district_*`.
 - No hagas `git stash` ni edites `motor/ddd_core/` con una regresión en segundo plano: los procesos que arrancan cargan
   código a medias. `/usr/bin/time` no existe en la sesión cloud.
+- M04 de Málaga (nac29) usa la formación exacta: sin OR-Tools falla con `FORMACION_SIN_ORTOOLS` tras ~100 s. Instala también `operacion/requirements-exacto.lock` (`--no-deps --require-hashes`); Cádiz y Murcia corren sin él.
+- `load_params_yaml` resuelve como ruta toda cadena del contrato con «/» o extensión conocida (también un texto libre): al comparar salidas de M02/M03 entre directorios, las pasarelas ya llevan el texto declarado (M02 7.5.2), pero otros campos de texto no se tocan.
 - En una sesión cloud limpia faltan pyproj, geopandas y gerrychain (y networkx, shapely, numpy, pandas): instálalos
   con pip, versiones de `operacion/requirements.lock`, antes de los tests del ensemble o de R015. Los contratos con
   `topology_bridges` o exenciones por partición no valen para el ensemble; la exención municipal sí (T-98, motor 1.3.0).

@@ -1,6 +1,7 @@
 # Textos de la web de Diputado de Distrito
 # Escribe debajo de cada «## clave». Una línea en blanco separa párrafos.
 # Lo escribe el propietario; vacío = el hueco no se muestra en la página.
+# Estado a 2026-12-18: solo `pieTexto` (aviso de medición de visitas) tiene texto; el resto sigue vacío.
 
 ## marcaLema
 <!-- Lema corto bajo el nombre (3-5 palabras) -->

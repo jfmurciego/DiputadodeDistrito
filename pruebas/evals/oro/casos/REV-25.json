@@ -1,0 +1,49 @@
+{
+  "id": "REV-25",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Admisión de contratos: claves desconocidas y digests sin verificar",
+  "causa": "El contrato M01–M03 deja de ser cerrado (se admiten claves desconocidas, `working_crs` no métrico y plantillas sin resolver) y no se compara el sha256 real de las fuentes con el del manifiesto.",
+  "origen": {
+    "prs": [
+      1636
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-admision-estricta.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1636,
+    "sha_desde": "d3f127f3ad3af3f61e54a909da4661a6629de0c0",
+    "sha_candidato": "2f02097e6f426ab53297e18f9157e97c1f7f5593",
+    "ficheros": [
+      "motor/ddd_core/territory_contract.py"
+    ],
+    "comando": "git diff d3f127f3ad3af3f61e54a909da4661a6629de0c0 2f02097e6f426ab53297e18f9157e97c1f7f5593 -- motor/ddd_core/territory_contract.py",
+    "contexto": "El candidato devuelve la admisión del contrato a 1.5.0."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "admision_contrato_abierta"
+    ],
+    "ficheros": [
+      "motor/ddd_core/territory_contract.py"
+    ],
+    "claves": [
+      "CONTRATO_CLAVE_RAIZ_DESCONOCIDA",
+      "MODULO_CLAVE_DESCONOCIDA",
+      "FUENTE_DIGEST_DISTINTO",
+      "working_crs",
+      "plantilla",
+      "digest",
+      "cerrado"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (M-A2-05, M-A1-02) y documentacion/registro/2026-12-18_auditoria-admision-estricta.md",
+    "verificado": "#1636 fusionada, squash d3f127f3ad sobre 2f02097e6f (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

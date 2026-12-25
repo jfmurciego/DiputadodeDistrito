@@ -135,6 +135,7 @@ class TemporalSourcePreflightContractTests(unittest.TestCase):
             with self.subTest(matrix=str(path.relative_to(ROOT))):
                 self._check_matrix(path, nac_pair, n_2025)
 
+    # foto: 2026-12-18 estado vivo declarado: pares de años por territorio de la matriz de legislatura vigente (D-236, T-594); un cierre que mueva un territorio de edición actualiza esta tabla
     def _check_matrix(self, path, nac_pair, n_2025):
         matrix = yaml.safe_load(path.read_text(encoding="utf-8"))
         observed = [
