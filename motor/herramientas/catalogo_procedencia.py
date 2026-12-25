@@ -3,7 +3,9 @@
 """Catálogo de procedencia único, derivado de los registros existentes (T-74).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.6.2 · FECHA: 2026-12-05 · ESTADO: candidato
+VERSIÓN: 1.6.3 · FECHA: 2026-12-25 · ESTADO: candidato
+CAMBIOS: 1.6.3 (aut08, nocturna 25-12): si el M06 vigente no tiene copia en R2 pero la ruta `ultimo` de su territorio guarda ahora otro run de la misma etapa (la sobrescribió una campaña posterior, p. ej. aut08 49326090287 por 50839929593), el aviso es `COPIA_R2_SOBREESCRITA` y no `SIN_COPIA_R2`: la copia no faltaba, se pisó. Sin copia ni sustituta sigue siendo SIN_COPIA_R2. Sin otro cambio.
+  ANTERIOR (1.6.2): archivo/legacy/herramientas/catalogo_procedencia_v1.6.2_20261225.py
 CAMBIOS: 1.6.2 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 ANTERIOR: archivo/legacy/herramientas/catalogo_procedencia_v1.6.1_20261207.py
 CAMBIOS: 1.6.1 (T-746c): `_indice_r2` reconoce también los artefactos de campaña (`ddd-minimo-<run>-M06|M08-campaign-<run>-1--01--<id>`): antes solo `-M06|-M08` al final del nombre y la copia R2 de toda campaña (aut03 47542153579, los nac) salía como SIN_COPIA_R2. Sin cambio en el resto.
@@ -288,7 +290,13 @@ def generar(raiz: Path = ROOT) -> dict:
             if not (p.get("copia_git") or p.get("copia_release") or p.get("copias_r2")):
                 inco("ERROR", tid, p["producto"], "SIN_COPIA", p["id"])
             if p["producto"] in ("M06", "M08") and p["vigente"] and not p["copias_r2"]:
-                inco("AVISO", tid, p["producto"], "SIN_COPIA_R2", f"run {p['run_id']}: sin copia en R2 (índice orchestracion/archivo_r2.json)")
+                otros = sorted({r for (t_, r, e_), cs in idx_r2.items() if t_ == _nuevo(tid) and e_ == p["producto"] and r != str(p["run_id"])
+                                and any("/ultimo/" in c["url"] for c in cs)})
+                if otros:
+                    inco("AVISO", tid, p["producto"], "COPIA_R2_SOBREESCRITA",
+                         f"run {p['run_id']}: su copia en R2 la sobrescribió el run {', '.join(otros)} (ruta `ultimo`); sin copia propia")
+                else:
+                    inco("AVISO", tid, p["producto"], "SIN_COPIA_R2", f"run {p['run_id']}: sin copia en R2 (índice orchestracion/archivo_r2.json)")
         if any(p["publicacion"] in PUBLICADO for p in t["productos"]) and not t["fuente_territorial"]:
             inco("AVISO", tid, "fuente", "SIN_CAPITAL_TERRITORIAL", "sin preparation_evidence en catalogo_preparacion")
         if any(p["producto"] == "M08" and p["publicacion"] in PUBLICADO for p in t["productos"]) \

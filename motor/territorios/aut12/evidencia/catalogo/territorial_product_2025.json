@@ -4,11 +4,11 @@
   "territory_id": "aut12",
   "territory_name": "Galicia",
   "edition": "2025",
-  "run_id": 47557396352,
-  "artifact_name": "ddd-state-47557396352-M06-campaign-47557396352-1--01--aut12",
-  "artifact_sha256": "18d8e1bd3714d389114493086b889b5ab306eab7af9a879f68ff159edbbeb081",
-  "source_commit": "9fa6cee424bc783c633909a297c8ab22eb9212c4",
+  "run_id": 50839929593,
+  "artifact_name": "ddd-state-50839929593-M06-campaign-50839929593-1--01--aut12",
+  "artifact_sha256": "181e34c4b1ead93d348efd519f05fa573320ebdb5726343288ee0bf85bd9b572",
+  "source_commit": "e767246c2f725549dbbb05d91eab0382339d8f5e",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut12/evidencia/generaciones_m06/47557396352.json"
+  "producer_manifest_path": "territorios/aut12/evidencia/generaciones_m06/50839929593.json"
 }

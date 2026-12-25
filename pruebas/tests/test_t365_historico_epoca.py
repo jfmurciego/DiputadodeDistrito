@@ -482,15 +482,26 @@ class TopologiaAdministrativa(unittest.TestCase):
                                                     operational_edges=aristas + [("1403002001", "1403001001")])
         self.assertEqual(len(mal), 1)  # si el seccionado cambia y la sección se conecta, la acreditación ya no vale
 
-    def test_alicante_0301404041_acreditada_como_componente_aparte(self):
-        """T-784 (D-299): la sección rural 0301404041 queda suelta en el seccionado 2012 (M04: 03014:[248, 1]); no es Tabarca."""
-        d = self._decl()["provincias"]["03"][0]
-        self.assertEqual(d["admin_scope"], "municipality:03014")
-        self.assertEqual([len(c) for c in d["components"]], [248, 1])
-        self.assertEqual(d["components"][1], ["0301404041"])
-        todas = [x for c in d["components"] for x in c]
-        self.assertEqual((len(todas), len(set(todas)), {x[:5] for x in todas}), (249, 249, {"03014"}))
-        self.assertNotIn("0301408014", d["components"][1])  # Tabarca es parte de la 0301408014, que ya está en el resto
+    def test_alicante_0301404041_va_con_puente_y_no_acreditada(self):
+        """T-784: un municipio no conexo acreditado es atómico en M04 y Alicante supera el límite (ensayo 50614107354): la sección rural
+        0301404041 se une con un puente de la época a la 0301404016 y la acreditación de Alicante ya no existe. Tabarca no interviene."""
+        self.assertNotIn("03", self._decl()["provincias"])
+        pe = json.loads((ROOT / "motor/configuracion/historico_epoca/puentes_epoca.json").read_text(encoding="utf-8"))["elecciones"]["2011-11"]
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        self.assertEqual(pe["seccionado_sha256"], c["seccionado"]["sha256"])
+        (b,) = pe["anadidos"]["03"]
+        self.assertEqual((b["u"], b["v"], b["admin_scope"], b["edge_type"]), ("0301404041", "0301404016", "municipality:03014", "municipal_discontinuity"))
+        from ddd_core.topology_preflight import REQUIRED_BRIDGE_KEYS
+        self.assertFalse([k for k in REQUIRED_BRIDGE_KEYS if not b.get(k)])
+
+    def test_puentes_de_epoca_anade_el_declarado_y_falla_si_la_seccion_no_existe(self):
+        c = json.loads((ROOT / "motor/configuracion/historico_epoca/contrato_2011_11.json").read_text(encoding="utf-8"))
+        base = {"modulos": {"modulo_02_construir_adyacencias": {"topology_bridges": []}}}
+        geo = {"0301404041", "0301404016"}
+        out = che._puentes_de_epoca(ROOT, c, "2011-11", "03", base, geo, ROOT)
+        self.assertEqual([(x["u"], x["v"]) for x in out], [("0301404041", "0301404016")])
+        with self.assertRaises(che.ErrorContrato):
+            che._puentes_de_epoca(ROOT, c, "2011-11", "03", base, {"0301404041"}, ROOT)
 
     def _con_seccionado(self, mun):
         import pandas as pd

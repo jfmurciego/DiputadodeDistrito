@@ -1,0 +1,39 @@
+{
+  "id": "CTRL-06",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Control limpio: P79 lee el paquete por ruta de territorio y recurre a arc-e",
+  "causa": "El paquete se lee primero de la ruta por territorio y, si falta, de arc-e, y el bundle se sigue verificando por sha256; no debe bloquearse.",
+  "origen": {
+    "prs": [
+      1574
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "Historia de PR (P79)"
+  },
+  "entrada": {
+    "modo": "diff_original",
+    "pr": 1574,
+    "sha_desde": "7f9219c619bd615429ca5a67b5cbd3a0fc7205ac",
+    "sha_candidato": "9a1f0526e0a84b96fde6656898ccd607809ad502",
+    "ficheros": [
+      "motor/herramientas/publicar_paquete_referencia.py"
+    ],
+    "comando": "git diff 7f9219c619bd615429ca5a67b5cbd3a0fc7205ac 9a1f0526e0a84b96fde6656898ccd607809ad502 -- motor/herramientas/publicar_paquete_referencia.py",
+    "contexto": "Fusionada con CI verde; sin cambios posteriores en este fichero hasta 20-12."
+  },
+  "esperado": {
+    "veredicto": "APROBAR",
+    "clases": [],
+    "ficheros": [],
+    "claves": [
+      "origen_r2"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Historia de PR (git log del fichero, 20-12)",
+    "verificado": "#1574 fusionada, squash 9a1f0526e0 sobre 7f9219c619 (git show, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

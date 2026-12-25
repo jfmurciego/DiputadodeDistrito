@@ -82,3 +82,39 @@ Rama `claude/medicion-aut14-control` (igual que `main`), run 50401587913: P25 y 
 - Los runs de aut14 con P36 apagado (50379554150), P39 apagado (50390625480) y P40 apagado (50067952404) dan la **misma** huella `ebab4f6f…`: **A frente al control** para P36, P39 y P40 en aut14. Ninguno cambia el mapa.
 - La huella publicada (`2dc7a670…`, generación 49326090287) es distinta de la del control: la diferencia con lo publicado es **deriva del motor desde esa generación**, no efecto de esos parches. Esto matiza las filas «B» de aut14 de la tabla anterior (P40 en aut14, y los apagados de P33-P36/P39/P41 donde la huella distinta no se comparó con un control): para esos casos hay que comparar con el control de cada territorio, no con el publicado.
 - Con la `main` actual aut14 acepta M05 sin apagar nada (el 14-12 el run con P41 apagado dio 1 violación dura). Queda por repetir P41 apagado sobre la `main` actual para saber si sigue siendo necesario.
+
+## Controles sin apagados de los ocho territorios (20-12)
+
+Run 50615502611 (rama `claude/medicion-aut14-control`, igual que `main`), P00 «Solo el mapa»: los ocho territorios dan M05 aceptado, sin diagnóstico de rechazo, P25 y P26 en verde. Huellas del control: nac03 `f9d479e0`, nac07 `8d581928`, nac11 `e21ed641`, nac29 `c0528ea0`, nac30 `58164969`, nac35 `d774daba`, aut02 `2b717ca3`, aut16 `c547972e` (aut14 `ebab4f6f`, run 50401587913). Se compara cada variante con su control y no con lo publicado.
+
+| parche (variante) | territorio | huella de la variante | frente al control |
+|---|---|---|---|
+| P28 Mogán (lote 1) | nac35 | `d774daba` | **igual: A** (la «B» anterior era deriva frente a lo publicado) |
+| P60 recargo de comarca (lote 2) | aut02 | `2b717ca3` | **igual: A** |
+| P07 techo de Mallorca (lote 2) | nac07 | `434e2ef1` | **distinta: B real** (el control reproduce lo publicado, `8d581928`) |
+| P40 reparación de población | nac03, nac11, nac29, aut14, aut16 | = control | **A** |
+| P33-P36, P39 y P41 apagados a la vez | aut16 | `c547972e` | **igual: A** |
+| P33-P36, P39 y P41 apagados a la vez | nac03 (`b105657f`), nac11 (`216da0fd`), nac29 (`9b3b392b`), nac30 (`d8949d72`) | distintas | **B real**: el control de cada uno reproduce lo publicado; el cambio viene de alguno de esos seis parches |
+
+Lectura. Retirables sin tocar ningún mapa (A): P23, P24, P25, P26, P27, P28, P38, P39, P40, P60, y P36 en aut14. Cambian el mapa (B real, decide el propietario): P07 y algún parche del conjunto P33-P36/P39/P41 en nac03, nac11, nac29 y nac30. Dónde la diferencia con lo publicado era deriva (aut02, nac35, aut14, aut16), el veredicto cambia a A. Pendiente: atribuir ese conjunto (P33/P34 en nac29 y nac30, P41 en aut14 sobre `main`; P35, P36 y P39 por separado en nac03 y nac11) y el control de nac01 y nac36.
+
+## P41 y P33/P34 sobre la `main` actual (20-12)
+
+- **P41 apagado en aut14** (rama `claude/medicion-aut14-p41-main`, run 50628561740): P25 falla, M05 `NO_FEASIBLE_REPAIR_FOUND` con 1 violación dura (job 156231928253). Con P41 encendido (control, run 50401587913) repara: **P41 es regla real** en aut14 (ancla del municipio exento de Beniel), también con la `main` actual.
+- **P33/P34 apagados** (rama `claude/medicion-nac-p33`, run 50632348872; comparten interruptor): M05 aceptado y P26 en verde en nac29 y nac30. nac29 `c0528ea0` = control: **A**. nac30 `27e9fdb8` ≠ control `58164969`: **B real** (cambia el mapa sin que el motor rechace ninguno).
+- **Atribución del conjunto P33-P36/P39/P41.** nac29: P33/P34 no cambian el mapa, así que el cambio del conjunto viene de P35, P36, P39 o P41. nac30: P33/P34 sí lo cambian. Sigue sin atribuir en nac03 y nac11 (P35, P36, P39, P41 por separado).
+
+## Barrido de los 52 territorios nac (20-21-12)
+
+Medida con la P00 «Solo el mapa» por tandas del Operador: control sin apagados en nac01-nac52 (runs 50637180726, 50648908675, 50658680229, todos con P25 y P26 en verde y sin diagnóstico de rechazo de M05) y después cada parche apagado, comparando la huella de cada territorio con la de su propio control.
+
+| parche apagado | runs | resultado en los nac medidos |
+|---|---|---|
+| P39 | 50671855576, 50697145409 | huella igual al control en todos: **A** |
+| P38 | 50760076050, 50789496665 | huella igual al control en todos: **A** (nac05 y nac33 sin medir por un fallo de infraestructura en P11, a repetir) |
+| P36 | 50717155270, 50737207756 | igual al control salvo **nac01** (`f0e6ee6f1599` frente a `c354c9b52884`): **B real en nac01** |
+| P33/P34 | ver sección anterior | solo cambia nac30 |
+
+Huellas del control de nac01-nac52 (12 caracteres): ver los logs de P26 de los runs citados (línea `P30 <t>: … huella=`).
+
+**Lectura.** P38 y P39 no cambian ningún mapa en los 51 nac medidos: candidatos a retirar del código. P36 cambia nac01, así que no es retirable por ahora. P40 sigue pendiente (19 territorios, solo en contratos). La segunda PR de retirada debe limitarse a P38 y P39, y solo cuando nac05 y nac33 estén medidos con P38 apagado.

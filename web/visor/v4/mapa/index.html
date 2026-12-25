@@ -1,8 +1,7 @@
 <!doctype html>
-<!-- PROYECTO: Diputado de Distrito · CLASE: visor V4 · Explorar · VERSIÓN: 1.8.0 · FECHA: 2026-12-18 · ESTADO: candidato
-     CAMBIOS 1.8.0: M-A6-03, M-A6-06, M-A6-09 (auditoría 18-12): sin #labels; CSP en <meta>; botón #tools-toggle (texto a revisar por el propietario). ANTERIOR: legacy/visor/v4/mapa/index_v1.7.0_20261202.html
-     CAMBIOS 1.7.0: T-646 (D-257), aviso #fuente-aviso («Fuente no oficial: copia de archivo») sobre el mapa. ANTERIOR: legacy/visor/v4/mapa/index_v1.6.1_20261201.html
-     Historial 1.0.0-1.6.1 (T-423 … T-615): en archivo/legacy/visor/v4/mapa/index_v1.7.0_20261202.html y en las copias anteriores de esa carpeta. -->
+<!-- PROYECTO: Diputado de Distrito · CLASE: visor V4 · Explorar · VERSIÓN: 1.9.0 · FECHA: 2026-12-20 · ESTADO: candidato
+     CAMBIOS 1.9.0: M-A6-02, línea fija «Este mapa es una simulación sin valor oficial.» bajo la cabecera (texto a revisar por el propietario). ANTERIOR: archivo/legacy/visor/v4/mapa/index_v1.8.0_20261220.html
+     Historial 1.0.0-1.8.0 (T-423 … M-A6-09): en esa copia y en las anteriores de archivo/legacy/visor/v4/mapa/. -->
 <html lang="es">
 <head>
 <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-2YV+r++Lgz2yPnDQg8OI8ZRZxLGqy6+8qrvZ++ug50I='; style-src 'self' 'sha256-H/ZHq0n4kRn+zvWIiHsCEE9TTfZn/LRoZwPV7tbr0sU='; style-src-attr 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://datos.diputadodedistrito.es https://contador.diputadodedistrito.es; worker-src blob:; object-src 'none'; base-uri 'self'"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -24,6 +23,7 @@
 <a href="../">Inicio</a><a href="../comprender.html">Comprender</a><a href="../mapa/" aria-current="page">Explorar</a><a href="../docs/metodo.html">Metodología</a>
 </nav></div></header>
 <div class="app">
+  <p class="sim-aviso" role="note">Este mapa es una simulación sin valor oficial.</p>
   <nav class="modes" aria-label="Modalidad de análisis">
     <button data-panel="territorio" aria-pressed="true"><span aria-hidden="true">⌖</span> <span>Territorio</span></button>
     <button data-panel="resultados" aria-pressed="false"><span aria-hidden="true">▥</span> <span>Resultados</span></button>

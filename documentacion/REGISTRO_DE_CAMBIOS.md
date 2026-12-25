@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1195
-Fecha: 2026-12-20
-Alcance: Auditoría — La doble vuelta se simplifica por arcos compartidos y deja de crear polígonos inválidos (M-A6-08)
+Versión: 1.0.1208
+Fecha: 2026-12-25
+Alcance: Catálogo de procedencia — aut08 deja de salir como «sin copia en R2»
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-19_auditoria-simplificacion-topologia.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:e07b1029b4b017d0fbe0bec27ee9717be802572f
+Cambios/motivo: entrada documentacion/registro/2026-12-25_claude-project-thread-3c8jb7.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:312f647be58f2c20de76e850fec2ce5f47943794
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,19 @@ Anterior: git:e07b1029b4b017d0fbe0bec27ee9717be802572f
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1208 · [2026-12-25 — Catálogo de procedencia — aut08 deja de salir como «sin copia en R2»](registro/2026-12-25_claude-project-thread-3c8jb7.md)
+- 1.0.1207 · [2026-12-21 — T-MEDICION — Barrido de medición de P36, P38 y P39 en los 52 nac](registro/2026-12-21_claude-medicion-resultados-52.md)
+- 1.0.1206 · [2026-12-20 — Auditoría — El informe de licencias dice, producto a producto, de qué fuentes parte cada uno y si su licencia consta, y los avisos nombran las fuentes secundarias (M-A1-06)](registro/2026-12-20_auditoria-informe-licencias.md)
+- 1.0.1205 · [2026-12-20 — Auditoría — Las excepciones al suelo de población y el carácter de simulación del mapa se ven en el visor y en «Qué garantías hay» (M-A6-02)](registro/2026-12-20_auditoria-excepciones-visibles.md)
+- 1.0.1204 · [2026-12-20 — Auditoría — Los datos abiertos dicen qué distritos están exentos del suelo de población (M-A4CERT-13)](registro/2026-12-20_auditoria-excepciones-datos-abiertos.md)
+- 1.0.1203 · [2026-12-20 — Auditoría — PPSO deja de sumarse al PP: partido propio y sin bloque hasta que se decida (M-A5-08)](registro/2026-12-20_auditoria-ppso-partido-propio.md)
+- 1.0.1202 · [2026-12-20 — Auditoría — Guardia de VERSIÓN: un fichero versionado que cambia en una PR sube su cabecera (hallazgo posterior al informe)](registro/2026-12-20_auditoria-guardia-version.md)
+- 1.0.1201 · [2026-12-20 — Motor de mapas — Resultado de P41 y P33/P34 en la medición de parches](registro/2026-12-20_claude-p33-p41-resultado.md)
+- 1.0.1200 · [2026-12-20 — Auditoría — La matriz de publicabilidad P01–P09 se calcula por máquina y nunca da PASS sin pruebas (M-A4CERT-08)](registro/2026-12-20_auditoria-evaluar-publicabilidad.md)
+- 1.0.1199 · [2026-12-20 — Auditoría — El conjunto de oro mide al revisor con 10 defectos retenidos y 3 controles nuevos (M-A4CERT-14)](registro/2026-12-20_auditoria-oro-casos-retenidos.md)
+- 1.0.1198 · [2026-12-20 — Motor de mapas — Controles de la medición de parches](registro/2026-12-20_claude-controles-medicion.md)
+- 1.0.1197 · [2026-12-20 — T-784 — Alicante 2011-11: puente de la sección suelta 0301404041 en vez de acreditación](registro/2026-12-20_claude-nac03-puente-0301404041.md)
+- 1.0.1196 · [2026-12-20 — T-OPERADOR — Ficha «autónoma enero» (campaña marco de seis semanas) preparada](registro/2026-12-20_ficha-autonoma-enero.md)
 - 1.0.1195 · [2026-12-19 — Auditoría — La doble vuelta se simplifica por arcos compartidos y deja de crear polígonos inválidos (M-A6-08)](registro/2026-12-19_auditoria-simplificacion-topologia.md)
 - 1.0.1194 · [2026-12-19 — T-OPERADOR — Ficha «semana autónoma 3» preparada](registro/2026-12-19_ficha-semana-autonoma-3.md)
 - 1.0.1193 · [2026-12-18 — Auditoría — SECURITY.md y trinquete de acoplamiento a España (M-A9GOB-01 y M-A9GOB-03)](registro/2026-12-18_auditoria-seguridad-acoplamiento.md)

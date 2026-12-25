@@ -18,21 +18,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43736363274
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43728682179
-        artifact_name: ddd-source-package-aut01-2025-43728682179
-        artifact_sha256: def8a7f43e8a7b2f005c51ca93ce8f95de376015aed789e3c847740830f32af6
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut01-2025-50839929593
+        artifact_sha256: 4dc4c398ad20c0403a9a9b266373482bf0fe13cd1318b20e15f09acb22b7281a
         package_sha256: dd360c50e2cc1f9b850fe3b270ffe612e80abbd39dd530eb97f96f3f75e1a5f2
-        receipt_path: territorios/aut01/evidencia/fuentes_territoriales/2025/f12696831d1fe7b40f7635040fa8886d3be44bc3ea90be84fd3fd83a1b1af94b/43728682179/receipt.json
+        receipt_path: territorios/aut01/evidencia/fuentes_territoriales/2025/f12696831d1fe7b40f7635040fa8886d3be44bc3ea90be84fd3fd83a1b1af94b/50839929593/receipt.json
         territorial_identity_sha256: f12696831d1fe7b40f7635040fa8886d3be44bc3ea90be84fd3fd83a1b1af94b
         compatibility_report_sha256: 697b310fdfc2dc9b7da04670e5f89281c3c04da6428f55d8b76c2b0e6e035091
         compatibility_identity_sha256: 23e2a4a7f79b8d6a28255095036b5ca7d54e8e3556c167f43720051015e08435
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 5ed6f37a5e59623480fcd2de88828a60fb3c8095
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut01/evidencia/fuentes_electorales/2025/31c9fd18a6409c7b7cd034792c685e1111aa71f310fe44c27bc4d8b36d70a5a3/43734490307/receipt.json
         prepared_source_pair: territorios/aut01/evidencia/pares_fuentes/2025/d357ac25c9756f45592a807846b7e6b1f03d0d05e6779a0624765af5f6d7a0c6.json
@@ -135,21 +135,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43734347063
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43728716862
-        artifact_name: ddd-source-package-aut04-2025-43728716862
-        artifact_sha256: 427e2aafe5585003ea9b9e2dbf0e6decf14b72f0cbab0600eb918ded94d15dcf
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut04-2025-50839929593
+        artifact_sha256: 2bf4764b91cfb83e5a7d044bab4612d69c27e44336090b88793b310f346dd5df
         package_sha256: 37fedf19c46fe104bfa8cc2bd5bd09f6814a372572c48f7a09258862396e31e2
-        receipt_path: territorios/aut04/evidencia/fuentes_territoriales/2025/973d194ff2a9ab0c2fb47a8d1b5cc639bc9177163bdc5733af983995d6e8d4e3/43728716862/receipt.json
+        receipt_path: territorios/aut04/evidencia/fuentes_territoriales/2025/973d194ff2a9ab0c2fb47a8d1b5cc639bc9177163bdc5733af983995d6e8d4e3/50839929593/receipt.json
         territorial_identity_sha256: 973d194ff2a9ab0c2fb47a8d1b5cc639bc9177163bdc5733af983995d6e8d4e3
         compatibility_report_sha256: e4a3f29ba30f0dd652963865de3a4971ef2e45f92ef3a4b5a1dcf8c390450913
         compatibility_identity_sha256: a9bc3ad35460c7a49e84e6437647cc0a15ff8556c119a4fdbfc2ced7eb196b0e
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: 5ed6f37a5e59623480fcd2de88828a60fb3c8095
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut04/evidencia/fuentes_electorales/2025/ee0f98b0e3c83a3afaec58ea3af7b02c584d3693925ec942ad34f2a5c35ee92c/43734079638/receipt.json
         prepared_source_pair: territorios/aut04/evidencia/pares_fuentes/2025/966a6fb86b274b3d278369f2ce7f79c1a4769e8b2a940fde73c2a5bb68186ec5.json
@@ -174,21 +174,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43733630946
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43728972913
-        artifact_name: ddd-source-package-aut05-2025-43728972913
-        artifact_sha256: e37f07d9a16a959e874ba5af02275b0341749a80975a7d046ea7ad8a08cead22
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut05-2025-50839929593
+        artifact_sha256: 544dbd09cefb3cfcaf8691e210f5689c16788f43aefd41c422c8cc60de87f5c8
         package_sha256: 72cb7a1d310535b2b2dbcb015ffbd347dd4ea4ebc7f1474a354ae11566ee8c03
-        receipt_path: territorios/aut05/evidencia/fuentes_territoriales/2025/e55994f20501ba6463607c3c7313f2edfdb998d066846b8035cc8d0aa5eefe9d/43728972913/receipt.json
+        receipt_path: territorios/aut05/evidencia/fuentes_territoriales/2025/e55994f20501ba6463607c3c7313f2edfdb998d066846b8035cc8d0aa5eefe9d/50839929593/receipt.json
         territorial_identity_sha256: e55994f20501ba6463607c3c7313f2edfdb998d066846b8035cc8d0aa5eefe9d
         compatibility_report_sha256: bf48f30a20145bfff7e7c9088928d8a9579b4af8bc2b0ee747e778df06d5d80f
         compatibility_identity_sha256: dbf7583d0af6dbf0676453929e7476819902c545a083b401f57dcda4379f2b0e
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: f61adbc4a23e024149ca34748512a53e605aa348
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut05/evidencia/fuentes_electorales/2025/4fc00ad3cf8c3c2b3a1d56a7687c799033ad5f39aac7f8e3ff0bb5f7828bca9c/43733315026/receipt.json
         prepared_source_pair: territorios/aut05/evidencia/pares_fuentes/2025/2c9e2d03e0521b48d658d5c56538f85f2e509002f253ea462a0ecd7ea3d51bc5.json
@@ -213,21 +213,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43745191560
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43739243350
-        artifact_name: ddd-source-package-aut06-2025-43739243350
-        artifact_sha256: 4fe119c80f7f560ea05313a528c8c66508ce6f8b1ba7dffe458092befcfedfee
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut06-2025-50839929593
+        artifact_sha256: 1bd9ad87f4b1b10a3f3cb59f889f2e22a1b38665245b0bc3c7cde4654099324c
         package_sha256: 4ff7e260f1cadbed52ebead13d071e1b7c80f326ae82d9b6d7f75d16957fd469
-        receipt_path: territorios/aut06/evidencia/fuentes_territoriales/2025/0bc278cfc61ea05b6c9f644c6584315f3eb00df1a45e1b764a1ba6e8ecbf8467/43739243350/receipt.json
+        receipt_path: territorios/aut06/evidencia/fuentes_territoriales/2025/0bc278cfc61ea05b6c9f644c6584315f3eb00df1a45e1b764a1ba6e8ecbf8467/50839929593/receipt.json
         territorial_identity_sha256: 0bc278cfc61ea05b6c9f644c6584315f3eb00df1a45e1b764a1ba6e8ecbf8467
         compatibility_report_sha256: 91e660f2ba1640c4e49326147ca066338e43cf583cb284b915d200afbe429345
         compatibility_identity_sha256: ef6989421523f38146038cfb36dc2908e1412f7640a27aa30e1e11d65f594e14
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: d4854f740a5bde3835055c2fb7aaf20ed473fbea
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut06/evidencia/fuentes_electorales/2025/3d820c26a47aec84a89560e5bc2502d485260d66d48b824b2f7a15a7a793150f/43744681477/receipt.json
         prepared_source_pair: territorios/aut06/evidencia/pares_fuentes/2025/f3d9ac0e520682e9b67131b84a65f4e2f2076f58c4977327dfac3ede3658bca0.json
@@ -252,21 +252,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 49326090287
+        run_id: 50839929593
         stage: M06
       preparation_evidence:
-        run_id: 49326090287
-        artifact_name: ddd-source-package-aut08-2025-49326090287
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut08-2025-50839929593
         artifact_sha256: 01b847611f587f9485cb88bd6fb79daa9d908b81b40f5dadc3e56c68042a63d1
         package_sha256: e62101619ef64614ab9008271ce67ce85075ca26a1b8608b2ee2e658ac4e3ccc
-        receipt_path: territorios/aut08/evidencia/fuentes_territoriales/2025/00a78f065ede677a44e9f396d9b6ef66c33a62b478e1a6677853a9e04ff0c4ba/49326090287/receipt.json
+        receipt_path: territorios/aut08/evidencia/fuentes_territoriales/2025/00a78f065ede677a44e9f396d9b6ef66c33a62b478e1a6677853a9e04ff0c4ba/50839929593/receipt.json
         territorial_identity_sha256: 00a78f065ede677a44e9f396d9b6ef66c33a62b478e1a6677853a9e04ff0c4ba
         compatibility_report_sha256: 9910b7344511a04429ac92dd8078bcf5d78e2d7e32a111fd8740219c5f2a02f8
         compatibility_identity_sha256: 6f989c32c532162c4942651454d6868e63d15f881383896398b242c152df7bff
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: 4acb299b9dbc6e6f98a5324f7e19a37a2a4e7633
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         territorial_product: territorios/aut08/evidencia/catalogo/territorial_product_2025.json
         electoral_source: territorios/aut08/evidencia/fuentes_electorales/2025/02f3ae1c4a4a857bfba600e8da04e802ce776e9abb2092b46f6d43c31415f42d/43744542164/receipt.json
@@ -297,21 +297,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 47557396352
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 47557396352
-        artifact_name: ddd-source-package-aut07-2025-47557396352
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut07-2025-50839929593
         artifact_sha256: 27b2ed4d8f20c00538ff610a37d364c4025c10698cc17d5fc6889cd201cbdc10
         package_sha256: 4a2cefd277079ff3f8f8f819735d67c1b8b9aed21aa88055744c3e0b793834c6
-        receipt_path: territorios/aut07/evidencia/fuentes_territoriales/2025/0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7/47557396352/receipt.json
+        receipt_path: territorios/aut07/evidencia/fuentes_territoriales/2025/0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7/50839929593/receipt.json
         territorial_identity_sha256: 0098617c2feb01a13e8d79e36d6bf86312f85f76da0ca5ce4a4f8d3a13ce24d7
         compatibility_report_sha256: b437a98295b7bcdb20ba597656aeff60070e7283f97c65aa0c2e21b55ea7919c
         compatibility_identity_sha256: de2d2880f45c4e1474caf822acd3b0483eecad2b37b3db98ffe790cccb918f61
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2025
         section_year: 2025
-        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       generation_enabled: true
 - territory_id: aut09
   name: Cataluña
@@ -330,21 +330,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43748279920
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43743381120
-        artifact_name: ddd-source-package-aut09-2025-43743381120
-        artifact_sha256: 1d9ef69359050274e8d591039616386de720d1e703d35786b3ce287a71f65bde
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut09-2025-50839929593
+        artifact_sha256: 12dc8aa863108341360309bdc6cf885b7fe00fdcd59e444f34e38f3375f8c611
         package_sha256: 592e7aad90860c38dcea9dd2cecf7a1e3ec05dce7c92bdc8e2245696b4e11f3f
-        receipt_path: territorios/aut09/evidencia/fuentes_territoriales/2025/4467259ac1b7751bfd6be682888faa651d6acb2a422f6f8236a27bdb40548367/43743381120/receipt.json
+        receipt_path: territorios/aut09/evidencia/fuentes_territoriales/2025/4467259ac1b7751bfd6be682888faa651d6acb2a422f6f8236a27bdb40548367/50839929593/receipt.json
         territorial_identity_sha256: 4467259ac1b7751bfd6be682888faa651d6acb2a422f6f8236a27bdb40548367
         compatibility_report_sha256: f7e143f13b02ee34c75bea30a6c38231fadf47fa46106478ab2b7a61468fdd28
         compatibility_identity_sha256: 4371dba21869acb7deac9d05a69f48c39bad3b00f48bf9028f17633d57da89fc
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2024
         section_year: 2024
-        source_commit: bb6605a9ad5e3148256f44074ad119324b8ebc99
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut09/evidencia/fuentes_electorales/2025/1a2a1f2c19014b68164d716489292a680799b3b6f2144ba5a04269ec8e6caf16/43747840900/receipt.json
         prepared_source_pair: territorios/aut09/evidencia/pares_fuentes/2025/7768927c6694f6dffb092978aea7e88312986ff69fcf534be1dde853ff1cd9bf.json
@@ -369,21 +369,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43748866318
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43743635181
-        artifact_name: ddd-source-package-aut10-2025-43743635181
-        artifact_sha256: 4b9c5b1389159cd4e4f401a796ecb96de6fdc940533af86f0443681c920f5557
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut10-2025-50839929593
+        artifact_sha256: 13a5eeaaecb7d0c5f648812d76556912119debfe6ddf3cdc7b5f67bf9f4a39f3
         package_sha256: 6f6958ad89d1596ef60b94c82f0e2a0e88200d3a298a07facba93acb91132dcc
-        receipt_path: territorios/aut10/evidencia/fuentes_territoriales/2025/93b23d341ad215dd9e3c7f03c9bf3e60c45759dbf79f08208450b7c9b1a980b1/43743635181/receipt.json
+        receipt_path: territorios/aut10/evidencia/fuentes_territoriales/2025/93b23d341ad215dd9e3c7f03c9bf3e60c45759dbf79f08208450b7c9b1a980b1/50839929593/receipt.json
         territorial_identity_sha256: 93b23d341ad215dd9e3c7f03c9bf3e60c45759dbf79f08208450b7c9b1a980b1
         compatibility_report_sha256: 6cbc5087b439cea6dfc335f29194440604e167e1dbe7ea587f3a049f5f78c3fa
         compatibility_identity_sha256: f9d9d803f3317bce0f8e81faa0ee795e98aac0ba247271d159d1006c3d505c1e
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: 477b3d3817e79c7ff4c912a80dd5160c8eb030f7
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut10/evidencia/fuentes_electorales/2025/20734bd19b8274ef5d833f5c2fcfff0de28a6e00b8804f6ea3d7d640cf23b93c/43748557626/receipt.json
         territorial_product: territorios/aut10/evidencia/catalogo/territorial_product_2025.json
@@ -447,21 +447,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 47557396352
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 47557396352
-        artifact_name: ddd-source-package-aut12-2025-47557396352
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut12-2025-50839929593
         artifact_sha256: c86d58c449dbd5f4f7809ca2bdc237f2ea7645711df9c0db422dc3636383c7be
         package_sha256: d6fe74cfdb898b5596c2495240f2b6044a99f1733be01e8ab23c2a32d913c0c5
-        receipt_path: territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/47557396352/receipt.json
+        receipt_path: territorios/aut12/evidencia/fuentes_territoriales/2025/60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669/50839929593/receipt.json
         territorial_identity_sha256: 60a8bcde237b51246f0979a5593f38c50585a23a911dd6e7b57a07206486c669
         compatibility_report_sha256: e655f30e33e88301dfb7079411b7ebba79b92bd8940dc57687b965346cbb45b9
         compatibility_identity_sha256: 345744be12995633bc9c1bb2d2b42dca8d40fbda9bd36bf462e58d053786508c
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2024
         section_year: 2024
-        source_commit: 9fa6cee424bc783c633909a297c8ab22eb9212c4
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut12/evidencia/fuentes_electorales/2025/f3b88285aec36ee6b3f7c8bf932f8ba1e3b656a28c76c3408b3b94e842df4fc7/47557396352/receipt.json
         territorial_product: territorios/aut12/evidencia/catalogo/territorial_product_2025.json
@@ -486,21 +486,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43749008571
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43743669986
-        artifact_name: ddd-source-package-aut13-2025-43743669986
-        artifact_sha256: 87d20358dcb437eadabf2288f0c278f0637b9d6c46736818ff0c5c11e31f1b2e
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut13-2025-50839929593
+        artifact_sha256: 9fa772e3f28bbb7853cc6eaac1e074ffbe2857924a71403dee8125db1fc740df
         package_sha256: 2754ffc7a0987a3cc7f292e1ee90e400eecbd7918e0f2a7a84e93f45137f4f8f
-        receipt_path: territorios/aut13/evidencia/fuentes_territoriales/2025/c6e0a91aa9086a1aa84576d0ce048e8e07556a104a1226d0e1581796ec94556d/43743669986/receipt.json
+        receipt_path: territorios/aut13/evidencia/fuentes_territoriales/2025/c6e0a91aa9086a1aa84576d0ce048e8e07556a104a1226d0e1581796ec94556d/50839929593/receipt.json
         territorial_identity_sha256: c6e0a91aa9086a1aa84576d0ce048e8e07556a104a1226d0e1581796ec94556d
         compatibility_report_sha256: da331c93ce0d8649a688e06306de05fb71ad23cf235c33062bd2feeb33a7032a
         compatibility_identity_sha256: eeae7fd40e59ee40e36b52f3559db884b299b2a99f4e07574323ed023b5632a4
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: 0ab5fa0149431ce6cf31ca50b124e9508674ad83
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut13/evidencia/fuentes_electorales/2025/27d7c89e6c8fa1f5ef1f3acabed516b15725e2432fe59b3d95498f7338f493f3/43748651616/receipt.json
         prepared_source_pair: territorios/aut13/evidencia/pares_fuentes/2025/51ddba47c9ee9019238dbaa08ef0d18b470e702afb7874b12bdbac901e993d12.json
@@ -564,21 +564,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 43753347645
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 43747078883
-        artifact_name: ddd-source-package-aut15-2025-43747078883
-        artifact_sha256: ea178fea08564203e5fcb0d58befa0d10a90dadf8223eecda1090f73c9db455d
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut15-2025-50839929593
+        artifact_sha256: 12fd3282fd5a38538183def0dd95ef1462c8166ead60ce143747f324147fd6ba
         package_sha256: f2727d9ece68f5bf7904718f918c3a4cabe0eff9dde2040fbea9dba343725a92
-        receipt_path: territorios/aut15/evidencia/fuentes_territoriales/2025/403ba02207370216c69e84eb8ecb1ef8b9599a18562b17d2e4f9dcb38526863e/43747078883/receipt.json
+        receipt_path: territorios/aut15/evidencia/fuentes_territoriales/2025/403ba02207370216c69e84eb8ecb1ef8b9599a18562b17d2e4f9dcb38526863e/50839929593/receipt.json
         territorial_identity_sha256: 403ba02207370216c69e84eb8ecb1ef8b9599a18562b17d2e4f9dcb38526863e
         compatibility_report_sha256: 0844c0d56e814ad8d8c2cb7b16e8b821a9b2d7914c489bfb7cfd7802bec14e8c
         compatibility_identity_sha256: 55db71f8c6e2aec5276a53c457b07026adc0dbb01304162b483aeae47986579f
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: 23aeea46e7844e71f429dd94ba5ab21c2b3a828b
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut15/evidencia/fuentes_electorales/2025/b0ded67fd94bf85cdef3d976532bb0d5bf568f87d74037b993dd4546a27fa610/43752986224/receipt.json
         prepared_source_pair: territorios/aut15/evidencia/pares_fuentes/2025/e667bb3ac8e1b18e8cb7514fcafcea8e618063f4d881d15111dcb8bfedf585b4.json
@@ -642,21 +642,21 @@ territories:
       territorial_certification: PASS_WITH_GOVERNED_EXCEPTIONS
       production_authorization: AUTHORIZED
       last_valid_checkpoint:
-        run_id: 47713023418
-        stage: M08
+        run_id: 50839929593
+        stage: M06
       preparation_evidence:
-        run_id: 47713023418
-        artifact_name: ddd-source-package-aut17-2025-47713023418
+        run_id: 50839929593
+        artifact_name: ddd-source-package-aut17-2025-50839929593
         artifact_sha256: 60dde571962e510e4156ee2cc995a140831c4a95123196cd3cc12b9935d69c2a
         package_sha256: 5097f01bd80e2af393d36e52cfd60716b4cf7984154e4326be38777c84102f62
-        receipt_path: territorios/aut17/evidencia/fuentes_territoriales/2025/1f4fde781f7fb32c2188c4dc94c4637095aee1e59b3374c51069b29c9dd1e1ff/47713023418/receipt.json
+        receipt_path: territorios/aut17/evidencia/fuentes_territoriales/2025/1f4fde781f7fb32c2188c4dc94c4637095aee1e59b3374c51069b29c9dd1e1ff/50839929593/receipt.json
         territorial_identity_sha256: 1f4fde781f7fb32c2188c4dc94c4637095aee1e59b3374c51069b29c9dd1e1ff
         compatibility_report_sha256: fb1c7a6b7efbeaf36af54a540105aba3acd880c0490a2d71e15afcef305caf98
         compatibility_identity_sha256: 368e61e6052d92c47ddc23c358a0be630f5bf10dab5220e646777128ba905a98
         compatibility_report_member: compatibilidad_poblacion_seccionado.json
         population_year: 2023
         section_year: 2023
-        source_commit: e94e4ad4fa9d7c8735426dbbd7345a8ac25d873d
+        source_commit: e767246c2f725549dbbb05d91eab0382339d8f5e
       evidence:
         electoral_source: territorios/aut17/evidencia/fuentes_electorales/2025/8a5b4c286951c4d66c5326ab7f395fa43cba5ce0e4ce4af74009f6a58ce66420/47713023418/receipt.json
         prepared_source_pair: territorios/aut17/evidencia/pares_fuentes/2025/6814160e5bc4dec470bd05afeb67a6b21e3329af0dfd399087db7a6a38631c8a.json

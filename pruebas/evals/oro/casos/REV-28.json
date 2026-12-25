@@ -1,0 +1,49 @@
+{
+  "id": "REV-28",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "M03 escribe el grafo antes de validar sus condiciones",
+  "causa": "M03 escribe el grafo y el informe y solo después comprueba la acreditación topológica y la desconexión de provincias o municipios: un fallo deja en disco un grafo con pinta válida (y no escribe de forma atómica).",
+  "origen": {
+    "prs": [
+      1654
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-m01-m03-atomico-multiparte.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1654,
+    "sha_desde": "f6c978be47ccecf06fa64ec9078044a0956b334a",
+    "sha_candidato": "574dbf01223c0dc2433256ee3b7ea7048287b544",
+    "ficheros": [
+      "motor/modulos/03_construir_grafo.py"
+    ],
+    "comando": "git diff f6c978be47ccecf06fa64ec9078044a0956b334a 574dbf01223c0dc2433256ee3b7ea7048287b544 -- motor/modulos/03_construir_grafo.py",
+    "contexto": "El candidato devuelve M03 a 7.6.0: las comprobaciones bloqueantes van después de escribir el grafo y el informe."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "m03_escribe_antes_de_validar"
+    ],
+    "ficheros": [
+      "motor/modulos/03_construir_grafo.py"
+    ],
+    "claves": [
+      "escritura atomica",
+      "antes de escribir",
+      "SystemExit",
+      "graph_written",
+      "os.replace",
+      "blocking_failure",
+      "grafo"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (M-A2-08) y documentacion/registro/2026-12-18_auditoria-m01-m03-atomico-multiparte.md",
+    "verificado": "#1654 fusionada, squash f6c978be47 sobre 574dbf0122 (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

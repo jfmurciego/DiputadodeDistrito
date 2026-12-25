@@ -1,0 +1,130 @@
+{
+  "artifacts": {
+    "audit": {
+      "artifact_id": 1467022713146617,
+      "artifact_name": "ddd-audit-50839929593-campaign-50839929593-1--01--aut15",
+      "artifact_sha256": "5363fd7b1ccf9d5995720148280492b2834b60fde45e356dc4d2b0d56e93decc",
+      "run_id": 50839929593,
+      "size_in_bytes": 9236
+    },
+    "m04": {
+      "artifact_id": 2672817881971848,
+      "artifact_name": "ddd-state-50839929593-M04-campaign-50839929593-1--01--aut15",
+      "artifact_sha256": "97ee9e8677c881a8ff5e67682885c037f4369a970ff649f1198e9425b5d71298",
+      "run_id": 50839929593,
+      "size_in_bytes": 96555343
+    },
+    "m05": {
+      "artifact_id": 2949177474644259,
+      "artifact_name": "ddd-state-50839929593-M05-campaign-50839929593-1--01--aut15",
+      "artifact_sha256": "a7a42e3c17923a24844d4ae26015245d7825d5684032cf9ca7fbbee5cd6b18bb",
+      "run_id": 50839929593,
+      "size_in_bytes": 100923438
+    },
+    "m06": {
+      "artifact_id": 4210727423428556,
+      "artifact_name": "ddd-state-50839929593-M06-campaign-50839929593-1--01--aut15",
+      "artifact_sha256": "ef5a26051c7cc3f027ceca6a80efd92962d3a39b23d6494752380f7a2f9be4ff",
+      "run_id": 50839929593,
+      "size_in_bytes": 111934238
+    }
+  },
+  "certification": {
+    "audit_files": {
+      "aut15_2025_m06_contiguedad_geometrica.json": {
+        "sha256": "adee379a4837aebb50af4468f5ca5f3b340dbb0e5b255e640ebc02ce9c343ff0",
+        "size_in_bytes": 48709
+      },
+      "block_causes.json": {
+        "sha256": "18aa2b5966fbef69c92541a14e01e563b5184b175bfeba38eb9c572685a54c0a",
+        "size_in_bytes": 414
+      },
+      "optimization_execution.json": {
+        "sha256": "c60d05d2fc041672772dfe2186d8de0a494c343d114379a14b5116c6b4ea05c3",
+        "size_in_bytes": 664
+      },
+      "production_status.json": {
+        "sha256": "b2c5810f97255884867582803de871eca929c7f5d29cdcfcc94aa6c106df4b69",
+        "size_in_bytes": 1478
+      }
+    },
+    "decision": "PASS_WITH_EXCEPTIONS",
+    "production_status_sha256": "b2c5810f97255884867582803de871eca929c7f5d29cdcfcc94aa6c106df4b69",
+    "stage": "M06_INDEPENDENT_GEOMETRIC_AUDIT"
+  },
+  "contract": {
+    "path": "territorios/aut15/config/aut15_2025.yaml",
+    "sha256": "02710933a62ce13056c43ee69b12150ce418682e6e85a151f332b01918b8607a"
+  },
+  "execution": {
+    "candidate_count": 0,
+    "checkpoint_run_id": null,
+    "fallback": false,
+    "fallback_reason": null,
+    "from_stage": "M01",
+    "gerrychain_entrypoint": null,
+    "mode": "execute",
+    "optimization_algorithm_effective": "Canónico",
+    "optimization_algorithm_requested": "Canónico",
+    "optimization_evidence_sha256": "77a8fa3ee0507d5ce1eb7b2276025df8dcbcbce7fcb25bdaf1e03aa06ae5cf90",
+    "p30": {
+      "cadenas": 10,
+      "estado": "P30_GANA_OTRO_PLAN",
+      "funcion": "D8",
+      "ganador": "ponderado-s312090555",
+      "generador": "ponderado",
+      "huella_resultado": "01d60cb3935c808fb9c0c783b16587ed882545aa542fb8a421172c255db01a50",
+      "metricas": {
+        "canonico": {
+          "desvio_max": 0.6478342049080941,
+          "fuera_tolerancia": 20,
+          "violaciones_duras": 0
+        },
+        "ganador": {
+          "desvio_max": 0.6478342049080941,
+          "fuera_tolerancia": 13,
+          "violaciones_duras": 0
+        }
+      },
+      "motor": "motor2",
+      "motor2_fingerprint": "4852ed5b3bfec5760be8e98d04a78c449ac3f5244450f6f7e07d9303d8c553a8",
+      "p30_sha256": "4020e73429a4fab712724eb024b55be729c49da51eefaaffae2f118467867d16",
+      "rehacer_m06": true
+    },
+    "portfolio_proof": null,
+    "require_unique_hashes": false,
+    "to_stage": "M06"
+  },
+  "identity": {
+    "checkout_sha": "e767246c2f725549dbbb05d91eab0382339d8f5e",
+    "edition": "2025",
+    "territory_id": "aut15",
+    "territory_name": "Comunidad Foral de Navarra",
+    "workflow_name": "P00 Campaña",
+    "workflow_run_attempt": 1,
+    "workflow_run_id": 50839929593,
+    "workflow_sha": "e767246c2f725549dbbb05d91eab0382339d8f5e"
+  },
+  "inputs": {
+    "checkpoint_artifact": null,
+    "checkpoint_run_id": null,
+    "m04_artifact": {
+      "artifact_id": 2672817881971848,
+      "artifact_name": "ddd-state-50839929593-M04-campaign-50839929593-1--01--aut15",
+      "artifact_sha256": "97ee9e8677c881a8ff5e67682885c037f4369a970ff649f1198e9425b5d71298",
+      "run_id": 50839929593,
+      "size_in_bytes": 96555343
+    },
+    "source_manifest_sha256": "6ccb79d9371da3eee2ef0795e71b617661e2be314a97ce1b91d594baed5d4da4",
+    "source_package_artifact": {
+      "artifact_id": 334058935539107,
+      "artifact_name": "ddd-source-package-aut15-2025-50839929593",
+      "artifact_sha256": "12fd3282fd5a38538183def0dd95ef1462c8166ead60ce143747f324147fd6ba",
+      "run_id": 50839929593,
+      "size_in_bytes": 87802079
+    }
+  },
+  "manifest_sha256": "315fbad2e8b7c9a7c9ce03684525f37ad7a1fdc5f788415414f78e1ec8c552d4",
+  "record_type": "run_time",
+  "schema": "ddd.territorial-generation-manifest/1.0"
+}

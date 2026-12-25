@@ -1,7 +1,7 @@
 {
   "schema": "ddd.puentes-epoca-historico/1.0",
-  "version": "1.0.0",
-  "motivo": "T-400: un puente topológico del contrato base cuyo extremo no existe en el seccionado de la época se traslada a la sección que lo contenía. Cada declaración se ata al seccionado de la elección por sha256 y materializar comprueba que la sección exista y sea del mismo municipio. No añade aristas nuevas fuera de las del contrato base ni habilita generación.",
+  "version": "1.1.0",
+  "motivo": "T-400: un puente topológico del contrato base cuyo extremo no existe en el seccionado de la época se traslada a la sección que lo contenía. Cada declaración se ata al seccionado de la elección por sha256 y materializar comprueba que la sección exista y sea del mismo municipio. No añade aristas nuevas fuera de las del contrato base ni habilita generación. 1.1.0: `anadidos` declara enlaces intramunicipales que el seccionado de la época necesita y el contrato base no trae (mismo tipo `municipal_discontinuity` que Orihuela); solo entre secciones existentes del mismo municipio.",
   "elecciones": {
     "2011-11": {
       "seccionado_sha256": "772ad76b84e1b3bb9293a5595d2ccafa06f21a3a58ccc96a9ec5dadd99e46c4a",
@@ -18,6 +18,18 @@
               "fraccion_contenida": 1.0,
               "medido_con": "interseccion de 3502401010 (seccionado 2019) con las secciones del seccionado 2012, ambos de la provincia 35"
             }
+          }
+        ]
+      },
+      "anadidos": {
+        "03": [
+          {
+            "u": "0301404041",
+            "v": "0301404016",
+            "admin_scope": "municipality:03014",
+            "edge_type": "municipal_discontinuity",
+            "reason": "Alicante: la sección rural 0301404041 queda suelta en el seccionado INE 2012 (22,63 km², a 3.412 m de la sección más cercana del municipio); el ensayo 50614107354 para en M04 porque un municipio no conexo acreditado es atómico y Alicante supera el límite. En el Censo 2011 y en el seccionado 2023 linda con 0301404016, 019, 020 y 044 (3,0, 0,3, 1,2 y 1,4 km de borde): el enlace une con la de mayor borde, 0301404016.",
+            "source": "T-784: MEDIDA_TROZOS del run 50614107354 (medir_trozos_municipio.py, seccionado 2012) y bordes comunes del Censo 2011 y del seccionado 2023"
           }
         ]
       }
