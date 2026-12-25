@@ -118,3 +118,10 @@ Medida con la P00 «Solo el mapa» por tandas del Operador: control sin apagados
 Huellas del control de nac01-nac52 (12 caracteres): ver los logs de P26 de los runs citados (línea `P30 <t>: … huella=`).
 
 **Lectura.** P38 y P39 no cambian ningún mapa en los 51 nac medidos: candidatos a retirar del código. P36 cambia nac01, así que no es retirable por ahora. P40 sigue pendiente (19 territorios, solo en contratos). La segunda PR de retirada debe limitarse a P38 y P39, y solo cuando nac05 y nac33 estén medidos con P38 apagado.
+
+## P38, P39 y P40 en los autonómicos y cierre de P40 (21-22-12)
+
+- **P38 apagado** (run 50870244362; aut01, 02, 04-10, 12-17): huella igual al control en los 15: **A**. aut03 y aut11 no son medibles ni en control (falta el zip de caché m01 en P24).
+- **P39 apagado** (run 50897087777; aut01, 02, 04-10, 12, 14, 15, 16): huella igual al control en los 13: **A**. aut13 y aut17 fallaron en P11 antes del motor y se repiten.
+- **P40 apagado** (run 50931705861): M05 aceptado en todos. Igual al control en aut01, 04, 05, 07, nac07 y nac28 (y antes en nac03, nac11, nac29, aut14 y aut16): **A**. Distinto del control en **aut09** (`8ad7726cdfb2` frente a `1c376e64a620`), **aut10** (`74b58e77b396` frente a `0ac3827a92eb`), **aut12** (`fb632df2062a` frente a `693c402b9d01`), **aut13** (`f5a5af7d4170` frente a `fb0efc1f1f77`) y **aut15** (`5a4aab1c8f0a` frente a `01d60cb3935c`): **B real** en esas cinco.
+- **Lectura.** P38 y P39 son neutros en todo lo medido (PR de retirada #1714). P40 es retirable solo donde sale A (aut01, 04, 05, 07, 14, 16; nac03, 07, 11, 28, 29); no en aut09, 10, 12, 13, 15. nac08, nac36 y aut17 siguen sin medir.
