@@ -16469,6 +16469,13 @@
  "incoherencias": [
   {
    "nivel": "AVISO",
+   "territorio": "aut08",
+   "producto": "M06",
+   "codigo": "COPIA_R2_SOBREESCRITA",
+   "detalle": "run 49326090287: su copia en R2 la sobrescribió el run 50839929593 (ruta `ultimo`); sin copia propia"
+  },
+  {
+   "nivel": "AVISO",
    "territorio": "congreso350_madrid",
    "producto": "r2",
    "codigo": "R2_SIN_PRODUCTO",
@@ -17306,13 +17313,6 @@
    "producto": "201904",
    "codigo": "SIN_CONTRASTE_OFICIAL",
    "detalle": "sin fuente oficial local para contrastar"
-  },
-  {
-   "nivel": "AVISO",
-   "territorio": "aut08",
-   "producto": "M06",
-   "codigo": "SIN_COPIA_R2",
-   "detalle": "run 49326090287: sin copia en R2 (índice orchestracion/archivo_r2.json)"
   }
  ]
 }
