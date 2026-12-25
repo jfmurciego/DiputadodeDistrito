@@ -1,11 +1,11 @@
 <!--
 Nombre: Registro de cambios DDD
-Versión: 1.0.1207
-Fecha: 2026-12-21
-Alcance: T-MEDICION — Barrido de medición de P36, P38 y P39 en los 52 nac
+Versión: 1.0.1208
+Fecha: 2026-12-25
+Alcance: Catálogo de procedencia — aut08 deja de salir como «sin copia en R2»
 Estado: vigente
-Cambios/motivo: entrada documentacion/registro/2026-12-21_claude-medicion-resultados-52.md numerada al fusionar en main (herramientas/numerar_registro.py)
-Anterior: git:5305d946de53d05f4511299e9568d803b709dd46
+Cambios/motivo: entrada documentacion/registro/2026-12-25_claude-project-thread-3c8jb7.md numerada al fusionar en main (herramientas/numerar_registro.py)
+Anterior: git:312f647be58f2c20de76e850fec2ce5f47943794
 -->
 
 ## Índice de entradas por fichero (numeración automática)
@@ -13,6 +13,7 @@ Anterior: git:5305d946de53d05f4511299e9568d803b709dd46
 Cada entrada vive en `docs/registro/`; el número lo asigna el job «Numeración del Registro» al fusionar en `main`.
 
 <!-- indice-registro:inicio -->
+- 1.0.1208 · [2026-12-25 — Catálogo de procedencia — aut08 deja de salir como «sin copia en R2»](registro/2026-12-25_claude-project-thread-3c8jb7.md)
 - 1.0.1207 · [2026-12-21 — T-MEDICION — Barrido de medición de P36, P38 y P39 en los 52 nac](registro/2026-12-21_claude-medicion-resultados-52.md)
 - 1.0.1206 · [2026-12-20 — Auditoría — El informe de licencias dice, producto a producto, de qué fuentes parte cada uno y si su licencia consta, y los avisos nombran las fuentes secundarias (M-A1-06)](registro/2026-12-20_auditoria-informe-licencias.md)
 - 1.0.1205 · [2026-12-20 — Auditoría — Las excepciones al suelo de población y el carácter de simulación del mapa se ven en el visor y en «Qué garantías hay» (M-A6-02)](registro/2026-12-20_auditoria-excepciones-visibles.md)
