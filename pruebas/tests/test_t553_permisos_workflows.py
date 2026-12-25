@@ -31,7 +31,6 @@ PENDIENTES = {
     "p20-distritos.yml": "llamado por la P00",
     "p30-resultados-electorales.yml": "llamado por la P00",
     "p70-archivo.yml": "llamado por la P00",
-    "_reutilizable-puerta-validacion.yml": "llamado por la P00 y la P70",
     "p00-cadena.yml": "P00 Campaña; T-553 no toca la cadena P00/P40",
 }
 

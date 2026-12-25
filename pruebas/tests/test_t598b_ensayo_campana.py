@@ -62,6 +62,9 @@ TOPE_S = 240  # tiempo máximo del ensayo con los N territorios (en CI ~1 min)
 
 @lru_cache(maxsize=None)
 def _doc(nombre: str) -> dict:
+    if nombre == "_reutilizable-puerta-validacion":  # T-655: acción compuesta, en forma de workflow con un job `validar`
+        accion = yaml.safe_load((WF.parent / "actions/puerta-validacion/action.yml").read_text(encoding="utf-8"))
+        return {"jobs": {"validar": {"steps": accion["runs"]["steps"]}}}
     return yaml.safe_load((WF / f"{nombre}.yml").read_text(encoding="utf-8"))
 
 
@@ -76,7 +79,8 @@ def ns(t: str, hueco: str = "01") -> str:
 
 def _fases() -> list[str]:
     cadena = _doc("p00-cadena")
-    return [j["with"]["phase"] for j in cadena["jobs"].values() if "puerta-validacion" in str(j.get("uses", ""))]
+    return [s["with"]["phase"] for j in cadena["jobs"].values() for s in j.get("steps") or []
+            if "puerta-validacion" in str(s.get("uses", ""))]  # T-655: la puerta es un paso con la acción compuesta
 
 
 # Jobs de cada llamada de la cadena (p00-cadena.yml): `acreditar` es preflight_only (hasta pre-M04, hueco 00); `p20` es la

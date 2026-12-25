@@ -989,7 +989,7 @@ class CampaignManagerTests(unittest.TestCase):
             ROOT / ".github/workflows/p00-cadena.yml",  # T-591a-3c: antes la 00
             ROOT / ".github/workflows/p20-distritos.yml",
             ROOT / ".github/workflows/p30-resultados-electorales.yml",
-            ROOT / ".github/workflows/_reutilizable-puerta-validacion.yml",
+            ROOT / ".github/actions/puerta-validacion/action.yml",  # T-655: acción compuesta
         ):
             parsed = yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.BaseLoader)
             self.assertIsInstance(parsed, dict, path)

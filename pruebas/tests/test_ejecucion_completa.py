@@ -14,6 +14,7 @@ Previous: archivo/legacy/tests/test_ejecucion_completa_v1.0.13_20261204.py.
 """
 from __future__ import annotations
 
+from tests._t655 import con as _con_puerta  # T-655: las puertas son pasos con la acción compuesta
 import json
 import tempfile
 from pathlib import Path
@@ -100,7 +101,7 @@ class FullProjectOrchestratorTests(unittest.TestCase):
     # T-591a-3c: retirado `FullProjectOrchestratorTests.test_pull_request_smoke_stops_after_territorial_product_gate` (gemelo: P00NuevaTests.test_pull_request_smoke_stops_after_territorial_product_gate).
 
     def test_validation_gate_contract_exposes_digest_and_spanish_decision(self):
-        gate = (WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8")
+        gate = (ROOT / ".github/actions/puerta-validacion/action.yml").read_text(encoding="utf-8")  # T-655: acción compuesta
         validator = (ROOT / "motor/herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
         self.assertIn("artifact_digest", gate)
         self.assertIn("expected_digest", gate)
@@ -914,8 +915,8 @@ class P00NuevaTests(unittest.TestCase):
         self.assertIn("needs.acreditar.result == 'success'", jobs["p20"]["if"])
         self.assertIn("needs.p20.result == 'success'", jobs["puerta_02"]["if"])
         self.assertIn("needs.cierre_main.outputs.sanos", str(load(P00)["jobs"]["publicar"]))
-        for name in ("puerta_01", "puerta_02", "puerta_03", "puerta_04"):
-            self.assertEqual(jobs[name]["uses"], "./.github/workflows/_reutilizable-puerta-validacion.yml")
+        for name in ("puerta_01", "puerta_02", "puerta_03", "puerta_04"):  # T-655: cada puerta es un job con la acción compuesta
+            self.assertIn("./.github/actions/puerta-validacion", [s.get("uses") for s in jobs[name]["steps"]])
 
     def test_pull_request_smoke_stops_after_territorial_product_gate(self):
         # en la PR no corre la cadena (ni las puertas ni la incorporación); la 03 → 04 exige la 02 → 03.
@@ -925,7 +926,7 @@ class P00NuevaTests(unittest.TestCase):
         self.assertIn("cerrar_p20", jobs["puerta_03"]["needs"])
         self.assertIn("puerta_02", jobs["cerrar_p20"]["needs"])
         self.assertIn("puerta_03", jobs["p30"]["needs"])
-        gate = (WF / "_reutilizable-puerta-validacion.yml").read_text(encoding="utf-8")
+        gate = (ROOT / ".github/actions/puerta-validacion/action.yml").read_text(encoding="utf-8")  # T-655: acción compuesta
         self.assertIn('audit_name="ddd-audit-electoral-$resolved_run_id"', gate)
         self.assertNotIn('audit_name="ddd-audit-$resolved_run_id"\n              audit_name="ddd-audit-electoral-', gate)
 
@@ -968,8 +969,8 @@ class P00NuevaTests(unittest.TestCase):
         dispatch = triggers(P00)["workflow_dispatch"]["inputs"]
         for k in ("reuse_run_id", "reuse_artifact_name", "reuse_artifact_sha256", "reuse_source_sha"):
             self.assertNotIn(k, dispatch)
-        self.assertEqual(jobs["puerta_01"]["with"]["run_id"], "${{ github.run_id }}")
-        self.assertEqual(jobs["puerta_02"]["with"]["run_id"], "${{ github.run_id }}")
+        self.assertEqual(_con_puerta(jobs["puerta_01"])["run_id"], "${{ github.run_id }}")
+        self.assertEqual(_con_puerta(jobs["puerta_02"])["run_id"], "${{ github.run_id }}")
         gate = (ROOT / "motor/herramientas/validar_puerta_ejecucion.py").read_text(encoding="utf-8")
         self.assertIn('phase == "territorial_source"', gate)
         self.assertIn("validate_prepared_package(", gate)

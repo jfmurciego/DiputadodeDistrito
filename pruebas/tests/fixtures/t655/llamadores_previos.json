@@ -1,0 +1,110 @@
+{
+ "p00-cadena": {
+  "puerta_01": {
+   "if": "${{ !cancelled() && needs.p11.result == 'success' }}",
+   "name": "Puerta 01 → 02",
+   "needs": [
+    "plan",
+    "p11"
+   ],
+   "secrets": "inherit",
+   "uses": "./.github/workflows/_reutilizable-puerta-validacion.yml",
+   "with": {
+    "artifact_name": "${{ needs.p11.outputs.artifact_name }}",
+    "artifact_namespace": "${{ needs.plan.outputs.ns }}",
+    "data_edition": "${{ needs.plan.outputs.edition }}",
+    "phase": "territorial_source",
+    "run_id": "${{ github.run_id }}",
+    "source_ref": "${{ github.sha }}",
+    "territory_id": "${{ needs.plan.outputs.territory_id }}"
+   }
+  },
+  "puerta_02": {
+   "if": "${{ !cancelled() && needs.p20.result == 'success' }}",
+   "name": "Puerta 02 → 03",
+   "needs": [
+    "plan",
+    "p11",
+    "acreditar",
+    "p20"
+   ],
+   "secrets": "inherit",
+   "uses": "./.github/workflows/_reutilizable-puerta-validacion.yml",
+   "with": {
+    "artifact_name": "${{ format('ddd-state-{0}-M06-{1}', github.run_id, needs.plan.outputs.ns) }}",
+    "artifact_namespace": "${{ needs.plan.outputs.ns }}",
+    "audit_artifact_name": "${{ format('ddd-audit-{0}-{1}', github.run_id, needs.plan.outputs.ns) }}",
+    "data_edition": "${{ needs.plan.outputs.edition }}",
+    "phase": "territorial_product",
+    "run_id": "${{ github.run_id }}",
+    "source_ref": "${{ github.sha }}",
+    "territory_id": "${{ needs.plan.outputs.territory_id }}"
+   }
+  },
+  "puerta_03": {
+   "if": "${{ !cancelled() && needs.cerrar_p20.result == 'success' && needs.cerrar_p20.outputs.sano == 'true' && needs.plan.outputs.electoral == 'true' && needs.cerrar_p10.outputs.electoral_pendiente != 'true' }}",
+   "name": "Puerta 03 → 04",
+   "needs": [
+    "plan",
+    "p11",
+    "acreditar",
+    "p12",
+    "cerrar_p10",
+    "cerrar_p20"
+   ],
+   "secrets": "inherit",
+   "uses": "./.github/workflows/_reutilizable-puerta-validacion.yml",
+   "with": {
+    "artifact_name": "${{ needs.p12.outputs.artifact_name }}",
+    "artifact_namespace": "${{ needs.plan.outputs.ns }}",
+    "data_edition": "${{ needs.plan.outputs.edition }}",
+    "phase": "electoral_source",
+    "run_id": "${{ github.run_id }}",
+    "source_ref": "${{ github.sha }}",
+    "territory_id": "${{ needs.plan.outputs.territory_id }}"
+   }
+  },
+  "puerta_04": {
+   "if": "${{ !cancelled() && needs.p30.result == 'success' }}",
+   "name": "Puerta 04 → cierre",
+   "needs": [
+    "plan",
+    "p30"
+   ],
+   "secrets": "inherit",
+   "uses": "./.github/workflows/_reutilizable-puerta-validacion.yml",
+   "with": {
+    "artifact_name": "${{ format('ddd-state-{0}-M08-{1}', github.run_id, needs.plan.outputs.ns) }}",
+    "artifact_namespace": "${{ needs.plan.outputs.ns }}",
+    "audit_artifact_name": "${{ format('ddd-audit-electoral-{0}-{1}', github.run_id, needs.plan.outputs.ns) }}",
+    "data_edition": "${{ needs.plan.outputs.edition }}",
+    "phase": "electoral_product",
+    "run_id": "${{ github.run_id }}",
+    "source_ref": "${{ github.sha }}",
+    "territory_id": "${{ needs.plan.outputs.territory_id }}"
+   }
+  }
+ },
+ "p70-archivo": {
+  "validar_m08": {
+   "if": "${{ !cancelled() && needs.acreditar.result == 'success' }}",
+   "name": "Validar semántica del M08 y auditoría electoral",
+   "needs": [
+    "resolver_producto",
+    "acreditar"
+   ],
+   "secrets": "inherit",
+   "uses": "./.github/workflows/_reutilizable-puerta-validacion.yml",
+   "with": {
+    "artifact_name": "${{ (inputs.artifact_name || needs.resolver_producto.outputs.artifact_name) }}",
+    "audit_artifact_name": "${{ format('ddd-audit-electoral-{0}', (inputs.source_run_id || needs.resolver_producto.outputs.source_run_id)) }}",
+    "data_edition": "${{ (inputs.data_edition || needs.resolver_producto.outputs.data_edition) }}",
+    "expected_digest": "${{ (inputs.artifact_sha256 || needs.resolver_producto.outputs.artifact_sha256) }}",
+    "phase": "electoral_product",
+    "run_id": "${{ (inputs.source_run_id || needs.resolver_producto.outputs.source_run_id) }}",
+    "source_ref": "${{ (inputs.source_commit || needs.resolver_producto.outputs.source_commit) }}",
+    "territory_id": "${{ (inputs.territory_id || needs.resolver_producto.outputs.territory_id) }}"
+   }
+  }
+ }
+}

@@ -17,6 +17,7 @@ si no comprueba las claves antes de subir o si la llamada a `almacen_m06_r2 cons
 """
 from __future__ import annotations
 
+from tests._t655 import con as _con_puerta  # T-655: las puertas son pasos con la acción compuesta
 import os
 import stat
 import subprocess
@@ -119,7 +120,7 @@ class _CierreConserva:
                 self.assertFalse(log.exists(), "no debe llegar a conservar")
 
     def test_los_nombres_coinciden_con_los_que_certifica_la_puerta(self):
-        puerta = self.jobs["puerta_02"]["with"]
+        puerta = _con_puerta(self.jobs["puerta_02"])
         self.assertIn(self.PUERTA_ESTADO, puerta["artifact_name"])
         self.assertIn(self.PUERTA_AUDITORIA, puerta["audit_artifact_name"])
 

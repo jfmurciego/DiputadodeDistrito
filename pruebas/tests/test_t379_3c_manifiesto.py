@@ -64,11 +64,11 @@ class Puerta04(unittest.TestCase):
 
     def test_puerta_04_tras_p30_con_el_m08_del_territorio(self):
         j = self.jobs["puerta_04"]
-        self.assertEqual(j["uses"], "./.github/workflows/_reutilizable-puerta-validacion.yml")
+        puerta = next(s for s in j["steps"] if s.get("uses") == "./.github/actions/puerta-validacion")  # T-655: acción compuesta
         self.assertEqual(j["needs"], ["plan", "p30"])
         self.assertIn("!cancelled()", j["if"])
         self.assertIn("needs.p30.result == 'success'", j["if"])
-        w = j["with"]
+        w = puerta["with"]
         self.assertEqual(w["phase"], "electoral_product")
         self.assertEqual(w["artifact_name"], "${{ format('ddd-state-{0}-M08-{1}', github.run_id, needs.plan.outputs.ns) }}")
         self.assertEqual(w["artifact_namespace"], "${{ needs.plan.outputs.ns }}")
@@ -208,7 +208,7 @@ class Equivalencia(unittest.TestCase):
 
     def test_cadena(self):
         from tests import _t598b  # T-598b (cadena 1.8.0), la más reciente: se deshace la primera
-        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t684.deshacer_cadena(_t694.deshacer_cadena(_t721.deshacer_cadena(_t598b.deshacer("p00-cadena", _t754.deshacer(leer(WF / "p00-cadena.yml")))))))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628; T-694; T-721; T-598b
+        nuevo, viejo = _t591b.deshacer_cadena(_t628.deshacer_cadena(_t684.deshacer_cadena(_t694.deshacer_cadena(_t721.deshacer_cadena(_t598b.deshacer("p00-cadena", _t754.deshacer(__import__("tests._t655", fromlist=["x"]).deshacer(leer(WF / "p00-cadena.yml"))))))))), leer(fijo("p00-cadena_1.0.0.yml"))  # T-628; T-694; T-721; T-598b
         d = _t613.deshacer_cadena(copy.deepcopy(nuevo))  # T-613: funciones de la 00
         j = d["jobs"]
         del j["puerta_04"]

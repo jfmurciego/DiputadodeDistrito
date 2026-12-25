@@ -181,6 +181,8 @@ NOMBRES = {"P40 Publicación": "p40-publicacion", "P50 Publicación académica":
 
 def deshacer_auto(doc):
     """Como `deshacer`, reconociendo el workflow por su `name:` (para los cargadores comunes de los tests de equivalencia)."""
+    from tests import _t655  # T-655: la puerta de validación como acción compuesta, la más nueva de la cadena y de P70
+    doc = _t655.deshacer(doc)
     from tests import _t777  # T-777 (P80 1.6.0), la más nueva: «comparativa GerryChain y redist»
     doc = _t777.deshacer(doc)
     from tests import _t754  # T-754: adaptaciones posteriores a la mudanza del motor a motor/ (la primera capa)

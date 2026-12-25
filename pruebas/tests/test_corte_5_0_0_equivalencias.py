@@ -101,7 +101,8 @@ class Equivalencias(unittest.TestCase):
         self.assertEqual(nombres["p70-archivo.yml"], "P70 Archivo")  # T-368
         self.assertEqual(nombres["p90-automatico.yml"], "PAUT Automáticos")  # T-366, T-596 (D-239)
         internos = [n for f, n in nombres.items() if f.startswith("_reutilizable-")]
-        self.assertTrue(internos and all(re.match(r"^Interno · P\d0 ", n) for n in internos), internos)
+        self.assertTrue(all(  # T-655: ya no queda ningún `_reutilizable-` con puerta; los que queden llevan nombre interno
+            re.match(r"^Interno · P\d0 ", n) for n in internos), internos)
 
 
 if __name__ == "__main__":
