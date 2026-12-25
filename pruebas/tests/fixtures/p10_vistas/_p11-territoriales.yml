@@ -1,7 +1,14 @@
 # VISTA DERIVADA de .github/workflows/p10-fuentes.yml (tipo P11); no editar: python pruebas/tests/generar_vistas_p10.py
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de preparación de fuentes
-# VERSIÓN: 1.3.0
+# VERSIÓN: 1.4.0
+# CAMBIOS: 1.4.0 (19-12-2026; consolidación de dos propuestas de la auditoría 18-12 en una sola subida de versión):
+#   M-A1-07: paso «Contraste de la población con el real decreto (M-A1-07; avisa, no bloquea)» en `p11_territoriales`, justo tras «Adquirir y congelar fuentes»: `motor/herramientas/contrastar_poblacion_rd.py` suma la población del INE 65034 recién medida por provincia y la compara con `motor/configuracion/poblacion_oficial_provincias_<año>-01-01.csv` (cifras del real decreto); emite `::warning::` si |Δ| supera 1,5 % por provincia o 0,1 % en España. No bloquea: `continue-on-error: true` y solo corre si `acquire` terminó bien (sin él, no hay población medida).
+#   M-A7-05: los dos `${{ inputs.allow_source_gap_success }}` de los `run:` de `p12_electorales` (pasos `validate` y `outcome`) pasan a la variable `ALLOW_SOURCE_GAP_SUCCESS` del `env:` del paso (inyección de expresiones: lo que marca `motor/herramientas/lint_workflows.py`; el mismo patrón que ya usa el paso final del job). Mismo comportamiento.
+# MOTIVO 1.4.0: M-A1-07 (la población que mide P11 no se contrastaba con el real decreto en cada ejecución) y M-A7-05 (tres `run:` de P10 y P40 interpolaban una entrada dentro del script). Sin cambios de criterio ni de umbrales. Los pasos están sin ejecutar en un run real (ver el registro de cambios del 19-12).
+# ANTERIOR (1.3.1): archivo/legacy/workflows/p10-fuentes_v1.3.1_20261219.yml
+# CAMBIOS: 1.3.1 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`entrada` 10, `p11_resolver` 15, `p11_generation_pending` 30, `p11_resultado` 15, `p12_resolver` 15, `p12_registrar` 60, `p12_resultado` 15 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo.
+# ANTERIOR (1.3.0): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # CAMBIOS: 1.3.0 (histórico de autonómicas, opción A del propietario 12-12): un tipo nuevo de SOLO LECTURA, «Escaños de autonómicas (solo lectura)» (`territorio` = autonomicas-escanos): `motor/herramientas/escanos_autonomicas.py ejecutar` baja los ficheros fijados del Observatorio (del sitio, con la huella de los MANIFEST), suma los escaños de cada elección de las épocas y los deja en el resumen del job. No escribe en R2, en main ni en artefactos; sin secretos de escritura.
 # ANTERIOR (1.2.1): git:277217fadc (sin copia legacy: el límite de la poda T-585 está al tope; recuperable con git show)
 # CAMBIOS: 1.2.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
@@ -191,6 +198,7 @@ jobs:
   resolver:
     name: Resolver preparación desde catálogo
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     outputs:
       territory_id: ${{ steps.resolve.outputs.territory_id }}
       edition: ${{ steps.resolve.outputs.edition }}
@@ -451,6 +459,10 @@ jobs:
         if: ${{ steps.previous.outputs.reused_candidate != 'true' && steps.r2.outputs.desde_r2 != 'true' }}
         run: |
           docker run --rm -v "$PWD:/app" -w /app --entrypoint python ddd-source-preparation:${GITHUB_SHA}             -m herramientas.ejecutar_fuentes_workflow             --declaration "/app/$SOURCE_DECLARATION" --working /app/.ddd-source-package             --checkpoint-out /app/.ddd-source-checkpoint --acquisition-evidence "/app/$EVIDENCE_DIR"             --environment production --acquisition-mode '${{ steps.mode.outputs.mode }}' --root-dir /app
+      - name: "Contraste de la población con el real decreto (M-A1-07; avisa, no bloquea)"
+        if: ${{ steps.acquire.outcome == 'success' }}
+        continue-on-error: true
+        run: python3 motor/herramientas/contrastar_poblacion_rd.py --paquete "$EVIDENCE_DIR" --anio "$POPULATION_YEAR" --resumen "$GITHUB_STEP_SUMMARY"
       - name: "Publicar diagnóstico de adquisición fallida"
         if: "${{ failure() && steps.acquire.outcome == 'failure' }}"
         shell: bash
@@ -607,6 +619,7 @@ jobs:
     if: ${{ always() && needs.resolver.result == 'success' && needs.registrar.result == 'success' && needs.resolver.outputs.persist_state == 'true' }}
     environment: registro
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     outputs:
       prepared_source_ref: ${{ steps.persist.outputs.prepared_source_ref }}
     env:
@@ -744,6 +757,7 @@ jobs:
     needs: [resolver, territoriales, registrar, generation_pending]
     if: ${{ always() }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

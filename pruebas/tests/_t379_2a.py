@@ -19,7 +19,8 @@ def es_registro(env):
 
 def deshacer(nombre, doc):
     """`nombre` sin extensión (p. ej. 'p40-publicacion'). Devuelve una copia con la 2a deshecha."""
-    d = copy.deepcopy(doc)
+    from tests import _a704  # M-A7-04 (auditoría 18-12): lo más nuevo se deshace primero
+    d = copy.deepcopy(_a704.deshacer_nombre(nombre, doc))
     for job in (d.get("jobs") or {}).values():
         env = job.get("environment")
         if es_registro(env):

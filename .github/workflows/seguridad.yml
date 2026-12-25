@@ -1,0 +1,92 @@
+# PROYECTO: Diputado de Distrito
+# FICHERO: seguridad.yml
+# VERSIÓN: 1.0.0
+# FECHA: 2026-12-18
+# ESTADO: candidato
+# ANTERIOR: ninguna (fichero nuevo)
+# CAMBIOS: 1.0.0 (M-A8-19b, auditoría 18-12): fichero nuevo. Informe semanal de seguridad, SOLO LECTURA y sin secretos: `pip-audit` sobre cada
+#   `operacion/requirements*.lock` (sin resolver dependencias: usa las versiones fijadas del lock) y `ruff check --select F,B006,S602` sobre
+#   `motor`, `pruebas` y `.claude`. Modo informe: los hallazgos NO ponen el job en rojo (se vuelcan al log, a los avisos y al resumen del job);
+#   solo falla si la herramienta no se instala o ruff termina con error propio. No sube artefactos, no escribe en main ni en R2.
+# MOTIVO: la auditoría del 18-12 (H-A8-16, M-A8-19b) encontró que la CI no ejecuta ningún auditor de dependencias ni linter: tres avisos
+#   conocidos (geopandas, protobuf, certifi) en cuatro locks y 244 hallazgos de ruff pasaban sin que nada los viera.
+# QUÉ HACE: lunes 05:17 UTC (y a mano con el botón). Permisos `contents: read`; versiones de las herramientas fijadas. No es un control de
+#   la PR ni de `main`: nada lo exige. Para quitar la ejecución semanal basta borrar el bloque `schedule:` (el botón se queda).
+name: P60 Seguridad
+run-name: "P60 · informe de seguridad (pip-audit y ruff)"
+
+on:
+  schedule:
+    - cron: '17 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+
+jobs:
+  informe:
+    name: Informe de seguridad (solo lectura)
+    permissions:
+      contents: read
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@5fda3b95a4ea91299a34e894583c3862153e4b97 # v7.0.0
+        with:
+          python-version: '3.11'
+      - name: Instalar pip-audit y ruff (versiones fijadas)
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pip install --disable-pip-version-check -q pip-audit==2.10.1 ruff==0.17.8
+      - name: pip-audit sobre los lock de operacion/ (informe)
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          total=0
+          con_avisos=0
+          for lock in operacion/requirements*.lock; do
+            total=$((total + 1))
+            rc=0
+            echo "::group::pip-audit $lock"
+            pip-audit -r "$lock" --no-deps --disable-pip --progress-spinner off || rc=$?
+            echo "::endgroup::"
+            if [[ "$rc" -ne 0 ]]; then
+              con_avisos=$((con_avisos + 1))
+              echo "::warning::pip-audit: $lock termina con código $rc (avisos de vulnerabilidades o error de la herramienta; ver su grupo del log)"
+            fi
+          done
+          if [[ "$total" -eq 0 ]]; then
+            echo "::error::No hay operacion/requirements*.lock que revisar"
+            exit 1
+          fi
+          echo "RESUMEN_PIP_AUDIT locks=$total con_avisos_o_error=$con_avisos"
+          { echo "### pip-audit"; echo "Locks revisados: $total; con avisos o error: $con_avisos (detalle en el log del job)."; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+      - name: ruff sobre el código (informe)
+        shell: bash
+        run: |
+          set -euo pipefail
+          salida="${RUNNER_TEMP:-/tmp}/ruff.txt"
+          rc=0
+          ruff check --select F,B006,S602 --output-format concise --exit-zero motor pruebas .claude > "$salida" || rc=$?
+          if [[ "$rc" -ne 0 ]]; then
+            cat "$salida"
+            echo "::error::ruff termina con código $rc (error de la herramienta, no hallazgos)"
+            exit 1
+          fi
+          total=$({ grep -cE ': [A-Z]+[0-9]+ ' "$salida" || true; })
+          echo "::group::ruff: hallazgos por regla"
+          { grep -oE ': [A-Z]+[0-9]+ ' "$salida" || true; } | sort | uniq -c | sort -rn
+          echo "::endgroup::"
+          echo "::group::ruff: los primeros 200 hallazgos"
+          head -n 200 "$salida"
+          echo "::endgroup::"
+          echo "RESUMEN_RUFF hallazgos=$total"
+          { echo "### ruff (F, B006, S602)"; echo "Hallazgos: $total (detalle en el log del job)."; } >> "${GITHUB_STEP_SUMMARY:-/dev/null}"

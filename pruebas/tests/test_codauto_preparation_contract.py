@@ -145,6 +145,7 @@ class CodautoPreparationContractTests(unittest.TestCase):
                 "p50-publicacion-academica.yml",  # T-370: P50 Publicación académica
                 "p70-archivo.yml",  # T-368: P70 Archivo (poda, recuperación, archivo diario y composición M06)
                 "p80-verificacion-motor.yml",  # T-369: P80 Verificación del motor
+                "seguridad.yml",  # M-A8-19b (auditoría 18-12): P60 Seguridad, informe semanal de solo lectura
             ],
         )
 

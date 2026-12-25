@@ -1,5 +1,7 @@
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.6.0
+# VERSIÓN: 1.6.1
+# CAMBIOS: 1.6.1 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`resolver` 15, `publicar` 60, `zenodo` 60, `registrar_doi` 30 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo.
+# ANTERIOR (1.6.0): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
 # ANTERIOR: archivo/legacy/workflows/p50-publicacion-academica_v1.5.0_20261205.yml
 # CAMBIOS 1.6.0: T-554 (D-287, excepción a D-127): publicar de verdad (destino `Zenodo`: Release pública, atestación de Sigstore y depósito con DOI) exige antes la
 #   confirmación de un revisor humano: job nuevo `confirmar` (entorno `irreversible`, sin secretos ni permisos) que `publicar` y `zenodo` necesitan con
@@ -76,6 +78,7 @@ jobs:
   resolver:
     name: Resolver territorios y versión
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
     outputs:
@@ -147,6 +150,7 @@ jobs:
     needs: [resolver, confirmar]
     if: ${{ !cancelled() && needs.resolver.result == 'success' && needs.resolver.outputs.modo == 'nueva' && (inputs.destino != 'Zenodo' || needs.confirmar.result == 'success') }}   # al retomar no se crea nada: ni paquete ni Release
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     environment: publicacion          # entorno de la versión anterior, sin cambios
     permissions:
       contents: write                 # crear la Release
@@ -266,6 +270,7 @@ jobs:
     # nueva: tras `publicar`; retomar: `publicar` se salta y se deposita la Release ya creada
     if: ${{ !cancelled() && needs.resolver.result == 'success' && (inputs.destino != 'Zenodo' || needs.confirmar.result == 'success') && (needs.publicar.result == 'success' || (needs.publicar.result == 'skipped' && needs.resolver.outputs.modo == 'retomar')) }}
     runs-on: ubuntu-latest
+    timeout-minutes: 60
     environment: publicacion          # el mismo entorno; aquí viven ZENODO_TOKEN y ZENODO_SANDBOX_TOKEN
     permissions:
       contents: read                  # solo leer la Release y el repositorio: sin escritura ni OIDC
@@ -350,6 +355,7 @@ jobs:
     if: ${{ !cancelled() && needs.zenodo.result == 'success' && inputs.destino == 'prueba' }}
     environment: registro             # secretos de la app de registro (exenta en `proteger-main`)
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     permissions:
       contents: write                 # solo para el commit de doi_versiones.json en main
     env:

@@ -1,6 +1,12 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de publicación
-# VERSIÓN: 1.14.0
+# VERSIÓN: 1.15.3
+# CAMBIOS: 1.15.3 M-A7-04 (auditoría 18-12): `timeout-minutes` en los jobs que no lo tenían (`resolver` 15, `preparar` 30, `publicar` 90, `subir_r2` 60 min); ningún otro cambio de comportamiento. Valor = máximo observado en 14 días (a7) con margen amplio; no se recorta ningún job largo. Además, en el paso que construye el sitio candidato, antes de validar el paquete de datos abiertos: `pip install shapely==2.1.1` (el mismo pin de operacion/requirements.lock) y `export DDD_EXIGIR_GEOMETRIA=1`, para que la puerta geométrica de la auditoría (PR «puerta geométrica», M-A6-04) corra completa y falle sin shapely. Requiere esa PR fusionada antes; sin ella la variable no la lee nadie.
+# ANTERIOR (1.15.2): git:9fb2ffbf (sin copia legacy: el límite de la poda T-585 está al tope, 225 de 225; recuperable con git show)
+# CAMBIOS: 1.15.2: datos abiertos reutilizables en el sitio: tras materializar, `paquete_datos_abiertos.py empaquetar` (datapackage.json con licencia y sha256 por fichero, votos por partido, JSON-LD en index.html) y `validar` (falla el paso si no cuadra con INDEX.json).
+# CAMBIOS 1.15.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+# CAMBIOS 1.15.0: T-746b: el resumen de la subida a R2 (`Resumen de la subida a R2 (T-510)`) sale con 1 cuando algún paso no terminó bien (antes solo avisaba con `::error::R2_SUBIDA_FALLIDA` y el job quedaba en `success`: run con TERRITORIOS_DESAPARECEN en `datos_web` dado por bueno). Pages ya está desplegada y no se ve afectada: solo cambia el color del job. Los pasos de la subida siguen con `continue-on-error` (el resumen necesita su resultado y `web_r2` depende de `datos_web`). El resto, idéntico.
+# ANTERIOR: archivo/legacy/workflows/p40-publicacion_v1.15.1_20261212.yml
 # CAMBIOS 1.14.0: T-598b (D-233, D-242, D-253, D-256): sin artefactos de Actions. Cada producto va a R2 en el mismo job con
 #   motor/herramientas/producto_r2.py (`ci-productos/territorial/<run>/<nombre>.tar.gz`, el mismo nombre que tenía el artefacto, sin el
 #   intento) y su identidad: el sha256 del índice canónico (ruta + sha256 de cada fichero, ordenado; no depende de la compresión).
@@ -157,10 +163,14 @@ permissions:  # T-677 (T-554): por defecto, lectura; cada job declara lo que nec
   contents: read
   actions: read
 
+env:
+  PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}/pruebas
+
 jobs:
   resolver:
     name: Resolver qué se publica
     runs-on: ubuntu-24.04
+    timeout-minutes: 15
     permissions:
       contents: read
       actions: read
@@ -262,6 +272,7 @@ jobs:
       actions: read
     environment: ${{ (github.event_name == 'workflow_dispatch' && github.actor != 'github-actions[bot]' && github.actor != 'ddd-registro[bot]' && (github.workflow == 'P40 Publicación' || contains(github.workflow_ref, '/.github/workflows/p00-campana.yml@'))) && 'produccion' || 'registro' }}  # T-379 PR 2a (D-162): robots con `registro`; T-41: clic del propietario solo en disparo manual humano
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     concurrency:
       group: ddd-shared-operational-state
       cancel-in-progress: false
@@ -340,11 +351,12 @@ jobs:
       artefacto_pages: github-pages-${{ github.run_attempt }}
       desplegado: ${{ steps.deployment.outcome }}  # T-535: `subir_r2` en «Volver a la anterior»
     runs-on: ubuntu-24.04
+    timeout-minutes: 90
     env:
       GH_TOKEN: ${{ github.token }}
       PRODUCTION_RUN_ID: ${{ needs.preparar.outputs.production_run_id || '' }}
       TARGET_PAGE: ${{ inputs.target_page || inputs.pagina_publicar || 'Sitio completo' }}
-      PYTHONPATH: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
       PUBLICATION_REGISTRY: motor/orchestracion/publicaciones_visor.json
       RETENCION_VERSIONES_WEB_DIAS: 14  # T-535 / D-232 / D-233: días que se guardan en R2 las versiones de la web (alcance de «Volver a la anterior»); ÚNICO sitio del número
     steps:
@@ -761,6 +773,10 @@ jobs:
           python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json
           python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --comprobar
           python motor/herramientas/generar_datos_abiertos.py --registro /tmp/publicaciones_visor.candidate.json --materializar /tmp/site-candidate/datos
+          python motor/herramientas/paquete_datos_abiertos.py empaquetar /tmp/site-candidate/datos
+          python -m pip install --disable-pip-version-check shapely==2.1.1
+          export DDD_EXIGIR_GEOMETRIA=1
+          python motor/herramientas/paquete_datos_abiertos.py validar /tmp/site-candidate/datos
           python motor/herramientas/catalogo_procedencia_publico.py --salida /tmp/site-candidate/datos/catalogo_procedencia.json
           cp web/visor/nacional/index.html web/visor/nacional/nacional.js web/visor/nacional/styles.css /tmp/site-candidate/nacional/
           cp -R web/visor/v2/. /tmp/site-candidate/v2/
@@ -1037,13 +1053,13 @@ jobs:
           }
           cp /tmp/publicaciones_visor.candidate.json "$PUBLICATION_REGISTRY"
           # Registro, resultados ligeros y datos abiertos van juntos: INDEX.json nunca queda desfasado del registro.
-          [[ -z "$(git status --porcelain -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion)" ]] && exit 0
+          [[ -z "$(git status --porcelain -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos motor/datos/composicion)" ]] && exit 0
           [[ "$GITHUB_REF_NAME" == "main" ]] || {
             echo "::error::Las promociones publicables sólo pueden persistirse desde main."; exit 45;
           }
           git config user.name github-actions
           git config user.email github-actions@github.com
-          git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos datos/composicion
+          git add -A -- "$PUBLICATION_REGISTRY" datos/resultados datos/abiertos motor/datos/composicion
           git commit -m "chore: registrar activos persistentes del visor"
           for attempt in 1 2 3; do
             if git pull --rebase origin main && git push origin HEAD:main; then
@@ -1141,6 +1157,7 @@ jobs:
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && (needs.publicar.outputs.registro_persistido == 'success' || (needs.resolver.outputs.modo == 'volver' && needs.publicar.outputs.desplegado == 'success')) }}  # T-535
     environment: publicacion
     runs-on: ubuntu-24.04
+    timeout-minutes: 60
     permissions:
       contents: read
       actions: read
@@ -1149,7 +1166,7 @@ jobs:
       cancel-in-progress: false
       queue: max
     env:
-      PYTHONPATH: ${{ github.workspace }}
+      PYTHONPATH: ${{ github.workspace }}/motor:${{ github.workspace }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -1250,4 +1267,5 @@ jobs:
             msg="R2_SUBIDA_FALLIDA: la subida a R2 no terminó (recibir=${RECIBIR:-?}, desempaquetar=${SITIO:-?}, datos=${DATOS:-?}, web=${WEB:-?}). Pages está publicada y NO se ve afectada; R2 conserva su índice anterior."
             echo "::error::$msg"
             echo "- **Error:** $msg" >> "$GITHUB_STEP_SUMMARY"
+            exit 1  # T-746b: el job no puede quedar en verde si la subida no terminó (Pages ya está desplegada y no cambia)
           fi

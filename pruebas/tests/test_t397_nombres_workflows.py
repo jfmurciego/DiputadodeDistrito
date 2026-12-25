@@ -25,6 +25,7 @@ class NombresWorkflows(unittest.TestCase):
         "p30-resultados-electorales.yml": "P30 Resultados electorales", "p40-publicacion.yml": "P40 Publicación",
         "p50-publicacion-academica.yml": "P50 Publicación académica", "p70-archivo.yml": "P70 Archivo",
         "p80-verificacion-motor.yml": "P80 Verificación del motor",
+        "seguridad.yml": "P60 Seguridad",  # M-A8-19b (auditoría 18-12)
         "p00-campana.yml": "P00 Campaña",  # T-379 PR 3 (diseño T-378 §9: mismo nombre que la 00 mientras convivan)
     }
     SIN_BOTON = {
