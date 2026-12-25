@@ -2,7 +2,7 @@
 # FICHERO: p80-verificacion-motor.yml
 # VERSIÓN: 1.7.0
 # CAMBIOS: 1.7.0 (T-522): en el job de competición, las dependencias de las cadenas, la competición del motor 2 y los indicadores corren en el runner con CPython 3.13.18 y requirements.lock (como el paso P26 de P20) y no en la imagen 3.11: el lock del laboratorio pide scipy 1.18.1 (Python >= 3.12) y «Dependencias de las cadenas» fallaba. Las entradas y M01-M05 siguen en la imagen; pasos, permisos y productos, idénticos. Sin tocar locks.
-# ANTERIOR (1.7.0): archivo/legacy/workflows/p80-verificacion-motor_v1.6.0_20261220.yml
+# ANTERIOR (1.7.0): git:db91d4a78 (sin copia legacy: el límite de la poda está al tope; recuperable con git show)
 # CAMBIOS 1.6.0 (T-777): alcance nuevo «comparativa GerryChain y redist» en el job de solo lectura `comparar_p30` (pasos condicionados; sin job ni llaves nuevas): baja el estado M06 de cada par territorio:run, exporta el caso (`exportar_caso_comparativa.py`) y compara el plan canónico con una cadena ReCom de GerryChain y, si la imagen tuviera R con redist, con SMC (`p80_comparativa.sh`). No escribe en R2 ni en main. Los demás alcances, idénticos.
 # ANTERIOR (1.5.0): archivo/legacy/workflows/p80-verificacion-motor_v1.5.0_20261207.yml
 # CAMBIOS 1.5.0: 1.5.0 (T-754, D-295): alcance nuevo «huellas del motor» en el job de solo lectura `comparar_p30` (condición c; sin job ni llaves nuevas: pasos condicionados al alcance; volcado de huellas de la rama y de main, mudanza huellas/blobs y checkpoints de R2 con `comparar_huellas_motor.py`); rutas de datos con motor/. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
