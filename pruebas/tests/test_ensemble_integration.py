@@ -1,15 +1,22 @@
 """
 PROYECTO: Diputado de Distrito
 PRUEBA: integración ensemble / GerryChain
-VERSIÓN: 1.2.2
-FECHA: 2026-11-12
+VERSIÓN: 1.2.4
+FECHA: 2026-12-18
 CAMBIO: mantiene GerryChain como capacidad reutilizable interna y comprueba que
 no reaparece como control en la interfaz productiva de cuatro campos.
 MOTIVO: separar producción territorial de la generación de alternativas sin
 modificar el contrato ni la ejecución interna de GerryChain.
 CAMBIOS 1.2.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
+CAMBIOS 1.2.3 (M-A8-07): los dos tests con GerryChain real se saltan si GerryChain no está instalado, no es compatible con la pila
+  del entorno (se importa de verdad, no solo `find_spec`) o la galería del ensemble no encuentra su vendor (`gallery._VENDOR`
+  apunta a la carpeta del visor anterior a la mudanza T-762, hoy vacía; mudanza_mapa.json: «no se toca»). Antes daban error.
 CAMBIOS 1.2.2 (T-730): marca «# foto» / copia congelada.
-ANTERIOR: archivo/legacy/tests/test_ensemble_integration_v1.2.1_20261205.py
+CAMBIOS 1.2.4 (M-A3-20): el `Contract` de `test_component_graph_detects_multipart_discontinuity…` declara suelo, techo y atomicidad
+  (0,80/1,75/1,75, los valores que antes recibía por defecto): `Contract` ya no los hereda en silencio. Nada más cambia.
+ANTERIOR: archivo/legacy/tests/test_ensemble_integration_v1.2.3_20261218.py
+ANTERIOR (1.2.3): archivo/legacy/tests/test_ensemble_integration_v1.2.2_20261218.py
+ANTERIOR (1.2.2): archivo/legacy/tests/test_ensemble_integration_v1.2.1_20261205.py
 """
 from __future__ import annotations
 
@@ -30,6 +37,24 @@ MATRIX = ROOT / "motor/herramientas" / "exportar_matriz_ensemble.py"
 RUN_KEY = ROOT / "motor/herramientas" / "calcular_clave_ensemble.py"
 PREPARE_M04 = ROOT / "motor/herramientas" / "preparar_m04_ensemble.py"
 EXPECTED_COMARCA_HASH = "ac750499cc180c1241465a42b089044cd3095850b078113bc900b1a33538899a"
+
+
+def gerrychain_utilizable() -> tuple[bool, str]:
+    """(utilizable, motivo). Instalado no basta: `gerrychain.graph` importa geopandas al cargar (falla con una pila incompatible)
+    y el runner real copia el vendor de MapLibre en la galería (`gallery._VENDOR`)."""
+    if importlib.util.find_spec("gerrychain") is None:
+        return False, "GerryChain no instalado"
+    try:
+        import gerrychain.graph  # noqa: F401
+    except Exception as exc:  # noqa: BLE001  (ImportError, AttributeError, ValueError…: pila incompatible)
+        return False, f"GerryChain incompatible con las librerías instaladas ({type(exc).__name__})"
+    from ddd_ensemble import gallery
+    if not gallery._VENDOR.is_dir():
+        return False, "la galería del ensemble no encuentra su vendor (gallery._VENDOR)"
+    return True, ""
+
+
+GC_UTILIZABLE, GC_MOTIVO = gerrychain_utilizable()
 
 
 def write_fixture(root: Path) -> Path:
@@ -130,6 +155,9 @@ class IntegratedRunnerTests(unittest.TestCase):
         contract = Contract(
             k=1,
             target_tolerance_ratio=1.0,
+            population_floor_ratio=0.80,
+            population_cap_ratio=1.75,
+            municipality_atomicity_limit_ratio=1.75,
             require_single_province=False,
             require_municipality_discipline=False,
             preserve_closed_urban=False,
@@ -171,7 +199,7 @@ class IntegratedRunnerTests(unittest.TestCase):
             (ROOT / "motor/territorios/aut02/config/continuidad_geometrica_2025.json").is_file()
         )
 
-    @unittest.skipUnless(importlib.util.find_spec("gerrychain"), "GerryChain no instalado")
+    @unittest.skipUnless(GC_UTILIZABLE, GC_MOTIVO)
     def test_real_recom_candidate_manifests(self):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)
@@ -192,7 +220,7 @@ class IntegratedRunnerTests(unittest.TestCase):
                 self.assertEqual(manifest["population_total"], 40.0)
                 self.assertTrue(manifest["hard_constraints_pass"])
 
-    @unittest.skipUnless(importlib.util.find_spec("gerrychain"), "GerryChain no instalado")
+    @unittest.skipUnless(GC_UTILIZABLE, GC_MOTIVO)
     def test_end_to_end_and_resume(self):
         with tempfile.TemporaryDirectory() as raw:
             root = Path(raw)

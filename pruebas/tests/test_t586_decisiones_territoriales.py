@@ -1,9 +1,11 @@
 """T-586 — provincias del Congreso con población y seccionado INE 2025 fijados por la decisión registrada (vía b).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-11-30 · ESTADO: candidato
+VERSIÓN: 1.0.2 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.0.2 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-ANTERIOR: ninguna (fichero nuevo)
+ANTERIOR: archivo/legacy/tests/test_t586_decisiones_territoriales_v1.0.1_20261218.py
+ANTERIOR (1.0.1): ninguna (fichero nuevo)
 QUÉ PRUEBA: la comprobación de años lee las decisiones registradas (sin territorios en el código); las 52 filas validan
   con 2025/2025 y la elección de 2026; el plan «desde el principio» de Soria, Cádiz y Madrid no se bloquea; cada
   provincia usa el contrato `nacNN_2025.yaml` (edición del proyecto); el par lo fija la decisión aunque la evidencia
@@ -59,12 +61,14 @@ class Configuracion(unittest.TestCase):
             self.assertEqual(t["population_reference_date"], "2025-01-01", tid)
             self.assertEqual(t["territorial_reference_decision"], "CONGRESO-20261111-PAIR-2025", tid)
 
+    # foto: 2026-12-18 edición del proyecto 2025 (decisión del propietario D-231/D-236): las 52 fuentes_oficiales.yaml declaran población y sección 2025; cambia solo por decisión
     def test_fuentes_de_las_52_en_2025(self):
         for tid in NAC:
             f = yaml.safe_load((ROOT / f"motor/territorios/{tid}/config/fuentes_oficiales.yaml").read_text(encoding="utf-8"))
             self.assertEqual((f["territory"]["population_year"], f["territory"]["section_year"]), (2025, 2025), tid)
             self.assertIn("inputs/seccionado_2025.zip", yaml.safe_dump(f), tid)
 
+    # foto: 2026-12-18 edición del proyecto 2025 (decisión del propietario D-231/D-236): matriz project_edition y rutas <id>_2025.yaml; cambia solo por decisión
     def test_cada_provincia_usa_el_contrato_de_la_edicion_del_proyecto(self):
         """El catálogo y la adquisición usan `<id>_<edición>.yaml` con la edición del proyecto ('2025'); la
         preparación lo rematerializa con las fuentes 2025. Los `nacNN_2026.yaml` de T-225 no los lee la ejecución."""
@@ -78,6 +82,7 @@ class Configuracion(unittest.TestCase):
 
 
 class PlanEnSeco(unittest.TestCase):
+    # foto: 2026-12-18 edición del proyecto 2025 (decisión del propietario D-231/D-236): el plan de Soria, Cádiz y Madrid usa población y sección 2025; cambia solo por decisión
     def test_soria_cadiz_y_madrid_desde_el_principio_no_se_bloquean(self):
         for tid in ("nac42", "nac11", "nac28"):  # Cádiz y Madrid cambian de escaños en 2026
             o = plan(ROOT, tid)

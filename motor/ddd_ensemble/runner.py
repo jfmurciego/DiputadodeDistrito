@@ -14,6 +14,7 @@ from ddd_core.m05_gerrychain_engine import (
     Weights,
     adapt_files,
     load_comarca_lookup,
+    require_contract_limits,
 )
 from ddd_ensemble.candidate_metrics import measure_candidate
 from ddd_ensemble.ensemble_assembler import assemble
@@ -28,6 +29,7 @@ from ddd_ensemble.prepared_bundle import validate_prepared_bundle
 from ddd_ensemble.statistical_quality import (
     ChainQualityError,
     DegeneracyPolicy,
+    MixingPolicy,
     StatisticalSamplingPolicy,
     aggregate_statistical_results,
     run_statistical_gerrychain,
@@ -65,6 +67,8 @@ def load_config(path: str) -> tuple[dict[str, Any], Path]:
             raise ValueError(f"Falta {key} en la configuración")
     if config["engine"].get("id") != "gerrychain_recom":
         raise ValueError("Este candidato solo admite el motor gerrychain_recom")
+    # M-A3-20: suelo, techo y atomicidad los declara el contrato del territorio; sin ellos no hay plan ni candidatos (falla cerrado).
+    require_contract_limits(config["contract"])
     return config, config_path.parent
 
 
@@ -210,6 +214,7 @@ def adapt(config: dict[str, Any], base: Path, report_path: Path | None = None):
 
 def contract(config: dict[str, Any]) -> Contract:
     values = config["contract"]
+    require_contract_limits(values)
     allowed = Contract.__dataclass_fields__.keys()
     return Contract(**{key: values[key] for key in allowed if key in values})
 
@@ -220,6 +225,21 @@ def _degeneracy_policy(config: dict[str, Any]) -> DegeneracyPolicy:
         min_unique_state_ratio=float(values.get("min_unique_state_ratio", 0.10)),
         max_self_loop_rate=float(values.get("max_self_loop_rate", 0.90)),
         require_full_length=bool(values.get("require_full_length", True)),
+    )
+
+
+def _mixing_policy(config: dict[str, Any]) -> MixingPolicy:
+    """M-A3-08: `statistical.mixing` (opcional). Los umbrales no tienen valor por defecto; una clave desconocida falla."""
+    values = config.get("statistical", {}).get("mixing", {})
+    unknown = sorted(set(values) - {"burn_in_steps", "rhat_max", "ess_min", "autocorrelation_lag1_max"})
+    if unknown:
+        raise ValueError(f"statistical.mixing: claves desconocidas {unknown}")
+    optional = lambda key: None if values.get(key) is None else float(values[key])  # noqa: E731
+    return MixingPolicy(
+        burn_in_steps=int(values.get("burn_in_steps", 0)),
+        rhat_max=optional("rhat_max"),
+        ess_min=optional("ess_min"),
+        autocorrelation_lag1_max=optional("autocorrelation_lag1_max"),
     )
 
 
@@ -392,12 +412,13 @@ def run_candidates(
     return {"executed": executed, "skipped": skipped, "failed": failed}
 
 
-def finish(output: Path, shortlist_size: int) -> dict[str, Any]:
+def finish(output: Path, shortlist_size: int, mixing_policy: MixingPolicy | None = None) -> dict[str, Any]:
     summary = assemble(str(plan_path(output)), str(output / "results"), shortlist_size)
     statistical = aggregate_statistical_results(
         output / "results",
         candidate_count_expected=int(summary["candidate_count_expected"]),
         candidate_gallery_count=int(summary["candidate_count_valid"]),
+        mixing_policy=mixing_policy,
     )
     summary["statistical_ensemble"] = {
         "schema": statistical["schema"],
@@ -438,7 +459,9 @@ def main() -> None:
     if args.mode in ("run", "all"):
         result["run"] = run_candidates(config, base, output, plan, args.profile)
     if args.mode in ("assemble", "all"):
-        result["summary"] = finish(output, int(config.get("ensemble", {}).get("shortlist_size", 10)))
+        result["summary"] = finish(
+            output, int(config.get("ensemble", {}).get("shortlist_size", 10)), _mixing_policy(config)
+        )
     _write(output / "last-run.json", result)
     print(json.dumps(result, ensure_ascii=False, indent=2))
     code = exit_code_for(result, args.allow_partial)

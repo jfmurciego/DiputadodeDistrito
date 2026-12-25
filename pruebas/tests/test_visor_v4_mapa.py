@@ -1,7 +1,8 @@
 """V4 · Explorar (T-423): la V3 completa dentro de la V4 con la capa «Doble vuelta».
 
-VERSIÓN: 2.3.2 · FECHA: 2026-12-01 · ESTADO: candidato
-CAMBIOS: 2.3.2 (T-604): `web/visor/v4/mapa/datos.json` ya no es inerte: lleva la dirección del índice de datos (la guarda de vacío vive en test_visor_v4_datos_json).
+VERSIÓN: 2.4.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 2.4.0 (M-A6-03, auditoría 18-12): la V4 retira la capa `prov-label` y la casilla `#labels` (el estilo no tiene `glyphs`: la capa nunca pintó y MapLibre daba un error en cada carga); la V3 no cambia y los conserva. Motivo del ajuste: lo exigía la lista de capas e ids de la V3, que ya no es la de la V4.
+  2.3.2 (T-604): `web/visor/v4/mapa/datos.json` ya no es inerte: lleva la dirección del índice de datos (la guarda de vacío vive en test_visor_v4_datos_json).
   2.3.1 (T-594): nueva huella de web/visor/v3/index.html, cuyo único cambio es la nota del padrón 2026 aprobada (D-236;
   la fija test_t206_texto_padron_2026); el resto de huellas de la V3, igual.
   2.3.0 (T-506): vuelve la galería de fotos al panel (territory-gallery, gallery-title); ya no es id retirado.
@@ -10,7 +11,7 @@ CAMBIOS: 2.3.2 (T-604): `web/visor/v4/mapa/datos.json` ya no es inerte: lleva la
   2.0.0 (T-423): el mapa simple de T-413 (SVG, un territorio cada vez) se retira; se prueba que la V4 contiene todas las capas,
   niveles, controles y paneles de la V3 (incluida la sección censal), que la capa de doble vuelta cubre los 52 nac (prueba JS), que la V3
   publicada no cambia (sha256 literales de main) y que los datos de ejemplo siguen saliendo igual de la herramienta.
-ANTERIOR: archivo/legacy/tests/test_visor_v4_mapa_v2.3.1_20261130.py (2.3.1: archivo/legacy/tests/test_visor_v4_mapa_v2.3.0_20261130.py; 2.3.0: 2.2.0: archivo/legacy/tests/test_visor_v4_mapa_v2.2.0_20261125.py; 2.1.0: archivo/legacy/tests/test_visor_v4_mapa_v2.1.0_20261124.py; 2.0.0: archivo/legacy/tests/test_visor_v4_mapa_v2.0.0_20261119.py); 1.0.0 en el historial de git.
+ANTERIOR: archivo/legacy/tests/test_visor_v4_mapa_v2.3.2_20261201.py (2.3.2: archivo/legacy/tests/test_visor_v4_mapa_v2.3.1_20261130.py; 2.3.1: archivo/legacy/tests/test_visor_v4_mapa_v2.3.0_20261130.py; 2.3.0: 2.2.0: archivo/legacy/tests/test_visor_v4_mapa_v2.2.0_20261125.py; 2.1.0: archivo/legacy/tests/test_visor_v4_mapa_v2.1.0_20261124.py; 2.0.0: archivo/legacy/tests/test_visor_v4_mapa_v2.0.0_20261119.py); 1.0.0 en el historial de git.
 """
 import json
 import hashlib, re, shutil, subprocess, sys, tempfile, unittest
@@ -31,6 +32,8 @@ V3_SHA256 = {
 CAPAS_V3 = ["ganador", "unidades", "poblacion", "desviacion"]
 NIVELES_V3 = ["comunidad", "provincia", "distrito", "municipio", "seccion"]
 CAPAS_MAPLIBRE_V3 = ["ccaa-fill", "ccaa-line", "prov-fill", "prov-line", "prov-label", "dist-fill", "dist-line", "sec-fill", "sec-line"]
+# M-A6-03: la V4 no conserva `prov-label` (símbolo con text-field sin `glyphs` en el estilo: error de MapLibre en cada carga); la V3 sigue con ella.
+CAPAS_MAPLIBRE_V4_RETIRADAS = ["prov-label"]
 
 
 def _txt(p):
@@ -63,13 +66,17 @@ class V4ContieneV3(unittest.TestCase):
         self.assertNotIn('value="seccion"', self.h4)
         for capa in CAPAS_MAPLIBRE_V3:
             self.assertIn('map.addLayer({id:"%s"' % capa, self.j3)
-            self.assertIn('map.addLayer({id:"%s"' % capa, self.j4)
+            if capa in CAPAS_MAPLIBRE_V4_RETIRADAS:
+                self.assertNotIn('"%s"' % capa, self.j4)
+            else:
+                self.assertIn('map.addLayer({id:"%s"' % capa, self.j4)
 
     def test_todos_los_controles_y_paneles_de_la_v3(self):
         ids_v3 = set(re.findall(r'\bid="([^"]+)"', self.h3))
         self.assertGreater(len(ids_v3), 40)
         # T-459: fuera del panel «407 / 350» y la casilla de secciones al acercar.
-        retirados = {"ddd-label", "ddd-count", "ddd-unit", "current-label", "current-count", "current-unit", "auto-sections"}
+        # M-A6-03: «labels» (Etiquetas de territorio) también fuera: su capa no pintaba nada.
+        retirados = {"ddd-label", "ddd-count", "ddd-unit", "current-label", "current-count", "current-unit", "auto-sections", "labels"}
         self.assertEqual(ids_v3 - set(re.findall(r'\bid="([^"]+)"', self.h4)) - retirados, set())
         for r in retirados:
             self.assertNotIn('id="%s"' % r, self.h4)

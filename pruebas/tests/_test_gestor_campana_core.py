@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import contextlib
 import json
 import tempfile
 import unittest
@@ -225,9 +226,12 @@ class CampaignManagerTests(unittest.TestCase):
                 (target / "campaign_status.json").write_text(
                     json.dumps(payload), encoding="utf-8"
                 )
-            summary = aggregate(
-                MANIFEST, root, campaign_instance="campaign-x", source_sha="b" * 40
-            )
+            # M-A8-07: aggregate lee la tabla maestra con ruta relativa a la raíz (herramientas.catalogo_territorios.MASTER); el test no
+            # depende del directorio desde el que se lance (antes fallaba con FileNotFoundError desde pruebas/).
+            with contextlib.chdir(ROOT):
+                summary = aggregate(
+                    MANIFEST, root, campaign_instance="campaign-x", source_sha="b" * 40
+                )
             self.assertEqual(summary["status"], "FAIL")
             self.assertEqual(summary["failed_territories"], ["aut12"])
 

@@ -1,4 +1,7 @@
 # T-661 · SIN DESPLEGAR. El despliegue y el cambio de ruta del dominio son del propietario (lista de corte, D-250).
+# HSTS (Strict-Transport-Security): no lo pone este Worker; es un ajuste del dominio en Cloudflare (SSL/TLS > Edge Certificates > HTTP Strict Transport Security).
+# Valor propuesto, a decidir y activar por el propietario: max-age=15552000 (180 días), sin includeSubDomains ni preload mientras datos., contador. y media. no estén comprobados.
+# Un HSTS ya servido no se puede retirar antes de que caduque su max-age. (Texto a revisar por el propietario.)
 name = "ddd-pagina-404"
 main = "worker.js"
 compatibility_date = "2026-11-01"

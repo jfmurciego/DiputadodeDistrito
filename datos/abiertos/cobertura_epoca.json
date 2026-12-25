@@ -1,0 +1,1175 @@
+{
+ "descripcion": "Cobertura de los mapas por época de las elecciones generales anteriores a 2023: por provincia y elección, si la provincia está lista para generar el mapa de su época (LISTA) o no, y el motivo. Estar lista no quiere decir que el mapa esté ya generado ni publicado.",
+ "elecciones": {
+  "2011-11": {
+   "contrato": "motor/configuracion/historico_epoca/contrato_2011_11.json",
+   "contrato_sha256": "fad991968ec21b681303b65183f5f1cdb13f3b8f0d519d2bdad9f724108a3222",
+   "fecha": "2011-11-20",
+   "por_estado": {
+    "APARTADA_VOTOS": 1,
+    "LISTA": 51
+   },
+   "provincias": 52
+  },
+  "2015-12": {
+   "contrato": "motor/configuracion/historico_epoca/contrato_2015_12.json",
+   "contrato_sha256": "54d669384db58e49e2714846847021f4b8e6ff94fdd51f018b519c82adcd17f8",
+   "fecha": "2015-12-20",
+   "por_estado": {
+    "BLOQUEADA_RELLENO": 12,
+    "BLOQUEADA_SIN_DATO": 13,
+    "LISTA": 27
+   },
+   "provincias": 52
+  },
+  "2016-06": {
+   "contrato": "motor/configuracion/historico_epoca/contrato_2016_06.json",
+   "contrato_sha256": "4d6c345f4e739e89c9b1acafc72199db65786bde33ed4d316aaee06eca1a2e67",
+   "fecha": "2016-06-26",
+   "por_estado": {
+    "BLOQUEADA_RELLENO": 17,
+    "BLOQUEADA_SIN_DATO": 2,
+    "LISTA": 33
+   },
+   "provincias": 52
+  },
+  "2019-04": {
+   "contrato": "motor/configuracion/historico_epoca/contrato_2019_04.json",
+   "contrato_sha256": "b460f5a24939062f34f81618863c7e64cfc82d5d68a04e930ef833aa05fbacbc",
+   "fecha": "2019-04-28",
+   "por_estado": {
+    "BLOQUEADA_RELLENO": 17,
+    "LISTA": 35
+   },
+   "provincias": 52
+  },
+  "2019-11": {
+   "contrato": "motor/configuracion/historico_epoca/contrato_2019_11.json",
+   "contrato_sha256": "b4d35b38e83137446ebf2c8ba3953a40110e82186a96f36e3ac9532e7ced1b58",
+   "fecha": "2019-11-10",
+   "por_estado": {
+    "BLOQUEADA_RELLENO": 6,
+    "LISTA": 46
+   },
+   "provincias": 52
+  }
+ },
+ "estados": {
+  "APARTADA": "secciones con población cuya sucesora cae en otra provincia (D-153): provincia apartada",
+  "APARTADA_VOTOS": "votos de secciones que el seccionado de esa época no trae por encima del 0,1 % de los votos de la provincia (D-158): provincia apartada hasta decisión del propietario",
+  "BLOQUEADA_RELLENO": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época",
+  "BLOQUEADA_SIN_DATO": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época",
+  "LISTA": "lista para generar el mapa de la época, según el contrato de esa época; no quiere decir que el mapa esté ya generado ni publicado"
+ },
+ "provincias": {
+  "nac01": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Álava"
+  },
+  "nac02": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Albacete"
+  },
+  "nac03": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "APARTADA_VOTOS",
+     "motivo": "votos de secciones que el seccionado de esa época no trae por encima del 0,1 % de los votos de la provincia (D-158): provincia apartada hasta decisión del propietario"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Alicante"
+  },
+  "nac04": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Almería"
+  },
+  "nac05": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Ávila"
+  },
+  "nac06": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Badajoz"
+  },
+  "nac07": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Baleares"
+  },
+  "nac08": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Barcelona"
+  },
+  "nac09": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Burgos"
+  },
+  "nac10": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Cáceres"
+  },
+  "nac11": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Cádiz"
+  },
+  "nac12": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Castellón"
+  },
+  "nac13": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Ciudad Real"
+  },
+  "nac14": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Córdoba"
+  },
+  "nac15": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "La Coruña"
+  },
+  "nac16": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Cuenca"
+  },
+  "nac17": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    }
+   },
+   "provincia": "Gerona"
+  },
+  "nac18": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    }
+   },
+   "provincia": "Granada"
+  },
+  "nac19": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    }
+   },
+   "provincia": "Guadalajara"
+  },
+  "nac20": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Guipúzcoa"
+  },
+  "nac21": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Huelva"
+  },
+  "nac22": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Huesca"
+  },
+  "nac23": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Jaén"
+  },
+  "nac24": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "León"
+  },
+  "nac25": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Lérida"
+  },
+  "nac26": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "La Rioja"
+  },
+  "nac27": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Lugo"
+  },
+  "nac28": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Madrid"
+  },
+  "nac29": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    }
+   },
+   "provincia": "Málaga"
+  },
+  "nac30": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Murcia"
+  },
+  "nac31": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    }
+   },
+   "provincia": "Navarra"
+  },
+  "nac32": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Orense"
+  },
+  "nac33": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    }
+   },
+   "provincia": "Asturias"
+  },
+  "nac34": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Palencia"
+  },
+  "nac35": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Las Palmas"
+  },
+  "nac36": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Pontevedra"
+  },
+  "nac37": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Salamanca"
+  },
+  "nac38": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Santa Cruz de Tenerife"
+  },
+  "nac39": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Cantabria"
+  },
+  "nac40": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Segovia"
+  },
+  "nac41": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Sevilla"
+  },
+  "nac42": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Soria"
+  },
+  "nac43": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Tarragona"
+  },
+  "nac44": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Teruel"
+  },
+  "nac45": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Toledo"
+  },
+  "nac46": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Valencia"
+  },
+  "nac47": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Valladolid"
+  },
+  "nac48": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_SIN_DATO",
+     "motivo": "sin dato de población por sección de esa época en ningún año (D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Vizcaya"
+  },
+  "nac49": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Zamora"
+  },
+  "nac50": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "BLOQUEADA_RELLENO",
+     "motivo": "más del 1 % de la población de la provincia en esa época es una estimación y no un dato del INE (D-126, D-128): no se publica el mapa de esa época"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Zaragoza"
+  },
+  "nac51": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Ceuta"
+  },
+  "nac52": {
+   "elecciones": {
+    "2011-11": {
+     "estado": "LISTA"
+    },
+    "2015-12": {
+     "estado": "LISTA"
+    },
+    "2016-06": {
+     "estado": "LISTA"
+    },
+    "2019-04": {
+     "estado": "LISTA"
+    },
+    "2019-11": {
+     "estado": "LISTA"
+    }
+   },
+   "provincia": "Melilla"
+  }
+ },
+ "schema": "ddd.cobertura-epoca/1.0"
+}

@@ -1,0 +1,642 @@
+{
+ "discrepancias": [
+  {
+   "anclas": [
+    "motor/ddd_core/m04_partition_contract.py:41",
+    "motor/ddd_core/m04_seed_engine_v7410.py:482"
+   ],
+   "clase": "DUPLICADA",
+   "criterio": false,
+   "declarada": true,
+   "ejemplo_minimo": {
+    "detalle": "s01 aparece en dos distritos",
+    "familia": "seccion_duplicada",
+    "k": 2,
+    "oraculo": [
+     "DUPLICADA"
+    ],
+    "plan": [
+     [
+      "s00",
+      0
+     ],
+     [
+      "s01",
+      0
+     ],
+     [
+      "s02",
+      1
+     ],
+     [
+      "s03",
+      1
+     ],
+     [
+      "s01",
+      1
+     ]
+    ],
+    "poblacion_por_distrito": [
+     91,
+     174
+    ],
+    "poblacion_por_seccion": [
+     26,
+     65,
+     100,
+     9
+    ],
+    "poblacion_total": 200,
+    "secciones": 4,
+    "suelo": 85,
+    "suelo_ratio": 0.85,
+    "techo": 115,
+    "techo_ratio": 1.15,
+    "validador_dice": [
+     "TECHO"
+    ]
+   },
+   "familias": {
+    "seccion_duplicada": 24
+   },
+   "motivo": "COBERTURA: el contrato M04 no comprueba la unicidad del identificador de sección (agrupa por distrito sin contar filas repetidas); validar_ejecucion sí (`identificadores de sección duplicados`). En M04 la asignación sale de un diccionario sección→distrito, que no puede repetir claves.",
+   "planes": 24,
+   "planes_fuera_de_lo_declarado": 0,
+   "tipo": "FALTA",
+   "validador": "m04_partition_contract.validate_and_annotate_partition"
+  },
+  {
+   "anclas": [
+    "motor/ddd_core/m04_partition_contract.py:83",
+    "motor/ddd_core/config.py:83"
+   ],
+   "clase": "TECHO",
+   "criterio": true,
+   "declarada": true,
+   "ejemplo_minimo": {
+    "detalle": "un distrito con 230",
+    "familia": "techo_exacto",
+    "k": 2,
+    "oraculo": [],
+    "plan": [
+     [
+      "s00",
+      0
+     ],
+     [
+      "s01",
+      1
+     ]
+    ],
+    "poblacion_por_distrito": [
+     230,
+     170
+    ],
+    "poblacion_por_seccion": [
+     230,
+     170
+    ],
+    "poblacion_total": 400,
+    "secciones": 2,
+    "suelo": 170,
+    "suelo_ratio": 0.85,
+    "techo": 230,
+    "techo_ratio": 1.15,
+    "validador_dice": [
+     "TECHO"
+    ]
+   },
+   "familias": {
+    "suelo_exacto": 2,
+    "suelo_menos_1": 2,
+    "techo_exacto": 21
+   },
+   "motivo": "DIVERGENCIA DE CRITERIO — decide el propietario. Techo en coma flotante sin holgura: `hard_limits` calcula `target*float(ratio)` y el validador compara con `>`; un distrito con población EXACTAMENTE igual al techo entero se rechaza aquí si el producto redondea por debajo (mínimo: K=2, total 200, techo 1,15 → 100.0*1.15 = 114.99999999999999, plan 115+85), mientras `evaluar` (Fracciones exactas) y GerryChain (holgura 1e-9) lo aceptan. Solo ocurre con población igual al límite entero; con datos reales es improbable, pero los validadores no dicen lo mismo.",
+   "planes": 25,
+   "planes_fuera_de_lo_declarado": 0,
+   "tipo": "SOBRA",
+   "validador": "m04_partition_contract.validate_and_annotate_partition"
+  },
+  {
+   "anclas": [
+    "motor/ddd_core/m04_partition_contract.py:39",
+    "motor/ddd_core/m04_seed_engine_v7410.py:482"
+   ],
+   "clase": "UNIVERSO",
+   "criterio": false,
+   "declarada": true,
+   "ejemplo_minimo": {
+    "detalle": "se omite s01",
+    "familia": "seccion_ausente",
+    "k": 1,
+    "oraculo": [
+     "UNIVERSO"
+    ],
+    "plan": [
+     [
+      "s00",
+      0
+     ]
+    ],
+    "poblacion_por_distrito": [
+     87
+    ],
+    "poblacion_por_seccion": [
+     87,
+     113
+    ],
+    "poblacion_total": 200,
+    "secciones": 2,
+    "suelo": 170,
+    "suelo_ratio": 0.85,
+    "techo": 230,
+    "techo_ratio": 1.15,
+    "validador_dice": [
+     "SUELO"
+    ]
+   },
+   "familias": {
+    "seccion_ausente": 65
+   },
+   "motivo": "COBERTURA: el contrato M04 solo ve el GeoDataFrame que le llega: no recibe el universo de secciones del grafo, así que una sección ausente (o ajena) no es un fallo suyo. La cobertura la comprueba M04 aguas arriba (`asignadas N secciones de M`) y validar_ejecucion contra el grafo M03.",
+   "planes": 65,
+   "planes_fuera_de_lo_declarado": 0,
+   "tipo": "FALTA",
+   "validador": "m04_partition_contract.validate_and_annotate_partition"
+  },
+  {
+   "anclas": [
+    "motor/ddd_core/m05_population_repair.py:318",
+    "motor/modulos/05_optimizar_distritos.py:313"
+   ],
+   "clase": "K",
+   "criterio": false,
+   "declarada": true,
+   "ejemplo_minimo": {
+    "detalle": "1 distritos con secciones frente a K=2",
+    "familia": "distrito_sin_secciones",
+    "k": 2,
+    "oraculo": [
+     "K",
+     "TECHO"
+    ],
+    "plan": [
+     [
+      "s00",
+      0
+     ]
+    ],
+    "poblacion_por_distrito": [
+     200
+    ],
+    "poblacion_por_seccion": [
+     200
+    ],
+    "poblacion_total": 200,
+    "secciones": 1,
+    "suelo": 85,
+    "suelo_ratio": 0.85,
+    "techo": 115,
+    "techo_ratio": 1.15,
+    "validador_dice": [
+     "TECHO"
+    ]
+   },
+   "familias": {
+    "distrito_sin_secciones": 78
+   },
+   "motivo": "COBERTURA: `verify_partition_constraints` no recibe K; toma como esperados los distritos que trae `state` (expected_districts=set(state.values())) y M05 deriva K del propio plan (`hard_limits(k=len(set(assignments.values())))`). K lo exigen M04 (`generados … distritos, esperado …`) y la validación final; aquí un distrito sin secciones pasa.",
+   "planes": 78,
+   "planes_fuera_de_lo_declarado": 0,
+   "tipo": "FALTA",
+   "validador": "m05_population_repair.verify_partition_constraints"
+  },
+  {
+   "anclas": [
+    "motor/ddd_core/m05_population_repair.py:250",
+    "motor/ddd_core/config.py:83"
+   ],
+   "clase": "TECHO",
+   "criterio": true,
+   "declarada": true,
+   "ejemplo_minimo": {
+    "detalle": "un distrito con 230",
+    "familia": "techo_exacto",
+    "k": 2,
+    "oraculo": [],
+    "plan": [
+     [
+      "s00",
+      0
+     ],
+     [
+      "s01",
+      1
+     ]
+    ],
+    "poblacion_por_distrito": [
+     230,
+     170
+    ],
+    "poblacion_por_seccion": [
+     230,
+     170
+    ],
+    "poblacion_total": 400,
+    "secciones": 2,
+    "suelo": 170,
+    "suelo_ratio": 0.85,
+    "techo": 230,
+    "techo_ratio": 1.15,
+    "validador_dice": [
+     "TECHO"
+    ]
+   },
+   "familias": {
+    "suelo_exacto": 2,
+    "suelo_menos_1": 2,
+    "techo_exacto": 21
+   },
+   "motivo": "DIVERGENCIA DE CRITERIO — decide el propietario. Techo en coma flotante sin holgura: `hard_limits` calcula `target*float(ratio)` y el validador compara con `>`; un distrito con población EXACTAMENTE igual al techo entero se rechaza aquí si el producto redondea por debajo (mínimo: K=2, total 200, techo 1,15 → 100.0*1.15 = 114.99999999999999, plan 115+85), mientras `evaluar` (Fracciones exactas) y GerryChain (holgura 1e-9) lo aceptan. Solo ocurre con población igual al límite entero; con datos reales es improbable, pero los validadores no dicen lo mismo.",
+   "planes": 25,
+   "planes_fuera_de_lo_declarado": 0,
+   "tipo": "SOBRA",
+   "validador": "m05_population_repair.verify_partition_constraints"
+  },
+  {
+   "anclas": [
+    "motor/herramientas/validar_ejecucion.py:182",
+    "motor/ddd_core/config.py:83"
+   ],
+   "clase": "TECHO",
+   "criterio": true,
+   "declarada": true,
+   "ejemplo_minimo": {
+    "detalle": "un distrito con 230",
+    "familia": "techo_exacto",
+    "k": 2,
+    "oraculo": [],
+    "plan": [
+     [
+      "s00",
+      0
+     ],
+     [
+      "s01",
+      1
+     ]
+    ],
+    "poblacion_por_distrito": [
+     230,
+     170
+    ],
+    "poblacion_por_seccion": [
+     230,
+     170
+    ],
+    "poblacion_total": 400,
+    "secciones": 2,
+    "suelo": 170,
+    "suelo_ratio": 0.85,
+    "techo": 230,
+    "techo_ratio": 1.15,
+    "validador_dice": [
+     "TECHO"
+    ]
+   },
+   "familias": {
+    "no_contiguo": 1,
+    "suelo_exacto": 2,
+    "suelo_menos_1": 2,
+    "techo_exacto": 21
+   },
+   "motivo": "DIVERGENCIA DE CRITERIO — decide el propietario. Techo en coma flotante sin holgura: `hard_limits` calcula `target*float(ratio)` y el validador compara con `>`; un distrito con población EXACTAMENTE igual al techo entero se rechaza aquí si el producto redondea por debajo (mínimo: K=2, total 200, techo 1,15 → 100.0*1.15 = 114.99999999999999, plan 115+85), mientras `evaluar` (Fracciones exactas) y GerryChain (holgura 1e-9) lo aceptan. Solo ocurre con población igual al límite entero; con datos reales es improbable, pero los validadores no dicen lo mismo.",
+   "planes": 26,
+   "planes_fuera_de_lo_declarado": 0,
+   "tipo": "SOBRA",
+   "validador": "validar_ejecucion (producción)"
+  }
+ ],
+ "nota": "Generado por pruebas/tests/test_validadores_equivalentes.py (DDD_REGENERAR_DISCREPANCIAS=1). Cada celda cuenta planes por veredicto del validador; «oraculo» es la clase esperada por construcción con aritmética entera.",
+ "planes": 1014,
+ "semilla": 20261218,
+ "tabla": {
+  "aleatorio": {
+   "oraculo": {
+    "acepta": 21,
+    "rechaza": 57
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "acepta": 21,
+     "rechaza": 57
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "acepta": 21,
+     "rechaza": 57
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "acepta": 21,
+     "rechaza": 57
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "acepta": 21,
+     "rechaza": 57
+    },
+    "validar_ejecucion (producción)": {
+     "acepta": 21,
+     "rechaza": 57
+    }
+   }
+  },
+  "distrito_sin_secciones": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "rechaza": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "interprovincial": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "rechaza": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "no_contiguo": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "rechaza": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "plan_vacio": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "rechaza": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "seccion_ajena": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "rechaza": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "seccion_ausente": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "acepta": 8,
+     "rechaza": 70
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "seccion_duplicada": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "no_representable": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "acepta": 8,
+     "rechaza": 70
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "no_representable": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "no_representable": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "suelo_exacto": {
+   "oraculo": {
+    "acepta": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "acepta": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "acepta": 76,
+     "rechaza": 2
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "acepta": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "acepta": 76,
+     "rechaza": 2
+    },
+    "validar_ejecucion (producción)": {
+     "acepta": 76,
+     "rechaza": 2
+    }
+   }
+  },
+  "suelo_menos_1": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "rechaza": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "techo_exacto": {
+   "oraculo": {
+    "acepta": 50,
+    "rechaza": 28
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "acepta": 50,
+     "rechaza": 28
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "acepta": 31,
+     "rechaza": 47
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "acepta": 50,
+     "rechaza": 28
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "acepta": 31,
+     "rechaza": 47
+    },
+    "validar_ejecucion (producción)": {
+     "acepta": 31,
+     "rechaza": 47
+    }
+   }
+  },
+  "techo_mas_1": {
+   "oraculo": {
+    "rechaza": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "rechaza": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "rechaza": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "rechaza": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "rechaza": 78
+    },
+    "validar_ejecucion (producción)": {
+     "rechaza": 78
+    }
+   }
+  },
+  "valido": {
+   "oraculo": {
+    "acepta": 78
+   },
+   "planes": 78,
+   "validadores": {
+    "evaluar (Deslinde, núcleo de reglas)": {
+     "acepta": 78
+    },
+    "m04_partition_contract.validate_and_annotate_partition": {
+     "acepta": 78
+    },
+    "m05_gerrychain_engine.hard_constraint_violations": {
+     "acepta": 78
+    },
+    "m05_population_repair.verify_partition_constraints": {
+     "acepta": 78
+    },
+    "validar_ejecucion (producción)": {
+     "acepta": 78
+    }
+   }
+  }
+ }
+}

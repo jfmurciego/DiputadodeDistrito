@@ -14,6 +14,7 @@ SHA_INE = {2012: "772ad76b84e1b3bb9293a5595d2ccafa06f21a3a58ccc96a9ec5dadd99e46c
 
 
 class Indice(unittest.TestCase):
+    # foto: 2026-12-18 serie 2010-2026 que declara el script del propietario (ine = 17); un seccionado nuevo en el índice exige actualizar a la vez el .ps1 y este test
     def test_17_seccionados_2010_2026(self):
         ine = {k: v for k, v in IDX.items() if re.fullmatch(r"seccionado_\d{4}\.zip", k)}
         self.assertEqual(sorted(ine), [f"seccionado_{y}.zip" for y in range(2010, 2027)])
@@ -32,6 +33,7 @@ class Indice(unittest.TestCase):
         for k in pend:
             self.assertIsNone(IDX[k]["clave"])
 
+    # foto: 2026-12-18 625 piezas del Observatorio (censo 2011) con el sha256 de T-89 y el manifiesto fuente_nazioenbehatokia.json: dato oficial inmutable que declara el script
     def test_625_piezas_del_observatorio_con_las_huellas_del_manifiesto(self):
         man = json.loads((ROOT / "motor/orchestracion/fuente_nazioenbehatokia.json").read_text(encoding="utf-8"))["ficheros"]
         obs = {k: v for k, v in IDX.items() if k.startswith("nazioenbehatokia/")}
@@ -43,6 +45,7 @@ class Indice(unittest.TestCase):
             self.assertEqual(e["clave"], f"arc-e/fuentes/nazioenbehatokia/{r[:-5]}_{m['sha256'][:12]}.json")
             self.assertEqual(e["origen_url"], f"https://nazioenbehatokia.eus/{r}")
 
+    # foto: 2026-12-18 sha256 y bytes de T-357 (#831, SHA256SUMS.txt) de la tabla 30832 y del censo 2011: fuentes ya espejadas, no cambian con un cierre
     def test_d126_tabla_30832_y_censo_2011(self):
         # literales de T-357 (#831, SHA256SUMS.txt, medidos en otra sesion): el script los verifica al bajar
         casos = {"30832.csv": ("37716cba8cda50a492f52e2bae91a1c543bafb4263110e5aa5da18107ef68311", 445592835, "https://www.ine.es/jaxiT3/files/t/es/csv_bdsc/30832.csv", "csv"),
@@ -58,6 +61,7 @@ class Indice(unittest.TestCase):
         self.assertNotEqual(e["clave"], "arc-e/fuentes/ine/seccionado_2012.zip")
         self.assertIn(e["sha256"][:12], e["clave"])
 
+    # foto: 2026-12-18 fuentes previas ya espejadas (seccionado_2023.zip y 02202307_MESA.zip de Interior): bytes y sha256 fijos del índice; «intactas» es su propósito
     def test_fuentes_previas_intactas(self):
         self.assertEqual(IDX["seccionado_2023.zip"]["bytes"], 64929708)
         self.assertEqual(IDX["02202307_MESA.zip"]["sha256"], "e78fc231326a03cf67bbec87b7100ea0c8c46859daa1b2a631c06daaaf1717f8")
@@ -103,8 +107,11 @@ class Script(unittest.TestCase):
         datos = (ROOT / "motor/herramientas/espejo_ine_observatorio_r2.ps1").read_bytes()
         self.assertEqual([i for i, b in enumerate(datos) if b > 127][:5], [])
 
-    def test_indice_de_la_rama_documentado_y_error_claro(self):
-        self.assertIn("-Indice https://raw.githubusercontent.com/jfmurciego/DiputadodeDistrito/t356-espejo-ine-observatorio-r2/", PS1)
+    def test_indice_de_main_y_error_claro(self):
+        # M-A1-03 (18-12): antes fijaba la raw de la rama t356-espejo-ine-observatorio-r2 (PR #829, ya fusionada; la raw de la rama da 404).
+        # Ahora el indice sin checkout sale de main con la ruta actual (motor/orchestracion/); lo vigila test_rutas_vivas_docs_y_descargas.
+        self.assertIn("main/motor/orchestracion/fuentes_r2.json", PS1)
+        self.assertNotIn("t356-espejo-ine-observatorio-r2", PS1)
         self.assertRegex(PS1, r"solo \$\(\$piezas\.Count\)[^\n]*Pasa -Indice")
 
     def test_limite_y_error_completo_por_pieza(self):
@@ -190,6 +197,7 @@ class Script(unittest.TestCase):
         for frag in ("[string]$j.Metadata.sha256", "if ($j.Metadata)", "[long]$j.ContentLength -eq [long]$bytes", "-eq 416 -and $ya -gt 0", "$http -eq 206 -and $ya -gt 0"):
             self.assertIn(frag, PS1)
 
+    # foto: 2026-12-18 645 = 17 + 625 + 3 que declara el script del propietario (todo = 645); un cambio del índice del espejo exige actualizar a la vez el .ps1 y este test
     def test_filtro_del_script_ignora_interior_galicia_y_65034(self):
         # el filtro de origen_url del .ps1, aplicado al indice real: solo 642 + padron (3); lo demas (Interior, Galicia, 65034) fuera
         ine = re.search(r"\$esIne = \$u -match '([^']+)'", PS1).group(1)
@@ -234,8 +242,8 @@ class Script(unittest.TestCase):
         self.assertIn("[Math]::Min(512, $n)", PS1)
 
     def test_cabecera_y_sin_ids_viejos(self):
-        self.assertIn("VERSION 1.2.0", PS1.splitlines()[1])  # T-443: árbol nuevo de R2
-        self.assertIn("ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.1.0_20261202.ps1", PS1)
+        self.assertIn("VERSION 1.2.1", PS1.splitlines()[1])  # T-443: árbol nuevo de R2; 1.2.1 (M-A1-03): URL raw vivas
+        self.assertIn("ANTERIOR: archivo/legacy/herramientas/espejo_ine_observatorio_r2_v1.2.0_20261218.ps1", PS1)
         self.assertNotRegex(PS1, r"motor/territorios/(?!aut|nac)[a-z_]+/")
 
 

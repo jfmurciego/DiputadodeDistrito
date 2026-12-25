@@ -57,6 +57,7 @@ class ResolverIndustrialTests(unittest.TestCase):
         self.assertEqual(row["election_date"], "2023-05-28")
         self.assertEqual(row["resolution_mode"], "auto_discovered_declaration")
 
+    # foto: 2026-12-18 edición del proyecto 2025 (decisión del propietario D-231/D-236) y elección de Aragón ya celebrada (2026-02-08); cambia solo por decisión
     def test_aragon_resolves_from_materialized_contract_without_source_declaration(self):
         catalog = yaml.safe_load((ROOT / "motor/configuracion/catalogo_preparacion.yaml").read_text(encoding="utf-8"))
         aragon = next(r for r in catalog["territories"] if r["territory_id"] == "aut02")

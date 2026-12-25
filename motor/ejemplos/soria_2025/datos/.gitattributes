@@ -1,0 +1,2 @@
+# Bytes de las fuentes oficiales, sin normalizar saltos de línea (los sha256 de procedencia.json son de estos bytes).
+* -text whitespace=cr-at-eol

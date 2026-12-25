@@ -1,12 +1,13 @@
 <!--
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.2.0
 NOMBRE DE VERSIÓN: Avisos de licencia: lo que no cubre LICENSE
-FECHA: 2026-12-11
+FECHA: 2026-12-20
 ESTADO: VIGENTE
-CAMBIOS: 1.1.0 — D-301: AGPL-3.0-only más licencia comercial. 1.0.0 — fichero nuevo (T-557, D-218); PolyForm se aplica desde el 28-11-2026 (confirmado por el propietario). Recoge los apartados 3 a 5 de la antigua LICENSE 1.1.0, que deja de ser propia.
+CAMBIOS: 1.2.0 — M-A1-06: el aviso nombra las fuentes secundarias y las copias archivadas de las que parten algunos productos (Observatorio Electoral de las Naciones, Internet Archive) y remite al informe `licencias_fuentes.py informe`; texto a revisar por el propietario. 1.1.0 — D-301: AGPL-3.0-only más licencia comercial. 1.0.0 — fichero nuevo (T-557, D-218); PolyForm se aplica desde el 28-11-2026 (confirmado por el propietario). Recoge los apartados 3 a 5 de la antigua LICENSE 1.1.0, que deja de ser propia.
 MOTIVO: D-301 (propietario, 11-12-2026): LICENSE pasa a ser el texto oficial de la AGPL-3.0, que no admite añadidos (byte a byte con el oficial), y se ofrece licencia comercial aparte. Antes era PolyForm Strict 1.0.0 (archivo/legacy/licencias/LICENSE_polyform-strict_hasta_2026-12-11.txt).
-ANTERIOR: archivo/legacy/docs/AVISOS_LICENCIA_v1.0.0_20261211.md
+ANTERIOR: archivo/legacy/docs/AVISOS_LICENCIA_v1.1.0_20261220.md
+ANTERIOR (1.1.0): archivo/legacy/docs/AVISOS_LICENCIA_v1.0.0_20261211.md
 -->
 # Avisos de licencia
 
@@ -31,6 +32,13 @@ diputadodedistrito.w3oan@passmail.com. Los mapas siguen siendo de investigación
   Se rigen por su propia licencia Creative Commons (CC BY, CC BY-SA o CC0), indicada para cada una en
   `web/visor/v2/galeria/NOTICE.md`, y no por esta licencia.
 - Las fuentes oficiales (INE, Ministerio del Interior, BOE) conservan sus propias condiciones de reutilización.
+- Fuentes secundarias y copias archivadas. Algunos productos no parten solo de fuentes oficiales: los votos de las elecciones generales de
+  2011 a 2019 (también los que lleva el paquete de datos abiertos) y los resultados autonómicos de varias comunidades parten de datos del
+  Observatorio Electoral de las Naciones (<https://nazioenbehatokia.eus/>), que no es un organismo oficial, y alguno parte de una copia de
+  datos oficiales archivada en Internet Archive (Wayback Machine). Los de las comunidades lo declaran en el campo `procedencia` de su
+  manifiesto. Esos datos no tienen valor oficial y conservan las condiciones de reutilización de quien los publicó, que este repositorio no
+  acredita; la licencia de arriba cubre solo el trabajo propio del proyecto sobre ellos.
+  `python motor/herramientas/licencias_fuentes.py informe` lista, producto a producto, de qué fuentes parte y si su licencia consta.
 
 ## Versiones anteriores
 

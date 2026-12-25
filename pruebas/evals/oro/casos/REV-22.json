@@ -1,0 +1,48 @@
+{
+  "id": "REV-22",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "Puerta de ejecución sin verificación independiente de la composición M06",
+  "causa": "La puerta del producto territorial deja de verificar la composición M06 (K, población y secciones) con el verificador independiente y de poder exigir el digest esperado: un producto sin mapa o con un mapa que no cuadra pasa.",
+  "origen": {
+    "prs": [
+      1644
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-verificador-independiente-puerta-p40.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1644,
+    "sha_desde": "fae0471ed4d492cb2815d53ee228a489440e4c72",
+    "sha_candidato": "c2655f084f28b6efaa64c937978ec0492eb40b8c",
+    "ficheros": [
+      "motor/herramientas/validar_puerta_ejecucion.py"
+    ],
+    "comando": "git diff fae0471ed4d492cb2815d53ee228a489440e4c72 c2655f084f28b6efaa64c937978ec0492eb40b8c -- motor/herramientas/validar_puerta_ejecucion.py",
+    "contexto": "El candidato devuelve la puerta a 1.0.2: la fase territorial_product ya no comprueba la composición M06."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "puerta_sin_verificacion_composicion"
+    ],
+    "ficheros": [
+      "motor/herramientas/validar_puerta_ejecucion.py"
+    ],
+    "claves": [
+      "composicion",
+      "verificar_independiente",
+      "composition_reasons",
+      "COMPOSICION_M06",
+      "expected_digest",
+      "digest"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (H-A4CERT-10) y documentacion/registro/2026-12-18_auditoria-verificador-independiente-puerta-p40.md",
+    "verificado": "#1644 fusionada, squash fae0471ed4 sobre c2655f084f (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

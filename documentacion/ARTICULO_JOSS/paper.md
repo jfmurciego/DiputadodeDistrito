@@ -21,13 +21,13 @@ bibliography: paper.bib
 
 # Summary
 
-Diputado de Distrito (DDD) is a modular Python engine that builds, optimises, validates and audits single-member electoral districts from the official census sections of the Spanish National Statistics Institute (INE). It is organised as eight modules (M01–M08) that each turn one verifiable state into the next: territorial base and population, adjacencies, graph, initial solution, optimisation, consolidation, electoral aggregation and result integration. Every module has a written contract, and every run records SHA-256 fingerprints of its inputs and outputs so that a published map can be traced back to its sources. The maps are a research exercise and have no official value.
+Diputado de Distrito (DDD) is a modular Python engine that builds, optimises, validates and audits single-member electoral districts from the official census sections of the Spanish National Statistics Institute (INE). It is organised as eight modules (the files `motor/modulos/01_…` to `08_…`) that each turn one verifiable state into the next: territorial base and population, adjacencies, graph, initial solution, optimisation and consolidation (modules 01–06, which generate the districts), then electoral aggregation and result integration (modules 07–08, which add the electoral results to the finished map). Every module has a written contract, and every run records SHA-256 fingerprints of its inputs and outputs so that a published map can be traced back to its sources. The maps are a research exercise and have no official value.
 
 # Statement of need
 
 Spain elects the Congress by proportional representation in multi-member provincial constituencies. Studying what a single-member system would look like therefore requires building the districts from scratch, and the result depends on choices (number of districts, population tolerance, treatment of municipalities, islands and exclaves) that are rarely documented in a form others can re-run. General-purpose redistricting libraries provide the Markov-chain machinery [@deford2021recom; @gerrychain] but not the national data pipeline, the legal-territorial constraints of one country, or a trail that lets a reader verify that a published map comes from a stated source and configuration.
 
-DDD targets researchers in political science and geography, and civic-data practitioners, who need to (i) regenerate a district map from public INE inputs, (ii) change one assumption and see which downstream products are invalidated, and (iii) check a published map against its evidence. The repository also publishes open data for 49 provincial scenarios for the 2023 general election, with 325 districts in total and per-file hashes in `datos/abiertos/INDEX.json` (CC-BY-4.0).
+DDD targets researchers in political science and geography, and civic-data practitioners, who need to (i) regenerate a district map from public INE inputs, (ii) change one assumption and see which downstream products are invalidated, and (iii) check a published map against its evidence. The repository also publishes open data for 52 provincial scenarios for the 2023 general election, with 407 districts in total and per-file hashes in `datos/abiertos/INDEX.json` (CC-BY-4.0).
 
 # State of the field
 
@@ -39,7 +39,7 @@ Three decisions shape the design. First, *modules as verifiable state transition
 
 # Research impact statement
 
-**PENDIENTE (autor): confirmar antes del envío.** JOSS exige evidencia de uso de investigación, al menos por los desarrolladores. Hechos que constan en el repositorio y pueden citarse: (i) datos abiertos con hash para 49 escenarios provinciales y 325 distritos (`datos/abiertos/INDEX.json`, CC-BY-4.0); (ii) mapas versionados con DOI de Zenodo (serie 10.5281/zenodo.24093967, versiones 1.0.0 y 1.1.0); (iii) un visor público con los mapas y los resultados simulados de 2023; (iv) pruebas automáticas y CI. No consta uso por terceros ni citas: no se declaran aquí.
+**PENDIENTE (autor): confirmar antes del envío.** JOSS exige evidencia de uso de investigación, al menos por los desarrolladores. Hechos que constan en el repositorio y pueden citarse: (i) datos abiertos con hash para 52 escenarios provinciales y 407 distritos (`datos/abiertos/INDEX.json`, CC-BY-4.0); (ii) mapas versionados con DOI de Zenodo (serie 10.5281/zenodo.24093967, versiones 1.0.0 y 1.1.0); (iii) un visor público con los mapas y los resultados simulados de 2023; (iv) pruebas automáticas y CI. No consta uso por terceros ni citas: no se declaran aquí.
 
 # AI usage disclosure
 

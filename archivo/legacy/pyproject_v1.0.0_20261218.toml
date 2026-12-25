@@ -1,0 +1,69 @@
+# PROYECTO: Diputado de Distrito · motor instalable en la raíz (M-A8-10, auditoría 18-12-2026). VERSIÓN: 1.0.0 · FECHA: 2026-12-18.
+# ANTERIOR: ninguna (fichero nuevo). Licencia: AGPL-3.0-only (D-301). No cambia ningún lock ni ningún criterio del motor.
+# USO: python -m pip install -e .   (en un venv; Python 3.11 a 3.13). Equivale a PYTHONPATH=motor:pruebas, y trae el entorno
+#   de operacion/requirements.lock. Los extras salen de los demás locks de operacion/ (`pip install -e ".[exacto]"`); sus
+#   versiones las vigila pruebas/tests/test_pyproject_raiz.py. Para reproducir bit a bit (con hashes), instala el lock:
+#   python -m pip install -r operacion/requirements.lock && python -m pip install --no-deps -e .
+# PRUEBAS (unittest no lee ficheros de configuración; el tercer argumento de discover es la carpeta que contiene el paquete `tests`):
+#   cd pruebas && python -m unittest tests.test_r015_invariantes
+#   python -m unittest discover -s pruebas/tests -t pruebas -p "test_r015_invariantes.py"
+# No es una rueda autónoma: el motor lee configuración, entradas y datos del árbol del repositorio, de modo que se instala en editable.
+# Quedan fuera de los extras: (a) las pilas alternativas con pandas 3 (operacion/requirements-ensemble.lock, operacion/requirements-congreso-piloto.lock
+# y operacion/requirements-gerrychain-m05.lock), que chocan con el entorno base y se instalan en su propio venv; (b) GerryChain sobre el entorno
+# base, que se instala con `--no-deps` (gerrychain 1.0.0 declara geopandas>=1.1.4 y el base fija 1.1.1; pip no puede expresarlo como
+# extra): receta de motor/paquetes/deslinde/requirements-deslinde.lock y de .claude/rules/motor2.md.
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "diputado-de-distrito"
+version = "4.9.0"  # el de CITATION.cff (lo vigila test_pyproject_raiz.py)
+description = "Diputado de Distrito: motor reproducible de distritos uninominales"
+readme = "README.md"
+license = {text = "AGPL-3.0-only"}
+authors = [{name = "Jesus Murciego"}]
+requires-python = ">=3.11"
+keywords = ["redistricting", "distritos uninominales", "GerryChain", "ReCom", "secciones censales"]
+dependencies = [  # operacion/requirements.lock
+    "pandas==2.3.2",
+    "PyYAML==6.0.2",
+    "geopandas==1.1.1",
+    "shapely==2.1.1",
+    "numpy==2.4.6",
+    "pyproj==3.7.2",
+    "pyogrio==0.11.1",
+]
+
+[project.optional-dependencies]
+exacto = [  # operacion/requirements-exacto.lock (OR-Tools CP-SAT; el lock lleva además los hashes)
+    "absl-py==2.5.1",
+    "immutabledict==4.3.1",
+    "ortools==9.14.6206",
+    "protobuf==6.31.1",
+    "typing_extensions==4.16.0",
+]
+banco-motor = [  # operacion/requirements-banco-motor.lock
+    "ortools==9.14.6206",
+    "absl-py==2.5.1",
+    "immutabledict==4.3.1",
+    "protobuf==6.31.1",
+]
+cartografia-nacional = [  # operacion/requirements-cartografia-nacional.lock (shapely, pyproj y numpy ya están en el entorno base)
+    "certifi==2026.11.20",
+]
+f10-electoral = [  # operacion/requirements-f10-electoral.lock (PyYAML ya está en el entorno base)
+    "xlrd==2.0.2",
+]
+pruebas = [  # el pytest del lock con hashes de la imagen, operacion/requirements-hashes.lock (la CI usa unittest)
+    "pytest==8.4.2",
+]
+
+[tool.setuptools]
+package-dir = {"" = "motor", "tests" = "pruebas/tests"}
+packages = ["ddd_core", "ddd_ensemble", "ddd_motor2", "herramientas", "tests"]
+
+[tool.pytest.ini_options]
+testpaths = ["pruebas/tests"]
+pythonpath = ["motor", "pruebas"]
+python_files = ["test_*.py"]

@@ -1,14 +1,16 @@
 """T-527 (E-1 de T-509): el espejo de los productos del registro del visor lista N de N objetos y falla si falta uno.
 
-PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-06 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t527_espejo_registro_v1.0.1_20261206.py
+PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.3 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_t527_espejo_registro_v1.0.2_20261218.py
+CAMBIOS 1.0.3 (M-A7-03, auditoría 18-12): `RegistroReal` (el registro VIVO de 497 productos, ~50 s; 2 de los 20 rojos de `main` en 14 días) pasa a `test_t527_espejo_registro_vivo` (solo con DDD_ESTADO_VIVO=1). Aquí lo sustituye `RegistroCongelado`: las mismas tres comprobaciones sobre un subconjunto REAL de 10 productos con sha256 en `fixtures/espejo_registro_congelado/MANIFEST.json`.
 
-(1) Registro real: el espejo tiene exactamente las entradas del registro, contadas desde el propio fichero y sin número fijo (T-746d; antes 481→483→487 se rompía con cada P00/P40).
+(1) Registro congelado (el vivo está en test_t527_espejo_registro_vivo): el espejo tiene exactamente las entradas del registro, contadas desde el propio fichero y sin número fijo (T-746d; antes 481→483→487 se rompía con cada P00/P40).
 (2) Repositorio temporal con los N blobs: ensayo = 0, árbol y commit deterministas, sin referencia; cada objeto pasa `git cat-file -e`.
 (3) Control negativo: con un blob ausente falla y nombra el objeto. (4) `--ref` crea solo una referencia local bajo refs/ddd/.
 (5) `traer` repone el ausente desde un `gh` de prueba y rechaza un contenido con otro sha256.
 Los blobs de la prueba son literales (contenido conocido), no recalculados con el código bajo prueba: sus sha git están fijados abajo.
 """
 import collections
+import hashlib
 import json
 import os
 import subprocess
@@ -30,17 +32,29 @@ def _git(repo, *a, **k):
     return subprocess.run(["git", "-C", str(repo), *a], capture_output=True, check=True, **k)
 
 
+CONGELADO = Path(__file__).resolve().parent / "fixtures/espejo_registro_congelado"
+
+
+def _registro_congelado() -> Path:
+    """Registro de la fixture (subconjunto real de 10 productos), con su sha256 verificado contra el MANIFEST.json."""
+    man = json.loads((CONGELADO / "MANIFEST.json").read_text(encoding="utf-8"))
+    for nombre, sha256 in man["ficheros"].items():
+        if hashlib.sha256((CONGELADO / nombre).read_bytes()).hexdigest() != sha256:
+            raise RuntimeError(f"fixture congelada alterada: {nombre}")
+    return CONGELADO / "publicaciones_visor.json"
+
+
 def _productos_del_registro():
-    """Los productos tal como están en el fichero del registro (lectura directa, sin pasar por el espejo)."""
-    return json.loads((ROOT / "motor/orchestracion" / "publicaciones_visor.json").read_text(encoding="utf-8"))["products"]
+    """Los productos tal como están en el fichero del registro congelado (lectura directa, sin pasar por el espejo)."""
+    return json.loads(_registro_congelado().read_text(encoding="utf-8"))["products"]
 
 
-class RegistroReal(unittest.TestCase):
-    """Invariante sin cifra fija (T-746d): el espejo tiene las mismas entradas que el registro del que deriva, contadas desde el propio fichero."""
+class RegistroCongelado(unittest.TestCase):
+    """Invariante sin cifra fija (T-746d): el espejo tiene las mismas entradas que el registro del que deriva, contadas desde el propio fichero (congelado, M-A7-03)."""
 
     def test_espejo_lista_las_mismas_entradas_que_el_registro(self):
         productos = _productos_del_registro()
-        objetos = esp.leer_objetos()
+        objetos = esp.leer_objetos(_registro_congelado())
         self.assertGreater(len(productos), 0)
         self.assertEqual(len(objetos), len(productos))
         self.assertEqual(sorted((o["id"], o["blob_sha"]) for o in objetos), sorted((p["id"], p["blob_sha"]) for p in productos))
@@ -50,9 +64,9 @@ class RegistroReal(unittest.TestCase):
             self.assertGreaterEqual(sum(1 for p in productos if p["kind"] == tipo), 1, tipo)
             self.assertGreaterEqual(sum(1 for o in objetos if o["kind"] == tipo), 1, tipo)
 
-    def test_arbol_del_registro_real_tiene_una_entrada_por_producto(self):
-        """El árbol (git mktree --missing, sin los blobs) del registro real: `comprobar_arbol` solo se queja de que los blobs no están en este repo."""
-        objetos = esp.leer_objetos()
+    def test_arbol_del_registro_tiene_una_entrada_por_producto(self):
+        """El árbol (git mktree --missing, sin los blobs) del registro: `comprobar_arbol` solo se queja de que los blobs no están en este repo."""
+        objetos = esp.leer_objetos(_registro_congelado())
         with tempfile.TemporaryDirectory() as d:
             _git(d, "init", "-q")
             lineas = "".join(f"100644 blob {o['blob_sha']}\t{o['id']}\n" for o in sorted(objetos, key=lambda o: o["id"]))
@@ -66,8 +80,8 @@ class RegistroReal(unittest.TestCase):
         productos = _productos_del_registro()
         with tempfile.TemporaryDirectory() as d:
             _git(d, "init", "-q")
-            self.assertEqual(esp.main(["--repo", d]), 1)
-            faltan = esp.faltan(Path(d), esp.leer_objetos())
+            self.assertEqual(esp.ejecutar(_registro_congelado(), Path(d)), 1)
+            faltan = esp.faltan(Path(d), esp.leer_objetos(_registro_congelado()))
             self.assertEqual(sorted(o["id"] for o in faltan), sorted(p["id"] for p in productos))
 
 

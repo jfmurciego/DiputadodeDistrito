@@ -59,6 +59,7 @@ class TerritorialOnlyManualSelectorRegression(unittest.TestCase):
         plan = {"territory_name": "Andalucía", "edition": "2025", "run_prepare_electoral": True}
         self.assertEqual(resolve_publication_mode(plan, "electoral", root_dir=ROOT), "electoral")
 
+    # foto: 2026-12-18 edición del proyecto 2025 (decisión del propietario D-231/D-236): bloque real de Extremadura (aut11, fuentes_oficiales_2025.yaml); cambia solo por decisión
     def test_extremadura_real_block_remains_explicitly_electoral(self):
         from herramientas.resolver_ejecucion_completa import resolve_publication_mode
         declaration = yaml.safe_load(

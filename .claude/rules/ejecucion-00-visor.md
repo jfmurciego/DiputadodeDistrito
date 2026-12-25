@@ -3,6 +3,7 @@ paths:
   - "motor/orchestracion/**"
   - "motor/territorios/**"
   - "motor/herramientas/generar_estado_operativo.py"
+  - "motor/herramientas/p40_resolver.py"
   - ".github/workflows/p00-campana.yml"
   - ".github/workflows/p00-cadena.yml"
   - ".github/workflows/p40-publicacion.yml"
@@ -37,3 +38,18 @@ paths:
   El M06 de los artefactos caduca (14 días): la extracción T-67 recuperó 16/63 composiciones; el resto, regenerar con 00.
 - El dashboard (`motor/herramientas/generar_estado_operativo.py`) acepta un M08 de otro run si el manifiesto de ese run
   acredita la 02 con el M06 vigente y la 04 en success (#354).
+
+## Consistencia sitio-registro-R2 (M-A6-11)
+- La publicación toca Pages, el registro de `main` y R2 sin atomicidad: si «Persistir registro» sale con 48, Pages ya sirve el producto y `main` no lo tiene (y `subir_r2` no corre);
+  reconstruir después desde ese registro («Solo el sitio» o «Territorios») lo retiraría en silencio.
+- `python motor/herramientas/p40_resolver.py consistencia --url <web> [--registro RUTA] [--r2-actual URL|--sin-r2]` (solo lectura, sin credenciales) compara los productos (id y sha256)
+  del `data/viewer-results.json` público y del que cuelga del `actual.json` de R2 con el registro de `main`. Salida 46 `P40_REGISTRO_RETRASADO`: lo público trae productos que el registro
+  no tiene. Salida 47 `P40_PUBLICO_SIN_COMPROBAR`: no se lee lo público (red, 5xx, 403, respuesta cortada), `viewer-results.json` está mal formado (sin `results`, filas sin `id` o `sha256`) o el índice de R2 no corresponde a su fichero (falla cerrado); solo el 404 es «aún no publicado». Un sitio por detrás del registro pasa: «Solo el sitio» lo repara.
+- Con 46 (o con un producto que el sitio sirve y el registro no tiene) no lances «Solo el sitio»: lo retiraría en silencio. El commit «chore: registrar activos persistentes del visor» de un run que salió
+  con 48 solo existió en su runner: no se puede reponer. Lo que regenera la entrada es repetir P40 con «Territorios» y los mismos códigos: «Promover productos a blob persistente verificable» la reconstruye
+  desde la última 00 válida del territorio (puede ser una más nueva que la perdida) y «Persistir registro» la empuja a `main`.
+- «Volver a la anterior» redespliega la versión más reciente anterior a la que sirve la web entre las que R2 guarda (`versiones-web/`, 14 días). No toca el registro, retrocede UNA versión por ejecución
+  (un producto más antiguo solo sale si se repite; sin versión guardada falla con `SIN_VERSION_ANTERIOR`) y no deja el producto en el registro.
+- Con el paso de consistencia aplicado, el 46 también bloquea «Territorios» y la guardia no tiene anulación: antes hay que dejar lo público sin ese producto con «Volver a la anterior» (las veces que haga
+  falta) y luego repetir «Territorios». Para retirar un producto a propósito: «Volver a la anterior» y después revertir su commit de registro en `main` (al revés, «Solo el sitio» queda bloqueada).
+- El paso del workflow (`PROPUESTA_p40-publicacion.diff`, ruta protegida) no está aplicado: hasta entonces se ejecuta `consistencia` a mano antes de publicar. No hay reintento del registro sin redeploy.

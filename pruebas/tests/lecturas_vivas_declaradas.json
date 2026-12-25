@@ -1,0 +1,123 @@
+{
+ "_nota": "Foto del 2026-12-18 (auditoría M-A7-03): tests que leen directamente `motor/orchestracion/*.json` del repositorio VIVO (`ROOT / \"motor/orchestracion/…\"`), ficheros que reescriben los robots y las P00. `tests.test_sin_reloj_ni_estado_vivo` exige que esta lista SOLO ENCOJA: un test nuevo no lee el estado vivo (usa una fixture bajo pruebas/tests/fixtures/ con sha256, o `_raiz_congelada`/`_estado_congelado`) y, si debe comprobar el estado vivo, va en un módulo `*_vivo.py` protegido con DDD_ESTADO_VIVO=1. Al arreglar un test de esta lista, borra su entrada.",
+ "lecturas": {
+  "test_archivo_origen.py": [
+   "archivo_r2.json",
+   "publicaciones_visor.json"
+  ],
+  "test_bateria_motor.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_catalogo_procedencia.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_congreso_visor.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_estado_operativo_parada_publicacion.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_estado_publicabilidad.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_inventario_fuentes.py": [
+   "fuentes_r2.json"
+  ],
+  "test_publicabilidad_policy.py": [
+   "productos_publicos.json"
+  ],
+  "test_publicacion_multiterritorio.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_registro_escenarios.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_rutas_vivas_docs_y_descargas.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t125_mapa_350_no_publica.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_t126_registro_sin_mapa_350.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_t199_eleccion_registro_fecha.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_t201_vigente_por_eleccion.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_t298_espejo_ine.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t323_p10_desde_r2.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t354_espejo_galicia.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t356_espejo_ine_observatorio.py": [
+   "fuente_nazioenbehatokia.json",
+   "fuentes_r2.json"
+  ],
+  "test_t360_registro_concurrente.py": [
+   "archivo_r2.json",
+   "estado.json"
+  ],
+  "test_t361_catalogo_procedencia_publico.py": [
+   "catalogo_procedencia.json"
+  ],
+  "test_t365_historico_epoca.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t448_espejo_1mun00.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t530_catalogo_licencias.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t599_control_t364.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t599_padron_29005.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t599_procedencia_historico.py": [
+   "publicaciones_visor.json"
+  ],
+  "test_t664_contratos_en_indice.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t670_subir_fuentes_r2.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t691_espejo_censo2011.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t703_puentes_2025.py": [
+   "espejo_ine_ogc_secciones.json"
+  ],
+  "test_t711_espejo_unico.py": [
+   "espejo_ine_ogc_secciones.json",
+   "fuentes_r2.json"
+  ],
+  "test_t718b_nac47_puente_tudela.py": [
+   "espejo_ine_ogc_secciones.json"
+  ],
+  "test_t747c_fuentes_del_repo.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t769_espejo_r2_primero.py": [
+   "fuente_nazioenbehatokia.json"
+  ],
+  "test_t772_seccionados_r2_primero.py": [
+   "fuentes_r2.json"
+  ],
+  "test_t781_censo2011_donante.py": [
+   "fuentes_r2.json"
+  ],
+  "test_visor_v4_busca_encendido.py": [
+   "fuentes_r2.json"
+  ]
+ }
+}

@@ -1,8 +1,10 @@
 """T-600 — un paquete de fuentes territoriales de otra referencia temporal no se reutiliza, y «Solo comprobar» lo detecta.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1 · FECHA: 2026-12-02 · ESTADO: candidato
-ANTERIOR: archivo/legacy/tests/test_t600_paquete_fuentes_otra_referencia_v1.0.0_20261202.py
+VERSIÓN: 1.0.2 · FECHA: 2026-12-18 · ESTADO: candidato
+ANTERIOR: archivo/legacy/tests/test_t600_paquete_fuentes_otra_referencia_v1.0.1_20261218.py
+ANTERIOR (1.0.1): archivo/legacy/tests/test_t600_paquete_fuentes_otra_referencia_v1.0.0_20261202.py
+CAMBIOS: 1.0.2 M-A8-05 (auditoría 18-12-2026): marca «# foto: 2026-12-18 motivo» en las funciones que el guardián T-728 listaba en foto_vivo_pendientes.json (caducaba el 2027-01-15); sin cambio de lógica de las aserciones.
 CAMBIOS 1.0.1 (T-637): el cierre de Tarragona (P00 46776024414, 592d78b3) dejó nac43 en 2025 en main. Los casos de nac43
   parten de su `preparation_evidence` de 2023 (literal de main antes del cierre, run 43788811870) en una copia temporal, y
   el barrido de las 52 admite las dos situaciones legítimas (pendiente: rechazo del paquete de 2023; regenerada: paquete
@@ -72,6 +74,7 @@ class PreflightTerritorial(unittest.TestCase):
                 self.assertNotEqual(pf.preflight(ROOT, "territorial", tid, "2025").get("rejected_reason"),
                                     "REFERENCIA_TEMPORAL_DISTINTA")
 
+    # foto: 2026-12-18 copia en tmp del catálogo con evidencia sintética de nac43 (run 900): 2025 es la edición del caso, no un cierre
     def test_un_paquete_de_2025_verificado_se_reutiliza(self):
         with tempfile.TemporaryDirectory() as td:
             r = Path(td)
@@ -172,6 +175,7 @@ class FallaCerrado(unittest.TestCase):
 
 
 class PlanEnSecoTarragona(unittest.TestCase):
+    # foto: 2026-12-18 edición del proyecto 2025 (decisión del propietario D-231/D-236): el plan real de Tarragona (nac43), con fecha fijada, usa población y sección 2025; cambia solo por decisión
     def test_nac43_limpio(self):
         fila = lv.build_plan(lv.load_config(ROOT), "provincias", ["Congreso Tarragona"], False, {}, root=ROOT,
                              today=date(2026, 12, 1))["territorios"][0]

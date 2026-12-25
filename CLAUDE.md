@@ -23,8 +23,8 @@ Máximo 100 líneas: lo que solo aplica a ciertos ficheros va en `.claude/rules/
 ## Mapa
 - Plan y cola de tareas: `documentacion/PLAN.md` (solo lo edita el planificador). Arquitectura de agentes y fases P00-P60:
   `documentacion/ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md`. Historia: `documentacion/REGISTRO_DE_CAMBIOS.md`.
-- `.claude/rules/`: `gobernanza` (VERSIÓN + legacy), `registro`, `huellas` (M05/N08), `workflows`, `contratos`
-  (política, población, provincias), `diagnostico-local` (motor en local), `ejecucion-00-visor`.
+- `.claude/rules/`: `gobernanza` (VERSIÓN + legacy), `registro`, `huellas`, `workflows`, `ci-lecciones`, `cadena-campana`, `contratos`,
+  `fuentes-oficiales`, `motor2`, `diagnostico-local`, `ejecucion-00-visor`.
 - `.claude/hooks/guardia_git.py`: bloquea `git commit` con marcas de conflicto y `git push` forzado. `.claude/skills/`: `cierre-sesion` y las de rol.
 
 ## Coordinación entre sesiones

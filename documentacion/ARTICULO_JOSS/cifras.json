@@ -1,0 +1,25 @@
+{
+ "aproximadas": {
+  "lineas_codigo_motor": 124079,
+  "modulos_de_prueba": 834,
+  "tests": 8465
+ },
+ "esquema": "ddd.cifras-articulo/1",
+ "exactas": {
+  "distritos": 407,
+  "gerrychain": "1.0.0",
+  "limites_perfil_general": "0.80 / 1.75 / 0.12",
+  "modulos": 8,
+  "networkx": "3.6.1",
+  "territorios": 52
+ },
+ "fuentes": {
+  "gerrychain y networkx": "operacion/requirements-gerrychain-m05.lock",
+  "limites_perfil_general": "motor/configuracion/politica_generacion_territorial_2025.yaml (defaults)",
+  "lineas_codigo_motor": "líneas no vacías de motor/**/*.py sin motor/territorios/ ni motor/inputs/",
+  "modulos": "motor/modulos/NN_*.py",
+  "territorios y distritos": "datos/abiertos/INDEX.json",
+  "tests": "métodos `def test*` de pruebas/tests/test_*.py"
+ },
+ "nota": "Generado por motor/herramientas/cifras_articulo.py; no editar a mano (test_articulo_cifras lo comprueba)."
+}

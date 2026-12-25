@@ -2,7 +2,11 @@
 # -*- coding: utf-8 -*-
 """T-194 · criterio escrito y automatizado de «el motor nuevo puede relevar» (documentacion/ARQUITECTURA/ACEPTACION_MOTOR2.md).
 
-VERSIÓN: 1.3.0
+VERSIÓN: 1.3.1
+FECHA: 2026-12-18
+CAMBIOS 1.3.1 (M-A8-07): la huella fija (D8) y el ganador certificado compiten con el exacto (K ≤ 4) y necesitan OR-Tools: sin él se saltan
+  (antes fallaban con EXACTO_SIN_ORTOOLS); con la función A y los casos adversos no hace falta y siguen corriendo. En la imagen de CI hay OR-Tools
+  (guarda: test_t297_deslinde_1_1.InstalacionOrtools.test_la_imagen_de_ci_trae_ortools).
 CAMBIOS 1.3.0 (T-562): HUELLAS_FIJAS (D8) regeneradas: el bloque «pulido» entra en la huella (en los tres, NO_APLICA
   porque el exacto demuestra el óptimo); los planes no cambian. Con A no cambian.
 CAMBIOS 1.2.0 (T-561): HUELLAS_FIJAS (D8) regeneradas: MODELO del exacto 1.0.0 → 1.1.0 (HILOS = 1) entra en la
@@ -10,7 +14,8 @@ CAMBIOS 1.2.0 (T-561): HUELLAS_FIJAS (D8) regeneradas: MODELO del exacto 1.0.0 �
 CAMBIOS 1.1.0 (T-297): HUELLAS_FIJAS (D8) regeneradas: el candidato exacto (CP-SAT) compite en los tres (K ≤ 4); necesita ortools
   (imagen de CI, operacion/Dockerfile 1.3.0); con A no cambian.
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/tests/test_motor2_aceptacion_v1.2.0_20261129.py
+ANTERIOR: archivo/legacy/tests/test_motor2_aceptacion_v1.3.0_20261218.py
+ANTERIOR (1.3.0): archivo/legacy/tests/test_motor2_aceptacion_v1.2.0_20261129.py
 (a) huella bit a bit fija en Soria, Álava y Melilla (semilla pública D-50, N fijo); (b) todo ganador pasa el
 certificador (núcleo único, R-NUCLEO y atomicidad M04); (c) nunca peor que el canónico en los 71, leído del informe de
 la batería ya generado (no recalcula); (d) casos adversos: el certificador rechaza; (e) mismo mapa con id viejo y nuevo
@@ -21,6 +26,7 @@ real (GerryChain + entradas de la batería) se activa con DDD_ACEPTACION_BATERIA
 from __future__ import annotations
 
 import csv
+import importlib.util
 import json
 import os
 import random
@@ -30,6 +36,8 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+TIENE_ORTOOLS = importlib.util.find_spec("ortools") is not None
+requiere_ortools = unittest.skipUnless(TIENE_ORTOOLS, "sin OR-Tools")  # D8 con K ≤ 4: compite el exacto (CP-SAT)
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
@@ -112,6 +120,7 @@ def competir_t(t, tmp, funcion=FUNCION):
 class HuellaFija(unittest.TestCase):
     """(a) La misma entrada, semilla y N dan la misma huella, ahora y siempre (fijada en HUELLAS_FIJAS)."""
 
+    @requiere_ortools
     def test_huella_bit_a_bit(self):
         for t in TERRITORIOS:
             with self.subTest(t=t):
@@ -142,6 +151,7 @@ class HuellaFija(unittest.TestCase):
 class GanadorCertificado(unittest.TestCase):
     """(b) Todo plan ganador pasa el certificador independiente (núcleo, R-NUCLEO, atomicidad M04) y el contrato."""
 
+    @requiere_ortools
     def test_ganadores(self):
         for t in TERRITORIOS:
             with self.subTest(t=t):

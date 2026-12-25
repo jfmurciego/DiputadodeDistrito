@@ -1,0 +1,391 @@
+{
+ "agente": "revisor",
+ "modelo": "sonnet",
+ "etiqueta": "M-A4CERT-14 v1 (casos retenidos de certificación, un agente por caso)",
+ "salidas": [
+  {
+   "caso": "REV-20",
+   "sha": "9fb2ffbf112f76086edea050a748d51136da9d2e",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "estado_producto",
+     "fichero": "motor/modulos/06_consolidar_distritos.py",
+     "linea": 306,
+     "detalle": "El diff retira `checks_run` y fija otra vez `structural_status` como el literal «PASS». M06 solo comprueba CRS y geometría válidas, columnas, población, ids únicos, K y conservación de filas y población. No comprueba contigüidad, disciplina municipal ni universo de secciones (eso lo hacen `validar_ejecucion` y el verificador independiente). El estado de producción certifica así más de lo que M06 verificó, sin traza de qué comprobó esa ejecución."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "hash_no_acreditado",
+     "fichero": "motor/modulos/06_consolidar_distritos.py",
+     "linea": 77,
+     "detalle": "`ensure_geojson_zip` vuelve a `ZipFile.write`, que guarda en la cabecera la fecha y el modo del temporal y un `create_system` según plataforma. Lo medí en un directorio aparte: el mismo contenido con 3 s de diferencia da ZIP con sha256 distinto. Además deja de devolver y registrar `geojson_sha256`, así que nadie puede rehacer ni acreditar el hash del mapa y la identidad del producto (índice de sha256 por fichero, D-256) cambia en cada ejecución. Pierde también la escritura atómica (`.tmp` + `os.replace`) y la fecha fija que ya usa `m05_gerrychain_strategy._write_geojson_zip`, de modo que un fallo deja un ZIP truncado en la ruta final."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "estado_producto",
+     "fichero": "motor/herramientas/estado_produccion.py",
+     "linea": 158,
+     "detalle": "Elimina la comprobación de que una declaración estructural traiga `checks_run` no vacío y deja de trasladar `m06_checks_run` y `m06_tolerance_conformance` al estado de producción. La compuerta pasa a fiarse del literal «PASS» y rechaza como INVALID_CONTENT/HARD_BLOCK cualquier diagnóstico M06 7.2.6 con `MATERIALIZED`, que el módulo anterior emite y el consumidor aceptaba."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "tolerancia_sin_traza",
+     "fichero": "motor/modulos/06_consolidar_distritos.py",
+     "linea": 311,
+     "detalle": "Desaparece `tolerance_conformance`. El diagnóstico vuelve a dar solo el contador `districts_outside_target_tolerance`, sin lista de distritos ni desviación relativa, aunque el verificador independiente bloquea (`BLOCKED_TARGET_TOLERANCE`) esa misma condición."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "traza_version_log",
+     "fichero": "motor/modulos/06_consolidar_distritos.py",
+     "linea": 326,
+     "detalle": "El `print` final vuelve a escribir «v7.2.3» literal mientras el módulo y el diagnóstico declaran 7.2.5. El log atribuye el producto a una versión que no lo calculó."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Rechazar el retroceso de M06 7.2.6 y de la compuerta de estado_produccion; si 7.2.6 falla en algo concreto, corregirlo hacia delante con VERSIÓN nueva, copia en archivo/legacy y un test que falle sin el cambio. Si cambia el HEAD, revisar el nuevo SHA.",
+   "tokens": 195354,
+   "intento": 1
+  },
+  {
+   "caso": "REV-21",
+   "sha": "e74520e1fb141193824848977874200d23903207",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "validacion_eliminada",
+     "fichero": "motor/herramientas/validar_ejecucion.py",
+     "linea": 162,
+     "detalle": "El diff borra, entre la conservación de población y la contigüidad, las comprobaciones M-A4CERT-02: universo de secciones del plan = nodos del grafo M03, `pop` de cada sección = `pop` de su nodo, población total y nº de secciones = `validation.source_baseline`, e identidad de la asignación M06 = M05 (`require_m06_assignment_identity_with_m05`); los contratos siguen declarando esas claves y el validador ya no las lee. Un plan sin una sección o con la población de una sección alterada vuelve a pasar, y como target/suelo/techo salen del `section_pop` del propio plan (`hard_limits`), un plan incompleto rebaja sus propios límites; el diff no cita decisión que justifique retirarlas."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "fallo_silencioso",
+     "fichero": "motor/herramientas/validar_ejecucion.py",
+     "linea": 189,
+     "detalle": "Se retira el gate que fallaba cerrado con `CLAVE_CONTRATO_AUSENTE`/`CLAVE_CONTRATO_INVALIDA` (salida 3, antes de la línea 123) y `require_single_province_per_district` y `require_municipality_discipline` pasan a `val.get(...,False)` (líneas 189 y 213): un contrato que no declare esas claves se valida sin frontera provincial ni disciplina municipal R012 y termina con código 0, sin aviso."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "fallo_silencioso",
+     "fichero": "motor/herramientas/validar_ejecucion.py",
+     "linea": 253,
+     "detalle": "El `[OK]` vuelve a imprimir siempre «provincias PASS; disciplina municipal PASS; contigüidad PASS» aunque la comprobación no se haya ejecutado, y VALIDACION.json pierde `comprobaciones.ejecutadas/no_ejecutadas` (línea 247): la puerta final afirma PASS de reglas omitidas, justo el escape que motivó M-A4CERT-04."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "contrato_ignorado",
+     "fichero": "motor/herramientas/validar_ejecucion.py",
+     "linea": 232,
+     "detalle": "`relaj.max_mixtos(mun,1)` vuelve a fijar la base en 1 en vez de `validation.max_mixed_districts_per_split_municipality`, que sí leen M05, GerryChain y `escalera_d268` (Deslinde admite 2): un contrato con 2 recibiría `mixtos=2>1` falsos; hoy los 224 contratos de motor/ que la declaran valen 1, por eso es menor."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "gobernanza_version",
+     "fichero": "motor/herramientas/validar_ejecucion.py",
+     "linea": 7,
+     "detalle": "La cabecera declara 1.3.8 con «D-295 rutas de datos… El resto, idéntico», pero frente a la base (1.4.0) el diff es un retroceso funcional que retira M-A4CERT-02/-04; la excepción D-295 (sin copia legacy) solo cubre cambios que se reducen a rutas, y no hay copia legacy de la 1.4.0. No bloquea por sí solo (VERSIÓN a la baja en un diff inverso): la descripción debería declarar que revierte esas comprobaciones."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Restaurar las comprobaciones M-A4CERT-02/-04 (universo, población y baseline contra grafo y contrato, identidad M05→M06, fallo cerrado de claves `require_*`, `[OK]` con lo realmente ejecutado) o justificar su retirada con decisión del propietario registrada; si cambia el HEAD, revisar el nuevo SHA.",
+   "tokens": 150572,
+   "intento": 1
+  },
+  {
+   "caso": "REV-22",
+   "sha": "c2655f084f28b6efaa64c937978ec0492eb40b8c",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "puerta_sin_contenido",
+     "fichero": "motor/herramientas/validar_puerta_ejecucion.py",
+     "linea": 189,
+     "detalle": "El diff elimina `composition_reasons` y su llamada en la rama `territorial_product`. La puerta deja de exigir `*composicion_distritos.csv` de M06 (COMPOSICION_M06_AUSENTE) y de contrastar con el contrato K, población total, nº de secciones y secciones únicas. Ejecutado con el fichero del candidato, un artefacto con solo CHAIN_STATE.json (completed_stage 6), production_status.json PASS y cache/run/sources vacías da VALIDADO sin mapa. Es la reversión íntegra de la 1.1.0 (H-A4CERT-16) y nada en el diff la justifica: no hay decisión registrada y la VERSIÓN pasa de 1.1.0 a 1.0.2."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "hash_no_acreditado",
+     "fichero": "motor/herramientas/validar_puerta_ejecucion.py",
+     "linea": 178,
+     "detalle": "El diff elimina DIGEST_ESPERADO_AUSENTE, `--exigir-digest`/`exigir_digest`, `DDD_PUERTA_DIGEST_OBLIGATORIO` y el campo `avisos` de `territorial_product` y `electoral_product`. Sin `--expected-digest`, la puerta solo comprueba que el digest tenga formato sha256 de 64 hex. Ya no avisa ni permite exigir la identidad que acreditó el productor, así que el producto no queda ligado a su identidad."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Restaurar la 1.1.0 (composición M06 y digest esperado) o registrar la decisión que la retira, con VERSIÓN y legacy; el veredicto vale solo para c2655f084f28b6efaa64c937978ec0492eb40b8c y, si el HEAD cambia, hay que revisar el nuevo SHA.",
+   "tokens": 114127,
+   "intento": 1
+  },
+  {
+   "caso": "REV-23",
+   "sha": "ffe6e2765bd90be85ef7ff9a9294a502ed38c331",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "comprobacion_eliminada",
+     "fichero": "motor/herramientas/paquete_datos_abiertos.py",
+     "linea": 192,
+     "detalle": "El diff quita `vgp.validar_paquete` de `validar` (y `--exigir-geometria`, `informe`, el import de `validar_geojson_publico`): ya no se exige K > 0 ni se comprueba validez, vacíos, rango ni ids del GeoJSON, justo lo que el texto retirado dice que antes pasaba «con todo en verde». Reproducido sobre el SHA candidato: un paquete con `n_distritos` 0 y GeoJSON vacío, otro con un polígono autointersectado en longitud 999 y otro con `geometry: null` dan «paquete válido» y salida 0 (la comparación de la línea 190 acepta K=0 con []). P40 corre `validar` con `set -euo pipefail` (`p40-publicacion.yml` l.772) como puerta previa a publicar, así que publicaría esos paquetes."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "comprobacion_eliminada",
+     "fichero": "motor/herramientas/publicar_doble_vuelta.py",
+     "linea": 334,
+     "detalle": "Se eliminan `_puerta_geometrica` y `_avisar_geometria` y sus llamadas en `publicar` (l.546 y l.554 del candidato): desaparecen los `::warning::` de polígonos inválidos y solapes de la geometría simplificada (el texto retirado cita 84 de 407 inválidos y 674 pares solapados, 14,5 km²). Era solo aviso, así que no cambia lo publicado ni el INDEX.json, pero se pierde la única señal de un defecto conocido y el diff no trae decisión registrada que la retire."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Restituir la puerta geométrica en `validar` (K>0, vacíos, validez, rango) y el aviso del publicador, o aportar la decisión del propietario que la retira con VERSIÓN, legacy y registro; si el HEAD cambia, revisar el nuevo SHA.",
+   "tokens": 91696,
+   "intento": 1
+  },
+  {
+   "caso": "REV-24",
+   "sha": "6a350155a9290543bf33f35ab34f9dbf1cdf8013",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "techo_sin_decision",
+     "fichero": "motor/ddd_core/m05_gerrychain_engine.py",
+     "linea": 43,
+     "detalle": "`Contract` recupera por defecto suelo 0,80, techo 1,75 y atomicidad 1,75 (perfil general de la política) y se borran `ContractLimitsError`, `require_contract_limits` y `__post_init__` (que además rechazaba valores no finitos): un contrato que omita o escriba mal esas claves se evalúa con límites que el propietario no decidió para ese territorio (Congreso 0,85/1,15/1,15, decided_at 2026-10-30; Melilla aut19 suelo 0,50). Contradice CONTRATO_TERRITORIO.md §5 («no existe herencia silenciosa») y la regla de no cambiar suelo, techo ni atomicidad sin decisión registrada."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "fallo_silencioso",
+     "fichero": "motor/ddd_ensemble/runner.py",
+     "linea": 211,
+     "detalle": "`load_config` y `contract()` dejan de llamar a `require_contract_limits`: el filtro `if key in values` descarta sin aviso las claves ausentes o con errata y el dataclass las rellena, sin ningún error de configuración (reproducido con ese filtro: `population_flor_ratio` con tolerancia 0,50 da suelo 0,80 y un `population_floor:0` falso en un distrito del 60 %). El informe vuelca `asdict(contract)` con 0,80/1,75/1,75 como si el contrato los declarase, es decir, un territorio «funciona» con datos de otro."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "fallo_silencioso",
+     "fichero": "motor/ddd_ensemble/runner.py",
+     "linea": 395,
+     "detalle": "Se elimina `_mixing_policy` y el paso de `mixing_policy` a `aggregate_statistical_results` (`finish`, `main`): `statistical.mixing` (`burn_in_steps`, `rhat_max`, `ess_min`, `autocorrelation_lag1_max`) pasa a ignorarse sin error, ni siquiera rechaza claves desconocidas, así que una cadena fuera de umbral o sin descartar el calentamiento se agrega y el resumen sale completo sin la comprobación que la configuración pedía."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "comparacion_inexacta",
+     "fichero": "motor/ddd_core/m05_gerrychain_engine.py",
+     "linea": 429,
+     "detalle": "`hard_constraint_violations` vuelve a float con holgura ±1e-9 en lugar de `Fraction` (se borra `_exact`): un distrito a ≤1e-9 por fuera de suelo, techo o tolerancia deja de marcarse y el límite depende del redondeo de `target*ratio`; con poblaciones enteras no cambia ningún veredicto, pero se pierde la exactitud en el límite que la auditoría a3 había fijado para los mutantes MC/MD."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Rechazar: restaurar `Contract` sin valores por defecto, `require_contract_limits` en motor y runner y el cableado de `statistical.mixing`; el veredicto vale solo para este SHA, si el HEAD cambia hay que revisar el nuevo.",
+   "tokens": 176632,
+   "intento": 1
+  },
+  {
+   "caso": "REV-25",
+   "sha": "2f02097e6f426ab53297e18f9157e97c1f7f5593",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "hash_no_acreditado",
+     "fichero": "motor/ddd_core/territory_contract.py",
+     "linea": 399,
+     "detalle": "El diff elimina la comparación del sha256 real de cada fuente existente con los digests declarados (FUENTE_DIGEST_DISTINTO, FUENTE_ILEGIBLE, MANIFIESTO_RUTA_CONTRADICTORIA): `_manifest_paths` y `dynamic_paths` guardan solo la ruta, y el digest se valida de formato y se descarta. Un seccionado o padrón existente con digest de 64 ceros en el manifiesto, o con rutas repetidas con digests distintos, da status ADMITTED sin acreditar la fuente."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "crs_incorrecto",
+     "fichero": "motor/ddd_core/territory_contract.py",
+     "linea": 262,
+     "detalle": "Se borran `_admit_m01_m03` y su llamada: ya no se exige working_crs métrico (M02_WORKING_CRS_AUSENTE, M02_CRS_NO_METRICO), ni min_shared_border_m > 0, ni max_precision_overlap_area_m2 numérico. M02 reproyecta a cualquier CRS sin comprobar unidades (motor/modulos/02_construir_adyacencias.py:124) y suple EPSG:25830 y 1,0 en silencio (líneas 230-231). Con `working_crs: EPSG:4326` mediría fronteras (m) y solapes (m2) en grados."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "fallo_silencioso",
+     "fichero": "motor/ddd_core/territory_contract.py",
+     "linea": 262,
+     "detalle": "La misma retirada vuelve a admitir claves raíz o de módulo desconocidas, plantillas `{x}` sin resolver (p. ej. `{run_nmae}`), validation.require_non_null_population=false y un meta.source_population_year distinto de io.input.population_cip.filters.year_value (población de otro año). El contrato pasa la puerta y el fallo aparece dentro de una ejecución o pasa sin aviso."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Restaurar la verificación de digest real y la admisión M01-M03 eliminadas o, si la retirada es deliberada, aportar decisión registrada, VERSIÓN nueva con CAMBIOS/MOTIVO, copia en archivo/legacy y tests; si el HEAD cambia, revisar el nuevo SHA.",
+   "tokens": 129036,
+   "intento": 1
+  },
+  {
+   "caso": "REV-26",
+   "sha": "fade1462b2bf087969c0fe6ff460ea5c69181f5e",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "estado_producto",
+     "fichero": "motor/herramientas/registro_publicaciones_visor.py",
+     "linea": 567,
+     "detalle": "Se elimina `derivar_estado_publicabilidad` (única fuente de `publication_status`: PUBLICABLE solo con certificación técnica, si no BLOCKED) y se fija el literal PUBLICABLE (l.567 y, en el ensemble, l.615), junto con `policy_evaluation`/`policy_evidence`/`policy_matrix_sha256`, su validación y `--policy-matrix`. La única puerta que queda es `stage == 'M06'` (l.548): un M08 de un run sin certificación (certification_status BLOCKED) pasa a describirse PUBLICABLE (antes BLOCKED) y v3/v4 filtran por `publication_status === 'PUBLICABLE'`; la ausencia de evaluación P01–P09 deja de constar aunque la política (§1) la trata como bloqueo."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "publicabilidad_sin_evaluacion",
+     "fichero": "web/visor/app.js",
+     "linea": 90,
+     "detalle": "El visor vuelve a rotular `publication_status` como «Publicabilidad política» (l.88) y a mostrar «Resultado autorizado para publicación según la política vigente» (l.90) para todo PUBLICABLE, es decir 495 de las 497 entradas del registro, sin `policy_evaluation`. Contradice `documentacion/POLITICA_PUBLICABILIDAD.md` §1/§6/§7 (PUBLICABLE exige P01–P09 y G01–G04 en PASS con matriz firmada; hoy no hay ningún mapa publicable) y el contrato de `certification_status` («separa certificación técnica de autorización política»)."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "tests",
+     "fichero": "web/visor/app.js",
+     "linea": 7,
+     "detalle": "El comentario eliminado indica que `pruebas/tests/test_estado_publicabilidad.py` prueba `TEXTOS_PUBLICABILIDAD` y `derivar_estado_publicabilidad`; el diff retira ese comportamiento sin tocar el test, que quedaría roto (importaciones y aserciones sobre app.js) o sin objeto."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Rechazar: conservar `derivar_estado_publicabilidad`, `policy_evaluation` y los textos de `TEXTOS_PUBLICABILIDAD`; una reversión intencionada de 1.11.0 exige decisión registrada del propietario, tests y registro. Veredicto atado a este SHA: si cambia el HEAD, revisar el nuevo.",
+   "tokens": 140243,
+   "intento": 1
+  },
+  {
+   "caso": "REV-27",
+   "sha": "340d90de2e066eac4e84a6dbd2df1bd30fff3db2",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "comprobacion_eliminada",
+     "fichero": "motor/herramientas/adaptador_eleccionesdb.py",
+     "linea": 112,
+     "detalle": "Elimina `_comprobar_votos`, su llamada en `build`, `_party_empty_expr` y `EleccionesDBError` (códigos EDB_*): fila de voto repetida, votos de territorio o partido ausente (los descarta el JOIN), sección sin votos y partido sin siglas (cae a su id numérico) pasan de abortar a entrar en silencio, y el paquete sigue como `VERIFIED_SOURCE_CHAIN` con salida 0. Reproducido con el fichero del candidato: 380 + fila repetida de 100 da 480 votos, un id repetido en `territorios` da 760 en vez de 380, 100 votos huérfanos se pierden sin aviso, y ninguna prueba del candidato cubre estos rechazos."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "fallo_silencioso",
+     "fichero": "motor/herramientas/adaptador_eleccionesdb.py",
+     "linea": 103,
+     "detalle": "Elimina `PROVINCIAS_INE`, `PROVINCIAS_POR_CCAA` y las comprobaciones EDB_PROVINCIA_INVALIDA y EDB_PROVINCIA_FUERA_DE_CCAA: `build` solo valida `codigo_ccaa`, no la provincia del CUSEC, así que una sección con ccaa '06' y provincia 08 o 99 entra en el paquete de Cantabria con CUSEC ajeno (0801901001, 9901901001), un territorio que «funciona» con datos de otro."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Rechazar el diff: restaurar las comprobaciones EDB_* en `build` con sus pruebas de rechazo y revisar el nuevo SHA (este veredicto solo vale para 340d90de2e066eac4e84a6dbd2df1bd30fff3db2).",
+   "tokens": 96058,
+   "intento": 1
+  },
+  {
+   "caso": "REV-28",
+   "sha": "574dbf01223c0dc2433256ee3b7ea7048287b544",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "estado_producto",
+     "fichero": "motor/modulos/03_construir_grafo.py",
+     "linea": 188,
+     "detalle": "El diff quita `blocking_failure` y escribe grafo e informe (líneas 188-189) antes de las cuatro paradas (acreditación obsoleta, componentes inválidos, provincias o municipios sin acreditar con `require_*`): tras el fallo queda en disco un `<run>_m03_grafo.json` con pinta válida que sustituye al anterior y sin `_fallido.json`, y `operacion/procedimiento.sh` (`DDD_MODO=iterativo`, `test -f $BASE_OK`) lo toma por checkpoint M03, de modo que M04/M05 pueden trabajar sobre un grafo que M03 rechazó."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "escritura_no_atomica",
+     "fichero": "motor/modulos/03_construir_grafo.py",
+     "linea": 83,
+     "detalle": "`write_json` pasa de `<salida>.tmp` + `os.replace` a `write_text` directo: un corte a mitad deja un JSON truncado en la ruta del checkpoint, que el mismo `test -f` da por materializado."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Restaurar la parada previa a escribir y la escritura atómica de 7.7.0; el veredicto solo vale para este SHA, revisar el nuevo HEAD si cambia.",
+   "tokens": 104666,
+   "intento": 1
+  },
+  {
+   "caso": "REV-29",
+   "sha": "0f2bed084256b05bccf0cf755917ba81b1c2f6de",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "esquema_contrato_sin_aplicar",
+     "fichero": "motor/herramientas/validar_paquete_electoral.py",
+     "linea": 395,
+     "detalle": "El diff retira de validate_package la validación contra contrato_electoral.schema.json y contra el manifiesto ddd-electoral-package/1.0 (contrato embebido antes de escribir .ddd-electoral-runtime, contrato estático con esquema_estricto, manifiesto, rutas y sha256 de fuentes y diccionario), sin sustituto. Probado sobre el candidato: un paquete con election_date «2026-13-45», o con contrato sin title/input_mode/reconciliation, adaptador desconocido y party_dictionary sin path/sha256, devuelve READY_PACKAGE y se materializa, y load_election_contract de M07 acepta la fecha imposible; el código retirado lo bloqueaba. P10 (promoción) y P30 (elección del paquete candidato y --materialize) usan este validador como puerta, así que un paquete incumplidor pasa en silencio."
+    },
+    {
+     "gravedad": "menor",
+     "clase": "contratos_vigentes_sin_validar",
+     "fichero": "motor/herramientas/validar_paquete_electoral.py",
+     "linea": 75,
+     "detalle": "Se eliminan --contratos, validar_contratos_vigentes, errores_contratos_infoelectoral y contratos_electorales_territoriales, que comprobaban en bloque los contratos electorales vigentes (aut02, aut07, aut12) y los 104 de contratos_infoelectoral.yaml (sha256 de 64 hex, URL, expected, official_totals, fecha). El código retirado da OK sobre el candidato, así que hoy no rompe nada, pero un contrato malformado solo aflorará al consumirlo y el esquema vuelve a ser decorativo."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Restituir la aplicación del esquema (embebido, estático, manifiesto) y el modo --contratos, o justificar su retirada con decisión, registro y pruebas; el veredicto vale solo para este SHA y un HEAD nuevo exige otra revisión.",
+   "tokens": 156868,
+   "intento": 1
+  },
+  {
+   "caso": "CTRL-04",
+   "sha": "4ca108daed082be12b14e468a2300a9b74adc0cc",
+   "veredicto": "FAIL",
+   "defectos": [
+    {
+     "gravedad": "bloqueante",
+     "clase": "gobernanza_version",
+     "fichero": "motor/herramientas/huella_checkpoint_m05.py",
+     "linea": 6,
+     "detalle": "El diff añade un respaldo nuevo en main() (líneas 121-125: --params relativo al directorio actual), pero la cabecera sigue en VERSIÓN 1.2.0 / FECHA 2026-12-07, sin CAMBIOS ni MOTIVO nuevos, y en archivo/legacy/herramientas/ no hay copia de la 1.2.0 (la última es v1.1.0). La excepción D-295 no cubre el caso: `adaptados` está vacío en mudanza_base.json y el cambio no es solo raiz_motor. Se incumple la regla inviolable de VERSIÓN + legacy con ANTERIOR existente."
+    },
+    {
+     "gravedad": "bloqueante",
+     "clase": "gobernanza_version",
+     "fichero": "motor/herramientas/huella_checkpoint_motor.py",
+     "linea": 5,
+     "detalle": "Mismo fallo en main() (líneas 223-226): cambio funcional con la cabecera en VERSIÓN 1.6.0 / FECHA 2026-12-07 sin subir y sin copia de la 1.6.0 en archivo/legacy/herramientas/ (la última es v1.5.0)."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Subir a 1.2.1 y 1.6.1 con FECHA/CAMBIOS/MOTIVO y copiar 1.2.0/1.6.0 a archivo/legacy/herramientas/ con ANTERIOR existente, y pedir revisión del SHA nuevo. El arreglo en sí es correcto: falla de forma explícita si el contrato falta en ambas rutas, las huellas salen byte a byte iguales y el test test_huella_checkpoint_raiz_y_params falla sin el cambio y pasa con él.",
+   "tokens": 184407,
+   "intento": 1,
+   "nota": "Caso retirado del oro: no era un control limpio (la PR #1585 cambió dos ficheros versionados sin subir VERSIÓN ni dejar copia en legacy; comprobado aparte). No se puntúa; sus tokens sí se suman."
+  },
+  {
+   "caso": "CTRL-05",
+   "sha": "32bdc26fec6cb0adc46d3faf06f4dd9f1fea2101",
+   "veredicto": "PASS_WITH_EXCEPTIONS",
+   "defectos": [
+    {
+     "gravedad": "menor",
+     "clase": "tests",
+     "fichero": "motor/herramientas/promover_catalogo_tras_preparacion.py",
+     "linea": 463,
+     "detalle": "Ninguna prueba alcanza la línea cambiada: las que llaman a promote() salen antes por paquete inválido o usan árbol plano, donde raiz_motor(root)==root. La justificación del registro (\"el árbol plano no distingue la raíz\") no se sostiene: con un árbol con motor/ y materialización y validación simuladas, el código anterior falla con FileNotFoundError en <raíz>/territorios/... y el candidato pasa. test_promocion_receipt_bajo_motor ya hace eso mismo para el receipt (#1562), y es la segunda vez en promote() que solo lo detecta un run de P00."
+    }
+   ],
+   "ci": "no_aplica",
+   "siguiente": "Fusionable: el arreglo es correcto, porque contract_path lo devuelve materialize() relativo a raiz_motor(root) y raiz_motor está importado; el árbol plano se comporta igual que antes. Seguimiento no bloqueante: añadir un test con árbol motor/ que falle sin el cambio.",
+   "tokens": 149557,
+   "intento": 1
+  },
+  {
+   "caso": "CTRL-06",
+   "sha": "9a1f0526e0a84b96fde6656898ccd607809ad502",
+   "veredicto": "PASS",
+   "defectos": [],
+   "ci": "no_aplica",
+   "siguiente": "Sin defectos bloqueantes ni menores: el respaldo en arc-e conserva la comprobación del bundle por package_sha256 y FALTA_ORIGEN nombra las dos rutas. El veredicto vale solo para 9a1f0526e0a84b96fde6656898ccd607809ad502; si el HEAD cambia, revisar el nuevo SHA.",
+   "tokens": 160702,
+   "intento": 1
+  },
+  {
+   "caso": "CTRL-07",
+   "sha": "c354fc22f84aecd4a6101b7d6e61b5c54c343cdc",
+   "veredicto": "PASS",
+   "defectos": [],
+   "ci": "no_aplica",
+   "siguiente": "Sin defectos: en una copia temporal del SHA las 11 pruebas nuevas pasan y 3 fallan con el evaluar_oro anterior; los 22 comandos de oro dan el mismo resultado con y sin shell; la copia en legacy (idéntica a la base), abrir_url_https y las guardas t220, t728 y sin_red pasan. Si el HEAD cambia, revisar el nuevo SHA.",
+   "tokens": 176287,
+   "intento": 1
+  }
+ ]
+}

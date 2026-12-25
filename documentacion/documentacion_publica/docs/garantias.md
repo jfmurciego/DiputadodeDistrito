@@ -3,7 +3,7 @@ title: Qué garantías hay
 hide:
   - navigation
 ---
-<!-- VERSIÓN: 1.0.0 · FECHA: 2026-12-12 · T-xx: página nueva en lenguaje llano; aprobada por el propietario el 2026-12-12. Solo afirma lo que ya dicen metodo.md, datos-abiertos.md y el README. -->
+<!-- VERSIÓN: 1.1.0 · FECHA: 2026-12-20 · CAMBIOS: punto 5: se dice que el suelo de población tiene excepciones expresas y se listan, con su población y su desviación, en un bloque generado de datos/abiertos/INDEX.json (`python motor/herramientas/excepciones_publicas.py docs`; M-A6-02; texto a revisar por el propietario). 1.0.1 (2026-12-18): punto 2: los votos del Ministerio del Interior son solo los de 2023; los de 2011 a 2019 vienen de una fuente de terceros contrastada con el BOE (M-A5-10; texto a revisar por el propietario). 1.0.0 (2026-12-12): página nueva en lenguaje llano; aprobada por el propietario el 2026-12-12. Solo afirma lo que ya dicen metodo.md, datos-abiertos.md y el README. · ANTERIOR: archivo/legacy/documentacion_publica/docs/garantias_v1.0.1_20261220.md · ANTERIOR (1.0.1): archivo/legacy/documentacion_publica/docs/garantias_v1.0.0_20261218.md -->
 
 # Qué garantías hay
 
@@ -15,7 +15,7 @@ El mapa se hace primero y los votos se suman después. El dibujo **nunca depende
 
 ## 2. Los datos son oficiales y de fuente conocida
 
-Población del INE, votos del Ministerio del Interior y escaños del BOE. Ninguna cifra oficial se escribe de memoria ni se estima a ojo: cada una sale de un fichero que indica de dónde viene y lleva su huella digital.
+Población del INE y escaños del BOE. Los votos de 2023 son del Ministerio del Interior; los de 2011 a 2019 vienen de una fuente de terceros (el Observatorio Electoral de las Naciones) y se contrastan con los resultados oficiales del BOE, no con Interior. Ninguna cifra oficial se escribe de memoria ni se estima a ojo: cada una sale de un fichero que indica de dónde viene y lleva su huella digital.
 
 ## 3. Las reglas están escritas antes de dibujar
 
@@ -34,6 +34,24 @@ Los programas que dibujan mapas usan números al azar. Aquí ese número no lo e
 ## 5. Cada distrito se comprueba uno por uno
 
 Antes de publicar se verifica que cada distrito sea de una sola pieza, que su población esté dentro de lo permitido y que respete los municipios. **Si un mapa incumple las reglas, no se publica.**
+
+Hay una salvedad, y se dice: el suelo de población (el mínimo de habitantes por distrito) tiene excepciones expresas. No se esconden: cada una consta con su fecha y su autor en los datos abiertos, y esta es la lista completa, generada a partir de ellos.
+
+<!-- excepciones:inicio · generado por motor/herramientas/excepciones_publicas.py desde datos/abiertos/INDEX.json; no se edita a mano -->
+
+**Excepciones decididas.** En 9 de los 407 distritos de los 52 mapas, una decisión registrada en el contrato de su territorio (con su fecha y su autor) los exime del suelo de población, el mínimo de habitantes que se exige a cada distrito. Son estos, con su población y cuánto se apartan de la media de los distritos de su mapa:
+
+- Baleares, distrito 8: 99.005 habitantes, −18,2 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 31 de octubre de 2026.
+- Baleares, distrito 9: 93.601 habitantes, −22,6 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 31 de octubre de 2026.
+- Baleares, distrito 10: 76.968 habitantes, −36,4 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 31 de octubre de 2026.
+- Barcelona, distrito 41 (Cornellá de Llobregat): 90.076 habitantes, −22,3 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 1 de noviembre de 2026.
+- Cádiz, distrito 8 (San Fernando): 94.072 habitantes, −17,5 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 1 de noviembre de 2026.
+- Málaga, distrito 11 (Fuengirola): 85.136 habitantes, −27,1 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 7 de noviembre de 2026.
+- Murcia, distrito 7 (Águilas): 36.684 habitantes, −69,3 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 2 de noviembre de 2026.
+- Las Palmas, distrito 8 (Mogán): 61.664 habitantes, −46,2 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 1 de noviembre de 2026.
+- Pontevedra, distrito 8 (Cangas): 88.197 habitantes, −25,5 % respecto a la media de sus distritos. Excepción decidida por el propietario del proyecto el 1 de noviembre de 2026.
+
+<!-- excepciones:fin -->
 
 ## 6. Cada fichero lleva una huella digital
 

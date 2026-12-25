@@ -2,20 +2,25 @@
 """Alinea el contrato de generación del runner con el paquete de fuentes que P21 va a consumir.
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.0.1
-CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-NOMBRE DE VERSIÓN: Contrato M01 desde el paquete de fuentes
-FECHA: 2026-12-07
+VERSIÓN: 1.1.0
+CAMBIOS: 1.1.0 (auditoría 18-12, M-A1-02): `comprobar_identidad` para con PAQUETE_SIN_IDENTIDAD si el paquete es de versión nueva
+  (`bundle_schema` ddd-prepared-sources-bundle/1.1 o posterior, el que escribe P10) y su manifiesto no trae `territory_id` o
+  `edition`. Los paquetes antiguos (sin `bundle_schema` o de la 1.0) conservan la excepción documentada: una clave ausente no para.
+  1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+NOMBRE DE VERSIÓN: Contrato M01 desde el paquete de fuentes · identidad obligatoria en paquetes nuevos
+FECHA: 2026-12-18
 ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
-MOTIVO: T-629. Tarragona cayó cinco veces en P21 (run 46695828840, job 142861387643) con «Fuentes aprobadas no
+ANTERIOR: archivo/legacy/herramientas/contrato_m01_desde_paquete_v1.0.1_20261218.py
+MOTIVO: 1.1.0 — H-A1-11: la identidad del paquete fallaba abierta; un manifiesto nuevo sin territory_id/edition pasaba como uno
+  antiguo. T-629. Tarragona cayó cinco veces en P21 (run 46695828840, job 142861387643) con «Fuentes aprobadas no
   llegaron a rutas M01: motor/inputs/seccionado_2023.zip». D-236 pasó la declaración de las 52 provincias a 2025, pero
   `motor/territorios/nacNN/config/nacNN_2025.yaml` sigue en 2023. En una campaña, P11 rematerializa el contrato con el
   paquete de 2025 en el registro de ensayo, que solo llega a `main` en el cierre; P20 hace checkout de `main` y
   lee el contrato de 2023: rutas (`seccionado_2023.zip`), filtro `year_value: 2023` y `POP_2023`.
 QUÉ HACE: en cada job de módulo de P20, con el paquete durable ya en `.ddd-source-package`:
   0. para (PAQUETE_OTRO_TERRITORIO / PAQUETE_OTRA_EDICION) solo si el manifiesto del paquete trae territorio o edición y no
-     son los del contrato (un id legacy del mismo territorio vale; una clave ausente no para);
+     son los del contrato (un id legacy del mismo territorio vale; en un paquete antiguo, una clave ausente no para);
+     un paquete de versión nueva (bundle_schema ≥ 1.1) sin territorio o edición para con PAQUETE_SIN_IDENTIDAD;
   1. lee los años del paquete (`resolved_source_contract.temporal`, o el manifiesto);
   2. si el contrato ya declara esos años (`meta.source_population_year`, `meta.source_section_year`), no toca nada;
   3. si no, lo rematerializa en el runner con `materializar_contrato_generacion.materialize` (lo mismo que hace P11
@@ -28,6 +33,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from pathlib import Path
 import sys as _sys_t754  # noqa: E402
@@ -66,12 +72,24 @@ def anios_contrato(cfg: dict[str, Any]) -> tuple[int | None, int | None]:
     return (int(pop) if pop not in (None, "") else None, int(sec) if sec not in (None, "") else None)
 
 
+ESQUEMA_PAQUETE = re.compile(r"ddd-prepared-sources-bundle/(\d+)\.(\d+)")
+
+
+def paquete_nuevo(manifest: dict[str, Any]) -> bool:
+    """Versión nueva = `bundle_schema` ddd-prepared-sources-bundle/1.1 o posterior (el que escribe P10, ejecutar_fuentes_workflow)."""
+    esquema = ESQUEMA_PAQUETE.fullmatch(str(manifest.get("bundle_schema") or "").strip())
+    return bool(esquema) and (int(esquema.group(1)), int(esquema.group(2))) >= (1, 1)
+
+
 def comprobar_identidad(package: Path, meta: dict[str, Any]) -> None:
     """El paquete ha de ser del territorio y la edición del contrato; si no, se para sin tocar el contrato."""
     manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
     tid, edition = str(meta.get("territory_id") or ""), str(meta.get("year") or "")
-    ptid, pedition = str(manifest.get("territory_id") or ""), str(manifest.get("edition") or "")
-    # Solo para con evidencia positiva: una clave ausente en uno de los dos no para (paquetes antiguos); un id legacy
+    ptid, pedition = str(manifest.get("territory_id") or "").strip(), str(manifest.get("edition") or "").strip()
+    if paquete_nuevo(manifest) and not (ptid and pedition):  # 1.1.0: un paquete nuevo sin identidad ya no pasa por antiguo
+        faltan = " ni ".join(k for k, v in (("territory_id", ptid), ("edition", pedition)) if not v)
+        raise SystemExit(f"PAQUETE_SIN_IDENTIDAD: el paquete ({manifest['bundle_schema']}) no declara {faltan}")
+    # Solo para con evidencia positiva: en un paquete antiguo una clave ausente en uno de los dos no para; un id legacy
     # del mismo territorio (congreso_guipuzcoa ~ nac20) tampoco.
     if ptid and tid and not mismo_territorio(ptid, tid):
         raise SystemExit(f"PAQUETE_OTRO_TERRITORIO: el paquete es de {ptid} y el contrato de {tid}")

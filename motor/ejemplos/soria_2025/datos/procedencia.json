@@ -1,0 +1,58 @@
+{
+  "esquema": "ddd.ejemplo-extracto/1.0",
+  "extracto": {
+    "poblacion_soria_2025.csv": {
+      "bytes": 124864,
+      "filas": 1090,
+      "poblacion_2025": 90183,
+      "secciones": 218,
+      "sha256": "f8e452ec596dc8561857b342ba0ebd1d1e0926ae40af522581feadac8ab42d85"
+    },
+    "seccionado_soria_2025.zip": {
+      "bytes": 580618,
+      "miembros": {
+        "SECC_CE_20250101.CPG": {
+          "bytes": 4,
+          "sha256": "788181d3e6c41241e68b21d3b3826e3d2c4800ba621dff4e8b0f1bae3be798a9"
+        },
+        "SECC_CE_20250101.dbf": {
+          "bytes": 43056,
+          "sha256": "d43d7d3189ffedcb6aef2cda2b9f5245af01f06ce3265b46002022644af2fba2"
+        },
+        "SECC_CE_20250101.prj": {
+          "bytes": 404,
+          "sha256": "03329a8b83248ce6963187291d05a46dfd70b28854fccb01c3fcabd2a28fdcce"
+        },
+        "SECC_CE_20250101.shp": {
+          "bytes": 534708,
+          "sha256": "ef99c8c5fd223ecb831de2d4b98e17e3737e1b61921b9d7a460747e4575e9ff0"
+        },
+        "SECC_CE_20250101.shx": {
+          "bytes": 1844,
+          "sha256": "f43bcc5b0a54c78cd56ec8ffc5b8ba6697417bb2cb5c74b9f4d765400ccc4736"
+        }
+      },
+      "secciones": 218,
+      "sha256": "8bdb02f4fed3196810f69a36769f0028300d5fa127822fd734a69e7b784120fd"
+    }
+  },
+  "fuentes": {
+    "padron": {
+      "miembro": "65034.csv",
+      "ruta": "motor/inputs/65034.csv.zip",
+      "sha256": "91d3ff9a90bac1c06e26df97179daa325b65fa77c9209879d6a40333b17057f3"
+    },
+    "seccionado": {
+      "ruta": "motor/inputs/seccionado_2025.zip",
+      "sha256": "55c9da7e34d3bb3cb725400c35b58e72f4db2ea8321ef91237a89e708d2dbcc4"
+    }
+  },
+  "provincia": {
+    "cpro": "42",
+    "nombre": "Soria"
+  },
+  "seleccion": {
+    "padron": "filas literales del padrón con sección de la provincia 42, Sexo Total y Edad Todas las edades, todos los periodos",
+    "seccionado": "registros de SECC_CE_20250101 con CPRO 42, copiados tal cual (geometría y atributos sin tocar)"
+  }
+}

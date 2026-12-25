@@ -1,0 +1,100 @@
+{
+ "nota": "PROYECTO: Diputado de Distrito · VERSIÓN 1.0.0 · 2026-12-18 · ANTERIOR: ninguna (fichero nuevo) · QUÉ ES: base del trinquete de acoplamiento a España (auditoría M-A9GOB-03, H-A9GOB-15). Solo puede bajar: `motor/herramientas/auditar_acoplamiento_pais.py` y `pruebas/tests/test_acoplamiento_pais.py` fallan si una cuenta sube y piden bajar esta base si baja.",
+ "esquema": "ddd-acoplamiento-pais/1",
+ "medido_el": "2026-12-19",
+ "sobre_commit": "84c75039",
+ "comando": "python motor/herramientas/auditar_acoplamiento_pais.py --json",
+ "metodo": "Por alcance y token: apariciones (coincidencias de la expresión regular de `tokens`) y ficheros con al menos una. En los .py no cuenta comentarios ni docstrings; el resto de ficheros, enteros. Recorre el disco, no git. Excluye archivo/, pruebas/, documentacion/, datos, contratos de territorio y la propia herramienta.",
+ "como_bajarla": "python motor/herramientas/auditar_acoplamiento_pais.py --actualizar (solo baja; para subirla hay que editar este fichero a mano y justificarlo en la PR)",
+ "alcances": {
+  "nucleo": {
+   "carpetas": [
+    "motor/ddd_core",
+    "motor/ddd_motor2",
+    "motor/ddd_ensemble"
+   ],
+   "extensiones": [
+    ".py"
+   ]
+  },
+  "modulos": {
+   "carpetas": [
+    "motor/modulos"
+   ],
+   "extensiones": [
+    ".py"
+   ]
+  },
+  "herramientas": {
+   "carpetas": [
+    "motor/herramientas"
+   ],
+   "extensiones": [
+    ".py"
+   ]
+  },
+  "visor": {
+   "carpetas": [
+    "web"
+   ],
+   "extensiones": [
+    ".html",
+    ".js"
+   ]
+  }
+ },
+ "tokens": {
+  "CPRO": "CPRO",
+  "CUMUN": "CUMUN",
+  "CUSEC_KEY": "CUSEC_KEY",
+  "CUSEC": "CUSEC",
+  "cusec": "cusec",
+  "NMUN": "NMUN",
+  "POP_2023": "POP_2023",
+  "provincia": "provincia",
+  "id_entre_comillas": "[\"'](?:nac|aut)\\d\\d[\"']",
+  "comparacion_id_literal": "(?:==|!=)\\s*[\"'](?:nac|aut)\\d\\d[\"']|[\"'](?:nac|aut)\\d\\d[\"']\\s*(?:==|!=)|\\bin\\s*[(\\[{]\\s*[\"'](?:nac|aut)\\d\\d[\"']",
+  "lang_es": "lang=\"es\""
+ },
+ "base": {
+  "nucleo": {
+   "CPRO": {"apariciones": 43, "ficheros": 16},
+   "CUMUN": {"apariciones": 39, "ficheros": 13},
+   "CUSEC_KEY": {"apariciones": 16, "ficheros": 8},
+   "CUSEC": {"apariciones": 64, "ficheros": 18},
+   "cusec": {"apariciones": 67, "ficheros": 5},
+   "NMUN": {"apariciones": 4, "ficheros": 3},
+   "POP_2023": {"apariciones": 0, "ficheros": 0},
+   "provincia": {"apariciones": 55, "ficheros": 17},
+   "id_entre_comillas": {"apariciones": 35, "ficheros": 3},
+   "comparacion_id_literal": {"apariciones": 0, "ficheros": 0}
+  },
+  "modulos": {
+   "CPRO": {"apariciones": 8, "ficheros": 6},
+   "CUMUN": {"apariciones": 7, "ficheros": 5},
+   "CUSEC_KEY": {"apariciones": 12, "ficheros": 2},
+   "CUSEC": {"apariciones": 13, "ficheros": 2},
+   "cusec": {"apariciones": 0, "ficheros": 0},
+   "NMUN": {"apariciones": 3, "ficheros": 2},
+   "POP_2023": {"apariciones": 5, "ficheros": 1},
+   "provincia": {"apariciones": 9, "ficheros": 5},
+   "id_entre_comillas": {"apariciones": 0, "ficheros": 0},
+   "comparacion_id_literal": {"apariciones": 0, "ficheros": 0}
+  },
+  "herramientas": {
+   "CPRO": {"apariciones": 167, "ficheros": 58},
+   "CUMUN": {"apariciones": 125, "ficheros": 47},
+   "CUSEC_KEY": {"apariciones": 103, "ficheros": 50},
+   "CUSEC": {"apariciones": 381, "ficheros": 83},
+   "cusec": {"apariciones": 335, "ficheros": 38},
+   "NMUN": {"apariciones": 23, "ficheros": 10},
+   "POP_2023": {"apariciones": 1, "ficheros": 1},
+   "provincia": {"apariciones": 904, "ficheros": 125},
+   "id_entre_comillas": {"apariciones": 219, "ficheros": 30},
+   "comparacion_id_literal": {"apariciones": 21, "ficheros": 5}
+  },
+  "visor": {
+   "lang_es": {"apariciones": 16, "ficheros": 16}
+  }
+ }
+}

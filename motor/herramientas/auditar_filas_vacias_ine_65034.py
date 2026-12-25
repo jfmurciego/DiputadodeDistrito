@@ -8,7 +8,6 @@ from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import io
 import json
 import sys
@@ -19,6 +18,9 @@ from typing import Iterable
 ROOT = Path(__file__).resolve().parents[2]
 if str(ROOT / "motor") not in sys.path:
     sys.path.insert(0, str(ROOT / "motor"))
+
+from ddd_comun.hashing import sha256_bytes  # noqa: E402  (M-A8-11: sha256 común en lugar de una copia local)
+from ddd_comun.hashing import sha256_fichero as sha256_file  # noqa: E402
 
 EXPECTED_PART_SHA256 = (
     "5e675666a42207681d62fc4cc412bf6153a6e206de395020f73ad0f56d227cba",
@@ -39,10 +41,6 @@ EXPECTED_GEOMETRY_2023_SHA256 = {
 }
 EXPECTED_PREPARED_ZIP_SHA256 = "76ffdfc3c11291b7578560cd31b9eeab2e9b8aedc06bdfbd6c763590d6f969d9"
 TARGET_PROVINCES = {"03", "12", "46"}
-
-
-def sha256_bytes(value: bytes) -> str:
-    return hashlib.sha256(value).hexdigest()
 
 
 def selected_rows(stream: Iterable[str]) -> tuple[list[dict[str, str]], list[dict[str, str]]]:
@@ -70,14 +68,6 @@ def selected_rows(stream: Iterable[str]) -> tuple[list[dict[str, str]], list[dic
 def read_reference(path: Path) -> list[dict[str, str]]:
     with path.open(encoding="utf-8", newline="") as stream:
         return list(csv.DictReader(stream))
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as stream:
-        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
 
 
 def verify_hash(actual: str, expected: str, label: str) -> None:

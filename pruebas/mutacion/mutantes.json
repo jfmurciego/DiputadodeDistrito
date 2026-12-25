@@ -1,0 +1,512 @@
+{
+ "version": 1,
+ "descripcion": "Mutantes de frontera sobre código ya fusionado en main. Cada uno cambia UNA expresión (`antes` -> `despues`, `antes` aparece una sola vez en `archivo`) y la suite de `tests` debe fallar; si ninguno de sus módulos falla, el mutante sobrevive. Lo ejecuta motor/herramientas/mutacion_nocturna.py sobre una copia temporal.",
+ "mutantes": [
+  {
+   "id": "HAM-01",
+   "familia": "hamilton",
+   "descripcion": "Hamilton nacional: los escaños sobrantes se dan por cuota entera y no por resto",
+   "archivo": "motor/herramientas/modelo_cuantitativo_nacional.py",
+   "antes": "ranking = sorted(quotas, key=lambda code: (-(quotas[code] - allocation[code]), code))",
+   "despues": "ranking = sorted(quotas, key=lambda code: (-quotas[code], code))",
+   "tests": [
+    "test_modelo_cuantitativo_nacional"
+   ],
+   "origen": "a8-M1"
+  },
+  {
+   "id": "HAM-02",
+   "familia": "hamilton",
+   "descripcion": "component_hamilton: el desempate de restos ignora la población",
+   "archivo": "motor/herramientas/materializar_contrato_generacion.py",
+   "antes": "order = sorted(keys, key=lambda key: (resto[key], populations[key], key), reverse=True)",
+   "despues": "order = sorted(keys, key=lambda key: (resto[key], key), reverse=True)",
+   "tests": [
+    "test_component_hamilton_desempate",
+    "test_materializacion_contratos_nacionales"
+   ],
+   "origen": "a8-M5"
+  },
+  {
+   "id": "HAM-03",
+   "familia": "hamilton",
+   "descripcion": "component_hamilton: el máximo de distritos por componente pierde la holgura numérica (1e-12) del suelo",
+   "archivo": "motor/herramientas/materializar_contrato_generacion.py",
+   "antes": "maximum = max(1, int(math.floor(populations[key] / floor + 1e-12)))",
+   "despues": "maximum = max(1, int(math.floor(populations[key] / floor)))",
+   "tests": [
+    "test_component_hamilton_desempate",
+    "test_materializacion_contratos_nacionales"
+   ],
+   "origen": "auditoria-18-12"
+  },
+  {
+   "id": "HAM-04",
+   "familia": "hamilton",
+   "descripcion": "component_hamilton: una componente cuya media quedaría justo en el suelo ya no recibe otro distrito (holgura 1e-9 con el signo cambiado)",
+   "archivo": "motor/herramientas/materializar_contrato_generacion.py",
+   "antes": "if populations[key] / (q[key] + 1) >= floor - 1e-9",
+   "despues": "if populations[key] / (q[key] + 1) >= floor + 1e-9",
+   "tests": [
+    "test_component_hamilton_desempate",
+    "test_materializacion_contratos_nacionales"
+   ],
+   "origen": "auditoria-18-12"
+  },
+  {
+   "id": "PAR-01",
+   "familia": "parseo",
+   "descripcion": "M07: el parseo de votos acepta -1 (votes < 0 pasa a votes < -1)",
+   "archivo": "motor/modulos/07_agregar_resultados_electorales.py",
+   "antes": "    if votes < 0:\n",
+   "despues": "    if votes < -1:\n",
+   "tests": [
+    "test_strict_electoral_vote_boundary",
+    "test_electoral_no_redistribution",
+    "test_fuente_electoral_oficial_sintetica"
+   ],
+   "origen": "a8-M2"
+  },
+  {
+   "id": "PAR-02",
+   "familia": "parseo",
+   "descripcion": "M07: el voto en texto solo exige empezar por dígitos (fullmatch pasa a match: «12abc» se acepta)",
+   "archivo": "motor/modulos/07_agregar_resultados_electorales.py",
+   "antes": "if not re.fullmatch(r\"[0-9]+\", raw):",
+   "despues": "if not re.match(r\"[0-9]+\", raw):",
+   "tests": [
+    "test_strict_electoral_vote_boundary",
+    "test_electoral_no_redistribution",
+    "test_fuente_electoral_oficial_sintetica"
+   ],
+   "origen": "auditoria-18-12"
+  },
+  {
+   "id": "PAR-03",
+   "familia": "parseo",
+   "descripcion": "Doble vuelta: la mitad exacta de los votos ya gana en primera vuelta (> pasa a >=)",
+   "archivo": "motor/herramientas/doble_vuelta.py",
+   "antes": "if cand[top] * 2 > total or len(orden) == 1:",
+   "despues": "if cand[top] * 2 >= total or len(orden) == 1:",
+   "tests": [
+    "test_doble_vuelta_oraculo"
+   ],
+   "origen": "m-a5-03"
+  },
+  {
+   "id": "PAR-04",
+   "familia": "parseo",
+   "descripcion": "Doble vuelta: con dos finalistas del bloque, la transferencia va al menos votado",
+   "archivo": "motor/herramientas/doble_vuelta.py",
+   "antes": "fin[sorted(mismos, key=lambda f: (-cand[f], f))[0]] += cand[k]",
+   "despues": "fin[sorted(mismos, key=lambda f: (-cand[f], f))[-1]] += cand[k]",
+   "tests": [
+    "test_doble_vuelta_oraculo"
+   ],
+   "origen": "m-a5-03"
+  },
+  {
+   "id": "CUA-01",
+   "familia": "cuadre",
+   "descripcion": "Reagregación histórica: el cuadre tolera 1 voto de diferencia por partido (dif == 0 pasa a dif <= 1)",
+   "archivo": "motor/herramientas/reagregacion_historico.py",
+   "antes": "out[\"ok\"] = dif == 0 and",
+   "despues": "out[\"ok\"] = dif <= 1 and",
+   "tests": [
+    "test_reagregacion_historico",
+    "test_t83a_historico_m07"
+   ],
+   "origen": "a8-M3"
+  },
+  {
+   "id": "CUA-02",
+   "familia": "cuadre",
+   "descripcion": "Reagregación autonómica: el cuadre tolera 1 voto de diferencia por partido",
+   "archivo": "motor/herramientas/reagregacion_autonomicas.py",
+   "antes": "c[\"ok\"] = c[\"dif_max_partido\"] == 0 and",
+   "despues": "c[\"ok\"] = c[\"dif_max_partido\"] <= 1 and",
+   "tests": [
+    "test_reagregacion_autonomicas",
+    "test_t747a_reagregar_votos_aut"
+   ],
+   "origen": "a8-M3"
+  },
+  {
+   "id": "CUA-03",
+   "familia": "cuadre",
+   "descripcion": "M08: los distritos con votos que no existen en el mapa se aceptan (se quita «unexpected» de la condición de rechazo)",
+   "archivo": "motor/modulos/08_integrar_resultados.py",
+   "antes": "if forbidden_missing or unexpected or stale_allowed:",
+   "despues": "if forbidden_missing or stale_allowed:",
+   "tests": [
+    "test_m08_map_only_gate",
+    "test_t83a_historico_m07"
+   ],
+   "origen": "a8-M7"
+  },
+  {
+   "id": "SHA-01",
+   "familia": "sha256",
+   "descripcion": "Restaurar estado R2: una entrada sin sha256 declarado se acepta",
+   "archivo": "motor/herramientas/restaurar_estado_r2.py",
+   "antes": "if not isinstance(sha_declarado, str) or not sha_declarado.strip():",
+   "despues": "if False:",
+   "tests": [
+    "test_t305_restaurar_estado_r2",
+    "test_t709_p40_respaldo_r2"
+   ],
+   "origen": "a8-M6"
+  },
+  {
+   "id": "SHA-02",
+   "familia": "sha256",
+   "descripcion": "Restaurar estado R2: el sha256 se compara solo por los 16 primeros caracteres",
+   "archivo": "motor/herramientas/restaurar_estado_r2.py",
+   "antes": "if real != sha_declarado:",
+   "despues": "if real[:16] != sha_declarado[:16]:",
+   "tests": [
+    "test_t305_restaurar_estado_r2",
+    "test_t709_p40_respaldo_r2"
+   ],
+   "origen": "a8-M6"
+  },
+  {
+   "id": "SHA-03",
+   "familia": "sha256",
+   "descripcion": "P75 doble vuelta: la comprobación del sha en R2 acepta cualquier sha presente",
+   "archivo": "motor/herramientas/p75_doble_vuelta_r2.py",
+   "antes": "if sha_r2 is not None and sha_r2(clave) != sha:",
+   "despues": "if sha_r2 is not None and not sha_r2(clave):",
+   "tests": [
+    "test_t418_p75",
+    "test_t427_p75_aut"
+   ],
+   "origen": "a8-M4"
+  },
+  {
+   "id": "SHA-04",
+   "familia": "sha256",
+   "descripcion": "Contrato de territorio: el digest de la fuente se compara solo por 8 caracteres",
+   "archivo": "motor/ddd_core/territory_contract.py",
+   "antes": "if actual not in declared:",
+   "despues": "if actual[:8] not in {d[:8] for d in declared}:",
+   "tests": [
+    "test_admision_estricta"
+   ],
+   "origen": "m-a1-02"
+  },
+  {
+   "id": "SHA-05",
+   "familia": "sha256",
+   "descripcion": "Contrato de territorio: el sha256 de fichero descarta el último byte de cada bloque",
+   "archivo": "motor/ddd_core/territory_contract.py",
+   "antes": "                digest.update(chunk)\n        _SHA256_CACHE[key] = digest.hexdigest()",
+   "despues": "                digest.update(chunk[:-1])\n        _SHA256_CACHE[key] = digest.hexdigest()",
+   "tests": [
+    "test_admision_estricta"
+   ],
+   "origen": "m-a1-02"
+  },
+  {
+   "id": "DES-01",
+   "familia": "techo",
+   "descripcion": "Deslinde evaluar: techo off-by-one (p > techo pasa a p >= techo)",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/reglas/evaluar.py",
+   "antes": "if p > ctx.techo and not sin_techo:",
+   "despues": "if p >= ctx.techo and not sin_techo:",
+   "tests": [
+    "test_motor2_frontera",
+    "test_motor2_reglas",
+    "test_exencion_techo_particion"
+   ],
+   "origen": "a3-M1"
+  },
+  {
+   "id": "DES-02",
+   "familia": "suelo",
+   "descripcion": "Deslinde evaluar: suelo off-by-one (p < suelo pasa a p <= suelo)",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/reglas/evaluar.py",
+   "antes": "if not exento and p < ctx.suelo:",
+   "despues": "if not exento and p <= ctx.suelo:",
+   "tests": [
+    "test_motor2_frontera",
+    "test_motor2_reglas",
+    "test_exencion_techo_particion"
+   ],
+   "origen": "a3-M2"
+  },
+  {
+   "id": "DES-03",
+   "familia": "contiguidad",
+   "descripcion": "Deslinde modelo: el grafo de contigüidad ignora la última arista",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/reglas/modelo.py",
+   "antes": "for a, b in self.aristas + (self.puentes if con_puentes else ()):\n            adj[a].add(b)\n            adj[b].add(a)",
+   "despues": "for a, b in (self.aristas + (self.puentes if con_puentes else ()))[:-1]:\n            adj[a].add(b)\n            adj[b].add(a)",
+   "tests": [
+    "test_motor2_reglas",
+    "test_motor2_frontera"
+   ],
+   "origen": "a3-M3"
+  },
+  {
+   "id": "DES-04",
+   "familia": "desempate",
+   "descripcion": "Deslinde competición: el desempate por orden se invierte (gana el último)",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/competicion.py",
+   "antes": "return (0, self.duras, *self.natural, self.orden)",
+   "despues": "return (0, self.duras, *self.natural, -self.orden)",
+   "tests": [
+    "test_motor2_competicion_d8",
+    "test_motor2_competicion",
+    "test_motor2_frontera"
+   ],
+   "origen": "a3-M4"
+  },
+  {
+   "id": "DES-05",
+   "familia": "tolerancia",
+   "descripcion": "Deslinde naturalidad D8: un distrito justo en la tolerancia cuenta como fuera (> pasa a >=)",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/naturalidad_clave.py",
+   "antes": "fuera = sum(1 for x in rel if x > tol_ratio)",
+   "despues": "fuera = sum(1 for x in rel if x >= tol_ratio)",
+   "tests": [
+    "test_motor2_frontera",
+    "test_motor2_competicion_d8",
+    "test_motor2_naturalidad"
+   ],
+   "origen": "a3-M5"
+  },
+  {
+   "id": "DES-06",
+   "familia": "techo",
+   "descripcion": "Deslinde exacto CP-SAT: el modelo admite techo + 1 habitante",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/exacto.py",
+   "antes": "m.Add(v <= math.floor(techo))",
+   "despues": "m.Add(v <= math.floor(techo) + 1)",
+   "tests": [
+    "test_motor2_exacto_fuerza_bruta",
+    "test_t503_exacto_tamano",
+    "test_certificador_exacto"
+   ],
+   "origen": "a3-M6",
+   "requiere": [
+    "ortools"
+   ]
+  },
+  {
+   "id": "DES-07",
+   "familia": "suelo",
+   "descripcion": "Deslinde exacto CP-SAT: el modelo admite suelo - 1 habitante",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/exacto.py",
+   "antes": "m.Add(v >= math.ceil(suelo))",
+   "despues": "m.Add(v >= math.ceil(suelo) - 1)",
+   "tests": [
+    "test_motor2_exacto_fuerza_bruta",
+    "test_t503_exacto_tamano",
+    "test_certificador_exacto"
+   ],
+   "origen": "a3-M7",
+   "requiere": [
+    "ortools"
+   ]
+  },
+  {
+   "id": "DES-08",
+   "familia": "techo",
+   "descripcion": "Deslinde enumerar: la poda por techo es off-by-one (p > techo pasa a p >= techo)",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/reglas/enumerar.py",
+   "antes": "if p > ctx.techo and not sin_techo:",
+   "despues": "if p >= ctx.techo and not sin_techo:",
+   "tests": [
+    "test_motor2_poda_constantes",
+    "test_motor2_exhaustivo",
+    "test_motor2_frontera"
+   ],
+   "origen": "a3-M8"
+  },
+  {
+   "id": "DES-09",
+   "familia": "tolerancia",
+   "descripcion": "Deslinde naturalidad: el tope de la clave D8 pasa del 8 % al 9 %",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/naturalidad_clave.py",
+   "antes": "TOPES = {\"D5\": 0.05, \"D8\": 0.08}",
+   "despues": "TOPES = {\"D5\": 0.05, \"D8\": 0.09}",
+   "tests": [
+    "test_motor2_frontera",
+    "test_motor2_competicion_d8",
+    "test_motor2_naturalidad"
+   ],
+   "origen": "a3-M9"
+  },
+  {
+   "id": "DES-10",
+   "familia": "contiguidad",
+   "descripcion": "Deslinde evaluar: la búsqueda de conexión mira solo un vecino",
+   "archivo": "motor/paquetes/deslinde/src/deslinde/reglas/evaluar.py",
+   "antes": "for v in adj.get(u, ()):\n            if v in miembros and v not in vistos:",
+   "despues": "for v in sorted(adj.get(u, ()))[:1]:\n            if v in miembros and v not in vistos:",
+   "tests": [
+    "test_motor2_reglas",
+    "test_motor2_frontera"
+   ],
+   "origen": "a3-M10"
+  },
+  {
+   "id": "M05-01",
+   "familia": "techo",
+   "descripcion": "M05 reparación: el techo poblacional del distrito pasa a estricto (pop > cap a pop >= cap)",
+   "archivo": "motor/ddd_core/m05_population_repair.py",
+   "antes": "or pop > cap",
+   "despues": "or pop >= cap",
+   "tests": [
+    "test_m05_population_repair",
+    "test_m04_m05_population_flow"
+   ],
+   "origen": "a3-MA"
+  },
+  {
+   "id": "M05-02",
+   "familia": "techo",
+   "descripcion": "M05 reparación: mover una sección que deja el distrito justo en el techo se rechaza (> pasa a >=)",
+   "archivo": "motor/ddd_core/m05_population_repair.py",
+   "antes": "if pops.get(district, 0) + population > cap:",
+   "despues": "if pops.get(district, 0) + population >= cap:",
+   "tests": [
+    "test_m05_population_repair",
+    "test_m04_m05_population_flow"
+   ],
+   "origen": "a3-MB"
+  },
+  {
+   "id": "M05-03",
+   "familia": "techo",
+   "descripcion": "Validador GerryChain (límites exactos, M-A3-20): un distrito justo en el techo se rechaza (> pasa a >=); sustituye al cambio de signo de la holgura +1e-9, que ya no existe",
+   "archivo": "motor/ddd_core/m05_gerrychain_engine.py",
+   "antes": "if pop_exact > cap_limit:",
+   "despues": "if pop_exact >= cap_limit:",
+   "tests": [
+    "test_ensemble_limites_contrato",
+    "test_m05_gerrychain_engine",
+    "test_validadores_equivalentes"
+   ],
+   "origen": "a3-MC"
+  },
+  {
+   "id": "M05-04",
+   "familia": "suelo",
+   "descripcion": "Validador GerryChain (límites exactos, M-A3-20): un distrito justo en el suelo se rechaza (< pasa a <=); sustituye al cambio de signo de la holgura -1e-9, que ya no existe",
+   "archivo": "motor/ddd_core/m05_gerrychain_engine.py",
+   "antes": "if pop_exact < floor_limit and not exempt:",
+   "despues": "if pop_exact <= floor_limit and not exempt:",
+   "tests": [
+    "test_ensemble_limites_contrato",
+    "test_m05_gerrychain_engine",
+    "test_validadores_equivalentes"
+   ],
+   "origen": "a3-MD"
+  },
+  {
+   "id": "M05-05",
+   "familia": "suelo",
+   "descripcion": "M05 swap_polish: un intercambio que deja un distrito justo en el suelo se rechaza (<= pasa a <)",
+   "archivo": "motor/ddd_core/m05_swap_polish.py",
+   "antes": "if not (floor <= pop_d <= cap and floor <= pop_e <= cap):",
+   "despues": "if not (floor < pop_d <= cap and floor < pop_e <= cap):",
+   "tests": [
+    "test_m05_population_status_integrity",
+    "test_motor2_exhaustivo",
+    "test_huella_checkpoint_motor"
+   ],
+   "origen": "a3-ME"
+  },
+  {
+   "id": "M04-01",
+   "familia": "techo",
+   "descripcion": "Contrato de partición M04: un distrito justo en el techo se rechaza (> pasa a >=)",
+   "archivo": "motor/ddd_core/m04_partition_contract.py",
+   "antes": "        if population > cap:",
+   "despues": "        if population >= cap:",
+   "tests": [
+    "test_m04_m05_population_flow",
+    "test_m04_engine_contract"
+   ],
+   "origen": "a3-MF"
+  },
+  {
+   "id": "VAL-01",
+   "familia": "validador",
+   "descripcion": "Validador de ejecución: un distrito justo en el techo se da por bueno si queda por encima (> pasa a >=)",
+   "archivo": "motor/herramientas/validar_ejecucion.py",
+   "antes": "over=summ.loc[pops>cap,",
+   "despues": "over=summ.loc[pops>=cap,",
+   "tests": [
+    "test_validar_ejecucion_comprobaciones",
+    "test_exencion_techo_particion",
+    "test_mutacion_certificacion"
+   ],
+   "origen": "auditoria-18-12"
+  },
+  {
+   "id": "VAL-02",
+   "familia": "validador",
+   "descripcion": "Validador de ejecución: un distrito justo en el suelo se da por incumplido (< pasa a <=)",
+   "archivo": "motor/herramientas/validar_ejecucion.py",
+   "antes": "return summ.loc[pops<district_floor,",
+   "despues": "return summ.loc[pops<=district_floor,",
+   "tests": [
+    "test_validar_ejecucion_comprobaciones",
+    "test_exencion_suelo_islas",
+    "test_mutacion_certificacion"
+   ],
+   "origen": "auditoria-18-12"
+  },
+  {
+   "id": "VAL-03",
+   "familia": "validador",
+   "descripcion": "Validador de ejecución: la contigüidad de los distritos no se comprueba",
+   "archivo": "motor/herramientas/validar_ejecucion.py",
+   "antes": "if n!=1:disconnected.append",
+   "despues": "if n<0:disconnected.append",
+   "tests": [
+    "test_mutacion_certificacion"
+   ],
+   "origen": "a4-A"
+  },
+  {
+   "id": "VAL-04",
+   "familia": "validador",
+   "descripcion": "Validador de ejecución: K esperado no se comprueba",
+   "archivo": "motor/herramientas/validar_ejecucion.py",
+   "antes": "if k!=expected:fails.append",
+   "despues": "if False:fails.append",
+   "tests": [
+    "test_mutacion_certificacion"
+   ],
+   "origen": "a4-E"
+  },
+  {
+   "id": "VAL-05",
+   "familia": "validador",
+   "descripcion": "Validador de ejecución: el universo de secciones del plan no se compara con el del grafo",
+   "archivo": "motor/herramientas/validar_ejecucion.py",
+   "antes": "fails+=universe_failures(",
+   "despues": "_=universe_failures(",
+   "tests": [
+    "test_mutacion_certificacion"
+   ],
+   "origen": "a4-H"
+  },
+  {
+   "id": "VAL-06",
+   "familia": "validador",
+   "descripcion": "Validador de ejecución: un distrito que cruza provincias se acepta",
+   "archivo": "motor/herramientas/validar_ejecucion.py",
+   "antes": "if len(provs)!=1:province_crossings.append",
+   "despues": "if len(provs)<0:province_crossings.append",
+   "tests": [
+    "test_mutacion_certificacion"
+   ],
+   "origen": "a4-B"
+  }
+ ]
+}

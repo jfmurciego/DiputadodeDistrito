@@ -1,0 +1,113 @@
+# PROYECTO: Diputado de Distrito
+# VERSIÓN: 1.0.0
+# NOMBRE DE VERSIÓN: Contrato de ejemplo de Soria para M01-M03
+# FECHA: 2026-12-18
+# ESTADO: candidato
+# CAMBIOS: 1.0.0 — fichero nuevo (M-A2-07).
+# MOTIVO: que un tercero ejecute M01-M03 con solo el repositorio (H-A2-01).
+# ANTERIOR: ninguna (fichero nuevo)
+#
+# Parte del contrato real de Soria (`motor/territorios/nac42/config/nac42_2025.yaml`, commit fac6e5af) y conserva, tal cual,
+# todo lo que leen M01, M02 y M03: criterios de adyacencia (predicate, working_crs, min_shared_border_m,
+# max_precision_overlap_area_m2...), claves, campos y auditorías de conectividad. NO es un contrato de producción: no lleva
+# K, límites de población, exenciones ni autorización, y nada de lo que aquí se calcula entra en una huella del motor.
+# Las únicas diferencias con el real:
+#   - `project_root` es esta carpeta y las entradas son las de `datos/` (extracto literal de las fuentes oficiales de `motor/inputs`);
+#   - la población usa el formato del padrón nacional: separador TAB (el real declara `;`, el de un extracto preparado aparte);
+#   - las salidas van a `salida/`: se ejecuta en una COPIA de esta carpeta en un directorio temporal (véase README.md).
+# El campo de población se llama POP_2023 como en los contratos de Congreso, pero contiene el padrón de 2025.
+meta:
+  procedure_name: Diputado de Distrito
+  territory_id: nac42
+  territory: Congreso Soria
+  run_name: nac42_2025
+  year: 2025
+  scope: provincial
+  schema_version: 1.0.0
+  source_population_year: 2025
+  source_section_year: 2025
+  schema_family: ddd-territory
+  contract_level: production_m01_m06
+  contract_schema_version: 1.0.0
+io:
+  project_root:
+    path: .
+  input:
+    seccionado:
+      path: datos/seccionado_soria_2025.zip
+      layer: ''
+      section_key_col: CUSEC
+      container: zip
+      materialized_format: shapefile
+      archive_member: SECC_CE_20250101.shp
+    population_cip:
+      paths:
+      - datos/poblacion_soria_2025.csv
+      sep: "\t"
+      section_key_col: Secciones
+      pop_col: Total
+      filters:
+        year_col: Periodo
+        sexo_col: Sexo
+        edad_col: Edad
+        sexo_total_values:
+        - Total
+        edad_total_values:
+        - Todas las edades
+        year_value: 2025
+      container: file
+      materialized_format: csv
+      archive_member: ''
+      encoding: utf-8-sig
+territory_contract:
+  unit_id_role: census_section
+  admin_level_1_role: province
+  admin_level_2_role: municipality
+  province_codes:
+  - '42'
+modulos:
+  modulo_01_preparar_base_territorial:
+    province_codes:
+    - '42'
+    drop_missing_population: false
+    out_geojson: salida/nac42_2025_m01_secciones_poblacion.geojson.zip
+    out_report: salida/nac42_2025_m01_informe.json
+  modulo_02_construir_adyacencias:
+    in_geojson: salida/nac42_2025_m01_secciones_poblacion.geojson.zip
+    id_field: CUSEC_KEY
+    out_edges_jsonl: salida/nac42_2025_m02_adyacencias.jsonl
+    predicate: contact
+    working_crs: EPSG:3035
+    min_shared_border_m: 1.0
+    max_precision_overlap_area_m2: 1.0
+    buffer_m: 0.0
+    simplify_m: 0.0
+    max_candidates: 0
+    log_every: 10000
+    topology_bridges: []
+  modulo_03_construir_grafo:
+    in_geojson: salida/nac42_2025_m01_secciones_poblacion.geojson.zip
+    in_edges_jsonl: salida/nac42_2025_m02_adyacencias.jsonl
+    id_field: CUSEC_KEY
+    pop_field: POP_2023
+    out_graph_json: salida/nac42_2025_m03_grafo.json
+    out_report: salida/nac42_2025_m03_informe.json
+validation:
+  expected_province_codes:
+  - '42'
+  require_unique_section_id: true
+  require_non_null_population: true
+  province_field: CPRO
+  municipality_field: CUMUN
+  municipality_name_field: NMUN
+  audit_graph_components: true
+  audit_admin_level_1_components: true
+  audit_admin_level_2_components: true
+  require_one_graph_component_per_province: false
+  require_connected_municipalities: false
+resolved_source_contract:
+  runtime:
+    section_id_field: CUSEC_KEY
+    population_field: POP_2023
+    province_field: CPRO
+    municipality_field: CUMUN

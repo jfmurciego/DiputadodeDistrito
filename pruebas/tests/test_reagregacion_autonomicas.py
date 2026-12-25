@@ -3,9 +3,10 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: prueba de la reagregación autonómica (T-121)
-VERSIÓN: 1.0.1 · FECHA: 2026-11-12 · ESTADO: candidato
+VERSIÓN: 1.1.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS 1.1.0 (auditoría 18-12-2026, M-A8-01): el cuadre autonómico no tolera 1 voto de diferencia por partido (mutante M3 superviviente).
 CAMBIOS 1.0.1 (T-220): ids de territorio nuevos de la tabla maestra (aut01…nac52, D-61); el id viejo se lee vía ddd_core.territorio_ids.
-ANTERIOR: archivo/legacy/tests/test_reagregacion_autonomicas_v1.0.0_20261112.py
+ANTERIOR: archivo/legacy/tests/test_reagregacion_autonomicas_v1.0.1_20261218.py
 FUNCIÓN: casos sintéticos con valores a mano y comprobación del resultado real contra literales de la fuente del Observatorio.
 """
 import csv
@@ -45,6 +46,27 @@ class Sinteticos(unittest.TestCase):
     def test_homologacion_suma_familia(self):
         hom = {("c", "e", "A1"): "A", ("c", "e", "A2"): "A", ("c", "e", "B"): "B"}
         self.assertEqual(ra.ganador_h({"A1": 3, "A2": 3, "B": 5}, hom, "c", "e", set()), "A")
+
+
+class CuadreAutonomico(unittest.TestCase):
+    """`ok` exige dif_max_partido == 0 (Σ distritos + perdido = Σ fuente, exacto) además de los topes D-17: un voto de
+    diferencia en un solo partido descuadra aunque los topes se cumplan (M-A8-01, mutante M3 de la auditoría 18-12-2026)."""
+
+    def cuadre(self, pp):
+        votos = {"s1": {"votos": {"PP": 60, "BNG": 40}, "votos_candidaturas": 100}}
+        res = {"distritos": {}, "perdido": {}}
+        red = {"0": {"votos": {"PP": pp, "BNG": 40}}}
+        return ra.cuadre_autonomico(votos, res, red, {"votos_candidaturas": 100, "votos": {"PP": 60, "BNG": 40}})
+
+    def test_exacto_cuadra(self):
+        c = self.cuadre(60)
+        self.assertEqual((c["dif_max_partido"], c["dentro_tope_d17"], c["perdida_dentro_tope"], c["ok"]), (0, True, True, True))
+
+    def test_un_voto_de_diferencia_descuadra_aunque_los_topes_se_cumplan(self):
+        for pp, dif in ((59, 1), (61, 1), (58, 2)):
+            c = self.cuadre(pp)
+            self.assertEqual((c["dif_max_partido"], c["dentro_tope_d17"], c["perdida_dentro_tope"], c["ok"]),
+                             (dif, True, True, False), f"PP={pp}")
 
 
 class Cera(unittest.TestCase):

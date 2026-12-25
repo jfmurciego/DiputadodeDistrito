@@ -5,8 +5,18 @@ Los artefactos de Actions sólo pueden actuar como fuente transitoria de una
 promoción. El registro definitivo acepta únicamente activos persistentes con
 ubicación inmutable e integridad SHA-256 verificable.
 
-VERSIÓN: 1.10.1 · FECHA: 2026-12-05 · ESTADO: candidato
-CAMBIOS: 1.10.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
+VERSIÓN: 1.11.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.11.0 (M-A4CERT-01, M-A6-07 opción b): `publication_status` deja de ser un literal: lo deriva `derivar_estado_publicabilidad` (única
+  función; promoción = certificación técnica CERTIFIED o CERTIFIED_WITH_GOVERNED_EXCEPTIONS, o ensemble completo; mismos valores que antes
+  para todo lo que hoy se promueve). Campos NUEVOS y opcionales en los descriptores y entradas: `policy_evaluation` (NO_EVALUADA /
+  P01_P04_EVALUADOS / COMPLETA), `policy_evidence` (texto) y, solo con COMPLETA, `policy_matrix_sha256`. COMPLETA exige una matriz
+  P01–P09 + G01–G04 en PASS, firmada y del mismo territorio y run (política §7); hoy no existe ninguna, así que lo máximo es
+  P01_P04_EVALUADOS. `describe-production --policy-matrix` (opcional) la aporta. El registro valida el campo si viene y trata su ausencia
+  (las 497 entradas actuales) como NO_EVALUADA. Esquema 2.0 sin cambio; las compuertas (M06 certificado, ensemble completo) no cambian.
+MOTIVO 1.11.0: el visor decía «autorizado para publicación según la política vigente» con un literal; la política dice que solo P01–P04 tienen
+  código, P05 solo se mide y P06–P09 no se evalúan (auditoría 18-12: H-A4CERT-01, H-A4CERT-02, H-A6-01).
+ANTERIOR: archivo/legacy/herramientas/registro_publicaciones_visor_v1.10.1_20261218.py
+CAMBIOS 1.10.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 CAMBIOS 1.10.0 (T-599 PR 3a, diseño T-395 §3): kinds propios `historico_m06` y `historico_m08` (mapas por época, D-125/D-154), dentro de
   PRODUCT_KINDS y FUERA de CANONICAL_KINDS (aislamiento: un consumidor que no conoce el kind lo ignora y una publicación histórica no
   sustituye a la vigente por tener `run_id` mayor). Rama propia de `_validate_entry` (sin `canonical`; `historico_id` válido y coherente con
@@ -95,6 +105,85 @@ if str(_Path_t220(__file__).resolve().parents[1]) not in _sys_t220.path:
 from ddd_core.territorio_ids import mismo_territorio  # noqa: E402  (T-220: id viejo o nuevo)
 STRATEGIES = {"Canónico", "GerryChain", "GerryChain 25", "GerryChain 50"}
 
+# --- Estado de publicabilidad (M-A4CERT-01, M-A6-07 b) -------------------------------------------------------------------
+# `publication_status` es el estado de PROMOCIÓN que leen el registro, el catálogo de procedencia y el filtro de los visores v3/v4:
+# sale de la compuerta técnica (certificación M06), NO de la política P01–P09. `policy_evaluation` dice cuánto de esa política está
+# evidenciado (documentacion/POLITICA_PUBLICABILIDAD.md). El literal de abajo (tabla de valores permitidos) y
+# `derivar_estado_publicabilidad` son los únicos sitios del módulo donde puede escribirse; lo vigila pruebas/tests/test_estado_publicabilidad.py.
+PUBLICATION_STATUS_VALORES = {"promovido": "PUBLICABLE", "bloqueado": "BLOCKED"}
+ESTADO_PROMOVIDO = PUBLICATION_STATUS_VALORES["promovido"]
+POLICY_EVALUATION_VALORES = ("NO_EVALUADA", "P01_P04_EVALUADOS", "COMPLETA")
+CERTIFICACIONES_TECNICAS = frozenset({"CERTIFIED", "CERTIFIED_WITH_GOVERNED_EXCEPTIONS"})
+CRITERIOS_POLITICA = tuple(f"P{n:02d}" for n in range(1, 10))
+GARANTIAS_POLITICA = tuple(f"G{n:02d}" for n in range(1, 5))
+MATRIZ_POLITICA_SCHEMA = "ddd.policy-matrix/1.0"  # formato mínimo propuesto; el propietario lo fija (§7 de la política no lo define)
+
+
+def matriz_politica_sha256(matriz: dict) -> str:
+    """sha256 del JSON canónico de la matriz: lo que `policy_matrix_sha256` liga a la entrada."""
+    return hashlib.sha256(json.dumps(matriz, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")).hexdigest()
+
+
+def _problemas_matriz(matriz: object, territory_id: object, run_id: object) -> list[str]:
+    """Motivos por los que `matriz` no acredita P01–P09 + G01–G04 en PASS, firmada y de este territorio y run (política §1 y §7)."""
+    if not isinstance(matriz, dict) or matriz.get("schema") != MATRIZ_POLITICA_SCHEMA:
+        return [f"matriz ausente o de esquema distinto de {MATRIZ_POLITICA_SCHEMA}"]
+    problemas = []
+    if str(matriz.get("territory_id")) != str(territory_id) or str(matriz.get("run_id")) != str(run_id):
+        problemas.append("la matriz no es de este territorio y run")
+    for clave, ids in (("criterios", CRITERIOS_POLITICA), ("garantias", GARANTIAS_POLITICA)):
+        valores = matriz.get(clave) if isinstance(matriz.get(clave), dict) else {}
+        # Ausente, NOT_EVALUATED, NOT_EVALUABLE y FAIL bloquean por igual (§1): solo PASS cuenta.
+        fallos = [i for i in ids if valores.get(i) != "PASS"]
+        if fallos:
+            problemas.append(f"{clave} sin PASS: {', '.join(fallos)}")
+    firma = matriz.get("firma") if isinstance(matriz.get("firma"), dict) else {}
+    try:
+        fecha_valida = bool(re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(firma.get("fecha")))) and bool(datetime.date.fromisoformat(str(firma.get("fecha"))))
+    except ValueError:
+        fecha_valida = False
+    if not str(firma.get("firmante") or "").strip() or not fecha_valida:
+        problemas.append("decisión sin firmar (firmante y fecha AAAA-MM-DD)")
+    return problemas
+
+
+def derivar_estado_publicabilidad(
+    certification_status: str | None = None, *, ensemble_completo: bool | None = None,
+    matriz: dict | None = None, territory_id: str | None = None, run_id: str | None = None,
+) -> dict:
+    """Estado de publicabilidad de un producto desde la evidencia disponible; única fuente de `publication_status` (M-A4CERT-01).
+
+    - `publication_status`: PUBLICABLE solo con certificación técnica (`CERTIFICACIONES_TECNICAS`) o, para un ensemble
+      (`ensemble_completo` distinto de None), si está completo; si no, BLOCKED. Es la promoción que leen los visores; no la política.
+    - `policy_evaluation`: COMPLETA solo con una matriz P01–P09 + G01–G04 en PASS, firmada y de este territorio y run, sobre una
+      certificación técnica; P01_P04_EVALUADOS con certificación técnica y sin matriz válida (hoy P01–P04 tienen código, P05 solo se
+      mide y P06–P09 y G01–G04 no se evalúan); NO_EVALUADA en lo demás (sin certificación y los ensembles).
+    - `policy_evidence`: la razón en una línea; con COMPLETA, `policy_matrix_sha256` liga la entrada a la matriz.
+    """
+    certificado = certification_status in CERTIFICACIONES_TECNICAS
+    promovido = certificado if ensemble_completo is None else bool(ensemble_completo)
+    publication_status = "PUBLICABLE" if promovido else "BLOCKED"
+    if ensemble_completo is not None:
+        return {"publication_status": publication_status, "policy_evaluation": "NO_EVALUADA",
+                "policy_evidence": "Ensemble: solo comprobación previa; criterios P01–P09 sin evaluar."}
+    if not certificado:
+        return {"publication_status": publication_status, "policy_evaluation": "NO_EVALUADA",
+                "policy_evidence": "Sin certificación técnica consolidada: criterios P01–P09 sin evaluar."}
+    excepciones = "con excepciones gobernadas " if certification_status == "CERTIFIED_WITH_GOVERNED_EXCEPTIONS" else ""
+    if matriz is not None:
+        problemas = _problemas_matriz(matriz, territory_id, run_id)
+        if not problemas:
+            firma = matriz["firma"]
+            return {"publication_status": publication_status, "policy_evaluation": "COMPLETA",
+                    "policy_evidence": f"Matriz P01–P09 y G01–G04 en PASS, firmada por {str(firma['firmante']).strip()} el {firma['fecha']}.",
+                    "policy_matrix_sha256": matriz_politica_sha256(matriz)}
+        pendiente = "Matriz aportada pero no válida (" + "; ".join(problemas) + "). "
+    else:
+        pendiente = "Sin matriz P01–P09 firmada. "
+    return {"publication_status": publication_status, "policy_evaluation": "P01_P04_EVALUADOS",
+            "policy_evidence": f"Certificación técnica {excepciones}(P01–P04 con evaluación en el motor; P05 solo medido; "
+                               f"P06–P09 y G01–G04 sin evaluar). {pendiente}".rstrip()}
+
 
 def eleccion_de(entry: dict) -> str:
     """Fecha (AAAA-MM-DD) de la elección de una entrada; sin `election_date`, la elección por defecto."""
@@ -116,6 +205,23 @@ def _validate_eleccion(entry: dict) -> None:
     eid = entry.get("election_id")
     if eid is not None and not str(eid).endswith(str(fecha)):
         raise ValueError(f"{entry.get('id')}: election_id {eid!r} no corresponde a election_date {fecha}")
+
+
+def _validate_policy_evaluation(entry: dict) -> None:
+    """`policy_evaluation` es opcional (las entradas anteriores no lo traen y se leen como NO_EVALUADA); si viene, vale uno de la tabla
+    y COMPLETA lleva el sha256 de la matriz firmada que la acredita."""
+    if "policy_evaluation" not in entry:
+        return
+    valor = entry["policy_evaluation"]
+    if valor not in POLICY_EVALUATION_VALORES:
+        raise ValueError(f"{entry.get('id')}: policy_evaluation {valor!r} no admitida ({', '.join(POLICY_EVALUATION_VALORES)})")
+    if valor == "COMPLETA" and not SHA256_RE.fullmatch(str(entry.get("policy_matrix_sha256") or "")):
+        raise ValueError(f"{entry.get('id')}: policy_evaluation COMPLETA exige policy_matrix_sha256 (sha256 de la matriz firmada)")
+
+
+def policy_evaluation_de(entry: dict) -> str:
+    """Evaluación de la política de una entrada; sin el campo (registros anteriores a 1.11.0), NO_EVALUADA."""
+    return str(entry.get("policy_evaluation") or POLICY_EVALUATION_VALORES[0])
 
 
 def safe_id(value: str) -> str:
@@ -166,8 +272,8 @@ def _validate_historico(entry: dict) -> None:
         raise ValueError(f"{i}: un producto histórico no puede llevar canonical (aislamiento del vigente)")
     if not entry.get("label"):
         raise ValueError(f"{i}: label obligatorio")
-    if entry.get("publication_status") != "PUBLICABLE":
-        raise ValueError(f"{i}: publication_status debe ser PUBLICABLE")
+    if entry.get("publication_status") != ESTADO_PROMOVIDO:
+        raise ValueError(f"{i}: publication_status debe ser {ESTADO_PROMOVIDO}")
     if entry.get("fuente") != "historico_epoca":
         raise ValueError(f"{i}: fuente debe ser historico_epoca")
     fecha = entry.get("election_date")
@@ -248,6 +354,7 @@ def _validate_entry(entry: dict) -> None:
         "kind",
     )
     _validate_eleccion(entry)
+    _validate_policy_evaluation(entry)
     missing = [key for key in required if not entry.get(key)]
     if missing:
         raise ValueError(f"{entry.get('id', '<sin id>')}: campos obligatorios ausentes: {missing}")
@@ -525,7 +632,7 @@ def verify_materialized_registry(registry: dict, materialized_root: Path) -> lis
 
 def production_descriptors(
     production_root: Path, run_id: str, scenario_id: str | None = None, strategy: str | None = None,
-    election_date: str | None = None, election_id: str | None = None,
+    election_date: str | None = None, election_id: str | None = None, matriz_politica: dict | None = None,
 ) -> list[dict]:
     metadata = production_metadata(production_root)
     rechazar_mapa_350(metadata["territory_id"])
@@ -545,13 +652,15 @@ def production_descriptors(
             continue
         technical_status = recorded_status or ("BLOCK" if geometric_status == "BLOCK" else "UNKNOWN")
         certified = certification_status(technical_status, audit)
-        if stage == "M06" and certified not in {"CERTIFIED", "CERTIFIED_WITH_GOVERNED_EXCEPTIONS"}:
+        if stage == "M06" and certified not in CERTIFICACIONES_TECNICAS:
             raise ValueError(
                 f"No se promueve M06 no certificado: territorio={metadata['territory_id']} "
                 f"run={run_id} technical={technical_status} geometric={geometric_status}"
             )
         if scenario_id:
             kind = kind.replace("canonical_", "scenario_")
+        estado = derivar_estado_publicabilidad(
+            certified, matriz=matriz_politica, territory_id=metadata["territory_id"], run_id=str(run_id))
         descriptor = {
             "id": f"{stage.lower()}-{safe_id(metadata['territory_id'])}-{safe_id(scenario_id or run_id)}",
             "asset_type": asset_type,
@@ -564,7 +673,7 @@ def production_descriptors(
             "technical_status": technical_status,
             "certification_status": certified,
             "territorial_certification_status": certified,
-            "publication_status": "PUBLICABLE",
+            **estado,
             "geometric_status": geometric_status,
             "geometric_gate": audit.get("gate_statement"),
             "label": f"{label} · {strategy} · {scenario_id}" if scenario_id else f"{label} · run {run_id}",
@@ -602,6 +711,7 @@ def ensemble_descriptor(ensemble_root: Path, release_tag: str) -> dict:
     _, summary = _ensemble_summary(ensemble_root)
     territory_id = str(summary["territory_id"])
     ensemble_id = safe_id(release_tag)
+    estado = derivar_estado_publicabilidad(ensemble_completo=bool(summary.get("complete")))  # `_ensemble_summary` ya exige complete
     return {
         "id": f"ensemble-{safe_id(territory_id)}-{ensemble_id}",
         "asset_type": "ensemble_archive",
@@ -612,7 +722,7 @@ def ensemble_descriptor(ensemble_root: Path, release_tag: str) -> dict:
         "ensemble_id": ensemble_id,
         "candidate_count_expected": int(summary.get("candidate_count_expected", 0)),
         "candidate_count_valid": int(summary.get("candidate_count_valid", 0)),
-        "publication_status": "PUBLICABLE",
+        **estado,
     }
 
 
@@ -635,6 +745,7 @@ def main() -> None:
     describe_product.add_argument("--strategy", choices=sorted(STRATEGIES))
     describe_product.add_argument("--election-date", help="AAAA-MM-DD; sin él, la entrada es de la elección por defecto")
     describe_product.add_argument("--election-id")
+    describe_product.add_argument("--policy-matrix", type=Path, help="matriz P01–P09/G01–G04 firmada (JSON, esquema ddd.policy-matrix/1.0); sin ella, policy_evaluation no pasa de P01_P04_EVALUADOS")
     describe_product.add_argument("--output", type=Path, required=True)
 
     describe_ens = sub.add_parser("describe-ensemble")
@@ -678,8 +789,9 @@ def main() -> None:
             raise SystemExit("--scenario-id y --strategy van juntos")
         if args.scenario_id and not re.fullmatch(r"[a-z0-9][a-z0-9._-]{2,80}", args.scenario_id):
             raise SystemExit("--scenario-id inválido (minúsculas, cifras, punto, guion)")
+        matriz = json.loads(args.policy_matrix.read_text(encoding="utf-8")) if args.policy_matrix else None  # pedida y ausente: falla (no degrada en silencio)
         payload = production_descriptors(
-            args.production_root, args.run_id, args.scenario_id, args.strategy, args.election_date, args.election_id)
+            args.production_root, args.run_id, args.scenario_id, args.strategy, args.election_date, args.election_id, matriz)
         args.output.parent.mkdir(parents=True, exist_ok=True)
         args.output.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         return

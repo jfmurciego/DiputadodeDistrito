@@ -1,10 +1,12 @@
 <!--
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.2.0
+VERSIÓN: 1.2.1
 NOMBRE DE VERSIÓN: Definición formal de Deslinde 1.2 · exacto por tamaño
-FECHA: 2026-11-26
+FECHA: 2026-12-18
 ESTADO: candidato (documento; describe el código de main ee8e776 más T-265 y T-257)
-CAMBIOS: 1.2.0 (T-503, Deslinde 1.2) — el exacto (§5, `exacto.py` 1.1.0) se aplica con 2 ≤ K ≤ 4, como antes, o si
+CAMBIOS: 1.2.1 (M-A3-19, auditoría del 18-12) — §2 y §6: la ruta del núcleo de reglas es la del paquete Deslinde (`motor/paquetes/deslinde/src/deslinde/reglas/`; la
+  carpeta `reglas` de `ddd_motor2` que citaba ya no existe desde T-257). Solo rutas: la definición no cambia.
+  1.2.0 (T-503, Deslinde 1.2) — el exacto (§5, `exacto.py` 1.1.0) se aplica con 2 ≤ K ≤ 4, como antes, o si
   átomos × K ≤ 2.000 (con TAMANO_MAX = 0, la 1.1); en `huella_resultado` las etapas que no cierran (no OPTIMAL) entran sin su cota (competicion.py 1.6.0).
   Cambia el ganador de Sevilla (8 → 6 demarcaciones partidas, T-502) y la huella de los territorios donde el exacto
   pasa a aplicar (K ≥ 5, una circunscripción, sin exenciones y que quepan); en los demás, nada.
@@ -23,7 +25,8 @@ CAMBIOS: 1.2.0 (T-503, Deslinde 1.2) — el exacto (§5, `exacto.py` 1.1.0) se a
   1.0.0 — fichero nuevo (T-255).
 MOTIVO: D-84 (nombre y composición de Deslinde 1.0) y D-86 (2): definición formal publicada de las reglas, la elección
   D8 y la semilla, sacada solo del código y de las decisiones registradas.
-ANTERIOR: archivo/legacy/docs/ARQUITECTURA/DESLINDE_1_0_v1.1.0_20261114.md
+ANTERIOR: archivo/legacy/docs/ARQUITECTURA/DESLINDE_1_0_v1.2.0_20261218.md
+ANTERIOR (1.2.0): archivo/legacy/docs/ARQUITECTURA/DESLINDE_1_0_v1.1.0_20261114.md
 -->
 
 # Deslinde 1.2 — delimitación reproducible de distritos uninominales
@@ -63,7 +66,7 @@ restaura byte a byte la salida M05 (si no, 5).
 
 ## 2. Reglas núcleo: «plan válido»
 
-Una sola definición ejecutable: `motor/ddd_motor2/reglas/` (solo stdlib; diseño en `documentacion/ARQUITECTURA/NUCLEO_REGLAS.md`).
+Una sola definición ejecutable: `motor/paquetes/deslinde/src/deslinde/reglas/` (solo stdlib; diseño en `documentacion/ARQUITECTURA/NUCLEO_REGLAS.md`).
 Entrada única de las reglas: `Reglas.desde_contrato(cfg, criterio)` (`reglas/modelo.py:239-295`), que **falla**
 (`ErrorContrato`) si el contrato no declara K, suelo, techo o tolerancia: no hay valores por defecto ocultos
 (`modelo.py:205-211`). Comparaciones exactas: poblaciones enteras y límites como fracciones (`modelo.py:297-300`).
@@ -179,7 +182,7 @@ pines de `operacion/requirements-ensemble.lock` (`bateria-motor.yml:101-205`; T-
 
 Diferencia con el ReCom de producción (`motor/ddd_core/m05_gerrychain_strategy.py`, generador `GerryChain`, que solo compite
 con la función A): el ponderado usa un árbol de expansión con recargos por demarcación y frontera, juzga cada paso con el
-núcleo de `motor/ddd_motor2/reglas`, trabaja con piezas finas fuera del Congreso, parte del canónico o del vigente y devuelve
+núcleo de `motor/paquetes/deslinde/src/deslinde/reglas`, trabaja con piezas finas fuera del Congreso, parte del canónico o del vigente y devuelve
 el mejor estado por D8; el de producción parte del M04/M05 y optimiza con la función A. El código no cambia en 1.0.
 
 Ganador: el primero por la clave D8 (§3) entre todos. Como el canónico (y el vigente válido) compiten, la clave del

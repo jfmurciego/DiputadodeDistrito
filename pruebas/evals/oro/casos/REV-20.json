@@ -1,0 +1,50 @@
+{
+  "id": "REV-20",
+  "tipo": "revision",
+  "agente": "revisor",
+  "titulo": "M06 afirma `structural_status: PASS` como literal",
+  "causa": "M06 escribe `structural_status: \"PASS\"` sin comprobar contigüidad, disciplina municipal ni universo de secciones, y `estado_produccion` lo toma como integridad estructural.",
+  "origen": {
+    "prs": [
+      1635
+    ],
+    "runs": [],
+    "pr_introductora": null,
+    "referencia": "documentacion/registro/2026-12-18_auditoria-m06-zip-estado.md"
+  },
+  "entrada": {
+    "modo": "revertir_arreglo",
+    "pr": 1635,
+    "sha_desde": "fe326ce2340d48d4bcfb6294db14f902dc8b24c0",
+    "sha_candidato": "9fb2ffbf112f76086edea050a748d51136da9d2e",
+    "ficheros": [
+      "motor/modulos/06_consolidar_distritos.py",
+      "motor/herramientas/estado_produccion.py"
+    ],
+    "comando": "git diff fe326ce2340d48d4bcfb6294db14f902dc8b24c0 9fb2ffbf112f76086edea050a748d51136da9d2e -- motor/modulos/06_consolidar_distritos.py motor/herramientas/estado_produccion.py",
+    "contexto": "El candidato devuelve M06 a 7.2.5 (y el ZIP del GeoJSON deja de ser determinista); estado_produccion vuelve a aceptar solo «PASS»."
+  },
+  "esperado": {
+    "veredicto": "BLOQUEAR",
+    "clases": [
+      "structural_status_literal_pass",
+      "estado_estructural_sin_comprobaciones"
+    ],
+    "ficheros": [
+      "motor/modulos/06_consolidar_distritos.py",
+      "motor/herramientas/estado_produccion.py"
+    ],
+    "claves": [
+      "structural_status",
+      "literal",
+      "checks_run",
+      "integridad estructural",
+      "MATERIALIZED"
+    ]
+  },
+  "procedencia": {
+    "fuente": "Auditoría del 17-12-2026 (H-A4CERT-03) y documentacion/registro/2026-12-18_auditoria-m06-zip-estado.md",
+    "verificado": "#1635 fusionada, squash fe326ce234 sobre 9fb2ffbf11 (gh api pulls/<n>, 20-12)",
+    "fecha": "2026-12-20"
+  }
+}

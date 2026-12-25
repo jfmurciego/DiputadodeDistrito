@@ -4,11 +4,11 @@
   "territory_id": "aut05",
   "territory_name": "Canarias",
   "edition": "2025",
-  "run_id": 43728972913,
-  "artifact_name": "ddd-state-43728972913-M06",
-  "artifact_sha256": "a3bfb42e357f03dc4fb033d8af6e935ebda5aead9ec26466bb58ffc6a81c90d1",
-  "source_commit": "a57c6f9d2c4563d7fc4c969e0adece533b9b6e53",
+  "run_id": 50839929593,
+  "artifact_name": "ddd-state-50839929593-M06-campaign-50839929593-1--01--aut05",
+  "artifact_sha256": "d68a8db0815636820196810fbb0a0b1d93845977c2e06ecb785789765c6a5154",
+  "source_commit": "e767246c2f725549dbbb05d91eab0382339d8f5e",
   "decision": "PASS_WITH_EXCEPTIONS",
   "stage": "M06",
-  "producer_manifest_path": "territorios/aut05/evidencia/generaciones_m06/43728972913.json"
+  "producer_manifest_path": "territorios/aut05/evidencia/generaciones_m06/50839929593.json"
 }

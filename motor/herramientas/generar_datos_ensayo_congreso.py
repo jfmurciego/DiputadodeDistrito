@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # PROYECTO: Diputado de Distrito
-# VERSIÓN: 1.0.1
+# VERSIÓN: 1.0.2
+# CAMBIOS: 1.0.2 (M-A8-11, auditoría 18-12): el sha256 de un fichero sale de `ddd_comun.hashing.sha256_fichero` en lugar de una copia local; mismo resultado. El resto, idéntico.
 # CAMBIOS: 1.0.1 (T-754): D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
-# FECHA: 2026-12-07
+# FECHA: 2026-12-18
 # CAMBIOS 1.0.0 (T-333): genera los datos de ENSAYO por mesa de las generales 2026-11-29 (nac22 Huesca, nac42 Soria, nac52 Melilla)
 #   a partir del ZIP oficial Infoelectoral 2023 por mesa (sha256 fijado en contratos_infoelectoral.yaml). Son datos de 2023
 #   REETIQUETADOS como ENSAYO (columna `ensayo` en cada fila y nombre `ensayo_…`): NO son resultados de 2026 ni datos oficiales.
@@ -12,12 +13,12 @@
 #   declara como sus compuestas con T, en proporción a peso_poblacion; reparto SOLO para construir el fixture. Entero y determinista:
 #   cociente exacto por sección, resto al mayor peso (empate: clave menor); filas con la misma (S, mesa, partido) se suman; orden fijo.
 #   Se conserva el total provincial de votos. Las secciones sin fila en la tabla conservan su clave. El id del ensayo se deriva del de 2023.
-# ANTERIOR: ninguna (fichero nuevo)
+# ANTERIOR: archivo/legacy/herramientas/generar_datos_ensayo_congreso_v1.0.1_20261218.py
+# ANTERIOR (1.0.1): ninguna (fichero nuevo)
 from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
 import sys
 import tempfile
@@ -32,6 +33,7 @@ import yaml
 
 if str(Path(__file__).resolve().parents[1]) not in sys.path:
     sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ddd_comun.hashing import sha256_fichero as sha256  # noqa: E402  (M-A8-11: sha256 común en lugar de una copia local)
 from herramientas import fuente_infoelectoral_mesas as fim  # noqa: E402
 
 ENSAYO_DATE = "2026-11-29"
@@ -55,12 +57,6 @@ def id_ensayo(election_2023: str) -> str:
 
 def nombre_fichero(election_2023: str) -> str:
     return f"ensayo_{id_ensayo(election_2023)}.csv"
-
-
-def sha256(path: Path) -> str:
-    h = hashlib.sha256()
-    h.update(path.read_bytes())
-    return h.hexdigest()
 
 
 def cargar_tabla(path: Path) -> dict[str, list[tuple[str, int, str]]]:

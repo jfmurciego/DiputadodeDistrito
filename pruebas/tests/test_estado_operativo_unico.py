@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -9,6 +10,9 @@ import yaml
 
 from herramientas.generar_estado_operativo import START, END, build, update_readme
 from herramientas.validar_puerta_ejecucion import validate_gate
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _puerta_producto import producto  # noqa: E402  (M-A4CERT-18: producto territorial sintético con mapa)
 
 
 class EstadoOperativoUnicoTests(unittest.TestCase):
@@ -95,20 +99,9 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
         artifact_digest: str | None = None,
         expected_digest: str | None = None,
     ) -> dict:
-        state=root/"state"; audit=root/"audit"
-        for name in ("cache","run","sources"):
-            (state/name).mkdir(parents=True,exist_ok=True)
-        audit.mkdir(parents=True,exist_ok=True)
-        (state/"run/CHAIN_STATE.json").write_text(
-            json.dumps({"completed_stage":6}),encoding="utf-8"
-        )
-        (audit/"production_status.json").write_text(json.dumps({
-            "territory_id":territory_id,
-            "decision":"PASS",
-            "scope_through_stage":"M06",
-        }),encoding="utf-8")
-        params=root/"demo.yaml"
-        params.write_text(yaml.safe_dump({"meta":{"year":2025}}),encoding="utf-8")
+        # M-A4CERT-18: la puerta exige el digest del productor y el mapa (composición M06) dentro del artefacto: producto sintético con mapa.
+        parts=producto(root,territory_id=territory_id)
+        state,audit,params=parts["state"],parts["audit"],parts["params"]
         digest=artifact_digest or ("a"*64)
         return validate_gate(
             phase="territorial_product",
@@ -120,7 +113,7 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
             run_id=run_id,
             artifact_name=artifact_name,
             artifact_digest=digest,
-            expected_digest=expected_digest,
+            expected_digest=expected_digest or digest,
             artifact_namespace=artifact_namespace,
         )
 
@@ -245,7 +238,8 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
             params=Path(td)/"demo.yaml"
             params.write_text(yaml.safe_dump({"meta":{"year":2025}}),encoding="utf-8")
             result=validate_gate(phase="electoral_product",artifact_root=root,audit_root=audit,params=params,
-                territory_id="demo",edition="2025",run_id="123",artifact_name="ddd-state-123-M08",artifact_digest="b"*64)
+                territory_id="demo",edition="2025",run_id="123",artifact_name="ddd-state-123-M08",artifact_digest="b"*64,
+                expected_digest="b"*64)  # M-A4CERT-18: la puerta del producto exige el digest del productor
             self.assertEqual(result["decision"],"VALIDADO")
 
     def test_electoral_product_without_application_flag_requires_durable_legacy_digest(self):
@@ -291,7 +285,8 @@ class EstadoOperativoUnicoTests(unittest.TestCase):
             final_result=validate_gate(
                 phase="electoral_product",artifact_root=root,audit_root=final,params=params,
                 territory_id="demo",edition="2025",run_id="123",
-                artifact_name="ddd-state-123-M08",artifact_digest="a"*64)
+                artifact_name="ddd-state-123-M08",artifact_digest="a"*64,
+                expected_digest="a"*64)  # M-A4CERT-18: la puerta del producto exige el digest del productor
             self.assertEqual(final_result["decision"],"VALIDADO")
 
     def test_electoral_audit_artifact_cardinality_zero_one_two(self):

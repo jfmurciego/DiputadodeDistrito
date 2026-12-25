@@ -4,8 +4,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import shutil
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 import sys
 
@@ -18,6 +19,7 @@ if str(REPO_ROOT / "motor") not in sys.path:
 
 from ddd_core.electoral_contract import (
     STRUCTURAL_PROVENANCE_SCHEMA,
+    SUPPORTED_ADAPTERS,
     validate_structural_provenance_document,
 )
 from herramientas.preparar_fuente_electoral import (
@@ -72,6 +74,279 @@ def _validate_selected_source(package: Path, manifest: dict) -> tuple[dict, Path
 def _hex64(value: object) -> bool:
     text = str(value or "").lower()
     return len(text) == 64 and all(ch in "0123456789abcdef" for ch in text)
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# M-A1-10 (auditoría 18-12): el esquema del contrato electoral, aplicado. Validador mínimo SIN dependencias nuevas
+# (`jsonschema` no está en los locks): interpreta las palabras clave que usa `contrato_electoral.schema.json` y FALLA
+# CERRADO ante una que no conoce (un esquema ampliado con `enum` o `$ref` no se ignora en silencio). Además de lo que dice el
+# esquema, aplica las reglas que la cadena real ya exige a cada fuente (`ddd_core.electoral_contract.load_election_contract`:
+# adaptador soportado, ruta y sha256 de 64 hex), de modo que no rechaza nada que hoy admita la cadena real.
+# ---------------------------------------------------------------------------------------------------------------------
+ESQUEMA_CONTRATO = "configuracion/esquemas/contrato_electoral.schema.json"  # relativa a motor/ (D-295)
+SCHEMA_PAQUETE = "ddd-electoral-package/1.0"
+DECISIONES_PAQUETE = {"REUSE", "ACQUIRE"}
+CONTRATOS_INFOELECTORAL = "configuracion/contratos_infoelectoral.yaml"  # relativa a motor/
+_ANOTACIONES_ESQUEMA = {"$schema", "$id", "$comment", "title", "description", "examples", "default"}
+_PALABRAS_ESQUEMA = {"type", "const", "enum", "required", "properties", "additionalProperties", "items", "minItems",
+                     "uniqueItems", "minLength", "pattern", "minProperties", "oneOf", "allOf", "if", "then", "else", "format"}
+_FECHA_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _es_fecha_iso(valor: object) -> bool:
+    if not isinstance(valor, str) or not _FECHA_ISO.match(valor):
+        return False
+    try:
+        date.fromisoformat(valor)
+    except ValueError:
+        return False
+    return True
+
+
+def _es_tipo(valor: object, tipo: str) -> bool:
+    if tipo == "object":
+        return isinstance(valor, dict)
+    if tipo == "array":
+        return isinstance(valor, list)
+    if tipo == "string":
+        return isinstance(valor, str)
+    if tipo == "boolean":
+        return isinstance(valor, bool)
+    if tipo == "null":
+        return valor is None
+    if tipo == "integer":
+        return (isinstance(valor, int) and not isinstance(valor, bool)) or (isinstance(valor, float) and valor.is_integer())
+    if tipo == "number":
+        return isinstance(valor, (int, float)) and not isinstance(valor, bool)
+    raise ValueError(f"tipo de esquema no soportado: {tipo!r}")
+
+
+def _igual(a: object, b: object) -> bool:
+    """Igualdad de JSON: `true` no es `1` (en Python `True == 1`)."""
+    if isinstance(a, bool) or isinstance(b, bool):
+        return isinstance(a, bool) and isinstance(b, bool) and a == b
+    if isinstance(a, (int, float)) and isinstance(b, (int, float)):
+        return a == b
+    if isinstance(a, list) and isinstance(b, list):
+        return len(a) == len(b) and all(_igual(x, y) for x, y in zip(a, b))
+    if isinstance(a, dict) and isinstance(b, dict):
+        return a.keys() == b.keys() and all(_igual(a[k], b[k]) for k in a)
+    return type(a) is type(b) and a == b
+
+
+def validar_con_esquema(instancia: object, esquema: object, ruta: str = "$") -> list[str]:
+    """Errores de `instancia` frente a `esquema` (subconjunto de JSON Schema 2020-12 que usa el contrato electoral)."""
+    if esquema is True or esquema == {}:
+        return []
+    if esquema is False:
+        return [f"{ruta}: no admitido por el esquema"]
+    if not isinstance(esquema, dict):
+        return [f"{ruta}: el esquema no es un objeto"]
+    errores: list[str] = []
+    for clave in esquema:
+        if clave not in _ANOTACIONES_ESQUEMA and clave not in _PALABRAS_ESQUEMA:
+            errores.append(f"{ruta}: el esquema usa «{clave}», que este validador no aplica (falla cerrado)")
+    if "type" in esquema:
+        tipos = esquema["type"] if isinstance(esquema["type"], list) else [esquema["type"]]
+        if not any(_es_tipo(instancia, t) for t in tipos):
+            errores.append(f"{ruta}: debe ser de tipo {'/'.join(map(str, tipos))}")
+    if "const" in esquema and not _igual(instancia, esquema["const"]):
+        errores.append(f"{ruta}: debe ser {json.dumps(esquema['const'], ensure_ascii=False)}")
+    if "enum" in esquema and not any(_igual(instancia, v) for v in esquema["enum"]):
+        errores.append(f"{ruta}: debe ser uno de {json.dumps(esquema['enum'], ensure_ascii=False)}")
+    if isinstance(instancia, str):
+        if "minLength" in esquema and len(instancia) < esquema["minLength"]:
+            errores.append(f"{ruta}: debe tener al menos {esquema['minLength']} caracteres")
+        if "pattern" in esquema and not re.search(esquema["pattern"], instancia):
+            errores.append(f"{ruta}: no cumple el patrón {esquema['pattern']}")
+        if "format" in esquema:
+            if esquema["format"] != "date":
+                errores.append(f"{ruta}: el esquema usa el formato «{esquema['format']}», que este validador no aplica (falla cerrado)")
+            elif not _es_fecha_iso(instancia):
+                errores.append(f"{ruta}: debe ser una fecha AAAA-MM-DD")
+    if isinstance(instancia, dict):
+        for clave in esquema.get("required", []):
+            if clave not in instancia:
+                errores.append(f"{ruta}: falta «{clave}»")
+        if "minProperties" in esquema and len(instancia) < esquema["minProperties"]:
+            errores.append(f"{ruta}: debe tener al menos {esquema['minProperties']} propiedades")
+        propiedades = esquema.get("properties", {})
+        for clave, sub in propiedades.items():
+            if clave in instancia:
+                errores += validar_con_esquema(instancia[clave], sub, f"{ruta}.{clave}")
+        if "additionalProperties" in esquema:
+            for clave in instancia:
+                if clave not in propiedades:
+                    errores += validar_con_esquema(instancia[clave], esquema["additionalProperties"], f"{ruta}.{clave}")
+    if isinstance(instancia, list):
+        if "minItems" in esquema and len(instancia) < esquema["minItems"]:
+            errores.append(f"{ruta}: debe tener al menos {esquema['minItems']} elementos")
+        if esquema.get("uniqueItems"):
+            vistos = [json.dumps(x, sort_keys=True, ensure_ascii=False) for x in instancia]
+            if len(set(vistos)) != len(vistos):
+                errores.append(f"{ruta}: tiene elementos repetidos")
+        if "items" in esquema:
+            for i, elemento in enumerate(instancia):
+                errores += validar_con_esquema(elemento, esquema["items"], f"{ruta}[{i}]")
+    if "oneOf" in esquema:
+        cumplen = sum(1 for sub in esquema["oneOf"] if not validar_con_esquema(instancia, sub, ruta))
+        if cumplen != 1:
+            errores.append(f"{ruta}: debe cumplir exactamente una de las alternativas del esquema (cumple {cumplen})")
+    for sub in esquema.get("allOf", []):
+        errores += validar_con_esquema(instancia, sub, ruta)
+    if "if" in esquema:
+        rama = "then" if not validar_con_esquema(instancia, esquema["if"], ruta) else "else"
+        if rama in esquema:
+            errores += validar_con_esquema(instancia, esquema[rama], ruta)
+    return errores
+
+
+def cargar_esquema_contrato(root: Path | None = None) -> dict:
+    """El esquema versionado con el código (por defecto el de este repositorio, no el de la raíz de datos)."""
+    return json.loads((raiz_motor(root or REPO_ROOT) / ESQUEMA_CONTRATO).read_text(encoding="utf-8"))
+
+
+def errores_contrato_electoral(contrato: object, *, esquema: dict | None = None) -> list[str]:
+    """Errores de un contrato `ddd-election`: el esquema, más adaptador soportado, ruta y sha256 de cada fuente y del diccionario."""
+    errores = validar_con_esquema(contrato, esquema if esquema is not None else cargar_esquema_contrato())
+    if not isinstance(contrato, dict):
+        return errores
+    fuentes = contrato.get("sources")
+    for i, fuente in enumerate(fuentes if isinstance(fuentes, list) else []):
+        contexto = f"$.sources[{i}]"
+        if not isinstance(fuente, dict):
+            continue  # ya lo dijo el esquema
+        adaptador = fuente.get("adapter")
+        tipo = adaptador.get("kind") if isinstance(adaptador, dict) else None
+        if not isinstance(adaptador, dict):
+            errores.append(f"{contexto}: falta adapter")
+        elif tipo not in SUPPORTED_ADAPTERS:
+            errores.append(f"{contexto}.adapter.kind {tipo!r} desconocido (admitidos: {', '.join(sorted(SUPPORTED_ADAPTERS))})")
+        if not str(fuente.get("path") or "").strip():
+            errores.append(f"{contexto}: falta path")
+        if not _hex64(fuente.get("sha256")):
+            errores.append(f"{contexto}: falta sha256 o no son 64 hexadecimales")
+    diccionario = contrato.get("party_dictionary")
+    if isinstance(diccionario, dict):
+        if not str(diccionario.get("path") or "").strip():
+            errores.append("$.party_dictionary: falta path")
+        if not _hex64(diccionario.get("sha256")):
+            errores.append("$.party_dictionary: falta sha256 o no son 64 hexadecimales")
+    return errores
+
+
+def errores_manifiesto_paquete(manifiesto: object) -> list[str]:
+    """Errores del manifiesto `ddd-electoral-package/1.0` (lo común a todos los productores; el resto es opcional)."""
+    if not isinstance(manifiesto, dict):
+        return ["$: el manifiesto debe ser un objeto"]
+    errores: list[str] = []
+    if manifiesto.get("schema") != SCHEMA_PAQUETE:
+        errores.append(f"$.schema debe ser {SCHEMA_PAQUETE}")
+    if manifiesto.get("decision") not in DECISIONES_PAQUETE:
+        errores.append(f"$.decision debe ser una de {', '.join(sorted(DECISIONES_PAQUETE))}")
+    for clave in ("territory_id", "edition"):
+        valor = manifiesto.get(clave)
+        if isinstance(valor, bool) or not isinstance(valor, (str, int)) or not str(valor).strip():
+            errores.append(f"$.{clave} ausente o vacío")
+    seleccion = manifiesto.get("selected_source")
+    if not isinstance(seleccion, dict):
+        errores.append("$.selected_source ausente o no es un objeto")
+    else:
+        if not str(seleccion.get("path") or "").strip():
+            errores.append("$.selected_source.path ausente")
+        if not _hex64(seleccion.get("sha256")):
+            errores.append("$.selected_source.sha256 ausente o no son 64 hexadecimales")
+        tamano = seleccion.get("bytes")
+        if isinstance(tamano, bool) or not isinstance(tamano, int) or tamano < 0:
+            errores.append("$.selected_source.bytes debe ser un entero no negativo")
+    if "source_sha256" in manifiesto and not _hex64(manifiesto["source_sha256"]):
+        errores.append("$.source_sha256 no son 64 hexadecimales")
+    if "election_date" in manifiesto and not _es_fecha_iso(manifiesto["election_date"]):
+        errores.append("$.election_date debe ser una fecha AAAA-MM-DD")
+    return errores
+
+
+def errores_contratos_infoelectoral(documento: object) -> list[str]:
+    """Errores de `contratos_infoelectoral.yaml` (`ddd-infoelectoral-contracts/1.0`), con las mismas exigencias que `fuente_infoelectoral_mesas.resolve`."""
+    from herramientas.fuente_infoelectoral_mesas import FORMATO_CSV_LARIOJA, SCHEMA
+
+    if not isinstance(documento, dict):
+        return ["$: el documento debe ser un objeto"]
+    errores: list[str] = []
+    if documento.get("schema") != SCHEMA:
+        errores.append(f"$.schema debe ser {SCHEMA}")
+    contratos = documento.get("contracts")
+    if not isinstance(contratos, dict) or not contratos:
+        return errores + ["$.contracts debe ser un objeto con al menos un contrato"]
+    comunes = {"territory_id", "election_date", "publisher", "source_url", "source_sha256", "province", "expected"}
+    requeridos = {"": comunes | {"election_prefix", "files"},
+                  FORMATO_CSV_LARIOJA: comunes | {"anio_electoral", "official_totals"}}
+    for id_eleccion, fila in contratos.items():
+        contexto = f"$.contracts.{id_eleccion}"
+        if not isinstance(fila, dict):
+            errores.append(f"{contexto}: debe ser un objeto")
+            continue
+        formato = str(fila.get("formato") or "")
+        if formato not in requeridos:
+            errores.append(f"{contexto}.formato {formato!r} desconocido (admitidos: zip por defecto y {FORMATO_CSV_LARIOJA})")
+            continue
+        faltan = sorted(requeridos[formato] - set(fila))
+        if faltan:
+            errores.append(f"{contexto}: incompleto, faltan {faltan}")
+        if "source_sha256" in fila and not _hex64(fila["source_sha256"]):
+            errores.append(f"{contexto}.source_sha256 no son 64 hexadecimales")
+        if "election_date" in fila and not _es_fecha_iso(fila["election_date"]):
+            errores.append(f"{contexto}.election_date debe ser una fecha AAAA-MM-DD")
+        if "source_url" in fila and not str(fila["source_url"] or "").strip():
+            errores.append(f"{contexto}.source_url vacío")
+        if "source_bytes" in fila and (isinstance(fila["source_bytes"], bool) or not isinstance(fila["source_bytes"], int) or fila["source_bytes"] <= 0):
+            errores.append(f"{contexto}.source_bytes debe ser un entero positivo")
+        if "expected" in fila and (not isinstance(fila["expected"], dict) or not fila["expected"]):
+            errores.append(f"{contexto}.expected debe ser un objeto no vacío")
+        if "files" in fila and (not isinstance(fila["files"], dict) or not {"mesas", "candidaturas_mesa", "candidaturas"} <= set(fila["files"])):
+            errores.append(f"{contexto}.files debe nombrar mesas, candidaturas_mesa y candidaturas")
+    return errores
+
+
+def contratos_electorales_territoriales(root: Path) -> list[Path]:
+    """Contratos `ddd-election` de los territorios vigentes: los que citan `modulo_07….election_contract` en `motor/territorios/*/config/*.yaml`."""
+    base = raiz_motor(root)
+    rutas: list[Path] = []
+    for config in sorted((base / "territorios").glob("*/config/*.yaml")):
+        texto = config.read_text(encoding="utf-8")
+        if "election_contract" not in texto:
+            continue
+        modulo = ((yaml.safe_load(texto) or {}).get("modulos") or {}).get("modulo_07_agregar_resultados_electorales") or {}
+        if modulo.get("election_contract"):
+            rutas.append(ruta_existente(base, str(modulo["election_contract"])))
+    return rutas
+
+
+def validar_contratos_vigentes(root: Path) -> dict:
+    """Valida los contratos electorales de los territorios vigentes y los contratos Infoelectoral; cuenta lo que valida."""
+    root = Path(root).resolve()
+    esquema = cargar_esquema_contrato(root)
+    electorales = []
+    for ruta in contratos_electorales_territoriales(root):
+        try:
+            errores = errores_contrato_electoral(json.loads(ruta.read_text(encoding="utf-8")), esquema=esquema)
+        except (OSError, ValueError) as exc:
+            errores = [f"ilegible: {exc}"]
+        try:
+            nombre = ruta.relative_to(root).as_posix()
+        except ValueError:
+            nombre = str(ruta)
+        electorales.append({"contrato": nombre, "errores": errores})
+    documento = yaml.safe_load((raiz_motor(root) / CONTRATOS_INFOELECTORAL).read_text(encoding="utf-8"))
+    errores_infoelectoral = errores_contratos_infoelectoral(documento)
+    total_infoelectoral = len((documento or {}).get("contracts") or {})
+    fallos = [e for e in electorales if e["errores"]]
+    return {
+        "schema": "ddd-contratos-electorales-validacion/1.0",
+        "decision": "BLOCK" if fallos or errores_infoelectoral else "OK",
+        "contratos_electorales": {"total": len(electorales), "con_errores": len(fallos), "detalle": electorales},
+        "contratos_infoelectoral": {"total": total_infoelectoral, "errores": errores_infoelectoral},
+    }
 
 
 def _aware_timestamp(value: object, *, label: str) -> datetime:
@@ -393,6 +668,9 @@ def _materialize_embedded_contract(
     sources = contract.get("sources") or []
     if len(sources) != 1 or str(sources[0].get("sha256") or "").lower() != source_hash:
         raise ValueError("contrato electoral embebido no referencia la fuente congelada")
+    problemas = errores_contrato_electoral(contract)  # M-A1-10: el esquema, antes de escribir nada
+    if problemas:
+        raise ValueError("contrato electoral embebido incumple el esquema: " + "; ".join(problemas))
 
     runtime_rel = Path(".ddd-electoral-runtime") / territory_id / str(edition)
     runtime_dir = ruta_existente(raiz_motor(root), runtime_rel)
@@ -476,7 +754,10 @@ def validate_package(
     edition: str,
     root: Path,
     materialize: bool = False,
+    esquema_estricto: bool = False,
 ) -> dict:
+    """`esquema_estricto` (M-A1-10): aplica además el esquema a un contrato ESTÁTICO (la línea de órdenes lo pone siempre). El contrato
+    embebido, que escribe un adaptador, y el manifiesto se comprueban siempre."""
     root = root.resolve()
     manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
     if manifest.get("schema") != "ddd-electoral-package/1.0":
@@ -486,6 +767,9 @@ def validate_package(
     if str(manifest.get("territory_id")) != territory_id or str(manifest.get("edition")) != str(edition):
         raise ValueError("territorio o edición del paquete electoral no coincide")
     selected, source, actual = _validate_selected_source(package, manifest)
+    problemas = errores_manifiesto_paquete(manifest)  # M-A1-10: después de las comprobaciones de siempre
+    if problemas:
+        raise ValueError("manifiesto del paquete electoral incumple el contrato: " + "; ".join(problemas))
 
     cfg = yaml.safe_load(params.read_text(encoding="utf-8")) or {}
     meta = cfg.get("meta") or {}
@@ -516,6 +800,9 @@ def validate_package(
             source_hash=actual,
             adapter=dict(matches[0].get("adapter") or {}),
         )
+        problemas = errores_contrato_electoral(contract) if esquema_estricto else []  # M-A1-10: antes de escribir nada
+        if problemas:
+            raise ValueError("contrato electoral estático incumple el esquema: " + "; ".join(problemas))
         if materialize:
             target.parent.mkdir(parents=True, exist_ok=True)
             if source.resolve() != target.resolve():
@@ -561,16 +848,25 @@ def validate_package(
     }
 
 
-def main():
+def main(argv: list[str] | None = None):
     ap = argparse.ArgumentParser()
-    ap.add_argument("--package", type=Path, required=True)
-    ap.add_argument("--params", type=Path, required=True)
-    ap.add_argument("--territory-id", required=True)
-    ap.add_argument("--edition", required=True)
+    ap.add_argument("--contratos", action="store_true",
+                    help="M-A1-10: valida los contratos electorales de los territorios vigentes y los de Infoelectoral (sin paquete)")
+    ap.add_argument("--package", type=Path)
+    ap.add_argument("--params", type=Path)
+    ap.add_argument("--territory-id")
+    ap.add_argument("--edition")
     ap.add_argument("--root-dir", type=Path, default=Path("."))
     ap.add_argument("--materialize", action="store_true")
     ap.add_argument("--output", type=Path)
-    a = ap.parse_args()
+    a = ap.parse_args(argv)
+    if a.contratos:
+        resumen = validar_contratos_vigentes(a.root_dir)
+        print(json.dumps(resumen, ensure_ascii=False))
+        raise SystemExit(0 if resumen["decision"] == "OK" else 2)
+    for opcion in ("package", "params", "territory_id", "edition"):
+        if getattr(a, opcion) is None:
+            ap.error("faltan --package, --params, --territory-id y --edition (o use --contratos)")
     try:
         payload = validate_package(
             package=a.package,
@@ -579,6 +875,7 @@ def main():
             edition=a.edition,
             root=a.root_dir,
             materialize=a.materialize,
+            esquema_estricto=True,
         )
     except Exception as exc:
         payload = {

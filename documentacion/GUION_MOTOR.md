@@ -1,12 +1,13 @@
 <!--
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0
+VERSIÓN: 1.1.1
 NOMBRE DE VERSIÓN: Guion del motor P21-P32
-FECHA: 2026-12-11
+FECHA: 2026-12-18
 ESTADO: vigente (solo lectura del código de main)
-CAMBIOS: 1.1.0 — notación P (FRAMEWORK §fases) en lugar de M01-M08. 1.0.0 — fichero nuevo (T-776).
-MOTIVO: T-776: un guion único del motor con esquema, orquestación y lista de discrepancias entre código y documentos.
-ANTERIOR: archivo/legacy/docs/GUION_MOTOR_v1.0.0_20261211.md
+CAMBIOS: 1.1.1 — discrepancias 2 y 5 de la tabla del §4 marcadas como corregidas en M08 (M-A5-10; M01 y M02, M-A2-02). 1.1.0 — notación P (FRAMEWORK §fases) en lugar de M01-M08. 1.0.0 — fichero nuevo (T-776).
+MOTIVO: T-776: un guion único del motor con esquema, orquestación y lista de discrepancias entre código y documentos. 1.1.1: el documento de M08 ya es genérico y declara su versión.
+ANTERIOR: archivo/legacy/docs/GUION_MOTOR_v1.1.0_20261218.md
+ANTERIOR (1.1.0): archivo/legacy/docs/GUION_MOTOR_v1.0.0_20261211.md
 -->
 # Guion del motor (P21-P26, P31-P32 y Deslinde)
 
@@ -81,10 +82,10 @@ Ordenadas por importancia. Ninguna se corrige en esta PR.
 | # | Dónde | Documentación dice | El código hace | Efecto |
 |---|---|---|---|---|
 | 1 | `MODULOS/M04` («Propósito», «R012», «Validaciones duras») | exactamente K=67, 11/7/49 de Huesca, Teruel y Zaragoza | K y reparto salen del contrato y de `hard_limits`; el código no contiene 67 | El documento describe el piloto de Aragón como si fuera la regla general |
-| 2 | `MODULOS/M01`, `M02`, `M04`, `M08` | 1.463 secciones, 4.293 aristas, 67 entidades, ficheros `aragon_2025_*` | multi-territorio; los nombres y recuentos salen del contrato | Igual que el anterior: ejemplos de Aragón presentados como contrato |
+| 2 | `MODULOS/M04` (corregidos: M01 y M02, M-A2-02; M08, M-A5-10) | 1.463 secciones, ficheros `aragon_2025_*` | multi-territorio; los nombres y recuentos salen del contrato | Igual que el anterior: ejemplos de Aragón presentados como contrato |
 | 3 | `MODULOS/README.md` («Regla de geometrías») | las geometrías pesadas se conservan «como artefactos M01–M08 de la ejecución de Actions» | los artefactos de Actions se sustituyeron por R2 (T-598a, D-233/D-242) | Un lector buscaría los productos en el sitio equivocado |
 | 4 | `MODULOS/README.md` («Regla de preparación reutilizada») | preparación vigente `a9d5cbb1…` de «GitHub Run #3» | la clave de preparación se calcula por territorio (`calcular_clave_preparacion.py`) | Dato histórico de Aragón presentado como vigente |
-| 5 | `MODULOS/M08_PRODUCTO_FINAL.md` | sin cabecera de versión | código 7.3.0 | M01-M07 sí declaran versión activa; R015 exige que los documentos la declaren |
+| 5 | `MODULOS/M08_PRODUCTO_FINAL.md` | corregida (M-A5-10): declara versión 1.1.0 y el código M08 7.3.1 | código 7.3.1 | Antes: sin cabecera de versión mientras M01-M07 sí la declaran (R015 exige que los documentos la declaren) |
 | 6 | `MODULOS/README.md` («Deslinde 1.0») frente a P20 | la ruta `motor=m05` está retirada | P20 aún acepta la entrada `motor` (`m05` o `motor2`, por defecto `motor2`) | Entrada viva de una ruta retirada; conviene confirmar que `m05` falla o se ignora (no lo he ejecutado) |
 | 7 | Nombres | los documentos de `MODULOS/` y los ficheros `motor/modulos/01_…08_…` conservan los nombres M01-M08 | la notación vigente es la P (D-165) | No es un error de código; los documentos de `MODULOS/` aún no usan la notación P |
 | 8 | `ARQUITECTURA/FRAMEWORK_AGENTES_Y_ESTRUCTURA.md` (tabla de fases) | M07 y M08 son P40 (workflow 04) | D-165 los renombra P31 y P32 (puerta P33) | El FRAMEWORK no refleja D-165; la tabla de fases está desfasada |

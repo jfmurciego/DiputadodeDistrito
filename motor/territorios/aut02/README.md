@@ -10,7 +10,7 @@
 ## Estructura
 
 - `config/aragon_2025.yaml`: copia canónica territorial de la configuración validada.
-- `inputs/`: mismas fuentes Git congeladas que la ruta histórica `inputs/`.
+- `inputs/`: evidencia congelada del Run #9 (`MANIFEST.sha256`, `rtve_aragon_2026_secciones.json`: mismos bytes que `motor/inputs/`) y el CSV electoral normalizado. Las partes del seccionado y del padrón de 2025 viven solo en `motor/inputs/partes/` (M-A1-09 quitó la copia de 130 MiB que había aquí); el único manifiesto vigente es `motor/inputs/MANIFEST.sha256`.
 - `datos/resultados/`: referencia estructural a datos/resultados/preparaciones existentes.
 - documentación global de runs: `docs/EJECUCIONES/`.
 

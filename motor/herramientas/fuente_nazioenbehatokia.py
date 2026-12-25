@@ -3,12 +3,16 @@
 """Fuente secundaria del histórico de generales por sección: Observatorio Electoral de las Naciones (T-89).
 
 PROYECTO: Diputado de Distrito
-VERSIÓN: 1.1.0 · FECHA: 2026-12-08 · ESTADO: candidato
+VERSIÓN: 1.2.0 · FECHA: 2026-12-18 · ESTADO: candidato
+CAMBIOS: 1.2.0 (M-A5-12, auditoría 18-12-2026, H-A5-04): `OFICIALES` cablea también los CSV del BOE de 2011-11, 2015-12, 2016-06 y 2019-04 (versionados en
+  motor/configuracion/ con su ficha .json y el sha256 del CSV); antes solo 2023 y 2019-11 y las otras cuatro elecciones del manifiesto de la reagregación decían
+  «sin fuente oficial local: AVISO». Solo cambia ese diccionario: `contrastar`, `leer_oficial` de la reagregación y el paquete M07 lo leen tal cual.
 CAMBIOS: 1.1.0 (T-771): `espejar` sigue generando el manifiesto desde el sitio (por diseño), pero si algún sha256 del sitio difiere del manifiesto vigente
   (`huellas_distintas`) imprime AVISO_HUELLAS_DISTINTAS con las rutas y NO sobrescribe el manifiesto (rc 2) salvo `--aceptar-huellas-nuevas`. 1.0.0: fichero nuevo.
 MOTIVO: decisión D-8 del propietario: histórico de generales 2011-2023 por sección con una segunda fuente y contraste
   con la oficial.
-ANTERIOR: archivo/legacy/herramientas/fuente_nazioenbehatokia_v1.0.0_20261107.py
+ANTERIOR: archivo/legacy/herramientas/fuente_nazioenbehatokia_v1.1.0_20261218.py
+ANTERIOR (1.1.0): archivo/legacy/herramientas/fuente_nazioenbehatokia_v1.0.0_20261107.py
 QUÉ HACE: (1) lector del formato compacto: data/index.json, data/<elección>/sekzioa/<cpro>.json con s=siglas, k=colores,
   f=familia, b=bloque y r={sección: [censo, votantes, votos a candidaturas, [[índice de partido, votos]…]]}, y
   geo/sekzioak/<año de seccionado>/<cpro>.json; (2) espejo: descarga, calcula sha256 y escribe el manifiesto
@@ -40,7 +44,11 @@ SALIDA = "motor/orchestracion/fuente_nazioenbehatokia.json"
 SCHEMA = "ddd.fuente-secundaria/1.0"
 UMBRAL_DEFECTO = 0.10
 OFICIALES = {"202307": "motor/configuracion/resultados_oficiales_congreso_2023.csv",
-             "201911": "motor/configuracion/resultados_oficiales_congreso_2019_11.csv"}
+             "201911": "motor/configuracion/resultados_oficiales_congreso_2019_11.csv",
+             "201904": "motor/configuracion/resultados_oficiales_congreso_2019_04.csv",
+             "201606": "motor/configuracion/resultados_oficiales_congreso_2016_06.csv",
+             "201512": "motor/configuracion/resultados_oficiales_congreso_2015_12.csv",
+             "201111": "motor/configuracion/resultados_oficiales_congreso_2011_11.csv"}
 
 
 # --- lector del formato compacto -------------------------------------------------------------------------------
