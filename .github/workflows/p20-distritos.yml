@@ -1,7 +1,7 @@
 # PROYECTO: Diputado de Distrito
 # CLASE: interfaz humana de distritos (botón) y reutilizable de la 00
 # VERSIÓN: 1.1.2
-# CAMBIOS: 1.1.2 (aut03, aut11, run 50839929593): «P24 Preparar unidades internas» de los contratos sin `physical_components` lanza `preparar_unidades_internas.py` desde `/app/motor` (antes `/app`): las rutas del contrato (`territorios/<id>/.cache/…`) son relativas a `motor/` desde T-754 y el paso fallaba con FileNotFoundError del zip M01. Sin otro cambio.
+# CAMBIOS: 1.1.2 (aut03, aut11, run 50839929593): «P24 Preparar unidades internas» de los contratos sin `physical_components` lanza `preparar_unidades_internas.py` desde `/app/motor` (antes `/app`): las rutas del contrato (las de `.cache/` de cada territorio) son relativas a `motor/` desde T-754 y el paso fallaba con FileNotFoundError del zip M01. Sin otro cambio.
 # ANTERIOR: archivo/legacy/workflows/p20-distritos_v1.1.1_20261225.yml
 # CAMBIOS: 1.1.1 (T-754, D-295): adaptación a motor/ más allá de la reescritura mecánica (rutas de datos del motor, PYTHONPATH o árbol de prueba); sin cambio de lógica. D-295: rutas de datos resueltas contra motor/ (raiz_motor). El resto, idéntico.
 # ANTERIOR: archivo/legacy/workflows/p20-distritos_v1.1.0_20261207.yml
