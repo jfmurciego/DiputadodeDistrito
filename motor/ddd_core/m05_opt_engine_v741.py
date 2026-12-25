@@ -3,9 +3,9 @@
 """
 PROYECTO: Diputado de Distrito
 Módulo 05 — Optimizar distritos
-VERSIÓN: 7.4.7
+VERSIÓN: 7.4.8
 NOMBRE DE VERSIÓN: Refinamiento canónico con baseline poblacional imperfecto · escalera D-268 con certificado · exentos equilibrados entre sí
-FECHA: 2026-12-04
+FECHA: 2026-12-21
 FUNCIÓN: optimizar población sin cruzar provincias ni romper las unidades municipales/urbanas construidas por M04.
 ENTRADAS: grafo M03 y solución M04 v7.3.1 con ddd_unit_id y ddd_closed_urban.
 SALIDAS: asignación optimizada y reporte.
@@ -16,7 +16,12 @@ media de su partición).
 ESTADO: candidato R016 — pendiente de ejecución territorial GitHub.
 CAMBIOS: continúa la búsqueda después de la primera solución con fuera_12=0; conserva como ámbito las provincias que eran problemáticas al inicio y registra primera factibilidad frente al óptimo final encontrado.
 MOTIVO: el código v7.3.x interrumpía el recocido al primer fuera_12=0 aunque el objetivo canónico todavía ordena minimizar máximo desvío y error cuadrático.
-ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.6_20261204.py
+ANTERIOR: legacy/ddd_core/m05_opt_engine_v7.4.7_20261204.py
+CAMBIO 7.4.8 (retirada de P38 y P39): la medición con el parche apagado (P00 «Solo el mapa», huella frente al control de cada
+territorio) dio el mismo mapa en los 52 nac y en 13-15 aut. P38: un distrito ya fuera de límites deja de admitir movimientos que
+reduzcan su violación (como en 7.4.3: solo se acepta quedar dentro). P39: voraz y recocido ya no aplican la disciplina municipal
+movimiento a movimiento (la regla sigue en el validador). Ver documentacion/diagnostico/RESULTADOS_MEDICION_PARCHES.md.
+ANTERIOR 7.4.7: legacy/ddd_core/m05_opt_engine_v7.4.6_20261204.py
 CAMBIO 7.4.7 (T-710): los distritos de una partición exenta de suelo (validation.population_floor_exempt_partitions)
 también se equilibran, entre sí: su objetivo es la media de su partición (población de la partición / distritos de
 la partición; solo si la partición tiene más de un distrito). Fuera de tolerancia cuenta solo los distritos NO exentos (la
@@ -116,7 +121,7 @@ def bounds_move_ok(old, new, floor, cap):
     """7.4.4: un distrito dentro de [suelo, techo] no puede salir; uno que ya está fuera solo admite
     movimientos que reduzcan estrictamente su violación (en 7.4.3 un distrito sobre el techo no podía ceder)."""
     viol_new = max(0.0, floor - new, new - cap)
-    return viol_new == 0 or viol_new < max(0.0, floor - old, old - cap)
+    return viol_new == 0  # 7.4.8: P38 retirado (neutro en la medición)
 
 
 def municipality_discipline_field(cfg, s5, columns, id_field):
@@ -241,7 +246,7 @@ def main():
         relaj = escalera_d268.cargar(cfg)
     except escalera_d268.EscaleraError as exc:
         raise SystemExit(f"M05: escalera D-268: {exc}") from exc
-    mun_field = municipality_discipline_field(cfg, s5, g.columns, idf)
+    mun_field = None  # 7.4.8: P39 retirado (neutro en la medición); la disciplina municipal la exige el validador
     discipline = None
     if mun_field is not None:
         mun_values = g[mun_field].astype(str) if mun_field != idf else g[idf].astype(str).str[:5]
