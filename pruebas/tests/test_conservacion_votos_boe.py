@@ -3,8 +3,11 @@
 """
 PROYECTO: Diputado de Distrito
 COMPONENTE: conservación de votos frente al BOE en las seis elecciones generales reagregadas (M-A5-02, auditoría 18-12-2026)
-VERSIÓN: 1.0.0 · FECHA: 2026-12-18 · ESTADO: candidato
-ANTERIOR: ninguna (fichero nuevo)
+VERSIÓN: 1.1.0 · FECHA: 2026-12-20 · ESTADO: candidato
+CAMBIOS: 1.1.0 (M-A5-08): PPSO deja de sumarse al PP (alias propio, reglas_generales.json 1.2.0): la lista de excepciones conocidas queda vacía y su tope
+  baja a 0; el control con datos reales pasa a reintroducir el alias PPSO → PP y comprobar que el PP de Soria vuelve a superar al BOE. 1.0.0: fichero nuevo.
+ANTERIOR: archivo/legacy/tests/test_conservacion_votos_boe_v1.0.0_20261220.py
+ANTERIOR (1.0.0): ninguna (fichero nuevo)
 FUNCIÓN: por provincia y partido, lo reagregado a distritos no puede superar al total oficial del BOE (el espejo suma secciones y no
   incluye el voto CERA), y su déficit queda bajo un tope por elección. Lee solo ficheros versionados:
   `motor/configuracion/resultados_oficiales_congreso_<AAAA_MM>.csv` (+ su `.json` con BOE y sha256),
@@ -15,8 +18,9 @@ TOPES: máximo del déficit medido por la auditoría a5 sobre 1.487 pares partid
   2019-04 2,45 % (Orense, VOX) → 2,5 %; 2019-11 3,08 % (Orense, Cs) → 3,5 %; 2023 7,37 % (Orense, VOX) → 7,5 %.
   Es el voto CERA que el espejo no incluye; Orense tiene el mayor peso. Son un orden de magnitud más estrictos que la tolerancia
   del 10 % de `cuadre_historico_espana.py`. Solo pueden bajar: subir uno exige decisión del propietario.
-TRINQUETE: las excepciones conocidas (Soria, PPSO sumado al PP en 2019-04 y 2019-11, H-A5-05) pueden reducirse, nunca crecer: una
-  excepción arreglada obliga a quitarla de la lista y su exceso no puede aumentar. Lo mismo para los partidos oficiales sin par.
+TRINQUETE: las excepciones conocidas pueden reducirse, nunca crecer: una excepción arreglada obliga a quitarla de la lista y su exceso no
+  puede aumentar. Desde M-A5-08 no queda ninguna (Soria, PPSO sumado al PP en 2019-04 y 2019-11, H-A5-05, ya no se suma). Lo mismo para
+  los partidos oficiales sin par.
 CONTROL NEGATIVO: el comparador se prueba con datos sintéticos y con los reales más un alias inflante inyectado.
 """
 from __future__ import annotations
@@ -43,10 +47,10 @@ TOPE_DEFICIT = {"201111": 0.025, "201512": 0.015, "201606": 0.020, "201904": 0.0
 HOLGURA_MAXIMA_DEL_TOPE = 0.01  # si el máximo real queda más de 1 punto bajo el tope, hay que bajarlo (el tope solo baja)
 
 # (elección, provincia INE, partido homologado) → exceso máximo de votos del reagregado sobre el BOE. Solo puede encoger.
-# Soria (42): la familia de alias «PP y sus coaliciones provinciales» suma PPSO al PP y el PP del BOE no lo incluye (H-A5-05):
-# PP 13.887 (BOE) frente a 13.833 + 2.659 (PPSO) = 16.492 en 2019-04; 15.247 frente a 15.172 + 1.451 = 16.623 en 2019-11.
-EXCEPCIONES_SUPERA = {("201904", "42", "PP"): 2605, ("201911", "42", "PP"): 1376}
-MAX_EXCEPCIONES = 2  # tope de la lista: bajar al arreglar un caso; subirlo exige decisión del propietario
+# Vacía desde M-A5-08: Soria sumaba PPSO al PP y el PP del BOE no lo incluye (H-A5-05; PP 13.887 en el BOE frente a 13.833 + 2.659 = 16.492
+# en 2019-04, y 15.247 frente a 15.172 + 1.451 = 16.623 en 2019-11). PPSO es ahora un partido propio.
+EXCEPCIONES_SUPERA: dict[tuple[str, str, str], int] = {}
+MAX_EXCEPCIONES = 0  # tope de la lista: subirlo exige decisión del propietario
 
 # (elección, partido oficial) → votos oficiales máximos sin ningún partido homólogo en lo reagregado (alias pendiente, H-A5-11).
 # 2011-11: «LA IZQUIERDA PLURAL» (conflicto CHA-IU|IU sin resolver en alias_partidos_generales_pendientes.csv), 51 provincias.
@@ -233,11 +237,15 @@ class DetectaErrores(unittest.TestCase):
         self.assertGreaterEqual(len(mutado["supera"]), 5)
         self.assertTrue(all(q == "PP" for _, q, _, _ in mutado["supera"]))
 
-    def test_quitar_el_alias_de_ppso_cambia_las_excepciones_conocidas(self):
-        """Control del trinquete con datos reales: sin el alias PPSO → PP desaparece el exceso de Soria (la excepción se vería obsoleta)."""
-        for eleccion in ("201904", "201911"):
-            alias = {k: v for k, v in leer_alias()[eleccion].items() if k != "PPSO"}
-            self.assertEqual(medir(eleccion, alias)["supera"], [], eleccion)
+    # foto: 2026-12-20 control con las cifras de Soria del BOE (CSV con sha256 en su ficha) y del espejo reagregado
+    def test_reintroducir_el_alias_de_ppso_en_el_pp_vuelve_a_superar_al_boe(self):
+        """Control con datos reales (M-A5-08): PPSO es partido propio; con la fila de alias «PPSO → PP» inyectada, el PP de Soria supera al BOE."""
+        esperado = {"201904": [("42", "PP", 13887, 16492)], "201911": [("42", "PP", 15247, 16623)]}
+        for eleccion, supera in esperado.items():
+            alias = dict(leer_alias()[eleccion])
+            self.assertEqual(alias["PPSO"], "PPSO", eleccion)  # hoy es identidad: el alias inyectado es el único cambio
+            self.assertEqual(medir(eleccion)["supera"], [], eleccion)
+            self.assertEqual(medir(eleccion, {**alias, "PPSO": "PP"})["supera"], supera, eleccion)
 
 
 if __name__ == "__main__":

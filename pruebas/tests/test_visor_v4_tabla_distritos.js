@@ -1,7 +1,8 @@
 /* PROYECTO: Diputado de Distrito
  * CLASE: prueba de la tabla alternativa por distrito del Explorar de la V4 (M-A6-16, auditoría 18-12-2026)
- * VERSIÓN: 1.0.0 · FECHA: 2026-12-18 · ESTADO: candidato · ANTERIOR: ninguna (fichero nuevo)
- * CAMBIOS: 1.0.0: la tabla vive en web/visor/v4/mapa/tabla.js, que el Explorar pide al abrir «Ver tabla alternativa al mapa» (fuera de la carga inicial y del techo de peso). Reutiliza el navegador simulado y los datos de test_visor_v4_explorar.js (todo lo anterior a su `const sandbox`; índice real de los 52 nac y CSV de doble vuelta
+ * VERSIÓN: 1.0.1 · FECHA: 2026-12-20 · ESTADO: candidato · ANTERIOR: archivo/legacy/tests/test_visor_v4_tabla_distritos_v1.0.0_20261220.js
+ * CAMBIOS: 1.0.1 (M-A6-02): el Explorar pide ahora otro script bajo demanda al arrancar (excepciones.js); el documento simulado anota y ejecuta solo los de tabla.js, de modo que «antes de abrir la tabla no
+ *   se pide nada» sigue hablando de tabla.js y el resto de la prueba no cambia. 1.0.0: la tabla vive en web/visor/v4/mapa/tabla.js, que el Explorar pide al abrir «Ver tabla alternativa al mapa» (fuera de la carga inicial y del techo de peso). Reutiliza el navegador simulado y los datos de test_visor_v4_explorar.js (todo lo anterior a su `const sandbox`; índice real de los 52 nac y CSV de doble vuelta
  *   sintéticos) y le añade una tabla con botones de verdad (se leen del HTML que escribe el visor). Esperados LITERALES, escritos a mano: Huesca (nac22) tiene 2 distritos de 106.342 y
  *   120.536 habitantes y gana el PP en ambos (datos/abiertos/INDEX.json); su desviación (`relative_deviation` del M06, fijada aquí en -0,0626 y +0,0626) se ve como «−6,3 %» y «+6,3 %».
  *   Comprueba: (0) antes de abrir la tabla no se pide nada y al abrirla se pide tabla.js una sola vez; (1) con Huesca abierta la tabla lista sus 2 distritos con 4 columnas (Distrito, Ganador, Población, Desviación) y debajo sigue la tabla de provincias; (2) con la capa de
@@ -23,9 +24,9 @@ gjHuesca.features[1].properties.relative_deviation = 0.0626;
 
 // Tabla con botones de verdad: se leen del HTML que escribe el Explorar (un botón por cada data-prov y data-distrito).
 const tablaSource = fs.readFileSync(path.join(ROOT, "web/visor/v4/mapa/tabla.js"), "utf8");
-const pedidos = [];   // <script> que el Explorar añade al documento; al añadirse se ejecuta tabla.js en el contexto y se dispara su onload (o su onerror)
+const pedidos = [];   // <script src="tabla.js"> que el Explorar añade al documento; al añadirse se ejecuta tabla.js en el contexto y se dispara su onload (o su onerror); otros scripts (excepciones.js) se ignoran
 let falla = true;
-doc.head = { appendChild(sc) { pedidos.push(sc); if (falla) { sc.onerror(); return; } vm.runInNewContext(tablaSource, sandbox, { filename: "tabla.js" }); sc.onload(); } };
+doc.head = { appendChild(sc) { if (sc.src !== "tabla.js") return; pedidos.push(sc); if (falla) { sc.onerror(); return; } vm.runInNewContext(tablaSource, sandbox, { filename: "tabla.js" }); sc.onload(); } };
 const tabla = element("results-table");
 let html = "", enfocado = null;
 Object.defineProperty(tabla, "innerHTML", { configurable: true, get: () => html, set: v => {
