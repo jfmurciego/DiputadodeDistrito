@@ -48,6 +48,7 @@
   "test_escanos_autonomicas": 0.1,
   "test_contrato_epoca_autonomica": 0.5,
   "test_materializar_epoca_autonomica": 0.1,
+  "test_electoral_epoca_autonomica": 0.1,
   "test_campaign_no_temp_dependencies": 0.1,
   "test_capitales_partidos_judiciales": 0.3,
   "test_castilla_y_leon_electoral_reuse": 0.4,

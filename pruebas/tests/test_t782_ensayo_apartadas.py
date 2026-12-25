@@ -1,6 +1,7 @@
-"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.1 · FECHA: 2026-12-09 · ESTADO: candidato
+"""PROYECTO: Diputado de Distrito · VERSIÓN: 1.0.2 · FECHA: 2026-12-14 · ESTADO: candidato
+CAMBIOS: 1.0.2: P00 1.5.8 (ensayo autonómico); la prueba espera la 1.5.8.
 CAMBIOS: 1.0.1 (T-783, D-298): 24, 27, 32 y 33 pasan a LISTA; solo la 03 sigue APARTADA_VOTOS y la huella del contrato es la nueva.
-ANTERIOR: archivo/legacy/tests/test_t782_ensayo_apartadas_v1.0.0_20261209.py
+ANTERIOR: archivo/legacy/tests/test_t782_ensayo_apartadas_v1.0.1_20261214.py
 T-782 (D-158 con datos): el «Ensayo en seco de la época» acepta las provincias APARTADA_VOTOS SOLO en seco y deja la tabla de pérdidas
 antes/después del reparto de votos a la sucesora. Sin red; valores esperados literales."""
 import hashlib
@@ -237,7 +238,7 @@ class Workflow(unittest.TestCase):
 
     def test_el_workflow_declara_el_cambio_y_su_copia_anterior(self):
         cab = (ROOT / ".github/workflows/p00-campana.yml").read_text(encoding="utf-8").splitlines()[:4]
-        self.assertIn("VERSIÓN: 1.5.7", cab[2])  # T-784 subió la 1.5.6 de T-782 a 1.5.7
+        self.assertIn("VERSIÓN: 1.5.8", cab[2])  # autonómicas subió la 1.5.7 de T-784 a 1.5.8
         self.assertTrue((ROOT / cab[3].split("ANTERIOR: ")[1]).is_file())
 
 
